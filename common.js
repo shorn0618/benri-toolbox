@@ -20,6 +20,7 @@
     ['tani-henkan.html','単位変換','cm・インチ・kg・ポンド・℃・℉・坪・畳を一度に変換','other','たんいへんかん インチ センチ ポンド 坪 つぼ 畳'],
     ['romaji.html','ローマ字変換（名前）','パスポートと同じヘボン式、SATO・SATOHもわかる','moji','ろーまじ パスポート ヘボン式 へぼん 名前 なまえ'],
     ['chusen.html','ランダム抽選・くじ引き','名前を入れて当選者・順番・グループ分け','other','ちゅうせん くじ 抽選 ランダム グループ分け 順番'],
+    ['kuji.html','くじ引きセット','名前抽選・あみだくじ・班分け・席替え・当たりはずれ、ドキドキ演出つき','other','くじびき くじ あみだくじ あみだ 班分け はんわけ 席替え せきがえ 当たりはずれ 抽選 ちゅうせん チーム分け'],
     ['timer.html','ストップウォッチ・タイマー','ラップ計測、アラーム音つきタイマー、ポモドーロと今日の勉強時間','date univ','たいまー すとっぷうぉっち ポモドーロ 勉強時間 べんきょう 砂時計 すなどけい オイル時計 おいるどけい'],
     ['wareki.html','西暦⇔和暦 変換・早見表','令和・平成・昭和を変換、干支と年齢の一覧も','date','われき 和暦 西暦 せいれき 令和 平成 昭和'],
     ['waribiki.html','割引計算','〇%オフ・〇割引・2点目半額、税込の値段も','money','わりびき 割引 オフ off セール 半額'],
@@ -156,6 +157,7 @@
   'tani-henkan.html':['#64748b',`<rect x="5" y="17" width="38" height="14" rx="2.5" fill="#fff" transform="rotate(-20 24 24)"/><g transform="rotate(-20 24 24)" stroke="#64748b" stroke-width="2" stroke-linecap="round"><path d="M10 17v5M16 17v3M22 17v5M28 17v3M34 17v5M40 17v3"/></g>`],
   'romaji.html':['#8b5cf6',`<rect x="10" y="7" width="26" height="34" rx="3" fill="#fff"/><circle cx="23" cy="19" r="6" fill="none" stroke="#c4b5fd" stroke-width="2.4"/><path d="M17 19h12M23 13c-3 3-3 9 0 12M23 13c3 3 3 9 0 12" stroke="#c4b5fd" stroke-width="1.6" fill="none"/><text x="23" y="36" font-size="8" font-weight="800" fill="#8b5cf6" text-anchor="middle" font-family="Arial">SATO</text>`],
   'chusen.html':['#ec4899',`<rect x="7" y="16" width="22" height="22" rx="5" fill="#fff" transform="rotate(-12 18 27)"/><g fill="#ec4899" transform="rotate(-12 18 27)"><circle cx="13" cy="21" r="2"/><circle cx="18" cy="27" r="2"/><circle cx="23" cy="33" r="2"/></g><path d="M36 8l1.8 4.2L42 14l-4.2 1.8L36 20l-1.8-4.2L30 14l4.2-1.8z" fill="#fde68a"/><circle cx="38" cy="30" r="2.5" fill="#fde68a"/>`],
+  'kuji.html':['#ec4899',`<rect x="6" y="6" width="36" height="36" rx="7" fill="#fff"/><g stroke="#ec4899" stroke-width="2.6" stroke-linecap="round"><path d="M15 12v24M24 12v24M33 12v24"/><path d="M15 17h9M24 23h9M15 29h9"/></g><path d="M24 23h9v13" fill="none" stroke="#facc15" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="33" cy="37" r="3" fill="#facc15"/>`],
   'timer.html':['#f97316',`<circle cx="24" cy="27" r="14" fill="#fff"/><path d="M20 7h8M24 7v6M35 14l3-3" ${S}/><path d="M24 27V19" stroke="#f97316" stroke-width="2.8" stroke-linecap="round"/><path d="M24 27a8 8 0 018-8" fill="none" stroke="#fdba74" stroke-width="3"/>`],
   'wareki.html':['#f97316',`<rect x="9" y="10" width="30" height="30" rx="4" fill="#fff"/><rect x="9" y="10" width="30" height="8" rx="4" fill="#ef4444"/><text x="24" y="35" font-size="15" font-weight="800" fill="#1f2328" text-anchor="middle" font-family="sans-serif">令和</text>`],
   'waribiki.html':['#10b981',`<path d="M8 10h15l17 17-13 13L10 23z" fill="#fff" stroke-linejoin="round"/><circle cx="15" cy="16" r="2.5" fill="#10b981"/><text x="27" y="31" font-size="10" font-weight="800" fill="#ef4444" text-anchor="middle" font-family="Arial" transform="rotate(45 27 28)">OFF</text>`],
@@ -302,6 +304,7 @@
         'bmi.html':[['bmi 体重 身長 ダイエット 痩せ やせ 太り 肥満 適正体重 標準体重 健康診断 kg cm 何キロ',3,'身長と体重からBMIと適正体重、目標まであと何kgかがわかります']],
         'tani-henkan.html':[['単位 インチ inch センチ ポンド フィート マイル ヤード 華氏 摂氏 ℉ 坪 畳 平米 ㎡ オンス リットル 合 何センチ 換算',2.5,'cm・インチ・kg・ポンド・℃・℉・坪・畳などを一度に変換できます']],
         'chusen.html':[['抽選 くじ くじ引き ランダム 順番 グループ分け チーム分け 班分け 席替え 当選 当たり だれが 誰が 決める ルーレット',3,'名前を入れて、当選者・順番・グループをくじ引きで決められます']],
+        'kuji.html':[['くじ くじ引き くじびき あみだ あみだくじ 班分け 班 チーム分け 席替え 席 当たり はずれ 当たりはずれ 抽選 罰ゲーム 係決め 盛り上がる',3,'名前を1回入れるだけで、名前抽選・あみだくじ・班分け・席替え・当たりはずれが使えます']],
         'hikkoshi.html':[['引っ越し 引越し ひっこし 初期費用 賃貸 家賃 敷金 礼金 仲介手数料 日割り 前家賃 部屋を借り 一人暮らし 新生活 入居 契約金 部屋探し 物件',3,'家賃から、敷金・礼金・仲介手数料などを足した初期費用の合計がわかります']],
         'shogakukin.html':[['奨学金 しょうがくきん 返済 返還 jasso 日本学生支援機構 第一種 第二種 貸与 借りた 毎月いくら返す 何年で返す 繰り上げ返済 繰上返還 利息 学生ローン 教育ローン',3,'借りた奨学金の総額から、毎月の返済額と利息、繰り上げ返済の効果がわかります']],
         'percent.html':[['パーセント % ％ 何% 何パーセント 割合 わりあい 百分率 歩合 何割 割分厘 増減率 増加率 減少率 前年比 前月比 伸び率 値上げ率 何倍 比率 得点率 正答率 達成率 計算式',3,'〇は〇の何%、〇の〇%はいくら、増減率・前年比などの割合をすぐ計算できます']],
@@ -554,7 +557,7 @@
   // 行を足すタイプのツールは自分で保存しているので、そのキーを消すだけにする
   const OWN={'fukushu.html':'benri-fukushu-v1','tsuhan.html':'benri-tsuhan-v1','caffeine.html':'benri-caffeine-v1','mokuhyo-ten.html':'benri-mokuhyo-v1','shukatsu.html':'benri-shukatsu-v1','jikanwari.html':'benri-jikanwari-v1','jisshitsu-jikyu.html':'benri-jjikyu-v1','schedule.html':'benri-schedule-v1','sotsugyo-tani.html':'benri-sotsugyo-v1','benkyo-keikaku.html':'benri-benkyo-v1','denki.html':'benri-denki-v1','gpa.html':'benri-gpa-v1','warikan.html':'benri-warikan','shohizei.html':'benri-shohizei','shusseki.html':'benri-shusseki-v1','kyuryobi.html':'benri-kyuryobi-v1','tanka.html':'benri-tanka-v1','counter.html':'benri-counter-v1','osake.html':'benri-osake-v1','subsc.html':'benri-subsc-v1'};
   // ほかの入力は共通の仕組みで覚えつつ、ツールが自分で別に保存している分（消すときだけ一緒に消す）
-  const EXTRA={'mizu.html':'benri-mizu-log','enbun.html':'benri-enbun-list','rirekisho.html':'benri-rireki-jobs','nissu.html':'benri-nissu-dl','jisa.html':'benri-jisa-cities','kinmu-jikan.html':'benri-kinmu-shift','qr.html':'benri-qr-tab','jikan-keisan.html':'benri-jikan-rows','gaika.html':'benri-gaika-v1','kinenbi.html':'benri-kinenbi-v1','furima.html':'benri-furima-ship'};
+  const EXTRA={'mizu.html':'benri-mizu-log','enbun.html':'benri-enbun-list','rirekisho.html':'benri-rireki-jobs','nissu.html':'benri-nissu-dl','jisa.html':'benri-jisa-cities','kinmu-jikan.html':'benri-kinmu-shift','qr.html':'benri-qr-tab','jikan-keisan.html':'benri-jikan-rows','gaika.html':'benri-gaika-v1','kinenbi.html':'benri-kinenbi-v1','furima.html':'benri-furima-ship','kuji.html':'benri-kuji-v1'};
   const main=document.querySelector('main'),head=main&&main.querySelector('.h1row');
   if(isTool&&head&&me!=='ai.html'&&me!=='kanji.html'&&me!=='anki.html'&&me!=='sankou.html'){ // ツール箱AIは入力を保存しない。幹事ツールは自分で保存する（「入力を消す」で全イベントが消えないように）
     const KEY='bt-in:'+me,OFF='bt-memo-off';
