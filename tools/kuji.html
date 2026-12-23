@@ -85,9 +85,11 @@
 .bcard{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;max-width:420px;margin:8px auto 0}
 .bcard .hd{color:#fff;font-weight:900;text-align:center;border-radius:6px;padding:4px 0;font-size:1.2rem}
 .bcard button{aspect-ratio:1;min-width:0;padding:0;background:#fff;color:var(--text);border:1.5px solid var(--line);border-radius:10px;font-size:1.35rem;font-weight:800;font-variant-numeric:tabular-nums}
-.bcard button.on{background:#f9a8d4;border-color:#ec4899;color:#831843}
-.bcard button.free{background:#fde68a;border-color:#f59e0b;color:#92400e;font-size:.9rem}
-.bcard button.line{box-shadow:inset 0 0 0 3px #be185d}
+.bcard button.on,.bcard button.free{background:radial-gradient(circle,#fef08a 0 42%,#facc15 43% 52%,rgba(250,204,21,.35) 54% 62%,#fff 64%);border-color:#facc15;color:#713f12;animation:glow 1.8s ease-in-out infinite}
+.bcard button.free{font-size:.85rem}
+.bcard button.line{border-color:#ea580c;box-shadow:inset 0 0 0 2px #ea580c}
+@keyframes glow{0%,100%{filter:drop-shadow(0 0 2px rgba(250,204,21,.6))}50%{filter:drop-shadow(0 0 8px rgba(250,204,21,.95))}}
+@media(prefers-reduced-motion:reduce){.bcard button.on,.bcard button.free{animation:none}}
 .bcard.small button{font-size:1.1rem}
 .bstat{text-align:center;font-size:1.3rem;font-weight:800;margin:10px 0 0;min-height:1.6em}
 .bstat.bingo{color:#c2410c;animation:pop .45s ease}
@@ -227,7 +229,7 @@ body.player main>*:not(.h1row):not(#bg-player):not(.ad):not(.guide):not(#related
 <div id="bg-player" hidden>
   <p class="cardno">カード番号 <button type="button" class="i" data-tip="あなたのシートの番号です。ビンゴになったら、幹事にこの番号を伝えてください。幹事が番号で本当にビンゴか確かめます。" aria-label="説明">i</button><br><b id="bp-no"></b></p>
   <p class="sub" id="bp-code"></p>
-  <p class="sub">幹事が読み上げた番号をタップして開けます（もう一度で戻す） <button type="button" class="i" data-tip="出た番号のマスをタップすると色がつきます。間違えたら、もう一度タップすると戻ります。まん中のFREEは最初から開いています。番号は自動では届かないので、幹事の発表を聞いてタップしてください。" aria-label="説明">i</button></p>
+  <p class="sub">幹事が読み上げた番号をタップして開けます（もう一度で戻す） <button type="button" class="i" data-tip="出た番号のマスをタップすると、黄色く光る丸（穴）が開きます。間違えたら、もう一度タップすると戻ります。まん中のFREEは最初から開いています。番号は自動では届かないので、幹事の発表を聞いてタップしてください。" aria-label="説明">i</button></p>
   <div class="bcard" id="bp-card"></div>
   <p class="bstat" id="bp-stat" aria-live="polite"></p>
   <p class="sub">リーチ・ビンゴは自動で出ます <button type="button" class="i" data-tip="たて・よこ・ななめのどれかで、あと1つで5つそろうと「リーチ」、5つそろうと「ビンゴ」と出ます。" aria-label="説明">i</button></p>
@@ -664,7 +666,7 @@ function bgInit(){
     if(!/^\d{6}$/.test(v)){o.innerHTML='<p class="msg">カード番号は6桁の数字で入れてください。</p>';return}
     const card=makeCard(BG.code,v),d=new Set(BG.drawn),on=i=>card[i]===0||d.has(card[i]),j=judge(on);
     o.innerHTML=`<p class="bstat ${j.bingo?'bingo':j.reach?'reach':''}">${j.bingo?`🎉 本当にビンゴです！（${j.bingo}列）`:j.reach?`まだビンゴではありません（リーチ${j.reach}列）`:'まだビンゴではありません'}</p>`+
-      `<div class="bcard small">${cardHTML(card,i=>card[i]!==0&&d.has(card[i]),j.cells,false)}</div><p class="sub">カード番号 ${v}・ピンク＝出た番号・枠＝そろった列</p>`};
+      `<div class="bcard small">${cardHTML(card,i=>card[i]!==0&&d.has(card[i]),j.cells,false)}</div><p class="sub">カード番号 ${v}・黄色の丸＝出た番号・オレンジの枠＝そろった列</p>`};
   $('bg-chk').addEventListener('keydown',e=>{if(e.key==='Enter')$('bg-chkb').click()});
   $('bg-print').onclick=()=>{if(!BG.code){$('bg-pmsg').textContent='先に①で大会を作ってください。';return}
     const n=+$('bg-pn').value,nos=new Set();while(nos.size<n)nos.add(newNo());
