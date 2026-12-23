@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>くじ引きセット（名前抽選・あみだくじ・班分け・席替え・当たりはずれ） | べんりツール箱</title>
-<meta name="description" content="名前を1回入れるだけで、名前抽選・あみだくじ・班分け・席替え・当たりはずれくじの5つが使える無料のくじ引きツール。すぐ結果が出るモードと、みんなで1画面を見ながら1人ずつめくるドキドキモードを切りかえ。登録不要、入力はブラウザ内だけで処理します。">
+<title>くじ引きセット（名前抽選・あみだくじ・班分け・席替え・当たりはずれ・ビンゴ） | べんりツール箱</title>
+<meta name="description" content="名前を1回入れるだけで、名前抽選・あみだくじ・班分け・席替え・当たりはずれくじが使える無料のくじ引きツール。スマホだけでビンゴ大会もできます（URLでシート配布・番号の抽選・ビンゴの確認・印刷）。すぐ結果が出るモードと、みんなで1画面を見ながら1人ずつめくるドキドキモードを切りかえ。登録不要、入力はブラウザ内だけで処理します。">
 <link rel="stylesheet" href="../style.css">
 <style>
 .lbl{display:flex;align-items:center;gap:6px;font-weight:700;margin:14px 0 6px}
 #names{min-height:130px}
 .cnt{color:var(--sub);font-size:.9rem;margin:4px 0 6px}
-.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:6px 0 4px}
+.tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:6px 0 4px}
 .tabs label,.fx label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;
   background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:8px 2px;font-size:.82rem;font-weight:700;cursor:pointer;min-height:58px;min-width:0}
 .tabs label span{font-size:1.4rem;line-height:1}
@@ -21,7 +21,7 @@
 .fx label:has(input:checked){border-color:var(--accent);background:#eef2ff;color:var(--accent)}
 .fxrow{display:flex;align-items:center;gap:6px}
 .fxrow .fx{flex:1}
-@media(max-width:420px){.tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .opts{margin-top:10px}
 .opts textarea{min-height:90px}
 .opts input[type=text]{flex:1;min-width:8em}
@@ -66,26 +66,70 @@
 .left{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px}
 .left span{background:var(--bg);border-radius:999px;padding:3px 10px;font-size:.9rem}
 .win-t{color:#c2410c;font-weight:700}
+/* ビンゴ */
+.bsec{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:12px}
+.bsec h2{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:6px}
+.bsec .row2{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0}
+.bsec .row2>button{flex:1;min-width:120px;padding:11px 8px;font-size:.98rem}
+.bsec .row2>button.i{flex:none;min-width:0;padding:0;font-size:12px}
+.bcode{font-size:1.6rem;font-weight:800;letter-spacing:.12em;text-align:center;color:#be185d}
+#bg-url{width:100%;font-size:.85rem}
+#bg-qr{display:block;margin:8px auto;background:#fff;image-rendering:pixelated}
+.bnum{font-size:4.2rem;font-weight:900;text-align:center;line-height:1.1;padding:10px 0;border-radius:14px;background:#fdf2f8;color:#be185d;font-variant-numeric:tabular-nums}
+.bnum small{display:block;font-size:1.3rem;font-weight:800}
+.board{display:grid;grid-template-columns:1.6em repeat(15,minmax(0,1fr));gap:2px;margin-top:8px;font-size:.72rem;text-align:center}
+.board b{display:flex;align-items:center;justify-content:center;border-radius:4px;color:#fff}
+.board span{background:var(--bg);border-radius:4px;padding:3px 0;color:#9ca3af;min-width:0}
+.board span.on{background:#f9a8d4;color:#831843;font-weight:700}
+.board span.last{background:#be185d;color:#fff}
+.bcard{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;max-width:420px;margin:8px auto 0}
+.bcard .hd{color:#fff;font-weight:900;text-align:center;border-radius:6px;padding:4px 0;font-size:1.2rem}
+.bcard button{aspect-ratio:1;min-width:0;padding:0;background:#fff;color:var(--text);border:1.5px solid var(--line);border-radius:10px;font-size:1.35rem;font-weight:800;font-variant-numeric:tabular-nums}
+.bcard button.on{background:#f9a8d4;border-color:#ec4899;color:#831843}
+.bcard button.free{background:#fde68a;border-color:#f59e0b;color:#92400e;font-size:.9rem}
+.bcard button.line{box-shadow:inset 0 0 0 3px #be185d}
+.bcard.small button{font-size:1.1rem}
+.bstat{text-align:center;font-size:1.3rem;font-weight:800;margin:10px 0 0;min-height:1.6em}
+.bstat.bingo{color:#c2410c;animation:pop .45s ease}
+.bstat.reach{color:#2563eb}
+.cardno{text-align:center;font-size:.95rem;color:var(--sub)}
+.cardno b{font-size:1.9rem;color:var(--text);letter-spacing:.08em}
+body.player main>*:not(.h1row):not(#bg-player):not(.ad):not(.guide):not(#related){display:none!important}
+#printArea{display:none}
+@media print{
+  @page{size:A4;margin:8mm}
+  body>*:not(#printArea){display:none!important}
+  #printArea{display:block}
+  .pp{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:8mm;height:279mm;break-after:page;page-break-after:always}
+  .pp:last-child{break-after:auto;page-break-after:auto}
+  .pc{border:1.5px solid #333;border-radius:4mm;padding:4mm;display:flex;flex-direction:column;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
+  .pc table{width:100%;flex:1;border-collapse:collapse;table-layout:fixed}
+  .pc th{font-size:18pt;padding:1mm 0;color:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .pc td{border:1px solid #555;text-align:center;font-size:20pt;font-weight:700}
+  .pc td.f{font-size:11pt;background:#fde68a;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .pc p{margin:2mm 0 0;font-size:9pt;text-align:center}
+}
 </style>
 </head>
 <body>
 <header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
 <main>
 <div class="h1row"><h1>くじ引きセット</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
-<p class="lead">名前を1回入れるだけで、名前抽選・あみだくじ・班分け・席替え・当たりはずれの5つのくじが使えます。すぐ結果を出すことも、みんなで画面を見ながら1人ずつめくることもできます。</p>
+<p class="lead">名前を1回入れるだけで、名前抽選・あみだくじ・班分け・席替え・当たりはずれのくじが使えます。スマホだけでビンゴ大会も開けます。すぐ結果を出すことも、みんなで画面を見ながら1人ずつめくることもできます。</p>
 
 <p class="note" style="margin:0 0 8px;color:var(--sub);font-size:.9rem">※入力しなかった項目は「0」として計算します。</p>
-<p class="lbl">参加者の名前 <button type="button" class="i" data-tip="くじに参加する人の名前を、1行に1人ずつ入れます。カンマ（,）や読点（、）で区切ってもOK。ここに1回入れれば、5つのくじ全部で同じ名前を使えます。LINEやメモから貼り付けもできます。" aria-label="説明">i</button></p>
+<div id="namebox"><p class="lbl">参加者の名前 <button type="button" class="i" data-tip="くじに参加する人の名前を、1行に1人ずつ入れます。カンマ（,）や読点（、）で区切ってもOK。ここに1回入れれば、5つのくじ全部で同じ名前を使えます。LINEやメモから貼り付けもできます。" aria-label="説明">i</button></p>
 <textarea id="names" placeholder="例&#10;さとう&#10;すずき&#10;たかはし&#10;たなか"></textarea>
-<p class="cnt">参加者：<b id="num">0</b> 人 <button type="button" class="i" data-tip="読み取った名前の数です。空の行は数えません。同じ名前を2回書くと、2人として数えます。" aria-label="説明">i</button></p>
+<p class="cnt">参加者：<b id="num">0</b> 人 <button type="button" class="i" data-tip="読み取った名前の数です。空の行は数えません。同じ名前を2回書くと、2人として数えます。" aria-label="説明">i</button></p></div>
 
-<p class="lbl">くじの種類 <button type="button" class="i" data-tip="使うくじを選びます。名前抽選＝当たる人を選ぶ、あみだ＝あみだくじ、班分け＝グループに分ける、席替え＝教室の席を決める、当たりはずれ＝スマホを回して1人ずつ引くくじです。" aria-label="説明">i</button></p>
+<p class="lbl">くじの種類 <button type="button" class="i" data-tip="使うくじを選びます。名前抽選＝当たる人を選ぶ、あみだ＝あみだくじ、班分け＝グループに分ける、席替え＝教室の席を決める、当たりはずれ＝スマホを回して1人ずつ引くくじ、ビンゴ＝スマホでビンゴ大会を開くモードです。" aria-label="説明">i</button></p>
 <div class="tabs" role="radiogroup" aria-label="くじの種類">
   <label><input type="radio" name="kind" value="pick" checked><span>🎯</span>名前抽選</label>
   <label><input type="radio" name="kind" value="amida"><span>🔀</span>あみだ</label>
   <label><input type="radio" name="kind" value="group"><span>👥</span>班分け</label>
   <label><input type="radio" name="kind" value="seat"><span>🪑</span>席替え</label>
   <label><input type="radio" name="kind" value="atari"><span>🎟️</span>当たりはずれ</label>
+  <label><input type="radio" name="kind" value="bingo"><span>🎱</span>ビンゴ</label>
 </div>
 <p class="lbl">演出 <button type="button" class="i" data-tip="「すぐ結果」はボタン1つで結果が全部出ます。「ドキドキ」は、みんなで1つの画面を見ながら1人ずつめくったり、あみだを線でたどったり、席が1つずつ埋まったりします。最後に選んだほうをこのブラウザに覚えておきます。" aria-label="説明">i</button></p>
 <div class="fx" role="radiogroup" aria-label="演出">
@@ -136,11 +180,60 @@
     <button type="button" class="i" data-tip="当たりを引いたときに出る言葉です（例：買い出し係、優勝、ジュースおごり）。空欄のときは「当たり」と出ます。" aria-label="説明">i</button></label>
 </div>
 
+<div id="o-bingo" hidden>
+  <div class="bsec">
+    <h2>① 大会を作ってシートを配る <button type="button" class="i" data-tip="「大会を作る」を押すと、大会コード入りのURLができます。参加者がこのURLを開くと、その人だけのビンゴシートが1枚出ます。サーバーは使わず、大会コードとカード番号からシートを計算で作るので、どのスマホでも同じシートになります。" aria-label="説明">i</button></h2>
+    <div id="bg-none"><button type="button" id="bg-make" style="width:100%;padding:13px;font-size:1.1rem">🎱 大会を作る</button></div>
+    <div id="bg-have" hidden>
+      <p class="cnt" style="margin:0;text-align:center">大会コード <button type="button" class="i" data-tip="この大会の合言葉です。シートはこのコードとカード番号で決まります。参加者のURLにも入っています。" aria-label="説明">i</button></p>
+      <div class="bcode" id="bg-code"></div>
+      <p class="lbl" style="margin:8px 0 4px">参加者に送るURL <button type="button" class="i" data-tip="このURLを参加者に送ります。開いた人ごとに6桁のカード番号とシートが1枚決まり、開き直しても同じシートが出ます。" aria-label="説明">i</button></p>
+      <input id="bg-url" type="text" readonly data-nosave aria-label="参加者に送るURL">
+      <div class="row2"><button type="button" class="ghost" id="bg-copy">📋 URLをコピー</button><button type="button" id="bg-line" style="background:#06c755">LINEで送る</button><button type="button" class="ghost" id="bg-qrb">QRコード</button></div>
+      <canvas id="bg-qr" hidden></canvas>
+      <div class="row2"><button type="button" class="ghost" id="bg-new" style="flex:none;min-width:0">新しい大会を作る</button><button type="button" class="i" data-tip="今の大会をやめて、新しい大会コードを作ります。出た番号も消えます。前のURLのシートは、前の大会のままです。間違えて押さないよう、2回押すと作りなおします。" aria-label="説明">i</button></div>
+      <p class="smsg msg" id="bg-msg1" aria-live="polite"></p>
+    </div>
+  </div>
+  <div class="bsec">
+    <h2>② 番号を引く <button type="button" class="i" data-tip="1〜75の中から、同じ番号が二度出ないように1つずつ引きます。演出が「ドキドキ」だと、数字がくるくる回ってから止まります。" aria-label="説明">i</button></h2>
+    <div class="bnum" id="bg-big">―</div>
+    <p class="sub" id="bg-sub">出た番号 0個・のこり 75個 <button type="button" class="i" data-tip="今までに出た番号の数と、まだ出ていない番号の数です。" aria-label="説明">i</button></p>
+    <div class="row2"><button type="button" id="bg-draw" style="font-size:1.15rem;padding:14px">🎱 番号を引く</button></div>
+    <div class="row2"><button type="button" class="ghost" id="bg-undo">↩ 1つ戻す</button><button type="button" class="ghost" id="bg-reset">最初から</button><button type="button" class="i" data-tip="「1つ戻す」は最後に出た番号を取り消して、また引けるようにします。「最初から」は出た番号を全部消します（2回押すと消えます）。" aria-label="説明">i</button></div>
+    <label style="display:flex;align-items:center;gap:6px;margin-top:8px"><input type="checkbox" id="bg-cus" data-nosave> 入れた番号だけで抽選 <button type="button" class="i" data-tip="オンにすると、下に入れた番号の中からだけ引きます。紙のカードで途中まで遊んだあとや、番号の範囲を変えたいときに使います。「1-30」のように範囲でも書けます。" aria-label="説明">i</button></label>
+    <textarea id="bg-pool" data-nosave hidden placeholder="例 1-30, 45, 50, 61-75" style="min-height:70px;margin-top:6px"></textarea>
+    <p class="lbl" style="margin:10px 0 0">出た番号の一覧 <button type="button" class="i" data-tip="ピンクが出た番号、濃いピンクが最後に出た番号です。B=1〜15、I=16〜30、N=31〜45、G=46〜60、O=61〜75。" aria-label="説明">i</button></p>
+    <div class="board" id="bg-board"></div>
+    <p class="cnt" id="bg-order" style="word-break:break-all"></p>
+  </div>
+  <div class="bsec">
+    <h2>③ ビンゴの確認 <button type="button" class="i" data-tip="「ビンゴ！」と言った人のカード番号を入れると、その人のシートを出して、出た番号と照らして本当にビンゴか調べます。参加者がタップした場所ではなく、実際に出た番号で判定します。" aria-label="説明">i</button></h2>
+    <div class="row2"><input id="bg-chk" type="text" inputmode="numeric" maxlength="6" placeholder="例 123456" style="flex:1;min-width:8em" data-nosave aria-label="カード番号"><button type="button" id="bg-chkb" style="flex:none;min-width:0">確かめる</button><button type="button" class="i" data-tip="参加者の画面か、印刷したカードに書いてある6桁のカード番号を入れます。" aria-label="説明">i</button></div>
+    <div id="bg-chkres"></div>
+  </div>
+  <div class="bsec">
+    <h2>④ 紙のシートを印刷 <button type="button" class="i" data-tip="スマホを使わない人向けに、A4の紙1枚に4枚ずつシートを印刷します。1枚ずつちがうカード番号が入るので、③の確認も使えます。" aria-label="説明">i</button></h2>
+    <div class="row2"><select id="bg-pn" aria-label="印刷する枚数"><option value="4">4枚（A4 1ページ）</option><option value="8">8枚（2ページ）</option><option value="12">12枚（3ページ）</option><option value="20">20枚（5ページ）</option><option value="40">40枚（10ページ）</option></select><button type="button" id="bg-print" style="flex:1">🖨 印刷する</button><button type="button" class="i" data-tip="枚数を選んで押すと、印刷の画面が開きます。PDFで保存してコンビニで印刷することもできます。" aria-label="説明">i</button></div>
+    <p class="cnt" id="bg-pmsg"></p>
+  </div>
+</div>
+
 <div class="go"><button id="go" type="button">🎲 くじを引く</button></div>
 <div id="err" class="msg" aria-live="polite"></div>
 <div id="stage"></div>
-<p class="lbl">結果 <button type="button" class="i" data-tip="くじの結果です。ボタンを押すたびに、新しくくじを作り直します。下の「コピー」「LINEで送る」で結果を送れます。" aria-label="説明">i</button></p>
+<p class="lbl" id="resl">結果 <button type="button" class="i" data-tip="くじの結果です。ボタンを押すたびに、新しくくじを作り直します。下の「コピー」「LINEで送る」で結果を送れます。" aria-label="説明">i</button></p>
 <div id="res"><p class="sub">― まだ引いていません ―</p></div>
+<div id="bg-player" hidden>
+  <p class="cardno">カード番号 <button type="button" class="i" data-tip="あなたのシートの番号です。ビンゴになったら、幹事にこの番号を伝えてください。幹事が番号で本当にビンゴか確かめます。" aria-label="説明">i</button><br><b id="bp-no"></b></p>
+  <p class="sub" id="bp-code"></p>
+  <p class="sub">幹事が読み上げた番号をタップして開けます（もう一度で戻す） <button type="button" class="i" data-tip="出た番号のマスをタップすると色がつきます。間違えたら、もう一度タップすると戻ります。まん中のFREEは最初から開いています。番号は自動では届かないので、幹事の発表を聞いてタップしてください。" aria-label="説明">i</button></p>
+  <div class="bcard" id="bp-card"></div>
+  <p class="bstat" id="bp-stat" aria-live="polite"></p>
+  <p class="sub">リーチ・ビンゴは自動で出ます <button type="button" class="i" data-tip="たて・よこ・ななめのどれかで、あと1つで5つそろうと「リーチ」、5つそろうと「ビンゴ」と出ます。" aria-label="説明">i</button></p>
+  <div class="ctl"><button type="button" class="ghost" id="bp-clear">開けたマスを全部もどす</button></div>
+  <p class="sub">このシートはこのスマホに保存されるので、閉じても同じシートで続きから遊べます。</p>
+</div>
 
 <div class="ad">広告スペース</div>
 <section class="guide">
@@ -151,6 +244,9 @@
 <p><b>🪑 席替え</b>は、たての行とよこの列を入れると教室のような席の図が出ます。机がない場所は席をタップして<mark class="t">空席</mark>にでき、目が悪い人などは「前の席にしたい人」に名前を書くと、<mark class="k">前の行から順に入るようにできます</mark>。<b>🎟️ 当たりはずれ</b>は、本数と当たりの数を決めて、スマホを回しながら1人ずつ引くくじです。引いたくじは山からなくなるので、本物のくじ引きと同じように、のこりの当たりの数が減っていきます。</p>
 <h2>「すぐ結果」と「ドキドキ」</h2>
 <p>演出は2つから選べます。<b>⚡ すぐ結果</b>はボタン1つで結果を全部出すので、急いでいるときや1人で決めるときに便利です。<b>💓 ドキドキ</b>は、<mark class="k">みんなで1つの画面を見ながら盛り上がれるモード</mark>です。名前抽選と班分けは名前がくるくる回ってから1人ずつ決まり、あみだくじは名前をタップすると線をたどってゴールが開き、席替えは席が1つずつ埋まっていきます。当たりはずれは、カードをタップすると少しゆれてから結果が出て、「かくして次の人へ」で次の人にスマホを渡せます。最後に選んだ演出はこのブラウザに覚えておくので、次からも同じモードで始まります。</p>
+<h2>スマホだけでビンゴ大会</h2>
+<p><b>🎱 ビンゴ</b>を選ぶと、紙のカードや抽選機がなくても、幹事のスマホ1台でビンゴ大会を開けます。<b>大会を作る</b>を押すと<mark class="t">大会コード</mark>の入ったURLができるので、LINEで送るか、QRコードを見せて参加者に開いてもらいます。開いた人ごとに6桁の<mark class="t">カード番号</mark>とシートが1枚決まり、<mark class="k">大会コードとカード番号からシートを計算で作るので、サーバーなしでも、だれのスマホでも同じシートになります</mark>。シートは5×5で、まん中はFREE、B列は1〜15、I列は16〜30、N列は31〜45、G列は46〜60、O列は61〜75から選ばれます。</p>
+<p>幹事は<b>番号を引く</b>で1〜75から1つずつ番号を出し、読み上げます。参加者は出た番号を自分でタップし、リーチとビンゴは自動で表示されます。「ビンゴ！」の声が上がったら、③にその人のカード番号を入れると、<mark class="k">実際に出た番号と照らして本当にビンゴか確かめられます</mark>。スマホを持っていない人には、A4に4枚ずつ紙のシートを印刷して配れます。紙のカードで遊んでいる途中から使うときは、<b>入れた番号だけで抽選</b>をオンにして、使う番号を入れてください。出た番号はこの端末に保存されるので、ページを読みこみ直しても続きから引けます。</p>
 <h2>公平さについて</h2>
 <p>くじにはブラウザに組み込まれている<mark class="t">暗号用の乱数</mark>（crypto.getRandomValues）を使っていて、名前を書いた順番によって当たりやすさが変わることはありません。結果は下の<b>コピー</b>や<b>LINEで送る</b>で、グループにそのまま貼り付けられます。</p>
 </section>
@@ -187,17 +283,19 @@ function roll(el,pool,final,cb,ms=1100){
 }
 // 演出と種類を覚えておく（この端末のブラウザだけ）
 const MEM='benri-kuji-v1';
-function memSave(){try{localStorage.setItem(MEM,JSON.stringify({fx:fx(),kind:kind(),off:[...seatOff]}))}catch(e){}}
-let seatOff=new Set();
+function memSave(){try{localStorage.setItem(MEM,JSON.stringify({fx:fx(),kind:kind(),off:[...seatOff],bg:BG}))}catch(e){}}
+let seatOff=new Set(),BG={code:'',drawn:[],cus:false,pool:''};
 try{const m=JSON.parse(localStorage.getItem(MEM))||{};
   if(m.fx){const r=document.querySelector(`input[name=fx][value="${m.fx}"]`);if(r)r.checked=true}
   if(m.kind){const r=document.querySelector(`input[name=kind][value="${m.kind}"]`);if(r)r.checked=true}
-  if(Array.isArray(m.off))seatOff=new Set(m.off)}catch(e){}
+  if(Array.isArray(m.off))seatOff=new Set(m.off);
+  if(m.bg&&typeof m.bg==='object')BG=Object.assign(BG,m.bg)}catch(e){}
 
 function upd(){
   $('num').textContent=names().length;
   const k=kind();
-  ['pick','amida','group','seat','atari'].forEach(x=>$('o-'+x).hidden=x!==k);
+  ['pick','amida','group','seat','atari','bingo'].forEach(x=>$('o-'+x).hidden=x!==k);
+  const bg=k==='bingo';['namebox','go','stage','resl','res'].forEach(id=>$(id).hidden=bg);
   const size=$('gp-mode').value==='size';$('gp-l').textContent=size?'1班の人数':'班の数';$('gp-u').textContent=size?'人':'班';
   $('go').textContent=k==='atari'&&fx()==='doki'?'🎟️ くじの山を作る':k==='seat'?'🎲 席替えする':k==='amida'?'🔀 あみだを作る':k==='group'?'🎲 班に分ける':'🎲 くじを引く';
 }
@@ -377,13 +475,211 @@ function doAtari(){
 
 $('at-fill').onclick=()=>{const n=names().length;if(!n){err('先に参加者の名前を入れてください。');return}$('at-total').value=n;$('at-total').dispatchEvent(new Event('input',{bubbles:true}));err('')};
 $('go').onclick=()=>{stop();err('');({pick:doPick,amida:doAmida,group:doGroup,seat:doSeat,atari:doAtari})[kind()]()};
-document.querySelectorAll('input[name=kind]').forEach(r=>r.addEventListener('change',()=>{memSave();upd();clear();seatCache=null;seatPreview()}));
+document.querySelectorAll('input[name=kind]').forEach(r=>r.addEventListener('change',()=>{memSave();upd();clear();seatCache=null;seatPreview();if(kind()==='bingo')bgRender()}));
 document.querySelectorAll('input[name=fx]').forEach(r=>r.addEventListener('change',()=>{memSave();upd();clear();seatCache=null;seatPreview()}));
 $('names').addEventListener('input',()=>{upd();seatInfo()});
 $('gp-mode').addEventListener('change',upd);
 ['st-r','st-c'].forEach(id=>$(id).addEventListener('input',()=>{seatCache=null;stop();stage.innerHTML='';res.innerHTML='<p class="sub">― まだ引いていません ―</p>';lastText='';seatPreview()}));
-upd();seatPreview();
-window.btShare=()=>lastText;
+// QRコード（このサイトの「QRコード作成」と同じ自作の計算。外部ライブラリなし）
+const QR=(()=>{
+  // [L,M,Q,H] ブロックごとの誤り訂正コード語数 と ブロック数（index=型番）
+  const ECC=[
+    [-1,7,10,15,20,26,18,20,24,30,18,20,24,26,30,22,24,28,30,28,28,28,28,30,30,26,28,30,30,30,30,30,30,30,30,30,30,30,30,30,30],
+    [-1,10,16,26,18,24,16,18,22,22,26,30,22,22,24,24,28,28,26,26,26,26,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28],
+    [-1,13,22,18,26,18,24,18,22,20,24,28,26,24,20,30,24,28,28,26,30,28,30,30,30,30,28,30,30,30,30,30,30,30,30,30,30,30,30,30,30],
+    [-1,17,28,22,16,22,28,26,26,24,28,24,28,22,24,24,30,28,28,26,28,30,24,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30]];
+  const NB=[
+    [-1,1,1,1,1,1,2,2,2,2,4,4,4,4,4,6,6,6,6,7,8,8,9,9,10,12,12,12,13,14,15,16,17,18,19,19,20,21,22,24,25],
+    [-1,1,1,1,2,2,4,4,4,5,5,5,8,9,9,10,10,11,13,14,16,17,17,18,20,21,23,25,26,28,29,31,33,35,37,38,40,43,45,47,49],
+    [-1,1,1,2,2,4,4,6,6,8,8,8,10,12,16,12,17,16,18,21,20,23,23,25,27,29,34,34,35,38,40,43,45,48,51,53,56,59,62,65,68],
+    [-1,1,1,2,4,4,4,5,6,8,8,11,11,16,16,18,16,19,21,25,25,25,34,30,32,35,37,40,42,45,48,51,54,57,60,63,66,70,74,77,81]];
+  const FMT=[1,0,3,2]; // L,M,Q,H の形式情報ビット
+  const raw=v=>{let r=(16*v+128)*v+64;if(v>=2){const n=Math.floor(v/7)+2;r-=(25*n-10)*n-55;if(v>=7)r-=36}return r};
+  const dataCw=(v,e)=>Math.floor(raw(v)/8)-ECC[e][v]*NB[e][v];
+  const bit=(x,i)=>((x>>>i)&1)!==0;
+  function mul(x,y){let z=0;for(let i=7;i>=0;i--){z=(z<<1)^((z>>>7)*0x11D);z^=((y>>>i)&1)*x}return z}
+  function rsDiv(d){const r=new Array(d).fill(0);r[d-1]=1;let root=1;
+    for(let i=0;i<d;i++){for(let j=0;j<d;j++){r[j]=mul(r[j],root);if(j+1<d)r[j]^=r[j+1]}root=mul(root,2)}return r}
+  function rsRem(data,div){const r=new Array(div.length).fill(0);
+    for(const b of data){const f=b^r.shift();r.push(0);div.forEach((c,i)=>r[i]^=mul(c,f))}return r}
+  function alignPos(v){if(v===1)return[];const n=Math.floor(v/7)+2,size=v*4+17;
+    const step=Math.floor((v*8+n*3+5)/(n*4-4))*2;const r=[6];
+    for(let p=size-7;r.length<n;p-=step)r.splice(1,0,p);return r}
+
+  function encode(bytes,e,forceMask){
+    // 型番を決める
+    let v=1;
+    for(;;v++){if(v>40)return null;const cc=v<10?8:16;if(4+cc+bytes.length*8<=dataCw(v,e)*8)break}
+    const cap=dataCw(v,e)*8,bits=[];
+    const put=(val,len)=>{for(let i=len-1;i>=0;i--)bits.push((val>>>i)&1)};
+    put(4,4);put(bytes.length,v<10?8:16);bytes.forEach(b=>put(b,8));
+    put(0,Math.min(4,cap-bits.length));put(0,(8-bits.length%8)%8);
+    for(let p=0xEC;bits.length<cap;p^=0xEC^0x11)put(p,8);
+    const data=[];for(let i=0;i<bits.length;i+=8){let b=0;for(let j=0;j<8;j++)b=b<<1|bits[i+j];data.push(b)}
+    // ブロック分けと誤り訂正
+    const nb=NB[e][v],el=ECC[e][v],rc=Math.floor(raw(v)/8),ns=nb-rc%nb,sl=Math.floor(rc/nb),div=rsDiv(el),blocks=[];
+    for(let i=0,k=0;i<nb;i++){const d=data.slice(k,k+sl-el+(i<ns?0:1));k+=d.length;const ec=rsRem(d,div);if(i<ns)d.push(0);blocks.push(d.concat(ec))}
+    const cw=[];for(let i=0;i<blocks[0].length;i++)blocks.forEach((b,j)=>{if(i!==sl-el||j>=ns)cw.push(b[i])});
+    // 図形を置く
+    const size=v*4+17,M=[],F=[];
+    for(let y=0;y<size;y++){M.push(new Array(size).fill(false));F.push(new Array(size).fill(false))}
+    const set=(x,y,d)=>{M[y][x]=d;F[y][x]=true};
+    for(let i=0;i<size;i++){set(6,i,i%2===0);set(i,6,i%2===0)}
+    [[3,3],[size-4,3],[3,size-4]].forEach(([cx,cy])=>{for(let dy=-4;dy<=4;dy++)for(let dx=-4;dx<=4;dx++){
+      const d=Math.max(Math.abs(dx),Math.abs(dy)),x=cx+dx,y=cy+dy;if(x>=0&&x<size&&y>=0&&y<size)set(x,y,d!==2&&d!==4)}});
+    const ap=alignPos(v),na=ap.length;
+    for(let i=0;i<na;i++)for(let j=0;j<na;j++){if((i===0&&j===0)||(i===0&&j===na-1)||(i===na-1&&j===0))continue;
+      for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++)set(ap[i]+dx,ap[j]+dy,Math.max(Math.abs(dx),Math.abs(dy))!==1)}
+    const drawFmt=m=>{const d=FMT[e]<<3|m;let r=d;for(let i=0;i<10;i++)r=(r<<1)^((r>>>9)*0x537);const b=(d<<10|r)^0x5412;
+      for(let i=0;i<=5;i++)set(8,i,bit(b,i));set(8,7,bit(b,6));set(8,8,bit(b,7));set(7,8,bit(b,8));
+      for(let i=9;i<15;i++)set(14-i,8,bit(b,i));for(let i=0;i<8;i++)set(size-1-i,8,bit(b,i));
+      for(let i=8;i<15;i++)set(8,size-15+i,bit(b,i));set(8,size-8,true)};
+    drawFmt(0);
+    if(v>=7){let r=v;for(let i=0;i<12;i++)r=(r<<1)^((r>>>11)*0x1F25);const b=v<<12|r;
+      for(let i=0;i<18;i++){const a=size-11+i%3,c=Math.floor(i/3);set(a,c,bit(b,i));set(c,a,bit(b,i))}}
+    // データを置く（右下からジグザグ）
+    let k=0;
+    for(let right=size-1;right>=1;right-=2){if(right===6)right=5;
+      for(let vt=0;vt<size;vt++)for(let j=0;j<2;j++){const x=right-j,up=((right+1)&2)===0,y=up?size-1-vt:vt;
+        if(!F[y][x]&&k<cw.length*8){M[y][x]=bit(cw[k>>>3],7-(k&7));k++}}}
+    // マスク
+    const cond=[(x,y)=>(x+y)%2===0,(x,y)=>y%2===0,(x,y)=>x%3===0,(x,y)=>(x+y)%3===0,
+      (x,y)=>(Math.floor(x/3)+Math.floor(y/2))%2===0,(x,y)=>x*y%2+x*y%3===0,
+      (x,y)=>(x*y%2+x*y%3)%2===0,(x,y)=>((x+y)%2+x*y%3)%2===0];
+    const applyMask=m=>{for(let y=0;y<size;y++)for(let x=0;x<size;x++)if(!F[y][x]&&cond[m](x,y))M[y][x]=!M[y][x]};
+    let best=forceMask;
+    if(best==null){let min=Infinity;for(let m=0;m<8;m++){applyMask(m);drawFmt(m);const p=penalty(M,size);if(p<min){min=p;best=m}applyMask(m)}}
+    applyMask(best);drawFmt(best);
+    return{version:v,size,modules:M,mask:best};
+  }
+  function penalty(M,n){
+    let p=0,dark=0;const line=get=>{let run=1;const s=[];for(let i=0;i<n;i++)s.push(get(i));
+      for(let i=1;i<=n;i++){if(i<n&&s[i]===s[i-1])run++;else{if(run>=5)p+=run-2;run=1}}
+      const pat=[1,0,1,1,1,0,1];
+      for(let i=-4;i<n;i++){const at=j=>(j<0||j>=n)?0:(s[j]?1:0);
+        if(pat.every((c,t)=>at(i+4+t)===c)){const before=[0,1,2,3].every(t=>at(i+t)===0),after=[0,1,2,3].every(t=>at(i+11+t)===0);
+          if(before)p+=40;if(after)p+=40}}};
+    for(let y=0;y<n;y++)line(x=>M[y][x]);
+    for(let x=0;x<n;x++)line(y=>M[y][x]);
+    for(let y=0;y<n-1;y++)for(let x=0;x<n-1;x++){const c=M[y][x];if(c===M[y][x+1]&&c===M[y+1][x]&&c===M[y+1][x+1])p+=3}
+    for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(M[y][x])dark++;
+    p+=Math.floor(Math.abs(dark*100/(n*n)-50)/5)*10;
+    return p;
+  }
+  return{encode};
+})();
+/* ---------- ビンゴ ---------- */
+const BL='BINGO',BC=['#2563eb','#dc2626','#6b7280','#16a34a','#f59e0b'];
+const letter=n=>BL[Math.floor((n-1)/15)];
+// 大会コード＋カード番号から、どの端末でも同じシートを作る（決まった計算の乱数）
+function seedRng(str){let h=1779033703^str.length;for(let i=0;i<str.length;i++){h=Math.imul(h^str.charCodeAt(i),3432918353);h=h<<13|h>>>19}
+  let a=(()=>{h=Math.imul(h^(h>>>16),2246822507);h=Math.imul(h^(h>>>13),3266489909);return(h^=h>>>16)>>>0})();
+  return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function makeCard(code,no){const r=seedRng('benri-bingo:'+code+':'+no),cols=[];
+  for(let c=0;c<5;c++){const a=Array.from({length:15},(_,i)=>c*15+i+1);for(let i=0;i<5;i++){const j=i+Math.floor(r()*(15-i));[a[i],a[j]]=[a[j],a[i]]}cols.push(a.slice(0,5))}
+  const card=[];for(let y=0;y<5;y++)for(let x=0;x<5;x++)card.push(y===2&&x===2?0:cols[x][y]);return card}
+const LINES=(()=>{const L=[];for(let i=0;i<5;i++){L.push([0,1,2,3,4].map(j=>i*5+j));L.push([0,1,2,3,4].map(j=>j*5+i))}
+  L.push([0,6,12,18,24]);L.push([4,8,12,16,20]);return L})();
+function judge(open){let bingo=0,reach=0;const cells=new Set();LINES.forEach(l=>{const k=l.filter(i=>open(i)).length;if(k===5){bingo++;l.forEach(i=>cells.add(i))}else if(k===4)reach++});return{bingo,reach,cells}}
+const CH='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+const newCode=()=>Array.from({length:6},()=>CH[rint(CH.length)]).join('');
+const newNo=()=>String(100000+rint(900000));
+const validCode=c=>/^[A-Z0-9]{4,10}$/.test(c);
+const bgURL=()=>location.origin+location.pathname+'?bingo='+BG.code;
+function cardHTML(card,isOn,lineCells,btn){
+  let h=BL.split('').map((l,i)=>`<div class="hd" style="background:${BC[i]}">${l}</div>`).join('');
+  card.forEach((n,i)=>{const cls=[n===0?'free':isOn(i)?'on':'',lineCells&&lineCells.has(i)?'line':''].filter(Boolean).join(' ');
+    h+=`<button type="button" class="${cls}" data-i="${i}"${btn?'':' tabindex="-1"'}>${n===0?'FREE':n}</button>`});return h}
+
+/* 参加者の画面 */
+const PK='benri-kuji-bingo';
+function playerMode(code){
+  document.body.classList.add('player');$('bg-player').hidden=false;
+  document.querySelector('h1').textContent='ビンゴカード';document.title='ビンゴカード | べんりツール箱';
+  let all={};try{all=JSON.parse(localStorage.getItem(PK))||{}}catch(e){}
+  if(!all[code]||!/^\d{6}$/.test(all[code].no))all[code]={no:newNo(),open:[]};
+  const me=all[code],save=()=>{try{localStorage.setItem(PK,JSON.stringify(all))}catch(e){}};save();
+  const card=makeCard(code,me.no),open=new Set(me.open);
+  $('bp-no').textContent=me.no;$('bp-code').textContent='大会コード '+code;
+  let prevB=0;
+  const draw=()=>{const j=judge(i=>card[i]===0||open.has(i));$('bp-card').innerHTML=cardHTML(card,i=>open.has(i),j.cells,true);
+    const st=$('bp-stat');st.className='bstat'+(j.bingo?' bingo':j.reach?' reach':'');
+    st.textContent=j.bingo?`🎉 ビンゴ！（${j.bingo}列）`+(j.reach?`・リーチ${j.reach}`:''):j.reach?`リーチ！（${j.reach}列）`:'';
+    if(j.bingo>prevB){void st.offsetWidth}prevB=j.bingo;
+    $('bp-card').querySelectorAll('button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(card[i]===0)return;open.has(i)?open.delete(i):open.add(i);me.open=[...open];save();draw()})};
+  draw();
+  const c=$('bp-clear');let t=0;c.onclick=()=>{if(!c.dataset.w){c.dataset.w=1;c.textContent='もう一度押すと全部もどします';clearTimeout(t);t=setTimeout(()=>{delete c.dataset.w;c.textContent='開けたマスを全部もどす'},3000);return}
+    delete c.dataset.w;c.textContent='開けたマスを全部もどす';open.clear();me.open=[];save();draw()};
+}
+
+/* 幹事の画面 */
+function parsePool(v){const set=new Set();let bad=0;
+  v.replace(/[０-９]/g,d=>String.fromCharCode(d.charCodeAt(0)-0xFEE0)).split(/[^\d\-〜~ー－]+/).filter(Boolean).forEach(t=>{
+    const m=t.match(/^(\d+)[\-〜~ー－](\d+)$/);
+    if(m){let a=+m[1],b=+m[2];if(a>b)[a,b]=[b,a];for(let n=a;n<=b;n++)n>=1&&n<=75?set.add(n):bad++}
+    else if(/^\d+$/.test(t)){const n=+t;n>=1&&n<=75?set.add(n):bad++}});
+  return{set,bad}}
+const poolNow=()=>BG.cus?parsePool(BG.pool).set:new Set(Array.from({length:75},(_,i)=>i+1));
+function bgShare(){if(!BG.code)return'';return`【ビンゴ大会】大会コード ${BG.code}\n参加はこちら：${bgURL()}`+(BG.drawn.length?`\n出た番号（${BG.drawn.length}個）：${BG.drawn.join('、')}`:'')}
+function bgRender(){
+  const has=!!BG.code;$('bg-none').hidden=has;$('bg-have').hidden=!has;
+  if(has){$('bg-code').textContent=BG.code;$('bg-url').value=bgURL()}
+  const pool=poolNow(),left=[...pool].filter(n=>!BG.drawn.includes(n)).length,last=BG.drawn[BG.drawn.length-1];
+  const big=$('bg-big');if(!big.dataset.rolling)big.innerHTML=last?`<small>${letter(last)}</small>${last}`:'―';
+  $('bg-sub').firstChild.textContent=`出た番号 ${BG.drawn.length}個・のこり ${left}個 `;
+  $('bg-draw').disabled=!left||!!big.dataset.rolling;$('bg-draw').textContent=left?'🎱 番号を引く':'番号は全部出ました';
+  let h='';for(let r=0;r<5;r++){h+=`<b style="background:${BC[r]}">${BL[r]}</b>`;
+    for(let n=r*15+1;n<=r*15+15;n++)h+=`<span class="${n===last?'on last':BG.drawn.includes(n)?'on':''}">${n}</span>`}
+  $('bg-board').innerHTML=h;
+  $('bg-order').textContent=BG.drawn.length?'出た順：'+BG.drawn.join('、'):'';
+  $('bg-cus').checked=BG.cus;$('bg-pool').hidden=!BG.cus;if($('bg-pool').value!==BG.pool)$('bg-pool').value=BG.pool;
+}
+function twice(btn,label,ask,fn){let t=0;btn.onclick=()=>{if(!btn.dataset.w){btn.dataset.w=1;btn.textContent=ask;clearTimeout(t);t=setTimeout(()=>{delete btn.dataset.w;btn.textContent=label},3000);return}
+  clearTimeout(t);delete btn.dataset.w;btn.textContent=label;fn()}}
+function bgInit(){
+  const q=new URLSearchParams(location.search).get('bingo');
+  if(q!=null){const c=q.trim().toUpperCase();if(validCode(c)){playerMode(c);return}setTimeout(()=>err('このURLの大会コードが読めませんでした。幹事にもう一度URLをもらってください。'),0)}
+  const m1=t=>{$('bg-msg1').textContent=t;if(t)setTimeout(()=>{if($('bg-msg1').textContent===t)$('bg-msg1').textContent=''},2500)};
+  $('bg-make').onclick=()=>{BG.code=newCode();BG.drawn=[];memSave();$('bg-qr').hidden=true;bgRender()};
+  twice($('bg-new'),'新しい大会を作る','もう一度押すと作りなおします',()=>{BG.code=newCode();BG.drawn=[];memSave();$('bg-qr').hidden=true;$('bg-chkres').innerHTML='';bgRender();m1('新しい大会を作りました')});
+  $('bg-copy').onclick=async()=>{try{await navigator.clipboard.writeText(bgURL());m1('URLをコピーしました')}catch(e){$('bg-url').select();m1('コピーできませんでした。URLを長押ししてコピーしてください')}};
+  $('bg-line').onclick=()=>window.open('https://line.me/R/share?text='+encodeURIComponent('ビンゴ大会のシートです。開くと自分のシートが出ます\n'+bgURL()),'_blank','noopener');
+  $('bg-qrb').onclick=()=>{const c=$('bg-qr');if(!c.hidden){c.hidden=true;return}
+    const qr=QR.encode([...new TextEncoder().encode(bgURL())],1);if(!qr){m1('QRコードを作れませんでした');return}
+    const Q=4,sc=Math.max(2,Math.floor(240/(qr.size+Q*2))),w=(qr.size+Q*2)*sc;c.width=c.height=w;const g=c.getContext('2d');
+    g.fillStyle='#fff';g.fillRect(0,0,w,w);g.fillStyle='#000';for(let y=0;y<qr.size;y++)for(let x=0;x<qr.size;x++)if(qr.modules[y][x])g.fillRect((x+Q)*sc,(y+Q)*sc,sc,sc);c.hidden=false};
+  $('bg-draw').onclick=()=>{const big=$('bg-big');if(big.dataset.rolling)return;
+    const left=[...poolNow()].filter(n=>!BG.drawn.includes(n));if(!left.length){bgRender();return}
+    const n=left[rint(left.length)];BG.drawn.push(n);memSave();
+    if(fx()!=='doki'){bgRender();big.classList.remove('pop');void big.offsetWidth;big.classList.add('pop');return}
+    big.dataset.rolling=1;bgRender();big.classList.remove('pop');
+    const t=setInterval(()=>{const r=left[rint(left.length)];big.innerHTML=`<small>${letter(r)}</small>${r}`},70);timers.push(t);
+    later(()=>{clearInterval(t);delete big.dataset.rolling;bgRender();void big.offsetWidth;big.classList.add('pop')},1300)};
+  $('bg-undo').onclick=()=>{if($('bg-big').dataset.rolling)return;if(BG.drawn.pop()!=null){memSave();bgRender()}};
+  twice($('bg-reset'),'最初から','もう一度押すと全部消します',()=>{stop();delete $('bg-big').dataset.rolling;BG.drawn=[];memSave();bgRender()});
+  $('bg-cus').onchange=()=>{BG.cus=$('bg-cus').checked;memSave();bgRender()};
+  $('bg-pool').oninput=()=>{BG.pool=$('bg-pool').value;memSave();bgRender();const b=parsePool(BG.pool);err(b.bad?'1〜75以外の番号は使いません。':'')};
+  $('bg-chkb').onclick=()=>{const v=$('bg-chk').value.replace(/[０-９]/g,d=>String.fromCharCode(d.charCodeAt(0)-0xFEE0)).trim(),o=$('bg-chkres');
+    if(!BG.code){o.innerHTML='<p class="msg">先に①で大会を作ってください。</p>';return}
+    if(!/^\d{6}$/.test(v)){o.innerHTML='<p class="msg">カード番号は6桁の数字で入れてください。</p>';return}
+    const card=makeCard(BG.code,v),d=new Set(BG.drawn),on=i=>card[i]===0||d.has(card[i]),j=judge(on);
+    o.innerHTML=`<p class="bstat ${j.bingo?'bingo':j.reach?'reach':''}">${j.bingo?`🎉 本当にビンゴです！（${j.bingo}列）`:j.reach?`まだビンゴではありません（リーチ${j.reach}列）`:'まだビンゴではありません'}</p>`+
+      `<div class="bcard small">${cardHTML(card,i=>card[i]!==0&&d.has(card[i]),j.cells,false)}</div><p class="sub">カード番号 ${v}・ピンク＝出た番号・枠＝そろった列</p>`};
+  $('bg-chk').addEventListener('keydown',e=>{if(e.key==='Enter')$('bg-chkb').click()});
+  $('bg-print').onclick=()=>{if(!BG.code){$('bg-pmsg').textContent='先に①で大会を作ってください。';return}
+    const n=+$('bg-pn').value,nos=new Set();while(nos.size<n)nos.add(newNo());
+    let pa=$('printArea');if(!pa){pa=document.createElement('div');pa.id='printArea';document.body.append(pa)}
+    const arr=[...nos];let h='';
+    for(let p=0;p<arr.length;p+=4){h+='<div class="pp">';arr.slice(p,p+4).forEach(no=>{const c=makeCard(BG.code,no);
+      h+='<div class="pc"><table><tr>'+BL.split('').map((l,i)=>`<th style="background:${BC[i]}">${l}</th>`).join('')+'</tr>';
+      for(let y=0;y<5;y++){h+='<tr>';for(let x=0;x<5;x++){const v=c[y*5+x];h+=v?`<td>${v}</td>`:'<td class="f">FREE</td>'}h+='</tr>'}
+      h+=`</table><p>大会コード ${BG.code}　カード番号 <b>${no}</b></p></div>`});h+='</div>'}
+    pa.innerHTML=h;$('bg-pmsg').textContent=`カード番号：${arr.join('、')}`;window.print()};
+  bgRender();
+}
+
+upd();seatPreview();bgInit();
+window.btShare=()=>document.body.classList.contains('player')?'':kind()==='bingo'?bgShare():lastText;
 </script>
 <script src="../common.js"></script>
 </body>
