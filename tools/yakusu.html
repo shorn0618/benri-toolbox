@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>最大公約数・最小公倍数・素因数分解の計算｜約数の一覧、分数の約分・通分も途中の式つき | べんりツール箱</title>
-<meta name="description" content="いくつかの数の最大公約数（GCD）と最小公倍数（LCM）を、すだれ算（連除法）とユークリッドの互除法の途中の式つきで計算する無料ツール。素因数分解、約数の一覧と個数・総和、素数の判定、分数の約分・通分と大小のくらべも可能。算数・数学の宿題の答え合わせや中学受験・SPIの勉強に。入力はブラウザ内だけで処理します。">
+<title>最大公約数・最小公倍数・素因数分解の計算｜約数の一覧、約分・通分、不定方程式の整数解（数A）も途中の式つき | べんりツール箱</title>
+<meta name="description" content="いくつかの数の最大公約数（GCD）と最小公倍数（LCM）を、すだれ算（連除法）とユークリッドの互除法の途中の式つきで計算する無料ツール。素因数分解、約数の一覧と個数・総和、素数の判定、分数の約分・通分、数Aの1次不定方程式 ax+by=c の整数解も可能。「7で割ると2余り、5で割ると3余る数」もOK。算数・数学の宿題の答え合わせや中学受験・SPIの勉強に。入力はブラウザ内だけで処理します。">
 <link rel="stylesheet" href="../style.css">
 <style>
 .lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 3px}
-.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:6px 0 12px}
+.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0 12px}
 .tabs button{background:var(--card);color:var(--text);border:1px solid var(--line);font-weight:700;padding:8px 4px;font-size:.86rem;line-height:1.35;min-height:52px}
 .tabs button small{font-weight:500;font-size:.72rem;color:var(--sub)}
 .tabs button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
@@ -55,18 +55,34 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 .frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.1;margin:0 2px}
 .frac b{font-weight:inherit}
 .frac i{font-style:normal;border-top:2px solid currentColor;padding-top:1px}
+.k4{display:flex;gap:6px;margin-bottom:10px}
+.opts .k4 label{flex:1;position:relative;display:block;text-align:center;border:1px solid var(--line);border-radius:10px;padding:8px 2px;font-size:.88rem;font-weight:700;color:var(--sub);cursor:pointer;line-height:1.35}
+.k4 small{display:block;font-weight:400;font-size:.72rem}
+.k4 input{position:absolute;left:0;opacity:0;width:1px;height:1px}
+.opts .k4 label:has(input:checked){background:#eef2ff;border-color:var(--accent);color:var(--accent)}
+.k4 label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+#e4{width:100%;font-size:1.15rem;font-weight:700}
+.am{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 6px}
+.am input{width:4.6em;font-weight:700;text-align:right}
+.ex4{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ex4 button{padding:6px 11px;font-size:.85rem;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.fx .m{font-variant-numeric:tabular-nums;font-weight:600;overflow-wrap:anywhere}
+.fx p{margin:.4em 0}
+.fx i{font-style:italic;font-family:Georgia,serif}
+.g4{display:block;width:100%;max-width:340px;margin:6px auto}
 </style>
 </head>
 <body>
 <header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
 <main>
 <div class="h1row"><h1>最大公約数・最小公倍数・素因数分解</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
-<p class="lead">いくつかの数の最大公約数・最小公倍数を、すだれ算と互除法の途中の式つきで出します。素因数分解・約数の一覧、分数の約分・通分もできます。入力内容は送信されません。</p>
+<p class="lead">いくつかの数の最大公約数・最小公倍数を、すだれ算と互除法の途中の式つきで出します。素因数分解・約数の一覧、分数の約分・通分、数Aの不定方程式（ax＋by＝c の整数の解）もできます！</p>
 
 <div class="tabs" role="tablist">
   <button type="button" id="t-1" data-t="1" class="on">公約数・公倍数<br><small>GCD・LCM</small></button>
   <button type="button" id="t-2" data-t="2">素因数分解<br><small>約数の一覧</small></button>
   <button type="button" id="t-3" data-t="3">分数<br><small>約分・通分</small></button>
+  <button type="button" id="t-4" data-t="4">不定方程式（数A）<br><small>ax＋by＝c の整数の解</small></button>
 </div>
 
 <p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
@@ -106,6 +122,15 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
       </div>
       <div class="row2"><button type="button" class="ghost" id="more3">＋ 分数をふやす</button></div></div>
   </div>
+  <div class="pane" data-p="4" hidden>
+    <div class="k4" role="radiogroup" aria-label="問題の形"><label><input type="radio" name="k4" id="k4a" value="e" checked>式から<small>37x＋11y＝1</small></label><label><input type="radio" name="k4" id="k4b" value="r">あまりから<small>〇で割ると△余る数</small></label></div>
+    <div id="p4a"><div class="lbl"><label for="e4">方程式 <span style="font-weight:400">（x と y の1次式）</span></label> <button type="button" class="i" data-tip="「37x+11y=1」「5x-7y=3」「3x=5y+1」のように、x と y を使った式を入れます。係数は整数で、8けたまでです。" aria-label="説明">i</button></div>
+      <input id="e4" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40" placeholder="例: 37x+11y=1"></div>
+    <div id="p4b" hidden><div class="lbl">この条件の自然数 N <button type="button" class="i" data-tip="「7で割ると2余り、5で割ると3余る自然数」のような問題です。1行目に7と2、2行目に5と3を入れます。余りは、割る数より小さい数にします。" aria-label="説明">i</button></div>
+      <div class="am"><input id="m1" type="number" inputmode="numeric" min="1" step="1" aria-label="1つ目の割る数">で割ると<input id="r1" type="number" inputmode="numeric" min="0" step="1" aria-label="1つ目の余り">余る</div>
+      <div class="am"><input id="m2" type="number" inputmode="numeric" min="1" step="1" aria-label="2つ目の割る数">で割ると<input id="r2" type="number" inputmode="numeric" min="0" step="1" aria-label="2つ目の余り">余る</div></div>
+    <div class="ex4" id="ex4"></div>
+  </div>
 </div>
 
 <div class="res" id="res"><div class="lb"><span id="r-lb">最大公約数・最小公倍数</span> <button type="button" class="i" id="r-i" data-tip="計算の答えです。" aria-label="説明">i</button></div>
@@ -138,13 +163,14 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 <p>このツールは、いくつかの整数の<mark class="t">最大公約数</mark>と<mark class="t">最小公倍数</mark>を計算します。「公約数・公倍数」のタブに数を2つ以上入れると、答えといっしょに<b>すだれ算</b>（連除法）と<b>ユークリッドの互除法</b>の途中の式が出ます。数は<b>＋ 数をふやす</b>で10個まで入れられるので、3つ以上の数の最大公約数・最小公倍数もまとめて出せます。算数・数学の宿題の答え合わせや、中学受験・SPIの勉強に使えます。</p>
 <p>最大公約数は、どの数もわり切れる数（<mark class="t">公約数</mark>）のうちいちばん大きい数で、最小公倍数は、どの数の倍数にもなっている数（<mark class="t">公倍数</mark>）のうちいちばん小さい数です。たとえば12と18なら、公約数は1・2・3・6で最大公約数は<b>6</b>、最小公倍数は<b>36</b>です。<mark class="k">数が2つのときは「最大公約数×最小公倍数＝2つの数をかけた数」</mark>になるので、答えのたしかめに使えます（6×36＝216＝12×18）。</p>
 <p>「素因数分解」のタブでは、1つの数を<mark class="t">素数</mark>（1とその数自身でしかわり切れない数）のかけ算に分けます。360なら<b>2³×3²×5</b>です。約数の一覧と個数・総和、素数かどうか、平方数かどうかもわかります。<mark class="k">約数の個数は、指数にそれぞれ1を足してかけると出せます</mark>（360なら4×3×2＝24個）。1兆までの数をしらべられます。</p>
+<p>「不定方程式（数A）」のタブでは、<b>37x＋11y＝1</b> のような<mark class="t">1次不定方程式</mark>の整数の解を、<b>互除法→式を逆にたどる→1組の解→すべての解</b>の順に、テストに書く形で出します。<mark class="k">ax＋by＝c に整数の解があるのは、c が a と b の最大公約数でわり切れるときだけ</mark>です。1組の解 (x₀, y₀) が見つかったら、もとの式から引いて a(x−x₀)＝−b(y−y₀) の形にし、a と b が<mark class="t">互いに素</mark>であることを使います。解は<b>k</b>を使って書くので、教科書や友だちの答えと見た目がちがっても、k をずらして同じになれば正解です。小さい係数なら、x に 1、2、3…を入れて1組の解をさがすほうが早いこともあります。</p>
 <p>「分数」のタブでは、分子と分母を最大公約数でわる<mark class="t">約分</mark>と、分母を最小公倍数にそろえる<mark class="t">通分</mark>ができます。仮分数は帯分数と小数にもなおし、通分した分数は大きい順にならべます。比をかんたんにしたいときは「比・縮尺・リサイズの計算」も便利です。入力した内容はこのページの中だけで計算され、外に送られることはありません。</p>
 </section>
 <div id="related"></div>
 </main>
 <dialog id="howto" class="help">
   <h2>かんたん使い方</h2>
-  <ol><li>上のタブで「公約数・公倍数」「素因数分解」「分数」を選びます。</li><li>しらべたい数（分数なら分子と分母）を入れます。</li><li>答えと途中の式、約数や公倍数の一覧がすぐに出ます。</li></ol>
+  <ol><li>上のタブで「公約数・公倍数」「素因数分解」「分数」「不定方程式」を選びます。</li><li>しらべたい数（分数なら分子と分母）を入れます。</li><li>答えと途中の式、約数や公倍数の一覧がすぐに出ます。</li></ol>
   <div class="tips">💡 数が3つ以上でも、＋ 数をふやす で10個までまとめて計算できます。</div>
   <button class="close">閉じる</button>
 </dialog>
@@ -295,7 +321,71 @@ function calc3(){$('r-lb').textContent='約分・通分';$('h-lt').textContent='
   ['s-g','s-l','s-gc','s-gl','s-pr','s-dc','s-ds','s-sq'].forEach(i=>$(i).textContent='—');
   if(!big){$('r-big').textContent='—';$('r-sub').innerHTML='約分したい分数か、通分したい分数を2つ以上入れると、ここに答えが出ます。';$('fx').hidden=true;return}
   $('r-big').innerHTML=big;$('r-sub').innerHTML=sub;$('fx').innerHTML=fx;$('fx').hidden=!fx}
-function calc(){$('st1').hidden=tab!=='1';$('st2').hidden=tab!=='2';$('h-t').hidden=$('tw').hidden=false;
+// ---- 1次不定方程式。係数は BigInt
+const ab=x=>x<0n?-x:x,S4=x=>String(x).replace('-','−'),par=x=>x<0n?`(${S4(x)})`:S4(x),fd=(a,b)=>{const q=a/b;return a%b!==0n&&(a<0n)!==(b<0n)?q-1n:q},cd=(a,b)=>-fd(-a,b),md=(a,b)=>((a%b)+b)%b;
+let SH4='';
+// 「37x+11y=1」「3x=5y+1」→ {a,b,c}（ax+by=c）
+function rd4(s){s=s.normalize('NFKC').replace(/[−ー–]/g,'-').replace(/\s|[*×・]/g,'').toLowerCase();const p=s.split('=');if(p.length!==2||!p[0]||!p[1])return null;let a=0n,b=0n,c=0n;
+  for(const i of[0,1]){if(!/^(?:[-+]?(?:\d{1,8}[xy]?|[xy]))(?:[-+](?:\d{1,8}[xy]?|[xy]))*$/.test(p[i]))return null;for(const m of p[i].matchAll(/([-+]?)(\d*)([xy]?)/g)){if(!m[0])continue;let v=BigInt(m[2]||'1');if(m[1]==='-')v=-v;if(i)v=-v;if(m[3]==='x')a+=v;else if(m[3]==='y')b+=v;else c-=v}}return{a,b,c}}
+const X4='<i>x</i>',Y4='<i>y</i>',K4='<i>k</i>';
+const tm=(c,v,first)=>c===0n?'':(c<0n?(first?'−':' − '):first?'':' ＋ ')+(ab(c)===1n?'':S4(ab(c)))+v;
+const eq4=(a,b,c)=>`${tm(a,X4,true)}${tm(b,Y4,a===0n)} ＝ ${S4(c)}`;
+const lin=(m,n)=>m===0n?S4(n):tm(m,K4,true)+(n?(n<0n?' − ':' ＋ ')+S4(ab(n)):''); // mk+n
+const sh=(v,n)=>n===0n?v:`(${v} ${n>0n?'−':'＋'} ${S4(ab(n))})`; // (x−x0)
+// 1 ＝ s×p ＋ t×q（正の項を先に）
+const two=(s,p,t,q)=>{const o=[[s,p],[t,q]].filter(z=>z[0]!==0n).sort((u,v)=>(u[0]<0n)-(v[0]<0n));return o.map((z,i)=>(z[0]<0n?(i?' − ':'−'):i?' ＋ ':'')+z[1]+'×'+S4(ab(z[0]))).join('')};
+// A、B が互いに素な正の数のとき AX＋BY＝1 の1組と、互除法・逆にたどる式
+function eu(A,B){const sw=A<B;let[p,q]=sw?[B,A]:[A,B];const R=[p,q],Q=[],L=[],M=[];while(R[R.length-1]>1n){const i=R.length-1,k=R[i-1]/R[i],r=R[i-1]%R[i];Q.push(k);R.push(r);L.push(`${R[i-1]} ＝ ${R[i]}×${k} ＋ ${r}　→　${r} ＝ ${R[i-1]} − ${R[i]}×${k}`)}
+  // R[n]＝1。1 ＝ s·R[i-1] ＋ t·R[i]
+  let i=R.length-2,s=1n,t=-Q[Q.length-1];if(i<1){return{X:sw?1n:0n,Y:sw?0n:1n,L,M}} // どちらかが1
+  M.push(`1 ＝ ${two(s,R[i-1],t,R[i])}`);while(i>1){const k=Q[i-2],r=`(${R[i-2]} − ${R[i-1]}×${k})`,o=`${s<0n?'−':''}${R[i-1]}×${ab(s)}`;M.push(`　＝ ${t<0n?`${o} − ${r}×${-t}`:`${r}×${t} ${s<0n?'−':'＋'} ${R[i-1]}×${ab(s)}`}`);[s,t]=[t,s-t*k];i--;M.push(`　＝ ${two(s,R[i-1],t,R[i])}`)}
+  return{X:sw?t:s,Y:sw?s:t,L,M}}
+// ax+by=c を解く。{no:理由} か {x0,y0,m,n,fx}（x＝mk＋x0、y＝nk＋y0）
+function solve4(a0,b0,c0){let fx='',a=a0,b=b0,c=c0;const H=t=>`<div class="h">${t}</div>`,P=t=>`<p>${t}</p>`,E=t=>`<div class="m">${t}</div>`;
+  if(!a||!b){const v=a?a:b,n=a?X4:Y4,o=a?Y4:X4;if(!v)return{no:c?'x も y も消えて、成り立たない式になりました。':'x も y も消えました。どんな整数でも成り立ちます。'};if(c%v)return{no:`${n} ＝ ${S4(c)} ÷ ${S4(v)} が整数にならないので、整数の解はありません。`};const q=c/v;return{x0:a?q:0n,y0:a?0n:q,m:a?0n:1n,n:a?1n:0n,a,b,c,fx:H('考え方')+P(`${eq4(a,b,c)} より、${n} ＝ ${S4(q)} です。${o} はどんな整数でもよいので、${o} ＝ ${K4} とおきます。`)}}
+  const g=bgcd(ab(a),ab(b));if(c%g)return{no:`${S4(ab(a))} と ${S4(ab(b))} の最大公約数は ${g} なので、左辺はいつも ${g} の倍数です。でも右辺の ${S4(c)} は ${g} の倍数ではないので、<b>整数の解はありません</b>。`};
+  if(g>1n){a/=g;b/=g;c/=g;fx+=H('両辺を最大公約数でわる')+P(`${S4(ab(a0))} と ${S4(ab(b0))} の最大公約数は ${g} です。両辺を ${g} でわると`)+E(eq4(a,b,c)+' …①')}else fx+=E(eq4(a,b,c)+' …①');
+  let x,y;
+  if(ab(b)===1n||ab(a)===1n){const by=ab(b)===1n;if(by){x=0n;y=c/b}else{x=c/a;y=0n}const m=by?1n:-b*a,n=by?-a*b:1n;
+    fx+=H('係数が1の文字について解く')+P(`${by?Y4:X4} の係数が ${S4(by?b:a)} なので、${by?X4:Y4} がどんな整数でも ${by?Y4:X4} は整数になります。${by?X4:Y4} ＝ ${K4} とおくと`)+E(`${X4} ＝ ${lin(m,x)}、 ${Y4} ＝ ${lin(n,y)}（${K4} は整数）`);return{x0:x,y0:y,m,n,a,b,c,fx}}
+  const A=ab(a),B=ab(b),e=eu(A,B);x=a<0n?-e.X:e.X;y=b<0n?-e.Y:e.Y;
+  fx+=H('1. 互除法で、余りが1になるまでわる')+e.L.map(E).join('')+H('2. 式を逆にたどって、1 を作る')+e.M.map(E).join('');
+  fx+=P(`だから、${eq4(a,b,1n)} の1組の解は ${X4} ＝ ${S4(x)}、${Y4} ＝ ${S4(y)} です。`)+E(`${S4(a)}×${par(x)} ${b<0n?'−':'＋'} ${B}×${par(y)} ＝ 1`);
+  if(c!==1n){x*=c;y*=c;fx+=P(`両辺を ${S4(c)} 倍すると`)+E(`${S4(a)}×${par(x)} ${b<0n?'−':'＋'} ${B}×${par(y)} ＝ ${S4(c)} …②`)}else fx=fx.replace(/( ＝ 1)<\/div>$/,'$1 …②</div>');
+  // 見やすいように、x が0以上でいちばん小さい組へずらす
+  const u=md(x,B),k=(u-x)/b,v=y-k*a;if(u!==x){fx+=P(`このまま使ってもよいですが、${X4} を ${B} の倍数だけずらすと、小さい数の解になります。`)+E(`${X4} ＝ ${S4(u)}、${Y4} ＝ ${S4(v)} （${S4(a)}×${par(u)} ${b<0n?'−':'＋'} ${B}×${par(v)} ＝ ${S4(c)} …②′）`);x=u;y=v}
+  const m=B,n=b>0n?-a:a;
+  fx+=H('3. ①からひいて、すべての解を出す')+E(`${S4(a)}${sh(X4,x)} ${b<0n?'−':'＋'} ${B===1n?'':B}${sh(Y4,y)} ＝ 0`)+E(`${S4(a)}${sh(X4,x)} ＝ ${b<0n?'':'−'}${B}${sh(Y4,y)}`)+P(`${A} と ${B} は互いに素なので、${sh(X4,x)} は ${B} の倍数です。${sh(X4,x).replace(/[()]/g,'')} ＝ ${B}${K4} とおくと、${sh(Y4,y).replace(/[()]/g,'')} ＝ ${lin(n,0n)} です。`)+E(`${X4} ＝ ${lin(m,x)}、 ${Y4} ＝ ${lin(n,y)}（${K4} は整数）`);
+  return{x0:x,y0:y,m,n,a,b,c,fx}}
+// 係数が小さいときだけ、格子点と直線の図（1目もり＝1）
+function fig4(s,lo){if(s.m===0n||s.n===0n||s.m>9n||ab(s.n)>9n)return'';const pt=[0n,1n,2n].map(i=>[Number(s.m*(lo+i)+s.x0),Number(s.n*(lo+i)+s.y0)]),xs=pt.map(p=>p[0]),ys=pt.map(p=>p[1]),x1=Math.min(...xs,0)-1,x2=Math.max(...xs,0)+1,y1=Math.min(...ys,0)-1,y2=Math.max(...ys,0)+1;if(x2-x1>28||y2-y1>28)return'';
+  const u=300/Math.max(x2-x1,y2-y1,8),W=(x2-x1)*u+24,Ht=(y2-y1)*u+24,X=v=>12+(v-x1)*u,Y=v=>12+(y2-v)*u,sl=Number(s.n)/Number(s.m),f=v=>pt[0][1]+sl*(v-pt[0][0]);let xa=x1,xb=x2;const inv=w=>pt[0][0]+(w-pt[0][1])/sl,l=[inv(y1),inv(y2)].sort((p,q)=>p-q);xa=Math.max(xa,l[0]);xb=Math.min(xb,l[1]);let gr='';for(let v=x1;v<=x2;v++)gr+=`<path d="M${X(v)} ${Y(y1)}V${Y(y2)}" stroke="${v===0?'#334155':v%5?'#e5e7eb':'#cbd5e1'}" stroke-width="${v===0?1.6:1}"/>`;for(let v=y1;v<=y2;v++)gr+=`<path d="M${X(x1)} ${Y(v)}H${X(x2)}" stroke="${v===0?'#334155':v%5?'#e5e7eb':'#cbd5e1'}" stroke-width="${v===0?1.6:1}"/>`;
+  return`<div class="h">図で見る（赤い点が整数の解）</div><svg class="g4" viewBox="0 0 ${W} ${Ht}" role="img" aria-label="直線と整数の解の点">${gr}<path d="M${X(xa)} ${Y(f(xa))}L${X(xb)} ${Y(f(xb))}" stroke="#2563eb" stroke-width="2.5"/>${pt.map(p=>{const r=X(p[0])>W-70;return`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="5" fill="#dc2626" stroke="#fff" stroke-width="1.5"/><text x="${X(p[0])+(r?-8:8)}" y="${Math.max(12,Y(p[1])-7)}" text-anchor="${r?'end':'start'}" font-size="12" font-weight="700" fill="#b91c1c" style="paint-order:stroke;stroke:#fff;stroke-width:3px">(${String(p[0]).replace('-','−')}, ${String(p[1]).replace('-','−')})</text>`}).join('')}</svg>`}
+const EX4=['37x+11y=1','5x-7y=3','3x+5y=100','12x+18y=30','6x+9y=5'],EX5=[[7,2,5,3],[11,4,13,7],[12,5,18,11]];
+function calc4(){const am=$('k4b').checked;$('p4a').hidden=am;$('p4b').hidden=!am;$('ex4').innerHTML=(am?EX5.map((x,i)=>`<button type="button" data-x="${i}">${x[0]}で割ると${x[1]}、${x[2]}で割ると${x[3]}</button>`):EX4.map((x,i)=>`<button type="button" data-x="${i}">${x.replace(/-/g,'−').replace(/\+/g,'＋').replace('=','＝')}</button>`)).join('');
+  const lb=am?'条件に合う自然数':'すべての整数の解';$('h-lt').textContent=am?'条件に合う自然数（小さい順）':'x も y も自然数の解';$('h-tt').textContent=am?'N ÷ 割る数 のたしかめ':'解の表（k に数を入れたとき）';$('h-li').dataset.tip=am?'条件に合う自然数を、小さい順に10こならべています。':'x も y も1以上の解だけをならべたものです。「自然数の組をすべて求めよ」という問題の答えになります。';$('h-ti').dataset.tip=am?'見つけた数を2つの割る数でわって、余りが合っているかをたしかめる表です。':'k に −3 から 3 までを入れたときの x と y です。どれも、もとの式に合います。';
+  $('msg').textContent='';const bad=t=>{clear(lb,t[0]==='!'?'':t);if(t[0]==='!')$('msg').textContent=t.slice(1)},tb=h=>$('tw').querySelector('table').innerHTML=h;
+  if(!am){const s=$('e4').value;if(!s.trim())return bad('式を入れると、ここに整数の解が出ます。');const q=rd4(s);if(!q)return bad('!「37x+11y=1」のように、x と y の1次式を＝でつないで入れてください（係数は8けたまでの整数）。');
+    const r=solve4(q.a,q.b,q.c);if(r.no){clear(lb);$('r-big').textContent=/どんな整数/.test(r.no)?'すべての整数の組':'整数の解なし';$('r-sub').innerHTML=r.no;$('list').innerHTML='<small>ありません。</small>';SH4=`${s.trim()} の整数の解：${$('r-big').textContent}`;return}
+    const{x0,y0,m,n}=r;$('r-lb').textContent=lb;$('r-big').innerHTML=`<span style="display:inline-block">${X4} ＝ ${lin(m,x0)}、</span> <span style="display:inline-block">${Y4} ＝ ${lin(n,y0)}</span>`;$('r-sub').innerHTML=`（${K4} は整数）　たとえば ${K4} ＝ 0 のとき、${X4} ＝ ${S4(x0)}、${Y4} ＝ ${S4(y0)} です。<br>${K4} のとり方で見た目が変わるので、ちがう形でも同じ答えのことがあります。`;
+    SH4=`${s.trim()} の整数の解\n${$('r-big').textContent.replace(/\s+/g,' ')}（k は整数）`;
+    // x≧1 かつ y≧1 になる k の範囲
+    let lo=null,hi=null,no=false;for(const[c,d]of[[m,x0],[n,y0]]){if(c>0n){const k=cd(1n-d,c);if(lo===null||k>lo)lo=k}else if(c<0n){const k=fd(1n-d,c);if(hi===null||k<hi)hi=k}else if(d<1n)no=true}
+    const fin=lo!==null&&hi!==null,cnt=no?0n:fin?(hi>=lo?hi-lo+1n:0n):-1n,at=k=>[m*k+x0,n*k+y0];let li='';
+    if(cnt===0n)li='<small>自然数の解はありません。</small>';else{const st=lo!==null?lo:hi,d=lo!==null?1n:-1n,mx=cnt<0n||cnt>40n?(cnt<0n?10n:40n):cnt;for(let i=0n;i<mx;i++){const[x,y]=at(st+d*i);li+=`<span>(${x}, ${y})</span>`}li+=`<small>${cnt<0n?'…… 無数にあります':cnt>mx?`ほか ${cnt-mx}組（全部で ${cnt}組）`:`全部で ${cnt}組`}</small>`}
+    $('fx').innerHTML=r.fx+fig4(r,cnt>=3n||cnt<0n&&lo!==null?lo:-1n);$('fx').hidden=false;$('list').innerHTML=li;
+    let h='<thead><tr><th>k</th><th>x</th><th>y</th></tr></thead><tbody>';for(let k=-3n;k<=3n;k++){const[x,y]=at(k);h+=`<tr><td>${S4(k)}</td><td>${S4(x)}</td><td>${S4(y)}</td></tr>`}tb(h+'</tbody>');return}
+  const V=['m1','r1','m2','r2'].map(rd);if(V[0].empty&&V[2].empty)return bad('割る数と余りを入れると、ここに答えが出ます。');if(V.some(v=>v.bad||v.v>1e8))return bad('!0以上の整数（1億まで）を入れてください。');const[a,r,b,s]=V.map(v=>BigInt(v.v));
+  if(!a||!b)return bad('!割る数は、1以上の整数を2つとも入れてください。');if(r>=a||s>=b)return bad('!余りは、割る数より小さい数にしてください。');
+  const q=solve4(a,-b,s-r),hd=`<p>N を ${a} で割った商を ${X4}、${b} で割った商を ${Y4} とすると</p><div class="m">N ＝ ${tm(a,X4,true)}${r?` ＋ ${r}`:''}、 N ＝ ${tm(b,Y4,true)}${s?` ＋ ${s}`:''}</div><p>2つは等しいので</p>`;
+  if(q.no){clear(lb);$('r-big').textContent='条件に合う数はなし';$('r-sub').innerHTML=q.no.replace('整数の解はありません','両方に合う数はありません');$('fx').innerHTML=hd+`<div class="m">${eq4(a,-b,s-r)}</div>`;$('fx').hidden=false;SH4='条件に合う数はなし';return}
+  const M=a/bgcd(a,b)*b,b1=a*q.x0+r;let N=md(b1,M);const zero=N===0n;if(zero)N=M;
+  $('r-lb').textContent=lb;$('r-big').innerHTML=`N ＝ ${lin(M,N).replace(/<\/?i>/g,'')} <small>（k は0以上の整数）</small>`;$('r-sub').innerHTML=`いちばん小さい自然数は <b>${fm(N)}</b> です。あとは ${fm(M)}（${a} と ${b} の最小公倍数）ずつふえます。`;
+  SH4=`${a}で割ると${r}余り、${b}で割ると${s}余る自然数\nN ＝ ${M===1n?'':M}k ＋ ${N}（k は0以上の整数）\nいちばん小さい数は ${N}`;
+  $('fx').innerHTML=hd+q.fx+`<div class="h">N にもどす</div><p>${X4} ＝ ${lin(q.m,q.x0)} を N ＝ ${tm(a,X4,true)}${r?` ＋ ${r}`:''} に入れると</p><div class="m">N ＝ ${a===1n?'':a}(${lin(q.m,q.x0)})${r?` ＋ ${r}`:''} ＝ ${lin(M,b1)}</div>`+(b1!==N?`<p>自然数でいちばん小さい数は ${fm(N)} なので、${K4} をとりなおして N ＝ ${lin(M,N)}（${K4} ≧ 0）と書けます。</p>`:'');$('fx').hidden=false;
+  let li='',h=`<thead><tr><th>N</th><th>÷${a}</th><th>÷${b}</th></tr></thead><tbody>`;for(let i=0n;i<10n;i++){const v=N+M*i;li+=`<span>${fm(v)}</span>`;if(i<5n)h+=`<tr><td>${fm(v)}</td><td>${fm(v/a)} 余り ${v%a}</td><td>${fm(v/b)} 余り ${v%b}</td></tr>`}$('list').innerHTML=li+'<small>……</small>';tb(h+'</tbody>')}
+$('ex4').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=b.dataset.x,put=(k,v)=>{$(k).value=v;$(k).dispatchEvent(new Event('input',{bubbles:true}))};if($('k4b').checked)['m1','r1','m2','r2'].forEach((k,j)=>put(k,EX5[i][j]));else put('e4',EX4[i])});
+function calc(){$('st1').hidden=tab!=='1';$('st2').hidden=tab!=='2';$('h-t').hidden=$('tw').hidden=false;if(tab==='4'){$('r-i').dataset.tip='すべての整数の解を、文字 k を使って表した形です。k に 0、1、−1…を入れると、解が1組ずつ出ます。';return calc4()}
   $('r-i').dataset.tip={1:'入れた数の最大公約数と最小公倍数です。下に、素因数分解・すだれ算・互除法の途中の式が出ます。',2:'その数を素数のかけ算で表した形です。同じ素数は「2³」のように指数（何回かけるか）でまとめます。',3:'約分した分数（と帯分数）、通分した結果です。'}[tab];
   if(tab==='1')calc1();else if(tab==='2')calc2();else calc3()}
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.t)});
@@ -308,9 +398,9 @@ function reveal(){for(let i=5;i<=10;i++)if($('n'+i).value!=='')for(let j=5;j<=i;
 $('more').addEventListener('click',()=>{for(let i=5;i<=10;i++)if($('n'+i).hidden){$('n'+i).hidden=false;$('n'+i).focus();break}reveal()});
 $('more3').addEventListener('click',()=>{const r=[...$('frs').children].find(x=>x.hidden);if(r){r.hidden=false;r.querySelector('input').focus()}reveal()});
 $('clr1').addEventListener('click',()=>{for(let i=1;i<=10;i++){const el=$('n'+i);el.value='';el.dispatchEvent(new Event('input',{bubbles:true}))}$('n1').focus()});
-setTimeout(()=>{const P={1:[...Array(10)].map((_,i)=>'n'+(i+1)),2:['p'],3:['ya','yb','fa1','fb1','fa2','fb2']};const has=t=>P[t].some(id=>$(id).value!=='');
-  if(!has('1')&&!document.querySelector('.tabs button.on:not(#t-1)')){for(const t of ['2','3'])if(has(t)){show(t);break}}reveal()},0);
-window.btShare=()=>{if($('r-big').textContent==='—')return'';return `${$('r-lb').textContent}：${$('r-big').textContent.replace(/\s+/g,' ')}`};
+addEventListener('load',()=>{const P={1:[...Array(10)].map((_,i)=>'n'+(i+1)),2:['p'],3:['ya','yb','fa1','fb1','fa2','fb2'],4:['e4','m1','m2']};const has=t=>P[t].some(id=>$(id).value!=='');
+  if(!has('1')&&!document.querySelector('.tabs button.on:not(#t-1)')){for(const t of ['2','3','4'])if(has(t)){show(t);break}}reveal()});
+window.btShare=()=>{if($('r-big').textContent==='—')return'';if(tab==='4')return SH4;return `${$('r-lb').textContent}：${$('r-big').textContent.replace(/\s+/g,' ')}`};
 show('1');
 </script>
 <script src="../common.js"></script>
