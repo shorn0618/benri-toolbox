@@ -31,6 +31,9 @@
 .chip button{background:transparent;color:var(--accent);border:0;border-radius:0;padding:8px 12px;font-size:.95rem;min-height:40px}
 .chip .del{border-left:1px solid var(--accent);padding:8px 10px;color:var(--sub)}
 .chip .del.warn{background:#fee2e2;color:#b91c1c}
+.hist{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:14px 0 0}
+.hist ol{margin:0;padding-left:1.6em}.hist li{padding:4px 0;overflow-wrap:anywhere}
+.kj{font-size:.92rem;line-height:1.7}
 .smsg{color:var(--sub);font-size:.9rem;margin:6px 0 0;min-height:1.2em}
 </style>
 </head>
@@ -67,6 +70,9 @@
   <label id="l-grp" hidden>グループの数
     <input id="grp" type="number" inputmode="numeric" min="0" step="1" placeholder="例 3"> 組
     <button type="button" class="i" data-tip="いくつのグループに分けるかです。人数が割り切れないときは、1人多いグループができます（例：10人を3組→4人・3人・3人）。" aria-label="説明">i</button></label>
+  <label id="l-pz">賞の名前（任意）
+    <input id="pz" type="text" maxlength="20" placeholder="例 1等" style="flex:1;min-width:8em">
+    <button type="button" class="i" data-tip="「1等」「お菓子セット」のように名前をつけると、結果と下の「これまでの結果」にいっしょに出ます。空欄でも抽選できます。" aria-label="説明">i</button></label>
   <label id="l-rm"><input type="checkbox" id="rm"> 当たった人を次の抽選から外す
     <button type="button" class="i" data-tip="オンにすると、抽選のあとに当たった人の名前を一覧から消します。1等・2等・3等のように、何回か続けて抽選するときに便利です。" aria-label="説明">i</button></label>
 </div>
@@ -78,17 +84,20 @@
 <p class="lbl">結果 <button type="button" class="i" data-tip="抽選の結果です。ボタンを押すたびに、新しくくじを引き直します。上から順に1番目・2番目…です。" aria-label="説明">i</button></p>
 <div id="roll">―</div>
 <div id="res"></div>
+<div class="hist" id="hist" hidden><p class="lbl">これまでの結果 <button type="button" class="i" data-tip="このページを開いてから行った「当選者を選ぶ」の結果です。1等、2等、3等と続けて抽選したときに、まとめて見返せます。ページを閉じると消えます。" aria-label="説明">i</button></p><ol id="hl"></ol>
+<div class="btns" style="margin:8px 0 0"><button type="button" class="ghost" id="hcp">全部コピー</button><button type="button" class="ghost" id="hcl">記録を消す</button></div></div>
+<p class="kj">🎪 みんなで画面を見ながら盛り上がりたいときは、<a href="kuji.html">くじ引きセット</a>へ。あみだくじ・席替え・ビンゴも可能です。</p>
 
 <div class="ad">広告スペース</div>
 <section class="guide">
 <h2>使い方</h2>
-<p>このツールは、名前の一覧から<mark class="t">ランダム</mark>に当選者を選ぶ、無料の抽選・くじ引きツールです。参加者の名前を1行に1人ずつ入れて、<b>当選人数</b>を決め、<b>🎲 抽選する</b>を押すだけで結果が出ます。紙のくじやあみだくじを作る手間がいらず、飲み会のプレゼント交換、クラスやサークルの係決め、ゼミの発表順など、いろいろな場面で使えます。入力した名前は<mark class="k">このページの中だけで処理され、どこにも送信・保存されません</mark>。</p>
+<p>このツールは、名前の一覧から<mark class="t">ランダム</mark>に当選者を選ぶ、無料の抽選・くじ引きツールです。参加者の名前を1行に1人ずつ入れて、<b>当選人数</b>を決め、<b>🎲 抽選する</b>を押すだけで結果が出ます。紙のくじやあみだくじを作る手間がいらず、飲み会のプレゼント交換、クラスやサークルの係決め、ゼミの発表順など、いろいろな場面で使えます。入力した名前は<mark class="k">この端末の中だけで使い、どこにも送信しません</mark>。上の「この端末に入力を覚えておく」をオフにすれば、端末にも残しません（自分で保存したメンバーはのぞく）。</p>
 <p>「決めかた」を<b>全員の順番を決める</b>にすると、参加者全員を1番から最後まで並べかえます。プレゼンや面接練習の順番決めに便利です。<b>グループに分ける</b>にすると、班やチームをできるだけ同じ人数になるように分けます。人数が割り切れないときは、いくつかのグループが1人多くなります。</p>
 <h2>公平さについて</h2>
 <p>くじには、ブラウザに組み込まれている<mark class="t">暗号用の乱数</mark>（crypto.getRandomValues）を使っています。ふつうの乱数よりかたよりが少なく、だれが何番目に書かれていても<mark class="k">当たる確率は全員同じ</mark>です。同じ人が2回当たる<mark class="t">重複当選</mark>もありません。</p>
 <h2>メンバーを保存してワンタップで呼び出し</h2>
 <p>毎週のゼミの発表順や、いつものサークルのチーム分けなど、<mark class="k">同じメンバーで何度も抽選するときは「保存したメンバー」が便利</mark>です。参加者の欄に名前を入れたら、呼び名（例：ゼミの班）を付けて<b>💾 今のメンバーを保存</b>を押します。次からは<b>ゼミの班（5人）</b>のようなボタンをタップするだけで、名前を入れ直さずにすぐ抽選できます。保存は最大<b>20</b>組までで、同じ呼び名で保存すると上書きされます。保存先はこの端末のブラウザの中（<mark class="t">ローカルストレージ</mark>）だけなので、ほかの人のスマホからは見えません。</p>
-<p>1等・2等・3等のように何回か続けて抽選するときは、<b>当たった人を次の抽選から外す</b>にチェックを入れてください。当たった人が一覧から消えるので、そのまま次の抽選ができます。逆に、くじの本数を人によって変えたいとき（例：2口応募した人）は、その人の名前を2回書けば当たる確率が2倍になります。結果は<b>結果をコピー</b>でLINEなどにそのまま貼り付けられます。</p>
+<p>1等・2等・3等のように何回か続けて抽選するときは、<b>当たった人を次の抽選から外す</b>にチェックを入れてください。当たった人が一覧から消えるので、そのまま次の抽選ができます。<b>賞の名前</b>を「1等」「2等」と変えながら進めると、「これまでの結果」にだれが何に当たったかが並びます。逆に、くじの本数を人によって変えたいとき（例：2口応募した人）は、その人の名前を2回書けば当たる確率が2倍になります。結果は<b>結果をコピー</b>でLINEなどにそのまま貼り付けられます。</p>
 </section>
 <div id="related"></div>
 </main>
@@ -110,7 +119,7 @@ let lastText='';
 function upd(){
   $('num').textContent=names().length;
   const m=$('mode').value;
-  $('l-win').hidden=m!=='pick';$('l-grp').hidden=m!=='group';$('l-rm').hidden=m!=='pick';
+  $('l-win').hidden=m!=='pick';$('l-grp').hidden=m!=='group';$('l-rm').hidden=$('l-pz').hidden=m!=='pick';
   $('draw').textContent=m==='pick'?'🎲 抽選する':m==='order'?'🎲 順番を決める':'🎲 グループに分ける';
 }
 function show(html,text){$('res').innerHTML=html;lastText=text}
@@ -136,10 +145,10 @@ function animate(list,done){
 }
 function finish(list,out,m){
   if(m==='pick'){
-    $('roll').textContent='🎉 '+out.join('、');
+    const pz=$('pz').value.trim();$('roll').textContent='🎉 '+(pz?pz+'：':'')+out.join('、');hist.push({p:pz,n:out});drawHist();
     let h='<ol>'+out.map(n=>`<li>${esc(n)}</li>`).join('')+'</ol>';
     if(intv('win')>list.length)h+='<p class="msg">当選人数が参加者より多いので、全員が当たりです。</p>';
-    show(h,'【抽選結果】\n'+out.map((n,i)=>`${i+1}. ${n}`).join('\n'));
+    show(h,'【'+(pz||'抽選結果')+'】\n'+out.map((n,i)=>`${i+1}. ${n}`).join('\n'));
     if($('rm').checked){
       const left=list.slice();out.forEach(n=>{const i=left.indexOf(n);if(i>=0)left.splice(i,1)});
       $('names').value=left.join('\n');upd();
@@ -156,6 +165,11 @@ function finish(list,out,m){
     show(h,'【グループ分け】\n'+gs.map((a,i)=>`グループ${i+1}：${a.join('、')}`).join('\n'));
   }
 }
+// これまでの結果（ページを開いているあいだだけ）
+const hist=[],hline=(x,i)=>(x.p||(i+1)+'回目')+'：'+x.n.join('、');
+function drawHist(){$('hist').hidden=!hist.length;$('hl').innerHTML=hist.map((x,i)=>`<li>${esc(hline(x,i))}</li>`).join('')}
+$('hcl').onclick=()=>{hist.length=0;drawHist()};
+$('hcp').onclick=async()=>{const b=$('hcp');try{await navigator.clipboard.writeText('【抽選結果】\n'+hist.map(hline).join('\n'));b.textContent='コピーしました'}catch(e){b.textContent='コピーできませんでした'}setTimeout(()=>b.textContent='全部コピー',1500)};
 $('copy').onclick=async()=>{const b=$('copy');if(!lastText){b.textContent='まだ結果がありません';setTimeout(()=>b.textContent='結果をコピー',1500);return}
   try{await navigator.clipboard.writeText(lastText);b.textContent='コピーしました'}catch{b.textContent='コピーできませんでした'}
   setTimeout(()=>b.textContent='結果をコピー',1500)};

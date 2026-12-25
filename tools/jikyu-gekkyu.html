@@ -21,13 +21,15 @@
 
 <p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
 <div class="form">
-  <label><span>計算する向き <button type="button" class="i" data-tip="時給がわかっていて月給や年収を知りたいなら「時給→月給」、月給がわかっていて時給になおすといくらかを知りたいなら「月給→時給」を選びます。" aria-label="説明">i</button></span>
-    <select id="mode"><option value="h">時給 → 月給・年収</option><option value="m">月給 → 時給</option></select></label>
+  <label><span>計算する向き <button type="button" class="i" data-tip="時給がわかっていて月給や年収を知りたいなら「時給→月給」、月給がわかっていて時給になおすといくらかを知りたいなら「月給→時給」、「月に5万円かせぐには何時間？」を知りたいなら「目標の金額→必要な時間」を選びます。" aria-label="説明">i</button></span>
+    <select id="mode"><option value="h">時給 → 月給・年収</option><option value="m">月給 → 時給</option><option value="g">目標の金額 → 必要な時間</option></select></label>
   <label id="lab-pay"><span><span id="pay-name">時給（円）</span> <button type="button" class="i" id="pay-tip" data-tip="求人やシフト表に書いてある1時間あたりの給料です。" aria-label="説明">i</button></span>
     <input id="pay" type="number" inputmode="numeric" min="0" placeholder="例：1100"></label>
+  <label id="lab-gw" hidden><span>時給（円） <button type="button" class="i" data-tip="いま働いている（または応募したい）仕事の、1時間あたりの給料です。" aria-label="説明">i</button></span>
+    <input id="gw" type="number" inputmode="numeric" min="0" placeholder="例：1200"></label>
   <label><span>1日の勤務時間（時間） <button type="button" class="i" data-tip="休憩をのぞいた、実際に働く時間です。30分は0.5、15分は0.25のように小数で入れられます。" aria-label="説明">i</button></span>
     <input id="hrs" type="number" inputmode="decimal" min="0" step="0.25" placeholder="例：8"></label>
-  <label><span>勤務日数 <button type="button" class="i" data-tip="働く日の数です。右の切りかえで「1週間あたり」か「1か月あたり」を選べます。週の日数を入れると、1か月は平均4.33週（52週÷12か月）として計算します。" aria-label="説明">i</button></span>
+  <label id="lab-days"><span>勤務日数 <button type="button" class="i" data-tip="働く日の数です。右の切りかえで「1週間あたり」か「1か月あたり」を選べます。週の日数を入れると、1か月は平均4.33週（52週÷12か月）として計算します。" aria-label="説明">i</button></span>
     <span class="row2"><input id="days" type="number" inputmode="decimal" min="0" step="0.5" placeholder="例：5">
     <select id="unit"><option value="w">日／1週間</option><option value="m">日／1か月</option></select></span></label>
 </div>
@@ -54,6 +56,12 @@
   <div class="stat"><div class="n" id="o-ot2">0円</div><div class="l">残業1時間の単価 <button type="button" class="i" data-tip="上の時給の1.25倍です。残業代がちゃんと出ているかの確認に使えます。深夜の残業なら1.5倍、休日出勤なら1.35倍です（基本給以外の手当がある場合は少し変わります）。" aria-label="説明">i</button></div></div>
   <div class="stat"><div class="n" id="o-year2">0円</div><div class="l">年収 <button type="button" class="i" data-tip="月給×12か月の目安です。ボーナスはふくみません。" aria-label="説明">i</button></div></div>
 </div>
+<div class="stats" id="stats-g" style="display:none">
+  <div class="stat"><div class="n" id="g-m">—</div><div class="l">1か月に必要な時間 <button type="button" class="i" data-tip="目標の金額÷時給です。分は切り上げています。" aria-label="説明">i</button></div></div>
+  <div class="stat"><div class="n" id="g-w">—</div><div class="l">1週間あたり <button type="button" class="i" data-tip="1か月を平均4.33週（52週÷12か月）として、週に何時間働けばいいかです。" aria-label="説明">i</button></div></div>
+  <div class="stat"><div class="n" id="g-d">—</div><div class="l">出勤の回数（月） <button type="button" class="i" data-tip="「1日の勤務時間」で割った、1か月の出勤日数です。端数は切り上げています。" aria-label="説明">i</button></div></div>
+  <div class="stat"><div class="n" id="g-y">—</div><div class="l">1年つづけると <button type="button" class="i" data-tip="毎月同じ金額をかせいだときの1年の合計です。扶養や税金の「年収の壁」とくらべるときに使えます。" aria-label="説明">i</button></div></div>
+</div>
 <p id="detail" style="color:var(--sub);font-size:.9rem"></p>
 
 <div class="ad">広告スペース</div>
@@ -61,6 +69,7 @@
 <h2>使い方</h2>
 <p>このツールは、<mark class="t">時給</mark>と<mark class="t">月給</mark>をおたがいに換算する計算機です。「時給→月給・年収」を選んで時給・1日の勤務時間・勤務日数を入れると、日給、月給、年収の目安がすぐに出ます。「月給→時給」を選べば、正社員や契約社員の月給を時給になおすといくらになるかがわかります。<mark class="k">バイトと正社員の求人をくらべるときは、時給にそろえると比べやすくなります</mark>。</p>
 <p>勤務日数は「1週間あたり」と「1か月あたり」を切りかえられます。週の日数で入れたときは、1年を<b>52週</b>として1か月を平均<b>約4.33週</b>で計算します。たとえば時給<b>1,100円</b>で1日<b>5時間</b>、週<b>3日</b>働くと、月給はおよそ<b>71,500円</b>です。1日の勤務時間には休憩時間を入れず、実際に働いた時間を入れてください。</p>
+<p>「来月の旅行までに月5万円ほしい」というときは、<b>目標の金額 → 必要な時間</b>を選んでください。時給と1日の勤務時間から、<mark class="k">1か月に何時間・何日シフトに入ればいいか</mark>がわかります。シフトを出す前に、授業やテストの予定とくらべて、無理がないか確かめておきましょう。</p>
 <p>残業や夜勤がある人は、「残業・深夜・休日」に1か月の時間を入れてください。<mark class="t">残業代</mark>は時給の<b>1.25倍</b>（1か月<b>60時間</b>をこえた分は<b>1.5倍</b>）、夜10時〜朝5時の<mark class="t">深夜手当</mark>は<b>0.25倍</b>の上乗せ、法定休日の<mark class="t">休日出勤</mark>は<b>1.35倍</b>で計算します。これは労働基準法で決まった最低の割増率です。<mark class="k">深夜に残業したときは、残業時間と深夜の時間の両方に入れると1.5倍になります</mark>。月給→時給のモードでは、残業1時間あたりの単価もわかります。</p>
 <p>ここで出る金額は、税金や社会保険料を引く前の<mark class="t">額面</mark>です。<mark class="k">実際に振り込まれる手取りは、額面より少なくなります</mark>。また、交通費・ボーナスはふくんでいません。扶養や「年収の壁」が気になる人は、「バイト年収計算・年収の壁」ツールもあわせて使うと安心です。入力した数字はブラウザの中だけで計算し、どこにも送信しません。</p>
 </section>
@@ -68,7 +77,7 @@
 </main>
 <dialog id="howto" class="help">
   <h2>かんたん使い方</h2>
-  <ol><li>「時給→月給」か「月給→時給」を選びます。</li><li>時給（または月給）、1日の勤務時間、勤務日数を入れます。残業や深夜勤務があれば、その時間も入れます。</li><li>日給・月給・年収（または時給）が下に出ます。</li></ol>
+  <ol><li>「時給→月給」「月給→時給」「目標の金額→必要な時間」から選びます。</li><li>時給（または月給）、1日の勤務時間、勤務日数を入れます。残業や深夜勤務があれば、その時間も入れます。</li><li>日給・月給・年収（または時給）が下に出ます。</li></ol>
   <div class="tips">💡 勤務日数は「週〇日」でも「月〇日」でも入れられます。</div>
   <button class="close">閉じる</button>
 </dialog>
@@ -82,8 +91,17 @@ function calc(){
   const mode=$('mode').value,pay=num('pay'),h=num('hrs'),d=num('days');
   const dm=$('unit').value==='w'?d*WPM:d; // 1か月の勤務日数
   const mh=h*dm; // 1か月の勤務時間
+  $('lab-gw').hidden=mode!=='g';$('lab-days').style.display=mode==='g'?'none':'';$('stats-g').style.display=mode==='g'?'':'none';
   $('extra').style.display=mode==='h'?'':'none';
   $('stats-h').style.display=mode==='h'?'':'none';$('stats-m').style.display=mode==='m'?'':'none';
+  if(mode==='g'){
+    const g=num('gw'),t=g&&pay?pay/g:0,hm=x=>{const m=Math.ceil(x*60-1e-6);return Math.floor(m/60)+'時間'+(m%60?m%60+'分':'')};
+    $('g-m').textContent=t?hm(t):'—';$('g-w').textContent=t?hm(t/WPM):'—';
+    const n=t&&h?Math.ceil(t/h-1e-9):0;$('g-d').textContent=n?n+'日':'—';$('g-y').textContent=pay?yen(pay*12):'—';
+    $('detail').textContent=!t?'目標の金額と時給を入れてください。':(n?`1日${h}時間の仕事に月${n}日（週に約${(Math.round(n/WPM*10)/10)}日）入ると、${yen(n*h*g)}になります。`:'1日の勤務時間を入れると、出勤の回数も出ます。')
+      +(n>31?'月の日数をこえてしまうので、目標か1日の時間を見直してください。':h>8?'1日8時間をこえた分は残業（1.25倍）になるので、実際はもう少し早く届きます。':'')
+      +(t/WPM>28?'留学生のアルバイトは、原則として週28時間までです。':'');
+    return}
   if(mode==='h'){
     const ot=num('ot'),ng=num('night'),hol=num('hol');
     const ex=pay*(Math.min(ot,60)*1.25+Math.max(ot-60,0)*1.5+ng*0.25+hol*1.35);
@@ -96,16 +114,17 @@ function calc(){
     $('o-year2').textContent=yen(pay*12);
   }
   $('detail').textContent=`1か月の勤務日数 約${(Math.round(dm*10)/10).toLocaleString()}日／1か月の勤務時間 約${(Math.round(mh*10)/10).toLocaleString()}時間`
-    +(mode==='m'&&pay&&!mh?'（時給を出すには勤務時間と日数を入れてください）':'');
+    +(mode==='m'&&pay&&!mh?'（時給を出すには勤務時間と日数を入れてください）':'')
+    +(mode==='h'&&h>8?`。1日8時間をこえた分（1日${Math.round((h-8)*100)/100}時間）は、法律では残業になります。1日を8時間にして、こえた分を「残業時間」に入れると割増もふくめて計算できます`:'');
 }
-$('mode').onchange=()=>{const m=$('mode').value==='m';
-  $('pay-name').textContent=m?'月給（円）':'時給（円）';
-  $('pay').placeholder=m?'例：220000':'例：1100';
-  $('pay-tip').dataset.tip=m?'1か月の給料（額面＝税金などを引く前の金額）です。残業代や交通費はのぞいて入れると正確です。':'求人やシフト表に書いてある1時間あたりの給料です。';
+$('mode').onchange=()=>{const m=$('mode').value==='m',g=$('mode').value==='g';
+  $('pay-name').textContent=g?'1か月にかせぎたい金額（円）':m?'月給（円）':'時給（円）';
+  $('pay').placeholder=g?'例：50000':m?'例：220000':'例：1100';
+  $('pay-tip').dataset.tip=g?'1か月に手に入れたい給料（額面）です。交通費はのぞいて考えます。':m?'1か月の給料（額面＝税金などを引く前の金額）です。残業代や交通費はのぞいて入れると正確です。':'求人やシフト表に書いてある1時間あたりの給料です。';
   calc()};
-['pay','hrs','days','ot','night','hol'].forEach(id=>$(id).addEventListener('input',calc));
+['pay','hrs','days','ot','night','hol','gw'].forEach(id=>$(id).addEventListener('input',calc));
 $('unit').onchange=calc;
-$('clear').onclick=()=>{['pay','hrs','days','ot','night','hol'].forEach(id=>$(id).value='');calc()};
+$('clear').onclick=()=>{['pay','hrs','days','ot','night','hol','gw'].forEach(id=>$(id).value='');calc()};
 calc();
 </script>
 <script src="../common.js"></script>

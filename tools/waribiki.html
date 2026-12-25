@@ -24,7 +24,7 @@ table.hy th:first-child,table.hy td:first-child{text-align:left}
 <header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
 <main>
 <div class="h1row"><h1>割引計算</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
-<p class="lead">値段と割引を入れると、割引後の値段と「いくら安くなるか」がすぐにわかります。〇%オフ・〇割引・〇円引き・2点目半額、税込の計算にも対応しています。</p>
+<p class="lead">値段と割引を入れると、割引後の値段と「いくら安くなるか」がすぐにわかります。〇%オフ・〇割引・〇円引き・2点目半額、税込の計算、値段から「何%オフか」を調べる計算も可能。</p>
 
 <p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
 <div class="opts">
@@ -35,8 +35,8 @@ table.hy th:first-child,table.hy td:first-child{text-align:left}
     <select id="tax"><option value="in">税込の値段</option><option value="ex10">税抜の値段（10%）</option><option value="ex8">税抜の値段（8%・食品）</option></select>
     <button type="button" class="i" data-tip="値札が「税込」か「税抜」かを選びます。税抜を選ぶと、レジで払う税込の金額も出します。食べ物・飲み物（お酒と外食をのぞく）は8%です。" aria-label="説明">i</button></label>
   <label>割引の種類
-    <select id="kind"><option value="pct">〇%オフ</option><option value="wari">〇割引</option><option value="yen">〇円引き</option><option value="second">2点目〇%オフ（半額など）</option></select>
-    <button type="button" class="i" data-tip="お店の表示に合わせて選びます。「3割引」は30%オフと同じです。「2点目半額」は、2点目の割引を50%にします。" aria-label="説明">i</button></label>
+    <select id="kind"><option value="pct">〇%オフ</option><option value="wari">〇割引</option><option value="yen">〇円引き</option><option value="second">2点目〇%オフ（半額など）</option><option value="rev">何%オフか調べる</option></select>
+    <button type="button" class="i" data-tip="お店の表示に合わせて選びます。「3割引」は30%オフと同じです。「2点目半額」は、2点目の割引を50%にします。「何%オフか調べる」は、元の値段と割引後の値段から割引率を出します。" aria-label="説明">i</button></label>
   <label id="d1-row"><span id="d1-lbl">割引</span>
     <input id="d1" type="number" inputmode="decimal" min="0" step="any"><span class="unit" id="d1-unit">%</span>
     <button type="button" class="i" id="d1-tip" data-tip="何%安くなるかを入れます。例: 20%オフなら「20」。" aria-label="説明">i</button></label>
@@ -46,7 +46,7 @@ table.hy th:first-child,table.hy td:first-child{text-align:left}
       <button type="button" class="ghost" id="same" style="padding:4px 10px">1点目と同じ</button>
       <button type="button" class="i" data-tip="割引される2点目の値段です。同じ商品なら「1点目と同じ」を押してください。ちがう値段のときは、ふつう安いほうが割引になります。" aria-label="説明">i</button></label>
   </div>
-  <label>さらに
+  <label id="d2-row">さらに
     <input id="d2" type="number" inputmode="decimal" min="0" step="any"><span class="unit">%オフ</span>
     <button type="button" class="i" data-tip="「30%オフからさらに10%オフ」のような重ね割引のときに入れます。ないときは空欄のままでOKです。合わせて40%オフにはならない点に注意。" aria-label="説明">i</button></label>
   <label>端数の処理
@@ -72,8 +72,9 @@ table.hy th:first-child,table.hy td:first-child{text-align:left}
 <div class="ad">広告スペース</div>
 <section class="guide">
 <h2>使い方</h2>
-<p>セールの値札を見て「結局いくらになるの？」と思ったときに使う計算ツールです。<b>元の値段</b>と割引を入れると、割引後の値段・レジで払う金額・安くなった金額がすぐに出ます。割引の種類は<mark class="t">〇%オフ</mark>、<mark class="t">〇割引</mark>、〇円引き、<mark class="t">2点目半額</mark>の4つから選べます。<mark class="k">「3割引」は30%オフと同じ</mark>で、「元の値段×0.7」が割引後の値段です。</p>
+<p>セールの値札を見て「結局いくらになるの？」と思ったときに使う計算ツールです。<b>元の値段</b>と割引を入れると、割引後の値段・レジで払う金額・安くなった金額がすぐに出ます。割引の種類は<mark class="t">〇%オフ</mark>、<mark class="t">〇割引</mark>、〇円引き、<mark class="t">2点目半額</mark>、何%オフか調べる、の5つから選べます。<mark class="k">「3割引」は30%オフと同じ</mark>で、「元の値段×0.7」が割引後の値段です。</p>
 <p>「30%オフからさらに10%オフ」のような<mark class="t">重ね割引</mark>は、「さらに」の欄に10を入れてください。重ね割引は、割引したあとの値段からもう一度割り引くので、<mark class="k">合わせて40%オフではなく37%オフ</mark>になります。下の「実質の割引率」で本当の割引率がわかります。</p>
+<p>値札に「3,980円→2,780円」とだけ書いてあるときは、割引の種類で<b>何%オフか調べる</b>を選んでください。<mark class="k">「実質の割引率」に何%オフかが出る</mark>ので、「全品30%オフ」のお店とどちらがお得か、すぐにくらべられます。</p>
 <p>「2点目半額」は、2つ買うと2点目が50%オフになるセールです。<mark class="k">2つ合わせると実質25%オフ</mark>なので、1つだけほしいときは25%オフ以上のほかのセールのほうがお得かもしれません。値段が税抜で書かれているお店では、「値段の表示」で税抜を選ぶと、消費税をふくめた<b>支払う金額</b>も計算します。食べ物・飲み物（お酒と外食をのぞく）は<mark class="t">軽減税率</mark>の8%です。</p>
 <p>1円未満の端数は、多くのお店で切り捨てですが、お店によっては四捨五入や切り上げのこともあるので、レジの金額とずれるときは「端数の処理」を変えてみてください。入力した数字はこのページの中だけで計算し、どこにも送信しません。</p>
 <p>割引後の値段の<mark class="t">消費税</mark>がいくらかを知りたいときや、ほかの商品と合わせた合計を出したいときは、<b>割引後の値段を「消費税計算」で見る</b>ボタンを押してください。<mark class="k">割引後の値段が入った状態で消費税計算のページが開きます</mark>。消費税計算のページからも、計算した金額をこのページの「元の値段」に引きつげます。</p>
@@ -95,11 +96,12 @@ const yen=v=>v.toLocaleString()+'円';
 const LBL={pct:['割引','%','何%安くなるかを入れます。例: 20%オフなら「20」。'],
   wari:['割引','割','何割安くなるかを入れます。例: 3割引なら「3」（30%オフと同じ）。'],
   yen:['値引き','円','何円安くなるかを入れます。例: 500円引きなら「500」。'],
-  second:['2点目の割引','%','2点目が何%安くなるかを入れます。半額なら「50」です。']};
+  second:['2点目の割引','%','2点目が何%安くなるかを入れます。半額なら「50」です。'],
+  rev:['割引後の値段','円','セールの値札に書いてある、安くなったあとの値段です。元の値段と同じ税込・税抜でそろえて入れてください。']};
 function setKind(){
   const k=$('kind').value,l=LBL[k];
   $('d1-lbl').textContent=l[0];$('d1-unit').textContent=l[1];$('d1-tip').dataset.tip=l[2];
-  $('second-box').hidden=k!=='second';
+  $('second-box').hidden=k!=='second';$('d2-row').style.display=k==='rev'?'none':'';
   calc();
 }
 function calc(){
@@ -107,12 +109,13 @@ function calc(){
   const rate=tx==='ex10'?10:tx==='ex8'?8:0;
   const toIn=v=>rate?R(v*(100+rate)/100,m):v;
   const p=num('p'),p2=k==='second'?num('p2'):0;
-  let d1=num('d1'),d2=Math.min(num('d2'),100);const warn=[];
+  let d1=num('d1'),d2=k==='rev'?0:Math.min(num('d2'),100);const warn=[];
   let pct=k==='wari'?d1*10:d1;
-  if(k!=='yen'&&pct>100){pct=100;warn.push('割引は100%までで計算しました。')}
-  if(num('d2')>100)warn.push('「さらに」は100%までで計算しました。');
+  if(k!=='yen'&&k!=='rev'&&pct>100){pct=100;warn.push('割引は100%までで計算しました。')}
+  if(num('d2')>100&&k!=='rev')warn.push('「さらに」は100%までで計算しました。');
   let base=p+p2,after;
   if(k==='yen'){after=Math.max(p-d1,0);if(d1>p&&p>0)warn.push('値引きが元の値段より大きいので0円にしました。')}
+  else if(k==='rev'){after=$('d1').value===''?p:Math.min(d1,p);if(p>0&&$('d1').value==='')warn.push('割引後の値段を入れると、何%オフかが出ます');else if(d1>p&&p>0)warn.push('割引後の値段のほうが高いので、割引なしとして計算しました。')}
   else if(k==='second'){after=p+R(p2*(100-pct)/100,m)}
   else after=R(p*(100-pct)/100,m);
   if(d2>0)after=R(after*(100-d2)/100,m);
