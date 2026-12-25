@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>三角関数の計算｜ラジアン・加法定理・合成・三角方程式とグラフを途中の式つきで（数学Ⅱ） | べんりツール箱</title>
+<meta name="description" content="度とラジアンの変換、sin・cos・tanの値、加法定理・2倍角・半角の公式、三角関数の合成と最大・最小、三角方程式・不等式（一般解も）、周期や振幅がわかるグラフ。√とπのままの答えを、単位円の図と途中の式つきで出す無料ツール。数学Ⅱの宿題の答え合わせに。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lv{display:block;font-size:.82rem;margin:0 0 4px;padding-top:6px}
+.lv b{display:inline-block;background:#dbeafe;color:#1d4ed8;border-radius:6px;padding:1px 8px;margin-right:4px;font-size:.78rem}
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.opts>div{min-width:0}
+.seg2{display:flex;gap:6px;margin:0 0 12px}
+.seg2 label{flex:1;position:relative;display:flex;flex-direction:column;justify-content:center;text-align:center;border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 6px;font-size:.92rem;font-weight:700;color:var(--sub);cursor:pointer;line-height:1.4}
+.seg2 small{font-weight:400}
+.seg2 input{position:absolute;left:0;opacity:0;width:1px;height:1px}
+.seg2 label:has(input:checked){background:var(--accent);border-color:var(--accent);color:#fff}
+.seg2 label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts input[type=text]{width:100%;font-size:1.15rem;letter-spacing:.03em}
+.opts select{width:100%}
+.pad{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}
+.pad button{background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;padding:0;min-height:42px;font-weight:700;font-size:1.05rem}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.read{font-size:.88rem;color:var(--sub);margin:4px 0 0;line-height:2;overflow-x:auto;white-space:nowrap}
+.read:empty{display:none}
+.read b{color:var(--text);font-size:1rem;margin-left:4px}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.85rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.75rem;font-weight:800;color:#1d4ed8;line-height:1.5;overflow-x:auto}
+.res .sub{margin:4px 0 0;font-size:.92rem;line-height:1.7}
+.stats{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+.stat .n{font-size:1.15rem;overflow-wrap:anywhere}
+.stat .n small{display:block;font-size:.8rem;font-weight:600;color:var(--sub)}
+#msg{font-weight:700;line-height:1.6;margin:4px 0 10px;color:#b45309}
+#msg:empty{display:none}
+.f{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.25;margin:0 2px;text-align:center}
+.f i{font-style:normal;padding:0 4px}.f i:first-child{border-bottom:1.8px solid currentColor}
+.res .big .f{font-size:1.4rem}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;gap:8px}
+.steps li{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;counter-increment:s}
+.steps p{margin:0 0 4px;font-size:.88rem;color:var(--sub);line-height:1.6}
+.steps p::before{content:counter(s);display:inline-block;width:1.6em;height:1.6em;line-height:1.6em;border-radius:50%;background:#dbeafe;color:#1d4ed8;font-weight:800;text-align:center;font-size:.78rem;margin-right:7px}
+.ex{font-size:1.08rem;font-weight:600;line-height:2;overflow-x:auto}
+.warn2{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:10px 14px;margin:12px 0;font-size:.9rem;line-height:1.7}
+.ex .f,.read .f{margin:5px 2px}
+.rt{white-space:nowrap}.rt i,.f i .rt i{font-style:normal;border-bottom:0!important;border-top:1.6px solid currentColor;padding:0 2px 0 1px}
+.ex .two{display:block}
+.quick button:not(.i){padding:6px 12px;font-size:.85rem;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.fig{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px}
+.fig svg{display:block;width:100%;max-width:380px;margin:0 auto;height:auto}
+.fig text{font-size:11px;fill:#475569;paint-order:stroke;stroke:#fff;stroke-width:3px}
+.fig text.p{font-size:12.5px;font-weight:700;fill:#dc2626}
+.x{font-style:italic;font-family:Georgia,"Times New Roman",serif}
+.ins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.opts .ins input[type=text]{font-size:1.02rem;padding:9px 6px}
+.ins .lbl{gap:4px;font-size:.84rem}
+.pad.p5{grid-template-columns:repeat(6,minmax(0,1fr))}
+.fig text{font-size:13px;font-weight:700;fill:#1f2328;stroke-width:4px}
+.fig text.v{fill:#1d4ed8}.fig text.q{fill:#dc2626}.fig text.s{font-size:11px;font-weight:600;fill:#64748b}
+.stat .n small{display:block;font-size:.8rem;font-weight:600;color:var(--sub)}
+.res .big small{font-size:.92rem;font-weight:600;color:var(--sub);white-space:nowrap}
+.stat .n .f{font-size:.84em}.f i{white-space:nowrap}.stat{min-width:0}.stat .n{overflow-x:auto}
+.case{font-size:1.02rem;margin:1.3em 0 .4em;color:#1d4ed8}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.tw table{width:100%;border-collapse:collapse;font-size:.95rem}
+.tw th,.tw td{border-bottom:1px solid var(--line);padding:5px 8px;text-align:center;white-space:nowrap}
+.tw th{background:#f8fafc;color:var(--sub);font-size:.84rem}
+.tw tr:last-child td{border-bottom:0}
+.tw tbody tr{cursor:pointer}.tw tr.me td{background:#eff6ff;font-weight:700}
+.seg2 label{padding:9px 3px;font-size:.86rem}
+.five{flex-wrap:wrap}.five label{flex:1 1 30%}
+.gp{display:grid;gap:10px}.gp>*,.ins>*{min-width:0}
+.ins.two2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ins.four{grid-template-columns:1.25fr 1fr 1fr 1.25fr}
+.opts .ins select{padding:9px 4px;font-size:.95rem}
+.pad{grid-template-columns:repeat(7,minmax(0,1fr))}
+.fm{margin:0;font-size:1.05rem;font-weight:600;text-align:center;background:#f8fafc;border-radius:8px;padding:6px;overflow-x:auto;white-space:nowrap}.fm b{color:#dc2626}
+.stat .n{padding-top:4px}.nw{white-space:nowrap}.note{font-size:.88rem;color:var(--sub);line-height:1.7}
+.read .f{margin:3px 2px}.res .big{line-height:1.9}
+.stat .n small{white-space:normal}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>三角関数の計算</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead"><span class="lv"><b>数Ⅱ</b>で習います</span>ラジアン、加法定理、合成、三角方程式・不等式、グラフを、図と途中の式つきで計算します。答えは√やπのままの形で出します。</p>
+
+<div class="seg2 five" role="radiogroup" aria-label="計算の種類"><label><input type="radio" name="mode" id="m1" value="1" checked>角と値<small>ラジアン</small></label><label><input type="radio" name="mode" id="m2" value="2">加法定理<small>2倍角・半角</small></label><label><input type="radio" name="mode" id="m3" value="3">合成<small>最大・最小</small></label><label><input type="radio" name="mode" id="m4" value="4">方程式<small>不等式も</small></label><label><input type="radio" name="mode" id="m5" value="5">グラフ<small>周期・ずれ</small></label></div>
+<p class="note" id="nt" style="margin:0 0 8px"></p>
+<div class="opts">
+  <div><div class="lbl"><label for="un">角の表し方</label> <button type="button" class="i" data-tip="答えの角を、ラジアン（π/6 など）と度（30° など）のどちらで書くかを選びます。角の入力で「π」や「°」を付けたときは、その付けたほうで読みます。" aria-label="説明">i</button></div><select id="un"><option value="r">ラジアン（π/6 など）</option><option value="d">度（30° など）</option></select></div>
+  <div id="b1" class="ins two2">
+    <div><div class="lbl"><label for="th">角 θ</label> <button type="button" class="i" data-tip="「7π/6」「-π/3」「750°」のように入れます。マイナスの角や、1まわり（360°）をこえる角も使えます。" aria-label="説明">i</button></div><input type="text" id="th" autocomplete="off" placeholder="例: 7π/6"></div>
+    <div><div class="lbl"><label for="r1">半径 r</label> <button type="button" class="i" data-tip="おうぎ形の弧の長さと面積も出したいときだけ、半径を入れます。使わないときは空欄のままで大丈夫です。" aria-label="説明">i</button></div><input type="text" id="r1" autocomplete="off" placeholder="なくてもOK"></div>
+  </div>
+  <div id="b2" class="gp" hidden>
+    <div><div class="lbl"><label for="ft">求めるもの</label> <button type="button" class="i" data-tip="2つの角 α と β を使う「加法定理」か、1つの角 α だけを使う「2倍角・半角」かを選びます。" aria-label="説明">i</button></div><select id="ft"><option value="a">α＋β と α−β（加法定理）</option><option value="d">2α と α/2（2倍角・半角）</option></select></div>
+    <div class="ins"><div><div class="lbl"><label for="ka">α の値</label> <button type="button" class="i" data-tip="問題に書いてあるのが sinα・cosα・tanα のどれかを選びます。" aria-label="説明">i</button></div><select id="ka"><option value="sin">sinα</option><option value="cos">cosα</option><option value="tan">tanα</option></select></div>
+    <div><div class="lbl"><label for="va">＝</label> <button type="button" class="i" data-tip="その値です。「3/5」「-√5/3」のように入れます。" aria-label="説明">i</button></div><input type="text" id="va" autocomplete="off"></div>
+    <div><div class="lbl"><label for="qa">α の場所</label> <button type="button" class="i" data-tip="αがどの象限（しょうげん）の角かです。「0＜α＜π/2」なら第1、「π/2＜α＜π」なら第2、「π＜α＜3π/2」なら第3、「3π/2＜α＜2π」なら第4です。" aria-label="説明">i</button></div><select id="qa"><option value="1">第1（0〜π/2）</option><option value="2">第2（π/2〜π）</option><option value="3">第3（π〜3π/2）</option><option value="4">第4（3π/2〜2π）</option></select></div></div>
+    <div class="ins" id="bb"><div><div class="lbl"><label for="kb">β の値</label> <button type="button" class="i" data-tip="問題に書いてあるのが sinβ・cosβ・tanβ のどれかを選びます。" aria-label="説明">i</button></div><select id="kb"><option value="sin">sinβ</option><option value="cos">cosβ</option><option value="tan">tanβ</option></select></div>
+    <div><div class="lbl"><label for="vb">＝</label> <button type="button" class="i" data-tip="その値です。「5/13」「-√2/2」のように入れます。" aria-label="説明">i</button></div><input type="text" id="vb" autocomplete="off"></div>
+    <div><div class="lbl"><label for="qb">β の場所</label> <button type="button" class="i" data-tip="βがどの象限の角かです。第1から第4まで、90°（π/2）ずつに分けた場所の名前です。" aria-label="説明">i</button></div><select id="qb"><option value="1">第1（0〜π/2）</option><option value="2">第2（π/2〜π）</option><option value="3">第3（π〜3π/2）</option><option value="4">第4（3π/2〜2π）</option></select></div></div>
+  </div>
+  <div id="b3" class="gp" hidden>
+    <p class="fm"><i class="x">y</i> ＝ <b>a</b> sinθ ＋ <b>b</b> cosθ ＋ <b>c</b></p>
+    <div class="ins"><div><div class="lbl"><label for="a3">a</label> <button type="button" class="i" data-tip="sinθ の前の数です。sinθ だけなら1、−sinθ なら −1 です。√3 のような数も使えます。" aria-label="説明">i</button></div><input type="text" id="a3" autocomplete="off"></div>
+    <div><div class="lbl"><label for="b3v">b</label> <button type="button" class="i" data-tip="cosθ の前の数です。cosθ だけなら1、−cosθ なら −1 です。" aria-label="説明">i</button></div><input type="text" id="b3v" autocomplete="off"></div>
+    <div><div class="lbl"><label for="c3">c</label> <button type="button" class="i" data-tip="うしろに足してある数です。なければ空欄のままで大丈夫です。最大値と最小値に使います。" aria-label="説明">i</button></div><input type="text" id="c3" autocomplete="off"></div></div>
+  </div>
+  <div id="b4" class="gp" hidden>
+    <div><div class="lbl"><label for="fm">式の形</label> <button type="button" class="i" data-tip="解きたい式に近い形を選びます。sin²θ や cos2θ がある式は「2次の形」、sinθ と cosθ の足し算は「合成する形」です。" aria-label="説明">i</button></div><select id="fm"><option value="1">基本の形（2sin(2θ＋π/3)＝1 など）</option><option value="2">2次の形（sin²θ、cos2θ、sin2θ がある）</option><option value="3">合成する形（sinθ＋√3cosθ＝1 など）</option></select></div>
+    <div id="f1" class="gp"><p class="fm"><b>m</b>・<span id="fnm">sin</span>( <b>k</b>θ ＋ <b>p</b> ) <span class="rl">＝</span> <b>c</b></p><div class="ins four">
+      <div><div class="lbl"><label for="fn">関数</label> <button type="button" class="i" data-tip="sin・cos・tan のどれの式かを選びます。" aria-label="説明">i</button></div><select id="fn"><option>sin</option><option>cos</option><option>tan</option></select></div>
+      <div><div class="lbl"><label for="m">m</label> <button type="button" class="i" data-tip="sin などの前についている数です。何もついていなければ空欄か1です。" aria-label="説明">i</button></div><input type="text" id="m" autocomplete="off" placeholder="1"></div>
+      <div><div class="lbl"><label for="k">k</label> <button type="button" class="i" data-tip="θの前についている数です。sin2θ なら2、sinθ なら空欄か1です。" aria-label="説明">i</button></div><input type="text" id="k" autocomplete="off" placeholder="1"></div>
+      <div><div class="lbl"><label for="p">p</label> <button type="button" class="i" data-tip="かっこの中で足してある角です。「θ−π/4」なら「-π/4」と入れます。なければ空欄です。" aria-label="説明">i</button></div><input type="text" id="p" autocomplete="off"></div></div></div>
+    <div id="f2" class="gp"><p class="fm"><b>p</b>・<span id="t2m">sin²θ</span> ＋ <b>q</b>・<span id="t1m">sinθ</span> ＋ <b>r</b> <span class="rl">＝</span> 0</p><div class="ins">
+      <div><div class="lbl"><label for="p2">p</label> <button type="button" class="i" data-tip="1つ目（sin²θ など）の前の数です。" aria-label="説明">i</button></div><input type="text" id="p2" autocomplete="off"></div>
+      <div><div class="lbl"><label for="q2">q</label> <button type="button" class="i" data-tip="2つ目（sinθ など）の前の数です。ひき算のときは「-3」のようにマイナスを付けます。" aria-label="説明">i</button></div><input type="text" id="q2" autocomplete="off"></div>
+      <div><div class="lbl"><label for="r2">r</label> <button type="button" class="i" data-tip="sin や cos のつかない数です。右辺に数があるときは、左辺に移してから入れます。" aria-label="説明">i</button></div><input type="text" id="r2" autocomplete="off"></div>
+      <div><div class="lbl"><label for="t2">1つ目</label> <button type="button" class="i" data-tip="式の中にある、2乗や2θの部分を選びます。" aria-label="説明">i</button></div><select id="t2"><option value="ss">sin²θ</option><option value="cc">cos²θ</option><option value="tt">tan²θ</option><option value="c2">cos2θ</option><option value="s2">sin2θ</option></select></div>
+      <div><div class="lbl"><label for="t1">2つ目</label> <button type="button" class="i" data-tip="sinθ・cosθ のどちらがあるかを選びます。1つ目が tan²θ のときは、自動で tanθ になります。" aria-label="説明">i</button></div><select id="t1"><option value="sin">sinθ</option><option value="cos">cosθ</option></select></div></div></div>
+    <div id="f3" class="gp"><p class="fm"><b>a</b> sinθ ＋ <b>b</b> cosθ <span class="rl">＝</span> <b>c</b></p><div class="ins two2">
+      <div><div class="lbl"><label for="a4">a</label> <button type="button" class="i" data-tip="sinθ の前の数です。−sinθ なら −1 です。" aria-label="説明">i</button></div><input type="text" id="a4" autocomplete="off"></div>
+      <div><div class="lbl"><label for="b4v">b</label> <button type="button" class="i" data-tip="cosθ の前の数です。√3cosθ なら √3 です。" aria-label="説明">i</button></div><input type="text" id="b4v" autocomplete="off"></div></div></div>
+    <div class="ins two2"><div><div class="lbl"><label for="rel">記号</label> <button type="button" class="i" data-tip="方程式なら「＝」、不等式ならその記号を選びます。" aria-label="説明">i</button></div><select id="rel"><option value="=">＝</option><option value="&gt;">＞</option><option value="&gt;=">≧</option><option value="&lt;">＜</option><option value="&lt;=">≦</option></select></div>
+    <div id="cb"><div class="lbl"><label for="c4">c（右辺）</label> <button type="button" class="i" data-tip="右辺の数です。「1/2」「-√3」のように入れます。" aria-label="説明">i</button></div><input type="text" id="c4" autocomplete="off"></div></div>
+  </div>
+  <div id="bd" hidden><div class="lbl"><label for="dm">θの範囲</label> <button type="button" class="i" data-tip="問題文に書いてある θ の範囲です。範囲が書いていないときや「一般解を求めよ」のときは「すべての角」を選びます。" aria-label="説明">i</button></div><select id="dm"></select></div>
+  <div id="b5" class="gp" hidden>
+    <p class="fm"><i class="x">y</i> ＝ <b>a</b> <span id="g5m">sin</span>( <b>b</b>θ ＋ <b>c</b> ) ＋ <b>d</b></p>
+    <div class="ins"><div><div class="lbl"><label for="g5">関数</label> <button type="button" class="i" data-tip="sin・cos・tan のどれのグラフかを選びます。" aria-label="説明">i</button></div><select id="g5"><option>sin</option><option>cos</option><option>tan</option></select></div>
+    <div><div class="lbl"><label for="a5">a</label> <button type="button" class="i" data-tip="たてに何倍するかです。sin と cos では、これがゆれの大きさ（振幅）になります。空欄は1と考えます。" aria-label="説明">i</button></div><input type="text" id="a5" autocomplete="off" placeholder="1"></div>
+    <div><div class="lbl"><label for="b5v">b</label> <button type="button" class="i" data-tip="θの前の数です。2にすると、よこに半分にちぢんで、周期も半分になります。空欄は1と考えます。" aria-label="説明">i</button></div><input type="text" id="b5v" autocomplete="off" placeholder="1"></div>
+    <div><div class="lbl"><label for="c5">c</label> <button type="button" class="i" data-tip="かっこの中で足してある角です。「2θ−π/3」なら「-π/3」と入れます。" aria-label="説明">i</button></div><input type="text" id="c5" autocomplete="off"></div>
+    <div><div class="lbl"><label for="d5">d</label> <button type="button" class="i" data-tip="うしろに足してある数です。グラフ全体が、その分だけ上に動きます。" aria-label="説明">i</button></div><input type="text" id="d5" autocomplete="off"></div></div>
+  </div>
+  <div id="pb"><div class="lbl">記号のボタン <button type="button" class="i" data-tip="スマホで出しにくい記号を、カーソルの場所に入れます。7π/6 は「7」「π」「/」「6」の順です。" aria-label="説明">i</button></div><div class="pad" id="pad"><button type="button" data-t="π">π</button><button type="button" data-t="√">√</button><button type="button" data-t="/">/</button><button type="button" data-t="-">−</button><button type="button" data-t="+">＋</button><button type="button" data-t="°">°</button><button type="button" data-t="" aria-label="1文字消す">⌫</button></div></div>
+  <div class="quick" id="exs"></div>
+</div>
+<p id="msg" aria-live="polite"></p>
+<div id="out"></div>
+
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>使い方</h2>
+<p>数学Ⅱの<mark class="t">三角関数</mark>の計算をするツールです。上の5つのボタンから、やりたい計算を選びます。角は「7π/6」のようなラジアンでも「210°」のような度でも入れられ、答えの書き方も<b>角の表し方</b>で切りかえられます。</p>
+<h2>ラジアンは「180°＝π」だけ覚える</h2>
+<p><mark class="t">ラジアン</mark>（弧度法）は、半径1の円の弧の長さで角の大きさを表す方法です。<mark class="k">180°がπ</mark>なので、度をラジアンにするには「×π/180」、ラジアンを度にするには「×180/π」をします。60°は180°の3分の1だから π/3、というように考えると、式を書かなくても直せます。</p>
+<h2>加法定理から、ほかの公式が全部出せる</h2>
+<p><mark class="t">加法定理</mark> sin(α＋β)＝sinαcosβ＋cosαsinβ で、βをαに変えると<mark class="t">2倍角の公式</mark> sin2α＝2sinαcosα になります。cos2αの公式を逆に使えば<mark class="t">半角の公式</mark>です。値の計算では、<mark class="k">αがどの場所（象限）の角かで、sinとcosのプラス・マイナスが決まります</mark>。ここを忘れるのが、いちばん多いまちがいです。</p>
+<h2>三角関数の合成と最大・最小</h2>
+<p>sinθ＋√3cosθ のような式は、<mark class="t">合成</mark>すると 2sin(θ＋π/3) のように sin 1つにまとまります。まとめてしまえば、値は −2 から 2 までとすぐわかります。ただし θ に範囲があるときは、<mark class="k">θ＋π/3 の範囲に直してから、最大・最小をさがします</mark>。</p>
+<h2>三角方程式・不等式の解き方</h2>
+<p><mark class="t">単位円</mark>では、sinは点の高さ（y座標）、cosは横の位置（x座標）、tanは線のかたむきです。sinθ＝1/2 なら、高さが1/2の点を2つさがします。sin(2θ＋π/3) のような形は、かっこの中を1つの文字 t と考えて、<b>t の範囲</b>を先に出すと数え落としが減ります。sin²θ と cosθ がまざった式は、sin²θ＝1−cos²θ で1種類にそろえます。</p>
+<h2>グラフの周期とずれ</h2>
+<p>y＝sin(2θ−π/3) の<mark class="t">周期</mark>は 2π÷2＝π です。よこのずれは π/3 ではありません。<mark class="k">2でくくって sin2(θ−π/6) とすると、ずれが π/6 だとわかります</mark>。a の大きさは<mark class="t">振幅</mark>といい、グラフが真ん中の線から上下にどれだけゆれるかを表します。</p>
+<p>三角形の辺や角を求めたいときは、「三角比と三角形の計算」のツールを使ってください。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>「角と値」「加法定理」「合成」「方程式」「グラフ」から選びます。</li><li>問題の数を入れます。πや√は、記号のボタンで入れられます。</li><li>答えと図、途中の式が出ます。</li></ol>
+  <div class="tips">💡 「例」のボタンを押すと、見本の問題が入ります。はじめての人は、まず押してみてください。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+const $=id=>document.getElementById(id);
+const ab=x=>x<0n?-x:x,gcd=(a,b)=>{a=ab(a);b=ab(b);while(b)[a,b]=[b,a%b];return a},lcm=(a,b)=>a/gcd(a,b)*b;
+const Q=(n,d=1n)=>{n=BigInt(n);d=BigInt(d);if(d<0n){n=-n;d=-d}const g=gcd(n,d)||1n;return{n:n/g,d:d/g}};
+const qa=(a,b)=>Q(a.n*b.d+b.n*a.d,a.d*b.d),qm=(a,b)=>Q(a.n*b.n,a.d*b.d),qv=(a,b)=>Q(a.n*b.d,a.d*b.n),qf=q=>Number(q.n)/Number(q.d);
+const isq=n=>{if(n<2n)return n;let x=BigInt(Math.floor(Math.sqrt(Number(n))));while(x*x>n)x--;while((x+1n)*(x+1n)<=n)x++;return x};
+const BIG=10n**24n;
+const surd=n=>{const s=isq(n);if(s*s===n)return[s,1n];let m=1n,k=n;for(let p=2n;p*p<=k&&p<4000n;p++)while(k%(p*p)===0n){k/=p*p;m*=p}const t=isq(k);return t*t===k?[m*t,1n]:[m,k]};
+// ---- √をふくむ数: {k: 分数} の和（k は√の中の整数）
+const sc=s=>{for(const k in s)if(!s[k].n)delete s[k];return s},R=q=>sc({1:q}),sa=(a,b)=>{const r={...a};for(const k in b)r[k]=r[k]?qa(r[k],b[k]):b[k];return sc(r)};
+const sm=(a,b)=>{const r={};for(const i in a)for(const j in b){const x=BigInt(i),y=BigInt(j),g=gcd(x,y),k=String(x/g*(y/g)),q=qm(qm(a[i],b[j]),Q(g));r[k]=r[k]?qa(r[k],q):q}return sc(r)};
+const sf=s=>Object.keys(s).reduce((t,k)=>t+qf(s[k])*Math.sqrt(Number(k)),0),isR=s=>Object.keys(s).every(k=>k==='1'),rq=s=>s[1]||Q(0);
+const pf=n=>{for(let p=2n;p*p<=n&&p<4000n;p++)if(n%p===0n)return p;return n};
+function inv(s){let u=R(Q(1)),t=s;for(let i=0;i<8&&!isR(t);i++){const k=Object.keys(t).find(k=>k!=='1'),p=pf(BigInt(k)),c={};for(const j in t)c[j]=BigInt(j)%p===0n?Q(-t[j].n,t[j].d):t[j];u=sm(u,c);t=sm(t,c)}return isR(t)&&rq(t).n?sm(u,R(qv(Q(1),rq(t)))):null}
+const rs=q=>{if(q.n<0n)return null;const[m,k]=surd(q.n*q.d);return sc({[k]:Q(m,q.d)})};
+function ssq(s){const K=Object.keys(s);if(!K.length)return{};if(isR(s))return rs(rq(s));if(K.length===2&&s[1]){const k=K.find(x=>x!=='1'),p=s[1],q=s[k],D=qa(qm(p,p),qm(qm(q,q),Q(-BigInt(k))));if(D.n<0n)return null;const d=rs(D);if(!isR(d))return null;const h=Q(1,2),u=rs(qm(qa(p,rq(d)),h)),w=qm(qa(p,Q(-rq(d).n,rq(d).d)),h),v=w.n<0n?null:rs(w);if(!u||!v)return null;const r=sa(u,q.n<0n?sm(v,R(Q(-1))):v);return sf(r)<0?sm(r,R(Q(-1))):r}return null}
+// ---- 値 {s:正確な形 または null, f:小数}
+const W=(s,f)=>{if(s&&Object.values(s).some(q=>ab(q.n)>BIG||q.d>BIG))s=null;return{s,f:s?sf(s):f}},wr=(n,d=1)=>W(R(Q(n,d)));
+const wa=(a,b)=>W(a.s&&b.s&&sa(a.s,b.s),a.f+b.f),wm=(...x)=>x.reduce((a,b)=>W(a.s&&b.s&&sm(a.s,b.s),a.f*b.f)),wn=a=>wm(a,wr(-1)),ws=(a,b)=>wa(a,wn(b)),wi=a=>W(a.s&&inv(a.s),1/a.f),wv=(a,b)=>wm(a,wi(b)),wq=a=>W(a.s&&ssq(a.s),Math.sqrt(Math.max(0,a.f)));
+// ---- 表示
+const fr=(a,b)=>`<span class="f"><i>${a}</i><i>${b}</i></span>`,rt=n=>/class="f"/.test(n)?`√(${n})`:`<span class="rt">√<i>${n}</i></span>`;
+const near=(x,p)=>{if(Math.abs(x)<1e-12)return'0';const a=Math.abs(x),k=p??(a>=100?2:a>=1?3:4);const s=a.toFixed(k).replace(/\.?0+$/,'');return(x<0?'−':'')+s};
+const decs=q=>{let d=q.d,a=0,b=0;while(d%2n===0n){d/=2n;a++}while(d%5n===0n){d/=5n;b++}return d===1n?Math.max(a,b):-1};
+let DE=false;
+function xs(s){const K=Object.keys(s).sort((a,b)=>+a-+b);if(K.length>1&&s[K[0]].n<0n)K.sort((a,b)=>(s[a].n<0n)-(s[b].n<0n)||+a-+b);if(!K.length)return'0';if(DE&&isR(s)&&decs(s[1])>=0&&decs(s[1])<5)return near(sf(s),6);const D=K.reduce((m,k)=>lcm(m,s[k].d),1n);const t=K.map((k,i)=>{const n=s[k].n*(D/s[k].d),a=ab(n);return(n<0n?(i?' − ':'−'):i?' ＋ ':'')+(k==='1'?a:(a===1n?'':a)+rt(k))}).join('');
+  if(D===1n)return t;const n=K.length===1&&s[K[0]].n<0n;return(n?'−':'')+fr(n?t.slice(1):t,D)}
+const X=v=>v.s?xs(v.s):'約'+near(v.f),sum=v=>v.s&&Object.keys(v.s).length>1&&!Object.values(v.s).some(q=>q.d>1n),Xp=v=>v.f<0||sum(v)?`(${X(v)})`:X(v),sqr=v=>v.s&&isR(v.s)&&rq(v.s).d===1n&&v.f>=0?X(v)+'²':`(${X(v)})²`;
+const tm=v=>v.s&&isR(v.s)&&decs(rq(v.s))>=0&&decs(rq(v.s))<5;
+const ap=v=>tm(v)&&rq(v.s).d!==1n&&!DE?near(v.f,5):v.s&&!(isR(v.s)&&(rq(v.s).d===1n||DE&&decs(rq(v.s))>=0))?'約'+near(v.f):'';
+const I=c=>`<span class="x">${c}</span>`;
+// ---- 角 {d:度(分数) または null, f:度の小数, sin, cos}
+const TB={0:['0','1'],15:['√6/4-√2/4','√6/4+√2/4'],30:['1/2','√3/2'],45:['√2/2','√2/2'],60:['√3/2','1/2'],75:['√6/4+√2/4','√6/4-√2/4'],90:['1','0']};
+const ERR=m=>{throw{m}};
+function parse(t,nm){const s=t.normalize('NFKC').replace(/[−‐―–ー]/g,'-').replace(/[×✕*・]/g,'*').replace(/÷|⁄/g,'/').replace(/[°度\s,]/g,''),T=s.match(/\d+(?:\.\d+)?|\.\d+|./g)||[];let i=0;const bad=()=>ERR(`「${nm}」の数が読めません。5 や 2.5、3/5、2√3、1+√3 のように入れてください。`);if(s.length>40)bad();
+  const num=t=>{const[a,b='']=t.split('.');if(t.length>10)bad();return R(Q(BigInt((a||'0')+b),10n**BigInt(b.length)))};
+  const E=()=>{let a=M();while(T[i]==='+'||T[i]==='-'){const o=T[i++],b=M();a=sa(a,o==='-'?sm(b,R(Q(-1))):b)}return a},M=()=>{let a=U();for(;;){if(T[i]==='*'){i++;a=sm(a,U())}else if(T[i]==='/'){i++;const b=inv(U());if(!b)bad();a=sm(a,b)}else if(T[i]==='√'||T[i]==='(')a=sm(a,P());else return a}},U=()=>T[i]==='-'?(i++,sm(U(),R(Q(-1)))):T[i]==='+'?(i++,U()):P(),
+  P=()=>{const t=T[i++];if(t==='('){const e=E();if(T[i++]!==')')bad();return e}if(t==='√'){const e=P(),r=ssq(e);if(!r)bad();return r}if(t&&/^[\d.]*\d$/.test(t))return num(t);bad()};
+  const e=E();if(i<T.length)bad();return W(e)}
+const LIT={};const lit=t=>LIT[t]||(LIT[t]=parse(t,''));
+const eqv=(a,b)=>a.s&&b.s&&!Object.keys(sa(a.s,sm(b.s,R(Q(-1))))).length;
+let ST=[];const step=(t,...e)=>ST.push([t,e.filter(Boolean).join('<br>')]);
+const tip=(t,d)=>`${t} <button type="button" class="i" data-tip="${d}" aria-label="説明">i</button>`;
+const stat=(v,l,d)=>`<div class="stat"><div class="n">${v}</div><div class="l">${tip(l,d)}</div></div>`,vv=v=>X(v)+(ap(v)?`<small>${ap(v)}</small>`:'');
+const steps=s=>`<h2 class="sub">${tip('途中の式','答えが出るまでの計算を、順番に書いたものです。自分のノートとくらべてください。')}</h2><ol class="steps">${s.map(a=>`<li><p>${a[0]}</p>${a[1]?`<div class="ex">${a[1]}</div>`:''}</li>`).join('')}</ol>`;
+function tx(h){const d=document.createElement('div');d.innerHTML=h;d.querySelectorAll('.rt>i').forEach(e=>{if(/[＋−]/.test(e.textContent))e.textContent=`(${e.textContent})`});let f;while(f=[...d.querySelectorAll('.f')].find(e=>!e.querySelector('.f'))){const[a,b]=[...f.children].map(e=>e.textContent);f.replaceWith((/[＋−]/.test(a)?`(${a})`:a)+'/'+b)}return d.textContent}
+// ---- 角 {q: πの何倍か（分数。ちょうどでなければ null）, f: ラジアンの小数}
+const PI=Math.PI,qn=q=>Q(-q.n,q.d),Z0=Q(0),aq=(n,d=1)=>{const q=typeof n==='object'?n:Q(n,d);return{q,f:qf(q)*PI}},af=f=>({q:null,f});
+const ad=(a,b)=>a.q&&b.q?aq(qa(a.q,b.q)):af(a.f+b.f),an=a=>a.q?aq(qn(a.q)):af(-a.f),ak=(a,k)=>a.q?aq(qm(a.q,k)):af(a.f*qf(k)),as=(a,b)=>ad(a,an(b)),same=(a,b)=>a.q&&b.q?a.q.n===b.q.n&&a.q.d===b.q.d:Math.abs(a.f-b.f)<1e-9;
+const deg=()=>$('un').value==='d',q180=q=>qm(q,Q(180));
+const pif=q=>{if(!q.n)return'0';const n=ab(q.n),t=(n===1n?'':n)+'π';return(q.n<0n?'−':'')+(q.d===1n?t:fr(t,q.d))},dgs=(a,k=2)=>a.q?(q=>q.d===1n||decs(q)>=0&&decs(q)<5?near(qf(q),5)+'°':(q.n<0n?'−':'')+fr(ab(q.n),q.d)+'°')(q180(a.q)):'約'+near(a.f*180/PI,k)+'°',rds=a=>a.q?pif(a.q):'約'+near(a.f,3);
+const ash=a=>deg()?dgs(a):rds(a),ash2=a=>ash(a)+(a.q?'':`<small>（${deg()?rds(a):dgs(a)}）</small>`);
+function trig(a){if(!a.q)return{sin:W(null,Math.sin(a.f)),cos:W(null,Math.cos(a.f))};let d=q180(a.q),t=d.n%(360n*d.d);if(t<0n)t+=360n*d.d;d=Q(t,d.d);const f=qf(d),r=f<=90?f:f<=180?180-f:f<=270?f-180:360-f,k=d.d===1n?TB[r]:null,sg=(v,m)=>m?wn(v):v;if(k)return{sin:sg(lit(k[0]),f>180),cos:sg(lit(k[1]),f>90&&f<270)};if(d.d===2n&&d.n%45n===0n){const c=trig(aq(qm(Q(2),a.q))).cos;return{sin:sg(hs(wm(wr(1,2),ws(wr(1),c))),f>180),cos:sg(hs(wm(wr(1,2),wa(wr(1),c))),f>90&&f<270)}}const e=f*PI/180;return{sin:W(null,Math.sin(e)),cos:W(null,Math.cos(e))}}
+const z0=v=>v.s?!Object.keys(v.s).length:Math.abs(v.f)<1e-12,tanV=g=>z0(g.cos)?null:g.t||wv(g.sin,g.cos);
+// 2重の√もそのまま書けるようにする（h: 表示用）
+function hs(q){const r=wq(q);if(r.s||!q.s||q.f<=0)return r;const D=Object.values(q.s).reduce((m,x)=>lcm(m,x.d),1n),[m,k]=surd(D),n=wm(q,wr(D*k)),t=rt(xs(n.s)),d=m*k;let a=1n;const g=Object.values(n.s).reduce((u,x)=>gcd(u,x.n),0n),[c]=surd(g);let e=d,o=c;const w=gcd(o,e);o/=w;e/=w;a=o;const u=rt(xs(wm(n,wr(1,c*c)).s)),y=(a===1n?'':a)+u;r.h=e===1n?y:fr(y,e);return r}
+const neg=v=>{const r=wn(v);if(v.h)r.h=v.h.startsWith('−')?v.h.slice(1):'−'+v.h;return r};
+const Y=v=>v.h||X(v),Yp=v=>v.h?`(${v.h})`:Xp(v),yap=v=>v.h?'約'+near(v.f):ap(v),eqY=v=>v.s||v.h?`＝ ${Y(v)}${yap(v)?`<span class="nw">（${yap(v)}）</span>`:''}`:`≒ ${near(v.f)}`,yv=v=>v===null?'なし':Y(v)+(yap(v)?`<small>${yap(v)}</small>`:'');
+const TT=[[0,'0'],[15,'2-√3'],[30,'√3/3'],[45,'1'],[60,'√3'],[75,'2+√3']];
+const FN={sin:t=>Math.sin(t),cos:t=>Math.cos(t),tan:t=>Math.tan(t)};
+// 値から角（sin: −π/2〜π/2、cos: 0〜π、tan: −π/2〜π/2）
+function arc(fn,v){const m=wn(v);if(fn==='tan'){for(const[d,t]of TT){if(eqv(lit(t),v))return aq(d,180);if(eqv(lit(t),m))return aq(-d,180)}return af(Math.atan(v.f))}
+  for(const d in TB){const x=lit(TB[d][fn==='sin'?0:1]);if(eqv(x,v))return aq(+d,180);if(eqv(x,m))return fn==='sin'?aq(-d,180):aq(180-d,180)}const c=Math.max(-1,Math.min(1,v.f));return af(fn==='sin'?Math.asin(c):Math.acos(c))}
+const uniq=A=>A.filter((a,i)=>A.findIndex(b=>same(a,b))===i),srt=A=>uniq(A).sort((a,b)=>a.f-b.f),T2=aq(2);
+const norm=a=>{let x=a;while(x.f<-1e-9)x=ad(x,T2);while(x.f>2*PI-1e-9)x=as(x,T2);return x};
+// 1まわりの中の答え
+function turn(fn,v){if(fn!=='tan'&&Math.abs(v.f)>1+1e-12)return[];const a=arc(fn,v);return srt((fn==='sin'?[a,as(aq(1),a)]:fn==='cos'?[a,an(a)]:[a,ad(a,aq(1))]).map(norm))}
+const DM={a:['0≦θ＜2π',0,2,1,0],b:['0≦θ≦2π',0,2,1,1],c:['−π≦θ＜π',-1,1,1,0],d:['0≦θ≦π',0,1,1,1],e:['0≦θ≦π/2',0,[1,2],1,1],f:['−π/2＜θ＜π/2',[-1,2],[1,2],0,0],g:['すべての角（一般解）',0,2,1,0]};
+const mkA=x=>Array.isArray(x)?aq(...x):aq(x),dom=(P)=>{const k=$('dm').value,d=DM[k],g=k==='g';return{lo:mkA(d[1]),hi:g&&P?P:mkA(d[2]),li:!!d[3],hc:!!d[4],g}};
+const inD=(x,D)=>(D.li?x.f>=D.lo.f-1e-9:x.f>D.lo.f+1e-9)&&(D.hc?x.f<=D.hi.f+1e-9:x.f<D.hi.f-1e-9);
+// t = kθ+p が base（＋2nπ）になる θ を全部
+function occ(base,k,p,D){const r=[],kf=qf(k),t0=kf*D.lo.f+p.f,t1=kf*D.hi.f+p.f;for(const b of base)for(let n=Math.floor((t0-b.f)/2/PI)-1;n<=Math.ceil((t1-b.f)/2/PI)+1;n++){const th=ak(as(ad(b,aq(2*n)),p),Q(k.d,k.n));if(inD(th,D))r.push(th)}return srt(r)}
+// 区切りの点で分けて、条件に合う範囲をつなげる
+function ints(cr,D,test){const inn=cr.filter(c=>c.f>D.lo.f+1e-9&&c.f<D.hi.f-1e-9),P=[D.lo,...inn,D.hi],E=[];P.forEach((c,i)=>{const end=i===0?D.li:i===P.length-1?D.hc:true;E.push([c,c,end&&test(c.f,1)]);if(i<P.length-1)E.push([c,P[i+1],test((c.f+P[i+1].f)/2,0),1])});const R=[];let cur=null;for(const[a,b,ok,sg]of E){if(!ok){cur=null;continue}if(cur){cur.b=b;cur.bi=!sg}else R.push(cur={a,b,ai:!sg,bi:!sg})}return R}
+const cmp=(g,rel,e=1e-9)=>{const s=Math.abs(g)<e?0:g;return rel==='='?s===0:rel==='>'?s>0:rel==='>='?s>=0:rel==='<'?s<0:s<=0},SY={'=':'＝','>':'＞','>=':'≧','<':'＜','<=':'≦'},FL={'=':'=','>':'<','<':'>','>=':'<=','<=':'>='};
+const isP=r=>r.a===r.b,le=i=>i?'≦':'＜';
+const iv=(r,V,S)=>isP(r)?`${V} ＝ ${S(r.a)}`:r.a.inf&&r.b.inf?`${V} はすべての数`:r.a.inf?`${V} ${le(r.bi)} ${S(r.b)}`:r.b.inf?`${V} ${r.ai?'≧':'＞'} ${S(r.a)}`:`${S(r.a)} ${le(r.ai)} ${V} ${le(r.bi)} ${S(r.b)}`;
+// ---- すべての角（一般解）のまとめ
+function period(L,P,key){let p=P;const shift=(s,x)=>{let y=s?ad(x,s):x;while(y.f>P.f-1e-9)y=as(y,P);while(y.f<-1e-9)y=ad(y,P);return y};for(const n of[2,3,2,2,3]){const s=ak(p,Q(1,n)),A=L.map(r=>key(r)),ok=L.every(r=>{const w=key(r).map((x,i)=>i<2?shift(s,x):x);return A.some(v=>same(shift(null,v[0]),w[0])&&same(shift(null,v[1]),w[1])&&v[2]===w[2]&&v[3]===w[3])});if(ok&&L.length%n===0)p=s}return p}
+const nP=(P)=>{if(deg())return near(qf(q180(P.q)),4)+'°×n';const q=P.q,t=(q.n===1n?'':q.n)+'nπ';return q.d===1n?t:fr(t,q.d)};
+const plusN=(x,P)=>x.q&&!x.q.n?nP(P):`${ash(x)} ＋ ${nP(P)}`;
+function wrapG(R,P){if(R.length>1){const f=R[0],l=R[R.length-1];if(f.ai&&!f.a.f&&!isP(l)&&same(l.b,P)){R=[{a:as(l.a,P),b:f.b,ai:l.ai,bi:f.bi},...R.slice(1,-1)]}}return R}
+const cutP=(R,p)=>R.filter(r=>r.a.f<p.f-1e-9).filter((r,i,A)=>!A.slice(0,i).some(o=>{const d=(r.a.f-o.a.f)/p.f;return Math.abs(d-Math.round(d))<1e-7}));
+// ---- 表示の部品
+const V=c=>`<span class="x">${c}</span>`;
+const lin=(L)=>{let o='';L.forEach(([v,u])=>{if(z0(v))return;const n=v.f<0,a=n?wn(v):v,one=eqv(a,wr(1)),c=u&&one?'':sum(a)&&u?`(${X(a)})`:X(a);o+=(o?(n?' − ':' ＋ '):n?'−':'')+c+(u?c?u:u.trim():'')});return o||'0'};
+const inner=(k,p)=>{const a=qf(k)===1?'θ':(k.d===1n?k.n:X(W(R(k))))+'θ',t=p.q&&!p.q.n?'':p.f<0?` − ${ash(an(p))}`:` ＋ ${ash(p)}`;return a+t},plain1=(k,p)=>qf(k)===1&&p.q&&!p.q.n;
+const fnT=(fn,k,p)=>plain1(k,p)?fn+'θ':p.q&&!p.q.n&&k.d===1n?`${fn}${inner(k,p)}`:`${fn}(${inner(k,p)})`;
+const big=(h,l='答え',d='計算の答えです。ちょうどの値にならないときは「約」をつけています。')=>`<div class="res"><div class="lb">${tip(l,d)}</div><div class="big" style="font-size:1.35rem">${h}</div></div>`;
+const list=(L,f)=>L.map((x,i)=>`<span class="nw">${f(x)}${i<L.length-1?'、':''}</span>`).join('');
+const QD=f=>{const d=((f*180/PI)%360+360)%360;for(const[k,n]of[[0,'x軸の正の部分'],[90,'y軸の正の部分'],[180,'x軸の負の部分'],[270,'y軸の負の部分'],[360,'x軸の正の部分']])if(Math.abs(d-k)<1e-9)return n;return'第'+(Math.floor(d/90)+1)+'象限'};
+function cfig(o){const cx=150,cy=122,r=84,P=(t,R=r)=>[(cx+R*Math.cos(t)).toFixed(1),(cy-R*Math.sin(t)).toFixed(1)];let s=`<path d="M22 ${cy}H278M${cx} 238V8" stroke="#94a3b8" stroke-width="1.2"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#1d4ed8" stroke-width="1.8"/><text class="s" x="${cx+r+4}" y="${cy+14}">1</text><text class="s" x="${cx+5}" y="${cy-r-5}">1</text><text class="s" x="${cx-r-4}" y="${cy+14}" text-anchor="end">−1</text><text class="s" x="${cx+5}" y="${cy+r+14}">−1</text>`;
+  [0,1,2,3].forEach(i=>{if((o.pts||[]).some(p=>Math.abs(Math.sin((p.a.f-i*PI/2)/2))<.13))s=s.replace([`>1</text><text class="s" x="${cx+5}" y="${cy-r-5}"`,`y="${cy-r-5}">1<`,'text-anchor="end">−1<',`y="${cy+r+14}">−1<`][i],m=>m.replace(/>−?1</,'><'))});
+  (o.lines||[]).forEach(([f,v])=>{if(f==='tan'){const l=112/Math.hypot(1,v)/r;s+=`<path d="M${cx-r*l} ${cy+r*l*v}L${cx+r*l} ${cy-r*l*v}" stroke="#059669" stroke-width="1.8" stroke-dasharray="6 4"/>`}else if(Math.abs(v)<1.3)s+=f==='sin'?`<path d="M30 ${cy-r*v}H270" stroke="#059669" stroke-width="1.8" stroke-dasharray="6 4"/>`:`<path d="M${cx+r*v} 14V232" stroke="#059669" stroke-width="1.8" stroke-dasharray="6 4"/>`});
+  (o.arcs||[]).forEach(([a,b])=>{const n=b-a;if(n>=2*PI-1e-9)s+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#f59e0b" stroke-width="7" stroke-opacity=".75"/>`;else if(n>1e-9)s+=`<path d="M${P(a)}A${r} ${r} 0 ${n>PI?1:0} 0 ${P(b)}" fill="none" stroke="#f59e0b" stroke-width="7" stroke-opacity=".75"/>`});
+  if(o.ang){const t=o.ang.f,x=cx+r*Math.cos(t),y=cy-r*Math.sin(t),m=((t%(2*PI))+2*PI)%(2*PI);if(m>1e-9)s+=`<path d="M${cx+22} ${cy}A22 22 0 ${m>PI?1:0} 0 ${P(m,22)}" fill="none" stroke="#f59e0b" stroke-width="2.4"/>`;s+=`<path d="M${x} ${y}V${cy}" stroke="#dc2626" stroke-width="2.6"/><path d="M${cx} ${cy}H${x}" stroke="#059669" stroke-width="3.2"/><path d="M${cx} ${cy}L${x} ${y}" stroke="#1d4ed8" stroke-width="2.4"/>`;if(Math.abs(Math.sin(t))>.24)s+=`<text x="${x+(Math.cos(t)<0?-6:6)}" y="${(y+cy)/2+4}" class="q" text-anchor="${Math.cos(t)<0?'end':'start'}">sin</text>`;if(Math.abs(Math.cos(t))>.3)s+=`<text x="${(x+cx)/2}" y="${cy+(Math.sin(t)<0?-6:15)}" text-anchor="middle" style="fill:#059669">cos</text>`}
+  const seen=[];(o.pts||[]).forEach(p=>{const t=p.a.f,[x,y]=P(t);if(o.ray)s+=`<path d="M${cx} ${cy}L${x} ${y}" stroke="#1d4ed8" stroke-width="1.6"/>`;if(seen.some(u=>Math.abs(Math.sin((u-t)/2))<1e-7))return;seen.push(t);const c=Math.cos(t),[lx,ly]=P(t,r+(Math.abs(c)<.25?13:11));s+=`<circle cx="${x}" cy="${y}" r="4.6" fill="${p.open?'#fff':'#dc2626'}" stroke="#dc2626" stroke-width="2"/>`;s+=`<text x="${(+lx+(Math.abs(Math.sin(t))<.1?4*Math.sign(c):Math.abs(c)<.1?8:0)).toFixed(1)}" y="${(+ly+(Math.abs(Math.sin(t))<.1?-8:Math.sin(t)<0?8:2)).toFixed(1)}" class="q" text-anchor="${Math.abs(c)<.1?'start':c<0?'end':'start'}">${tx(ash(p.a))}</text>`});
+  return`<div class="fig"><svg viewBox="0 0 300 246" role="img" aria-label="単位円の図">${s}</svg></div>`}
+// ---- 入力
+const blank=id=>!$(id).value.trim(),val=(id,nm,d=0)=>blank(id)?wr(d):parse($(id).value,nm),rat=(id,nm,d=0)=>{const v=val(id,nm,d);if(!v.s||!isR(v.s))ERR(`「${nm}」は、√のない数で入れてください。`);return rq(v.s)};
+function angIn(id,nm){let s=$(id).value.normalize('NFKC').replace(/[−‐―–ー]/g,'-').replace(/pi|ぱい|パイ|Π/gi,'π').replace(/度/g,'°').replace(/[×✕*・\s,]|ラジアン|rad/g,'').replace(/÷/g,'/').replace(/\((\d+\/\d+)\)/g,'$1');if(!s)return aq(0);const bad=()=>ERR(`「${nm}」の角が読めません。7π/6 や -π/3、210° のように入れてください。`);if(s.length>30)bad();
+  const N=t=>{if(!/^\d{0,8}(\.\d{1,6})?$/.test(t)||t==='.'||!t)bad();const[a,b='']=t.split('.');return Q(BigInt((a||'0')+b),10n**BigInt(b.length))},D=t=>{const q=N(t);if(!q.n)bad();return q};let r=aq(0);const T=s.match(/[+-]?[^+-]+/g);if(!T||T.join('')!==s)bad();
+  for(const t of T){const m=t.match(/^([+-]?)([\d.]*)(?:\/([\d.]+))?(π?)(?:\/([\d.]+))?(°?)$/);if(!m||!m[2]&&!m[4]||m[4]&&m[6]||m[3]&&m[5]&&!m[4])bad();let q=m[2]?N(m[2]):Q(1);if(m[3])q=qv(q,D(m[3]));if(m[5])q=qv(q,D(m[5]));if(m[1]==='-')q=qn(q);r=ad(r,m[4]?aq(q):m[6]||deg()||/°/.test(s)&&!/π/.test(s)?aq(qv(q,Q(180))):q.n?af(qf(q)):aq(0))}
+  if(Math.abs(r.f)>1e4)ERR(`「${nm}」の角が大きすぎます。`);return r}
+let share='';
+// ---- 1 角と値
+const TBL=[0,30,45,60,90,120,135,150,180,210,225,240,270,300,315,330,360];
+const three=(g,n='θ')=>`<div class="stats">${stat(yv(g.sin),'sin'+n,'単位円（半径1の円）の上の点の高さ（y座標）です。')}${stat(yv(g.cos),'cos'+n,'単位円の上の点の、横の位置（x座標）です。')}${stat(yv(tanV(g)),'tan'+n,'sin÷cos で、線のかたむきを表します。cos が0のときは、値がありません。')}</div>`;
+function go1(){const a=angIn('th','角 θ'),r=val('r1','半径 r'),g=trig(a),t=tanV(g),n=norm(a);if(r.f<0)ERR('半径は、0より大きい数を入れてください。');
+  if(a.q&&!blank('th')){const isD=/[°度]/.test($('th').value)||deg()&&!/π|pi/i.test($('th').value);step('180° ＝ π（ラジアン）を使って直します。',isD?`${dgs(a)} × ${fr('π','180°')} ＝ ${pif(a.q)}`:`${pif(a.q)} × ${fr('180°','π')} ＝ ${dgs(a)}`)}else if(!a.q)step('πのつかない数は、そのままラジアンとして考えます。',`${near(a.f,4)} × ${fr('180°','π')} ≒ ${dgs(a)}`);
+  if(!same(n,a)){const k=Math.round((a.f-n.f)/2/PI),m=Math.abs(k);step(`1まわりは ${ash(T2)} です。${k>0?`${m}まわり分をひいて`:`${m}まわり分をたして`}、0 から ${ash(T2)} の間の角に直します。`,`${ash(a)} ${k>0?'−':'＋'} ${ash(aq(2*m))} ＝ ${ash(n)}`)}
+  const d=n.f*180/PI,ref=d<=90+1e-9?n:d<=180+1e-9?as(aq(1),n):d<=270+1e-9?as(n,aq(1)):as(T2,n),onA=/軸/.test(QD(n.f));
+  if(onA)step('ちょうど軸の上にくる角なので、単位円の点の座標を、そのまま読みます。',`点の座標は (${Y(g.cos)}, ${Y(g.sin)})`);else{const rg=trig(ref),q=QD(n.f);
+    if(q!=='第1象限')step(`${q}の角です。x軸との間の角（鋭角）で大きさを考えて、プラス・マイナスは場所で決めます。`,`x軸との間の角 ＝ ${ash(ref)}`,`${q}では、sin は${g.sin.f<0?'マイナス':'プラス'}、cos は${g.cos.f<0?'マイナス':'プラス'}、tan は${t.f<0?'マイナス':'プラス'}`);
+    const rd=Math.round(ref.f*180/PI*10)/10,ex=rg.sin.s;if(ex&&(rd===15||rd===75)){const A=aq(1,4),B=aq(1,6),o=rd===15?'−':'＋',p=trig(A),u=trig(B);step(`${ash(ref)} ＝ ${ash(A)} ${o} ${ash(B)} なので、加法定理で出します。`,`sin(${ash(A)} ${o} ${ash(B)}) ＝ ${X(p.sin)} × ${X(u.cos)} ${o} ${X(p.cos)} × ${X(u.sin)} ＝ ${X(rg.sin)}`,`cos(${ash(A)} ${o} ${ash(B)}) ＝ ${X(p.cos)} × ${X(u.cos)} ${rd===15?'＋':'−'} ${X(p.sin)} × ${X(u.sin)} ＝ ${X(rg.cos)}`)}
+    else if(rg.sin.h){const c=trig(ak(ref,Q(2)));step(`${ash(ref)} は ${ash(ak(ref,Q(2)))} の半分なので、半角の公式で出します。`,`sin²${ash(ref)} ＝ ${fr(`1 − cos${ash(ak(ref,Q(2)))}`,2)} ＝ ${X(wm(wr(1,2),ws(wr(1),c.cos)))} より、sin${ash(ref)} ＝ ${Y(rg.sin)}`,`cos²${ash(ref)} ＝ ${fr(`1 ＋ cos${ash(ak(ref,Q(2)))}`,2)} ＝ ${X(wm(wr(1,2),wa(wr(1),c.cos)))} より、cos${ash(ref)} ＝ ${Y(rg.cos)}`)}
+    else if(ex)step(rd===45?'直角二等辺三角形の辺の比 1：1：√2 から出します。':'30°・60°・90° の直角三角形の辺の比 1：2：√3 から出します。',`sin${ash(ref)} ＝ ${X(rg.sin)}、cos${ash(ref)} ＝ ${X(rg.cos)}`);
+    else step('ちょうどの値にならない角なので、小数で表します。',`sin${ash(ref)} ≒ ${near(rg.sin.f,4)}、cos${ash(ref)} ≒ ${near(rg.cos.f,4)}`);
+    if(q!=='第1象限'||!same(n,a))step(q==='第1象限'?'何まわりしても、点の場所は同じなので、値も同じです。':'場所に合わせて、プラス・マイナスをつけます。',`sinθ ${eqY(g.sin)}、cosθ ${eqY(g.cos)}`)}
+  if(t&&!t.s&&g.sin.h){const x=parse(Math.abs(t.f)<1?'√2-1':'√2+1','');g.t=t.f<0?wn(x):x}const tt=tanV(g);
+  step('tan は、sin ÷ cos です。',tt?`tanθ ＝ ${Yp(g.sin)} ÷ ${Yp(g.cos)} ${eqY(tt)}`:'cosθ ＝ 0 で、0でわることはできないので、tanθ はありません。');
+  let ex='';if(r.f>0){if(a.f<=0||a.f>2*PI+1e-9)$('msg').textContent='おうぎ形の計算は、角が 0 より大きく1まわり以下のときだけ出します。';else{const PV=(v)=>a.q?((c)=>{const s=X(c);return c.s?(eqv(c,wr(1))?'':(sum(c)?`(${s})`:s))+'π':'約'+near(c.f*PI)})(v):'約'+near(v.f),fA=a.q?W({...R(a.q)}):W(null,a.f),l=wm(r,fA),S=wm(wr(1,2),r,r,fA),u=a.q?PI:1;step('おうぎ形の弧の長さと面積は、ラジアンを使うと短い式になります（中心角 θ はラジアン）。',`${V('l')} ＝ ${V('r')}θ ＝ ${Xp(r)} × ${rds(a)} ＝ ${PV(l)}`,`${V('S')} ＝ ${fr(1,2)}${V('r')}²θ ＝ ${fr(1,2)} × ${sqr(r)} × ${rds(a)} ＝ ${PV(S)}`);ex=`<div class="stats">${stat(PV(l)+(a.q?`<small>約${near(l.f*u)}</small>`:''),'弧の長さ l','半径と中心角から出した、おうぎ形の曲がった所の長さです。')}${stat(PV(S)+(a.q?`<small>約${near(S.f*u)}</small>`:''),'面積 S','おうぎ形の広さです。長さがcmなら、cm²です。')}</div>`;share='\n弧の長さ '+tx(PV(l))+'、面積 '+tx(PV(S))}}
+  const m=n.q?q180(n.q):null;share=(a.q?`θ＝${tx(pif(a.q))}＝${tx(dgs(a))}`:`θ＝${near(a.f,4)}（${tx(dgs(a))}）`)+`\nsinθ＝${tx(Y(g.sin))}、cosθ＝${tx(Y(g.cos))}、tanθ＝${tt?tx(Y(tt)):'なし'}`+share;
+  return(blank('th')?'<p class="note">角を入れると、ここに答えが出ます。空欄は 0 のときと同じです。</p>':'')+big(a.q?`${pif(a.q)} ＝ ${dgs(a)}`:`${near(a.f,4)} ＝ ${dgs(a)}`,'ラジアン ＝ 度','同じ角を、ラジアン（πを使う形）と度（°）の両方で書いたものです。')+cfig({ang:a,pts:[{a}]})+three(g)+ex+`<div class="stats">${stat(QD(a.f),'角の場所','角をぐるっと回したときに、線が止まる場所です。右上から反時計回りに、第1・第2・第3・第4象限といいます。')}${stat(`${plusN(n,T2)}`,'同じ場所の角','1まわりするごとに同じ場所にもどるので、三角関数の値も同じになる角です。n は整数です。')}</div>`+steps(ST)
+  +`<h2 class="sub">${tip('よく出る角の表','テストによく出る角の一覧です。行を押すと、その角で計算します。')}</h2><div class="tw"><table><thead><tr><th>度</th><th>ラジアン</th><th>sin</th><th>cos</th><th>tan</th></tr></thead><tbody>${TBL.map(k=>{const A=aq(k,180),h=trig(A),t=tanV(h);return`<tr data-k="${k}"${m&&m.d===1n&&(Number(m.n)===k&&(k||a.f===0))?' class="me"':''}><td>${k}°</td><td>${pif(A.q)}</td><td>${X(h.sin)}</td><td>${X(h.cos)}</td><td>${t?X(t):'なし'}</td></tr>`}).join('')}</tbody></table></div>`}
+// ---- 2 加法定理・2倍角・半角
+function fromV(kid,vid,qid,N){const k=$(kid).value,v=val(vid,`${k}${N}の値`),q=+$(qid).value,sS=q<3?1:-1,cS=q===1||q===4?1:-1,s1=k==='sin'?sS:k==='cos'?cS:sS*cS,sg=(w,s)=>s<0?wn(w):w,one=wr(1);if(k!=='tan'&&Math.abs(v.f)>1+1e-12)ERR(`${k}${N} は、−1 から 1 までの値です。`);if(!z0(v)&&v.f*s1<0)ERR(`第${q}象限の角では、${k}${N} は${s1>0?'プラス':'マイナス'}になります。値か、${N}の場所を見なおしてください。`);let sin,cos;const pm=s=>s<0?'−':'',rr=o=>o.s?rt(X(o)):`√${near(o.f)}`;
+  if(k==='tan'){const c2=wi(wa(one,wm(v,v)));cos=sg(hs(c2),cS);sin=wm(v,cos);step(`tan${N} から cos${N} と sin${N} を出します。第${q}象限の角なので、cos${N} は${cS<0?'マイナス':'プラス'}です。`,`cos²${N} ＝ ${fr(1,`1 ＋ tan²${N}`)} ＝ ${fr(1,`1 ＋ ${sqr(v)}`)} ＝ ${X(c2)}`,`cos${N} ＝ ${pm(cS)}${rr(c2)} ＝ ${Y(cos)}`,`sin${N} ＝ tan${N} × cos${N} ＝ ${Y(sin)}`)}
+  else{const o=ws(one,wm(v,v)),w=k==='sin'?'cos':'sin',s=k==='sin'?cS:sS,u=s<0?neg(hs(o)):hs(o);sin=k==='sin'?v:u;cos=k==='sin'?u:v;step(`sin²${N} ＋ cos²${N} ＝ 1 から、${w}${N} を出します。第${q}象限の角なので、${w}${N} は${s<0?'マイナス':'プラス'}です。`,`${w}²${N} ＝ 1 − ${sqr(v)} ＝ ${X(o)}`,`${w}${N} ＝ ${pm(s)}${rr(o)}${Y(u)===pm(s)+rr(o)?'':' ＝ '+Y(u)}`)}
+  return{sin,cos}}
+const ang02=g=>{const a=Math.atan2(g.sin.f,g.cos.f);return a<0?a+2*PI:a};
+function go2(){const two=$('ft').value==='a';if(blank('va')&&(!two||blank('vb')))return'<p class="note">値を入れると、ここに答えが出ます。</p>';const a=fromV('ka','va','qa','α'),pr=(...z)=>z.map(Yp).join(' × '),A=['sin','cos'].map(k=>`${k}α ＝ ${Y(a[k])}`).join('、'),af0=ang02(a);
+  const say=(nm,g,t)=>`<h2 class="case">${nm}</h2>`+three({...g,t},nm);
+  if(two){const b=fromV('kb','vb','qb','β'),f=(s)=>{const o=s>0?'＋':'−',u=s>0?'−':'＋',m=s>0?wa:ws,w=s>0?ws:wa,S=m(wm(a.sin,b.cos),wm(a.cos,b.sin)),C=w(wm(a.cos,b.cos),wm(a.sin,b.sin)),n=`α${o}β`;step(`sin(${n}) を、加法定理で出します。`,`sin(${n}) ＝ sinα cosβ ${o} cosα sinβ`,`＝ ${pr(a.sin,b.cos)} ${o} ${pr(a.cos,b.sin)} ${eqY(S)}`);step(`cos(${n}) は、真ん中の記号が逆の「${u}」になります。`,`cos(${n}) ＝ cosα cosβ ${u} sinα sinβ`,`＝ ${pr(a.cos,b.cos)} ${u} ${pr(a.sin,b.sin)} ${eqY(C)}`);const g={sin:S,cos:C},t=Math.abs(C.f)<1e-12?null:wv(S,C);if(!t)g.cos=wr(0);step(`tan(${n}) は、sin ÷ cos です。`,t?`tan(${n}) ＝ ${Yp(S)} ÷ ${Yp(C)} ${eqY(t)}`:'cos が0なので、tan はありません。');return[n,g,t]},p=f(1),q=f(-1);
+    share=[p,q].map(([n,g,t])=>`sin(${n})＝${tx(Y(g.sin))}、cos(${n})＝${tx(Y(g.cos))}、tan(${n})＝${t?tx(Y(t)):'なし'}`).join('\n');share=`${tx(A)}、sinβ ＝ ${tx(Y(b.sin))}、cosβ ＝ ${tx(Y(b.cos))} のとき\n`+share;
+    return say(...[ '('+p[0]+')',p[1],p[2]])+say('('+q[0]+')',q[1],q[2])+cfig({ray:1,pts:[{a:af(af0)},{a:af(ang02(b))}]}).replace(/<text x="[^>]*class="q"[^>]*>[^<]*<\/text>/g,(()=>{let i=0;return m=>m.replace(/>[^<]*<\/text>/,`>${'αβ'[i++]}</text>`)})())+steps(ST)}
+  const S=wm(wr(2),a.sin,a.cos),C=k2(a),t2=Math.abs(C.f)<1e-12?null:wv(S,C),g2={sin:S,cos:t2?C:wr(0)};step('sin2α は、2倍角の公式で出します（加法定理で β を α にしたものです）。',`sin2α ＝ 2 sinα cosα ＝ 2 × ${pr(a.sin,a.cos)} ${eqY(S)}`);step('cos2α の公式は3つの形があります。計算しやすいものを使います。',`cos2α ＝ cos²α − sin²α ＝ 1 − 2sin²α ＝ 2cos²α − 1`,`＝ 1 − 2 × ${X(wm(a.sin,a.sin))} ${eqY(C)}`);step('tan2α は、sin2α ÷ cos2α です。',t2?`tan2α ＝ ${Yp(S)} ÷ ${Yp(C)} ${eqY(t2)}`:'cos2α ＝ 0 なので、tan2α はありません。');
+  const s2=wm(wr(1,2),ws(wr(1),a.cos)),c2=wm(wr(1,2),wa(wr(1),a.cos)),neg2=af0>PI+1e-9,hS=hs(s2),hC=neg2?neg(hs(c2)):hs(c2),q=+$('qa').value,R0=[['0','π/4'],['π/4','π/2'],['π/2','3π/4'],['3π/4','π']][q-1];step(`α/2 の場所を先に決めます。αが第${q}象限（0≦α＜2π）なら、α/2 は ${R0[0]} から ${R0[1]} の間なので、sin はプラス、cos は${neg2?'マイナス':'プラス'}です。`,'');step('半角の公式で出します。',`sin²${fr('α',2)} ＝ ${fr('1 − cosα',2)} ＝ ${X(s2)} より、sin${fr('α',2)} ${eqY(hS)}`,`cos²${fr('α',2)} ＝ ${fr('1 ＋ cosα',2)} ＝ ${X(c2)} より、cos${fr('α',2)} ${eqY(hC)}`);
+  const tH=Math.abs(c2.f)<1e-12?null:z0(a.sin)?wr(0):wv(ws(wr(1),a.cos),a.sin);step('tan(α/2) は、√ を使わないこの形が便利です。',tH?z0(a.sin)?`tan${fr('α',2)} ＝ 0`:`tan${fr('α',2)} ＝ ${fr('1 − cosα','sinα')} ＝ (${X(ws(wr(1),a.cos))}) ÷ ${Yp(a.sin)} ${eqY(tH)}`:'cos(α/2) ＝ 0 なので、tan(α/2) はありません。');
+  share=`${tx(A)} のとき\nsin2α＝${tx(Y(S))}、cos2α＝${tx(Y(C))}、tan2α＝${t2?tx(Y(t2)):'なし'}\nsin(α/2)＝${tx(Y(hS))}、cos(α/2)＝${tx(Y(hC))}、tan(α/2)＝${tH?tx(Y(tH)):'なし'}`;
+  return say('2α',g2,t2)+say('(α/2)',{sin:hS,cos:hC},tH)+'<p class="note">α/2 は、α が 0 から 2π の間にあるとして計算しています。</p>'+steps(ST)}
+const k2=a=>ws(wr(1),wm(wr(2),a.sin,a.sin));
+// ---- 3 合成
+function gou(a,b){const r2=wa(wm(a,a),wm(b,b)),r=hs(r2),c=wv(a,r),s=wv(b,r);let al=null;for(let d=-165;d<=180;d+=15){const A=aq(d,180),g=trig(A);if(eqv(g.sin,s)&&eqv(g.cos,c)){al=A;break}}if(!al)al=af(Math.atan2(b.f,a.f));
+  step('sinθ の前の数 a を横、cosθ の前の数 b をたてにして、点 (a, b) をとります。原点からの長さが r です。',`${V('r')} ＝ √(a² ＋ b²) ＝ ${rt(`${sqr(a)} ＋ ${sqr(b)}`)} ＝ ${Y(r)}`);step('点 (a, b) の向きの角を α とします。',`cosα ＝ ${fr('a',V('r'))} ${eqY(c)}、sinα ＝ ${fr('b',V('r'))} ${eqY(s)}`,`α ＝ ${ash2(al)}`);return{r,al,c,s}}
+const sinA=(al)=>`sin(θ${al.q&&!al.q.n?'':al.f<0?` − ${al.q?ash(an(al)):'β'}`:` ＋ ${al.q?ash(al):'α'}`})`.replace('sin(θ)','sinθ');
+const rC=r=>eqv(r,wr(1))?'':sum(r)?`(${Y(r)})`:Y(r);
+function pfig(a,b,al){const m=Math.max(Math.abs(a.f),Math.abs(b.f)),k=84/m,cx=150,cy=112,x=cx+a.f*k,y=cy-b.f*k,t=al.f,lx=Math.abs(a.f*k)<20;return`<div class="fig"><svg viewBox="0 0 300 226" role="img" aria-label="点(a,b)の図"><path d="M22 ${cy}H278M${cx} 220V6" stroke="#94a3b8" stroke-width="1.2"/><path d="M${x} ${cy}V${y}H${cx}" fill="none" stroke="#94a3b8" stroke-dasharray="4 3"/><path d="M${cx} ${cy}L${x} ${y}" stroke="#1d4ed8" stroke-width="2.8"/>${Math.abs(t)>.02?`<path d="M${cx+24} ${cy}A24 24 0 0 ${t>0?0:1} ${cx+24*Math.cos(t)} ${cy-24*Math.sin(t)}" fill="none" stroke="#f59e0b" stroke-width="2.4"/><text x="${cx+38*Math.cos(t/2)}" y="${cy-38*Math.sin(t/2)+4}" text-anchor="middle" style="fill:#b45309">α</text>`:''}<circle cx="${x}" cy="${y}" r="4.6" fill="#dc2626"/><text x="${Math.max(70,Math.min(230,x+(lx?12:0)))}" y="${y<cy?Math.max(14,y-9):Math.min(220,y+18)}" text-anchor="${lx?'start':'middle'}" class="q">(${tx(X(a))}, ${tx(X(b))})</text><text x="${(cx+x)/2+(a.f*b.f>=0?-10:10)}" y="${(cy+y)/2-6}" text-anchor="middle" class="v">r</text></svg></div>`}
+function go3(){const a=val('a3','a'),b=val('b3v','b'),c=val('c3','c');if(blank('a3')&&blank('b3v'))return'<p class="note">a と b を入れると、ここに答えが出ます。</p>';if(z0(a)&&z0(b))ERR('a と b が両方とも0なので、合成できません。');const G=gou(a,b),D=dom(),cc=z0(c)?'':c.f<0?` − ${X(wn(c))}`:` ＋ ${X(c)}`,E=`${rC(G.r)}${sinA(G.al)}${cc}`,be=!G.al.q&&G.al.f<0;step('まとめると、sin 1つの式になります。',`${lin([[a,' sinθ'],[b,' cosθ']])}${cc} ＝ ${E}`,G.al.q?'':be?`ただし β ＝ −α で、cosβ ${eqY(G.c)}、sinβ ${eqY(wn(G.s))}（β は ${ash2(an(G.al))}）`:'');
+  const al=G.al,nm=al.q?ash(al):'',t0=ad(D.lo,al),t1=ad(D.hi,al),T=`θ${al.q&&!al.q.n?'':al.f<0?` − ${al.q?ash(an(al)):'β'}`:` ＋ ${al.q?ash(al):'α'}`}`;let mx,mn;
+  const yAt=x=>{const g=trig(x);return wa(wa(wm(a,g.sin),wm(b,g.cos)),c)},cand=(up)=>{const L=occ([up?aq(1,2):aq(3,2)],Q(1),al,D).map(x=>({x,v:up?wa(G.r,c):ws(c,G.r),h:G.r.h})),e=[[D.lo,D.li],[D.hi,D.hc]].filter(z=>!D.g).map(([x,i])=>({x,v:yAt(x),i}));if(L.length)return{v:L[0].v,at:L.map(l=>l.x),peak:1};const m=e.reduce((p,q)=>(up?q.v.f>p.v.f+1e-9:q.v.f<p.v.f-1e-9)?q:p),w=e.filter(z=>Math.abs(z.v.f-m.v.f)<1e-9&&z.i);return{v:m.v,at:w.map(z=>z.x),none:!w.length}};mx=cand(1);mn=cand(0);
+  if(D.g)step('sin は −1 から 1 までの値になるので、最大・最小がすぐわかります。',`−1 ≦ sin ≦ 1 より、${X(mn.v)} ≦ ${V('y')} ≦ ${X(mx.v)}`);else{step(`θの範囲を、${T} の範囲に直します。`,`${iv({a:D.lo,b:D.hi,ai:D.li,bi:D.hc},'θ',ash)} より、${iv({a:t0,b:t1,ai:D.li,bi:D.hc},T,ash)}`);[[mx,'最大',aq(1,2),1],[mn,'最小',aq(3,2),0]].forEach(([m,n,p,u])=>step(m.peak?`この範囲に、sin が ${u?1:'−1'} になる所があるので、そこで${n}です。`:`この範囲では sin が ${u?1:'−1'} にならないので、範囲のはしで${n}になります。`,m.none?`はしの値 ${X(m.v)} に近づきますが、はしは範囲に入らないので、${n}値はありません。`:`θ ＝ ${list(m.at,ash)} のとき、${n}値 ${X(m.v)}`))}
+  const per=m=>m.none?'なし':yv(m.v),wh=m=>m.none?'':D.g?`θ ＝ ${plusN(m.at[0],T2)}`:`θ ＝ ${list(m.at,ash)}`,sb=(m)=>{const s=per(m),w=wh(m);return w?`${s}<small>${w}</small>`:s};share=`${tx(lin([[a,' sinθ'],[b,' cosθ']])+cc)} ＝ ${tx(E)}${al.q?'':`（${be?'β':'α'} は${tx(ash(be?an(al):al))}）`}\n${D.g?'':tx(DM[$('dm').value][0])+' で、'}最大値 ${mx.none?'なし':tx(X(mx.v))}、最小値 ${mn.none?'なし':tx(X(mn.v))}`;
+  return big(`${V('y')} ＝ ${E}`+(al.q?'':`<br><small>ただし ${be?'β':'α'} ＝ ${ash2(be?an(al):al)}</small>`))+pfig(a,b,al)+`<div class="stats">${stat(sb(mx),'最大値','選んだ範囲の中で、いちばん大きい値と、そのときの θ です。')}${stat(sb(mn),'最小値','選んだ範囲の中で、いちばん小さい値と、そのときの θ です。')}</div>`+steps(ST)}
+// ---- 4 方程式・不等式
+const rngT=(D,V0,k,p)=>D.g?`${V0} はすべての角`:iv({a:ad(ak(D.lo,k),p),b:ad(ak(D.hi,k),p),ai:D.li,bi:D.hc},V0,ash);
+function finish(D,cr,test,rel,P){ // θの答え
+  if(rel==='='){const L=cr.filter(c=>test(c.f,1));if(!L.length)return{none:1,L,h:'解なし'};if(D.g){const p=period(L,P,x=>[x,x,0,0]),M=L.filter(x=>x.f<p.f-1e-9);return{L,h:M.map(x=>`θ ＝ ${plusN(x,p)}`).join('、<br>')+'<br><small>（n は整数）</small>'}}return{L,h:`θ ＝ ${list(L,ash2)}`}}
+  let R=ints(cr,D,test);if(!R.length)return{none:1,R,h:'解なし'};const full=R.length===1&&same(R[0].a,D.lo)&&same(R[0].b,D.hi)&&R[0].ai===D.li&&R[0].bi===D.hc&&!isP(R[0]);if(full)return{all:1,R,h:D.g?'すべての角':iv(R[0],'θ',ash)+'<br><small>（範囲のすべての角）</small>'};
+  if(D.g){R=wrapG(R,P);const p=period(R,P,r=>[r.a,r.b,r.ai,r.bi]),M=cutP(R,p),S=x=>plusN(x,p);return{R,h:M.map(r=>isP(r)?`θ ＝ ${S(r.a)}`:iv(r,'θ',S)).join('、<br>')+'<br><small>（n は整数）</small>'}}return{R,h:R.map(r=>iv(r,'θ',ash2)).join('、<br>')}}
+const poles=[aq(1,2),aq(3,2)];
+function basic(fn,k,p,v,rel,Vn,pre){const kf=qf(k),P=ak(T2,Q(k.d,k.n)),D=dom(P),simple=plain1(k,p)||pre,al=!p.q,base=turn(fn,v),cr=occ(base,k,p,D),pol=fn==='tan'&&rel!=='='?occ(poles,k,p,D):[],ev=(f,pt)=>{const t=kf*f+p.f;if(fn==='tan'&&Math.abs(Math.cos(t))<1e-9)return false;return cmp(FN[fn](t)-v.f,rel)},eq=rel==='=',tt=plain1(k,p)?'θ':'t',ft=fn+(tt==='t'?' t':'θ');
+  if(!plain1(k,p))step(`かっこの中を1つの文字 t とおいて、t の範囲を先に出します。`,`t ＝ ${pre&&al?Vn:inner(k,p)}`,D.g?'θがすべての角なので、t もすべての角です。':`${rngT(D,'θ',Q(1),aq(0))} より、${rngT(D,'t',k,p)}`);
+  const F=finish(D,srt([...cr,...pol]),ev,rel,P),what={sin:'高さ（y座標）',cos:'横の位置（x座標）',tan:'線のかたむき'}[fn];
+  if(fn!=='tan'&&Math.abs(v.f)>1+1e-12)step(`${ft} は −1 から 1 までの値にしかなりません。`,`${ft} ${SY[rel]} ${X(v)} ${F.none?'となる角はありません':'は、いつも成り立ちます'}。`);
+  else{step(`単位円で、${what}が ${X(v)} になる所をさがします。${base.some(b=>!b.q)?'ちょうどの角にならないので、小数で表します。':''}`,`1まわり（0 から ${ash(T2)}）の中で ${ft} ＝ ${X(v)} となるのは、${tt} ＝ ${list(base,ash2)}`);
+    const tm0=x=>ad(ak(x,k),p);if(eq){if(tt==='t'&&!D.g&&F.L.length)step('t の範囲に入るものを、全部書き出します。',`t ＝ ${list(F.L,x=>ash(tm0(x)))}`);if(tt==='t'&&F.L.length)step('t をもとの式にもどして、θ を出します。',D.g?`${pre&&al?Vn:inner(k,p)} ＝ ${base.map(b=>plusN(b,T2)).join('、')} を θ について解いて、<br>${F.h}`:`θ ＝ ${kf===1?`t ${p.f<0?'＋':'−'} ${ash(p.f<0?an(p):p)}`:p.q&&!p.q.n?(k.n===1n?`${k.d}t`:`t ÷ ${k.d===1n?k.n:X(W(R(k)))}`):`(t ${p.f<0?'＋':'−'} ${ash(p.f<0?an(p):p)}) ÷ ${k.d===1n?k.n:X(W(R(k)))}`} より、θ ＝ ${list(F.L,ash)}`)}
+    else{step(`${ft} が ${X(v)} ${{'>':'より大きい','>=':'以上の','<':'より小さい','<=':'以下の'}[rel]}所を、図のオレンジの部分から読みます。${fn==='tan'?`tan は ${ash(aq(1,2))} と ${ash(aq(3,2))} で値がないので、そこで区切ります。`:''}`,F.R.length&&!F.all?tt==='t'&&!D.g?F.R.map(r=>iv({...r,a:tm0(r.a),b:tm0(r.b)},'t',ash)).join('、'):D.g&&tt==='t'?'':F.h:F.none?'合う所はありません。':'範囲の全部が合います。');if(tt==='t'&&F.R.length)step('t をもとの式にもどして、θ について解きます。',F.h)}}
+  const TM=x=>ad(ak(x,k),p),pts=eq?F.L.map(x=>({a:TM(x)})):[];if(!eq)F.R.forEach(r=>{pts.push({a:TM(r.a),open:!r.ai});if(!isP(r))pts.push({a:TM(r.b),open:!r.bi})});return{h:F.h,fig:cfig({ray:eq,lines:[[fn,v.f]],pts:F.all?[]:pts.map(o=>al?{...o}:o),arcs:eq?[]:F.R.map(r=>[TM(r.a).f,TM(r.b).f])}),tt}}
+function go4(){const fm=$('fm').value,rel=$('rel').value;let r,Eq;
+  if(fm==='1'){const fn=$('fn').value,m=val('m','m',1),k=rat('k','k',1),p=angIn('p','p'),c=val('c4','c');if(z0(m))ERR('m が0だと、sin などがなくなってしまいます。0でない数を入れてください。');if(k.n<=0n)ERR('k は、0より大きい数を入れてください。sin(−θ)＝−sinθ、cos(−θ)＝cosθ、tan(−θ)＝−tanθ で直せます。');if(qf(k)>20||qf(k)<.05)ERR('k は、0.05 から 20 までの数にしてください。');const v=wv(c,m),rr=m.f<0?FL[rel]:rel,f=fnT(fn,k,p);Eq=`${lin([[m,' '+f]])} ${SY[rel]} ${X(c)}`;if(!eqv(m,wr(1)))step(`両辺を ${X(m)} でわります。${m.f<0&&rel!=='='?'マイナスの数でわるので、記号の向きが逆になります。':''}`,`${f} ${SY[rr]} ${X(v)}`);r=basic(fn,k,p,v,rr)}
+  else if(fm==='3'){const a=val('a4','a'),b=val('b4v','b'),c=val('c4','c');if(blank('a4')&&blank('b4v'))return'<p class="note">a と b を入れると、ここに答えが出ます。</p>';if(z0(a)&&z0(b))ERR('a と b が両方とも0なので、θがなくなってしまいます。');const G=gou(a,b),v=wv(c,G.r);Eq=`${lin([[a,' sinθ'],[b,' cosθ']])} ${SY[rel]} ${X(c)}`;const nm=G.al.q?sinA(G.al):'sin(θ ＋ α)';step('左辺を合成して、sin 1つの式にします。',`${rC(G.r)}${nm} ${SY[rel]} ${X(c)}`,eqv(G.r,wr(1))?'':`${nm} ${SY[rel]} ${X(v)}`);r=basic('sin',Q(1),G.al,v,rel,'θ ＋ α',1)}
+  else{const p=val('p2','p'),q=val('q2','q'),c=val('r2','r'),t2=$('t2').value,t1=t2==='tt'?'tan':$('t1').value,nm={ss:'sin²θ',cc:'cos²θ',tt:'tan²θ',c2:'cos2θ',s2:'sin2θ'}[t2];if(['p2','q2','r2'].every(blank))return'<p class="note">p・q・r を入れると、ここに答えが出ます。</p>';if(z0(p)&&z0(q))ERR('p と q が両方とも0なので、θがなくなってしまいます。');Eq=`${lin([[p,' '+nm],[q,' '+t1+'θ'],[c,'']])} ${SY[rel]} 0`;const D=dom(T2),e=1e-9*(1+Math.abs(p.f)+Math.abs(q.f)+Math.abs(c.f));
+    if(t2==='s2'&&!z0(p)){if(!z0(c))ERR('sin2θ の式は、r（数だけの部分）が0のときだけ解けます。r を空欄にしてください。');const o=t1==='sin'?'cos':'sin',u=wv(wn(q),wm(wr(2),p)),A=turn(t1,wr(0)),B=turn(o,u),cr=srt([...occ(A,Q(1),aq(0),D),...occ(B,Q(1),aq(0),D)]),ev=f=>cmp(p.f*Math.sin(2*f)+q.f*FN[t1](f),rel,e),F=finish(D,cr,ev,rel,T2);
+      step('2倍角の公式 sin2θ ＝ 2sinθcosθ で、角を θ にそろえます。',`${lin([[wm(wr(2),p),' sinθ cosθ'],[q,` ${t1}θ`]])} ${SY[rel]} 0`);step(`${t1}θ でくくります。${t1}θ でわってしまうと、答えを落とすので注意です。`,`${t1}θ ( ${lin([[wm(wr(2),p),` ${o}θ`],[q,'']])} ) ${SY[rel]} 0`);step(rel==='='?'どちらかが0なら、かけ算の答えが0になります。':'まず、左辺が0になる角（区切り）を出します。',`${t1}θ ＝ 0 より、θ ＝ ${list(A,ash2)}`,B.length?`${o}θ ＝ ${X(u)} より、θ ＝ ${list(B,ash2)}`:`${o}θ ＝ ${X(u)} となる角はありません。`);if(rel==='='){step('θの範囲に入るものが答えです。',F.h)}else step(`区切りの間ごとに、左辺のプラス・マイナスを調べて、${rel[0]==='>'?'プラス':'マイナス'}の所をえらびます。`,sgn(cr,D,f=>p.f*Math.sin(2*f)+q.f*FN[t1](f),e),F.h);r={h:F.h,fig:figOf(F,rel,[[t1,0],...(B.length?[[o,u.f]]:[])])}}
+    else{let A,B=q,C,u=t1;const same2=t2==='ss'&&t1==='sin'||t2==='cc'&&t1==='cos'||t2==='tt';if(z0(q)&&t2!=='tt')u=t2==='ss'?'sin':'cos';const S1=wr(1);const own=t2==='ss'&&u==='sin'||t2==='cc'&&u==='cos'||t2==='tt';if(own){A=p;C=c}else if(t2==='ss'||t2==='cc'){A=wn(p);C=wa(c,p);step(`${nm} ＝ 1 − ${u}²θ を使って、${u}θ だけの式にします。`,`${lin([[A,` ${u}²θ`],[B,` ${u}θ`],[C,'']])} ${SY[rel]} 0`)}else if(z0(p)){A=p;C=c}else{A=wm(wr(u==='cos'?2:-2),p);C=u==='cos'?ws(c,p):wa(c,p);step(`2倍角の公式 cos2θ ＝ ${u==='cos'?'2cos²θ − 1':'1 − 2sin²θ'} を使って、${u}θ だけの式にします。`,`${lin([[A,` ${u}²θ`],[B,` ${u}θ`],[C,'']])} ${SY[rel]} 0`)}
+      let rl=rel;const U=V('u');if(A.f<0||z0(A)&&B.f<0){A=wn(A);B=wn(B);C=wn(C);rl=FL[rel];step(`先頭がプラスになるように、両辺に −1 をかけます。${rel==='='?'':'記号の向きが逆になります。'}`,`${lin([[A,` ${u}²θ`],[B,` ${u}θ`],[C,'']])} ${SY[rl]} 0`)}
+      const rg=u==='tan'?'':`（−1 ≦ u ≦ 1）`;let rs0=[];if(z0(A)){rs0=[wv(wn(C),B)];step(`${u}θ ＝ u とおきます${rg}。1次式なので、そのまま解きます。`,`u ＝ ${X(rs0[0])} が区切りです。`)}else{const dd=ws(wm(B,B),wm(wr(4),A,C)),zero=z0(dd)||Math.abs(dd.f)<1e-11,a2=wm(wr(2),A);const E2=lin([[A,V('u')+'²'],[B,V('u')],[C,'']]);if(dd.f<0&&!zero)step(`${u}θ ＝ u とおきます${rg}。判別式がマイナスなので、左辺は0になりません（いつもプラスです）。`,`${E2} ${SY[rl]} 0`,`${V('D')} ＝ ${X(dd)} ＜ 0`);else{const s=zero?wr(0):wq(dd);rs0=zero?[wv(wn(B),a2)]:[wv(ws(wn(B),s),a2),wv(wa(wn(B),s),a2)];const rat1=rs0.every(z=>z.s&&isR(z.s))&&[A,B,C].every(z=>z.s&&isR(z.s)),fac=z=>{const w=rq(z.s);return w.n===0n?V('u'):`(${lin([[wr(w.d),V('u')],[wr(-w.n),'']])})`};let ln;if(rat1){const L=rs0.map(z=>rq(z.s).d),pd=zero?L[0]*L[0]:L[0]*L[1],k=wv(A,wr(pd)),ks=eqv(k,wr(1))?'':X(k);ln=`${ks}${zero?fac(rs0[0])+'²':fac(rs0[0])+fac(rs0[1])} ${SY[rl]} 0`}step(`${u}θ ＝ u とおきます${rg}。${rat1?'因数分解します。':'解の公式を使います。'}`,`${E2} ${SY[rl]} 0`,ln,`左辺が0になるのは、u ＝ ${rs0.map(z=>X(z)+(ap(z)&&!isR(z.s||{1:Z0,2:Z0})?`（${ap(z)}）`:'')).join('、')}`)}}
+      const okU=rs0.filter(z=>u==='tan'||Math.abs(z.f)<=1+1e-12),ngU=rs0.filter(z=>!okU.includes(z)),gu=x=>A.f*x*x+B.f*x+C.f;if(ngU.length)step(`${u}θ は −1 から 1 までなので、範囲の外の値は使えません。`,`u ＝ ${ngU.map(X).join('、')} は、合いません。`);
+      const cr=srt([...okU.flatMap(z=>occ(turn(u,z),Q(1),aq(0),D)),...(u==='tan'?occ(poles,Q(1),aq(0),D):[])]),ev=f=>{if(u==='tan'&&Math.abs(Math.cos(f))<1e-9)return false;return cmp(gu(FN[u](f)),rl,u==='tan'?1e-7*(1+Math.abs(A.f)+Math.abs(B.f)+Math.abs(C.f)):e)},F=finish(D,cr,ev,rl,T2);
+      if(rel==='='){okU.forEach(z=>{const T=occ(turn(u,z),Q(1),aq(0),D);step(`${u}θ ＝ ${X(z)} になる角を、単位円でさがします。`,T.length?`θ ＝ ${list(T,ash2)}`:'θの範囲の中にはありません。')});if(D.g&&okU.length)step('1まわりごとに同じ値になるので、n を使ってまとめます。',F.h)}
+      else{const DU=u==='tan'?{lo:{f:-1e6,inf:1},hi:{f:1e6,inf:1},li:false,hc:false}:{lo:{f:-1,v:wr(-1)},hi:{f:1,v:wr(1)},li:true,hc:true},RU=ints(okU.map(z=>({f:z.f,v:z})).sort((a,b)=>a.f-b.f),DU,x=>cmp(gu(x),rl,e)),SU=z=>X(z.v);step(`${u==='tan'?'':'−1 ≦ u ≦ 1 の中で、'}合う範囲を出します。`,RU.length?RU.map(x=>iv(x,u+'θ',SU)).join('、'):'合う範囲はありません。');step('その範囲になる θ を、単位円（図のオレンジの部分）から読みます。',F.h)}
+      r={h:F.h,fig:figOf(F,rl,okU.map(z=>[u,z.f]))}}}
+  const D=dom(),dn=D.g?'θ はすべての角':iv({a:D.lo,b:D.hi,ai:D.li,bi:D.hc},'θ',ash);share=`${tx(Eq)}（${tx(dn)}）\n答え：${tx(r.h.replace(/<br>/g,' '))}`;return`<p class="read" style="margin:8px 0">式：<b>${Eq}</b>　（${dn}）</p>`+big(r.h)+r.fig+(r.tt==='t'?`<p class="note">図の角は、かっこの中の t の角です。</p>`:'')+steps(ST)}
+function figOf(F,rel,lines){const eq=rel==='=',pts=eq?F.L.map(a=>({a})):[];if(!eq&&!F.all)F.R.forEach(r=>{pts.push({a:r.a,open:!r.ai});if(!isP(r))pts.push({a:r.b,open:!r.bi})});return cfig({ray:eq,lines,pts,arcs:eq?[]:F.R.map(r=>[r.a.f,r.b.f])})}
+function sgn(cr,D,g,e){const P=[D.lo,...cr.filter(c=>c.f>D.lo.f+1e-9&&c.f<D.hi.f-1e-9),D.hi];return P.slice(1).map((b,i)=>`${ash(P[i])} 〜 ${ash(b)}：${g((P[i].f+b.f)/2)>0?'プラス':'マイナス'}`).join('<br>')}
+// ---- 5 グラフ
+function go5(){const fn=$('g5').value,a=val('a5','a',1),b=rat('b5v','b',1),c=angIn('c5','c'),d=val('d5','d');if(z0(a)||!b.n)ERR('a と b は、0でない数を入れてください。');const af1=Math.abs(a.f),bf=qf(b);if(af1>1000||af1<.01||Math.abs(d.f)>1000||Math.abs(bf)>50||Math.abs(bf)<.02||Math.abs(c.f)>100)ERR('グラフにするには、数が大きすぎるか小さすぎます。');const tn=fn==='tan',ba=Q(ab(b.n),b.d),P=ak(tn?aq(1):T2,Q(ba.d,ba.n)),sh=an(ak(c,Q(b.d,b.n))),dt=z0(d)?'':d.f<0?` − ${X(wn(d))}`:` ＋ ${X(d)}`,co=eqv(a,wr(1))?'':eqv(a,wr(-1))?'−':X(a)+' ',E=`${V('y')} ＝ ${co}${fnT(fn,b,c)}${dt}`,bx=b.d===1n?(b.n===1n?'':b.n===-1n?'−':String(b.n).replace('-','−')):X(W(R(b))),z=sh.q&&!sh.q.n;
+  step(`${fn}θ の周期は ${ash(tn?aq(1):T2)} です。${qf(ba)===1?'θの前の数の大きさが1なので、周期は変わりません。':`θの前の数${bf<0?'の大きさ':''}でわります。`}`,qf(ba)===1?`周期 ＝ ${ash(P)}`:`周期 ＝ ${ash(tn?aq(1):T2)} ÷ ${ba.d===1n?ba.n:X(W(R(ba)))} ＝ ${ash(P)}`);
+  if(!z)step(qf(b)===1?'かっこの中を (θ − ずれ) の形で見ます。':'よこのずれを見るには、θの前の数でくくります。くくる前の数をそのまま読まないように注意です。',qf(b)===1?'':`${inner(b,c)} ＝ ${bx}(θ ${sh.f<0?'＋':'−'} ${ash(sh.f<0?an(sh):sh)})`,`θ軸の方向に ${ash(sh)} だけ平行移動（${sh.f>0?'右':'左'}へ）`);
+  if(tn)step('tan は、上にも下にもどこまでものびるので、最大値・最小値と振幅はありません。','かっこの中が '+ash(aq(1,2))+' ＋ '+nP(aq(1))+' になる所が、漸近線です。');else step('sin と cos は −1 から 1 までなので、a 倍して d をたした範囲で動きます。',`振幅 ＝ ${X(a.f<0?wn(a):a)}、${V('y')} は ${X(ws(d,a.f<0?wn(a):a))} から ${X(wa(d,a.f<0?wn(a):a))} まで`);
+  if(a.f<0)step('a がマイナスなので、もとのグラフを上下にひっくり返した形になります。','');
+  const KT=tn?[aq(-1,4),aq(0),aq(1,4)]:[0,1,2,3,4].map(i=>aq(i,2)),TB5=KT.map(t=>{const g=trig(t),y=wa(wm(a,tn?wv(g.sin,g.cos):g[fn]),d);return{t,x:ak(as(t,c),Q(b.d,b.n)),y}}).sort((p,q)=>p.x.f-q.x.f);step('かきやすい点を先に決めて、なめらかにつなぎます。',list(TB5,o=>`(${ash(o.x)}, ${X(o.y)})`));
+  // 図
+  const pf=P.f,std=pf>=PI/2-1e-9&&pf<=2*PI+1e-9,x0=std?-PI:-pf/2,x1=std?3*PI:pf*1.5,Wd=340,L=30,Rr=330,sx=(Rr-L)/(x1-x0),hy=tn?Math.max(3.4,af1*1.6):af1+.6;let y0=Math.min(d.f-hy,-.6),y1=Math.max(d.f+hy,.6);if(!tn){y0=Math.min(y0,-1.3);y1=Math.max(y1,1.3)}const eqS=(y1-y0)*(std?sx:24),H=Math.max(170,Math.min(330,eqS)),sy=H/(y1-y0),X0=x=>L+(x-x0)*sx,Y0=y=>16+(y1-y)*sy;
+  let ys=1;while((y1-y0)/ys>45)ys*=ys===1||String(ys)[0]==='1'?5:2;const lab=[1,2,5,10,20,50,100,200,500].find(k=>k>=ys&&k*sy>=15)||1000;const gq=std?(sh.q&&(sh.q.d===4n||sh.q.d===8n)?aq(1,4):aq(1,6)):ak(P,Q(1,12)),lq=std?aq(1,2):ak(P,Q(1,4)),mj=std?PI/2:pf/4;let s=`<defs><clipPath id="cp"><rect x="${L}" y="16" width="${Rr-L}" height="${H}"/></clipPath></defs>`;
+  for(let i=Math.ceil(x0/gq.f-1e-9);i*gq.f<=x1+1e-9;i++){const f=i*gq.f,m=Math.abs(f/mj-Math.round(f/mj))<1e-7;s+=`<path d="M${X0(f).toFixed(1)} 16V${16+H}" stroke="${m?'#cbd5e1':'#eef2f7'}"/>`}
+  for(let i=Math.ceil(y0/ys);i*ys<=y1;i++)s+=`<path d="M${L} ${Y0(i*ys).toFixed(1)}H${Rr}" stroke="${i%5===0?'#cbd5e1':'#e6ebf1'}"/>`+((i*ys)%lab===0?`<text class="s" x="${L-4}" y="${(Y0(i*ys)+4).toFixed(1)}" text-anchor="end">${String(i*ys).replace('-','−')}</text>`:'');
+  s+=`<path d="M${L} ${Y0(0)}H${Rr}M${X0(0)} 16V${16+H}" stroke="#475569" stroke-width="1.5"/>`;const cur=(g,at,st)=>{let D0='',up=0;const N=900;for(let i=0;i<=N;i++){const x=x0+(x1-x0)*i/N,y=g(x);if(tn&&(Math.abs(y)>1e5||Math.abs(y-d.f)>hy*4)){up=0;continue}D0+=(up?'L':'M')+X0(x).toFixed(1)+' '+Y0(y).toFixed(1);up=1}return`<path d="${D0}" fill="none" ${st}/>`};
+  s+='<g clip-path="url(#cp)">';if(!tn)[1,-1].forEach(k=>s+=`<path d="M${L} ${Y0(d.f+k*af1)}H${Rr}" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="5 4"/>`);else for(let n=Math.floor(Math.min((bf*x0+c.f),(bf*x1+c.f))/PI)-1;n<=Math.max(bf*x0+c.f,bf*x1+c.f)/PI+1;n++){const x=(PI/2+n*PI-c.f)/bf;if(x>=x0&&x<=x1)s+=`<path d="M${X0(x).toFixed(1)} 16V${16+H}" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="5 4"/>`}
+  const FF=FN[fn],orig=eqv(a,wr(1))&&bf===1&&z&&z0(d);if(!orig&&std)s+=cur(x=>FF(x),0,'stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="3 3"');s+=cur(x=>a.f*FF(bf*x+c.f)+d.f,0,'stroke="#2563eb" stroke-width="2.8" stroke-linejoin="round"')+'</g>';TB5.forEach(o=>{const x=X0(o.x.f),y=Y0(o.y.f);if(x>=L-1&&x<=Rr+1&&y>=15&&y<=17+H)s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" fill="#dc2626"/>`});
+  for(let i=Math.ceil(x0/lq.f-1e-9);i*lq.f<=x1+1e-9;i++){const A=ak(lq,Q(i));s+=`<text class="s" x="${X0(A.f).toFixed(1)}" y="${H+31}" text-anchor="middle" style="font-size:${deg()?9:10.5}px">${tx(ash(A))}</text>`}
+  const fig=`<div class="fig"><svg viewBox="0 0 ${Wd} ${H+38}" style="max-width:460px" role="img" aria-label="グラフ">${s}</svg><p class="note" style="margin:2px 6px 4px">青＝この式のグラフ${!orig&&std?`、灰色の点線＝もとの ${V('y')} ＝ ${fn}θ`:''}、オレンジ＝${tn?'漸近線':'いちばん上と下'}。よこの目もりは角、たては1めもりが${ys}です。</p></div>`,A1=a.f<0?wn(a):a;
+  share=`${tx(E)}\n周期 ${tx(ash(P))}`+(tn?'':`、振幅 ${tx(X(A1))}、最大値 ${tx(X(wa(d,A1)))}、最小値 ${tx(X(ws(d,A1)))}`)+(z?'':`、θ軸方向のずれ ${tx(ash(sh))}`);
+  return big(E,'式','このグラフの式です。')+fig+`<div class="stats">${stat(ash(P),'周期','同じ形がくり返す、よこの長さです。')}${tn?'':stat(X(A1),'振幅','真ん中の線から、いちばん上（下）までの高さです。')}${stat(z?'なし':ash(sh)+`<small>${sh.f>0?'右':'左'}へ</small>`,'よこのずれ',`y＝${fn}θ（をのび縮みさせたグラフ）を、よこにどれだけ動かしたかです。マイナスは左に動くことを表します。`)}${stat(z0(d)?'なし':X(d)+`<small>${d.f>0?'上':'下'}へ</small>`,'たてのずれ','グラフ全体を、上下にどれだけ動かしたかです。')}${tn?stat(`θ ＝ ${plusN(((x)=>{let y=x;while(y.f>P.f-1e-9)y=as(y,P);while(y.f<-1e-9)y=ad(y,P);return y})(ak(as(aq(1,2),c),Q(b.d,b.n))),P)}`,'漸近線','グラフがどこまでも近づくけれど、さわらない線です。n は整数です。'):stat(X(wa(d,A1)),'最大値','グラフのいちばん高い所の y の値です。')+stat(X(ws(d,A1)),'最小値','グラフのいちばん低い所の y の値です。')}</div><h2 class="sub">${tip(tn?'かきやすい点':'1周期の5つの点','グラフをかくときに、先に打っておくとよい点です。図の赤い点と同じです。')}</h2><div class="tw"><table><tr><th>θ</th>${TB5.map(o=>`<td>${ash(o.x)}</td>`).join('')}</tr><tr><th>${V('y')}</th>${TB5.map(o=>`<td>${X(o.y)}</td>`).join('')}</tr></table></div>`+steps(ST)}
+// ---- 画面
+$('dm').innerHTML=Object.entries(DM).map(([k,d])=>`<option value="${k}">${d[0]}</option>`).join('');
+const N4={fn:'sin',m:'',k:'',p:'',c4:'',rel:'=',dm:'a'},N2={p2:'',q2:'',r2:'',rel:'=',dm:'a'};
+const EX={1:[['7π/6',{un:'r',th:'7π/6',r1:''}],['−π/3',{un:'r',th:'-π/3',r1:''}],['750°',{th:'750°',r1:''}],['15°',{th:'15°',r1:''}],['おうぎ形',{un:'r',th:'2π/3',r1:'6'}]],
+ 2:[['sinα＝3/5、cosβ＝5/13',{ft:'a',ka:'sin',va:'3/5',qa:'1',kb:'cos',vb:'5/13',qb:'1'}],['第2・第3象限',{ft:'a',ka:'sin',va:'2/3',qa:'2',kb:'cos',vb:'-1/3',qb:'3'}],['2倍角・半角（cosα＝−3/5）',{ft:'d',ka:'cos',va:'-3/5',qa:'2'}],['tanα＝2',{ft:'d',ka:'tan',va:'2',qa:'1'}]],
+ 3:[['sinθ＋√3cosθ',{a3:'1',b3v:'√3',c3:'',dm:'g'}],['sinθ−cosθ（0〜π）',{a3:'1',b3v:'-1',c3:'',dm:'d'}],['3sinθ＋4cosθ（0〜π/2）',{a3:'3',b3v:'4',c3:'',dm:'e'}]],
+ 4:[['sinθ＝1/2',{fm:'1',...N4,c4:'1/2'}],['2cos(2θ−π/3)＝√3',{fm:'1',...N4,fn:'cos',m:'2',k:'2',p:'-π/3',c4:'√3'}],['tanθ≧1',{fm:'1',...N4,fn:'tan',rel:'>=',c4:'1'}],['2sin²θ＋3cosθ−3＝0',{fm:'2',...N2,t2:'ss',t1:'cos',p2:'2',q2:'3',r2:'-3'}],['cos2θ＋sinθ＞0',{fm:'2',...N2,t2:'c2',t1:'sin',p2:'1',q2:'1',rel:'>'}],['sin2θ＝cosθ',{fm:'2',...N2,t2:'s2',t1:'cos',p2:'1',q2:'-1'}],['sinθ＋√3cosθ＝1',{fm:'3',a4:'1',b4v:'√3',rel:'=',c4:'1',dm:'a'}]],
+ 5:[['y＝sin2θ',{g5:'sin',a5:'',b5v:'2',c5:'',d5:''}],['y＝2sin(θ−π/3)',{g5:'sin',a5:'2',b5v:'',c5:'-π/3',d5:''}],['y＝3cos(2θ＋π/3)＋1',{g5:'cos',a5:'3',b5v:'2',c5:'π/3',d5:'1'}],['y＝tanθ',{g5:'tan',a5:'',b5v:'',c5:'',d5:''}]]};
+const mode=()=>+document.querySelector('input[name=mode]:checked').value;
+function calc(){const m=mode();for(let i=1;i<6;i++)$('b'+i).hidden=m!==i;$('bd').hidden=m!==3&&m!==4;$('bb').hidden=$('ft').value!=='a';const f=$('fm').value;for(let i=1;i<4;i++)$('f'+i).hidden=f!==String(i);$('cb').hidden=f==='2';$('fnm').textContent=$('fn').value;$('g5m').textContent=$('g5').value;$('t2m').textContent=$('t2').selectedOptions[0].text;const tt=$('t2').value==='tt';$('t1').disabled=tt;$('t1m').textContent=tt?'tanθ':$('t1').value+'θ';document.querySelectorAll('.rl').forEach(e=>e.textContent=SY[$('rel').value]);
+  $('nt').textContent='※入力しなかった項目は「0」として計算します。'+(m===4&&f==='1'?'ただし m と k は、空欄なら「1」とします。':m===5?'ただし a と b は、空欄なら「1」とします。':'');
+  if($('exs').dataset.k!==String(m)){$('exs').dataset.k=m;$('exs').innerHTML='<span class="lbl" style="margin:0">'+tip('例','押すと、見本の問題が入ります（今の入力は消えます）。')+'</span>'+EX[m].map((e,i)=>`<button type="button" data-e="${i}">${e[0]}</button>`).join('')}
+  $('msg').textContent='';ST=[];DE=false;share='';try{$('out').innerHTML=[go1,go2,go3,go4,go5][m-1]()}catch(e){if(!e||!e.m)throw e;$('msg').textContent=e.m;$('out').innerHTML='';share=''}}
+const put=(id,v)=>{const el=$(id);el.value=v;el.dispatchEvent(new Event(el.tagName==='SELECT'?'change':'input',{bubbles:true}))};
+let foc=null;document.querySelectorAll('.opts input[type=text]').forEach(e=>e.addEventListener('focus',()=>foc=e));
+$('pad').addEventListener('mousedown',e=>e.preventDefault());
+$('pad').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;let el=foc&&foc.offsetParent?foc:[...document.querySelectorAll('.opts input[type=text]')].find(x=>x.offsetParent);if(!el)return;let a=el.selectionStart??el.value.length,z=el.selectionEnd??a;if(document.activeElement!==el)a=z=el.value.length;if(b.dataset.t)el.setRangeText(b.dataset.t,a,z,'end');else if(a!==z)el.setRangeText('',a,z,'end');else if(a)el.setRangeText('',a-1,a,'end');el.dispatchEvent(new Event('input',{bubbles:true}))});
+$('exs').addEventListener('click',e=>{const b=e.target.closest('button[data-e]');if(!b)return;const x=EX[mode()][b.dataset.e][1];for(const k in x)put(k,x[k])});
+$('out').addEventListener('click',e=>{const r=e.target.closest('tr[data-k]');if(r){put('r1','');put('th',deg()?r.dataset.k+'°':tx(pif(Q(+r.dataset.k,180))))}});
+['input','change'].forEach(t=>document.querySelector('main').addEventListener(t,e=>{if(e.target.closest('.opts,.seg2')&&(t==='input'||/^(radio|select-one)$/.test(e.target.type)))calc()}));
+window.btShare=()=>share;
+calc();window.addEventListener('load',calc);
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
