@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>進数変換｜2進数・8進数・10進数・16進数の変換と計算、2の補数を途中の式つきで（数A・情報） | べんりツール箱</title>
+<meta name="description" content="2進数・8進数・10進数・16進数を変換するツール。わり算のあまりを使う途中の式、小数や循環小数、2進数のたし算・ひき算・かけ算の筆算、2の補数（負の数）まで。数A・情報Ⅰ、基本情報技術者の勉強に。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lv{display:block;font-size:.82rem;margin:0 0 4px;padding-top:6px}
+.lv b{display:inline-block;background:#dbeafe;color:#1d4ed8;border-radius:6px;padding:1px 8px;margin-right:4px;font-size:.78rem}
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.opts>div{min-width:0}
+.seg2{display:flex;gap:6px;margin:0 0 12px}
+.seg2 label{flex:1;position:relative;display:flex;flex-direction:column;justify-content:center;text-align:center;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 3px;font-size:.88rem;font-weight:700;color:var(--sub);cursor:pointer;line-height:1.4}
+.seg2 small{font-weight:400;font-size:.68rem}
+.seg2 input{position:absolute;left:0;opacity:0;width:1px;height:1px}
+.seg2 label:has(input:checked){background:var(--accent);border-color:var(--accent);color:#fff}
+.seg2 label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts input[type=text]{width:100%;font-size:1.15rem;letter-spacing:.03em}
+.opts select{width:100%}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.85rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.75rem;font-weight:800;color:#1d4ed8;line-height:1.5;overflow-x:auto}
+.res .sub{margin:4px 0 0;font-size:.92rem;line-height:1.7}
+.stats{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+.stat .n{font-size:1.15rem;overflow-wrap:anywhere}
+.stat .n small{display:block;font-size:.8rem;font-weight:600;color:var(--sub)}
+#msg{font-weight:700;line-height:1.6;margin:4px 0 10px;color:#b45309}
+#msg:empty{display:none}
+.f{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.25;margin:0 2px;text-align:center}
+.f>i{align-self:stretch;font-style:normal;padding:0 4px}.f>i:first-child{border-bottom:1.8px solid currentColor}.f>i:last-child:has(.rt){padding-top:3px}
+.res .big .f{font-size:1.4rem}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;gap:8px}
+.steps li{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;counter-increment:s}
+.steps p{margin:0 0 4px;font-size:.88rem;color:var(--sub);line-height:1.6}
+.steps p::before{content:counter(s);display:inline-block;width:1.6em;height:1.6em;line-height:1.6em;border-radius:50%;background:#dbeafe;color:#1d4ed8;font-weight:800;text-align:center;font-size:.78rem;margin-right:7px}
+.ex{font-size:1.08rem;font-weight:600;line-height:2;overflow-x:auto}
+.warn2{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:10px 14px;margin:12px 0;font-size:.9rem;line-height:1.7}
+.ex .f,.read .f{margin:5px 2px}
+.quick button:not(.i){padding:6px 12px;font-size:.85rem;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.opts{gap:12px}
+.v{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:1.06em}
+.res .big{overflow-wrap:anywhere;font-size:1.6rem}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px}
+.box svg{display:block;width:100%;max-width:440px;margin:0 auto}.box text{font-size:10.5px;fill:#64748b}.box text.ax{font:italic 14px Georgia,serif;fill:#1f2328}.box text.p{font-size:12.5px;font-weight:700;fill:#dc2626;paint-order:stroke;stroke:#fff;stroke-width:4px}
+.cap{font-size:.92rem;color:var(--sub);margin:6px 4px 2px;line-height:1.9}
+.gtbl td,.gtbl th{text-align:center!important;padding:8px 6px}.gtbl .f{font-size:.86rem}
+.sepl{border-top:1px dashed var(--line);padding-top:10px}
+.rt{white-space:nowrap}.rt>i{font-style:normal;border-top:1.6px solid currentColor;padding:0 2px 0 1px}
+.rt.tall{display:inline-flex;align-items:stretch;vertical-align:middle}.rt.tall>b{display:flex;align-items:center;font-weight:inherit;transform:scaleY(1.9);margin-right:-1px}.rt.tall>i{padding-top:2px}.rt.tall .f{margin:2px 1px}
+.ex{overflow-wrap:anywhere}.box text.l{font-size:14px;font-weight:700;fill:#1f2328;paint-order:stroke;stroke:#fff;stroke-width:4px}.box text.red{fill:#dc2626}
+.stat .n small{display:block}
+.seg2.w{flex-wrap:wrap}.seg2.w label{flex:1 1 40%}.gtbl-w{overflow-x:auto}.gtbl td{white-space:nowrap}
+.ex,.res .big,.read{white-space:nowrap;overflow-wrap:normal}.res .big.lng{font-size:1.25rem}.res .big.lng .f{font-size:1.1rem}
+.read{font-size:.95rem;color:var(--sub);margin:0;overflow-x:auto;line-height:2.1}.read:empty{display:none}.three{display:grid;gap:12px}
+.box text.p{font-size:14px;paint-order:stroke;stroke:#fff;stroke-width:3.5px}
+.fg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.fg.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.fg .lbl{font-size:.84rem;gap:4px}.grp{border:1px solid var(--line);border-radius:12px;padding:8px 10px 10px}.grp h3{margin:0 0 6px;font-size:.92rem;color:#1d4ed8}.res .big{white-space:nowrap;font-size:1.3rem;line-height:1.9}.res .big .f{font-size:1.1rem}.stat .n{font-size:1.02rem;overflow-x:auto}.stat .n .f{font-size:.92rem}
+.ve{position:relative;display:inline-block;font-family:Georgia,"Times New Roman",serif;font-style:italic;line-height:1;padding-top:.38em}.ve::before{content:"";position:absolute;left:0;right:-1px;top:.2em;border-top:1.4px solid currentColor}.ve::after{content:"";position:absolute;right:-1px;top:.05em;width:.24em;height:.24em;border-top:1.4px solid currentColor;border-right:1.4px solid currentColor;transform:rotate(45deg)}
+.keys{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:8px}.keys button{padding:9px 0;font-size:1.05rem;font-weight:700;background:#fff;color:#1f2328;border:1px solid var(--line);border-radius:10px}
+.kd{margin:0 0 12px}.kd select{width:100%}.keys{margin:0 0 10px}
+.xy{display:grid;grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr) auto;gap:6px;align-items:center;font-size:1.15rem}
+.res .big{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:1.5rem;overflow-wrap:anywhere}.res .big.lng{font-size:1.1rem}
+.stat .n,.dg{font-family:ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.stats{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+sub.b{font-size:.6em;font-weight:600;color:var(--sub);margin-left:1px;vertical-align:baseline;position:relative;top:.3em}
+.steps .ex{white-space:normal;line-height:1.9}.ex p{margin:0;font-size:inherit;color:inherit}.steps .ex p::before{content:none}
+.rp{border-top:2px solid #dc2626}
+.lad,.cal{border-collapse:collapse;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:1rem;line-height:1.6}
+.lad td{padding:1px 6px;text-align:right}.lad td.a{color:#dc2626;font-weight:800}.lad td.q{border-left:1.8px solid #64748b;border-bottom:1.8px solid #64748b;padding-left:10px}.lad tr:last-child td.q{border-bottom:0;border-left:0}
+.cal td{width:1.45em;min-width:1.1em;padding:1px 0;text-align:center}.cal tr.c td{font-size:.74rem;color:#dc2626;line-height:1.2}.cal tr.l td{border-top:2px solid #1f2328;font-weight:800;color:#1d4ed8}
+.pv{display:flex;flex-wrap:wrap;gap:4px;font-family:ui-monospace,Menlo,Consolas,monospace}.pv span{background:#f1f5f9;border-radius:6px;padding:2px 7px;text-align:center;line-height:1.5}.pv small{display:block;font-size:.72rem;color:var(--sub)}.pv .on{background:#dbeafe;color:#1d4ed8}.pv .on small{color:#1d4ed8}
+.bits{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;margin:4px 0 8px}.bits button{padding:6px 0;background:#fff;color:#64748b;border:1px solid var(--line);border-radius:9px;font:700 1.15rem/1.3 ui-monospace,Menlo,Consolas,monospace}.bits button small{display:block;font-size:.58rem;font-weight:500}.bits button.on{background:#2563eb;color:#fff;border-color:#2563eb}
+.bs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px}.bs>div{min-width:0}.bs select{width:100%}
+#b3 .bs{grid-template-columns:2fr 3fr}
+.keys{grid-template-columns:repeat(auto-fit,minmax(42px,1fr))}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>進数変換と計算</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead"><span class="lv"><b>数A・情報Ⅰ</b>基本情報技術者・ITパスポートにも</span>2進数・8進数・10進数・16進数の変換と計算、負の数（2の補数）を、途中の式つきで。小数も！</p>
+
+<div class="lbl">すること <button type="button" class="i" data-tip="「変換」は別の進数に直すこと、「計算」は同じ進数どうしの四則の計算、「負の数」はコンピューターでマイナスを表す2の補数です。" aria-label="説明">i</button></div>
+<div class="seg2" role="radiogroup" aria-label="えらぶ"><label><input type="radio" name="mode" id="m1" value="1" checked>変換<small>2・8・10・16進</small></label><label><input type="radio" name="mode" id="m2" value="2">計算<small>＋ − × ÷</small></label><label><input type="radio" name="mode" id="m3" value="3">負の数<small>2の補数</small></label></div>
+<p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
+
+<div id="b1">
+<div class="bs"><div><div class="lbl"><label for="f">もとの進数</label> <button type="button" class="i" data-tip="入れる数が何進数かを選びます。" aria-label="説明">i</button></div><select id="f"></select></div><div><div class="lbl"><label for="t">直したい進数</label> <button type="button" class="i" data-tip="何進数に直すかを選びます。途中の式は、この進数に直す順番で出ます。" aria-label="説明">i</button></div><select id="t"></select></div></div>
+<div class="opts"><div><div class="lbl"><label for="x">数</label> <button type="button" class="i" data-tip="小数やマイナスの数も入れられます。0b・0x がついていてもかまいません。" aria-label="説明">i</button></div><input type="text" id="x" autocomplete="off" autocapitalize="characters" spellcheck="false"></div></div>
+</div>
+<div id="b2" hidden>
+<div class="bs"><div><div class="lbl"><label for="cb">何進数で計算</label> <button type="button" class="i" data-tip="A も B も、この進数で入れます。答えも同じ進数で出ます。" aria-label="説明">i</button></div><select id="cb"></select></div><div><div class="lbl"><label for="op">計算</label> <button type="button" class="i" data-tip="わり算は整数だけで、商とあまりを出します。" aria-label="説明">i</button></div><select id="op"><option value="+">A ＋ B</option><option value="-">A − B</option><option value="*">A × B</option><option value="/">A ÷ B</option></select></div></div>
+<div class="opts"><div><div class="lbl"><label for="a">A</label> <button type="button" class="i" data-tip="1つめの数です。たし算・ひき算・かけ算では小数も入れられます。" aria-label="説明">i</button></div><input type="text" id="a" autocomplete="off" autocapitalize="characters" spellcheck="false"></div><div><div class="lbl"><label for="b">B</label> <button type="button" class="i" data-tip="2つめの数です。ひき算ではひく数、わり算ではわる数です。" aria-label="説明">i</button></div><input type="text" id="b" autocomplete="off" autocapitalize="characters" spellcheck="false"></div></div>
+</div>
+<div id="b3" hidden>
+<div class="bs"><div><div class="lbl"><label for="w">ビット数</label> <button type="button" class="i" data-tip="0と1を何けた使うかです。教科書や基本情報では8ビットがよく出ます。" aria-label="説明">i</button></div><select id="w"><option value="4">4ビット</option><option value="8" selected>8ビット</option><option value="16">16ビット</option><option value="32">32ビット</option></select></div><div><div class="lbl"><label for="k">問題の形</label> <button type="button" class="i" data-tip="10進数から2の補数にする、2の補数を10進数に戻す、ひき算をたし算に直して計算する、の3つです。" aria-label="説明">i</button></div><select id="k"><option value="e">10進数 → 2の補数</option><option value="d">2の補数 → 10進数</option><option value="s">ひき算をたし算で</option></select></div></div>
+<div class="opts" id="o-e"><div><div class="lbl"><label for="n">10進数の整数</label> <button type="button" class="i" data-tip="-5 のように入れます。プラスの数もそのまま入れられます。" aria-label="説明">i</button></div><input type="text" id="n" autocomplete="off" inputmode="text"></div></div>
+<div class="opts" id="o-d" hidden><div><div class="lbl"><label for="p">ビットの並び</label> <button type="button" class="i" data-tip="0と1を入れるか、下の四角を押して切りかえます。けたが足りないときは、左に0を足します。" aria-label="説明">i</button></div><input type="text" id="p" autocomplete="off" inputmode="numeric"></div></div>
+<div class="opts" id="o-s" hidden><div><div class="lbl"><label for="u">A（10進数）</label> <button type="button" class="i" data-tip="ひかれる数です。" aria-label="説明">i</button></div><input type="text" id="u" autocomplete="off"></div><div><div class="lbl"><label for="v">B（10進数）</label> <button type="button" class="i" data-tip="ひく数です。A − B を、A ＋（−B）に直して計算します。" aria-label="説明">i</button></div><input type="text" id="v" autocomplete="off"></div></div>
+</div>
+<div class="keys" id="keys"></div>
+<div class="quick" id="exs"></div>
+<p id="msg" aria-live="polite"></p>
+<div class="res"><div class="lb"><span id="rl">答え</span> <button type="button" class="i" data-tip="右下の小さい数字は、何進数かを表します。赤い線のついた数字は、ずっとくり返す部分です。" aria-label="説明">i</button></div><div class="big" id="r">—</div><p class="sub" id="rs"></p></div>
+<div id="bb" hidden><div class="lbl">ビットの並び <button type="button" class="i" data-tip="押すと0と1が切りかわり、答えも変わります。下の小さい数字は、その位の重みです。いちばん左だけマイナスになります。" aria-label="説明">i</button></div><div class="bits" id="bits"></div></div>
+<div class="stats" id="ot"></div>
+<h2 class="sub">途中の式 <button type="button" class="i" data-tip="答えが出るまでの順番です。自分のノートとくらべて、ちがう所をさがしてください。" aria-label="説明">i</button></h2>
+<ol class="steps" id="st"></ol>
+
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>使い方</h2>
+<p>「変換」では、もとの進数と直したい進数を選んで数を入れます。2進・8進・10進・16進の答えはいつもまとめて出て、メニューからは3進数や5進数なども選べます。「計算」は筆算つき、「負の数」は四角を押してビットを切りかえることも可能です。</p>
+<h2>進数（n進法）とは</h2>
+<p>ふだん使う<mark class="t">10進数</mark>は、10集まると次の位に上がります。<mark class="t">2進数</mark>は2集まると、<mark class="t">16進数</mark>は16集まると上がる書き方です。16進数では、10〜15を <b>A・B・C・D・E・F</b> の1文字で書きます。たとえば <b>1101</b><sub>(2)</sub> は、8＋4＋0＋1＝<b>13</b> です。</p>
+<h2>10進数から直す方法</h2>
+<p>整数の部分は、直したい進数で<b>わり続けて</b>、あまりをならべます。<mark class="k">あまりは下から上に読む</mark>のがポイントです。小数の部分は反対に<b>かけ続けて</b>、出てきた整数を<b>上から順に</b>ならべます。10進数の <b>0.1</b> は、2進数では 0.000110011… と終わりません。<mark class="t">循環小数</mark>になるので、コンピューターでは小さな誤差が出ます。</p>
+<h2>2進数と8進数・16進数</h2>
+<p>8＝2³、16＝2⁴ なので、10進数に直さなくても変換できます。<mark class="k">2進数を小数点から3けたずつ区切れば8進数、4けたずつ区切れば16進数</mark>です。けたが足りない所には0を足します。</p>
+<h2>2の補数とは</h2>
+<p><mark class="t">2の補数</mark>は、コンピューターで負の数を表す方法です。もとの数を2進数にして、<b>0と1を全部反対に</b>し、<b>1を足します</b>。いちばん左が1なら負の数です。8ビットで表せるのは <b>−128〜127</b>。マイナスのほうが1つ多いのは、0がプラスの側に入るからです。この形にすると、ひき算をたし算の回路だけで計算できます。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>「変換・計算・負の数」から選びます。</li><li>何進数かを選んで、数を入れます。</li><li>答えと途中の式が出ます。</li></ol>
+  <div class="tips">💡 「例」のボタンを押すと、よく出る問題が入ります。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+const $=id=>document.getElementById(id);
+const bad=m=>{throw{m}};
+//--CORE--
+const DG='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ',gcd=(a,b)=>{while(b)[a,b]=[b,a%b];return a},esc=s=>s.replace(/&/g,'＆').replace(/</g,'＜'),pw=(b,n)=>BigInt(b)**BigInt(n);
+const sb=b=>`<sub class="b">(${b})</sub>`,SUP=n=>(''+n).replace(/-/g,'⁻').replace(/\d/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);
+// 数を読む → {g:マイナスか, i:整数の数字, f:小数の数字, n/d:分数}
+function rd(s,b,nm){let t=s.normalize('NFKC').toUpperCase().replace(/[−–—ー‐]/g,'-').replace(/[\s,_]/g,'');let g=false;if(/^[-+]/.test(t)){g=t[0]==='-';t=t.slice(1)}if(b===2)t=t.replace(/^0B/,'');if(b===16)t=t.replace(/^(0X|#)/,'');if(b===8)t=t.replace(/^0O/,'');t=t.replace(/\((\d+)\)$/,(m,x)=>+x===b?'':m);
+  if((t.match(/\./g)||[]).length>1)bad(`「${nm}」の小数点は1つだけにしてください。`);let[i,f='']=t.split('.');for(const c of i+f){const v=DG.indexOf(c);if(v<0)bad(`「${nm}」の「${esc(c)}」は読みとれませんでした。`);if(v>=b)bad(`${b}進数で使えるのは ${b===2?'0 と 1':b<=10?`0〜${b-1}`:`0〜9 と A${b>11?`〜${DG[b-1]}`:''}`} だけです。「${nm}」に「${c}」が入っています。`)}
+  i=i.replace(/^0+/,'')||'0';f=f.replace(/0+$/,'');if(i.length>64||f.length>20)bad(`「${nm}」が長すぎます（整数は64けた、小数は20けたまで）。`);let n=0n;for(const c of i+f)n=n*BigInt(b)+BigInt(DG.indexOf(c));const d=pw(b,f.length),k=gcd(n,d)||1n;return{g:g&&n>0n,i,f,n:n/k,d:d/k}}
+const toI=(n,b)=>{if(!n)return'0';let s='';while(n){s=DG[n%BigInt(b)]+s;n/=BigInt(b)}return s};
+// 分数 n/d を b進数に。小数は くり返しの始まり rp も
+function toB(n,d,b,max=60){const i=toI(n/d,b);let r=n%d,f='',rp=-1;const seen=new Map();while(r&&f.length<max){if(seen.has(r)){rp=seen.get(r);break}seen.set(r,f.length);r*=BigInt(b);f+=DG[r/d];r%=d}return{i,f,rp,cut:rp<0&&r>0n}}
+const grp=(s,b)=>b===2&&s.length>4?s.replace(/\B(?=(\d{4})+$)/g,' '):s;
+const txt=(o,b,g)=>{let f='';if(o.f){f='.';if(o.rp>=0)f+=o.f.slice(0,o.rp)+`<span class="rp">${o.f.slice(o.rp)}</span>…`;else f+=o.cut?o.f.slice(0,24)+'…':o.f}return(g?'−':'')+grp(o.i,b)+f};
+const val=(q,b)=>txt(toB(q.n,q.d,b),b,q.g)+sb(b),D10=(n,d)=>{const o=toB(n,d,10);return o.rp>=0||o.cut?`${n}/${d}`:o.i+(o.f?'.'+o.f:'')},own=(q,b)=>(q.g?'−':'')+grp(q.i,b)+(q.f?'.'+q.f:'')+sb(b);
+// b進数 → 10進数（位の重み）
+function st10(q,b){const D=[...q.i].map((c,k)=>[c,q.i.length-1-k]).concat([...q.f].map((c,k)=>[c,-1-k])),nz=D.filter(z=>z[0]!=='0'),w=e=>e>=0?''+pw(b,e):D10(1n,pw(b,-e)),many=D.length>16;
+  const S=[];if(!many)S.push([`それぞれの位には、右から順に ${b}⁰、${b}¹、${b}²… の重みがあります。${q.f?`小数点より右は 1/${b}、1/${b*b}… です。`:''}`,`<div class="pv">${D.map(([c,e])=>`<span class="${c==='0'?'':'on'}">${c}<small>${w(e)}</small></span>`).join('')}</div>`]);
+  if(nz.length)S.push(['数字 × 重み を全部たすと、10進数になります。',`${nz.map(([c,e])=>`${DG.indexOf(c)}×${many?b+SUP(e):w(e)}`).join(' ＋ ')}<br>＝ ${D10(q.n,q.d)}`]);if(b>10&&/[A-Z]/.test(q.i+q.f))S[S.length-1][0]+=`${[...new Set((q.i+q.f).match(/[A-Z]/g))].sort().map(c=>`${c}＝${DG.indexOf(c)}`).join('、')} です。`;return S}
+// 10進数 → b進数
+function stB(n,d,b){const S=[],B=BigInt(b),o=toB(n,d,b);let q=n/d;if(q>0n||n===0n){const R=[];let x=q;while(x){R.push([x,x%B]);x/=B}const big=R.length>30,sh=big?R.slice(0,30):R;S.push([d>1n?`整数の部分 ${q} を、${b} でわり続けます。`:`${b} でわり続けて、あまりを右に書きます。商が0になったら終わりです。`,q?`<table class="lad">${sh.map(([v,r],k)=>`<tr><td>${b}</td><td class="q">${v}</td><td>あまり</td><td class="a">${k?r>9n?`${r}（${DG[r]}）`:r:r>9n?`${r}（${DG[r]}）`:r}</td></tr>`.replace('<td>あまり</td>','<td style="font-size:.8rem">…</td>')).join('')}<tr><td></td><td class="q">${big?'⋮':0}</td><td></td><td></td></tr></table>`:'0 のままです。'],[`あまりを、下から上に読みます。`,`${grp(o.i,b)}${sb(b)}`])}
+  let r=n%d;if(r){const L=[];let k=0;while(r&&k<(o.rp>=0?Math.min(o.f.length,14):14)){const y=r*B;L.push(`${D10(r,d)} × ${b} ＝ ${D10(y,d)} → <b style="color:#dc2626">${y/d>9n?`${y/d}（${DG[y/d]}）`:y/d}</b>`);r=y%d;k++}S.push([`小数の部分は、${b} をかけ続けて、出てきた整数の部分を取り出します。残りの小数にまた ${b} をかけます。`,L.join('<br>')+(r&&k>=14&&!(o.rp>=0&&o.f.length<=14)?'<br>⋮':'')],['出てきた整数を、上から順に小数点のあとにならべます。'+(o.rp>=0?`${D10(n%d,d)===''?'':''}前と同じ小数がもう一度出たので、そこからは同じ数字のくり返しです。`:''),`0${txt({i:'',f:o.f,rp:o.rp,cut:o.cut},b)}${sb(b)}`]);if(n/d)S.push(['整数の部分と小数の部分を合わせます。',txt(o,b)+sb(b)])}return S}
+// 2進数を通すと早い変換
+const P2={2:1,4:2,8:3,16:4,32:5};
+function stQ(q,f,t){const S=[];let I=q.i,F=q.f;if(f!==2){const k=P2[f],e=c=>toI(BigInt(DG.indexOf(c)),2).padStart(k,'0');S.push([`${f}＝2${SUP(k)} なので、${f}進数の1けたは、2進数の${k}けたになります。1けたずつ直します。`,`<div class="pv">${[...I].map(c=>`<span class="on">${e(c)}<small>${c}</small></span>`).join('')}${F?'<span>.</span>'+[...F].map(c=>`<span class="on">${e(c)}<small>${c}</small></span>`).join(''):''}</div>`]);I=[...I].map(e).join('').replace(/^0+(?=.)/,'');F=[...F].map(e).join('').replace(/0+$/,'');S.push(['つなげて、いちばん左のいらない0を取ります。',grp(I,2)+(F?'.'+F:'')+sb(2)])}
+  if(t!==2){const k=P2[t],a=I.padStart(Math.ceil(I.length/k)*k,'0'),z=F.padEnd(Math.ceil(F.length/k)*k,'0'),g=s=>(s.match(new RegExp(`.{${k}}`,'g'))||[]).map(x=>`<span class="on">${x}<small>${DG[parseInt(x,2)]}</small></span>`).join('');S.push([`${t}＝2${SUP(k)} なので、小数点の所から${k}けたずつ区切ります。足りない所には0を足します。`,`<div class="pv">${g(a)}${F?'<span>.</span>'+g(z):''}</div>`],[`区切りごとに1けたの${t}進数に直して、ならべます。`,val({...q,g:false},t)])}return S}
+function conv(s,f,t){const q=rd(s,f,'数'),S=[];if(f===t)S.push(['もとの進数と同じなので、そのままです。',own(q,f)]);else if(P2[f]&&P2[t]){S.push(...stQ(q,f,t))}else{if(f!==10)S.push(...st10(q,f));if(t!==10)S.push(...stB(q.n,q.d,t))}if(q.g)S.push(['マイナスは、最後にそのままつけます。',val(q,t)]);if(!q.n)S.splice(0,9,['0 は、何進数でも 0 です。','0']);const o=toB(q.n,q.d,t);
+  return{lab:`${t}進数`,big:val(q,t),sub:`${own(q,f)} を ${t}進数に直した数です。${o.rp>=0?'赤い線の数字がずっとくり返します（循環小数）。':''}`,S,B:[2,8,10,16].map(b=>[`${b}進数`,{2:'0と1だけで書く数です。長いときは4けたごとにすき間をあけています。',8:'0〜7で書く数です。2進数の3けたが1けたになります。',10:'ふだん使っている数です。',16:'0〜9とA〜Fで書く数です。2進数の4けたが1けたになります。'}[b],val(q,b)])}}
+// ---- 筆算
+const cal=(rows,wd)=>`<div style="overflow-x:auto"><table class="cal">${rows.map(([c,s])=>`<tr class="${c}">${[...s.padStart(wd,' ')].map(x=>`<td>${x===' '?'':x}</td>`).join('')}</tr>`).join('')}</table></div>`;
+function calcB(as,bs,op,b){const A=rd(as,b,'A'),B=rd(bs,b,'B'),Z=BigInt(b),S=[];if(A.g||B.g)bad('筆算はプラスの数だけです。マイナスの数は「負の数」で計算できます。');let q,big,extra=[];const jp={'+':'＋','-':'−','*':'×','/':'÷'}[op],fl=Math.max(A.f.length,B.f.length),vA=D10(A.n,A.d),vB=D10(B.n,B.d),pt=(s,f)=>f?s.slice(0,-f)+'.'+s.slice(-f):s;
+  const dig=c=>DG.indexOf(c),nm=v=>v>9?`${v}（${v<b?DG[v]:'−'}）`:''+v;
+  if(op==='+'||op==='-'){let P=A,M=B,sw=false;const lt=A.n*B.d<B.n*A.d;if(op==='-'&&lt){[P,M]=[B,A];sw=true;S.push(['A のほうが小さいので、大きいほうから小さいほうをひいて、最後にマイナスをつけます。',`${own(B,b)} − ${own(A,b)}`])}
+    const il=Math.max(P.i.length,M.i.length),x=P.i.padStart(il,'0')+P.f.padEnd(fl,'0'),y=M.i.padStart(il,'0')+M.f.padEnd(fl,'0');let c=0,out='',cr=' ';const N=[],L=x.length;
+    for(let k=L-1;k>=0;k--){const u=dig(x[k]),v=dig(y[k]);if(op==='+'){const s=u+v+c,r=s%b,c2=s>=b?1:0;N.push(`${u}＋${v}${c?'＋1':''} ＝ ${s}${c2?` → ${b} が1つと ${r}。${DG[r]} を書いて、1くり上げ`:s>9?` → ${DG[r]}`:''}`);out=DG[r]+out;c=c2;cr=(c?'1':' ')+cr}else{let s=u-c-v,c2=0;if(s<0){s+=b;c2=1}N.push(`${u}${c?'−1':''}−${v} ${c2?`はひけないので、上の位から ${b} を借りて ${u-c+b}−${v} `:''}＝ ${s}${s>9?` → ${DG[s]}`:''}`);out=DG[s]+out;c=c2;cr=(c?'1':' ')+cr}}
+    if(c)out='1'+out;const wdt=L+2+(fl?1:0),F=s=>fl?s.slice(0,s.length-fl)+(' .')[1]+s.slice(s.length-fl):s,pc=cr.slice(0,-1),lead=s=>{let i=0,m=s.length-fl-1;let r=s;while(i<m&&r[i]==='0')r=r.slice(0,i)+' '+r.slice(++i);return r},C0=(fl?pc.slice(0,pc.length-fl)+' '+pc.slice(pc.length-fl):pc);
+    S.push([`位をそろえて筆算します。${op==='+'?`${b} になったら1くり上がります。`:`ひけないときは、上の位から ${b} を借ります。`}${/1/.test(cr)?`赤い小さい1は${op==='+'?'くり上がり':'くり下がり（下の位に貸した分）'}です。`:''}`,cal([['c',C0],['',F(lead(x))],['',jp+F(lead(y)).padStart(wdt-1,' ')],['l',F(op==='-'?lead(out):out)]],wdt)],['右の位から順に計算すると、こうなります（数字は10進数で書いています）。',N.length>20?N.slice(0,20).join('<br>')+'<br>⋮':N.join('<br>')]);
+    const n=op==='+'?A.n*B.d+B.n*A.d:A.n*B.d-B.n*A.d,d=A.d*B.d,m=n<0n?-n:n;q={g:n<0n,n:m,d}}
+  else if(op==='*'){q={g:false,n:A.n*B.n,d:A.d*B.d};const xi=(A.i+A.f).replace(/^0+(?=.)/,''),yi=(B.i+B.f).replace(/^0+(?=.)/,''),big1=v=>{let n=0n;for(const c of v)n=n*Z+BigInt(dig(c));return n},X=big1(xi),Y=big1(yi),tot=toI(X*Y,b),wd=Math.max(tot.length,xi.length,yi.length+1)+1,rows=[['',xi],['','×'+yi.padStart(wd-1,' ')]];if(yi.length>12||wd>26)S.push(['けたが多いので、10進数に直してかけてから、もとの進数に戻します。',`${vA} × ${vB} ＝ ${D10(q.n,q.d)}`]);else{const ys=[...yi].reverse(),pp=ys.map((c,k)=>c==='0'?null:toI(X*BigInt(dig(c)),b)+' '.repeat(k)).filter(z=>z!==null);if(pp.length>1){pp.forEach((s,k)=>rows.push([k?'':'l',s]));rows.push(['l',tot])}else rows.push(['l',tot]);
+      S.push([`${b===2?'2進数のかけ算は、1をかける所だけ、もとの数を左にずらして書きます。あとは全部たします。':'1けたずつかけて、左にずらして書き、全部たします。'}${A.f||B.f?`小数点は、いったん取って計算します。`:''}`,cal(rows,wd)]);const p=A.f.length+B.f.length;if(p)S.push([`小数のけた数は、${A.f.length}＋${B.f.length}＝${p}けたです。右から${p}けたの所に小数点を打ちます。`,val(q,b)])}}
+  else{if(A.f||B.f)bad('わり算は整数だけにしてください。');if(!B.n)bad('0でわることはできません。');const k=A.n/B.n,r=A.n%B.n;q={g:false,n:k,d:1n};S.push(['10進数に直してわります。',`${own(A,b)} ＝ ${vA}、${own(B,b)} ＝ ${vB}<br>${vA} ÷ ${vB} ＝ ${k} あまり ${r}`],[`商とあまりを、${b}進数に戻します。`,`商 ${val(q,b)}、あまり ${toI(r,b)}${sb(b)}`]);big=`${val(q,b)} <small style="font-size:.7em">あまり</small> ${val({g:false,n:r,d:1n},b)}`;extra=[['商','わり算の答えの整数の部分です。',val(q,b)],['あまり','わりきれずに残った数です。',val({g:false,n:r,d:1n},b)],['たしかめ','わる数 × 商 ＋ あまり が、わられる数に戻るかを10進数で見ています。',`${B.n}×${k}＋${r} ＝ ${A.n}`]]}
+  if(op!=='/')S.push(['10進数でたしかめます。',`${vA} ${jp} ${vB} ＝ ${q.g?'−':''}${D10(q.n,q.d)}`]);return{lab:`A ${jp} B（${b}進数）`,big:big||val(q,b),sub:`${own(A,b)} ${jp} ${own(B,b)}`,S,B:extra.length?extra:[2,8,10,16].filter(z=>z!==b).map(z=>[`答えを${z}進数で`,'同じ答えを、別の進数で書いた数です。',val(q,z)])}}
+// ---- 2の補数
+const bin=(n,w)=>toI(((n%pw(2,w))+pw(2,w))%pw(2,w),2).padStart(w,'0'),g4=s=>s.replace(/\B(?=(\d{4})+$)/g,' '),M=n=>(''+n).replace('-','−');
+const int=(s,nm)=>{const q=rd(s,10,nm);if(q.f)bad(`「${nm}」は整数を入れてください。`);return q.g?-q.n:q.n},rng=w=>[-pw(2,w-1),pw(2,w-1)-1n],fit=(n,w,nm)=>{const[a,z]=rng(w);if(n<a||n>z)bad(`${w}ビットで表せるのは ${M(a)}〜${z} です。「${nm}」が入りきらないので、ビット数を大きくしてください。`)};
+const info=(p,w)=>{const u=BigInt('0b'+p),[a,z]=rng(w);return[['16進数','ビットの並びを4けたずつ16進数にした書き方です。',toI(u,16).padStart(w/4,'0')+sb(16)],['符号なしで読むと','マイナスを使わない読み方です。0以上の数だけを表すときに使います。',''+u],[`${w}ビットの範囲`,'2の補数で表せる、いちばん小さい数といちばん大きい数です。',`${M(a)}〜${z}`]]};
+const inv=p=>[...p].map(c=>c==='1'?'0':'1').join('');
+const enc=(n,w)=>{const a=-n,p=bin(a,w),v=inv(p);return[[`マイナスを取った ${a} を、${w}ビットの2進数で書きます。`,g4(p)],['0と1を全部反対にします（1の補数）。',g4(v)],['1を足します。これが2の補数です。',g4(bin(n,w))]]};
+function comp(k,w,v){const S=[];if(k==='e'){const n=int(v[0],'10進数の整数');fit(n,w,'10進数の整数');const p=bin(n,w);if(n<0n){S.push(...enc(n,w),[`たしかめ: ${-n} とたすと、${w}ビットからはみ出した1を捨てて0になります。`,`${g4(bin(-n,w))} ＋ ${g4(p)} ＝ 1 ${g4('0'.repeat(w))}`])}else S.push([`0以上の数は、ふつうの2進数と同じです。左に0を足して${w}けたにします。`,g4(p)]);return{lab:`${M(n)} の${w}ビットの2の補数`,big:g4(p),sub:n<0n?'いちばん左が1なので、マイナスの数です。':'いちばん左が0なので、0以上の数です。',S,B:info(p,w),p}}
+  if(k==='d'){let t=v[0].normalize('NFKC').replace(/[\s_]/g,'');const q=rd(t,2,'ビットの並び');if(q.g||q.f)bad('ビットの並びは、0と1だけで入れてください。');if(q.i.length>w)bad(`${q.i.length}けたあるので、${w}ビットに入りません。ビット数を大きくしてください。`);const p=q.i.padStart(w,'0'),u=BigInt('0b'+p),n=p[0]==='1'?u-pw(2,w):u;if(n<0n)S.push(['いちばん左が1なので、マイナスの数です。0と1を全部反対にします。',g4(inv(p))],['1を足すと、マイナスを取った大きさになります。',`${bin(-n,w+4).replace(/^0+(?=.)/,'').replace(/\B(?=(\d{4})+$)/g,' ')}${sb(2)} ＝ ${-n}`],['マイナスをつけます。',M(n)],['別の方法: いちばん左の位だけ重みをマイナスにして、たします。',[...p].map((c,i)=>c==='1'?(i?'':'−')+pw(2,w-1-i):'').filter(Boolean).slice(0,40).join(' ＋ ')+` ＝ ${M(n)}`]);else S.push(['いちばん左が0なので、ふつうの2進数として読みます。',n?`${[...p].map((c,i)=>c==='1'?''+pw(2,w-1-i):'').filter(Boolean).join(' ＋ ')} ＝ ${n}`:'0']);return{lab:'10進数',big:M(n),sub:`${g4(p)} を${w}ビットの2の補数として読んだ数です。`,S,B:info(p,w),p}}
+  const a=int(v[0],'A'),b=int(v[1],'B');fit(a,w,'A');fit(b,w,'B');fit(-b,w,'−B');const r=a-b,[lo,hi]=rng(w),pa=bin(a,w),pb=bin(-b,w),p=bin(r,w),car=BigInt('0b'+pa)+BigInt('0b'+pb)>=pw(2,w),ov=r<lo||r>hi,got=p[0]==='1'?BigInt('0b'+p)-pw(2,w):BigInt('0b'+p);S.push([`A − B を A ＋（−B）と考えます。A を${w}ビットで書きます。`,`${M(a)} → ${g4(pa)}`]);if(-b<0n)S.push(...enc(-b,w).map((z,i)=>i?z:[`−B ＝ ${M(-b)} を2の補数にします。`+z[0],z[1]]));else S.push([`−B は ${-b} です。`,g4(pb)]);S.push([`2つをたします。${car?`${w}ビットからはみ出した左の1は捨てます。`:''}`,`${w<=8?cal([['',g4(pa)],['','＋'+g4(pb).padStart(w/4*5,' ')],['l',(car?'1 ':'')+g4(p)]],w/4*5+1):`${g4(pa)}<br>＋ ${g4(pb)}<br>＝ ${car?'<s>1</s> ':''}${g4(p)}`}`],['10進数に戻します。',ov?`${g4(p)} → ${M(got)}（正しくは ${M(r)}）`:`${g4(p)} → ${M(got)}`]);
+  return{lab:`${M(a)} − ${b<0n?`(${M(b)})`:b}（${w}ビット）`,big:ov?`${M(got)} <small style="font-size:.6em">あふれました</small>`:M(r),sub:ov?`正しい答え ${M(r)} は、${w}ビットの範囲（${M(lo)}〜${hi}）に入りません。これをオーバーフロー（けたあふれ）といいます。`:`ビットの並びは ${g4(p)} です。`,S,B:info(p,w),p}}
+//--UI--
+const BS=[2,8,10,16,3,4,5,6,7,9,12,20,32,36],bo=(d)=>BS.map((b,i)=>`<option value="${b}"${b===d?' selected':''}>${b}進数</option>`).join('');$('f').innerHTML=bo(10);$('t').innerHTML=bo(2);$('cb').innerHTML=bo(2);
+let share='';const pick=n=>+document.querySelector(`input[name=${n}]:checked`).value,li=([a,b])=>`<li><p>${a}</p>${b?`<div class="ex">${b}</div>`:''}</li>`,box=([a,tip,x])=>`<div class="stat"><div class="l"><span>${a}</span> <button type="button" class="i" data-tip="${tip}" aria-label="説明">i</button></div><div class="n">${x}</div></div>`;
+const plain=h=>{const d=document.createElement('div');d.innerHTML=h.replace(/<span class="rp">([^<]*)<\/span>…/g,'[$1]…');return d.textContent};
+const EX={1:[['13 → 2進',{f:10,t:2,x:'13'}],['101101 → 10進',{f:2,t:10,x:'101101'}],['2F → 2進',{f:16,t:2,x:'2F'}],['110101 → 16進',{f:2,t:16,x:'110101'}],['0.1 → 2進',{f:10,t:2,x:'0.1'}],['100 → 3進',{f:10,t:3,x:'100'}]],2:[['1011＋110',{cb:2,op:'+',a:'1011',b:'110'}],['1100−101',{cb:2,op:'-',a:'1100',b:'101'}],['1101×101',{cb:2,op:'*',a:'1101',b:'101'}],['16進 A7＋3E',{cb:16,op:'+',a:'A7',b:'3E'}]],3:[['−5 → 8ビット',{w:8,k:'e',n:'-5'}],['11110110 → 10進',{w:8,k:'d',p:'11110110'}],['7−12 をたし算で',{w:8,k:'s',u:'7',v:'12'}],['あふれる例',{w:8,k:'s',u:'100',v:'-50'}]]};
+const cur=()=>{const m=pick('mode'),k=$('k').value;return m===1?['x']:m===2?['a','b']:k==='e'?['n']:k==='d'?['p']:['u','v']};
+function ui(){const m=pick('mode'),k=$('k').value,b=m===1?+$('f').value:m===2?+$('cb').value:k==='d'?2:10;for(const i of[1,2,3])$('b'+i).hidden=i!==m;for(const j of'eds')$('o-'+j).hidden=j!==k;for(const i of['x','a','b'])$(i).inputMode=(i==='x'?+$('f').value:+$('cb').value)<=10?'decimal':'text';for(const i of['n','u','v'])$(i).inputMode='numeric';
+  const ks=(m===3?k==='d'?['0','1']:['-']:[...(b===2?['0','1']:[]),...(b>10&&b<=16?[...DG.slice(10,b)]:[]),'.',...(m===1?['-']:[])]).concat('BS').join(' ');if($('keys').dataset.k!==ks){$('keys').dataset.k=ks;$('keys').innerHTML=ks.split(' ').map(x=>`<button type="button" data-k="${x}">${x==='BS'?'⌫':x==='-'?'−':x}</button>`).join('')}
+  if($('exs').dataset.m!==''+m){$('exs').dataset.m=m;$('exs').innerHTML='<span class="lbl" style="margin:0">例 <button type="button" class="i" data-tip="押すと、よく出る問題が入ります。" aria-label="説明">i</button></span>'+EX[m].map((e,i)=>`<button type="button" data-e="${i}">${e[0]}</button>`).join('')}return m}
+function drawBits(p,w){$('bb').hidden=!p;if(!p)return;const ed=$('k').value==='d',sm=n=>n>=1048576n?'2'+SUP(n.toString(2).length-1):''+n;$('bits').innerHTML=[...p].map((c,i)=>`<button type="button" data-i="${i}" class="${c==='1'?'on':''}" aria-label="左から${i+1}番目のビット ${c}">${c}<small>${i?'':'−'}${sm(pw(2,w-1-i))}</small></button>`).join('');$('bits').dataset.p=p}
+function calc(){const m=ui();share='';['msg','ot','rs'].forEach(j=>$(j).innerHTML='');$('rl').textContent='答え';$('r').innerHTML='—';$('st').innerHTML='<li><p>数字を入れると、ここに途中の式が出ます。</p></li>';const V=cur().map(i=>$(i).value),w=+$('w').value;if(V.every(z=>!z.trim())){drawBits(m===3&&$('k').value!=='s'?'0'.repeat(w):'',w);return}
+  try{const o=m===1?conv(V[0],+$('f').value,+$('t').value):m===2?calcB(V[0],V[1],$('op').value,+$('cb').value):comp($('k').value,w,V);$('rl').textContent=o.lab;$('r').innerHTML=o.big;$('r').classList.toggle('lng',plain(o.big).length>24);$('rs').innerHTML=o.sub||'';$('ot').innerHTML=o.B.map(box).join('');$('st').innerHTML=o.S.map(li).join('');drawBits(o.p&&!(m===3&&$('k').value==='s')?o.p:'',w);share=`${plain(o.sub||'')}\n${o.lab}: ${plain(o.big)}\n${o.B.map(b=>b[0]+': '+plain(b[2])).join('\n')}`}catch(e){if(e.m===undefined)throw e;$('msg').innerHTML=e.m;drawBits('',w)}}
+const set=(i,v)=>{$(i).value=v;['input','change'].forEach(t=>$(i).dispatchEvent(new Event(t,{bubbles:true})))};
+$('exs').addEventListener('click',e=>{const b=e.target.closest('button[data-e]');if(b)Object.entries(EX[pick('mode')][b.dataset.e][1]).forEach(([i,v])=>set(i,v))});
+// ビットを押したら、その並びを「2の補数 → 10進数」か「10進数」の欄に入れる
+$('bits').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=[...$('bits').dataset.p],i=+b.dataset.i;p[i]=p[i]==='1'?'0':'1';const s=p.join(''),w=p.length;if($('k').value==='d')set('p',s);else{const u=BigInt('0b'+s);set('n',''+(s[0]==='1'?u-pw(2,w):u))}const z=$('bits').children[i];if(z)z.focus({preventScroll:true})});
+let last='';document.querySelector('main').addEventListener('focusin',e=>{if(e.target.matches('.opts input'))last=e.target.id});
+$('keys').addEventListener('pointerdown',e=>{if(e.target.closest('button'))e.preventDefault()});
+$('keys').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const C=cur(),x=$(C.includes(last)?last:C[0]),k=b.dataset.k,on=document.activeElement===x;let a=on?x.selectionStart:x.value.length,z=on?x.selectionEnd:a;if(k==='BS'){if(a===z&&a)a--;x.value=x.value.slice(0,a)+x.value.slice(z)}else{x.value=x.value.slice(0,a)+k+x.value.slice(z);a+=k.length}if(on)x.setSelectionRange(a,a);x.dispatchEvent(new Event('input',{bubbles:true}))});
+['input','change'].forEach(t=>document.querySelector('main').addEventListener(t,e=>{if(e.target.closest('.opts,.seg2,.bs'))calc()}));
+window.btShare=()=>share;
+calc();window.addEventListener('load',calc);
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
