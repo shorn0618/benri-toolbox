@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>カラーコード変換｜HEX・RGB・HSL・CMYKの変換、配色とコントラスト比チェック | べんりツール箱</title>
+<meta name="description" content="カラーコード（#ff0000など）をHEX・RGB・HSL・HSV・CMYKに変換する無料ツール。色を選ぶだけでコードがわかり、反対の色（補色）・似た色の配色や、文字と背景のコントラスト比（読みやすさ）もチェックできます。スライド・ポスター・Webデザインに。入力はブラウザ内だけで処理します。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 3px}
+.opts>div{min-width:0}
+.tm{display:flex;align-items:center;gap:5px}
+.opts .tm input[type=number]{width:100%;min-width:0}
+.tm span{white-space:nowrap;font-size:.9rem}
+.tm select{width:auto}
+.quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.quick button{padding:5px 10px;font-size:.82rem;background:#fff;color:#334155;border:1px solid #cbd5e1;border-radius:999px;font-weight:700}
+.hint{font-size:.8rem;color:var(--sub);margin:3px 0 0;line-height:1.5}
+.res{background:var(--card);border:2px solid #cbd5e1;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.85rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.75rem;font-weight:800;color:#334155;line-height:1.35}
+.res .big small{font-size:.9rem;font-weight:600;color:var(--sub)}
+.res .sub{margin:6px 0 0;font-size:.92rem;line-height:1.7}
+.stats{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+.stat .n{font-size:1.15rem}
+#msg{font-weight:700;line-height:1.6;margin:4px 0 10px;color:#b45309}
+#msg:empty{display:none}
+h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5em}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.tw table{width:100%;border-collapse:collapse;font-size:.86rem}
+.tw th,.tw td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:right;white-space:nowrap}
+.tw th{background:#f8fafc;color:var(--sub);font-weight:700;font-size:.76rem;white-space:normal}
+.tw th:first-child,.tw td:first-child{text-align:left}
+.tw tr:last-child td{border-bottom:0}
+.tw tr.click{cursor:pointer}
+.tw tr.me td{background:#f1f5f9;font-weight:700}
+.tips2{margin:10px 0 0;padding-left:1.2em;font-size:.9rem;line-height:1.7}
+.tips2:empty{display:none}
+.pickrow{display:flex;gap:8px;align-items:center}
+.pickrow input[type=color]{width:58px;height:46px;padding:3px;flex:none;cursor:pointer}
+.pickrow input[type=text]{flex:1;min-width:0;width:100%}
+.dots{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.dots button{width:38px;height:38px;padding:0;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #9ca3af}
+.sl{display:grid;grid-template-columns:8.6em 1fr 3.2em;gap:8px;align-items:center;font-size:.85rem}
+.sl .lbl{margin:0;font-size:.82rem}
+.sl input{width:100%;min-width:0}
+.sl output{text-align:right;font-weight:700}
+.sw{height:76px;border-radius:12px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.25rem;background:#fff;color:var(--sub);text-align:center;padding:0 10px}
+.code{display:grid;grid-template-columns:5.6em 1fr auto;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}
+.code:last-child{border:0}
+.code b{font-size:.98rem;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.code button.cpb{padding:6px 12px;font-size:.84rem}
+.code .lbl{margin:0}
+.pal{margin:0 0 14px}
+.pal .lbl{margin-bottom:5px}
+.pal .row2{display:flex;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.pal button.c{flex:1;min-width:0;border-radius:0;padding:26px 0 6px;font-size:.66rem;font-weight:700;letter-spacing:-.02em}
+.pv{border-radius:12px;border:1px solid var(--line);padding:14px;margin:0 0 10px;line-height:1.6}
+.pv big{display:block;font-size:1.5rem;font-weight:800}
+.ok{color:#047857;font-weight:700}.ng{color:#b91c1c;font-weight:700}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>色のコード変換・配色</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">色を選ぶかコードを入れると、HEX・RGB・HSLなどに変換します。合う色の組み合わせと、文字の読みやすさ（コントラスト比）もわかります。入力内容は送信されません。</p>
+
+<p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
+<div class="opts">
+  <div><div class="lbl"><label for="t">色を選ぶ・コードを入れる</label> <button type="button" class="i" data-tip="左の四角を押すと色を選べます。右の欄にはカラーコードを入れます。「#2563eb」「2563eb」「#abc」「rgb(37,99,235)」「37,99,235」「hsl(221,83%,53%)」「赤」「navy」のような書き方が使えます。" aria-label="説明">i</button></div>
+    <div class="pickrow"><input type="color" id="cp" value="#000000" aria-label="色を選ぶ"><input type="text" id="t" placeholder="例: #2563eb・37,99,235・赤" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+    <div class="dots" id="dots"></div></div>
+  <div class="sl"><div class="lbl"><label for="h">色あい</label> <button type="button" class="i" data-tip="赤→黄→緑→青→紫→赤と、色の種類を0〜360度の輪で表した数字です（H・色相）。" aria-label="説明">i</button></div><input id="h" type="range" min="0" max="360" value="0"><output id="ho">0°</output></div>
+  <div class="sl"><div class="lbl"><label for="s">あざやかさ</label> <button type="button" class="i" data-tip="0%は灰色、100%はいちばんあざやかな色です（S・彩度）。" aria-label="説明">i</button></div><input id="s" type="range" min="0" max="100" value="0"><output id="so">0%</output></div>
+  <div class="sl"><div class="lbl"><label for="l">明るさ</label> <button type="button" class="i" data-tip="0%は黒、50%がふつう、100%は白です（L・明度）。" aria-label="説明">i</button></div><input id="l" type="range" min="0" max="100" value="0"><output id="lo">0%</output></div>
+</div>
+<p id="msg" aria-live="polite"></p>
+<div class="sw" id="sw">色を選ぶと、ここに出ます</div>
+<div class="res"><div id="codes"></div><div class="hint" id="cm" aria-live="polite" style="color:#047857"></div></div>
+<div class="tools2" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button type="button" class="ghost" id="sv">この色をとっておく</button><button type="button" class="i" data-tip="今の色を12色まで、この端末だけにとっておけます。レポートやスライドで使う色を決めておくと便利です。とっておいた色を押すと、その色に戻せます。" aria-label="説明">i</button></div>
+<div class="dots" id="kept"></div><p class="hint"><button type="button" class="ghost" id="kd" hidden style="padding:4px 10px;font-size:.8rem">とっておいた色を全部消す</button></p>
+
+<h2 class="sub">合う色の組み合わせ <button type="button" class="i" data-tip="色の輪の位置から、今の色に合う色を出します。色を押すと、その色のコードを調べられます。" aria-label="説明">i</button></h2>
+<div id="pals"><p class="hint">色を選ぶと、ここに組み合わせが出ます。</p></div>
+
+<h2 class="sub">文字の読みやすさ（コントラスト比） <button type="button" class="i" data-tip="文字の色と背景の色の明るさの差を、1〜21の数字で表したものです。大きいほど読みやすく、Webの国際的な基準（WCAG）では、ふつうの文字は4.5以上、大きな文字は3以上とされています。" aria-label="説明">i</button></h2>
+<div class="opts">
+  <div><div class="lbl"><label for="role">今の色を何に使う？</label> <button type="button" class="i" data-tip="今えらんでいる色を、背景に使うか、文字に使うかを選びます。" aria-label="説明">i</button></div><select id="role"><option value="bg" selected>背景の色</option><option value="fg">文字の色</option></select></div>
+  <div><div class="lbl"><label for="t2">もう1つの色</label> <button type="button" class="i" data-tip="組み合わせるもう1つの色です。空欄なら、白と黒のうち読みやすいほうを自動で使います。書き方は上と同じです。" aria-label="説明">i</button></div>
+    <div class="pickrow"><input type="color" id="cp2" value="#ffffff" aria-label="もう1つの色を選ぶ"><input type="text" id="t2" placeholder="空欄なら白か黒（自動）" autocomplete="off" autocapitalize="off" spellcheck="false"></div></div>
+</div>
+<div class="pv" id="pv"><big>大きな文字の見本</big>ふつうの文字の見本です。レポートやスライドで読みやすいかをたしかめます。</div>
+<div class="res"><div class="lb">コントラスト比 <button type="button" class="i" data-tip="2つの色の明るさ（相対輝度）から（明るいほう＋0.05）÷（暗いほう＋0.05）で計算します。" aria-label="説明">i</button></div><div class="big" id="cr">—</div><div class="sub" id="cj"></div></div>
+<div id="fixb" hidden><button type="button" class="ghost" id="fix"></button> <button type="button" class="i" data-tip="もう1つの色はそのままで、今の色の明るさだけを変えて、ふつうの文字の基準（4.5以上）に届くいちばん近い色にします。" aria-label="説明">i</button></div>
+
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>使い方</h2>
+<p>このツールは、色を選ぶだけで<mark class="t">カラーコード</mark>を出し、<b>HEX・RGB・HSL・HSV・CMYK</b>の書き方に変換します。<mark class="t">HEX</mark>は「#2563eb」のように6けたの英数字で表す書き方で、Webページやスライドのソフトでよく使います。<mark class="t">RGB</mark>は赤・緑・青の強さをそれぞれ<b>0〜255</b>で表します。どちらも同じ色を別の書き方にしただけなので、使うソフトに合わせてコピーしてください。</p>
+<p>「合う色の組み合わせ」では、反対の色（<mark class="t">補色</mark>）・となりの色（<mark class="t">類似色</mark>）・3等分の色・明るさちがいを出します。スライドやポスターでは、<mark class="k">使う色を3色くらいにしぼると、まとまって見えます</mark>。土台は白やうすい色、見出しにメインの色、いちばん見てほしい所だけに補色を使うと、大事な所が目立ちます。</p>
+<p><mark class="t">コントラスト比</mark>は、文字と背景の明るさの差です。<mark class="k">ふつうの文字は4.5以上、大きな文字（24px以上か、太字で約18.7px以上）は3以上</mark>が、Webの国際的な基準WCAGのめやす（レベルAA）です。たとえば、黄色の背景に白い文字は見えにくく、黒い文字なら読みやすくなります。数字が足りないときは、ボタン1つで明るさを直せます。</p>
+<p>CMYKは印刷のインクの割合ですが、ここで出るのは計算だけのめやすです。実際の印刷の色は、紙やプリンターによって変わります。また、<b>色だけで意味を伝えない</b>（赤字だけでなく「重要」と書く）ようにすると、色の見え方がちがう人にも伝わります。参考: <a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html" target="_blank" rel="noopener">WCAG 2.2 コントラスト（最低限）の説明（英語）</a>。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>四角を押して色を選ぶか、カラーコードを入れます。</li><li>HEXやRGBのコードが出るので、「コピー」で使います。</li><li>合う色を押したり、文字の読みやすさをたしかめたりできます。</li></ol>
+  <div class="tips">💡 スマホでは、丸い見本の色から選んで、スライダーで調整すると早いです。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+const $=id=>document.getElementById(id);
+const JP={赤:'#ff0000',青:'#0000ff',緑:'#008000',黄:'#ffff00',黄色:'#ffff00',白:'#ffffff',黒:'#000000',灰色:'#808080',グレー:'#808080',オレンジ:'#ffa500',だいだい:'#ffa500',紫:'#800080',ピンク:'#ffc0cb',水色:'#87ceeb',紺:'#000080',紺色:'#000080',茶色:'#a52a2a',茶:'#a52a2a',黄緑:'#9acd32',金色:'#ffd700',銀色:'#c0c0c0',ベージュ:'#f5f5dc'};
+const DOTS=['#ef4444','#f97316','#facc15','#22c55e','#06b6d4','#2563eb','#1e3a8a','#8b5cf6','#ec4899','#92400e','#6b7280','#111827'];
+const cl=(x,a,b)=>Math.max(a,Math.min(b,x)),hx=c=>'#'+c.map(v=>Math.round(v).toString(16).padStart(2,'0')).join('');
+const h2r=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16));
+function hsl2(h,s,l){h=((h%360)+360)%360;s/=100;l/=100;const a=s*Math.min(l,1-l),f=n=>{const k=(n+h/30)%12;return(l-a*Math.max(-1,Math.min(k-3,9-k,1)))*255};return[f(0),f(8),f(4)]}
+function toHsl([r,g,b]){r/=255;g/=255;b/=255;const M=Math.max(r,g,b),m=Math.min(r,g,b),d=M-m,l=(M+m)/2;let h=0;if(d)h=M===r?((g-b)/d+6)%6:M===g?(b-r)/d+2:(r-g)/d+4;return[h*60,d?d/(1-Math.abs(2*l-1))*100:0,l*100]}
+function toHsv([r,g,b]){const M=Math.max(r,g,b),m=Math.min(r,g,b);return[toHsl([r,g,b])[0],M?(M-m)/M*100:0,M/2.55]}
+function toCmyk([r,g,b]){const k=1-Math.max(r,g,b)/255;return k===1?[0,0,0,100]:[...[r,g,b].map(v=>(1-v/255-k)/(1-k)*100),k*100]}
+// 文字 → [r,g,b]（読めなければ null）
+function parse(t){let s=t.normalize('NFKC').trim();if(JP[s])return h2r(JP[s]);if(JP[s.replace(/色$/,'')])return h2r(JP[s.replace(/色$/,'')]);s=s.toLowerCase();let m;
+  if(m=s.match(/^#?([0-9a-f]{3}|[0-9a-f]{6})$/)){let x=m[1];if(x.length===3)x=[...x].map(c=>c+c).join('');return h2r('#'+x)}
+  if(m=s.match(/^(rgba?|hsla?)?\s*\(?\s*([\d.]+)\s*(?:deg|°)?[\s,、]+([\d.]+)\s*%?[\s,、]+([\d.]+)\s*%?(?:[\s,/]+[\d.]+%?)?\s*\)?$/)){const v=[+m[2],+m[3],+m[4]];if(v.some(isNaN))return null;
+    if((m[1]||'')[0]==='h')return v[1]>100||v[2]>100?null:hsl2(...v).map(Math.round);return v.some(x=>x>255)?null:v.map(Math.round)}
+  if(/^[a-z]+$/.test(s)&&!/^(inherit|initial|unset|revert|currentcolor|transparent)$/.test(s)&&CSS.supports('color',s)){const c=document.createElement('canvas').getContext('2d');c.fillStyle='#000';c.fillStyle=s;return/^#/.test(c.fillStyle)?h2r(c.fillStyle):null}
+  return null}
+const lum=c=>{const f=v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4};return .2126*f(c[0])+.7152*f(c[1])+.0722*f(c[2])};
+const ratio=(a,b)=>{const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+const cut=r=>(Math.floor(r*100+1e-9)/100).toFixed(2); // 切り捨て（4.499を4.5に見せない）
+const on=c=>ratio(c,[255,255,255])>=ratio(c,[0,0,0])?'#ffffff':'#000000';
+let C=null,H=[0,0,0],codes=[];
+function set(c,keep,write){C=c;if(!keep){const n=toHsl(c);if(n[1]<.01)n[0]=H[0];H=n}
+  $('h').value=H[0];$('s').value=H[1];$('l').value=H[2];if(write!==false){$('t').value=hx(c);$('t').dispatchEvent(new Event('change',{bubbles:true}))}$('cp').value=hx(c);$('msg').textContent='';draw()}
+function draw(){const R=Math.round;$('ho').textContent=R(H[0])+'°';$('so').textContent=R(H[1])+'%';$('lo').textContent=R(H[2])+'%';
+  const hsl=C&&toHsl(C),hsv=C&&toHsv(C),k=C&&toCmyk(C);
+  codes=[['HEX',C?hx(C):'—','「#」のあとに、赤・緑・青を2けたずつ16進数で書いたコードです。Web・スライド・デザインアプリでよく使います。'],['RGB',C?`rgb(${C.join(', ')})`:'—','赤（R）・緑（G）・青（B）の光の強さを0〜255で表します。WordやPowerPointの「その他の色」でも、この3つの数字を入れられます。'],
+    ['HSL',C?`hsl(${R(hsl[0])}, ${R(hsl[1])}%, ${R(hsl[2])}%)`:'—','色あい（0〜360）・あざやかさ・明るさで表します。明るさだけ変えたいときに便利です。'],['HSV',C?`${R(hsv[0])}°, ${R(hsv[1])}%, ${R(hsv[2])}%`:'—','色あい・あざやかさ・明るさ（V）で表します。お絵かきアプリでよく使われます（HSBとも言います）。HSLとは、あざやかさと明るさの数え方がちがいます。'],
+    ['CMYK',C?k.map(v=>R(v)+'%').join(', '):'—','印刷のインク（シアン・マゼンタ・イエロー・黒）の割合です。計算だけのめやすで、実際の印刷の色とは少しちがいます。']];
+  $('codes').innerHTML=codes.map((c,i)=>`<div class="code"><div class="lbl">${c[0]} <button type="button" class="i" data-tip="${c[2]}" aria-label="説明">i</button></div><b>${c[1]}</b><button type="button" class="cpb ghost" data-i="${i}"${C?'':' disabled'}>コピー</button></div>`).join('');
+  const sw=$('sw');if(C){sw.style.background=hx(C);sw.style.color=on(C);sw.textContent=hx(C)}else{sw.style.cssText='';sw.textContent='色を選ぶと、ここに出ます'}
+  if(C){const [h,s,l]=H,t=(dh,ll)=>hx(hsl2(h+dh,s,ll??l)),P=[['反対の色（補色）','色の輪で真向かいの色です。いちばん目立つ組み合わせなので、強調したい所に少しだけ使います。',[t(0),t(180)]],['となりの色（類似色）','色の輪で30度ずつとなりの色です。落ち着いてまとまった感じになります。',[t(-30),t(0),t(30)]],['3等分の色','色の輪を3等分した色です。にぎやかで元気な感じになります。',[t(0),t(120),t(240)]],['補色のとなり2色','反対の色の、両どなりの2色です。補色より少しやわらかい組み合わせです。',[t(0),t(150),t(210)]],['明るさちがい','色あいは同じで、明るさだけ変えた色です。グラフや表の色分け、背景のうすい色に使えます。',[95,80,65,50,35,20].map(x=>t(0,x))]];
+    $('pals').innerHTML=(s<8?'<p class="hint" style="margin:0 0 8px">白・黒・灰色に近い色なので、反対の色などもほとんど同じ色になります。</p>':'')+P.map(p=>`<div class="pal"><div class="lbl">${p[0]} <button type="button" class="i" data-tip="${p[1]}" aria-label="説明">i</button></div><div class="row2">${p[2].map(c=>`<button type="button" class="c" data-c="${c}" style="background:${c};color:${on(h2r(c))}">${c.slice(1)}</button>`).join('')}</div></div>`).join('')}
+  else $('pals').innerHTML='<p class="hint">色を選ぶと、ここに組み合わせが出ます。</p>';
+  con()}
+let fixTo=null;
+function con(){const v=$('t2').value.trim(),o=v?parse(v):null;fixTo=null;$('fixb').hidden=true;const pv=$('pv');
+  if(!C||(v&&!o)){pv.style.background=pv.style.color='';$('cr').textContent='—';$('cj').textContent=!C?'色を選ぶと、ここにコントラスト比が出ます。':'「もう1つの色」のコードが読めません。#ffffff のように入れてください。';return}
+  const b=o||h2r(on(C)),bg=$('role').value==='bg',r=ratio(C,b);if(o)$('cp2').value=hx(o);pv.style.background=hx(bg?C:b);pv.style.color=hx(bg?b:C);$('cr').textContent=cut(r)+' : 1';
+  const j=(n,x)=>`<span class="${r>=x?'ok':'ng'}">${r>=x?'✓':'✗'} ${n}（${x}以上）</span>`;
+  $('cj').innerHTML=(o?'':`${bg?'文字':'背景'}は${hx(b)==='#ffffff'?'白':'黒'}のほうが読みやすいので、${hx(b)==='#ffffff'?'白':'黒'}で計算しています。<br>`)+j('ふつうの文字',4.5)+'<br>'+j('大きな文字',3)+'<br>'+j('よりきびしい基準（AAA）',7);
+  if(r<4.5){let best=null;for(let i=0;i<=1000;i++){const L=i/10,c=hsl2(H[0],H[1],L).map(Math.round);if(ratio(c,b)>=4.5&&(!best||Math.abs(L-H[2])<best[0]))best=[Math.abs(L-H[2]),c]}
+    if(best){fixTo=best[1];$('fix').textContent=`読みやすい明るさに直す（${hx(best[1])}）`;$('fixb').hidden=false}}}
+function read(){const v=$('t').value;if(!v.trim()){C=null;H=[0,0,0];['h','s','l'].forEach(k=>$(k).value=0);$('msg').textContent='';return draw()}const c=parse(v);if(c)set(c,false,false);else{C=null;draw();$('msg').textContent='色のコードが読めません。「#2563eb」「37,99,235」「赤」のように入れてください（RGBは0〜255）。'}}
+$('t').addEventListener('input',read);$('t2').addEventListener('input',con);$('role').addEventListener('input',con);$('role').addEventListener('change',con);
+const put=(id,v)=>{$(id).value=v;$(id).dispatchEvent(new Event('input',{bubbles:true}))};
+$('cp').addEventListener('input',e=>set(h2r(e.target.value)));$('cp2').addEventListener('input',e=>put('t2',e.target.value));
+['h','s','l'].forEach((k,i)=>$(k).addEventListener('input',e=>{if(!e.isTrusted&&!e.detail)return;H[i]=+e.target.value;set(hsl2(...H).map(Math.round),true)}));
+$('dots').innerHTML=DOTS.map(c=>`<button type="button" data-c="${c}" style="background:${c}" aria-label="${c}"></button>`).join('');
+document.querySelector('main').addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(b){set(h2r(b.dataset.c));if(b.classList.contains('c'))$('sw').scrollIntoView({behavior:'smooth',block:'center'})}});
+$('fix').addEventListener('click',()=>{if(fixTo)set(fixTo)});
+$('codes').addEventListener('click',async e=>{const b=e.target.closest('.cpb');if(!b||!C)return;const v=codes[b.dataset.i];try{await navigator.clipboard.writeText(v[1]);$('cm').textContent=v[0]+' '+v[1]+' をコピーしました'}catch(x){$('cm').textContent='コピーできませんでした'}setTimeout(()=>$('cm').textContent='',2500)});
+const K='benri-iro-kept';let kept=[];try{kept=(JSON.parse(localStorage.getItem(K))||[]).filter(c=>/^#[0-9a-f]{6}$/.test(c)).slice(0,12)}catch(e){}
+function dk(save){if(save)try{localStorage.setItem(K,JSON.stringify(kept))}catch(e){}$('kept').innerHTML=kept.map(c=>`<button type="button" data-c="${c}" style="background:${c}" aria-label="とっておいた色 ${c}"></button>`).join('');$('kd').hidden=!kept.length}
+$('sv').addEventListener('click',()=>{if(!C){$('msg').textContent='先に色を選んでください。';return}const c=hx(C);kept=[c,...kept.filter(x=>x!==c)].slice(0,12);dk(1)});
+$('kd').addEventListener('click',()=>{const b=$('kd');if(!b.dataset.ok){b.dataset.ok=1;b.textContent='もう一度押すと消えます';setTimeout(()=>{delete b.dataset.ok;b.textContent='とっておいた色を全部消す'},3000);return}delete b.dataset.ok;b.textContent='とっておいた色を全部消す';kept=[];dk(1)});dk();
+window.btShare=()=>C?codes.map(c=>c[0]+'：'+c[1]).join('\n')+'\nコントラスト比：'+$('cr').textContent:'';
+read();window.addEventListener('load',read);
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
