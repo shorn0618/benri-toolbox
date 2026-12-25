@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>展開図・見取図をかく｜立方体・直方体・角柱・円柱・円すいを長さどおりに印刷（小4・小5・中1） | べんりツール箱</title>
+<meta name="description" content="長さを入れるだけで、立方体・直方体・三角柱・円柱・角すい・円すいの展開図と見取図をかく無料ツール。立方体の展開図11種類、重なる点や平行な面の確認、円すいの中心角の式、のりしろつきA4実物大の印刷にも対応。小学4年・5年、中学1年の算数・数学に。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lv{display:block;font-size:.82rem;margin:0 0 4px;padding-top:6px}
+.lv b{display:inline-block;background:#dbeafe;color:#1d4ed8;border-radius:6px;padding:1px 8px;margin-right:4px;font-size:.78rem}
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.opts>div{min-width:0}
+.seg2{display:flex;gap:6px;margin:0 0 12px}
+.seg2 label{flex:1;position:relative;display:flex;flex-direction:column;justify-content:center;text-align:center;border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 6px;font-size:.92rem;font-weight:700;color:var(--sub);cursor:pointer;line-height:1.4}
+.seg2 small{font-weight:400}
+.seg2 input{position:absolute;left:0;opacity:0;width:1px;height:1px}
+.seg2 label:has(input:checked){background:var(--accent);border-color:var(--accent);color:#fff}
+.seg2 label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts input[type=text]{width:100%;font-size:1.15rem;letter-spacing:.03em}
+.opts select{width:100%}
+.pad{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}
+.pad button{background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;padding:0;min-height:42px;font-weight:700;font-size:1.05rem}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.read{font-size:.88rem;color:var(--sub);margin:4px 0 0;line-height:2;overflow-x:auto;white-space:nowrap}
+.read:empty{display:none}
+.read b{color:var(--text);font-size:1rem;margin-left:4px}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.85rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.75rem;font-weight:800;color:#1d4ed8;line-height:1.5;overflow-x:auto}
+.res .sub{margin:4px 0 0;font-size:.92rem;line-height:1.7}
+.stats{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+.stat .n{font-size:1.15rem;overflow-wrap:anywhere}
+.stat .n small{display:block;font-size:.8rem;font-weight:600;color:var(--sub)}
+#msg{font-weight:700;line-height:1.6;margin:4px 0 10px;color:#b45309}
+#msg:empty{display:none}
+.f{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.25;margin:0 2px;text-align:center}
+.f i{font-style:normal;padding:0 4px}.f i:first-child{border-bottom:1.8px solid currentColor}
+.res .big .f{font-size:1.4rem}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;gap:8px}
+.steps li{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;counter-increment:s}
+.steps p{margin:0 0 4px;font-size:.88rem;color:var(--sub);line-height:1.6}
+.steps p::before{content:counter(s);display:inline-block;width:1.6em;height:1.6em;line-height:1.6em;border-radius:50%;background:#dbeafe;color:#1d4ed8;font-weight:800;text-align:center;font-size:.78rem;margin-right:7px}
+.ex{font-size:1.08rem;font-weight:600;line-height:2;overflow-x:auto}
+.warn2{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:10px 14px;margin:12px 0;font-size:.9rem;line-height:1.7}
+.ex .f,.read .f{margin:5px 2px}
+.rt{white-space:nowrap}.rt i,.f i .rt i{font-style:normal;border-bottom:0!important;border-top:1.6px solid currentColor;padding:0 2px 0 1px}
+.ex .two{display:block}
+.quick button:not(.i){padding:6px 12px;font-size:.85rem;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.fig{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px}
+.fig svg{display:block;width:100%;max-width:380px;margin:0 auto;height:auto}
+.fig text{font-size:11px;fill:#475569;paint-order:stroke;stroke:#fff;stroke-width:3px}
+.fig text.p{font-size:12.5px;font-weight:700;fill:#dc2626}
+.x{font-style:italic;font-family:Georgia,"Times New Roman",serif}
+.ins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.opts .ins input[type=text]{font-size:1.02rem;padding:9px 6px}
+.ins .lbl{gap:4px;font-size:.84rem}
+.pad.p5{grid-template-columns:repeat(6,minmax(0,1fr))}
+.fig text{font-size:13px;font-weight:700;fill:#1f2328;stroke-width:4px}
+.fig text.v{fill:#1d4ed8}.fig text.q{fill:#dc2626}.fig text.s{font-size:11px;font-weight:600;fill:#64748b}
+.stat .n small{display:block;font-size:.8rem;font-weight:600;color:var(--sub)}
+.res .big small{font-size:.92rem;font-weight:600;color:var(--sub);white-space:nowrap}
+.stat .n .f{font-size:.84em}.f i{white-space:nowrap}.stat{min-width:0}.stat .n{overflow-x:auto}
+.case{font-size:1.02rem;margin:1.3em 0 .4em;color:#1d4ed8}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.tw table{width:100%;border-collapse:collapse;font-size:.95rem}
+.tw th,.tw td{border-bottom:1px solid var(--line);padding:5px 8px;text-align:center;white-space:nowrap}
+.tw th{background:#f8fafc;color:var(--sub);font-size:.84rem}
+.tw tr:last-child td{border-bottom:0}
+.tw tbody tr{cursor:pointer}.tw tr.me td{background:#eff6ff;font-weight:700}
+.seg2 label{padding:9px 3px;font-size:.86rem}
+.five{flex-wrap:wrap}.five label{flex:1 1 30%}
+.gp{display:grid;gap:10px}.gp>*,.ins>*{min-width:0}
+.ins.two2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ins.four{grid-template-columns:1.25fr 1fr 1fr 1.25fr}
+.opts .ins select{padding:9px 4px;font-size:.95rem}
+.pad{grid-template-columns:repeat(7,minmax(0,1fr))}
+.fm{margin:0;font-size:1.05rem;font-weight:600;text-align:center;background:#f8fafc;border-radius:8px;padding:6px;overflow-x:auto;white-space:nowrap}.fm b{color:#dc2626}
+.stat .n{padding-top:4px}.nw{white-space:nowrap}.note{font-size:.88rem;color:var(--sub);line-height:1.7}
+.read .f{margin:3px 2px}.res .big{line-height:1.9}
+.stat .n small{white-space:normal}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;margin:8px 0}.box svg{display:block;width:100%;max-width:400px;margin:0 auto}
+svg text{stroke:none}svg text.d{font-size:13.5px;font-weight:700;fill:#dc2626;paint-order:stroke;stroke:#fff;stroke-width:3.5px}svg text.fc{font-size:17px;font-weight:700;fill:#1f2328;pointer-events:none}
+[data-f],[data-v]{cursor:pointer}.hintp{margin:6px 4px 2px;font-size:.92rem;line-height:1.8;color:var(--text,#1f2328)}
+.seg2.six{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.ins3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.ins2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ins3,.ins2{align-items:end}.ins3>div,.ins2>div{min-width:0}.ins3 .lbl{font-size:.82rem;gap:4px}
+.ntr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.ck{display:flex;align-items:center;gap:8px;font-weight:700;font-size:.92rem}.ck input{width:20px;height:20px;margin:0}
+#go{width:100%;margin:6px 0 0}.ex{white-space:normal}
+#pr{display:none}
+@media print{@page{size:A4;margin:7mm}html,body{background:#fff}header,footer,main>*:not(#pr),.tipbox{display:none!important}body>*:not(main){display:none!important}main{padding:0!important;margin:0!important;max-width:none!important}#pr{display:block!important;width:196mm;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact}#pr p{margin:0 0 3mm;font-size:10pt}#pr svg{display:block}}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>展開図・見取図をかく</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead"><span class="lv"><b>小4・小5・中1</b>で習います</span>長さを入れると、箱や円柱、円すいの展開図と見取図をかきます。A4の紙に印刷して、組み立てることもできます。</p>
+
+<div class="lbl">立体の形 <button type="button" class="i" data-tip="かきたい立体をえらびます。小4は立方体と直方体、小5は角柱と円柱、中1は角すいと円すいを習います。" aria-label="説明">i</button></div>
+<div class="seg2 six" role="radiogroup" aria-label="立体の形"><label><input type="radio" name="shape" id="s1" value="1">立方体</label><label><input type="radio" name="shape" id="s2" value="2" checked>直方体</label><label><input type="radio" name="shape" id="s3" value="3">角柱</label><label><input type="radio" name="shape" id="s4" value="4">円柱</label><label><input type="radio" name="shape" id="s5" value="5">角すい</label><label><input type="radio" name="shape" id="s6" value="6">円すい</label></div>
+<p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
+<div class="opts">
+  <div id="g1" hidden><div id="f-ca"><div class="lbl"><label for="ca" id="l-ca">一辺の長さ（cm）</label> <button type="button" class="i" data-tip="立方体は、どの辺も同じ長さです。その1つの長さを入れます。" aria-label="説明">i</button></div><input type="text" id="ca" inputmode="decimal" autocomplete="off"></div></div>
+  <div id="g2" class="ins3"><div id="f-bw"><div class="lbl"><label for="bw" id="l-bw">よこ（cm）</label> <button type="button" class="i" data-tip="正面から見たときの、よこの長さです。" aria-label="説明">i</button></div><input type="text" id="bw" inputmode="decimal" autocomplete="off"></div><div id="f-bd"><div class="lbl"><label for="bd" id="l-bd">たて（cm）</label> <button type="button" class="i" data-tip="手前からおくまでの長さです。" aria-label="説明">i</button></div><input type="text" id="bd" inputmode="decimal" autocomplete="off"></div><div id="f-bh"><div class="lbl"><label for="bh" id="l-bh">高さ（cm）</label> <button type="button" class="i" data-tip="下から上までの長さです。" aria-label="説明">i</button></div><input type="text" id="bh" inputmode="decimal" autocomplete="off"></div></div>
+  <div id="g3" class="gp" hidden><div><div class="lbl"><label for="pb">底面の形</label> <button type="button" class="i" data-tip="角柱の上と下にある、同じ形の面です。「三角形（3つの辺）」は、辺の長さがちがう三角形のときにえらびます。" aria-label="説明">i</button></div><select id="pb"><option value="t">三角形（3つの辺）</option><option value="3">正三角形</option><option value="5">正五角形</option><option value="6">正六角形</option></select></div><div class="ins2"><div id="f-p1"><div class="lbl"><label for="p1" id="l-p1">底面の辺1（cm）</label> <button type="button" class="i" data-tip="底面の辺の長さです。正三角形や正六角形では、どの辺も同じ長さになります。" aria-label="説明">i</button></div><input type="text" id="p1" inputmode="decimal" autocomplete="off"></div><div id="f-p2"><div class="lbl"><label for="p2" id="l-p2">底面の辺2（cm）</label> <button type="button" class="i" data-tip="底面の三角形の、2つめの辺の長さです。" aria-label="説明">i</button></div><input type="text" id="p2" inputmode="decimal" autocomplete="off"></div><div id="f-p3"><div class="lbl"><label for="p3" id="l-p3">底面の辺3（cm）</label> <button type="button" class="i" data-tip="底面の三角形の、3つめの辺の長さです。" aria-label="説明">i</button></div><input type="text" id="p3" inputmode="decimal" autocomplete="off"></div><div id="f-ph"><div class="lbl"><label for="ph" id="l-ph">高さ（cm）</label> <button type="button" class="i" data-tip="上の底面と下の底面の間の長さです。" aria-label="説明">i</button></div><input type="text" id="ph" inputmode="decimal" autocomplete="off"></div></div></div>
+  <div id="g4" class="gp" hidden><div><div class="lbl"><label for="cu">円の大きさ</label> <button type="button" class="i" data-tip="問題に書いてあるのが半径か直径かをえらびます。直径は、半径の2倍です。" aria-label="説明">i</button></div><select id="cu"><option value="r">半径がわかる</option><option value="d">直径がわかる</option></select></div><div class="ins2"><div id="f-cr"><div class="lbl"><label for="cr" id="l-cr">底面の半径（cm）</label> <button type="button" class="i" data-tip="上でえらんだ、円の半径か直径の長さです。" aria-label="説明">i</button></div><input type="text" id="cr" inputmode="decimal" autocomplete="off"></div><div id="f-ch"><div class="lbl"><label for="ch" id="l-ch">高さ（cm）</label> <button type="button" class="i" data-tip="上の円と下の円の間の長さです。" aria-label="説明">i</button></div><input type="text" id="ch" inputmode="decimal" autocomplete="off"></div></div></div>
+  <div id="g5" class="gp" hidden><div class="ins2"><div><div class="lbl"><label for="yb">底面の形</label> <button type="button" class="i" data-tip="角すいの下の面の形です。" aria-label="説明">i</button></div><select id="yb"><option value="4">正方形</option><option value="3">正三角形</option><option value="6">正六角形</option></select></div><div><div class="lbl"><label for="yk">わかっている長さ</label> <button type="button" class="i" data-tip="「ななめの辺」は、てっぺんから底面のかどまでの辺です。「立体の高さ」は、てっぺんからまっすぐ下ろした長さです。" aria-label="説明">i</button></div><select id="yk"><option value="l">ななめの辺</option><option value="h">立体の高さ</option></select></div><div id="f-ya"><div class="lbl"><label for="ya" id="l-ya">底面の一辺（cm）</label> <button type="button" class="i" data-tip="底面の1つの辺の長さです。" aria-label="説明">i</button></div><input type="text" id="ya" inputmode="decimal" autocomplete="off"></div><div id="f-yl"><div class="lbl"><label for="yl" id="l-yl">ななめの辺（cm）</label> <button type="button" class="i" data-tip="上でえらんだ長さを入れます。" aria-label="説明">i</button></div><input type="text" id="yl" inputmode="decimal" autocomplete="off"></div></div></div>
+  <div id="g6" class="gp" hidden><div><div class="lbl"><label for="nk">わかっている長さ</label> <button type="button" class="i" data-tip="「母線」は、てっぺんから底面のふちまでの、ななめの長さです。「立体の高さ」は、まっすぐ下ろした長さです。" aria-label="説明">i</button></div><select id="nk"><option value="l">母線（ななめの長さ）</option><option value="h">立体の高さ</option></select></div><div class="ins2"><div id="f-nr"><div class="lbl"><label for="nr" id="l-nr">底面の半径（cm）</label> <button type="button" class="i" data-tip="底面の円の半径です。直径しかわからないときは、2でわって入れます。" aria-label="説明">i</button></div><input type="text" id="nr" inputmode="decimal" autocomplete="off"></div><div id="f-nl"><div class="lbl"><label for="nl" id="l-nl">母線（cm）</label> <button type="button" class="i" data-tip="上でえらんだ長さを入れます。" aria-label="説明">i</button></div><input type="text" id="nl" inputmode="decimal" autocomplete="off"></div></div></div>
+  <div id="gn"><div class="lbl"><label for="nt">展開図の形</label> <button type="button" class="i" data-tip="立方体の展開図は、ぜんぶで11しゅるいあります。うら返したり回したりして重なるものは、同じと数えます。" aria-label="説明">i</button></div><div class="ntr"><select id="nt"></select><button type="button" id="nn">つぎの形 ▶</button></div></div>
+  <div class="ck"><input type="checkbox" id="tb"><label for="tb">のりしろをつける</label> <button type="button" class="i" data-tip="紙で組み立てるときに、のりをつけるところです。円柱と円すいでは、のりしろがぶつからないように、丸い面をはなしてかきます。" aria-label="説明">i</button></div>
+  <div class="quick" id="exs"></div>
+</div>
+<p id="msg" aria-live="polite"></p>
+<div id="out"></div>
+<div id="pr"></div>
+
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>使い方</h2>
+<p>立体の形をえらんで長さを入れると、<mark class="t">展開図</mark>と<mark class="t">見取図</mark>が出ます。展開図の<b>面</b>を押すと平行な面と垂直な面が、<b>かどの点</b>を押すと組み立てたときに重なる点がわかります。「のりしろをつける」をえらんで印刷すれば、紙で本物の立体が作れます。</p>
+<h2>展開図と見取図のちがい</h2>
+<p><mark class="t">展開図</mark>は、立体を辺で切り開いて平らにした図です。<mark class="t">見取図</mark>は、立体をななめから見て、全体の形がわかるようにかいた図です。<mark class="k">見取図では、見えない辺を点線でかきます</mark>。平行な辺は、図の中でも平行にかくときれいに見えます。</p>
+<h2>立方体の展開図は11しゅるい</h2>
+<p>立方体の展開図は、ぜんぶで<b>11しゅるい</b>あります。正方形が6つあっても、組み立てると面が重なってしまうならびは展開図になりません。たとえば、正方形が横に5つならんだ形や、2×2にかたまった形はだめです。<b>まっすぐならんだ3つのうち、両はしの2つ</b>は、向かい合う面になります。</p>
+<h2>角柱・円柱の展開図</h2>
+<p><mark class="t">角柱</mark>や<mark class="t">円柱</mark>の<mark class="t">側面</mark>を開くと、大きな長方形になります。<mark class="k">長方形のよこの長さは、底面のまわりの長さと同じ</mark>です。円柱なら「直径×3.14」です。ここに直径や半径をそのまま書いてしまうまちがいが多いので、気をつけましょう。</p>
+<h2>円すいの展開図と中心角</h2>
+<p><mark class="t">円すい</mark>の側面を開くと、<mark class="t">おうぎ形</mark>になります。おうぎ形の半径は<mark class="t">母線</mark>で、弧の長さは底面の円周と同じです。そのため、<mark class="k">中心角は「360°×底面の半径÷母線」</mark>で出せます。母線と立体の高さは、ちがう長さです。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>立体の形をえらびます。</li><li>長さを入れます（cm）。</li><li>展開図と見取図が出ます。印刷して、組み立てることもできます。</li></ol>
+  <div class="tips">💡 印刷するときは、印刷の画面の倍率を「100％」にすると、入れた長さと同じ大きさになります。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+const $=id=>document.getElementById(id),PI=Math.PI,KN='あいうえおかきくけこ';
+const n0=id=>{const t=$(id).value.normalize('NFKC').replace(/[,\s]/g,'').replace(/cm$/i,'');if(!t)return 0;if(!/^\d*\.?\d+$|^\d+\.$/.test(t))throw{m:'長さは、5 や 2.5 のような数で入れてください。'};const v=+t;if(v>1000)throw{m:'長さは1000cmまでで入れてください。'};return v};
+const fm=v=>{const r=Math.round(v*100)/100;return(Math.abs(v-r)>1e-9*(1+v)?'約':'')+r.toLocaleString('ja-JP',{maximumFractionDigits:2})},f1=x=>(+x).toFixed(1),f0=v=>String(+v.toFixed(4));
+const tip=(l,d)=>`${l} <button type="button" class="i" data-tip="${d}" aria-label="説明">i</button>`,stat=(v,l,d)=>`<div class="stat"><div class="n">${v}</div><div class="l">${tip(l,d)}</div></div>`;
+const need=(...a)=>{const z=a.filter(x=>!x[1]).map(x=>`「${x[0]}」`);if(z.length)throw{m:z.join('')+'が0なので、立体になりません。0より大きい数を入れてください。',soft:1}};
+// ---- 立体（V: 頂点 [x,y,z]・yが上・zがおく、F: 面＝頂点の番号。外から見て左回り）
+const sub=(a,b)=>a.map((x,i)=>x-b[i]),dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),crs=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],len=a=>Math.sqrt(dot(a,a)),uni=a=>{const l=len(a);return a.map(x=>x/l)},avg=L=>L[0].map((_,i)=>L.reduce((s,p)=>s+p[i],0)/L.length);
+function solid(V,F,g){const c=avg(V);const S={V,g,F:F.map(f=>{const n=uni(crs(sub(V[f[1]],V[f[0]]),sub(V[f[2]],V[f[0]])));return dot(n,sub(avg(f.map(i=>V[i])),c))>0?{v:f.slice().reverse(),n}:{v:f,n:n.map(x=>-x)}})};S.E={};S.F.forEach((f,k)=>f.v.forEach((a,i)=>{const b=f.v[(i+1)%f.v.length];(S.E[key(a,b)]=S.E[key(a,b)]||{a:Math.min(a,b),b:Math.max(a,b),f:[]}).f.push(k)}));return S}
+const key=(a,b)=>a<b?a+'-'+b:b+'-'+a;
+const local=(S,k)=>{const f=S.F[k],o=S.V[f.v[0]],x=uni(sub(S.V[f.v[1]],o)),y=crs(x,f.n);return f.v.map(i=>{const d=sub(S.V[i],o);return[dot(d,x),dot(d,y)]})};
+// 辺 a→b が A→B に来るように面 k を平らに置く
+function put2(S,k,a,b,A,B){const L=local(S,k),v=S.F[k].v,p=L[v.indexOf(a)],q=L[v.indexOf(b)],r=Math.atan2(B[1]-A[1],B[0]-A[0])-Math.atan2(q[1]-p[1],q[0]-p[0]),c=Math.cos(r),s=Math.sin(r);return L.map(([x,y])=>[A[0]+(x-p[0])*c-(y-p[1])*s,A[1]+(x-p[0])*s+(y-p[1])*c])}
+const dirE=(S,k,a,b)=>{const v=S.F[k].v,i=v.indexOf(a);return v[(i+1)%v.length]===b?[a,b]:[b,a]};
+function rootAt(S,k,a,b){[a,b]=dirE(S,k,a,b);return put2(S,k,a,b,[0,0],[len(sub(S.V[a],S.V[b])),0])}
+const shared=(S,p,k)=>Object.values(S.E).find(e=>e.f.includes(p)&&e.f.includes(k));
+function unfold(S,root,ra,rb,tree){const P={[root]:rootAt(S,root,ra,rb)},link=new Set();for(const[k,p]of tree){const e=shared(S,p,k),v=S.F[p].v,[a,b]=dirE(S,p,e.a,e.b);P[k]=put2(S,k,b,a,P[p][v.indexOf(b)],P[p][v.indexOf(a)]);link.add(key(a,b))}return{P,link}}
+// 直方体の11しゅるい（マスのならび）
+const N11=[...[[0,0],[0,1],[0,2],[0,3],[1,1],[1,2]].map(([a,b])=>[[0,1],[1,1],[2,1],[3,1],[a,0],[b,2]]),...[1,2,3].map(c=>[[1,1],[2,1],[3,1],[0,0],[1,0],[c,2]]),[[1,1],[2,1],[0,0],[1,0],[2,2],[3,2]],[[2,1],[3,1],[4,1],[0,0],[1,0],[2,0]]];N11.unshift(N11.splice(4,1)[0]);
+function boxNet(S,cells){const P={},link=new Set(),at={},done=[];P[0]=rootAt(S,0,0,1);at[cells[0]]=0;const q=[cells[0]];while(q.length){const c=q.shift(),k=at[c],v=S.F[k].v;for(const d of[[1,0],[-1,0],[0,1],[0,-1]]){const m=[c[0]+d[0],c[1]+d[1]];if(at[m]!==undefined||!cells.some(z=>z[0]===m[0]&&z[1]===m[1]))continue;for(let i=0;i<4;i++){const A=P[k][i],B=P[k][(i+1)%4],L=Math.hypot(B[0]-A[0],B[1]-A[1]);if(((B[1]-A[1])*d[0]+(B[0]-A[0])*d[1])/L>.99){const a=v[i],b=v[(i+1)%4],e=S.E[key(a,b)],t=e.f.find(x=>x!==k);if(P[t])return null;at[m]=t;P[t]=put2(S,t,b,a,B,A);link.add(key(a,b));q.push(m)}}}}return Object.keys(P).length===6?{P,link}:null}
+const tri=(a,b,c)=>{const x=(a*a+c*c-b*b)/(2*a);return[[0,0],[a,0],[x,Math.sqrt(Math.max(0,c*c-x*x))]]},reg=(n,a)=>{const R=a/2/Math.sin(PI/n);return Array.from({length:n},(_,i)=>{const t=-PI/2-PI/n+2*PI*i/n;return[R*Math.cos(t),R*Math.sin(t)]})};
+const prism=(B,h)=>{const n=B.length,V=[...B.map(p=>[p[0],0,p[1]]),...B.map(p=>[p[0],h,p[1]])];return solid(V,[...B.map((_,i)=>[i,(i+1)%n,(i+1)%n+n,i+n]),B.map((_,i)=>i),B.map((_,i)=>i+n)])},pyr=(B,h)=>{const n=B.length,c=avg(B);return solid([...B.map(p=>[p[0],0,p[1]]),[c[0],h,c[1]]],[...B.map((_,i)=>[i,(i+1)%n,n]),B.map((_,i)=>i)])};
+// ---- 入力 → 立体・展開図・説明
+let cur=null,sel=null,share='';const BN={3:'正三角形',5:'正五角形',6:'正六角形',4:'正方形',t:'三角形'},SN={3:'三',4:'四',5:'五',6:'六',t:'三'};
+const shape=()=>+document.querySelector('input[name=shape]:checked').value;
+function make(){const s=shape();if(s<3){let w,d,h;if(s===1){w=d=h=n0('ca');need(['一辺の長さ',w])}else{w=n0('bw');d=n0('bd');h=n0('bh');need(['よこ',w],['たて',d],['高さ',h])}const S=prism([[0,0],[w,0],[w,d],[0,d]],h),N=boxNet(S,N11[+$('nt').value||0]);const dims=s===1?[[0,1,w]]:[[0,1,w],[1,2,d],[0,4,h]],ar=2*(w*d+d*h+w*h);return{S,N,dims,view:[[1,0,.42],[0,1,.36]],col:k=>[0,1,0,1,2,2][k],n:s===1?'立方体':'直方体',cnt:1,area:ar,st:s===1?[['立方体は、6つの面が全部同じ正方形です。',`正方形1つの面積 ${fm(w)} × ${fm(w)} ＝ ${fm(w*w)} cm²`,`${fm(w*w)} × 6 ＝ <b>${fm(ar)} cm²</b>`]]:[['直方体は、向かい合う面が同じ形です。同じ長方形が2つずつ、3組あります。',`${fm(w)} × ${fm(d)} ＝ ${fm(w*d)}（上と下）`,`${fm(w)} × ${fm(h)} ＝ ${fm(w*h)}（前と後ろ）`,`${fm(d)} × ${fm(h)} ＝ ${fm(d*h)}（右と左）`],['3つをたして、2倍します。',`（${fm(w*d)} ＋ ${fm(w*h)} ＋ ${fm(d*h)}） × 2 ＝ <b>${fm(ar)} cm²</b>`]],an:'展開図の面積'}}
+  if(s===3){const b=$('pb').value,h=n0('ph');let B,L;if(b==='t'){const x=n0('p1'),y=n0('p2'),z=n0('p3');need(['辺1',x],['辺2',y],['辺3',z],['高さ',h]);if(x+y<=z||y+z<=x||z+x<=y)throw{m:'この3つの長さでは、三角形ができません。いちばん長い辺は、ほかの2つの辺をたした長さより短くします。'};L=[x,y,z];B=tri(x,y,z)}else{const a=n0('p1');need(['底面の一辺',a],['高さ',h]);L=Array(+b).fill(a);B=reg(+b,a)}const n=L.length,S=prism(B,h),m=n>>1,tr=[];for(let i=1;i<n;i++)tr.push([i,i-1]);const k=b==='t'?L.indexOf(Math.max(...L)):m;tr.push([n,k],[n+1,k]);const p=L.reduce((x,y)=>x+y,0),ba=Math.abs(B.reduce((q,c,i)=>q+c[0]*B[(i+1)%n][1]-c[1]*B[(i+1)%n][0],0))/2,ar=p*h+2*ba;return{S,N:unfold(S,0,0,1,tr),dims:b==='t'?[[0,1,L[0]],[1,2,L[1]],[2,0,L[2]],[0,n,h]]:[[0,1,L[0]],[0,n,h]],yaw:n===3?.35:n===5?.2:.28,col:k=>k<n?0:2,n:`${SN[b]}角柱`,cnt:1,area:ar,an:'展開図の面積',x:[[`${fm(p)} cm`,'側面のよこの長さ','側面を横にならべた大きな長方形の、よこの長さです。底面のまわりの長さと同じです。']],st:[[`側面は${n}つの長方形です。ならべると、大きな長方形が1つできます。よこの長さは、底面のまわりの長さと同じです。`,`${b==='t'?L.map(fm).join(' ＋ '):`${fm(L[0])} × ${n}`} ＝ ${fm(p)} cm`],['側面の面積は、よこ × 高さです。',`${fm(p)} × ${fm(h)} ＝ ${fm(p*h)} cm²`],[`底面（${BN[b]}）2つの面積をたします。`,`底面1つの面積 ＝ ${fm(ba)} cm²`,`${fm(p*h)} ＋ ${fm(ba)} × 2 ＝ <b>${fm(ar)} cm²</b>`]]}}
+  if(s===4){const u=$('cu').value,r0=n0('cr'),r=u==='d'?r0/2:r0,h=n0('ch');need([u==='d'?'底面の直径':'底面の半径',r],['高さ',h]);const w=2*r*3.14,ba=r*r*3.14,ar=w*h+2*ba;return{cy:{r,h},n:'円柱',area:ar,an:'展開図の面積',x:[[`${fm(w)} cm`,'側面のよこの長さ','円柱の側面を切って広げると長方形になります。よこの長さは、底面の円のまわりの長さ（円周）と同じです。']],st:[['円柱の側面を開くと、長方形になります。よこの長さは、底面の円周と同じです。',`${fm(2*r)} × 3.14 ＝ ${fm(w)} cm`],['側面の面積は、よこ × 高さです。',`${fm(w)} × ${fm(h)} ＝ ${fm(w*h)} cm²`],['底面の円2つの面積をたします。',`${fm(r)} × ${fm(r)} × 3.14 ＝ ${fm(ba)} cm²`,`${fm(w*h)} ＋ ${fm(ba)} × 2 ＝ <b>${fm(ar)} cm²</b>`]],pi:`中学では、円周率を π で書きます。側面のよこ ＝ ${f0(2*r)}π cm、表面積 ＝ ${f0(+(2*r*h+2*r*r).toFixed(6))}π cm²`}}
+  if(s===5){const n=+$('yb').value,a=n0('ya'),t=n0('yl'),kh=$('yk').value==='h';need(['底面の一辺',a],[kh?'高さ':'ななめの辺',t]);const B=reg(n,a),R=len(B[0]);if(!kh&&t<=R+1e-9)throw{m:`ななめの辺が短すぎて、とどきません。${fm(R)}cmより長くしてください（底面のまん中から、かどまでの長さです）。`};const h=kh?t:Math.sqrt(t*t-R*R),l=kh?Math.hypot(t,R):t,S=pyr(B,h),sl=Math.sqrt(l*l-a*a/4),ba=n*a*a/4/Math.tan(PI/n),ar=ba+n*a*sl/2;return{S,N:unfold(S,n,0,1,B.map((_,i)=>[i,n])),dims:[[0,1,a],[1,n,l]],yaw:n===3?.3:n===4?.42:.22,col:k=>k<n?0:2,n:`${n===6?'正六':n===4?'正四':'正三'}角すい`,cnt:1,area:ar,an:'表面積（展開図の面積）',x:[[`${fm(l)} cm`,'ななめの辺','頂点（てっぺん）から底面のかどまでの辺です。側面の二等辺三角形の、等しい辺の長さです。'],[`${fm(h)} cm`,'立体の高さ','てっぺんから底面に、まっすぐ下ろした長さです。側面の三角形の高さとはちがいます。']],st:[...(kh?[['ななめの辺を、三平方の定理（中3）で出します。底面のまん中からかどまでの長さを使います。',`√(${fm(h)}² ＋ ${fm(R)}²) ＝ ${fm(l)} cm`]]:[]),[`側面は、底辺 ${fm(a)}cm、等しい辺 ${fm(l)}cm の二等辺三角形が${n}つです。三角形の高さは、三平方の定理（中3）で出せます。`,`√(${fm(l)}² − ${fm(a/2)}²) ＝ ${fm(sl)} cm`],['側面の三角形の面積を出して、底面の面積とたします。',`三角形1つ ${fm(a)} × ${fm(sl)} ÷ 2 ＝ ${fm(a*sl/2)} cm²`,`底面（${BN[n]}） ＝ ${fm(ba)} cm²`,`${fm(a*sl/2)} × ${n} ＋ ${fm(ba)} ＝ <b>${fm(ar)} cm²</b>`]]}}
+  const r=n0('nr'),t=n0('nl'),kh=$('nk').value==='h';need(['底面の半径',r],[kh?'高さ':'母線',t]);if(!kh&&t<=r)throw{m:'母線は、底面の半径より長くしてください。母線は、てっぺんから底面のふちまでの、ななめの長さです。'};const l=kh?Math.hypot(t,r):t,h=kh?t:Math.sqrt(t*t-r*r),an=360*r/l,pr=+(l*r+r*r).toFixed(6);return{co:{r,l,h,an},n:'円すい',area:PI*(l*r+r*r),an:'表面積（展開図の面積）',big:[`${fm(an)}°`,'側面のおうぎ形の中心角','円すいの側面を開くと、おうぎ形になります。その中心の角度です。'],x:[[`${fm(l)} cm`,'母線','てっぺんから底面のふちまでの、ななめの長さです。おうぎ形の半径になります。'],[`${fm(h)} cm`,'立体の高さ','てっぺんから底面の中心に、まっすぐ下ろした長さです。']],st:[...(kh?[['母線を、三平方の定理（中3）で出します。',`√(${fm(h)}² ＋ ${fm(r)}²) ＝ ${fm(l)} cm`]]:[]),['側面を開くと、おうぎ形になります。半径は母線、弧の長さは底面の円周と同じです。',`おうぎ形の弧 ＝ 2π × ${fm(r)} ＝ ${fm(2*r)}π cm`],['中心角は、弧が円全体のどれだけかで決まります。',`360° × ${fm(2*r)}π ÷ (2π × ${fm(l)}) ＝ 360° × ${fm(r)} ÷ ${fm(l)} ＝ <b>${fm(an)}°</b>`],['側面の面積は「π × 母線 × 半径」でも出せます。',`側面 π × ${fm(l)} × ${fm(r)} ＝ ${fm(l*r)}π cm²`,`底面 π × ${fm(r)}² ＝ ${fm(r*r)}π cm²`,`合計 <b>${fm(pr)}π cm²</b>（${fm(PI*pr)} cm²）`.replace('（約','（約')]]}}
+// ---- 図
+const CO=['#dbeafe','#fef3c7','#dcfce7'],CD=['#93c5fd','#fcd34d','#86efac'];
+function netSvg(o,rot,mm){const tab=$('tb').checked,G=[],T=[],D=[],pt=[],R=p=>rot?[-p[1],p[0]]:p;let lab=[];
+  if(o.S){const{S,N}=o,seen={},occ=[];for(const k in N.P){const v=S.F[k].v,Q=N.P[k].map(R);G.push({p:Q,k:+k});v.forEach((a,i)=>{const b=v[(i+1)%v.length],e=key(a,b);pt.push({v:a,p:Q[i]});occ.push({e,A:Q[i],B:Q[(i+1)%v.length],k:+k});});lab.push({c:avg(Q),t:KN[k],k:+k})}const ref=Math.min(...occ.map(z=>Math.hypot(z.A[0]-z.B[0],z.A[1]-z.B[1])));const big=Math.max(...occ.map(z=>Math.hypot(z.A[0]-z.B[0],z.A[1]-z.B[1])));if(tab)occ.forEach(z=>{if(N.link.has(z.e)||seen[z.e])return;seen[z.e]=1;const L=Math.hypot(z.B[0]-z.A[0],z.B[1]-z.A[1]),u=[(z.B[0]-z.A[0])/L,(z.B[1]-z.A[1])/L],n=[u[1],-u[0]],h=Math.min(L*.3,Math.max(ref*.3,big*.07),Math.max(.8,big*.1));T.push([z.A,[z.A[0]+u[0]*h+n[0]*h,z.A[1]+u[1]*h+n[1]*h],[z.B[0]-u[0]*h+n[0]*h,z.B[1]-u[1]*h+n[1]*h],z.B]);z.t=h});
+    for(const[a,b,x]of o.dims){const c=occ.filter(z=>Math.abs(len(sub(S.V[a],S.V[b]))-Math.hypot(z.A[0]-z.B[0],z.A[1]-z.B[1]))<1e-9&&!D.some(d=>d.A===z.A&&d.B===z.B)),ar=k=>{const P=N.P[k];return Math.abs(P.reduce((q,c,i)=>q+c[0]*P[(i+1)%P.length][1]-c[1]*P[(i+1)%P.length][0],0))};const z=c.find(z=>!N.link.has(z.e)&&!z.t)||c.find(z=>!N.link.has(z.e))||c.sort((p,q)=>ar(p.k)-ar(q.k)>1e-9?1:ar(q.k)-ar(p.k)>1e-9?-1:(q.e===key(a,b))-(p.e===key(a,b)))[0];D.push({A:z.A,B:z.B,t:fm(x)+'cm',o:z.t||0})}}
+  else if(o.cy){const{r,h}=o.cy,w=2*PI*r,gp=tab?Math.min(.7,h*.2,r*.5)+.05*r:0;G.push({p:[[0,0],[w,0],[w,h],[0,h]].map(R),k:0},{c:R([w/2,h+r+gp]),r,k:2},{c:R([w/2,-r-gp]),r,k:2});if(tab){const t=Math.min(.7,h*.2,r*.5),n=Math.max(12,Math.min(60,Math.round(w/Math.max(.8,r*.25))));for(let i=0;i<n;i++){const a=w*i/n,b=w*(i+1)/n,m=(b-a)*.18;T.push([[a,h],[a+m,h+t],[b-m,h+t],[b,h]].map(R),[[a,0],[a+m,-t],[b-m,-t],[b,0]].map(R))}T.push([[w,0],[w+t,t*.6],[w+t,h-t*.6],[w,h]].map(R))}D.push({A:R([0,h]),B:R([0,0]),t:fm(h)+'cm'},{A:R([0,0]),B:R([w*.5-r*1.0,0]),t:'',x:1},{A:R([w/2,h+r+gp]),B:R([w/2+r,h+r+gp]),t:`半径${fm(r)}cm`,w:1,l:1});lab.push({c:R([w/2,h*.5]),t:`${fm(2*r*3.14)}cm`,k:0,s:1})}
+  else{const{r,l,an}=o.co,a=an*PI/360,gp=tab?Math.min(.7,l*.12,r*.5)+.05*r:0,P=[[0,0]],n=72;for(let i=0;i<=n;i++){const t=-PI/2-a+2*a*i/n;P.push([l*Math.cos(t),l*Math.sin(t)])}G.push({p:P.map(R),k:0},{c:R([0,-l-r-gp]),r,k:2});if(tab){const t=Math.min(.7,l*.12,r*.5),m=Math.max(8,Math.min(60,Math.round(2*PI*r/Math.max(.8,r*.25))));for(let i=0;i<m;i++){const x=-PI/2-a+2*a*i/m,y=-PI/2-a+2*a*(i+1)/m,q=(y-x)*.18;T.push([[l*Math.cos(x),l*Math.sin(x)],[(l+t)*Math.cos(x+q),(l+t)*Math.sin(x+q)],[(l+t)*Math.cos(y-q),(l+t)*Math.sin(y-q)],[l*Math.cos(y),l*Math.sin(y)]].map(R))}const e=-PI/2+a,u=[Math.cos(e),Math.sin(e)],v=[-u[1],u[0]];T.push([[0,0],[u[0]*t*1.2+v[0]*t,u[1]*t*1.2+v[1]*t],[u[0]*(l-t)+v[0]*t,u[1]*(l-t)+v[1]*t],[u[0]*l,u[1]*l]].map(R))}const e=-PI/2-a;D.push({A:R([0,0]),B:R([l*Math.cos(e),l*Math.sin(e)]),t:`${fm(l)}cm`},{A:R([0,-l-r-gp]),B:R([r,-l-r-gp]),t:`半径${fm(r)}cm`,w:1,l:1});lab.push({c:R([0,-l*(an>200?.3:.42)]),t:`${fm(an)}°`,s:1,k:0})}
+  const all=[...G.flatMap(g=>g.p||[[g.c[0]-g.r,g.c[1]-g.r],[g.c[0]+g.r,g.c[1]+g.r]]),...T.flat()],x0=Math.min(...all.map(p=>p[0])),x1=Math.max(...all.map(p=>p[0])),y0=Math.min(...all.map(p=>p[1])),y1=Math.max(...all.map(p=>p[1])),pad=mm?26:30;
+  let k=mm||Math.min(300/(x1-x0),340/(y1-y0));const W=(x1-x0)*k+pad*2,H=(y1-y0)*k+pad*2,X=p=>[pad+(p[0]-x0)*k,pad+(y1-p[1])*k],pp=P=>'M'+P.map(p=>X(p).map(f1).join(' ')).join('L')+'z';
+  let s=T.map(t=>`<path d="${pp(t)}" fill="#fff" stroke="#94a3b8" stroke-width="1" stroke-linejoin="round"/>`).join('');
+  s+=G.map(g=>{const c=o.col?o.col(g.k):g.k,on=sel&&sel.f===g.k;const at=`fill="${(on?CD:CO)[c]}" stroke="#1e3a8a" stroke-width="1.8" stroke-linejoin="round"${o.S&&!mm?` data-f="${g.k}"`:''}`;return g.p?`<path d="${pp(g.p)}" ${at}/>`:`<circle cx="${f1(X(g.c)[0])}" cy="${f1(X(g.c)[1])}" r="${f1(g.r*k)}" ${at}/>`}).join('');
+  if(o.S)for(const g of G){const v=o.S.F[g.k].v;v.forEach((a,i)=>{const b=v[(i+1)%v.length];if(a<b&&o.N.link.has(key(a,b))||a>b&&0){const A=X(g.p[i]),B=X(g.p[(i+1)%v.length]);s+=`<path d="M${A.map(f1).join(' ')}L${B.map(f1).join(' ')}" stroke="#fff" stroke-width="2.6"/><path d="M${A.map(f1).join(' ')}L${B.map(f1).join(' ')}" stroke="#1e3a8a" stroke-width="1.4" stroke-dasharray="5 4"/>`}})}
+  if(o.S)lab.forEach(l=>{const c=X(l.c);s+=`<text class="fc" x="${f1(c[0])}" y="${f1(c[1]+6)}" text-anchor="middle">${l.t}</text>`});else lab.forEach(l=>{const c=X(l.c);s+=`<text class="d" x="${f1(c[0])}" y="${f1(c[1]+5)}" text-anchor="middle">${o.cy?'よこ ':'中心角 '}${l.t}</text>`});
+  D.forEach(d=>{if(!d.t)return;const A=X(d.A),B=X(d.B),L=Math.hypot(B[0]-A[0],B[1]-A[1])||1;let n=[-(B[1]-A[1])/L,(B[0]-A[0])/L];if(d.l)s+=`<path d="M${A.map(f1).join(' ')}L${B.map(f1).join(' ')}" stroke="#dc2626" stroke-width="1.4"/><circle cx="${f1(A[0])}" cy="${f1(A[1])}" r="2.4" fill="#dc2626"/>`;const of=8+(d.o||0)*k,t=d.l?[0,-7]:[n[0]*of,n[1]*of],m=[(A[0]+B[0])/2,(A[1]+B[1])/2],h=Math.abs(n[0])>.35&&!d.l;const y=m[1]+t[1]+(d.l?0:n[1]>.3?9:n[1]<-.3?1:5);let x=m[0]+t[0];const w=d.t.length*7.6,an=h?(n[0]>0?'start':'end'):'middle';if(an==='end'&&x-w<1)s+=`<text class="d" x="${f1(x-3)}" y="${f1(y-3)}" text-anchor="middle" transform="rotate(-90 ${f1(x-3)} ${f1(y-3)})">${d.t}</text>`;else if(an==='start'&&x+w>W-1)s+=`<text class="d" x="${f1(x+5)}" y="${f1(y-3)}" text-anchor="middle" transform="rotate(90 ${f1(x+5)} ${f1(y-3)})">${d.t}</text>`;else{if(d.l)x=Math.max(w/2,Math.min(W-w/2,m[0]));s+=`<text class="d" x="${f1(x)}" y="${f1(y)}" text-anchor="${an}">${d.t}</text>`}});
+  if(o.S&&!mm){const us={};pt.forEach(p=>{const c=X(p.p).map(f1).join(',');if(us[c])return;us[c]=1;const[x,y]=c.split(','),on=sel&&sel.v===p.v;s+=`<circle cx="${x}" cy="${y}" r="${on?6.5:3}" fill="${on?'#dc2626':'#1e3a8a'}" style="pointer-events:none"/><circle cx="${x}" cy="${y}" r="12" fill="transparent" data-v="${p.v}"/>`})}
+  return{s,W,H,w:x1-x0,h:y1-y0,k,pad}}
+function viewSvg(o){let s='',b=[];const W=250;if(o.S){const S=o.S,c=avg(S.V);let M=o.view;if(!M){const y=o.yaw,p=.38;M=[[Math.cos(y),0,Math.sin(y)],[-Math.sin(y)*Math.sin(p)*-1*-1,Math.cos(p),Math.cos(y)*Math.sin(p)]]}let d=crs(M[0],M[1]);if(d[2]<0)d=d.map(x=>-x);const Q=S.V.map(v=>[dot(M[0],v),-dot(M[1],v)]),x0=Math.min(...Q.map(q=>q[0])),x1=Math.max(...Q.map(q=>q[0])),y0=Math.min(...Q.map(q=>q[1])),y1=Math.max(...Q.map(q=>q[1])),k=Math.min(180/(x1-x0),190/(y1-y0)),ox=(320-(x1-x0)*k)/2,P=Q.map(q=>[ox+(q[0]-x0)*k,24+(q[1]-y0)*k]),H=(y1-y0)*k+50,vis=S.F.map(f=>dot(f.n,d)<-1e-9),cc=avg(P);
+    const L=e=>`M${P[e.a].map(f1).join(' ')}L${P[e.b].map(f1).join(' ')}`;S.F.forEach((f,i)=>{if(vis[i])s+=`<path data-f="${i}" d="M${f.v.map(j=>P[j].map(f1).join(' ')).join('L')}z" fill="${(sel&&sel.f===i?CD:CO)[o.col(i)]}"/>`});if(sel&&sel.f!==undefined&&!vis[sel.f])s+=`<path d="M${S.F[sel.f].v.map(j=>P[j].map(f1).join(' ')).join('L')}z" fill="${CD[o.col(sel.f)]}" fill-opacity=".6"/>`;
+    const E=Object.values(S.E),hid=e=>!vis[e.f[0]]&&!vis[e.f[1]];E.forEach(e=>{if(hid(e))s+=`<path d="${L(e)}" stroke="#64748b" stroke-width="1.4" stroke-dasharray="5 4"/>`});E.forEach(e=>{if(!hid(e))s+=`<path d="${L(e)}" stroke="#1e3a8a" stroke-width="2" stroke-linecap="round"/>`});
+    S.F.forEach((f,i)=>{if(!vis[i])return;const pp=f.v.map(j=>P[j]),ar=Math.abs(pp.reduce((q,c,i)=>q+c[0]*pp[(i+1)%pp.length][1]-c[1]*pp[(i+1)%pp.length][0],0)),mx=Math.max(...pp.map((c,i)=>Math.hypot(c[0]-pp[(i+1)%pp.length][0],c[1]-pp[(i+1)%pp.length][1])));if(ar/mx/(f.v.length>3?2:1)<20)return;const q=avg(f.v.map(j=>P[j]));s+=`<text class="fc" x="${f1(q[0])}" y="${f1(q[1]+6)}" text-anchor="middle">${KN[i]}</text>`});
+    o.dims.forEach(([a,b2,x])=>{const same=E.filter(e=>Math.abs(len(sub(S.V[e.a],S.V[e.b]))-x)<1e-9);let e=S.E[key(a,b2)];const oth=e=>o.dims.some(q=>q[2]!==x&&key(q[0],q[1])===key(e.a,e.b)),rim=e=>vis[e.f[0]]!==vis[e.f[1]];if(!rim(e))e=same.find(e=>rim(e)&&!oth(e))||same.find(e=>!hid(e)&&!oth(e))||e;const A=P[e.a],B=P[e.b],l=Math.hypot(A[0]-B[0],A[1]-B[1])||1;let n=[(B[1]-A[1])/l,-(B[0]-A[0])/l],m=[(A[0]+B[0])/2,(A[1]+B[1])/2];if((m[0]-cc[0])*n[0]+(m[1]-cc[1])*n[1]<0)n=n.map(z=>-z);s+=`<text class="d" x="${f1(m[0]+n[0]*8)}" y="${f1(m[1]+n[1]*10+5)}" text-anchor="${n[0]>.35?'start':n[0]<-.35?'end':'middle'}">${fm(x)}cm</text>`});
+    if(sel&&sel.v!==undefined)s+=`<circle cx="${f1(P[sel.v][0])}" cy="${f1(P[sel.v][1])}" r="6.5" fill="#dc2626"/>`;return svg(s,320,H)}
+  const q=o.cy||o.co,r=q.r,h=q.h,k=Math.min(75/r,160/(h+.6*r)),R=r*k,e=R*.32,cx=160,y0=20+(o.cy?e:0),y1=y0+h*k,H=y1+e+22;const st='stroke="#1e3a8a" stroke-width="2" fill="none"';if(o.cy)s=`<path d="M${cx-R} ${y0}V${y1}A${R} ${e} 0 0 0 ${cx+R} ${y1}V${y0}" fill="${CO[0]}" stroke="none"/><path d="M${cx-R} ${y1}A${R} ${e} 0 0 1 ${cx+R} ${y1}" stroke="#64748b" stroke-width="1.4" stroke-dasharray="5 4" fill="none"/><path d="M${cx-R} ${y0}V${y1}A${R} ${e} 0 0 0 ${cx+R} ${y1}V${y0}" ${st}/><ellipse cx="${cx}" cy="${y0}" rx="${R}" ry="${e}" fill="${CO[2]}" stroke="#1e3a8a" stroke-width="2"/><path d="M${cx} ${y0}h${R}" stroke="#dc2626" stroke-width="1.5"/><circle cx="${cx}" cy="${y0}" r="2.4" fill="#dc2626"/><text class="d" x="${cx+R+8}" y="${(y0+y1)/2+5}">${fm(h)}cm</text><text class="d" x="${cx+R+8}" y="${y0-2}">半径${fm(r)}cm</text>`;
+  else{const Hh=y1-y0,flat=Hh<=e*1.05,ty=flat?0:e*e/Hh,tx=flat?R:R*Math.sqrt(1-(e/Hh)**2),a=`${f1(cx-tx)} ${f1(y1-ty)}`,b=`${f1(cx+tx)} ${f1(y1-ty)}`;s=`<path d="M${cx} ${y0}L${a}A${R} ${e} 0 1 0 ${b}z" fill="${CO[0]}"/><path d="M${a}A${R} ${e} 0 0 1 ${b}" stroke="#64748b" stroke-width="1.4" stroke-dasharray="5 4" fill="none"/><path d="M${cx} ${y0}V${y1}" stroke="#64748b" stroke-width="1.4" stroke-dasharray="5 4"/><path d="M${cx} ${y1}h${R}" stroke="#dc2626" stroke-width="1.5"/><path d="M${cx} ${y0}L${a}A${R} ${e} 0 1 0 ${b}z" ${st}/><circle cx="${cx}" cy="${y1}" r="2.4" fill="#dc2626"/><text class="d" x="${f1(cx+tx/2+10)}" y="${f1((y0+y1)/2)}">母線${fm(q.l)}cm</text><text class="d" x="${f1(cx-tx/2-10)}" y="${f1((y0+y1)/2)}" text-anchor="end">高さ${fm(h)}cm</text><text class="d" x="${cx}" y="${f1(y1+e+16)}" text-anchor="middle">半径${fm(r)}cm</text>`}return svg(s,320,H)}
+const svg=(s,W,H,a='')=>`<svg viewBox="0 0 ${f1(W)} ${f1(H)}" ${a} role="img" aria-label="図" fill="none">${s}</svg>`;
+// 印刷: A4（はば196mm × 高さ258mm）に入る向きと大きさ
+function fit(o){let b=null;for(const rot of[0,1]){const n=netSvg(o,rot),m=Math.min(1,184/(n.w*10),250/(n.h*10));if(!b||m>b.m+1e-9)b={rot,m,w:n.w,h:n.h}}return b}
+function printHtml(o){const b=fit(o),k=Math.max(12,Math.min(60,560/Math.max(b.w,b.h*.75)));let n=netSvg(o,b.rot,k);const u=10*b.m/n.k,p=n.pad-6;const cut=svg(n.s,n.W-0,n.H,`style="width:${f1((n.W)*u)}mm;height:${f1(n.H*u)}mm;max-width:none;margin-left:${f1((196-n.W*u)/2)}mm"`);return`<p>${o.n}の展開図　${b.m>=1?'実物大':`実物の${Math.floor(b.m*1000)/10}％`}　（実線を切り、点線を折ります）</p>${cut}`}
+function info(){const o=cur;if(!o.S)return'';if(!sel)return'<p class="hintp">👆 展開図の<b>面</b>や<b>かどの点</b>を押すと、組み立てたときにどこになるかがわかります。</p>';const S=o.S;if(sel.f!==undefined){const n=S.F[sel.f].n,L=S.F.map((f,i)=>[i,Math.abs(dot(f.n,n))]).filter(x=>x[0]!==sel.f),p=L.filter(x=>x[1]>1-1e-9).map(x=>KN[x[0]]),v=L.filter(x=>x[1]<1e-9).map(x=>KN[x[0]]);return`<p class="hintp"><b>面${KN[sel.f]}</b>　平行な面（向かい合う面）: <b>${p.join('、')||'なし'}</b>　／　垂直な面: <b>${v.join('、')||'なし'}</b></p>`}const c=new Set();for(const k in o.N.P)S.F[k].v.forEach((v,i)=>v===sel.v&&c.add(o.N.P[k][i].map(z=>(z+1e-9).toFixed(4)).join()));return`<p class="hintp">赤い点は、組み立てると<b>1つの頂点</b>に集まります（展開図の上では${c.size}か所）。</p>`}
+function draw(){const o=cur,n=netSvg(o);$('net').innerHTML=svg(n.s,n.W,n.H,'style="max-width:440px"')+info();$('view').innerHTML=viewSvg(o)}
+function calc(){const s=shape();for(let i=1;i<7;i++)$('g'+i).hidden=i!==s;$('gn').hidden=s>2;const t=$('pb').value==='t';$('f-p2').hidden=$('f-p3').hidden=!t;$('l-p1').textContent=t?'底面の辺1（cm）':'底面の一辺（cm）';$('l-cr').textContent=$('cu').value==='d'?'底面の直径（cm）':'底面の半径（cm）';$('l-yl').textContent=$('yk').value==='h'?'立体の高さ（cm）':'ななめの辺（cm）';$('l-nl').textContent=$('nk').value==='h'?'立体の高さ（cm）':'母線（cm）';
+  $('msg').textContent='';sel=null;cur=null;share='';$('pr').innerHTML='';try{const o=cur=make(),b=fit(o);const st=[];if(o.big)st.push(stat(...o.big));if(o.S){const e=Object.keys(o.S.E).length;st.push(stat(`<span class="nw">面 ${o.S.F.length}</span>・<span class="nw">辺 ${e}</span>・<span class="nw">頂点 ${o.S.V.length}</span>`,'面・辺・頂点の数','面は平らなところ、辺は面と面のさかい目の線、頂点はかどの点です。'))}(o.x||[]).forEach(x=>st.push(stat(...x)));st.push(stat(fm(o.area)+' cm²',o.an,'展開図の全部の面積をたしたものです。中学では「表面積」といいます。のりしろは入れていません。'));
+  $('out').innerHTML=`<h2 class="sub">${tip(`${o.n}の展開図`,'立体を切り開いて、平らにした図です。長さは入れた大きさどおりの比でかいています。点線は、折るところです。')}</h2><div class="box" id="net"></div><button type="button" id="go">🖨 展開図を印刷する（A4）</button><p class="note">${b.m>=1?'A4の紙に<b>実物大</b>で印刷できます。切って組み立てられます。':`そのままではA4に入らないので、<b>${Math.floor(b.m*1000)/10}％</b>にちぢめて印刷します。`}印刷の画面では、倍率を「100％」にしてください。</p><h2 class="sub">${tip('見取図','立体の全体の形がわかるようにかいた図です。見えない辺は点線でかきます。')}</h2><div class="box" id="view"></div><div class="stats">${st.join('')}</div><h2 class="sub">${tip('途中の式','展開図の長さや面積の出し方です。')}</h2><ol class="steps">${o.st.map(x=>`<li><p>${x[0]}</p><div class="ex">${x.slice(1).join('<br>')}</div></li>`).join('')}</ol>${o.pi?`<p class="note">${o.pi}</p>`:''}`;draw();share=`${o.n}の展開図\n`+[...document.querySelectorAll('#out .stat')].map(x=>`${x.querySelector('.l').textContent.replace(/\s*i$/,'').trim()}: ${x.querySelector('.n').textContent}`).join('\n')}catch(e){if(!e||!e.m)throw e;const any=[...$('g'+s).querySelectorAll('input[type=text]')].some(x=>x.value.trim());if(any)$('msg').textContent=e.m;$('out').innerHTML=any?'':'<p class="note">長さを入れると、ここに展開図と見取図が出ます。「例」を押すと、見本が入ります。</p>'}
+  const X=EX[s];if($('exs').dataset.k!==String(s)){$('exs').dataset.k=s;$('exs').innerHTML='<span class="lbl" style="margin:0">'+tip('例','押すと、見本の長さが入ります（今の入力は消えます）。')+'</span>'+X.map((e,i)=>`<button type="button" data-e="${i}">${e[0]}</button>`).join('')}}
+const EX={1:[['一辺 4cm',{ca:4}],['一辺 2.5cm',{ca:2.5}]],2:[['よこ5 たて3 高さ2',{bw:5,bd:3,bh:2}],['細長い箱',{bw:3,bd:2,bh:8}]],3:[['三角柱 3・4・5cm',{pb:'t',p1:3,p2:4,p3:5,ph:6}],['正三角柱',{pb:'3',p1:4,ph:5}],['五角柱',{pb:'5',p1:3,ph:5}],['六角柱',{pb:'6',p1:2,ph:5}]],4:[['半径2 高さ5',{cu:'r',cr:2,ch:5}],['直径6 高さ4',{cu:'d',cr:6,ch:4}]],5:[['正四角すい',{yb:'4',ya:4,yk:'l',yl:6}],['正四面体',{yb:'3',ya:5,yk:'l',yl:5}],['六角すい',{yb:'6',ya:2,yk:'h',yl:5}]],6:[['半径3 母線9',{nk:'l',nr:3,nl:9}],['半径4 母線6',{nk:'l',nr:4,nl:6}],['半径3 高さ4',{nk:'h',nr:3,nl:4}]]};
+const put=(id,v)=>{const el=$(id);el.value=v;el.dispatchEvent(new Event(el.tagName==='SELECT'?'change':'input',{bubbles:true}))};
+$('exs').addEventListener('click',e=>{const b=e.target.closest('button[data-e]');if(b){const x=EX[shape()][b.dataset.e][1];for(const k in x)put(k,x[k])}});
+$('nt').innerHTML=N11.map((_,i)=>`<option value="${i}">形${i+1}${i?'':'（十字）'}</option>`).join('');
+$('nn').addEventListener('click',()=>put('nt',(+$('nt').value+1)%11));
+$('out').addEventListener('click',e=>{if(e.target.closest('#go')){$('pr').innerHTML=printHtml(cur);window.print();return}const t=e.target.closest('[data-v],[data-f]');if(!t||!cur)return;const n=t.dataset.v!==undefined?{v:+t.dataset.v}:{f:+t.dataset.f};sel=sel&&sel.v===n.v&&sel.f===n.f?null:n;draw()});
+window.addEventListener('beforeprint',()=>{if(cur&&!$('pr').innerHTML)$('pr').innerHTML=printHtml(cur)});
+['input','change'].forEach(t=>document.querySelector('main').addEventListener(t,e=>{if(e.target.closest('.opts,.seg2')&&(t==='input'||/^(radio|select-one|checkbox)$/.test(e.target.type)))calc()}));
+window.btShare=()=>share;
+calc();window.addEventListener('load',calc);
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
