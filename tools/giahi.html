@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>自転車のギア比計算｜歯数とケイデンスから時速、ギア比の一覧表、坂道に必要なパワー（W） | べんりツール箱</title>
+<meta name="description" content="自転車のギア比と速さを計算する無料ツール。前後の歯の数とタイヤサイズから、ペダル1回転で進む距離、ケイデンスごとの時速、ギア比の一覧表とグラフがわかります。ヒルクライムに必要なパワー（W）と時間、坂に合うギアの計算も可能。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.note{font-size:.85rem;color:var(--sub)}
+.opts>div{min-width:0}
+.opts h3{font-size:.95rem;margin:4px 0 0;display:flex;align-items:center;gap:6px}
+.md{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0 12px}
+.md.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.md label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-align:center;min-height:46px;padding:6px 4px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:700;font-size:.9rem;line-height:1.35;cursor:pointer}
+.md small{font-weight:500;font-size:.72rem;color:var(--sub)}
+.md input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0}
+.md label:has(input:checked){background:var(--accent);color:#fff;border-color:var(--accent)}
+.md label:has(input:checked) small{color:#dbeafe}
+.md label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts .md{margin:0}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g2>div{min-width:0}
+.tm{display:flex;align-items:center;gap:6px}
+.opts .tm input{width:100%;min-width:0;font-size:16px}
+.opts select{width:100%;font-size:16px}
+.tm span{flex:none;font-size:.9rem;white-space:nowrap}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.quick button{padding:6px 11px;font-size:.84rem;min-height:36px;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.7rem;font-weight:800;color:#1d4ed8;line-height:1.35;overflow-wrap:anywhere}
+.res .big small{font-size:.95rem;font-weight:600;color:var(--sub)}
+.res .sub{margin:6px 0 0;font-size:.92rem;line-height:1.8}
+.res svg{display:block;width:100%;height:auto;margin:10px 0 2px}
+.res ol,.res ul{margin:8px 0 0;padding-left:1.4em;line-height:1.8;font-size:.95rem}
+.warn{color:#b45309;font-weight:700;line-height:1.6;margin:6px 0 0;font-size:.92rem}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+.tw table{width:100%;border-collapse:collapse;font-size:.9rem}
+.tw th,.tw td{border-bottom:1px solid var(--line);padding:8px;text-align:right;white-space:nowrap}
+.tw th:first-child,.tw td:first-child{text-align:left}
+.tw th{background:#f8fafc;color:var(--sub);font-size:.8rem}
+.tw tr:last-child td{border-bottom:0}
+.tw tr.on td{background:#eff6ff;font-weight:700}
+.md.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g2{align-items:end}
+@media(max-width:350px){.md label{font-size:.8rem}.md small{font-size:.66rem}}
+.kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0 4px}.kv div{background:#f1f5f9;border-radius:10px;padding:7px 4px;text-align:center}.kv span{display:block;font-size:.76rem;color:var(--sub);font-weight:700}.kv b{font-size:1.05rem;overflow-wrap:anywhere}
+.g1{display:contents}.g1>div{min-width:0}.g1[hidden]{display:none}.sq{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px}
+.gt td,.gt th{text-align:center!important}.gt td:not(:first-child){font-weight:700}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>自転車のギア比とスピード</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">前と後ろの歯の数とタイヤの大きさから、ギア比とペダル1回転で進む距離、時速を計算します。ギアの一覧表とグラフ、坂道で必要なこぐ力と時間の計算も可能。</p>
+<p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
+<div class="md n3"><label><input type="radio" name="mode" id="m1" value="1" checked><span>速さ</span><small>1つのギア</small></label><label><input type="radio" name="mode" id="m2" value="2"><span>ギアの表</span><small>全部くらべる</small></label><label><input type="radio" name="mode" id="m3" value="3"><span>坂道</span><small>パワーと時間</small></label></div>
+<div class="opts" id="bg">
+  <div id="g1"><h3>① ギア <button type="button" class="i" data-tip="歯の数は、ギアに「50T」「17T」のように刻印されていることが多いです。なければ歯を数えます。" aria-label="説明">i</button></h3>
+  <div class="g2"><div id="d-fr"><div class="lbl"><label for="fr">前の歯の数</label> <button type="button" class="i" data-tip="ペダルの側のギア（チェーンリング）の歯の数です。" aria-label="説明">i</button></div><div class="tm"><input id="fr" type="number" inputmode="decimal" step="any" placeholder="例: 50"><span>T</span></div></div><div id="d-re"><div class="lbl"><label for="re">後ろの歯の数</label> <button type="button" class="i" data-tip="後輪の側のギア（スプロケット）の歯の数です。" aria-label="説明">i</button></div><div class="tm"><input id="re" type="number" inputmode="decimal" step="any" placeholder="例: 17"><span>T</span></div></div></div></div>
+  <div id="g2"><h3>① ギアの組み合わせ <button type="button" class="i" data-tip="前と後ろの歯の数を、小さい順でも大きい順でも、カンマやスペースで区切って入れます。" aria-label="説明">i</button></h3><div id="d-fl"><div class="lbl"><label for="fl">前の歯の数（全部）</label> <button type="button" class="i" data-tip="ペダルの側のギアの歯の数を、全部入れます。1枚だけなら1つでかまいません。" aria-label="説明">i</button></div><div class="tm"><input id="fl" type="text" inputmode="text" autocomplete="off" placeholder="例: 50, 34"></div></div><div id="d-rl"><div class="lbl"><label for="rl">後ろの歯の数（全部）</label> <button type="button" class="i" data-tip="後輪の側のギアの歯の数を、全部入れます。" aria-label="説明">i</button></div><div class="tm"><input id="rl" type="text" inputmode="text" autocomplete="off" placeholder="例: 11,12,13,14,15,17,19,21,23,25,28"></div></div><div class="note" style="margin-top:6px">よくある組み合わせの例</div><div class="quick" id="gq"><button type="button" data-v="50,34|11,12,13,14,15,17,19,21,23,25,28">ロード 11-28</button><button type="button" data-v="50,34|11,13,15,17,19,21,23,25,27,30,34">ロード 11-34</button><button type="button" data-v="48,38,28|11,13,15,18,21,24,28,32">クロス 3×8</button><button type="button" data-v="44|14,16,18,20,22,24,28">1×7段</button></div></div>
+  <div class="lbl"><label for="ti">タイヤの大きさ</label> <button type="button" class="i" data-tip="タイヤの横に「700×25C」「26×1-3/8」のように書いてあります。1周の長さは、サイクルコンピューターの説明書にある一般的な数字です。" aria-label="説明">i</button></div><select id="ti"><option value="2096">700×23C（ロード）</option><option value="2105" selected>700×25C（ロード）</option><option value="2136">700×28C（ロード・クロス）</option><option value="2155">700×32C（クロス）</option><option value="2168">700×35C（クロス）</option><option value="2200">700×40C（グラベル）</option><option value="2105b">650×38B</option><option value="2169">27×1-3/8（シティサイクル）</option><option value="2068">26×1-3/8（シティサイクル）</option><option value="2023">26×1.75（マウンテン）</option><option value="2068b">26×2.10（マウンテン）</option><option value="1890">24×1.75</option><option value="1515">20×1.75（小径・折りたたみ）</option><option value="1615">20×1-3/8（小径）</option><option value="1340">18×1.50</option><option value="1185">16×1.50</option><option value="1020">14×1.50</option><option value="935">12×1.75</option><option value="0">自分で入れる</option></select>
+  <div id="d-tc"><div class="lbl"><label for="tc">タイヤ1周の長さ</label> <button type="button" class="i" data-tip="地面に印をつけて、自転車を1周分おして進んだ長さをはかると正確です。" aria-label="説明">i</button></div><div class="tm"><input id="tc" type="number" inputmode="decimal" step="any" placeholder="例: 2105"><span>mm</span></div></div>
+  <div id="d-na"><div class="lbl"><label for="na">内装変速の比（あれば）</label> <button type="button" class="i" data-tip="後輪の中にギアが入っているシティサイクルなどで使います。段ごとの比（たとえば3段なら軽いほうから0.7〜1.4くらい）は、変速機の説明書で確かめてください。空欄なら1（なし）として計算します。" aria-label="説明">i</button></div><div class="tm"><input id="na" type="number" inputmode="decimal" step="any" placeholder="例: 1"><span>倍</span></div></div>
+</div>
+<div class="opts" id="b1">
+  <h3>② こぎ方 <button type="button" class="i" data-tip="1分間にペダルを何回転させるかを「ケイデンス」といいます。" aria-label="説明">i</button></h3>
+  <div class="g2"><div id="d-ca"><div class="lbl"><label for="ca">ケイデンス</label> <button type="button" class="i" data-tip="1分間にペダルを回す回数です。のんびりで50〜60、ロードバイクで80〜90くらいがめやすです。" aria-label="説明">i</button></div><div class="tm"><input id="ca" type="number" inputmode="decimal" step="any" placeholder="例: 80"><span>回/分</span></div></div><div id="dd2" class="g1"><div id="d-sp"><div class="lbl"><label for="sp">出したい速さ</label> <button type="button" class="i" data-tip="この速さで走るのに必要なケイデンスが出ます。" aria-label="説明">i</button></div><div class="tm"><input id="sp" type="number" inputmode="decimal" step="any" placeholder="例: 30"><span>km/h</span></div></div><div id="d-ds"><div class="lbl"><label for="ds">走るきょり</label> <button type="button" class="i" data-tip="入れると、かかる時間が出ます。" aria-label="説明">i</button></div><div class="tm"><input id="ds" type="number" inputmode="decimal" step="any" placeholder="例: 10"><span>km</span></div></div></div></div>
+  <div id="shw"><div class="lbl">表に出すもの <button type="button" class="i" data-tip="時速は、上のケイデンスでこいだときの速さです。" aria-label="説明">i</button></div><div class="md n3"><label><input type="radio" name="sh" id="s1" value="1" checked><span>時速</span></label><label><input type="radio" name="sh" id="s2" value="2"><span>ギア比</span></label><label><input type="radio" name="sh" id="s3" value="3"><span>進む距離</span></label></div></div>
+</div>
+<div class="opts" id="b3">
+  <h3>① 坂 <button type="button" class="i" data-tip="坂のきつさです。長さと上る高さからも計算できます。" aria-label="説明">i</button></h3>
+  <div class="md "><label><input type="radio" name="gr" id="y1" value="1" checked><span>こう配（%）で</span></label><label><input type="radio" name="gr" id="y2" value="2"><span>長さと高さで</span></label></div>
+  <div class="g2"><div id="d-gd"><div class="lbl"><label for="gd">こう配</label> <button type="button" class="i" data-tip="100m進んで何m上がるかです。5%なら100mで5m上がります。空欄なら平らな道です。" aria-label="説明">i</button></div><div class="tm"><input id="gd" type="number" inputmode="decimal" step="any" placeholder="例: 5"><span>%</span></div></div><div id="d-km"><div class="lbl"><label for="km">坂の長さ</label> <button type="button" class="i" data-tip="坂の道のりです。入れると、かかる時間も出ます。" aria-label="説明">i</button></div><div class="tm"><input id="km" type="number" inputmode="decimal" step="any" placeholder="例: 5"><span>km</span></div></div><div id="d-up"><div class="lbl"><label for="up">上る高さ</label> <button type="button" class="i" data-tip="坂の下から上までの高さの差（獲得標高）です。" aria-label="説明">i</button></div><div class="tm"><input id="up" type="number" inputmode="decimal" step="any" placeholder="例: 250"><span>m</span></div></div></div>
+  <h3>② 乗る人と自転車 <button type="button" class="i" data-tip="重いほど、上りで必要な力が大きくなります。" aria-label="説明">i</button></h3>
+  <div class="g2"><div id="d-wt"><div class="lbl"><label for="wt">体重</label> <button type="button" class="i" data-tip="乗る人の体重です。" aria-label="説明">i</button></div><div class="tm"><input id="wt" type="number" inputmode="decimal" step="any" placeholder="例: 60"><span>kg</span></div></div><div id="d-bw"><div class="lbl"><label for="bw">自転車と荷物</label> <button type="button" class="i" data-tip="自転車と荷物、服や飲み物を合わせた重さです。ロードで8〜10kg、シティサイクルで18〜20kgくらいです。" aria-label="説明">i</button></div><div class="tm"><input id="bw" type="number" inputmode="decimal" step="any" placeholder="例: 10"><span>kg</span></div></div></div>
+  <div class="lbl">乗り方 <button type="button" class="i" data-tip="空気の抵抗とタイヤの抵抗のめやすを切りかえます。体を低くするほど、空気の抵抗がへります。" aria-label="説明">i</button></div><div class="md n3"><label><input type="radio" name="po" id="z1" value="0.32,0.005"><span>前かがみ</span><small>ロード</small></label><label><input type="radio" name="po" id="z2" value="0.42,0.006" checked><span>ふつう</span><small>クロス</small></label><label><input type="radio" name="po" id="z3" value="0.55,0.008"><span>体を起こす</span><small>シティ</small></label></div>
+  <h3>③ 何から計算する？ <button type="button" class="i" data-tip="こぐ力（ワット）がわかれば速さを、速さを決めたいなら必要な力を計算します。" aria-label="説明">i</button></h3>
+  <div class="md "><label><input type="radio" name="wh" id="x1" value="1" checked><span>速さ → 力</span></label><label><input type="radio" name="wh" id="x2" value="2"><span>力 → 速さ</span></label></div>
+  <div class="g2"><div id="d-hs"><div class="lbl"><label for="hs">速さ</label> <button type="button" class="i" data-tip="坂を上る速さです。" aria-label="説明">i</button></div><div class="tm"><input id="hs" type="number" inputmode="decimal" step="any" placeholder="例: 12"><span>km/h</span></div></div><div id="d-pw"><div class="lbl"><label for="pw">こぐ力</label> <button type="button" class="i" data-tip="ペダルをこぐ力（パワー）です。のんびりで70〜100W、しっかりこいで150〜200Wくらいです。" aria-label="説明">i</button></div><div class="tm"><input id="pw" type="number" inputmode="decimal" step="any" placeholder="例: 150"><span>W</span></div></div></div>
+  <div class="note">使うギアも入れると、ペダルの重さのめやすが出ます（なくても計算できます）。</div><div class="g2"><div id="d-hf"><div class="lbl"><label for="hf">前の歯の数</label> <button type="button" class="i" data-tip="坂で使う前のギアの歯の数です。" aria-label="説明">i</button></div><div class="tm"><input id="hf" type="number" inputmode="decimal" step="any" placeholder="例: 34"><span>T</span></div></div><div id="d-hr"><div class="lbl"><label for="hr">後ろの歯の数</label> <button type="button" class="i" data-tip="坂で使う後ろのギアの歯の数です。" aria-label="説明">i</button></div><div class="tm"><input id="hr" type="number" inputmode="decimal" step="any" placeholder="例: 28"><span>T</span></div></div></div>
+  <div id="ht"></div>
+</div>
+<div class="res" id="res" aria-live="polite"></div>
+<div id="out"></div>
+
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>使い方</h2>
+<p>信号が青に変わって、ペダルがふっと軽くなる。もう1段重くするか、このまま回すか。何気なく選んでいるギアですが、前と後ろの歯の数がわかれば、進む距離も速さも計算できます。歯の数とタイヤ、1分間にこぐ回数を入れると、時速が出ます。</p>
+<h2>ギア比は「ペダル1回で、車輪が何回まわるか」</h2>
+<p><mark class="t">ギア比</mark>は、前の歯の数÷後ろの歯の数です。前50・後ろ25なら2で、ペダルを1回転させると車輪が2回転します。これにタイヤ1周の長さをかけたものが、1回転で進む距離です。<mark class="k">数字が大きいほど重くて速く、小さいほど軽くて坂に向きます。</mark></p>
+<h2>速さを決めるのは、重さより回転数</h2>
+<p>同じギアでも、1分間の回転数（<mark class="t">ケイデンス</mark>）が60から90になれば、速さは1.5倍です。重いギアをゆっくりふむより、少し軽いギアをくるくる回すほうが、ひざや足の負担を小さくできます。まずは「今より1段軽くして、同じ速さで走る」ところから試すと、ちがいがわかりやすいです。</p>
+<h2>坂道では、重さとこう配がほとんど</h2>
+<p>平らな道を速く走るときの相手は、ほとんどが空気です。ところが坂になると、体と自転車を持ち上げる力がぐっと増えます。たとえば体重60kg・自転車10kgの人が5%の坂を時速12kmで上るには、およそ140Wが必要です。「<b>坂道</b>」のタブでは、かかる時間と、いまのギアで足りるかどうかも確かめられます。</p>
+<h2>ギアの表は、買いかえの前にも</h2>
+<p>後ろのギアを交換するとどう変わるかを見たいときは、「<b>ギアの表</b>」に新しい歯の数を入れてみてください。いちばん軽いギアで坂をどのくらい楽に上れるか、となりのギアとの差が大きすぎないかがわかります。取りつけられる歯の数は、変速機によって決まっているので、買う前にお店やメーカーの説明書で確かめてください。計算には風やタイヤの空気圧は入っていないため、めやすとして使ってください。入力した内容が、この端末の外に送られることはありません。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>前と後ろの歯の数、タイヤの大きさを入れます。</li><li>1分間にこぐ回数（ケイデンス）を入れると、時速が出ます。</li><li>「ギアの表」「坂道」に切りかえて、くらべてみます。</li></ol>
+  <div class="tips">💡 歯の数は「50T」のように、ギアに刻印されていることが多いです。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+const $=id=>document.getElementById(id),qa=s=>[...document.querySelectorAll(s)];
+const num=id=>{const v=parseFloat($(id).value);return isFinite(v)&&v>0?v:0};
+const rv=n=>document.querySelector('input[name='+n+']:checked').value;
+const f=(x,d=0)=>(Math.round((x+1e-9)*10**d)/10**d).toLocaleString('ja-JP',{maximumFractionDigits:d,minimumFractionDigits:0});
+const fx=(x,d)=>x.toFixed(d);
+const tip=(t,x)=>`${t} <button type="button" class="i" data-tip="${x}" aria-label="説明">i</button>`;
+const tm=h=>{const s=Math.round(h*3600),H=s/3600|0,m=(s%3600)/60|0;return H?`${H}時間${m}分`:m?`${m}分${s%60?s%60+'秒':''}`:`${s}秒`};
+let share='';
+const tire=()=>$('ti').value==='0'?num('tc')/1000:parseInt($('ti').value)/1000;
+const list=id=>[...new Set(($(id).value.normalize('NFKC').match(/\d+/g)||[]).map(Number))].filter(n=>n>=5&&n<=80).sort((a,b)=>a-b);
+const kv=a=>`<div class="kv">${a.map(x=>`<div><span>${x[0]}</span><b>${x[1]}</b></div>`).join('')}</div>`;
+function calc(){
+  const m=rv('mode');share='';$('out').innerHTML='';$('bg').hidden=false;$('g1').hidden=m!=='1';$('g2').hidden=m!=='2';$('d-tc').hidden=$('ti').value!=='0';$('b1').hidden=m==='3';$('b3').hidden=m!=='3';$('dd2').hidden=m!=='1';$('shw').hidden=m!=='2';
+  const put=t=>$('res').innerHTML=t,ask=t=>put(`<div class="sub" style="margin:0">${t}</div>`);
+  if(m==='3')$('b3').after($('bg'));else $('b1').before($('bg'));
+  ({1:one,2:all,3:hill})[m](put,ask,tire(),num('na')||1)}
+function one(put,ask,L,na){
+  const a=num('fr'),b=num('re'),c=num('ca'),sp=num('sp'),ds=num('ds');if(!a||!b)return ask('前と後ろの歯の数を入れると、ギア比と速さが出ます。');if(!L)return ask('タイヤ1周の長さを入れてください。');
+  const r=a/b*na,d=r*L,v=d*c*60/1000;let o;
+  if(c)o=`<div class="lb">${tip('時速',`1回転で進む距離 × ケイデンス × 60分 で出しています。`)}</div><div class="big">${f(v,1)} <small>km/h</small></div><div class="sub">${a}×${b}T を、1分間に${f(c)}回転</div>`;
+  else o=`<div class="lb">${tip('ギア比','前の歯の数 ÷ 後ろの歯の数です。ペダル1回転で、車輪が何回まわるかを表します。')}</div><div class="big">${f(r,2)}</div><div class="sub">ケイデンスを入れると、時速も出ます。</div>`;
+  o+=kv([['ギア比',f(r,2)],['1回転で進む',f(d,2)+'m'],['1kmこぐ回数',f(1000/d)+'回']]);
+  if(ds&&v)o+=`<div class="sub">${f(ds,1)}km走ると <b>${tm(ds/v)}</b>（止まらずに走りつづけたとき）</div>`;
+  if(sp){const q=sp*1000/60/d;o+=`<div class="sub">時速${f(sp,1)}kmには、1分間に <b>${f(q)}回転</b>${q>110?'。回転が多すぎるので、もっと重いギアが向いています。':q<50?'。重すぎるので、もっと軽いギアが向いています。':q<=95?'。無理なく回せる範囲です。':'。かなり速い回転です。'}</div>`}
+  put(o);share=`🚲 ${a}×${b}T（ギア比 ${f(r,2)}）: 1回転で${f(d,2)}m${c?`・${f(c)}回転/分で ${f(v,1)}km/h`:''}`;
+  $('out').innerHTML=`<h2>回転数ごとの速さ</h2><div class="tw"><table><tr><th>ケイデンス</th><th>時速</th></tr>${[50,60,70,80,90,100,110].map(x=>`<tr${x===c?' class="on"':''}><td>${x}回/分</td><td>${fx(d*x*.06,1)} km/h</td></tr>`).join('')}</table></div>`}
+function all(put,ask,L,na){
+  const A=list('fl').reverse(),B=list('rl'),c=num('ca'),sh=rv('sh');if(!A.length||!B.length)return ask('前と後ろの歯の数を全部入れると、表とグラフが出ます。「ロード 11-28」などのボタンで例を見ることもできます。');if(!L)return ask('タイヤ1周の長さを入れてください。');
+  if(A.length>4||B.length>14)return put('<p class="warn" style="margin:0">前は4枚、後ろは14枚までにしてください。</p>');
+  if(sh==='1'&&!c)return ask('時速の表を出すには、②のケイデンスを入れてください。例: 80');
+  const G=[];A.forEach((a,i)=>B.forEach(b=>G.push({a,b,i,r:a/b*na})));const S=[...G].sort((x,y)=>x.r-y.r),lo=S[0],hi=S[S.length-1];
+  const val=r=>({1:r*L*c*.06,2:r,3:r*L})[sh],d=sh==='1'?1:2,un={1:'km/h',2:'',3:'m'}[sh],nm={1:'時速',2:'ギア比',3:'1回転で進む距離'}[sh];
+  const col=r=>{const t=hi.r>lo.r?Math.log(r/lo.r)/Math.log(hi.r/lo.r):0;return`hsl(${Math.round(150-t*125)} 75% ${Math.round(90-Math.abs(t-.5)*6)}%)`};
+  let o=`<div class="lb">${tip('いちばん軽いギア 〜 重いギア','軽いギアは坂や発進、重いギアは下りや追い風で使います。')}</div><div class="big">${f(val(lo.r),d)} 〜 ${f(val(hi.r),d)} <small>${un||'（ギア比）'}</small></div>`;
+  o+=kv([['軽い',`${lo.a}×${lo.b}`],['重い',`${hi.a}×${hi.b}`],['はば',f(hi.r/lo.r*100)+'%']]);
+  const x=r=>30+Math.log(r/lo.r)/Math.log(hi.r/lo.r||2)*290,CL=['#2563eb','#f97316','#16a34a','#9333ea'],H=A.length*30+34;
+  if(hi.r>lo.r)o+=`<svg viewBox="0 0 340 ${H}" role="img" aria-label="ギアのならび方">${A.map((a,i)=>`<text x="2" y="${23+i*30}" font-size="12" font-weight="700" fill="${CL[i]}">${a}</text><path d="M${x(a/B[B.length-1]*na)} ${19+i*30}H${x(a/B[0]*na)}" stroke="#e2e8f0" stroke-width="3"/>`+B.map(b=>`<circle cx="${x(a/b*na).toFixed(1)}" cy="${19+i*30}" r="6" fill="${CL[i]}"/>`).join('')).join('')}<text x="24" y="${H-6}" font-size="11" fill="#64748b">← 軽い</text><text x="330" y="${H-6}" font-size="11" text-anchor="end" fill="#64748b">重い →</text></svg><div class="note">点の1つ1つがギアです。たてに近い点は、ほとんど同じ重さのギアです。</div>`;
+  const st=B.slice(1).map((b,i)=>[B[i],b,(b/B[i]-1)*100]);if(st.length){const mx=st.reduce((p,q)=>q[2]>p[2]?q:p);o+=`<div class="sub">となりとの差がいちばん大きいのは、後ろの <b>${mx[0]}T と ${mx[1]}T の間（約${f(mx[2])}%）</b>。</div>`}
+  if(A.length>1){let n=0;S.forEach((g,i)=>{if(G.some(q=>q.i<g.i&&Math.abs(q.r/g.r-1)<.03))n++});if(n)o+=`<div class="sub">全部で${G.length}とおり。そのうち${n}つは、ほかの組み合わせとほとんど同じ重さです。</div>`}
+  put(o);share=`🚲 前 ${A.join('/')}・後ろ ${B[0]}-${B[B.length-1]}（${B.length}枚）\n軽い ${lo.a}×${lo.b}＝ギア比${f(lo.r,2)}、重い ${hi.a}×${hi.b}＝${f(hi.r,2)}${c?`\n${f(c)}回転/分で ${f(lo.r*L*c*.06,1)}〜${f(hi.r*L*c*.06,1)}km/h`:''}`;
+  $('out').innerHTML=`<h2>${nm}の表${un?`（${un}）`:''}</h2><div class="tw"><table class="gt"><tr><th>後ろ＼前</th>${A.map(a=>`<th>${a}T</th>`).join('')}</tr>${B.map(b=>`<tr><td>${b}T</td>${A.map(a=>`<td style="background:${col(a/b*na)}">${fx(val(a/b*na),d)}</td>`).join('')}</tr>`).join('')}</table></div><div class="note">${sh==='1'?`1分間に${f(c)}回転でこいだときの速さです。`:''}緑が軽いギア、赤いほど重いギアです。</div>`}
+// ---- 坂 ----
+const EF=.97,RHO=1.2; // こぐ力がタイヤに伝わる割合、空気の重さ（kg/m³）
+function parts(v,g,M,C){const c=1/Math.hypot(1,g),W=M*9.81;return[W*g*c*v/EF,W*c*C[1]*v/EF,.5*RHO*C[0]*v**3/EF]}
+const P=(v,g,M,C)=>parts(v,g,M,C).reduce((a,b)=>a+b,0);
+const V=(p,g,M,C)=>{let a=0,b=60;for(let i=0;i<60;i++){const m=(a+b)/2;P(m,g,M,C)<p?a=m:b=m}return a};
+function hill(put,ask,L,na){
+  const y2=rv('gr')==='2',x2=rv('wh')==='2',km=num('km'),up=num('up'),wt=num('wt'),bw=num('bw'),C=rv('po').split(',').map(Number);$('d-gd').hidden=y2;$('d-up').hidden=!y2;$('d-hs').hidden=x2;$('d-pw').hidden=!x2;
+  if(y2&&(!km||up>=km*1000))return ask(km?'上る高さが、坂の長さより大きくなっています。単位（kmとm）を確かめてください。':'坂の長さと上る高さを入れてください。');
+  const g=y2?up/Math.sqrt((km*1000)**2-up*up):num('gd')/100,M=wt+bw;if(!wt)return ask('体重と、速さ（またはこぐ力）を入れると、計算できます。');
+  if(g>.5)return put('<p class="warn" style="margin:0">こう配が大きすぎます。50%までで入れてください。急な坂道でも、ふつうは20%くらいまでです。</p>');
+  let v,p;if(x2){p=num('pw');if(!p)return ask('こぐ力（W）を入れると、上る速さが出ます。まよったら100〜150くらいで試してください。');v=V(p,g,M,C)}else{v=num('hs')/3.6;if(!v)return ask('速さを入れると、必要な力が出ます。');p=P(v,g,M,C)}
+  const k=v*3.6,q=parts(v,g,M,C);let o=x2?`<div class="lb">${tip('上る速さ','坂・タイヤ・空気の抵抗につり合う速さを計算しています。風はないものとしています。')}</div><div class="big">時速 ${f(k,1)} <small>km</small></div>`:`<div class="lb">${tip('必要なこぐ力','坂・タイヤ・空気の抵抗に打ち勝つのに必要な力です。風はないものとしています。')}</div><div class="big">約${f(p)} <small>W</small></div>`;
+  o+=`<div class="sub">こう配 ${f(g*100,1)}%・合計 ${f(M,1)}kg・${x2?`${f(p)}W`:`時速${f(k,1)}km`}・体重1kgあたり <b>${f(p/wt,1)}W</b></div>`;
+  let s=0;const cl=['#f97316','#94a3b8','#38bdf8'],nm=['坂','タイヤなど','空気'];o+=`<svg viewBox="0 0 340 30" role="img" aria-label="力の使われ方">${q.map((z,i)=>{const w=z/p*340,t=`<rect x="${s}" y="0" width="${w}" height="30" fill="${cl[i]}"/>`+(w>34?`<text x="${s+w/2}" y="20" font-size="12" font-weight="700" fill="${i===0?'#431407':'#0f172a'}" text-anchor="middle">${f(z/p*100)}%</text>`:'');s+=w;return t}).join('')}</svg><div class="note">力の使われ方: ${nm.map((n,i)=>`<i class="sq" style="background:${cl[i]}"></i>${n} ${f(q[i])}W`).join('　')}</div>`;
+  if(km)o+=`<div class="sub">${f(km,1)}km を上るのに <b>${tm(km/k)}</b></div>`;
+  const a=num('hf'),b=num('hr');if(a&&b&&L){const cd=k*1000/60/(a/b*na*L);o+=`<div class="sub">${a}×${b}T なら、1分間に <b>${f(cd)}回転</b>。${cd<50?'かなり重く感じます。もっと軽いギアが向いています。':cd<65?'少し重めです。1〜2段軽くできると楽になります。':cd<=95?'無理なく回せる範囲です。':'回転が多いので、もう少し重いギアでも上れます。'}</div>`}
+  if(p/wt>4)o+=`<p class="warn">体重1kgあたり4Wをこえると、長くつづけるのは、きたえた人でもきつい強さです。速さを落として試してください。</p>`;
+  put(o);share=`🚲 ${f(g*100,1)}%の坂を時速${f(k,1)}km: 約${f(p)}W（${f(p/wt,1)}W/kg）${km?`・${f(km,1)}kmで${tm(km/k)}`:''}`;
+  $('out').innerHTML=`<h2>約${f(p)}Wで上れる速さ</h2><div class="tw"><table><tr><th>こう配</th><th>時速</th><th>1kmの時間</th></tr>${[0,2,4,6,8,10,12,15].map(z=>{const w=V(p,z/100,M,C)*3.6;return`<tr${Math.abs(z-g*100)<.05?' class="on"':''}><td>${z}%</td><td>${fx(w,1)} km/h</td><td>${tm(1/w)}</td></tr>`}).join('')}</table></div><div class="note">時速5〜6kmより遅いと、ふらつきやすくなります。無理をせず、おして歩きましょう。</div>`}
+$('gq').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const[x,y]=b.dataset.v.split('|');$('fl').value=x.replace(/,/g,', ');$('rl').value=y;if(!num('ca'))$('ca').value=80;$('fl').dispatchEvent(new Event('input',{bubbles:true}))});
+let last='';const run=()=>{const k=JSON.stringify([...qa('main input,main select')].map(x=>x.type==='radio'?x.checked:x.value));if(k!==last){last=k;calc()}};
+const mainEl=document.querySelector('main');['input','change'].forEach(t=>mainEl.addEventListener(t,e=>{if(!e.target.closest('.memo'))run()}));
+window.btShare=()=>share;
+run();window.addEventListener('load',run);
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
