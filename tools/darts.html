@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ダーツの点数計算と上がり方｜301・501のスコアボード、残り点からねらう場所がわかる | べんりツール箱</title>
+<meta name="description" content="ダーツの301・501・701の点数をスマホでつけられる無料のスコアボード。当たった場所を押すだけで引き算とバーストを自動で判定。残りの点を入れると、3本以内で上がる組み合わせを的の図で表示。ダブルアウト・マスターアウトに対応。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.note{font-size:.85rem;color:var(--sub)}
+.opts>div{min-width:0}
+.opts h3{font-size:.95rem;margin:4px 0 0;display:flex;align-items:center;gap:6px}
+.md{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0 12px}
+.md.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.md label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-align:center;min-height:46px;padding:6px 4px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:700;font-size:.9rem;line-height:1.35;cursor:pointer}
+.md small{font-weight:500;font-size:.72rem;color:var(--sub)}
+.md input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0}
+.md label:has(input:checked){background:var(--accent);color:#fff;border-color:var(--accent)}
+.md label:has(input:checked) small{color:#dbeafe}
+.md label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts .md{margin:0}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g2>div{min-width:0}
+.tm{display:flex;align-items:center;gap:6px}
+.opts .tm input{width:100%;min-width:0;font-size:16px}
+.opts select{width:100%;font-size:16px}
+.tm span{flex:none;font-size:.9rem;white-space:nowrap}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.quick button{padding:6px 11px;font-size:.84rem;min-height:36px;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.7rem;font-weight:800;color:#1d4ed8;line-height:1.35;overflow-wrap:anywhere}
+.res .big small{font-size:.95rem;font-weight:600;color:var(--sub)}
+.res .sub{margin:6px 0 0;font-size:.92rem;line-height:1.8}
+.res svg{display:block;width:100%;height:auto;margin:10px 0 2px}
+.res ol,.res ul{margin:8px 0 0;padding-left:1.4em;line-height:1.8;font-size:.95rem}
+.warn{color:#b45309;font-weight:700;line-height:1.6;margin:6px 0 0;font-size:.92rem}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+.tw table{width:100%;border-collapse:collapse;font-size:.9rem}
+.tw th,.tw td{border-bottom:1px solid var(--line);padding:8px;text-align:right;white-space:nowrap}
+.tw th:first-child,.tw td:first-child{text-align:left}
+.tw th{background:#f8fafc;color:var(--sub);font-size:.8rem}
+.tw tr:last-child td{border-bottom:0}
+.tw tr.on td{background:#eff6ff;font-weight:700}
+.md.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g2{align-items:end}
+@media(max-width:350px){.md label{font-size:.8rem}.md small{font-size:.66rem}}
+.opts[id=set]{display:block}#set summary{cursor:pointer;font-weight:700;padding:4px 0}.in2{display:grid;gap:10px;margin-top:8px}.in2 input[type=text]{width:100%;font-size:16px}.opts [hidden],#b1 [hidden],main>[hidden]{display:none!important}
+.md label:has(input:disabled){opacity:.55}
+#pl{display:grid;gap:8px;margin:12px 0}#pl.p2,#pl.p4{grid-template-columns:repeat(2,minmax(0,1fr))}#pl.p3{grid-template-columns:repeat(3,minmax(0,1fr))}
+#pl>div{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:8px 4px;text-align:center;min-width:0}#pl span{display:block;font-size:.85rem;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#pl b{display:block;font-size:2.1rem;line-height:1.2}#pl small{font-size:.76rem;color:var(--sub)}#pl .on{border-color:#2563eb;background:#eff6ff}#pl .on b{color:#1d4ed8}#pl .wn{border-color:#f59e0b;background:#fffbeb}
+.sl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.sl div{border:1px solid var(--line);border-radius:10px;text-align:center;font-size:1.25rem;font-weight:800;padding:6px 0}.sl .now{border:2px solid #2563eb}
+#k1{display:grid;gap:8px}.md button{min-height:44px;background:#fff;color:var(--text,#1f2937);border:1px solid var(--line);border-radius:10px;font-weight:700;font-size:.88rem;padding:4px 2px}.md button.on{background:#1d4ed8;color:#fff;border-color:#1d4ed8}
+#kp{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}#kp button{min-height:46px;padding:0;background:#f1f5f9;color:#111827;border:1px solid var(--line);border-radius:10px;font-weight:700;font-size:1.05rem}#kp .w2{grid-column:span 2}#kp .w3{grid-column:span 3}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.sub2{background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;font-weight:700}.sub2:disabled{opacity:.45}
+.wi{font-size:1.35rem;font-weight:800;text-align:center;padding:6px 0}.cp{display:inline-block;border:2px solid;border-radius:8px;padding:1px 9px;font-weight:800;background:#fff}.rt{font-size:1.45rem;margin:8px 0}.rt i,.rl i,.sub i{font-style:normal;color:var(--sub);margin:0 5px}.rl{list-style:none;padding:0!important}.rl li{margin:6px 0}.res svg.bd{max-width:320px;margin:8px auto}.bu{color:#dc2626;font-weight:800}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>ダーツの点数と上がり方</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">当たった場所を押すだけで、301・501の点数を計算。残りの点から、どこをねらえば上がれるかも的の図で出ます！</p>
+<p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
+<div class="md "><label><input type="radio" name="mode" id="m1" value="1" checked><span>点数をつける</span><small>1〜4人で対戦</small></label><label><input type="radio" name="mode" id="m2" value="2"><span>上がり方を調べる</span><small>残りの点から</small></label></div>
+<div id="b1">
+  <details class="opts" id="set"><summary id="ss">ゲームの設定</summary><div class="in2">
+    <h3>はじまりの点 <button type="button" class="i" data-tip="この点から、当たった点を引いていきます。はじめての人は301か501がおすすめです。" aria-label="説明">i</button></h3>
+    <div class="md n3"><label><input type="radio" name="st" id="st1" value="301"><span>301</span></label><label><input type="radio" name="st" id="st2" value="501" checked><span>501</span></label><label><input type="radio" name="st" id="st3" value="701"><span>701</span></label></div>
+    <h3>上がり方の決まり <button type="button" class="i" data-tip="上がるとき（ちょうど0にするとき）の最後の1本の決まりです。オープンはどこでもOK、ダブルは外側の細い輪かブルのまん中、マスターはダブル・トリプル・ブルのどれかで上がります。" aria-label="説明">i</button></h3><div class="md n3"><label><input type="radio" name="go" id="g1" value="o" checked><span>オープン</span><small>どこでも</small></label><label><input type="radio" name="go" id="g2" value="m"><span>マスター</span><small>D・T・ブル</small></label><label><input type="radio" name="go" id="g3" value="d"><span>ダブル</span><small>Dとブル</small></label></div>
+    <h3>ブルの点数 <button type="button" class="i" data-tip="ブル（まん中）の点数の決まりです。お店の機械（ソフトダーツ）では、ふつう内も外も50点です。家や大会のハードダーツは、外が25点、まん中が50点です。" aria-label="説明">i</button></h3><div class="md "><label><input type="radio" name="gb" id="gb1" value="f" checked><span>どちらも50点</span><small>ソフト（お店）</small></label><label><input type="radio" name="gb" id="gb2" value="s"><span>外25・内50</span><small>ハード</small></label></div>
+    <div class="g2"><div><div class="lbl"><label for="pn">人数</label> <button type="button" class="i" data-tip="いっしょに投げる人の数です。1人なら練習の記録に使えます。" aria-label="説明">i</button></div><select id="pn"><option value="1">1人</option><option value="2" selected>2人</option><option value="3">3人</option><option value="4">4人</option></select></div>
+    <div><div class="lbl"><label for="rl">ラウンドの上限</label> <button type="button" class="i" data-tip="1人が3本投げるのを1ラウンドと数えます。上限まで行ったら、残りの点がいちばん少ない人の勝ちです。" aria-label="説明">i</button></div><select id="rl"><option value="0">なし</option><option value="10">10回</option><option value="15">15回</option><option value="20">20回</option></select></div></div>
+    <div id="nms" class="g2"></div>
+    <p class="note" id="lock" hidden>ゲームのとちゅうは、名前だけ変えられます。ほかを変えるときは「はじめから」を押してください。</p>
+  </div></details>
+  <div id="pl"></div>
+  <div class="opts" id="tn"></div>
+  <div class="opts" id="kb">
+    <div class="lbl" style="margin:0">入れ方 <button type="button" class="i" data-tip="1本ずつ当たった場所を押すか、3本の合計だけを入れるかを選びます。ラウンドのはじめに切りかえられます。" aria-label="説明">i</button></div>
+    <div class="md "><label><input type="radio" name="ip" id="i1" value="k" checked><span>1本ずつ</span></label><label><input type="radio" name="ip" id="i2" value="t"><span>3本の合計</span></label></div>
+    <div id="k1"><div class="md n3" id="mu"><button type="button" data-m="S">シングル</button><button type="button" data-m="D">ダブル ×2</button><button type="button" data-m="T">トリプル ×3</button></div><div id="kp"></div></div>
+    <div id="k2"><div class="lbl"><label for="tt">3本の合計</label> <button type="button" class="i" data-tip="このラウンドの3本の合計点です。バースト（引きすぎ）したときも、当たった合計をそのまま入れてください。" aria-label="説明">i</button></div><div class="tm"><input id="tt" type="number" inputmode="numeric" min="0" max="180" placeholder="例: 60"><button type="button" id="ok">入れる</button></div><p class="warn" id="te"></p></div>
+  </div>
+  <div class="btns"><button type="button" id="un" class="sub2">1つもどす</button><button type="button" id="nw" class="sub2">はじめから</button></div>
+  <div class="res" id="res" aria-live="polite"></div>
+</div>
+<div id="b2">
+  <div class="opts">
+    <div class="g2"><div><div class="lbl"><label for="n">残りの点</label> <button type="button" class="i" data-tip="いま残っている点です。0にすれば上がりです。" aria-label="説明">i</button></div><div class="tm"><input id="n" type="number" inputmode="numeric" min="0" max="501" placeholder="例: 100"><span>点</span></div></div>
+    <div><div class="lbl"><label for="dl">投げられる本数</label> <button type="button" class="i" data-tip="このラウンドで、あと何本投げられるかです。" aria-label="説明">i</button></div><select id="dl"><option value="3">3本</option><option value="2">2本</option><option value="1">1本</option></select></div></div>
+    <h3>上がり方の決まり <button type="button" class="i" data-tip="上がるとき（ちょうど0にするとき）の最後の1本の決まりです。オープンはどこでもOK、ダブルは外側の細い輪かブルのまん中、マスターはダブル・トリプル・ブルのどれかで上がります。" aria-label="説明">i</button></h3><div class="md n3"><label><input type="radio" name="co" id="c1" value="o" checked><span>オープン</span><small>どこでも</small></label><label><input type="radio" name="co" id="c2" value="m"><span>マスター</span><small>D・T・ブル</small></label><label><input type="radio" name="co" id="c3" value="d"><span>ダブル</span><small>Dとブル</small></label></div>
+    <h3>ブルの点数 <button type="button" class="i" data-tip="ブル（まん中）の点数の決まりです。お店の機械（ソフトダーツ）では、ふつう内も外も50点です。家や大会のハードダーツは、外が25点、まん中が50点です。" aria-label="説明">i</button></h3><div class="md "><label><input type="radio" name="cb" id="cb1" value="f" checked><span>どちらも50点</span><small>ソフト（お店）</small></label><label><input type="radio" name="cb" id="cb2" value="s"><span>外25・内50</span><small>ハード</small></label></div>
+  </div>
+  <div class="res" id="re2" aria-live="polite"></div>
+</div>
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>ダーツの点数のつけ方と上がり方</h2>
+<p>ダーツの「301」「501」など、点を0までへらしていくゲーム（<mark class="t">ゼロワン</mark>）の点数を、スマホでつけるツールです。家のボードで遊ぶときのスコアボードがわりになります。「上がり方を調べる」では、残りの点を入れるだけで、ねらう場所が的の図で出ます。</p>
+<h3>ゼロワンの決まり</h3>
+<ul><li>1人が3本投げて交代します。これが<mark class="t">1ラウンド</mark>です。</li><li>当たった点を引いていき、<mark class="k">先にちょうど0にした人の勝ちです。</mark></li><li>引きすぎると<mark class="t">バースト</mark>。そのラウンドの点はなかったことになり、投げる前の点にもどります。</li></ul>
+<h3>ダブル・トリプル・ブル</h3>
+<p>外側の細い輪が<mark class="t">ダブル</mark>（2倍）、内側の細い輪が<mark class="t">トリプル</mark>（3倍）です。1本でいちばん高いのは、20のトリプルの<b>60点</b>。まん中の<mark class="t">ブル</mark>は50点で、ソフトダーツでは外側のブルも50点にすることが多く、ハードダーツでは25点です。</p>
+<h3>上がり方の3つの決まり</h3>
+<ul><li><mark class="t">オープンアウト</mark>: どこに当てて0にしてもOK。はじめての人向けです。</li><li><mark class="t">マスターアウト</mark>: 最後の1本は、ダブル・トリプル・ブルのどれか。</li><li><mark class="t">ダブルアウト</mark>: 最後の1本は、ダブルかまん中のブル。海外の大会の多くはこれです。</li></ul>
+<p>マスターアウトとダブルアウトでは、残り1点になってもバーストです。<mark class="k">最後に32点や40点を残すと、ダブル16やダブル20で上がれて便利です。</mark>32は、外れてシングルの16に入っても残り16（ダブル8）とつながるので、とくに人気があります。</p>
+<h3>点数の平均を見る</h3>
+<p>表の「平均」は、3本あたりの点です。続けて記録すると、うまくなったかどうかがわかります。外側のブルでマスターアウトにできるかなど、こまかい決まりはお店や大会でちがうので、始める前に確かめてください。このツールでは、外が25点のとき、外側のブルでは上がれない決まりにしています。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>「ゲームの設定」で、はじまりの点と人数を選びます。</li><li>当たった数字を押します。ダブルやトリプルは、先に「ダブル」「トリプル」を押してから数字です。</li><li>3本で次の人に進みます。まちがえたら「1つもどす」を押します。</li></ol>
+  <div class="tips">💡 「上がり方を調べる」だけでも使えます。残りの点を入れるだけです。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+
+const $=i=>document.getElementById(i),KEY='benri-darts-v1',rv=n=>document.querySelector(`input[name=${n}]:checked`).value,setR=(n,v)=>{const e=document.querySelector(`input[name=${n}][value="${v}"]`);if(e)e.checked=true};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),tip=(l,x)=>`${l} <button type="button" class="i" data-tip="${x}" aria-label="説明">i</button>`;
+let S={mode:'1',st:301+200,out:'o',bull:'f',pn:2,rl:0,ip:'k',nm:['','','',''],R:[],win:[0,0,0,0],c:{n:'',dl:'3',out:'o',bull:'f'}},M='S',ask='';
+try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&Array.isArray(d.R))S=Object.assign(S,d)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+// ---- 的と上がり方 ----  S20 D20 T20 SB(外ブル) DB(内ブル) M(ミス)
+const val=(c,b)=>c==='M'?0:c==='SB'?(b==='f'?50:25):c==='DB'?50:({S:1,D:2,T:3})[c[0]]*c.slice(1);
+const nm=(c,b)=>c==='M'?'ミス':c==='SB'?'外ブル':c==='DB'?(b==='f'?'ブル':'内ブル'):(c[0]==='S'?'':c[0]==='D'?'D':'T')+c.slice(1);
+const fin=(c,o)=>o==='o'?c!=='M':c[0]==='D'||(o==='m'&&c[0]==='T'); // DB も 'D' ではじまる
+const ALL=b=>{const a=[];for(let k=1;k<=20;k++)a.push('S'+k,'D'+k,'T'+k);a.push('DB');if(b==='s')a.push('SB');return a};
+// ねらいやすさのめやす（シングル＞ブル＞ダブル・トリプル）。上がり方をならべる順番だけに使う
+const GD={20:1.3,16:1.3,18:1.15,12:1.15,8:1.2,10:1.1,4:1.05,14:1.02},GT={20:1.25,19:1.2,18:1.1,17:1.05},GS={20:1.02,19:1.02,18:1.01,17:1.01};
+const pr=(c,b)=>c==='DB'?(b==='f'?.3:.09):c==='SB'?.14:c[0]==='S'?.7*(GS[c.slice(1)]||1):c[0]==='D'?.13*(GD[c.slice(1)]||.9):.13*(GT[c.slice(1)]||.9);
+const memo={};
+function routes(n,left,o,b){const k=[n,left,o,b].join();if(memo[k])return memo[k];const A=ALL(b),V=A.map(c=>val(c,b)),by={};A.forEach((c,i)=>(by[V[i]]=by[V[i]]||[]).push(c));const out=[],ends=v=>(by[v]||[]).filter(c=>fin(c,o));
+  ends(n).forEach(c=>out.push([c]));
+  if(left>1)A.forEach((a,i)=>{const r=n-V[i];if(r>0){ends(r).forEach(c=>out.push([a,c]));if(left>2)A.forEach((d,j)=>{if(j<i)return;const q=r-V[j];if(q>0)ends(q).forEach(c=>out.push(V[j]>V[i]?[d,a,c]:[a,d,c]))})}});
+  return memo[k]=out.map(d=>({d,p:d.reduce((s,c)=>s*pr(c,b),1)})).sort((x,y)=>y.p-x.p)}
+const bestOf=(n,l,o,b)=>{const r=routes(n,l,o,b);if(!r.length)return null;const m=Math.min(...r.map(x=>x.d.length));return r.find(x=>x.d.length===m)};
+const can=(n,l,o,b)=>routes(n,l,o,b).length>0;
+const ORD=[20,1,18,4,13,6,10,15,2,17,3,19,7,16,8,11,14,9,12,5],CO=['#dc2626','#f59e0b','#16a34a'];
+// 的の図。hl は順番に光らせる場所
+function board(hl,b){const C=160,P=(r,a)=>`${(C+r*Math.sin(a)).toFixed(1)} ${(C-r*Math.cos(a)).toFixed(1)}`,ring=(r0,r1,i)=>{const w=Math.PI/20,a=i*2*w-w,z=a+2*w;return`M${P(r0,a)}L${P(r1,a)}A${r1} ${r1} 0 0 1 ${P(r1,z)}L${P(r0,z)}A${r0} ${r0} 0 0 0 ${P(r0,a)}Z`},Z={D:[118,132],T:[70,84]};let g=`<circle cx="160" cy="160" r="156" fill="#1f2937"/>`;const at={};hl.forEach((c,i)=>(at[c]=at[c]||[]).push(i+1));
+  const lab=[];const col=(c,f)=>{if(!at[c])return f;return CO[at[c][0]-1]};
+  ORD.forEach((n,i)=>{const e=i%2,a=i*Math.PI/10,s=e?'#f3ead7':'#374151',d=e?'#7fb79a':'#c98484';g+=`<path d="${ring(24,70,i)}" fill="${col('S'+n,s)}"/><path d="${ring(84,118,i)}" fill="${col('S'+n,s)}"/><path d="${ring(...Z.T,i)}" fill="${col('T'+n,d)}"/><path d="${ring(...Z.D,i)}" fill="${col('D'+n,d)}"/>`;const[x,y]=P(145,a).split(' ');g+=`<text x="${x}" y="${+y+5}" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">${n}</text>`;[['S',101],['T',77],['D',125]].forEach(([k,r])=>at[k+n]&&lab.push([P(r,a).split(' '),at[k+n]]))});
+  g+=`<circle cx="160" cy="160" r="24" fill="${at.SB?col('SB'):b==='f'&&at.DB?col('DB'):'#7fb79a'}"/><circle cx="160" cy="160" r="11" fill="${col('DB','#c98484')}"/>`;if(at.DB)lab.push([[160,160],at.DB]);if(at.SB)lab.push([[178,160],at.SB]);
+  g+=lab.map(([[x,y],t])=>`<rect x="${x-(t.length*11-1)}" y="${y-10}" width="${t.length*22-2}" height="20" rx="10" fill="#fff" stroke="${CO[t[0]-1]}" stroke-width="3"/><text x="${x}" y="${+y+4.5}" font-size="13" font-weight="800" text-anchor="middle" fill="#111827">${t.join('・')}</text>`).join('');
+  return`<svg class="bd" viewBox="0 0 320 320" role="img" aria-label="ねらう場所: ${hl.map(c=>nm(c,b)).join('、')}">${g}</svg>`}
+const chip=(d,b)=>d.map((c,i)=>`<span class="cp" style="border-color:${CO[i]}">${nm(c,b)}</span>`).join('<i>→</i>');
+// ---- 上がり方を調べる ----
+function look(){const c=S.c,n=parseInt(c.n)||0,l=+c.dl,o=c.out,b=c.bull,E=$('re2'),on={o:'オープンアウト',m:'マスターアウト',d:'ダブルアウト'}[o],mx=(()=>{for(let k=180;k>0;k--)if(can(k,l,o,b))return k})();
+  if(n<1)return E.innerHTML='<div class="sub" style="margin:0">残りの点を入れると、上がるためにねらう場所が図で出ます。</div>';
+  const r=routes(n,l,o,b);
+  if(!r.length){let t;if(n===1)t='残り1点は、ダブルやトリプルでは作れない点です。この決まりでは、1点残すとバーストになります。';else if(n>mx)t=`${l}本で上がれるのは ${mx}点までです。まず点をへらしましょう。`;else t=`${n}点は、${l}本では上がれない組み合わせの点です。`;
+    let sg='';if(n>1){const o3=ALL(b).filter(x=>n-val(x,b)>1&&(can(n-val(x,b),l>1?l-1:3,o,b))).sort((x,y)=>pr(y,b)*(val(y,b)+20)-pr(x,b)*(val(x,b)+20)).slice(0,3);if(l===1&&o3.length)sg='次のラウンドで上がりやすい残し方: '+o3.map(x=>`<b>${nm(x,b)}</b>（残り${n-val(x,b)}）`).join('、');else if(n>mx)sg=`1ラウンドで大きくへらすなら、${b==='f'?'<b>ブル</b>（50点）か':''}<b>T20</b>（60点）をねらいます。`;else{const w=ALL(b).filter(x=>x[0]==='S'&&x!=='SB'&&can(n-val(x,b),3,o,b)).slice(-1)[0];if(w)sg=`1本を <b>${nm(w,b)}</b> に入れれば残り${n-val(w,b)}点で、次のラウンドに上がれる点になります。`}}
+    E.innerHTML=`<div class="lb">${tip(`残り${n}点（${on}）`,'選んだ決まりと本数で調べた結果です。')}</div><div class="big" style="font-size:1.3rem">この回では上がれません</div><div class="sub">${t}${sg?'<br>'+sg:''}</div>`;return}
+  const f=bestOf(n,l,o,b),m=f.d.length,few=r.filter(x=>x.d.length===m).slice(0,4),seen=new Set(few.map(x=>x.d.join())),easy=r.filter(x=>x.d.length>m&&!seen.has(x.d.join())).filter(x=>x.p>few[0].p*.6).slice(0,4);
+  const a=f.d[0];let miss='';if(a[0]!=='S'&&a!=='DB'&&l>1){const q=n-+a.slice(1);miss=`<div class="sub">1本目が細い所を外れて <b>シングル${a.slice(1)}</b> になったら、残り${q}点。`+(can(q,l-1,o,b)?`次は ${chip(bestOf(q,l-1,o,b).d,b)} で上がれます。`:'この回では上がれないので、次のラウンドに残しやすい点を作ります。')+'</div>'}
+  E.innerHTML=`<div class="lb">${tip(`残り${n}点の上がり方（${on}）`,'いちばん少ない本数で上がれるものの中から、ねらいやすい組み合わせを選んでいます。')}</div><div class="rt">${chip(f.d,b)}</div>${board(f.d,b)}${miss}`+
+   (few.length>1?`<div class="lb" style="margin-top:12px">${tip(`同じ${m}本の、ほかの上がり方`,'投げる順番がちがうだけのものは、まとめています。')}</div><ul class="rl">${few.slice(1).map(x=>`<li>${chip(x.d,b)}</li>`).join('')}</ul>`:'')+
+   (easy.length?`<div class="lb" style="margin-top:12px">${tip('本数はふえるけれど、ねらいやすい上がり方','細いトリプルやダブルをへらした組み合わせです。このサイトで決めためやすの順にならべています。')}</div><ul class="rl">${easy.map(x=>`<li>${chip(x.d,b)}</li>`).join('')}</ul>`:'')+
+   `<p class="note">D＝ダブル（外側の細い輪・2倍）、T＝トリプル（内側の細い輪・3倍）、数字だけはシングルです。</p>`}
+// ---- 対戦 ----
+const pname=i=>S.nm[i].trim()||(S.pn===1?'あなた':`${i+1}人目`);
+function play(){const P=Array.from({length:S.pn},()=>({rem:S.st,r:0,pt:0,dn:0,hi:0,h:[]}));let win=-1,end=false,cur=null;
+  S.R.forEach((x,i)=>{const p=P[i%S.pn],r0=p.rem;let rem=r0,bust=false,w=false,sum=0,n=0;
+    if('t'in x){sum=x.t;rem-=sum;n=3;if(rem<0||S.out!=='o'&&rem===1)bust=true;else if(rem===0){w=can(r0,3,S.out,S.bull);bust=!w}}
+    else for(const c of x.d){n++;const v=val(c,S.bull);sum+=v;rem-=v;if(rem<0||S.out!=='o'&&rem===1||rem===0&&!fin(c,S.out)){bust=true;break}if(rem===0){w=true;break}}
+    const dn='t'in x||bust||w||n===3;x.b=bust;if(!dn){cur={i,p:i%S.pn,r0,rem,d:x.d};p.live=rem;return}
+    if(!bust){p.rem=rem;p.pt+=sum}p.r++;p.dn+=bust?3:w&&!('t'in x)?n:3;p.hi=Math.max(p.hi,bust?0:sum);p.h.push(bust?'B':sum);if(w){win=i%S.pn;end=true}});
+  if(!end&&S.rl&&P.every(p=>p.r>=S.rl)){end=true;const m=Math.min(...P.map(p=>p.rem)),z=P.map((p,i)=>p.rem===m?i:-1).filter(i=>i>=0);win=z.length===1?z[0]:-2}
+  if(!end&&!cur){const i=S.R.length;cur={i,p:i%S.pn,r0:P[i%S.pn].rem,rem:P[i%S.pn].rem,d:[]}}return{P,win,end,cur}}
+const avg=p=>p.dn?(p.pt/p.dn*3).toFixed(1):'—';
+function draw(){const G=play(),{P,win,end,cur}=G,on=S.R.length>0,b=S.bull;
+  $('ss').textContent=`ゲームの設定（${S.st}・${{o:'オープン',m:'マスター',d:'ダブル'}[S.out]}アウト・${S.pn}人）`;['st','go','gb'].forEach(n=>document.querySelectorAll(`input[name=${n}]`).forEach(e=>e.disabled=on));$('pn').disabled=$('rl').disabled=on;$('lock').hidden=!on;
+  for(let i=0;i<4;i++)$('d-n'+i).hidden=i>=S.pn;
+  $('pl').className='p'+S.pn;$('pl').innerHTML=P.map((p,i)=>`<div class="${!end&&cur.p===i?'on':win===i&&end?'wn':''}"><span>${end&&win===i?'👑 ':''}${esc(pname(i))}</span><b>${!end&&cur.p===i?cur.rem:p.rem}</b><small>平均 ${avg(p)}${S.win[i]?`・${S.win[i]}勝`:''}</small></div>`).join('');
+  $('kb').hidden=end;const last=S.R.length?S.R[S.R.length-1]:null,li=S.R.length-1;let ms='';
+  const prev=cur&&!cur.d.length?last:null;if(prev){const p=P[li%S.pn],h=p.h[p.h.length-1];ms=h==='B'?`<p class="warn">${esc(pname(li%S.pn))}: バースト！ 点はラウンドの前（${p.rem}点）にもどります。</p>`:`<p class="note">${esc(pname(li%S.pn))}: ${h}点${prev.d?`（${prev.d.map(c=>nm(c,b)).join('・')}）`:''}</p>`}
+  if(end)$('tn').innerHTML=`<div class="wi">${win===-2?'引き分け！':S.pn===1&&P[0].rem?'ラウンドの上限まで投げました':`🎯 ${esc(pname(win))}の${S.pn===1?'上がり':'勝ち'}！`}</div>`;
+  else{const l=3-cur.d.length,t=S.ip==='t'&&!cur.d.length,h=bestOf(cur.rem,l,S.out,b),r=Math.floor(cur.i/S.pn)+1;$('tn').innerHTML=ms+`<div class="lbl" style="margin:0">${r}ラウンド目${S.rl?`（${S.rl}回まで）`:''} ・ ${esc(pname(cur.p))}の番</div>`+(t?'':`<div class="sl">${[0,1,2].map(i=>`<div class="${i===cur.d.length?'now':''}">${cur.d[i]?nm(cur.d[i],b):'・'}</div>`).join('')}</div>`)+(h?`<div class="sub" style="margin:0">上がるチャンス！ ${chip(h.d,b)}</div>`:'')}
+  $('i1').disabled=$('i2').disabled=!!(cur&&cur.d.length);const k=S.ip==='k'||cur&&cur.d.length;$('k1').hidden=!k;$('k2').hidden=!!k;
+  document.querySelectorAll('#mu button').forEach(e=>{const y=e.dataset.m===M;e.classList.toggle('on',y);e.setAttribute('aria-pressed',y)});
+  $('kp').innerHTML=Array.from({length:20},(_,i)=>`<button type="button" data-c="${M}${i+1}">${M==='S'?'':M}${i+1}</button>`).join('')+(b==='f'?'<button type="button" class="w2" data-c="DB">ブル 50</button>':'<button type="button" data-c="SB">外25</button><button type="button" data-c="DB">内50</button>')+'<button type="button" class="w3" data-c="M">ミス 0</button>';
+  $('un').disabled=!on;$('nw').disabled=!on;$('nw').textContent=end?'もう1ゲーム':ask?'もう一度押すと消えます':'はじめから';
+  const mr=Math.max(...P.map(p=>p.h.length));
+  $('res').innerHTML=!mr?'<div class="sub" style="margin:0">当たった場所を押すと、点を引いて、次の人に自動で進みます。</div>':`<div class="lb">${tip('ラウンドごとの点','Bはバースト（引きすぎ）で、0点あつかいです。')}</div><div class="tw"><table><tr><th>回</th>${P.map((_,i)=>`<th>${esc(pname(i))}</th>`).join('')}</tr>${Array.from({length:mr},(_,r)=>`<tr><td>${r+1}</td>${P.map(p=>`<td>${p.h[r]===undefined?'':p.h[r]==='B'?'<span class="bu">B</span>':p.h[r]>=100?`<b>${p.h[r]}</b>`:p.h[r]}</td>`).join('')}</tr>`).join('')}<tr class="on"><td>平均</td>${P.map(p=>`<td>${avg(p)}</td>`).join('')}</tr><tr><td>最高</td>${P.map(p=>`<td>${p.r?p.hi:'—'}</td>`).join('')}</tr></table></div><p class="note">平均は、3本あたりの点です。上がったラウンドは、投げた本数だけで計算します。</p>`;
+  G.txt=mr?`🎯 ダーツ${S.st}\n`+P.map((p,i)=>`${end&&win===i?'👑':'　'}${pname(i)} 残り${p.rem}（平均${avg(p)}）`).join('\n'):'';
+  $('b1').hidden=S.mode!=='1';$('b2').hidden=S.mode!=='2';look();last_=G;return G}
+let last_=null;
+const go=()=>{ask='';save();draw()};
+function dart(c){const G=play();if(G.end)return;const x=S.R[S.R.length-1];if(G.cur.d.length)x.d.push(c);else{if(!S.R.length)$('set').open=false;S.R.push({d:[c]})}M='S';const H=play();if(H.end&&H.win>=0)S.win[H.win]++;go()}
+$('kp').addEventListener('click',e=>{const b=e.target.closest('button');if(b)dart(b.dataset.c)});
+$('mu').addEventListener('click',e=>{const b=e.target.closest('button');if(b){M=M===b.dataset.m?'S':b.dataset.m;draw()}});
+const sums=b=>{const a=[0,...new Set(ALL(b).map(c=>val(c,b)))],s=new Set();a.forEach(x=>a.forEach(y=>a.forEach(z=>s.add(x+y+z))));return s};
+$('ok').addEventListener('click',()=>{const t=Number($('tt').value||0),er=x=>$('te').textContent=x;if(!Number.isInteger(t)||t<0||t>180||!sums(S.bull).has(t))return er('3本では作れない点です。0〜180の点を確かめてください。');const G=play();if(G.end)return;if(t===G.cur.r0&&!can(t,3,S.out,S.bull))return er('この決まりでは、3本でちょうど0にできない点です。上がり方の決まりを確かめてください。');er('');$('tt').value='';if(!S.R.length)$('set').open=false;S.R.push({t});const H=play();if(H.end&&H.win>=0)S.win[H.win]++;go()});
+$('tt').addEventListener('keydown',e=>{if(e.key==='Enter')$('ok').click()});
+$('un').addEventListener('click',()=>{const G=play();if(G.end&&G.win>=0)S.win[G.win]=Math.max(0,S.win[G.win]-1);const x=S.R[S.R.length-1];if(!x)return;if(x.d&&x.d.length>1)x.d.pop();else S.R.pop();M='S';go()});
+$('nw').addEventListener('click',()=>{const G=play();if(!G.end&&!ask){ask='1';draw();return}S.R=[];go()});
+$('nms').innerHTML=[0,1,2,3].map(i=>`<div id="d-n${i}"><div class="lbl"><label for="n${i}">${i+1}人目の名前</label> <button type="button" class="i" data-tip="空欄のままでも使えます。名前はこの端末の中だけに保存します。" aria-label="説明">i</button></div><input id="n${i}" type="text" maxlength="10" autocomplete="off"></div>`).join('');
+function put(){setR('mode',S.mode);setR('st',S.st);setR('go',S.out);setR('gb',S.bull);setR('ip',S.ip);setR('co',S.c.out);setR('cb',S.c.bull);$('pn').value=S.pn;$('rl').value=S.rl;$('n').value=S.c.n;$('dl').value=S.c.dl;S.nm.forEach((v,i)=>$('n'+i).value=v)}
+const mainEl=document.querySelector('main'),read=e=>{if(!e.target.closest('#b1,#b2')&&e.target.name!=='mode')return;if(e.target.id==='tt'){$('te').textContent='';return}S.mode=rv('mode');if(!S.R.length){S.st=+rv('st');S.out=rv('go');S.bull=rv('gb');const q=+$('pn').value;if(q!==S.pn)S.win=[0,0,0,0];S.pn=q;S.rl=+$('rl').value}S.ip=rv('ip');[0,1,2,3].forEach(i=>S.nm[i]=$('n'+i).value);S.c={n:$('n').value,dl:$('dl').value,out:rv('co'),bull:rv('cb')};go()};
+['input','change'].forEach(t=>mainEl.addEventListener(t,read));
+window.btShare=()=>{if(S.mode==='1')return last_.txt;const n=parseInt(S.c.n)||0,r=n>0&&bestOf(n,+S.c.dl,S.c.out,S.c.bull);return r?`🎯 残り${n}点の上がり方: ${r.d.map(c=>nm(c,S.c.bull)).join(' → ')}`:''};window.btTouched=()=>S.R.length>0||!!S.c.n;
+put();$('set').open=!S.R.length;draw();
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
