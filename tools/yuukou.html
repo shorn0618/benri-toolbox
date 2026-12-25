@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>有効数字の計算｜〇けたに直す・a×10ⁿの形・近似値と誤差・真の値の範囲（中1・中3・理科） | べんりツール箱</title>
+<meta name="description" content="有効数字2けた・3けたに直す、a×10のn乗の形とふつうの数の変換、近似値の誤差と真の値の範囲、測定値のかけ算・足し算のけたのそろえ方を、理由つきで出す無料ツール。0.0052は何けた？1500の0は数える？もわかります。中学数学の宿題、理科や物理・化学の計算に。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lv{display:block;font-size:.82rem;margin:0 0 4px;padding-top:6px}
+.lv b{display:inline-block;background:#dbeafe;color:#1d4ed8;border-radius:6px;padding:1px 8px;margin-right:4px;font-size:.78rem}
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.opts>div{min-width:0}
+.seg2{display:flex;gap:6px;margin:0 0 12px}
+.seg2 label{flex:1;position:relative;display:flex;flex-direction:column;justify-content:center;text-align:center;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 3px;font-size:.88rem;font-weight:700;color:var(--sub);cursor:pointer;line-height:1.4}
+.seg2 small{font-weight:400;font-size:.68rem}
+.seg2 input{position:absolute;left:0;opacity:0;width:1px;height:1px}
+.seg2 label:has(input:checked){background:var(--accent);border-color:var(--accent);color:#fff}
+.seg2 label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts input[type=text]{width:100%;font-size:1.15rem;letter-spacing:.03em}
+.opts select{width:100%}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.85rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.75rem;font-weight:800;color:#1d4ed8;line-height:1.5;overflow-x:auto}
+.res .sub{margin:4px 0 0;font-size:.92rem;line-height:1.7}
+.stats{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+.stat .n{font-size:1.15rem;overflow-wrap:anywhere}
+.stat .n small{display:block;font-size:.8rem;font-weight:600;color:var(--sub)}
+#msg{font-weight:700;line-height:1.6;margin:4px 0 10px;color:#b45309}
+#msg:empty{display:none}
+.f{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.25;margin:0 2px;text-align:center}
+.f>i{align-self:stretch;font-style:normal;padding:0 4px}.f>i:first-child{border-bottom:1.8px solid currentColor}.f>i:last-child:has(.rt){padding-top:3px}
+.res .big .f{font-size:1.4rem}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;gap:8px}
+.steps li{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;counter-increment:s}
+.steps p{margin:0 0 4px;font-size:.88rem;color:var(--sub);line-height:1.6}
+.steps p::before{content:counter(s);display:inline-block;width:1.6em;height:1.6em;line-height:1.6em;border-radius:50%;background:#dbeafe;color:#1d4ed8;font-weight:800;text-align:center;font-size:.78rem;margin-right:7px}
+.ex{font-size:1.08rem;font-weight:600;line-height:2;overflow-x:auto}
+.warn2{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:10px 14px;margin:12px 0;font-size:.9rem;line-height:1.7}
+.ex .f,.read .f{margin:5px 2px}
+.quick button:not(.i){padding:6px 12px;font-size:.85rem;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.opts{gap:12px}
+.v{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:1.06em}
+.res .big{overflow-wrap:anywhere;font-size:1.6rem}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px}
+.box svg{display:block;width:100%;max-width:440px;margin:0 auto}.box text{font-size:10.5px;fill:#64748b}.box text.ax{font:italic 14px Georgia,serif;fill:#1f2328}.box text.p{font-size:12.5px;font-weight:700;fill:#dc2626;paint-order:stroke;stroke:#fff;stroke-width:4px}
+.cap{font-size:.92rem;color:var(--sub);margin:6px 4px 2px;line-height:1.9}
+.gtbl td,.gtbl th{text-align:center!important;padding:8px 6px}.gtbl .f{font-size:.86rem}
+.sepl{border-top:1px dashed var(--line);padding-top:10px}
+.gtbl-w{overflow-x:auto}.gtbl td{white-space:nowrap}.gtbl td.hot{background:#fef9c3;font-weight:700}.gtbl td.new{color:#dc2626;font-weight:800}.gtbl th{white-space:nowrap}
+.res .ok{display:inline-block;background:#dcfce7;color:#15803d;border-radius:8px;padding:0 10px}
+.box text{font-size:12px;fill:#475569}.box text.b{font-size:14px;font-weight:700;fill:#1f2328}.box text.r{font-size:14px;font-weight:700;fill:#dc2626}
+.grp{border:1px solid var(--line);border-radius:12px;padding:8px 10px 10px}.grp h3{margin:0 0 6px;font-size:.95rem;color:#1d4ed8}.grp .two .lbl{font-size:.82rem}.res .big{white-space:normal;overflow-wrap:anywhere;font-size:1.4rem}.ex{white-space:normal;line-height:1.8}
+.note{font-size:.88rem;color:var(--sub);line-height:1.7}
+.pad{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}
+.pad button{background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;padding:0;min-height:42px;font-weight:700;font-size:1.02rem}
+.dg{display:flex;flex-wrap:wrap;gap:3px;font-size:1.25rem;font-weight:700;line-height:1;align-items:end}
+.dg span{min-width:1.15em;text-align:center;padding:7px 0;border-radius:6px;background:#f1f5f9;color:#94a3b8}.dg span.s{background:#dbeafe;color:#1d4ed8}.dg span.c{background:#fef9c3;color:#b45309}.dg span.p{min-width:.3em;background:none;color:inherit}
+.res .big sup,.ex sup,.stat sup{font-size:.68em;line-height:0}.res .big{font-size:1.6rem;line-height:1.7}.res .big small{font-size:.95rem;color:var(--sub);font-weight:600}
+.col{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:1.12rem;line-height:1.7;white-space:pre;overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.col i{font-style:normal;color:#dc2626;font-weight:800}.col u{text-decoration:none;color:#94a3b8}.col hr{border:0;border-top:2px solid #475569;margin:2px 0;width:max-content;min-width:12em}
+.key{display:inline-block;width:.95em;height:.95em;border-radius:4px;vertical-align:-2px;margin:0 3px 0 8px}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>有効数字・a×10ⁿ の計算</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead"><span class="lv"><b>中1</b><b>中3</b>で習います（理科・高校の物理や化学にも）</span>有効数字〇けたの数に直す、a×10ⁿ の形にする、誤差と真の値の範囲、測った数の計算を、理由つきで出します。</p>
+
+<div class="lbl">すること <button type="button" class="i" data-tip="「数を直す」は、有効数字のけたをそろえたり、a×10ⁿ の形とふつうの数を行き来したりします。「誤差と範囲」は、四捨五入する前の数がどこからどこまでかを調べます。「計算」は、測った数どうしの計算の答えを、正しいけたで出します。" aria-label="説明">i</button></div>
+<div class="seg2" role="radiogroup" aria-label="することを選ぶ"><label><input type="radio" name="mode" id="m1" value="1" checked>数を直す<small>〇けた・a×10ⁿ</small></label><label><input type="radio" name="mode" id="m2" value="2">誤差と範囲<small>真の値</small></label><label><input type="radio" name="mode" id="m3" value="3">計算<small>けたのそろえ方</small></label></div>
+<p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
+<div class="opts">
+<div class="opts" id="b1" style="padding:0;border:0;margin:0"><div id="f-x"><div class="lbl"><label for="x">もとの数</label> <button type="button" class="i" data-tip="149600000 や 0.0052 のような数のほか、「1.496×10^8」のような形も入れられます。10の右上の小さい数は「^」のあとに書きます。" aria-label="説明">i</button></div><input type="text" id="x" autocomplete="off" placeholder="例: 149600000"></div><div id="f-k"><div class="lbl"><label for="k">有効数字</label> <button type="button" class="i" data-tip="上から何けたを、信頼できる数字として残すかです。0.0052 の左がわの0は、けたに数えません。" aria-label="説明">i</button></div><select id="k"><option value="0">そのまま（けたを変えない）</option><option value="1">1けた</option><option value="2">2けた</option><option value="3">3けた</option><option value="4">4けた</option><option value="5">5けた</option><option value="6">6けた</option><option value="7">7けた</option><option value="8">8けた</option></select></div></div>
+<div class="opts" id="b2" hidden style="padding:0;border:0;margin:0"><div id="f-t"><div class="lbl"><label for="t">調べること</label> <button type="button" class="i" data-tip="「真の値の範囲」は、四捨五入した数から、もとの数がどこからどこまでかを調べます。「誤差」は、近似値と真の値の両方がわかっているときに、どれだけずれているかを出します。" aria-label="説明">i</button></div><select id="t"><option value="r">真の値の範囲（近似値から）</option><option value="e">誤差（近似値と真の値から）</option></select></div><div id="f-y"><div class="lbl"><label for="y">近似値</label> <button type="button" class="i" data-tip="測ったり、四捨五入したりして出した数です。「3.40」のように、うしろの0もそのまま書いてください。" aria-label="説明">i</button></div><input type="text" id="y" autocomplete="off" placeholder="例: 3.40"></div><div id="f-p"><div class="lbl"><label for="p">どこまでの数？</label> <button type="button" class="i" data-tip="四捨五入して、どの位まで求めた数かを選びます。「自動」では、書いてあるいちばん下のけたまで求めた数と考えます。" aria-label="説明">i</button></div><select id="p"><option value="a">自動（いちばん下のけたまで）</option><option value="3">千の位まで</option><option value="2">百の位まで</option><option value="1">十の位まで</option><option value="0">一の位まで</option><option value="-1">小数第1位まで</option><option value="-2">小数第2位まで</option><option value="-3">小数第3位まで</option></select></div><div id="f-z"><div class="lbl"><label for="z">真の値</label> <button type="button" class="i" data-tip="本当の値です。円周率なら 3.14159265 のように、近似値よりくわしい数を入れます。" aria-label="説明">i</button></div><input type="text" id="z" autocomplete="off" placeholder="例: 3.14159265"></div></div>
+<div class="opts" id="b3" hidden style="padding:0;border:0;margin:0"><div id="f-e"><div class="lbl"><label for="e">測った数の計算</label> <button type="button" class="i" data-tip="「12.3×4.56」「1.52+0.3」のように入れます。かけ算とわり算、または、足し算とひき算の組み合わせが使えます。「3.0×10^8×2.5」のような形も入れられます。" aria-label="説明">i</button></div><input type="text" id="e" autocomplete="off" placeholder="例: 12.3×4.56"></div></div>
+<div><div class="lbl">記号のボタン <button type="button" class="i" data-tip="スマホで出しにくい記号を、カーソルの場所に入れます。「×10^」をおしてから数を入れると、10の何乗かになります。" aria-label="説明">i</button></div><div class="pad" id="pad"><button type="button" data-t="×10^" style="grid-column:span 2">×10ⁿ</button><button type="button" data-t="+">＋</button><button type="button" data-t="-">−</button><button type="button" data-t="×">×</button><button type="button" data-t="÷">÷</button><button type="button" data-t=".">.</button><button type="button" data-t="" aria-label="1文字消す">⌫</button></div></div>
+<div class="quick" id="exs"></div>
+</div>
+<p id="msg" aria-live="polite"></p>
+<div id="out"></div>
+
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>使い方</h2>
+<p>「数を直す」では、もとの数を入れて<b>有効数字</b>のけた数を選びます。a×10ⁿ の形と、ふつうの数の両方が出ます。「誤差と範囲」は<b>近似値</b>からもとの数の範囲を調べるとき、「計算」は理科の実験などで測った数を使って計算するときに使います。</p>
+<h2>有効数字とは？</h2>
+<p>ものさしやはかりで測った数は、ぴったりの値ではなく、本当の値に近い<mark class="t">近似値</mark>です。そのうち、信頼できるけたの数字を<mark class="t">有効数字</mark>といいます。<mark class="k">0.0052 の左がわの0は、位をそろえるための0なので数えません</mark>。だから有効数字は5と2の2けたです。反対に、3.40 のいちばん右の0は「ここまで測った」という印なので、数に入れて3けたになります。</p>
+<h2>なぜ a×10ⁿ の形で書くの？</h2>
+<p>「1500m」とだけ書くと、1と5だけが信頼できるのか、0までしっかり測ったのかがわかりません。1.5×10³ なら2けた、1.50×10³ なら3けた、とはっきり伝わります。a は <b>1以上10未満</b> の数にするのが決まりです。1より小さい数は、中学では 5.2×1/10³ のように書き、高校では 5.2×10⁻³ と書きます。</p>
+<h2>真の値の範囲</h2>
+<p><mark class="t">誤差</mark>は「近似値 − 真の値」です。四捨五入して 3.4 になった数は、3.35 以上 3.45 未満のどこかにあります。<mark class="k">3.45 はちょうど四捨五入すると 3.5 になるので、範囲に入りません</mark>。左は「≦」、右は「＜」になるのがポイントです。</p>
+<h2>測った数の計算のルール</h2>
+<p>かけ算とわり算は、<b>有効数字のけた数がいちばん少ない数</b>に合わせます。足し算とひき算は、けた数ではなく、<b>いちばん下の位がいちばん上にある数</b>に合わせます。たとえば 1.52＋0.3 は、小数第1位までしかわからない0.3に合わせて1.8です。途中で何度も四捨五入するとずれるので、さいごに1回だけ四捨五入しましょう。学校や教科書でやり方がちがうときは、そちらに合わせてください。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>「数を直す」「誤差と範囲」「計算」から選びます。</li><li>数を入れます。「×10ⁿ」はボタンで入れられます。</li><li>答えと、そうなる理由が出ます。</li></ol>
+  <div class="tips">💡 測った数の「うしろの0」には意味があります。3.4 と 3.40 は、ちがう数として入れてください。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+const $=id=>document.getElementById(id),ERR=m=>{throw{m}},ab=x=>x<0n?-x:x,T=n=>10n**BigInt(n);
+const SUP='⁰¹²³⁴⁵⁶⁷⁸⁹',usup=n=>String(n).replace(/-/,'⁻').replace(/\d/g,d=>SUP[d]),neg=s=>String(s).replace(/-/g,'−');
+const frac=(a,b)=>`<span class="f"><i>${a}</i><i>${b}</i></span>`;
+// 数 {n:整数, e:いちばん下のけたの位（10のe乗）, s:有効数字のけた数, z:整数でうしろが0（あいまい）}
+function lit(t,nm){const bad=()=>ERR(`「${nm}」の数が読めません。149600000 や 0.0052、1.5×10^8 のように入れてください。`),m=t.match(/^(-?)(\d*)(?:\.(\d*))?(?:\*10\^(-?\d+))?$/);if(!m||!m[2]&&!m[3])bad();if((m[2]+(m[3]||'')).length>25)ERR('けたが多すぎます。25けたまでにしてください。');const x=m[4]?+m[4]:0;if(Math.abs(x)>40)ERR('10の右上の数は、−40 から 40 までにしてください。');const d=m[2]+(m[3]||''),n=BigInt(d);return{n:m[1]?-n:n,e:x-(m[3]||'').length,s:n?d.replace(/^0+/,'').length:0,z:m[3]===undefined&&m[4]===undefined&&/[1-9]0+$/.test(m[2]),d:m[1]+(m[2]||'0')+(m[3]!==undefined?'.'+m[3]:''),x:m[4]===undefined?null:x}}
+const nrm=t=>t.normalize('NFKC').replace(/[−‐―–]/g,'-').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g,c=>SUP.indexOf(c)).replace(/[xX✕*・]/g,'×').replace(/⁄/g,'÷').replace(/[,\s]/g,'');
+// 10⁸ は NFKC で 108 になるので、先に ^ を付ける。1/10³ も読む
+const pre=t=>nrm(t.replace(/10([⁻−-]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g,(m,a)=>'10^'+a.replace(/[⁻−]/,'-').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g,c=>SUP.indexOf(c))).replace(/⁻/g,'-')).replace(/×1[\/÷]10\^(\d+)/g,'×10^-$1').replace(/([\d.])e([+-]?\d+)/gi,(m,a,b)=>a+'×10^'+(+b)).replace(/×10\^\+?/g,'*10^');
+const get=(id,nm)=>{const t=$(id).value;return t.trim()?lit(pre(t),nm):{n:0n,e:0,s:0,d:'0',x:null}};
+const val=a=>a.e>=0?[a.n*T(a.e),1n]:[a.n,T(-a.e)];
+// ふつうの数の文字（下は10のe乗の位まで書く）
+function pl(n,e,c=true){const s=n<0n?'−':'';n=ab(n);if(e>0){n*=T(e);e=0}let d=n.toString();if(e<0){d=d.padStart(1-e,'0');const a=d.slice(0,e),b=d.slice(e);return s+(c?com(a):a)+'.'+b}return s+(c?com(d):d)}
+const com=a=>a.replace(/\B(?=(\d{3})+$)/g,',');
+const ord=([p,q])=>{p=ab(p);let k=p.toString().length-q.toString().length;const ge=k=>k>=0?p>=q*T(k):p*T(-k)>=q;return ge(k)?k:k-1};
+// 分数 p/q を 10^e の位までに四捨五入
+const rnd=([p,q],e)=>{const s=p<0n;p=ab(p);if(e>0)q*=T(e);else p*=T(-e);const r=(2n*p+q)/(2n*q);return s?-r:r};
+function sig(v,k){const o=ord(v),e=o-k+1;let n=rnd(v,e),E=e;if(ab(n)>=T(k)){n/=10n;E++}return{n,e:E,s:k}}
+const man=a=>{const d=ab(a.n).toString();return(a.n<0n?'−':'')+d[0]+(d.length>1?'.'+d.slice(1):'')},ex=a=>ab(a.n).toString().length-1+a.e;
+const p10=n=>`10<sup>${neg(n)}</sup>`,sci=(a,both)=>{const n=ex(a);return n===0?man(a):`${man(a)}×${p10(n)}${both&&n<0?`<small>（中学の書き方: ${man(a)}×${frac(1,`10${-n===1?'':`<sup>${-n}</sup>`}`)}）</small>`:''}`},scit=a=>ex(a)===0?man(a):`${man(a)}×10${usup(ex(a))}`;
+const PN=e=>e>=0?['一の位','十の位','百の位','千の位','一万の位','十万の位','百万の位','千万の位','一億の位','十億の位','百億の位','千億の位','一兆の位'][e]||`10${usup(e)}の位`:e>=-9?`小数第${-e}位`:`10${usup(e)}の位`;
+const yomi=n=>{n=ab(n);if(n<10000n||n>=T(20))return'';const U=['','万','億','兆','京'];let r='';for(let i=4;i>=0;i--){const v=n/T(4*i)%10000n;if(v)r+=com(v.toString())+U[i]}return r};
+const pt=a=>a.x!==null&&a.x!==undefined?`${neg(a.d)}×${p10(a.x)}`:neg(a.d.replace(/^(-?)(\d+)/,(m,s,i)=>s+com(i)));
+const tip=(t,d)=>`${t} <button type="button" class="i" data-tip="${d}" aria-label="説明">i</button>`,stat=(v,l,d)=>`<div class="stat"><div class="n">${v}</div><div class="l">${tip(l,d)}</div></div>`;
+const steps=A=>`<h2 class="sub">${tip('考え方','答えが出るまでの順番です。自分のノートとくらべてください。')}</h2><ol class="steps">${A.map(a=>`<li><p>${a[0]}</p>${a[1]?`<div class="ex">${a[1]}</div>`:''}</li>`).join('')}</ol>`;
+const big=(h,l,d)=>`<div class="res"><div class="lb">${tip(l,d)}</div><div class="big">${h}</div></div>`;
+// 有効数字の色分け。k けた目まで青、次のけたは黄色
+function digits(a,k){const D=a.d.replace('-','');let c=0,on=false;return`<div class="box"><div class="dg">${[...D].map(ch=>{if(ch==='.')return'<span class="p">.</span>';if(ch!=='0')on=true;if(on)c++;return`<span class="${!on?'':c<=k?'s':c===k+1?'c':''}">${ch}</span>`}).join('')}</div><p class="cap"><span class="key" style="background:#dbeafe"></span>有効数字${k<a.s?'<span class="key" style="background:#fef9c3"></span>四捨五入する数字':''}<span class="key" style="background:#f1f5f9"></span>${k<a.s?'数えない0・なくなる数字':'数えない0'}</p></div>`}
+let share='',msg='';
+function go1(){if(!$('x').value.trim())return'<p class="note">もとの数を入れると、ここに答えが出ます。</p>';const a=get('x','もとの数'),k0=+$('k').value;if(!a.n)return big('0','答え','0 には、有効数字の「上から何けた」という考え方が使えません。')+'<p class="note">0 は a×10ⁿ の形（a は1以上10未満）では表せません。</p>';const k=k0||a.s,v=val(a),r=k<=a.s?sig(v,k):{n:a.n*T(k-a.s),e:a.e-(k-a.s),s:k},n=ex(r),st=[];
+  if(k>a.s)msg=`もとの数は有効数字が${a.s}けたなので、${k}けたにすると、測っていない0を足すことになります。ちょうどの数だとわかっているときだけ使ってください。`;else if(!k0&&a.z)msg=`${pt(a)} のうしろの0は、測った0か、位をそろえるだけの0か、書き方からはわかりません。ここでは全部を有効数字と考えています。けたがわかっているときは「有効数字」で選んでください。`;
+  st.push(['0でない、いちばん左の数字から数えます。左がわの0は数えません。',`もとの数の有効数字は ${ab(a.n).toString().split('').join('・')} の ${a.s}けたです。`]);
+  if(k<a.s){const f=ab(a.n).toString(),c=f[k];st.push([`上から${k}けたを残すので、${k+1}けた目を四捨五入します。`,`${k+1}けた目は ${c} なので、${+c>=5?'切り上げ':'切り捨て'}ます。${ex(r)>ord(v)?'<br>くり上がって、けたが1つふえました。':''}`])}
+  else if(k>a.s)st.push([`${k}けたになるように、うしろに0を付けます。`,'']);
+  const dir=n>0?`小数点を左へ ${n}けた動かしたので、10を${n}回かけて元にもどします。`:n<0?`小数点を右へ ${-n}けた動かしたので、10で${-n}回わって元にもどします。`:'1以上10未満なので、×10ⁿ は付けなくて大丈夫です。';if(a.x===null)st.push([`a が1以上10未満になるように、小数点を動かします。${dir}`,sci(r,1)]);else st.push([a.x>=0?`×${p10(a.x)} は、10を${a.x}回かけることです。小数点を右へ ${a.x}けた動かすと、ふつうの数になります。`:`×${p10(a.x)} は、10で${-a.x}回わることです。小数点を左へ ${-a.x}けた動かすと、ふつうの数になります。`,`${pt(a)} ＝ ${pl(a.n,a.e)}`],...(k!==a.s||man(r)!==neg(a.d)?[['a が1以上10未満になるように書きます。',sci(r,1)]]:[]));
+  const P=pl(r.n,r.e),y=r.e>=0?yomi(r.n*T(r.e)):'',same=k>=a.s;share=`${a.x===null?neg(a.d):neg(a.d)+'×10'+usup(a.x)}（有効数字${k}けた）\n${scit(r)}\nふつうの数: ${P}`;
+  return big((a.x!==null&&!k0?`${P}<br><small>＝ ${sci(r)}</small>`:sci(r,1).replace("<small>（中","<br><small>（中"))+(n===0?`<br><small>（10⁰＝1 なので、×10⁰ は書きません）</small>`:''),'答え',`有効数字${k}けたで表した答えです。`)+digits(a,k)+`<div class="stats">${stat(P+(y?`<small>${y}</small>`:''),'ふつうの数','×10ⁿ を使わない書き方です。大きな数は、どの0まで信頼できるかがわからなくなります。')}${stat(k+'けた','有効数字','この答えの、信頼できる数字の数です。')}${n?stat(neg(n),'n（10の何乗か）','小数点を何けた動かしたかを表します。プラスなら大きい数、マイナスなら1より小さい数です。'):''}${same?'':stat(PN(r.e)+'まで','四捨五入した位','ここまでの位を残して、すぐ下の位を四捨五入しました。')}</div>`+steps(st)}
+const sub=(a,b)=>{const e=Math.min(a.e,b.e);return{n:a.n*T(a.e-e)-b.n*T(b.e-e),e}},trim=a=>{let{n,e}=a;while(e<0&&n%10n===0n){n/=10n;e++}return{n,e}},ps=a=>{const t=trim(a);return pl(t.n,t.e)};
+function go2(){const y=get('y','近似値');if($('t').value==='e'){if(!$('y').value.trim()&&!$('z').value.trim())return'<p class="note">近似値と真の値を入れると、ここに誤差が出ます。</p>';const z=get('z','真の値'),d=sub(y,z),D=trim(d),A={n:ab(D.n),e:D.e};let rel='';if(z.n){const[a,b]=val(A),[c,e]=val(z),v=[a*e*100n,ab(b*c)];rel=v[0]?(()=>{const r=sig(v,Math.min(3,99)),t=trim(r);return ex(r)<-5||ex(r)>8?sci(r)+'%':pl(t.n,t.e)+'%'})():'0%'}share=`近似値 ${ps(y)}、真の値 ${ps(z)}\n誤差 ${ps(d)}`;
+    return big(ps(d),'誤差','近似値 − 真の値 です。プラスなら近似値のほうが大きく、マイナスなら小さいことを表します。')+`<div class="stats">${stat(ps(A),'誤差の絶対値','プラス・マイナスを取った、ずれの大きさです。')}${rel?stat('約'+rel,'真の値に対する割合','ずれの大きさが、真の値の何%にあたるかです（相対誤差）。小さいほど、正確な近似値です。'):''}</div>`+steps([['誤差は「近似値 − 真の値」です。ひく順番に気をつけます。',`${ps(y)} − ${z.n<0n?`(${ps(z)})`:ps(z)} ＝ ${ps(d)}`],[!D.n?'ちがいがないので、ぴったり同じ値です。':D.n>0n?'プラスなので、近似値のほうが真の値より大きいです。':'マイナスなので、近似値のほうが真の値より小さいです。','']])}
+  if(!$('y').value.trim())return'<p class="note">近似値を入れると、ここに真の値の範囲が出ます。</p>';const pv=$('p').value,u=pv==='a'?y.e:+pv;if(pv==='a'&&y.z)msg=`${pt(y)} は、いちばん下の${PN(0)}まで求めた数と考えています。「百の位まで」などの場合は「どこまでの数？」で選んでください。`;const[p,q]=val(y),un=val({n:1n,e:u});if(p*un[1]%(q*un[0])!==0n)ERR(`${pt(y)} は、${PN(u)}までの数ではありません。「どこまでの数？」を見なおしてください。`);const e=u-1,h={n:5n,e},Y={n:rnd([p,q],e),e},lo={n:Y.n-5n,e},hi={n:Y.n+5n,e},f=a=>pl(a.n,Math.min(a.e,0)===a.e?a.e:a.e),C=pl(rnd([p,q],u),u),neg0=p<0n,sl=neg0?'＜':'≦',sr=neg0?'≦':'＜';share=`近似値 ${C}（${PN(u)}まで）\n真の値の範囲 ${f(lo)} ${sl} a ${sr} ${f(hi)}\n誤差の絶対値 ${f(h)} 以下`;
+  const X=[60,180,300],svg=`<div class="box"><svg viewBox="0 0 360 104" role="img" aria-label="数直線"><path d="M16 52H344" stroke="#475569" stroke-width="1.6"/><path d="M60 52H300" stroke="#f59e0b" stroke-width="7" stroke-opacity=".7"/>${[0,1,2,3,4,5,6,7,8,9,10].map(i=>`<path d="M${60+24*i} ${i%5?47:43}V${i%5?57:61}" stroke="#475569"/>`).join('')}<circle cx="60" cy="52" r="5.5" fill="${neg0?'#fff':'#dc2626'}" stroke="#dc2626" stroke-width="2"/><circle cx="300" cy="52" r="5.5" fill="${neg0?'#dc2626':'#fff'}" stroke="#dc2626" stroke-width="2"/><text x="60" y="80" text-anchor="middle" class="r">${f(lo)}</text><text x="180" y="80" text-anchor="middle" class="b">${C}</text><text x="300" y="80" text-anchor="middle" class="r">${f(hi)}</text><text x="${neg0?300:60}" y="30" text-anchor="middle">ふくむ</text><text x="${neg0?60:300}" y="30" text-anchor="middle">ふくまない</text><text x="180" y="98" text-anchor="middle">近似値</text></svg></div>`;
+  return big(`${f(lo)} ${sl} a ${sr} ${f(hi)}`,'真の値 a の範囲','四捨五入するとこの近似値になる数の、範囲です。')+svg+`<div class="stats">${stat(f(h)+' 以下','誤差の絶対値','近似値と真の値のずれは、どんなに大きくてもこの大きさまでです。')}${stat(PN(u),'信頼できる位','四捨五入して、この位まで求めた数と考えています。')}${y.n?stat(ab(rnd([p,q],u)).toString().length+'けた','有効数字','この近似値の、信頼できる数字の数です。'):''}</div>`+steps([[`${C} は、${PN(u)}までの近似値です。だから、すぐ下の「${PN(u-1)}」を四捨五入しています。`,''],[`四捨五入でずれるのは、${PN(u)}の1の半分までです。`,`${pl(1n,u)} ÷ 2 ＝ ${f(h)}`],['近似値から半分をひいた数と、足した数が、範囲のはしになります。',`${C} − ${f(h)} ＝ ${f(lo)}<br>${C} ＋ ${f(h)} ＝ ${f(hi)}`],[neg0?`マイナスの数は、絶対値で四捨五入すると考えています。${f(hi)} は ${C} になるので入り、${f(lo)} は入りません。`:`${f(lo)} は四捨五入すると ${C} になるので入り、${f(hi)} は切り上がって次の数になるので入りません。`,'']])}
+function go3(){const t0=$('e').value;if(!t0.trim())return'<p class="note">式を入れると、ここに答えが出ます。</p>';const t=pre(t0).replace(/\//g,'÷').replace(/=.*$/,'').replace(/[()]/g,''),N=[],O=[];if(/[()（）]/.test(t0))ERR('かっこのある式には対応していません。かっこを外した形で、2回に分けて計算してください。');let s=t;const L=/^-?(?:\d+\.?\d*|\.\d+)(?:\*10\^-?\d+)?/;for(;;){const m=s.match(L);if(!m)ERR('式が読めません。12.3×4.56 や 1.52+0.3 のように入れてください。');N.push(lit(m[0],m[0]));s=s.slice(m[0].length);if(!s)break;if(!/^[-+×÷]/.test(s))ERR('式が読めません。12.3×4.56 や 1.52+0.3 のように入れてください。');O.push(s[0]);s=s.slice(1);if(N.length>5)ERR('計算できるのは、数6つまでです。')}if(!O.length)ERR('「×」や「＋」で、2つ以上の数をつないでください。');const mul=O.every(o=>/[×÷]/.test(o)),add=O.every(o=>/[-+]/.test(o));if(!mul&&!add)ERR('かけ算・わり算と、足し算・ひき算がまざった式には対応していません。けたの決め方がちがうので、分けて計算してください。');
+  const amb=N.filter(a=>a.z);if(amb.length)msg=`${amb.map(pt).join('、')} のうしろの0も、測った数字と考えました。ちがうときは 3.0×10^2 のような形で入れてください。`;const eq=N.map((a,i)=>(i?` ${{'-':'−','+':'＋'}[O[i-1]]||O[i-1]} `:'')+(a.n<0n&&i?`(${pt(a)})`:pt(a))).join('');let v=val(N[0]);O.forEach((o,i)=>{const[c,d]=val(N[i+1]);if(o==='÷'&&!c)ERR('0でわることはできません。');v=o==='×'?[v[0]*c,v[1]*d]:o==='÷'?[v[0]*d,v[1]*c]:o==='+'?[v[0]*d+c*v[1],v[1]*d]:[v[0]*d-c*v[1],v[1]*d];if(v[1]<0n)v=[-v[0],-v[1]]});
+  const g=(a,b)=>{a=ab(a);while(b)[a,b]=[b,a%b];return a},G=g(v[0],v[1])||1n;v=[v[0]/G,v[1]/G];let q=v[1],c2=0,c5=0;while(q%2n===0n){q/=2n;c2++}while(q%5n===0n){q/=5n;c5++}const fin=q===1n&&Math.max(c2,c5)<=14,o=v[0]?ord(v):0,far=o>12||o<-6,trn=e=>{const s=v[0]<0n,p=ab(v[0]);const r=e>0?p/(v[1]*T(e)):p*T(-e)/v[1];return s?-r:r},cu=()=>{let e=-Math.max(c2,c5),n=v[0]*T(-e)/v[1];while(n&&n%10n===0n){n/=10n;e++}return{n,e}},ok=q===1n&&ab(cu().n).toString().length<=14,raw=!v[0]?'0':ok&&far?sci(cu()):ok&&fin?pl(v[0]*T(Math.max(c2,c5))/v[1],-Math.max(c2,c5)):(far?sci({n:trn(o-7),e:o-7}):pl(trn(o-7),o-7))+'…';
+  if(mul){const z=N.filter(a=>!a.n);if(z.length)ERR('0 には有効数字のけたがないので、計算のけたを決められません。0でない数を入れてください。');const k=Math.min(...N.map(a=>a.s)),r=sig(v,k),n=ex(r),P=r.e<=0&&n>-4?pl(r.n,r.e):'';share=`${tx(eq)}\n計算したままの答え: ${tx(raw)}\n有効数字${k}けた: ${P||scit(r)}${P&&n?`（${scit(r)}）`:''}`;return big((P||sci(r,1))+(P&&n?`<br><small>＝ ${sci(r)}</small>`:''),'答え','測った数の中で、有効数字のけたがいちばん少ない数に合わせた答えです。')+`<div class="stats">${stat(raw,'計算したままの答え','四捨五入する前の答えです。測った数より細かい所は、信頼できません。')}${stat(k+'けた','答えの有効数字','かけ算とわり算では、いちばん少ないけた数に合わせます。')}</div>`+`<div class="gtbl-w"><table class="gtbl"><tr><th>数</th><th>有効数字</th></tr>${N.map(a=>`<tr><td>${pt(a)}</td><td class="${a.s===k?'hot':''}">${a.s}けた</td></tr>`).join('')}</table></div>`+steps([['まず、四捨五入しないで計算します。',`${eq} ＝ ${raw}`],['かけ算とわり算は、有効数字のけたがいちばん少ない数に合わせます。',`${N.map(a=>a.s+'けた').join('、')} のうち、いちばん少ないのは ${k}けたです。`],[`上から${k+1}けた目を四捨五入して、${k}けたにします。`,`${raw} → ${P||sci(r)}`]])}
+  const E=Math.max(...N.map(a=>a.e)),r={n:rnd(v,E),e:E},P=E<=0?pl(r.n,E):'',S=r.n?{...r,s:ab(r.n).toString().length}:null,ans=P||(S?sci(S):'0');if(N.some(a=>a.x!==null)&&N.some(a=>a.e!==N[0].e))msg=msg||'×10ⁿ のちがう数は、ふつうの数に直してから、位をそろえて計算しています。';share=`${tx(eq)}\n計算したままの答え: ${tx(raw)}\n${PN(E)}まで: ${P||(S?scit(S):'0')}`;
+  const lo=Math.min(0,...N.map(a=>a.e)),wd=N.map(a=>pl(a.n,a.e,false)),ip=s=>s.split('.')[0].length,W=Math.max(...wd.map(ip))+2,Z=Math.max(...N.map(a=>-Math.min(a.e,0))),big1=W+Z>22,row=(s,e,op)=>{const L=' '.repeat(W-ip(s)),pad=s.includes('.')?'':'';let o='',pos=ip(s)-1;for(const ch of s){if(ch==='.'){o+='.';continue}const pl0=pos;pos--;o+=/\d/.test(ch)?pl0===e?`<i>${ch}</i>`:pl0<E?`<u>${ch}</u>`:ch:ch}return op+L.slice(op.length?1:0)+o},col=big1||far?'':`<h2 class="sub">${tip('位をそろえた図','赤い数字は、それぞれの数のいちばん下のけた（少しあやしい数字）です。うすい灰色の所は、ほかの数がわからない位なので、信頼できません。')}</h2><div class="col">${wd.map((s,i)=>row(s,N[i].e,i?{'-':'−','+':'＋'}[O[i-1]]==='−'?'-':'+':'')).join('\n')}<hr>${row(fin?pl(v[0]*T(-lo)/v[1],lo,false):'',E,'')}</div>`;
+  return big(ans+(P&&S&&ex(S)&&S.s>1?`<br><small>＝ ${sci(S)}</small>`:''),'答え','いちばん下の位が、いちばん上にある数に合わせた答えです。')+`<div class="stats">${stat(raw,'計算したままの答え','四捨五入する前の答えです。')}${stat(PN(E)+'まで','答えの位','足し算とひき算では、けた数ではなく「どの位までわかっているか」で決めます。')}${S?stat(S.s+'けた','答えの有効数字','ひき算では、答えの有効数字のけたがへることがあります。'):''}</div>`+col+steps([['まず、四捨五入しないで計算します。',`${eq} ＝ ${raw}`],['それぞれ、どの位まで測ってあるかを見ます。',N.map(a=>`${pt(a)} は ${PN(a.e)}まで`).join('<br>')],[`いちばん上の位までしかわからない数に合わせて、${PN(E)}までにします。`,`${raw} → ${ans}`]])}
+function tx(h){const d=document.createElement('div');d.innerHTML=h;d.querySelectorAll('sup').forEach(e=>e.replaceWith(usup(e.textContent.replace('−','-'))));d.querySelectorAll('.f').forEach(e=>e.replaceWith('1/'+e.lastChild.textContent));return d.textContent}
+const EX={1:[['1億4960万km（2けた）',{x:'149600000',k:2}],['0.005204（3けた）',{x:'0.005204',k:3}],['9.96（2けた）',{x:'9.96',k:2}],['6.02×10^23',{x:'6.02×10^23',k:0}],['3.5×10^-4',{x:'3.5×10^-4',k:0}]],2:[['3.40 の範囲',{t:'r',y:'3.40',p:'a'}],['1500（百の位まで）',{t:'r',y:'1500',p:2}],['2.7×10^4',{t:'r',y:'2.7×10^4',p:'a'}],['円周率 3.14 の誤差',{t:'e',y:'3.14',z:'3.14159265'}]],3:[['12.3×4.56',{e:'12.3×4.56'}],['1.52+0.3',{e:'1.52+0.3'}],['25.0÷3.2',{e:'25.0÷3.2'}],['10.24−9.8',{e:'10.24-9.8'}],['3.0×10^8×500.0',{e:'3.0×10^8×500.0'}]]};
+const mode=()=>+document.querySelector('input[name=mode]:checked').value;
+function calc(){const m=mode();for(let i=1;i<4;i++)$('b'+i).hidden=m!==i;const e=$('t').value==='e';$('f-z').hidden=!e;$('f-p').hidden=e;if($('exs').dataset.k!==String(m)){$('exs').dataset.k=m;$('exs').innerHTML='<span class="lbl" style="margin:0">'+tip('例','押すと、見本の数が入ります。')+'</span>'+EX[m].map((e,i)=>`<button type="button" data-e="${i}">${e[0].replace(/\^(-?\d+)/,(q,a)=>usup(a))}</button>`).join('')}share='';msg='';let h='';try{h=[go1,go2,go3][m-1]()}catch(x){if(!x||!x.m)throw x;msg=x.m;share=''}$('out').innerHTML=h;$('msg').textContent=msg}
+const put=(id,v)=>{const el=$(id);el.value=v;el.dispatchEvent(new Event(el.tagName==='SELECT'?'change':'input',{bubbles:true}))};
+let foc=null;document.querySelectorAll('.opts input[type=text]').forEach(e=>e.addEventListener('focus',()=>foc=e));
+$('pad').addEventListener('mousedown',e=>e.preventDefault());
+$('pad').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const el=foc&&foc.offsetParent?foc:[...document.querySelectorAll('.opts input[type=text]')].find(x=>x.offsetParent);let a=el.selectionStart??el.value.length,z=el.selectionEnd??a;if(document.activeElement!==el)a=z=el.value.length;if(b.dataset.t)el.setRangeText(b.dataset.t,a,z,'end');else if(a!==z)el.setRangeText('',a,z,'end');else if(a)el.setRangeText('',a-1,a,'end');el.dispatchEvent(new Event('input',{bubbles:true}))});
+$('exs').addEventListener('click',e=>{const b=e.target.closest('button[data-e]');if(b){const x=EX[mode()][b.dataset.e][1];for(const k in x)put(k,x[k])}});
+['input','change'].forEach(t=>document.querySelector('main').addEventListener(t,e=>{if(e.target.closest('.opts,.seg2')&&(t==='input'||/^(radio|select-one)$/.test(e.target.type)))calc()}));
+window.btShare=()=>share;
+calc();window.addEventListener('load',calc);
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
