@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>数列の計算｜一般項・和・Σ・階差数列・漸化式を途中の式つきで（数B・高校数学） | べんりツール箱</title>
+<meta name="description" content="数列のはじめの数項を入れるだけで、等差・等比・階差数列を見分けて一般項と和を出す無料ツール。Σの計算（公式・部分分数・等差×等比）、漸化式、和Snから一般項も、途中の式を1行ずつ表示。高校数学B「数列」の宿題や答え合わせに。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lv{display:block;font-size:.82rem;margin:0 0 4px;padding-top:6px}
+.lv b{display:inline-block;background:#dbeafe;color:#1d4ed8;border-radius:6px;padding:1px 8px;margin-right:4px;font-size:.78rem}
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.opts>div{min-width:0}
+.seg2{display:flex;gap:6px;margin:0 0 12px}
+.seg2 label{flex:1;position:relative;display:flex;flex-direction:column;justify-content:center;text-align:center;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 3px;font-size:.88rem;font-weight:700;color:var(--sub);cursor:pointer;line-height:1.4}
+.seg2 small{font-weight:400;font-size:.68rem}
+.seg2 input{position:absolute;left:0;opacity:0;width:1px;height:1px}
+.seg2 label:has(input:checked){background:var(--accent);border-color:var(--accent);color:#fff}
+.seg2 label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts input[type=text]{width:100%;font-size:1.15rem;letter-spacing:.03em}
+.opts select{width:100%}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.85rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.75rem;font-weight:800;color:#1d4ed8;line-height:1.5;overflow-x:auto}
+.res .sub{margin:4px 0 0;font-size:.92rem;line-height:1.7}
+.stats{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+.stat .n{font-size:1.15rem;overflow-wrap:anywhere}
+.stat .n small{display:block;font-size:.8rem;font-weight:600;color:var(--sub)}
+#msg{font-weight:700;line-height:1.6;margin:4px 0 10px;color:#b45309}
+#msg:empty{display:none}
+.f{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.25;margin:0 2px;text-align:center}
+.f>i{align-self:stretch;font-style:normal;padding:0 4px}.f>i:first-child{border-bottom:1.8px solid currentColor}.f>i:last-child:has(.rt){padding-top:3px}
+.res .big .f{font-size:1.4rem}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;gap:8px}
+.steps li{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;counter-increment:s}
+.steps p{margin:0 0 4px;font-size:.88rem;color:var(--sub);line-height:1.6}
+.steps p::before{content:counter(s);display:inline-block;width:1.6em;height:1.6em;line-height:1.6em;border-radius:50%;background:#dbeafe;color:#1d4ed8;font-weight:800;text-align:center;font-size:.78rem;margin-right:7px}
+.ex{font-size:1.08rem;font-weight:600;line-height:2;overflow-x:auto}
+.warn2{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:10px 14px;margin:12px 0;font-size:.9rem;line-height:1.7}
+.ex .f,.read .f{margin:5px 2px}
+.quick button:not(.i){padding:6px 12px;font-size:.85rem;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.opts{gap:12px}
+.v{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:1.06em}
+.res .big{overflow-wrap:anywhere;font-size:1.6rem}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px}
+.box svg{display:block;width:100%;max-width:440px;margin:0 auto}.box text{font-size:10.5px;fill:#64748b}
+.cap{font-size:.92rem;color:var(--sub);margin:6px 4px 2px;line-height:1.9}
+.gtbl td,.gtbl th{text-align:center!important;padding:8px 6px}.gtbl .f{font-size:.86rem}
+.sepl{border-top:1px dashed var(--line);padding-top:10px}
+.sg{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;margin:0 5px 0 1px}.sg i{font-style:normal;font-size:.68rem;white-space:nowrap}.sg b{font-size:1.45rem;font-weight:500;line-height:1}
+.ex{white-space:nowrap}.ex sup,.big sup,.n sup,.ex sub,.big sub,.n sub{line-height:0;font-size:.68em}.pa{font-size:1.5em;font-weight:300;vertical-align:-.12em}
+.stats .stat:first-child{grid-column:1/-1}.gtbl-w{overflow-x:auto}.gtbl td{white-space:nowrap}.read{font-size:.92rem;color:var(--sub);margin:0;overflow-x:auto;white-space:nowrap;line-height:2}.read:empty{display:none}
+.rec{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:1.1rem}.rec input[type=text]{width:5.2em}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>数列とΣの計算</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead"><span class="lv"><b>高校・数B</b>で習います</span>数列の一般項と和、Σの計算、漸化式を、途中の式を1行ずつ出しながら解きます。</p>
+
+<div class="lbl">すること <button type="button" class="i" data-tip="「見分ける」は、並んだ数から決まりを見つけて一般項を出します。「等差・等比」は、初項や公差がわかっているとき。「Σ」は記号の計算。「漸化式」は、となりの項との関係の式や、和 S(n) の式から一般項を出します。" aria-label="説明">i</button></div>
+<div class="seg2" role="radiogroup" aria-label="えらぶ"><label><input type="radio" name="mode" id="m1" value="1" checked>見分ける<small>数の並び</small></label><label><input type="radio" name="mode" id="m2" value="2">等差・等比<small>項と和</small></label><label><input type="radio" name="mode" id="m3" value="3">Σ<small>シグマ</small></label><label><input type="radio" name="mode" id="m4" value="4">漸化式<small>S(n)も</small></label></div>
+<p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
+<div class="opts" id="b1"><div id="f-ls"><div class="lbl"><label for="ls">はじめの項（3つ以上）</label> <button type="button" class="i" data-tip="前から順番に「,」で区切って入れます。分数は 1/2 のように書きます。4つ以上入れると、階差数列も調べられます。" aria-label="説明">i</button></div><input type="text" id="ls" autocomplete="off" placeholder="例: 1, 2, 5, 10, 17"></div></div>
+<div class="opts" id="b2" hidden><div><div class="lbl">数列の種類 <button type="button" class="i" data-tip="同じ数を足していくのが等差数列（2, 5, 8…）、同じ数をかけていくのが等比数列（2, 6, 18…）です。" aria-label="説明">i</button></div><div class="seg2" role="radiogroup" aria-label="えらぶ"><label><input type="radio" name="ty" id="t1" value="1" checked>等差数列<small>同じ数を足す</small></label><label><input type="radio" name="ty" id="t2" value="2">等比数列<small>同じ数をかける</small></label></div></div>
+<div><div class="lbl"><label for="kn">わかっていること</label> <button type="button" class="i" data-tip="「第3項が7、第8項が22」のように2つの項だけがわかっているときは、下のほうを選んでください。" aria-label="説明">i</button></div><select id="kn"><option value="1">初項と、公差・公比</option><option value="2">2つの項</option></select></div>
+<div class="two" id="k1"><div id="f-a"><div class="lbl"><label for="a">初項 a</label> <button type="button" class="i" data-tip="いちばんはじめの数です。" aria-label="説明">i</button></div><input type="text" id="a" autocomplete="off" placeholder="例: 2"></div><div><div class="lbl"><label for="d" id="dl">公差 d</label> <button type="button" class="i" data-tip="等差数列なら「毎回足す数」（公差）、等比数列なら「毎回かける数」（公比）です。マイナスや分数もOKです。" aria-label="説明">i</button></div><input type="text" id="d" autocomplete="off" placeholder="例: 3"></div></div>
+<div id="k2" style="display:grid;gap:12px"><div class="two"><div id="f-p"><div class="lbl"><label for="p">項の番号</label> <button type="button" class="i" data-tip="1つ目にわかっている項の番号です。第3項なら 3。" aria-label="説明">i</button></div><input type="text" id="p" autocomplete="off" placeholder="例: 3"></div><div id="f-pv"><div class="lbl"><label for="pv">その値</label> <button type="button" class="i" data-tip="その項の数です。" aria-label="説明">i</button></div><input type="text" id="pv" autocomplete="off" placeholder="例: 7"></div></div><div class="two"><div id="f-q"><div class="lbl"><label for="q">もう1つの番号</label> <button type="button" class="i" data-tip="2つ目にわかっている項の番号です。" aria-label="説明">i</button></div><input type="text" id="q" autocomplete="off" placeholder="例: 8"></div><div id="f-qv"><div class="lbl"><label for="qv">その値</label> <button type="button" class="i" data-tip="その項の数です。" aria-label="説明">i</button></div><input type="text" id="qv" autocomplete="off" placeholder="例: 22"></div></div></div>
+<div class="sepl"><div id="f-x"><div class="lbl"><label for="x">この数は第何項？</label> <button type="button" class="i" data-tip="この数が数列に出てくるか、出てくるなら何番目かを調べます。いらなければ空欄のままにしてください。" aria-label="説明">i</button></div><input type="text" id="x" autocomplete="off" placeholder="なければ空欄"></div></div></div>
+<div class="opts" id="b3" hidden><div id="f-e"><div class="lbl"><label for="e">Σ の右の式（k の式）</label> <button type="button" class="i" data-tip="k^2 は k の2乗、3*2^(k-1) は 3×2のk−1乗です。k(k+1)、1/(k(k+1))、(2k-1)*3^k のような形もOKです。下の「読みとった式」が問題と同じか、たしかめてください。" aria-label="説明">i</button></div><input type="text" id="e" autocomplete="off" placeholder="例: k^2+3k"></div><p class="read" id="read"></p>
+<div class="two"><div id="f-lo"><div class="lbl"><label for="lo">はじめの k</label> <button type="button" class="i" data-tip="Σの下に書いてある数です（k=1 なら 1）。空欄は0として計算します。" aria-label="説明">i</button></div><input type="text" id="lo" autocomplete="off" placeholder="例: 1" inputmode="numeric"></div><div id="f-hi"><div class="lbl"><label for="hi">おわりの k</label> <button type="button" class="i" data-tip="Σの上に書いてある文字か数です。n のほか、10 や n-1、2n もOKです。" aria-label="説明">i</button></div><input type="text" id="hi" autocomplete="off" placeholder="例: n"></div></div></div>
+<div class="opts" id="b4" hidden><div><div class="lbl"><label for="rc">式の形</label> <button type="button" class="i" data-tip="問題の式に合う形を選んでください。3つ目は、階差数列を使う形です。S(n) は、第n項までの和の式です。" aria-label="説明">i</button></div><select id="rc"><option value="1">a(n+1) ＝ p × a(n) ＋ q</option><option value="2">a(n+1) ＝ a(n) ＋（n の式）</option><option value="3">和 S(n) の式 → 一般項</option></select></div>
+<div id="f-a1"><div class="lbl"><label for="a1">初項 a₁</label> <button type="button" class="i" data-tip="いちばんはじめの数です。" aria-label="説明">i</button></div><input type="text" id="a1" autocomplete="off" placeholder="例: 1"></div>
+<div class="two" id="pq"><div id="f-pp"><div class="lbl"><label for="pp">かける数 p</label> <button type="button" class="i" data-tip="a(n+1)＝3a(n)＋2 なら 3 です。a(n+1)＝a(n)＋2 のように数がないときは 1 を入れます。" aria-label="説明">i</button></div><input type="text" id="pp" autocomplete="off" placeholder="例: 3"></div><div id="f-qq"><div class="lbl"><label for="qq">足す数 q</label> <button type="button" class="i" data-tip="a(n+1)＝3a(n)＋2 なら 2、a(n+1)＝3a(n)−4 なら −4 です。" aria-label="説明">i</button></div><input type="text" id="qq" autocomplete="off" placeholder="例: 2"></div></div>
+<div id="f-fn"><div class="lbl"><label for="fn">n の式</label> <button type="button" class="i" data-tip="n^2、2n+1、3*2^(n-1) のように、n を使って入れます。" aria-label="説明">i</button></div><input type="text" id="fn" autocomplete="off" placeholder="例: 2n+1"></div><p class="read" id="read2"></p></div>
+<div class="opts" id="b5"><div><div class="lbl"><label for="n">第何項まで？（n）</label> <button type="button" class="i" data-tip="この番号の項の値と、そこまでの和を計算します。いらなければ空欄のままにしてください。1000まで。" aria-label="説明">i</button></div><input type="text" inputmode="numeric" id="n" autocomplete="off" placeholder="なければ空欄（例: 10）"></div></div>
+<div class="quick" id="exs"></div>
+<p id="msg" aria-live="polite"></p>
+<div class="res"><div class="lb"><span id="rl">一般項</span> <button type="button" class="i" data-tip="第n項を、n の式で表したものです。n に 1, 2, 3… を入れると、数列の数が順番に出ます。Σのときは、和の答えです。" aria-label="説明">i</button></div><div class="big" id="r">—</div><div class="sub" id="rs"></div></div>
+<div class="stats" id="ot"></div>
+<h2 class="sub">途中の式 <button type="button" class="i" data-tip="答えが出るまでの順番です。自分のノートとくらべて、ちがう所をさがしてください。" aria-label="説明">i</button></h2>
+<ol class="steps" id="st"></ol>
+<div id="tbb" hidden><h2 class="sub">はじめの8項 <button type="button" class="i" data-tip="答えの式に n＝1〜8 を入れた値と、そこまでの和です。問題の数列と合っているか、たしかめに使えます。" aria-label="説明">i</button></h2><div class="box gtbl-w"><table class="gtbl" id="tb"></table></div><h2 class="sub">グラフ <button type="button" class="i" data-tip="横が項の番号、たてが項の値です。等差数列は、点がまっすぐに並びます。" aria-label="説明">i</button></h2><div class="box" id="fig"></div></div>
+
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>使い方</h2>
+<p>「1, 2, 5, 10, 17, … の一般項を求めよ」なら、「見分ける」に数を入れるだけです。等差・等比・階差数列のどれかを調べて、一般項と和、その途中の式を出します。初項や公差がわかっているときは「等差・等比」、Σの記号の計算は「Σ」、となりの項との関係が式で書いてあるときは「漸化式」を選んでください。</p>
+<h2>等差数列と等比数列</h2>
+<p>毎回同じ数を足すのが<mark class="t">等差数列</mark>、毎回同じ数をかけるのが<mark class="t">等比数列</mark>です。毎月500円ずつ増やす貯金は等差、毎年2倍になる数は等比のイメージです。まちがえやすいのは、かけたり足したりする回数。<mark class="k">第n項までに足す（かける）回数は、n回ではなくn−1回</mark>です。第1項は、まだ何もしていないからです。</p>
+<h2>階差数列とは</h2>
+<p>となりの項との差を並べた数列が<mark class="t">階差数列</mark>です。もとの数列に決まりが見えなくても、差をとると等差や等比になっていることがあります。初項に差をn−1こ足せば第n項になりますが、<mark class="k">この式はn≧2のときのもの</mark>なので、さいごにn＝1でも成り立つかをたしかめます。</p>
+<h2>Σの計算のコツ</h2>
+<p><mark class="t">Σ（シグマ）</mark>は「kに順番に数を入れて、ぜんぶ足す」という記号です。k、k²、k³には公式があり、たし算の所で分けて使います。分数の形は、2つの分数のひき算に分けると、とちゅうがきれいに消えます。等差×等比の形は、公比をかけて1つずらし、ひき算するのが定番です。</p>
+<h2>漸化式と、和から一般項</h2>
+<p>となりの項との関係を表した式が<mark class="t">漸化式</mark>です。<b>pa(n)＋q</b>の形は、両方をαに置きかえた式を解いて、等比数列の形に直します。和S(n)の式から一般項を出すときは、S(n)−S(n−1)を計算しますが、<mark class="k">初項だけはS(1)で別に求めて</mark>、式に合うかをくらべてください。定数がついたS(n)では、初項だけ合わないことがよくあります。</p>
+<p>なお、はじめの数項だけでは、数列の決まりは本当は1つに決まりません。このツールは、教科書や試験でよく出る決まりの中から、いちばん自然なものを探しています。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>したいことを選びます。</li><li>数列の数や、式を入れます（例: 1, 4, 7, 10）。</li><li>一般項・和と、途中の式が出ます。</li></ol>
+  <div class="tips">💡 2乗は「k^2」、2のk乗は「2^k」、2のk−1乗は「2^(k-1)」と入れてください。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+const $=id=>document.getElementById(id);
+const bad=m=>{throw{m}};
+// ---- 分数（BigInt）
+const ab=x=>x<0n?-x:x,gcd=(a,b)=>{a=ab(a);b=ab(b);while(b)[a,b]=[b,a%b];return a},Q=(n,d=1n)=>{n=BigInt(n);d=BigInt(d);if(d<0n){n=-n;d=-d}const g=gcd(n,d)||1n;return{n:n/g,d:d/g}},add=(a,b)=>Q(a.n*b.d+b.n*a.d,a.d*b.d),sub=(a,b)=>Q(a.n*b.d-b.n*a.d,a.d*b.d),mul=(a,b)=>Q(a.n*b.n,a.d*b.d),div=(a,b)=>Q(a.n*b.d,a.d*b.n),neg=a=>Q(-a.n,a.d),O=Q(0),I=Q(1),eq=(a,b)=>a.n===b.n&&a.d===b.d,lt=(a,b)=>a.n*b.d<b.n*a.d,num=a=>Number(a.n)/Number(a.d),abs=a=>Q(ab(a.n),a.d),isI=a=>a.d===1n,pw=(r,k)=>k<0?pw(div(I,r),-k):Q(r.n**BigInt(k),r.d**BigInt(k));
+// ---- 表示。H=true は画面用、false はコピー用の文字
+let H=true;const fr=(a,b)=>H?`<span class="f"><i>${a}</i><i>${b}</i></span>`:`${/[ ＋−]/.test(a)?`(${a})`:a}/${/[ ＋−(n]/.test(b)&&b!=='n'?`{${b}}`:b}`,up=s=>H?`<sup>${s}</sup>`:/^(\d|n|k)$/.test(s)?'^'+s:`^(${s.replace(/ /g,'')})`,dn=s=>H?`<sub>${s}</sub>`:s==='n'||/^\d+$/.test(s)?s:`(${s})`,v=c=>H?`<i class="v">${c}</i>`:c,A=s=>v('a')+dn(s),Sn=s=>v('S')+dn(s);
+function sh(q){const g=q.n<0n?'−':'',a=String(ab(q.n)),d=String(q.d);if(a.length>24||d.length>12){const L=a.length-d.length,z=30,t=ab(q.n)*10n**BigInt(Math.max(0,z-L))/(q.d*10n**BigInt(Math.max(0,L-z))),s=String(t),e=s.length-1-(z-L);return`約${g}${s[0]}.${s.slice(1,5)}×10${H?`<sup>${e<0?'−'+-e:e}</sup>`:'^'+e}`}return g+(d==='1'?a:fr(a,d))}
+const cf=q=>H||isI(q)?sh(q):(q.n<0n?'−':'')+`(${sh(abs(q))})`,pr=(q)=>q.n<0n||!H&&q.d!==1n?`(${sh(q)})`:sh(q),plus=q=>!q.n?'':q.n<0n?` − ${sh(neg(q))}`:` ＋ ${sh(q)}`,co=(q,s)=>eq(q,I)?s:eq(q,Q(-1))?'−'+s:cf(q)+s,join=T=>T.length?T.map((t,i)=>i?(t[0]==='−'?' − '+t.slice(1):' ＋ '+t):t).join(''):'0';
+const base=r=>isI(r)&&r.n>0n?sh(r):H&&!isI(r)?`<span class="pa">(</span>${sh(r)}<span class="pa">)</span>`:`(${sh(r)})`;
+// ---- 多項式 [c0,c1,…]
+const tr=p=>{p=p.slice();while(p.length&&!p[p.length-1].n)p.pop();return p},pa=(a,b)=>tr(Array.from({length:Math.max(a.length,b.length)},(_,i)=>add(a[i]||O,b[i]||O))),ps=(a,c)=>tr(a.map(x=>mul(x,c))),pm=(a,b)=>{if(!a.length||!b.length)return[];const r=Array(a.length+b.length-1).fill(O);a.forEach((x,i)=>b.forEach((y,j)=>r[i+j]=add(r[i+j],mul(x,y))));return tr(r)},pe=(p,x)=>p.reduceRight((s,c)=>add(mul(s,x),c),O),comp=(p,q)=>p.reduceRight((s,c)=>pa(pm(s,q),tr([c])),[]);
+const xp=(x,i)=>v(x)+(i>1?up(''+i):''),pT=(p,x)=>p.map((c,i)=>c.n?i?co(c,xp(x,i)):sh(c):'').reverse().filter(Boolean),pstr=(p,x)=>join(pT(p,x));
+// 有理数の範囲で因数に分ける → {c, F:[[式,回数]…]}
+function factor(p){p=tr(p);if(!p.length)return{c:O,F:[]};let L=1n,g=0n;p.forEach(c=>L=L*c.d/gcd(L,c.d));p.forEach(c=>g=gcd(g,c.n*L/c.d));if(p[p.length-1].n<0n)g=-g;let c=Q(g,L),q=ps(p,div(I,c));const F=[],put=f=>{const s=F.find(x=>x[0].length===f.length&&x[0].every((y,i)=>eq(y,f[i])));s?s[1]++:F.push([f,1])};const dv=n=>{n=Number(ab(n));const r=[];if(n<=1e6)for(let i=1;i*i<=n;i++)if(n%i===0){r.push(i);if(i*i!==n)r.push(n/i)}return r};
+  let go=true;while(go&&q.length>2){go=false;if(!q[0].n){put([O,I]);q=q.slice(1);go=true;continue}o:for(const b of dv(q[q.length-1].n))for(const a of dv(q[0].n))for(const s of[-1,1]){const r=Q(s*a,b);if(!pe(q,r).n){const f=[Q(-r.n),Q(r.d)];put(f);let t=[],k=O;for(let i=q.length-1;i>0;i--){k=add(mul(k,r),q[i]);t[i-1]=k}q=ps(t,div(I,Q(r.d)));go=true;break o}}}
+  if(q.length>1)put(q);else c=mul(c,q[0]);F.sort((a,b)=>a[0].length-b[0].length||num(a[0][a[0].length-1])-num(b[0][b[0].length-1])||Math.abs(num(a[0][0]))-Math.abs(num(b[0][0])));return{c,F}}
+function fstr(p,x){const{c,F}=factor(p);if(!F.length)return sh(c);if(F.length===1&&F[0][1]===1&&isI(c)||F.length===1&&!F[0][0][0].n)return pstr(p,x);const one=F.length===1&&F[0][1]===1&&eq(c,I);return(eq(c,I)?'':eq(c,Q(-1))?'−':cf(c))+F.map(([f,k])=>(f.length===2&&!f[0].n&&eq(f[1],I)?v(x):one?pstr(f,x):`(${pstr(f,x)})`)+(k>1?up(''+k):'')).join('')}
+// ---- 「多項式×rⁿ」の和 [{r,p}…]（r=1 はふつうの多項式）
+const ek=(...E)=>{const R=[];E.flat().forEach(({r,p})=>{const s=R.find(t=>eq(t.r,r));s?s.p=pa(s.p,p):R.push({r,p:tr(p)})});return R.filter(t=>t.p.length)},eP=p=>ek([{r:I,p}]),es=(E,c)=>ek(E.map(t=>({r:t.r,p:ps(t.p,c)}))),em=(a,b)=>ek(a.flatMap(s=>b.map(t=>({r:mul(s.r,t.r),p:pm(s.p,t.p)})))),ee=(E,n)=>E.reduce((s,t)=>add(s,mul(pe(t.p,Q(n)),eq(t.r,I)?I:pw(t.r,Number(n)))),O);
+const poly=E=>(E.find(t=>eq(t.r,I))||{p:[]}).p,geo=E=>E.filter(t=>!eq(t.r,I)),isP=E=>!geo(E).length,cst=E=>isP(E)&&poly(E).length<2?poly(E)[0]||O:null;
+const shift=(E,a,b)=>ek(E.map(t=>({r:pw(t.r,a),p:ps(comp(t.p,[Q(b),Q(a)]),pw(t.r,b))}))); // n → an+b
+function gt(t,x,pre){const e=s=>v(x)+(s?s>0?`−${s}`:`＋${-s}`:'');if(t.p.length>1){const{c}=factor(t.p),q=ps(t.p,div(I,c)),m=q.length===2&&!q[0].n,z=!isI(c)&&isI(mul(c,t.r))?1:0;return co(z?mul(c,t.r):c,m&&eq(q[1],I)?v(x):`(${pstr(q,x)})`)+'･'+base(t.r)+up(e(z))}
+  const c=t.p[0],at=s=>mul(c,pw(t.r,s)),u=[0,1,-1,2].find(s=>eq(abs(at(s)),I));if(u!==undefined)return(at(u).n<0n?'−':'')+base(t.r)+up(e(u));const s=isI(at(1))&&(pre||!isI(t.r)||!isI(c))?1:0;return cf(at(s))+'･'+base(t.r)+up(e(s))}
+function estr(E,x,pre){const g=geo(E).map(t=>gt(t,x,pre)),p=poly(E),a=pT(p,x);return join(g.length&&g[0][0]==='−'&&a.length&&a[0][0]!=='−'?[...a,...g]:[...g,...a])}
+const esum=(E,x)=>isP(E)?fstr(poly(E),x):estr(E,x);
+// F(n)−F(n−1)=f(n)、F(0)=0 となる F（＝第1項から第n項までの和）
+function sumE(E){return ek(E.flatMap(({r,p})=>{let R=p.slice(),q=[],one=eq(r,I),i=p.length-1;const m1=[Q(-1),I],pk=k=>{let s=[I];while(k--)s=pm(s,m1);return s},mono=k=>[...Array(k).fill(O),I];for(;i>=0;i--){const c=R[i]||O;if(!c.n)continue;const j=one?i+1:i,z=one?div(c,Q(j)):div(c,sub(I,div(I,r)));q=pa(q,ps(mono(j),z));R=pa(R,ps(pa(mono(j),ps(pk(j),one?Q(-1):neg(div(I,r)))),neg(z)))}return one?[{r,p:q}]:[{r,p:q},{r:I,p:tr([neg(pe(q,O))])}]}))}
+// ---- 数と式の読み取り
+const nf=s=>s.replace(/[⁰¹²³⁴-⁹]+/g,m=>'^'+[...m].map(c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c)).join('')).replace(/ⁿ⁻¹/g,'^(n-1)').replace(/ⁿ⁺¹/g,'^(n+1)').replace(/ⁿ/g,'^n').replace(/ᵏ/g,'^k').normalize('NFKC').toLowerCase().replace(/[−–—ー‐]/g,'-').replace(/[×･・]/g,'*').replace(/÷/g,'/').replace(/[{\[]/g,'(').replace(/[}\]]/g,')').replace(/\s/g,'');
+function rat(s,nm){const t=nf(s);if(!t)return O;const m=t.match(/^([+-]?)\(?(\d*\.?\d*)(?:\/(\d+))?\)?$/);if(!m||!/\d/.test(m[2])||t.length>16)bad(`「${nm}」は、−3・1/2・1.5 のような数で入れてください。`);const[a,b='']=m[2].split('.');if(m[3]&&!+m[3])bad('分母が0の分数はありません。');const q=Q(BigInt((a||'0')+b),10n**BigInt(b.length)*BigInt(m[3]||1));return m[1]==='-'?neg(q):q}
+function int(s,nm,lo,hi){const t=nf(s);if(!/^-?\d{1,6}$/.test(t)||+t<lo||+t>hi)bad(`「${nm}」は、${lo}〜${hi}の整数で入れてください。`);return+t}
+function list(s){const T=s.normalize('NFKC').replace(/[−–—ー‐]/g,'-').replace(/…|\.{2,}|・{2,}/g,' ').split(/[,、\s]+/).filter(Boolean);if(T.length<3)bad('はじめの項を3つ以上、「1, 4, 7, 10」のように「,」で区切って入れてください。');if(T.length>15)bad('項は15こまでにしてください。');return T.map(t=>rat(t,'はじめの項'))}
+// 式 → EP。c/多項式 のときは {c,den}
+function parse(s,x,nm,mx=50){const t=nf(s).replace(/\*\*/g,'^');if(!t)bad(`「${nm}」を入れてください。`);if(t.length>mx)bad('式が長すぎます。');let i=0;const ng=()=>bad(i<t.length?`「${nm}」の「${t.slice(i,i+8).replace(/</g,'＜').replace(/&/g,'＆')}」の所が読みとれませんでした。文字は ${x} を使い、2${x}+1、${x}^2、3*2^${x}、2^(${x}-1) のように入れてください。`:`「${nm}」が途中で終わっています。かっこの閉じわすれがないか、たしかめてください。`),E=a=>a.den?bad('分母に文字がある式は、「1/(k(k+1))」のような1つの分数だけ計算できます。'):a;
+  const ex=()=>{let a;if(t[i]==='-'){i++;a=te();a=a.den?{c:neg(a.c),den:a.den}:es(a,Q(-1))}else{if(t[i]==='+')i++;a=te()}while(t[i]==='+'||t[i]==='-'){const g=t[i++]==='-'?Q(-1):I,b=te();a=ek(E(a),es(E(b),g))}return a},
+  te=()=>{let a=po();for(;;){if(t[i]==='*'){i++;const b=po();a=em(E(a),E(b))}else if(t[i]==='/'){i++;const b=E(po()),c=cst(b);if(c){if(!c.n)bad('0でわることはできません。');a=a.den?bad('分数の中の分数は計算できません。'):es(a,div(I,c))}else{const k=a.den?null:cst(a);if(!k||!isP(b))bad('分母に文字がある式は、「1/(k(k+1))」のように、分子が数、分母が k の式のときだけ計算できます。');a={c:k,den:poly(b)}}}else if(i<t.length&&(t[i]==='('||t[i]===x||/\d/.test(t[i]))){const b=E(po());if(a.den){if(!isP(b))ng();a={c:a.c,den:pm(a.den,poly(b))}}else a=em(a,b)}else return a}},
+  po=()=>{let a=at();if(t[i]==='^'){i++;let g=I;if(t[i]==='-'){i++;g=Q(-1)}const e=es(E(t[i]==='('||t[i]===x||/\d/.test(t[i]||'')?at():ng()),g),k=cst(e);if(k){if(!isI(k)||num(k)<0&&cst(E(a))===null||Math.abs(num(k))>12)bad('指数（右上の数）は、12までの整数にしてください。');const c=cst(E(a));if(c)return!c.n&&num(k)<0?bad('0でわることはできません。'):eP([pw(c,num(k))]);let r=eP([I]);for(let j=0;j<num(k);j++)r=em(r,a);return r}
+      const c=cst(E(a)),p=poly(e);if(!c||!c.n||!isP(e)||p.length>2||!isI(p[0]||O)||!isI(p[1])||Math.abs(num(p[1]))>4||Math.abs(num(p[0]||O))>12)bad(`「2^${x}」「3^(${x}-1)」のような形だけ計算できます（0でない数の、右上に ${x} の式）。`);return ek([{r:pw(c,num(p[1])),p:[pw(c,num(p[0]||O))]}])}return a},
+  at=()=>{if(t[i]==='('){i++;const a=ex();if(t[i]!==')')ng();i++;return a}if(t[i]===x){i++;return eP([O,I])}const m=t.slice(i).match(/^\d+(\.\d+)?/);if(!m||m[0].length>12)ng();i+=m[0].length;return eP(tr([rat(m[0],nm)]))};
+  const r=ex();if(i<t.length)ng();return r}
+const sg=(up1,lo,b)=>H?`<span class="sg"><i>${up1}</i><b>Σ</b><i>${lo}</i></span>${b}`:`Σ[${lo}〜${up1}] ${b}`,kS=(b,u=v('n'))=>sg(u,`${v('k')}=1`,b);
+const powS=[['1','n',[O,I]],['k','½n(n+1)',[O,Q(1,2),Q(1,2)]],['k²','',[O,Q(1,6),Q(1,2),Q(1,3)]],['k³','',[O,O,Q(1,4),Q(1,2),Q(1,4)]]];
+const wrap=s=>/ [＋−] /.test(s)?`(${s})`:s;
+// Σの途中の式。f は k の式、和は k=1〜(up)。S に行を足して F を返す
+function sigma(f,S,up1='n'){const F=sumE(f),p=poly(f),G=geo(f),U=up1==='n'?v('n'):up1==='n-1'?`${v('n')}−1`:up1,n1=up1==='n-1',X=(s,a=F)=>n1?shift(a,1,-1):a;
+  if(p.length>4)bad('この計算は、k の3乗までの式に対応しています。');G.forEach(t=>{if(t.p.length>2)bad('「k の式×等比数列」は、(2k-1)*3^k のように、k の1次式までに対応しています。')});
+  const parts=[];p.forEach((c,i)=>{if(c.n)parts.unshift({e:eP([...Array(i).fill(O),c]),i,c})});G.forEach(t=>parts.push({e:ek([t]),t}));
+  if(parts.length>1)S.push(['たし算・ひき算でつながった項は、Σを分けられます。k に関係ない数は、Σの前に出せます。',join(parts.map(q=>q.t?kS(estr(q.e,'k'),U):co(q.c,kS(q.i?xp('k',q.i):'1',U))))]);
+  if(p.length){const N=n1?'(n−1)':'n';S.push([`<mark class="t">Σの公式</mark>を使います。${n1?'n−1 までの和なので、公式の n を n−1 に置きかえます。':''}`,parts.filter(q=>!q.t).map(q=>`${kS(q.i?xp('k',q.i):'1',U)} ＝ ${fstr(poly(X('',eP(powS[q.i][2]))),'n')}`).join('<br>')])}
+  G.forEach(t=>{const a=mul(pe(t.p,I),t.r),r=t.r,N=n1?`${v('n')}−1`:v('n');if(t.p.length===1)S.push([`${estr(ek([t]),'k')} は、初項 ${sh(a)}、公比 ${sh(r)} の等比数列です。<mark class="t">等比数列の和</mark>の公式を使います。`,`${gsum(a,r,N)} ＝ ${estr(X('',sumE([t])),'n')}`]);
+    else{const[b,m]=t.p;S.push([`「等差×等比」の形です。この和を T とおき、T と、公比 ${sh(r)} をかけた ${co(r,'T')} をひき算します（1つずらしてひくのがコツ）。`,`${co(sub(I,r),v('T'))} ＝ ${sh(a)} ＋ ${kS(estr(ek([{r,p:[m]}]),'k'),U).replace('=1<','=2<').replace('k=1〜','k=2〜')} − ${wrap(pstr(n1?comp(t.p,[Q(-1),I]):t.p,'n'))}･${base(r)}${up(n1?v('n'):v('n')+'＋1')}`]);S.push([`かっこの中の等比数列の和を計算して、${sh(sub(I,r))} でわります。`,`${v('T')} ＝ ${estr(X('',sumE([t])),'n')}`])}});
+  return F}
+const gsum=(a,r,N)=>lt(I,r)?fr(`${eq(a,I)?'':pr(a)}(${base(r)}${up(N)} − 1)`,`${sh(r)} − 1`):fr(`${eq(a,I)?'':pr(a)}(1 − ${base(r)}${up(N)})`,`1 − ${pr(r)}`);
+// ---- 等差・等比
+function arith(a,d,S){const E=eP([sub(a,d),d]);S.push(['<mark class="t">等差数列の一般項</mark>の公式 a＋(n−1)d に入れます。',`${A('n')} ＝ ${sh(a)} ＋ (${v('n')}−1) × ${pr(d)} ＝ ${estr(E,'n')}`]);return E}
+function arithS(a,d,S){const F=sumE(eP([sub(a,d),d]));S.push(['<mark class="t">等差数列の和</mark>の公式 ½n{2a＋(n−1)d} に入れます。',`${Sn('n')} ＝ ${fr('1','2')}${v('n')}{2 × ${pr(a)} ＋ (${v('n')}−1) × ${pr(d)}}<br>　 ＝ ${esum(F,'n')}`]);return F}
+const geoE=(a,r)=>ek([{r,p:[div(a,r)]}]);
+function geom(a,r,S){const E=geoE(a,r);const raw=`${sh(a)} × ${base(r)}${up(v('n')+'−1')}`,s=estr(E,'n',1);S.push(['<mark class="t">等比数列の一般項</mark>の公式 a×r<sup>n−1</sup> に入れます。',`${A('n')} ＝ ${raw}${raw.replace(' × ','･')===s?'':` ＝ ${s}`}`]);return E}
+function geomS(a,r,S){const F=sumE(geoE(a,r));if(eq(r,I))S.push(['公比が1なので、同じ数を n こ足すだけです（和の公式は、公比が1のときは使えません）。',`${Sn('n')} ＝ ${estr(F,'n')}`]);else S.push([`<mark class="t">等比数列の和</mark>の公式に入れます（公比が1より${lt(I,r)?'大きい':'小さい'}ので、分母が＋になる形を使います）。`,`${Sn('n')} ＝ ${gsum(a,r,v('n'))} ＝ ${estr(F,'n')}`]);return F}
+// k乗根（有理数のときだけ）
+function root(q,k){const f=n=>{if(n<2n)return n;let lo=1n,hi=1n<<BigInt(Math.ceil(n.toString(2).length/k)+1);while(lo<hi){const m=(lo+hi+1n)/2n;m**BigInt(k)<=n?lo=m:hi=m-1n}return lo**BigInt(k)===n?lo:null};const a=f(ab(q.n)),b=f(q.d);return a===null||b===null?null:q.n<0n?k%2?[Q(-a,b)]:[]:k%2||!a?[Q(a,b)]:[Q(a,b),Q(-a,b)]}
+const diff=L=>L.slice(1).map((x,i)=>sub(x,L[i])),all=L=>L.every(x=>eq(x,L[0])),rt=L=>L.some(x=>!x.n)?null:L.slice(1).map((x,i)=>div(x,L[i])),row=L=>L.map(sh).join('，');
+// ---- 数列を調べる → {name,E?,F?,S,rec?}
+function look(L){const S=[],n=L.length,D=diff(L),R=rt(L);if(all(D)){const d=D[0];S.push(['となりの項との差（うしろ−前）を調べます。',`差: ${row(D)}`]);if(!d.n){S.push(['ぜんぶ同じ数なので、公差0の等差数列（公比1の等比数列）です。',`${A('n')} ＝ ${sh(L[0])}`]);const E=eP(tr([L[0]]));return{name:'同じ数がつづく数列',E,F:sumE(E),S}}S.push(['差がいつも同じなので、<mark class="t">等差数列</mark>です。',`初項 ${sh(L[0])}、公差 ${sh(d)}`]);const E=arith(L[0],d,S);return{name:'等差数列',E,F:arithS(L[0],d,S),S}}
+  S.push(['となりの項との差を調べます。同じではないので、等差数列ではありません。',`差: ${row(D)}`]);if(R&&all(R)){S.push(['となりの項との比（うしろ÷前）を調べます。いつも同じなので、<mark class="t">等比数列</mark>です。',`初項 ${sh(L[0])}、公比 ${sh(R[0])}`]);const E=geom(L[0],R[0],S);return{name:'等比数列',E,F:geomS(L[0],R[0],S),S}}
+  if(R)S.push(['となりの項との比も、同じではありません。等比数列でもありません。',`比: ${row(R)}`]);
+  const rev=!L.some(x=>!x.n)&&L.map(x=>div(I,x)),rd=rev&&diff(rev);if(rd&&all(rd)&&L.some(x=>!isI(x))){const E=eP([sub(rev[0],rd[0]),rd[0]]),p=poly(E);S.push(['ひっくり返した数（逆数）にすると、等差数列になります。',`逆数: ${row(rev)}`]);S.push(['逆数の一般項を出してから、もう一度ひっくり返します。',`${fr('1',A('n'))} ＝ ${pstr(p,'n')}`]);const g=factor(p).c;return{name:'逆数が等差数列（調和数列）',rec:[p,g],S}}
+  const step=(L,nm)=>{const d=diff(L),r=rt(d);if(d.length>=3&&all(diff(d)))return{f:eP([sub(d[0],diff(d)[0]),diff(d)[0]]),t:`初項 ${sh(d[0])}、公差 ${sh(diff(d)[0])} の等差数列`};if(d.length>=3&&r&&all(r))return{f:geoE(d[0],r[0]),t:`初項 ${sh(d[0])}、公比 ${sh(r[0])} の等比数列`};return null};
+  let s=step(L);if(s){S.push([`差の列（<mark class="t">階差数列</mark>）は、${s.t}です。`,`${v('b')}${dn('n')} ＝ ${estr(s.f,'n',1)}`]);return{name:'階差数列が'+(isP(s.f)?'等差数列':'等比数列'),...kaisa(L[0],s.f,S),S}}
+  const D2=diff(D);s=step(D);if(s){S.push([`差の列の、そのまた差を調べると、${s.t}です。`,`差の差: ${row(D2)}`]);const T=[],b=kaisa(D[0],s.f,T,'b','c');S.push(['まず、差の列（<mark class="t">階差数列</mark>）の一般項を求めます。',T[0][1]+` ＝ ${estr(b.E,'n',1)}`]);return{name:'階差の階差が'+(isP(s.f)?'等差数列':'等比数列'),...kaisa(L[0],b.E,S),S}}
+  if(n>=5&&L.slice(2).every((x,i)=>eq(x,add(L[i],L[i+1])))){S.push(['前の2つの項を足すと、次の項になっています（<mark class="t">フィボナッチ数列</mark>と同じ決まり）。',`${A('n+2')} ＝ ${A('n+1')} ＋ ${A('n')}`]);return{name:'前の2つの和が次の項',fib:1,S}}
+  S.push([n<4?'項が3つだけなので、階差数列の決まりまでは調べられません。4つ以上入れると、もっとくわしく調べます。':'階差数列にも、かんたんな決まりは見つかりませんでした。数の入れまちがいがないか、たしかめてください。','']);return{name:'決まりが見つかりません',none:1,S}}
+// a₁ と階差 f(n) から一般項
+function kaisa(a1,f,S,a='a',b='b'){const z=v(a)+dn('n');S.push([`n≧2 のとき、初項に階差を ${v('n')}−1 こ足すと第n項になります。`,`${z} ＝ ${sh(a1)} ＋ ${kS(wrap(estr(f,'k')),v('n')+'−1')}`]);const F=sigma(f,S,'n-1'),E=ek(eP(tr([a1])),shift(F,1,-1));S.push(['初項とあわせて整理します。',`${z} ＝ ${estr(E,'n')}`]);S.push(['この式に n＝1 を入れると初項と同じになるので、n＝1 のときも成り立ちます（この確認を忘れると減点されやすいです）。',`${v(a)+dn('1')} ＝ ${sh(ee(E,1))}`]);return{E,F:sumE(E)}}
+// ---- 漸化式 a(n+1)=p a(n)+q
+function zenka(a1,p,q){const S=[];if(eq(p,I)){S.push([`${A('n+1')} ＝ ${A('n')}${plus(q)||' ＋ 0'} は、毎回 ${sh(q)} を足す形なので、公差 ${sh(q)} の等差数列です。`,'']);const E=arith(a1,q,S);return{E,F:arithS(a1,q,S),S}}
+  if(!p.n)bad('前の項にかける数が0（空欄）なので、第2項から先は全部同じ数になります。かける数を入れてください。');if(!q.n){S.push([`毎回 ${sh(p)} をかける形なので、公比 ${sh(p)} の等比数列です。`,'']);const E=geom(a1,p,S);return{E,F:geomS(a1,p,S),S}}
+  const al=div(q,sub(I,p)),c=sub(a1,al),m=z=>al.n<0n?`${z} ＋ ${sh(neg(al))}`:`${z} − ${sh(al)}`,E=ek(geoE(c,p),eP([al]));S.push([`${A('n+1')} と ${A('n')} を、どちらも α に置きかえた式（<mark class="t">特性方程式</mark>）を解きます。`,`α ＝ ${co(p,'α')}${plus(q)}　→　α ＝ ${sh(al)}`]);S.push(['もとの式から、この式をひくと、等比数列の形になります。',`${m(A('n+1'))} ＝ ${eq(p,Q(-1))?'−':sh(p)}(${m(A('n'))})`]);if(!c.n){S.push(['初項が α と同じなので、ずっと同じ数がつづきます。',`${A('n')} ＝ ${sh(al)}`]);return{E,F:sumE(E),S}}
+  S.push([`${m(A('n'))} は、初項 ${sh(a1)} − ${pr(al)} ＝ ${sh(c)}、公比 ${sh(p)} の等比数列です。`,`${m(A('n'))} ＝ ${sh(c)} × ${base(p)}${up(v('n')+'−1')}`]);S.push([`${sh(abs(al))} を右側に移して、一般項の答えです。`,`${A('n')} ＝ ${estr(E,'n',1)}`]);return{E,F:sumE(E),S}}
+// S(n) から a(n)
+function fromS(F){const S=[],a1=ee(F,1),G=shift(F,1,-1),E=ek(F,es(G,Q(-1))),ok=eq(ee(E,1),a1);S.push(['n＝1 のときは、和がそのまま初項です。',`${A('1')} ＝ ${Sn('1')} ＝ ${sh(a1)}`]);S.push(['n≧2 のときは、「n番目までの和」から「n−1番目までの和」をひくと、第n項だけが残ります。',`${A('n')} ＝ ${Sn('n')} − ${Sn('n-1')} ＝ (${estr(F,'n')}) − (${estr(G,'n')})`]);S.push(['計算して整理します。',`${A('n')} ＝ ${estr(E,'n',1)}（n≧2）`]);S.push([ok?'この式に n＝1 を入れると、初項と同じになります。だから、n＝1 もまとめて1つの式で書けます。':'この式に n＝1 を入れると、初項とちがう数になります。だから、n＝1 だけ分けて書きます。',`n＝1 を入れると ${sh(ee(E,1))}、初項は ${sh(a1)}`]);return{E,F,S,a1,ok}}
+// ---- 分数の和 c/(…)(…)。lo から N(=αn+β) まで
+function fracSum(c,den,lo){const S=[];if(den.length!==3)bad('分母は、k(k+1) や (2k-1)(2k+1) のような、k の1次式2つのかけ算にしてください。');const[C,B,Z]=den,D=sub(mul(B,B),mul(Q(4),mul(Z,C))),s=D.n>0n&&root(D,2);if(!s)bad('分母が、ちがう1次式2つのかけ算に分けられないので、この方法では計算できません。');const r1=div(add(neg(B),s[0]),mul(Q(2),Z)),r2=div(sub(neg(B),s[0]),mul(Q(2),Z)),hi=lt(r1,r2)?r2:r1,lw=lt(r1,r2)?r1:r2,m=sub(hi,lw);if(!isI(m)||num(m)>4)bad('この分数は、前後の項がきれいに消えない形なので、計算できません。k(k+1)、k(k+2)、(2k-1)(2k+1) のような形に対応しています。');[hi,lw].forEach(r=>{if(isI(r)&&num(r)>=lo)bad(`k＝${num(r)} のとき分母が0になってしまいます。はじめの k の値をたしかめてください。`)});
+  const d=Q(hi.d),M=num(m),u=mul(neg(hi),d),fac=j=>[add(u,mul(d,Q(j))),d],g=div(mul(c,d),mul(Z,m)),G=eq(g,I)?'':sh(g);S.push(['1つの分数を、2つの分数のひき算に分けます（<mark class="t">部分分数分解</mark>）。',`${fr(sh(c),fstr(den,'k'))} ＝ ${G}(${fr('1',pstr(fac(0),'k'))} − ${fr('1',pstr(fac(M),'k'))})`]);
+  const val=(j)=>pe(fac(0),Q(j)),T=[lo,lo+1,lo+2].map(k=>`(${fr('1',sh(val(k)))} − ${fr('1',sh(val(k+M)))})`);S.push([`k に ${lo}, ${lo+1}, ${lo+2}, … を入れて書き出すと、とちゅうの分数が＋と−で消えていきます。`,`${G}{${T.join(' ＋ ')} ＋ … }`]);
+  const last=j=>pstr(comp(fac(j),[O,I]),'n');let K=O,P=[I];for(let j=0;j<M;j++){K=add(K,div(I,val(lo+j)));P=pm(P,fac(j+1))}let Nn=ps(P,K);for(let j=1;j<=M;j++){let q=[I];for(let i=1;i<=M;i++)if(i!==j)q=pm(q,fac(i));Nn=pa(Nn,ps(q,Q(-1)))}Nn=ps(Nn,g);
+  S.push([M>1?`はじめの${M}つと、さいごの${M}つだけが残ります。`:'はじめの1つと、さいごの1つだけが残ります。',`${G}(${Array.from({length:M},(_,j)=>fr('1',sh(val(lo+j)))).join(' ＋ ')}${Array.from({length:M},(_,j)=>' − '+fr('1',last(j+1))).join('')})`]);const a=factor(Nn),b=factor(P);const cc=div(a.c,b.c),nu=ps(Nn,div(Q(cc.n),a.c)),de=ps(P,div(Q(cc.d),b.c));const str=()=>fr(fstr(nu,'n'),fstr(de,'n'));S.push(['通分してまとめます。',str()]);return{S,str,at:n=>div(pe(nu,Q(n)),pe(de,Q(n)))}}
+//--UI--
+let share='';const pick=n=>document.querySelector(`input[name=${n}]:checked`).value,has=id=>$(id).value.trim()!=='',val=(id,nm)=>rat($(id).value,nm),li=([t,e])=>`<li><p>${t}</p>${e?`<div class="ex">${e}</div>`:''}</li>`,box=(t,tip,x)=>`<div class="stat"><div class="l"><span>${t}</span> <button type="button" class="i" data-tip="${tip}" aria-label="説明">i</button></div><div class="n">${x}</div></div>`;
+const EX={1:[['1, 4, 7, 10',{ls:'1, 4, 7, 10'}],['2, 6, 18, 54',{ls:'2, 6, 18, 54'}],['1, 2, 5, 10, 17',{ls:'1, 2, 5, 10, 17'}],['1, 3, 7, 15, 31',{ls:'1, 3, 7, 15, 31'}],['1, 1/2, 1/3, 1/4',{ls:'1, 1/2, 1/3, 1/4'}]],
+2:[['初項2・公差3',{t1:1,kn:'1',a:'2',d:'3',x:''}],['第3項7・第8項22',{t1:1,kn:'2',p:'3',pv:'7',q:'8',qv:'22',x:''}],['初項50・公差−4',{t1:1,kn:'1',a:'50',d:'−4',x:''}],['初項3・公比2',{t2:1,kn:'1',a:'3',d:'2',x:''}],['第2項6・第4項54',{t2:1,kn:'2',p:'2',pv:'6',q:'4',qv:'54',x:''}]],
+3:[['k²+3k',{e:'k^2+3k',lo:'1',hi:'n'}],['(2k−1)²',{e:'(2k-1)^2',lo:'1',hi:'n'}],['3･2ᵏ⁻¹',{e:'3*2^(k-1)',lo:'1',hi:'n'}],['1/k(k+1)',{e:'1/(k(k+1))',lo:'1',hi:'n'}],['k･2ᵏ',{e:'k*2^k',lo:'1',hi:'n'}],['k²（5〜10）',{e:'k^2',lo:'5',hi:'10'}]],
+4:[['a₁=1, 3a(n)+2',{rc:'1',a1:'1',pp:'3',qq:'2'}],['a₁=6, ½a(n)+2',{rc:'1',a1:'6',pp:'1/2',qq:'2'}],['a₁=1, a(n)+2n',{rc:'2',a1:'1',fn:'2n'}],['a₁=2, a(n)+3ⁿ',{rc:'2',a1:'2',fn:'3^n'}],['S(n)=n²+2n',{rc:'3',fn:'n^2+2n'}],['S(n)=n²+1',{rc:'3',fn:'n^2+1'}]]};
+function ui(){const m=+pick('mode');for(let i=1;i<5;i++)$('b'+i).hidden=i!==m;$('b5').hidden=m===3;$('dl').textContent=pick('ty')==='1'?'公差 d':'公比 r';$('k1').hidden=$('kn').value!=='1';$('k2').hidden=$('kn').value==='1';const r=$('rc').value;$('pq').hidden=r!=='1';$('f-fn').hidden=r==='1';$('f-a1').hidden=r==='3';document.querySelector('label[for=fn]').textContent=r==='3'?'S(n) の式':'足している n の式';$('rl').textContent=m===3?'和':'一般項';if($('exs').dataset.k!=m){$('exs').dataset.k=m;$('exs').innerHTML='<span class="lbl" style="margin:0">例 <button type="button" class="i" data-tip="押すと、よくある問題が入ります。" aria-label="説明">i</button></span>'+EX[m].map((e,i)=>`<button type="button" data-e="${i}">${e[0]}</button>`).join('')}return m}
+function calc(){const m=ui();H=true;share='';['msg','rs','ot','read','read2'].forEach(k=>$(k).innerHTML='');$('r').innerHTML='—';$('st').innerHTML='<li><p>数や式を入れると、ここに途中の式が出ます。</p></li>';$('tbb').hidden=true;if(![...$('b'+m).querySelectorAll('input[type=text]')].some(x=>x.offsetParent&&x.value.trim()))return;
+  try{[0,go1,go2,go3,go4][m]()}catch(e){H=true;if(e.m===undefined)throw e;$('msg').textContent=e.m}}
+const plain=f=>{H=false;try{return f()}finally{H=true}};
+// 一般項 E（と和 F）を画面に出す。o.f1: n=1 だけちがうときの初項
+function show(E,F,S,o={}){$('r').innerHTML=`${A('n')} ＝ ${estr(E,'n',1)}`+(o.f1?'<small style="font-size:.6em">（n≧2）</small>':'');$('rs').innerHTML=(o.sub||'')+(o.f1?`${o.sub?'<br>':''}n＝1 のときだけ ${A('1')} ＝ ${sh(o.f1)}`:'');let b=o.box||'';const at=n=>n===1&&o.f1||ee(E,n);b=box('第n項までの和 S(n)','第1項から第n項までを、ぜんぶ足した数です。',esum(F,'n'))+b;
+  if(has('n')){const n=int($('n').value,'第何項まで',1,1000);b+=box(`第${n}項`,'答えの式の n に、この番号を入れた値です。',sh(at(n)))+box(`第${n}項までの和`,'第1項からこの項までを、ぜんぶ足した数です。',sh(ee(F,n)));S=[...S,[`n＝${n} を入れます。`,`${A(''+n)} ＝ ${sh(at(n))}<br>${Sn(''+n)} ＝ ${sh(ee(F,n))}`]]}
+  $('ot').innerHTML=b;$('st').innerHTML=S.map(li).join('');table([1,2,3,4,5,6,7,8].map(at));share=plain(()=>`${o.name?o.name+' ':''}一般項 a(n)＝${estr(E,'n',1)}${o.f1?`（n≧2、a(1)＝${sh(o.f1)}）`:''}、和 S(n)＝${esum(F,'n')}`)+(has('n')?plain(()=>`、第${nf($('n').value)}項 ${sh(at(+nf($('n').value)))}`):'')}
+function table(L){let s=O;const T=L.map(x=>s=add(s,x));$('tb').innerHTML=`<tr><th>${v('n')}</th>${L.map((_,i)=>`<td>${i+1}</td>`).join('')}</tr><tr><th>${A('n')}</th>${L.map(x=>`<td>${sh(x)}</td>`).join('')}</tr><tr><th>${Sn('n')}</th>${T.map(x=>`<td>${sh(x)}</td>`).join('')}</tr>`;$('tbb').hidden=false;
+  const y=L.map(num),lo=Math.min(0,...y),hi=Math.max(0,...y),R=hi-lo||1,X=i=>58+i*37,Y=z=>186-(z-lo)/R*160,f=z=>{const a=Math.abs(z),t=a>=1e6?a.toExponential(1).replace(/e\+?/,'e'):String(+a.toFixed(a<10?2:1));return(z<0?'−':'')+t};$('fig').innerHTML=`<svg viewBox="0 0 340 212" role="img" aria-label="はじめの8項のグラフ">${[...new Set([lo,hi,0])].map(z=>`<path d="M42 ${Y(z)}H332" stroke="${z?'#e2e8f0':'#475569'}"/>${z&&Math.abs(Y(z)-Y(0))<12?'':`<text x="38" y="${Y(z)+4}" text-anchor="end">${f(z)}</text>`}`).join('')}<path d="M42 12V192" stroke="#475569"/>${y.map((z,i)=>`<path d="M${X(i)} ${Y(0)}V${Y(z)}" stroke="#bfdbfe" stroke-width="3"/><circle cx="${X(i)}" cy="${Y(z)}" r="5" fill="#2563eb"/><text x="${X(i)}" y="207" text-anchor="middle">${i+1}</text>`).join('')}</svg>`}
+function go1(){const L=list($('ls').value),k=look(L);if(k.E)return show(k.E,k.F,k.S,{sub:`<b>${k.name}</b>です。${L.length===3?'（項が3つだけなので、4つ以上入れるとより確かです）':''}`,name:k.name,box:k.name==='等差数列'?box('公差','毎回足している数です。',sh(sub(L[1],L[0]))):k.name==='等比数列'?box('公比','毎回かけている数です。',sh(div(L[1],L[0]))):''});
+  if(k.rec){const[p,g]=k.rec,s=()=>`${fr(sh(Q(g.d)),pstr(ps(p,Q(g.d)),'n'))}`;$('r').innerHTML=`${A('n')} ＝ ${s()}`;$('rs').innerHTML=`<b>${k.name}</b>です。和をかんたんな式で表す公式はありません。`;share=plain(()=>`一般項 a(n)＝${s()}`);const z=[];for(let i=1;i<9;i++){const w=pe(p,Q(i));if(!w.n)break;z.push(div(I,w))}if(z.length===8)table(z);if(has('n')){const n=int($('n').value,'第何項まで',1,1000),w=pe(p,Q(n));if(w.n)$('ot').innerHTML=box(`第${n}項`,'答えの式の n に、この番号を入れた値です。',sh(div(I,w)))}}
+  else if(k.fib){const z=L.slice();while(z.length<Math.max(8,L.length+3))z.push(add(z[z.length-1],z[z.length-2]));$('r').innerHTML=`${A('n+2')} ＝ ${A('n+1')} ＋ ${A('n')}`;$('rs').innerHTML=`<b>${k.name}</b>になっています。一般項は √5 をふくむむずかしい式になるので、決まりだけ出しています。つづき: ${row(z.slice(L.length))}`;table(z.slice(0,8));share='前の2つの和が次の項になる数列。つづき: '+plain(()=>row(z.slice(L.length)));if(has('n')){const n=int($('n').value,'第何項まで',1,1000);while(z.length<n)z.push(add(z[z.length-1],z[z.length-2]));$('ot').innerHTML=box(`第${n}項`,'決まりどおりに順番に計算した値です。',sh(z[n-1]))}}
+  else $('r').innerHTML='見つかりませんでした';$('st').innerHTML=k.S.map(li).join('')}
+function go2(){const t=+pick('ty'),S=[];let a,d,alt='';if($('kn').value==='1'){a=val('a','初項');d=val('d',t===1?'公差':'公比')}else{const p=int($('p').value||'0','項の番号',1,1000),q=int($('q').value||'0','もう1つの番号',1,1000),P=val('pv','1つ目の値'),R=val('qv','2つ目の値'),m=q-p;if(!m)bad('2つの項の番号が同じです。ちがう番号を入れてください。');
+    if(t===1){d=div(sub(R,P),Q(m));a=sub(P,mul(Q(p-1),d));S.push([`第${p}項と第${q}項を、初項 a と公差 d で表します。`,`${v('a')} ＋ ${co(Q(p-1),v('d'))} ＝ ${sh(P)}<br>${v('a')} ＋ ${co(Q(q-1),v('d'))} ＝ ${sh(R)}`]);S.push(['下から上をひくと a が消えて、公差がわかります。',`${co(Q(m),v('d'))} ＝ ${sh(sub(R,P))}　→　${v('d')} ＝ ${sh(d)}`]);S.push(['もとの式に入れて、初項を出します。',`${v('a')} ＝ ${sh(a)}`])}
+    else{if(!P.n||!R.n)bad('等比数列の2つの項は、0でない数を入れてください。');const u=m>0?div(R,P):div(P,R),k=Math.abs(m),z=root(u,k),lo=m>0?p:q,V=m>0?P:R;S.push([`第${lo}項から第${lo+k}項までに、公比を ${k} 回かけています。`,`${v('r')}${k>1?up(''+k):''} ＝ ${m>0?`${sh(R)} ÷ ${pr(P)}`:`${sh(P)} ÷ ${pr(R)}`} ＝ ${sh(u)}`]);if(z&&!z.length)bad(`公比を${k}回（偶数回）かけて ${plain(()=>sh(u))} になる実数はありません。符号をたしかめてください。`);if(!z)bad(`公比が分数で表せない数（約${+Math.sign(num(u))*Math.round(Math.abs(num(u))**(1/k)*1e4)/1e4}）になるので、この先の式は出せません。数の入れまちがいがないか、たしかめてください。`);d=z[0];a=div(V,pw(d,lo-1));if(z[1]){const a2=div(V,pw(z[1],lo-1));S.push([`偶数回かけるので、公比は ＋ と − の<b>2つ</b>あります。どちらも答えです。`,`${v('r')} ＝ ${sh(z[0])}（初項 ${sh(a)}）、　${v('r')} ＝ ${sh(z[1])}（初項 ${sh(a2)}）`]);S.push([`ここから先は、${v('r')} ＝ ${sh(d)} のほうで計算します。${v('r')} ＝ ${sh(z[1])} のときの一般項は、次の式です。`,`${A('n')} ＝ ${estr(geoE(a2,z[1]),'n',1)}`]);alt=`公比が ${sh(z[1])} のときは ${A('n')} ＝ ${estr(geoE(a2,z[1]),'n',1)} も答えです。`}else S.push(['公比がわかったので、初項を出します。',`${v('r')} ＝ ${sh(d)}、${v('a')} ＝ ${sh(a)}`])}}
+  if(t===2&&!d.n)bad('公比が0（空欄）です。0でない数を入れてください。');const E=t===1?arith(a,d,S):geom(a,d,S),F=t===1?arithS(a,d,S):geomS(a,d,S);let b=box('初項','いちばんはじめの数です。',sh(a))+box(t===1?'公差':'公比',t===1?'毎回足す数です。':'毎回かける数です。',sh(d));
+  if(t===1&&a.n&&d.n&&a.n>0n!==d.n>0n){const w=div(neg(a),d),z=w.n/w.d,k=Number(z)+1,on=isI(w);if(k<1e6){const mx=a.n>0n;b+=box(`和が最${mx?'大':'小'}になる所`,mx?'公差が − なので、項がマイナスになる手前まで足したときが最大です。':'公差が ＋ なので、項がプラスになる手前まで足したときが最小です。',`${on?`第${k-1}項か第${k}項`:`第${k}項`}<small>和は ${sh(ee(F,k))}</small>`)}}
+  if(has('x')){const x=val('x','この数は第何項'),tip='一般項の式＝この数 として、n を求めました。n が1以上の整数になるときだけ、数列に出てきます。';let r=null;if(t===1){if(!d.n)r=eq(x,a)?'すべての項':null;else{const w=add(div(sub(x,a),d),I);if(isI(w)&&w.n>0n)r=`第${w.n}項`;S.push([`${A('n')} ＝ ${sh(x)} となる n を求めます。`,`${estr(E,'n')} ＝ ${sh(x)}　→　${v('n')} ＝ ${sh(w)}${r?'':'（1以上の整数ではないので、出てきません）'}`])}}else if(!a.n)r=x.n?null:'すべての項';else if(eq(abs(d),I))r=eq(d,I)?eq(x,a)?'すべての項':null:eq(x,a)?'奇数番目の項':eq(x,neg(a))?'偶数番目の項':null;else{let c=a;const g=lt(I,abs(d));for(let i=1;i<=1000;i++){if(eq(c,x)){r=`第${i}項`;break}if(g?lt(abs(x),abs(c)):lt(abs(c),abs(x)))break;c=mul(c,d)}}b+=box(`${sh(x)} は第何項？`,tip,r||'出てきません')}
+  show(E,F,S,{box:b,sub:alt,name:plain(()=>`初項${sh(a)}・${t===1?'公差':'公比'}${sh(d)} の${t===1?'等差':'等比'}数列`)})}
+function go3(){const f=parse($('e').value,'k','Σ の右の式'),lo=int($('lo').value||'0','はじめの k',0,1000),h=has('hi')?parse($('hi').value,'n','おわりの k'):bad('「おわりの k」に、n か数を入れてください。'),bh='「おわりの k」は、n・10・n-1・2n のような形で入れてください。';if(h.den||!isP(h)||poly(h).length>2)bad(bh);const[β=O,α=O]=poly(h);if(!isI(α)||!isI(β)||α.n<0n||num(α)>9||Math.abs(num(β))>1000)bad(bh);const N=!α.n,nb=num(β),na=num(α);if(N&&nb<lo)bad('「おわりの k」は、「はじめの k」以上の数にしてください。');
+  const H1=()=>f.den?fr(sh(f.c),fstr(f.den,'k')):estr(f,'k'),sig=(b,l=lo)=>sg(pstr(poly(h),'n'),H?`${v('k')}=${l}`:`k=${l}`,b);$('read').innerHTML='読みとった式: '+sig(wrap(H1()));const S=[];let ans,nm='';
+  if(f.den){const R=fracSum(f.c,f.den,lo);S.push(...R.S);if(N){ans=()=>sh(R.at(nb));S.push([`n＝${nb} を入れます。`,sh(R.at(nb))])}else if(na===1&&!nb)ans=R.str;else bad('分数の形のときは、「おわりの k」を n か数にしてください。')}
+  else{if(/\(/.test(nf($('e').value))&&isP(f)&&poly(f).length>2)S.push(['まず、かっこを外して展開します。',`${sig(wrap(estr(f,'k')))}`]);const pl=lo===1&&na===1&&!nb;if(!pl)S.push(['まず、k＝1 から n までの和を求めて、あとで問題のはんいに合わせます。','']);const F=sigma(f,S);S.push([S.length>(pl?0:1)&&isP(f)?'公式を入れて、通分・因数分解でまとめます。':'まとめると、こうなります。',`${kS(wrap(estr(f,'k')))} ＝ ${esum(F,'n')}`]);const base0=ee(F,lo-1);
+    if(N){const T=ee(F,nb),z=sub(T,base0);S.push([`n＝${nb} を入れます。`,`${esum(F,'n')} → ${sh(T)}`]);if(lo>1)S.push([`k＝1〜${lo-1} の分はいらないので、ひきます。`,`${sh(T)} − ${pr(base0)} ＝ ${sh(z)}`]);if(lo===0)S.push(['k＝0 の項の分も足します。',`${sh(T)} ＋ ${pr(neg(base0))} ＝ ${sh(z)}`]);ans=()=>sh(z)}
+    else{let G=shift(F,na,nb);if(!pl&&(na!==1||nb))S.push([`n を ${pstr(poly(h),'n')} に置きかえます。`,esum(G,'n')]);if(lo!==1){G=ek(G,eP(tr([neg(base0)])));S.push([lo>1?`k＝1〜${lo-1} の分（${sh(base0)}）はいらないので、ひきます。`:`k＝0 の項（${sh(neg(base0))}）も足します。`,esum(G,'n')])}ans=()=>esum(G,'n');if(isP(G)&&poly(G).length>2){H=true;nm=`展開した形: ${estr(G,'n')}`}}}
+  $('r').innerHTML=ans();$('rs').innerHTML=nm;$('st').innerHTML=S.map(li).join('');share=plain(()=>`${sig(wrap(H1()))} ＝ ${ans()}`)}
+function go4(){const r=$('rc').value,rd=(s,x)=>$('read2').innerHTML='読みとった式: '+s;if(r==='1'){const a=val('a1','初項'),p=val('pp','かける数 p'),q=val('qq','足す数');rd(`${A('1')} ＝ ${sh(a)}、${A('n+1')} ＝ ${co(p,A('n'))}${plus(q)}`);const z=zenka(a,p,q);return show(z.E,z.F,z.S)}
+  if(!has('fn'))bad(r==='3'?'「S(n) の式」を入れてください（例: n^2+2n）。':'「足している n の式」を入れてください（例: 2n+1）。');const f=parse($('fn').value,'n',r==='3'?'S(n) の式':'n の式');if(f.den)bad('分母に n がある式には、対応していません。');if(!f.length)bad('式が0になりました。式をたしかめてください。');
+  if(r==='2'){const a=val('a1','初項'),S=[];rd(`${A('1')} ＝ ${sh(a)}、${A('n+1')} ＝ ${A('n')} ＋ ${wrap(estr(f,'n'))}`);S.push(['となりの項との差が n の式なので、これが<mark class="t">階差数列</mark>です。',`${A('n+1')} − ${A('n')} ＝ ${estr(f,'n')}`]);const z=kaisa(a,f,S);return show(z.E,z.F,S)}
+  rd(`${Sn('n')} ＝ ${estr(f,'n')}`);const z=fromS(f);show(z.E,z.F,z.S,{f1:z.ok?null:z.a1})}
+$('exs').addEventListener('click',e=>{const b=e.target.closest('button[data-e]');if(!b)return;const x=EX[pick('mode')][b.dataset.e][1];for(const k in x){if(x[k]===1)$(k).checked=true;else $(k).value=x[k];$(k).dispatchEvent(new Event('input',{bubbles:true}));$(k).dispatchEvent(new Event('change',{bubbles:true}))}calc()});
+['input','change'].forEach(t=>document.querySelector('main').addEventListener(t,e=>{if(e.target.closest('.opts,.seg2'))calc()}));
+window.btShare=()=>share;
+calc();window.addEventListener('load',calc);
+</script>
+<script src="../common.js"></script>
+</body>
+</html>

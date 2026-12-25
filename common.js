@@ -110,6 +110,7 @@
     ['kakuritsu.html','確率の計算','さいころ・コイン・玉・くじ・トランプの確率を、分数の答えと途中の式つきで。36マスの表、反復試行、条件付き確率、期待値も','univ math','かくりつ 確率 さいころ サイコロ コイン 玉 袋 くじ引き トランプ 余事象 少なくとも 反復試行 はんぷくしこう 条件付き確率 じょうけんつきかくりつ ベイズ 期待値 きたいち ぞろ目 数学 宿題 SPI 中2 数A 高1'],
     ['gaisu.html','がい数・大きな数','四捨五入・切り上げ・切り捨てを、どの位を見るか色つきの表で。もとの数のはんい（以上・未満）、見積もり、億や兆の読み方も','univ sansu','がいすう がい数 概数 四捨五入 ししゃごにゅう 切り上げ きりあげ 切り捨て きりすて 上から2けた 以上 未満 はんい 見積もり みつもり 大きな数 おおきなかず 億 兆 読み方 位 算数 宿題 小3 小4 小5'],
     ['ichijikansu.html','一次関数の計算','2点を通る直線の式、傾きと1点からの式、yの変域、変化の割合、2直線の交点と三角形の面積を、グラフと途中の式つきで','univ math','いちじかんすう 一次関数 1次関数 直線の式 傾き かたむき 切片 せっぺん 変化の割合 変域 へんいき 交点 こうてん 2点を通る 平行 グラフ 数学 宿題 中2'],
+    ['suuretsu.html','数列とΣの計算','数の並びから等差・等比・階差数列を見分けて、一般項と和を途中の式つきで。Σの計算、部分分数、漸化式、和S(n)から一般項も','univ math','すうれつ 数列 等差数列 とうさ 等比数列 とうひ 階差数列 かいさ 一般項 いっぱんこう 初項 公差 公比 シグマ しぐま Σ 総和 部分分数 漸化式 ぜんかしき 和 フィボナッチ 数学 宿題 数B 高2'],
     ['mochimono.html','持ち物チェックリスト','旅行・合宿・面接・試験の持ち物リストをひな形から。何泊かで下着の数も自動、タップでチェック、印刷や友だちにリンクで送る','other univ','もちもの 持ち物 持ちもの チェックリスト ちぇっくりすと 荷造り にづくり 荷物 忘れ物 わすれもの 旅行 海外旅行 合宿 修学旅行 面接 就活 試験 受験 ライブ フェス パッキング 準備'],
     ['kanji.html','幹事ツール','飲み会・旅行・合宿の参加者と出欠をまとめて管理','other money','かんじ 幹事 出欠 しゅっけつ 参加者 名簿 旅行 合宿 飲み会 イベント 計画 精算 せいさん 集金 しゅうきん 立て替え'],
     ['ai.html','ツール箱AI（AIに相談）','やりたいことを書くと、AIが合うツールと計算のめやすを教えてくれる','other','えーあい ai チャット 相談 そうだん 質問 しつもん'],
@@ -259,6 +260,7 @@
   'kakuritsu.html':['#3b82f6',`<rect x="7" y="13" width="23" height="23" rx="5" fill="#fff"/><circle cx="13" cy="19" r="2.4" fill="#3b82f6"/><circle cx="18.5" cy="24.5" r="2.4" fill="#ef4444"/><circle cx="24" cy="30" r="2.4" fill="#3b82f6"/><text x="38" y="21" font-size="12" font-weight="800" fill="#fde68a" text-anchor="middle" font-family="Arial">1</text><path d="M33 24h10" stroke="#fde68a" stroke-width="2.2"/><text x="38" y="36" font-size="12" font-weight="800" fill="#fde68a" text-anchor="middle" font-family="Arial">6</text>`],
   'gaisu.html':['#3b82f6',`<text x="24" y="21" font-size="14" font-weight="800" fill="#fff" text-anchor="middle" font-family="Arial">2583</text><path d="M24 25v6M20.5 28.5L24 32l3.5-3.5" stroke="#fde68a" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="24" y="45" font-size="14" font-weight="800" fill="#fde68a" text-anchor="middle" font-family="Arial">2600</text>`],
   'ichijikansu.html':['#3b82f6',`<path d="M10 36H40M14 41V8" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M10 33L37 11" stroke="#fde68a" stroke-width="3.4" stroke-linecap="round"/><circle cx="19" cy="25.700" r="3" fill="#fff"/><circle cx="31" cy="15.900" r="3" fill="#fff"/>`],
+  'suuretsu.html':['#3b82f6',`<text x="16" y="33" font-size="27" font-weight="800" fill="#fff" text-anchor="middle" font-family="Arial">Σ</text><circle cx="29" cy="34" r="3" fill="#fde68a"/><circle cx="35" cy="26" r="3" fill="#fde68a"/><circle cx="41" cy="14" r="3" fill="#fde68a"/>`],
   'mochimono.html':['#64748b',`<rect x="8" y="15" width="32" height="25" rx="4" fill="#fff"/><path d="M18 15v-4a2.5 2.5 0 012.5-2.5h7A2.5 2.5 0 0130 11v4" stroke="#fff" stroke-width="3" fill="none"/><path d="M16 27.5l5.5 5.5L32.5 22" stroke="#0d9488" stroke-width="3.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`],
   'bunsu.html':['#3b82f6',`<text x="15" y="20" font-size="16" font-weight="800" fill="#fff" text-anchor="middle" font-family="Arial">1</text><path d="M8 24h14" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/><text x="15" y="40" font-size="16" font-weight="800" fill="#fff" text-anchor="middle" font-family="Arial">2</text><circle cx="33" cy="24" r="9.5" fill="#fff"/><path d="M33 24V14.5a9.5 9.5 0 010 19z" fill="#fde68a"/>`],
   'sabun.html':['#8b5cf6',`<rect x="7" y="9" width="15" height="30" rx="2.5" fill="#fff"/><rect x="26" y="9" width="15" height="30" rx="2.5" fill="#fff"/><path d="M10.5 16h8M10.5 32h8M29.5 16h8M29.5 32h8" stroke="#c4b5fd" stroke-width="2.6" stroke-linecap="round"/><path d="M10.5 24h8" stroke="#f87171" stroke-width="3.4" stroke-linecap="round"/><path d="M29.5 24h8" stroke="#34d399" stroke-width="3.4" stroke-linecap="round"/>`],
@@ -443,6 +445,8 @@
           ['算数 宿題 切り上げ 切り捨て',1,'がい数や、億・兆の数の読み方がわかります']],
         'ichijikansu.html':[['一次関数 1次関数 直線の式 直線の方程式 2点を通る 二点を通る 傾き 切片 変化の割合 yの変域 変域 直線の交点 2直線 グラフの式',3,'直線の式や交点が、グラフと途中の式つきで出ます'],
           ['数学 宿題',1,'一次関数の答えを、グラフといっしょに確かめられます']],
+        'suuretsu.html':[['数列 等差数列 等比数列 階差数列 一般項 初項 公差 公比 シグマ しぐま σ 漸化式 部分分数 数列の和 フィボナッチ',3,'一般項や和が、途中の式つきで出ます'],
+          ['数学 宿題',1,'数列の一般項と和を、途中の式つきで確かめられます']],
         'mochimono.html':[['持ち物 もちもの 持ちもの 荷造り 荷作り 忘れ物 わすれもの 何を持って パッキング 旅行の準備 合宿の準備 面接の持ち物 試験の持ち物 チェックリスト 持っていく物',3,'ひな形を選ぶだけで、旅行・合宿・面接・試験の持ち物リストが作れます']],
         'juminzei.html':[['住民税 じゅうみんぜい 住民税いくら 住民税の計算 市民税 県民税 区民税 特別徴収 普通徴収 天引き 6月から 住民税が引かれる 新社会人 2年目 手取りが減る 住民税 非課税 住民税がかからない 110万 119万 均等割 所得割 森林環境税 住民税決定通知書 納付書',3,'前の年の年収から、住民税の1年の金額と毎月の天引きがわかります'],
           ['税金 手取り 給料 新社会人',1,'住民税の毎月の天引きと、2年目にいくら引かれるかがわかります']],
@@ -493,6 +497,7 @@
           if(P.length>1)return[['tab','m1',''],['how','two',''],...pt(P[0],1),...pt(P[1],2)];
           if(k&&s)return[['tab','m1',''],['how','ab',''],['a',k[1],k[0]],['b',s[1],s[0]]];
           if(P.length&&(k||s))return[['tab','m1',''],['how',k?'ap':'bp',''],k?['a',k[1],k[0]]:['b',s[1],s[0]],...pt(P[0],1)];return[]},
+        'suuretsu.html':t=>{t=t.replace(/[−ー]/g,'-').replace(/まいなす/g,'-');const n='(-?\\d+(?:\\.\\d+)?(?:\\/\\d+)?)',g=k=>t.match(new RegExp(k+'\\s*(?:が|は|=|:)?\\s*'+n)),a=g('初項'),d=g('公差'),r=g('公比'),N=t.match(/第\s*(\d{1,4})\s*項|(\d{1,4})\s*項(?:目|まで)/);if(d||r)return[['tab','m2',''],['tab',d?'t1':'t2',''],['kn','1',''],...(a?[['a',a[1],a[0]]]:[]),['d',(d||r)[1],(d||r)[0]],...(N?[['n',N[1]||N[2],N[0]]]:[])];const L=t.match(/-?\d+(?:\/\d+)?(?:\s*[,、]\s*-?\d+(?:\/\d+)?){2,}/);return L&&/数列|一般項|規則|階差|等差|等比|つづき|続き/.test(t)?[['tab','m1',''],['ls',L[0],L[0]]]:[]},
         'gaisu.html':t=>{if(/円|税/.test(t)||!/四捨五入|切り上げ|切り捨て|がい数|概数/.test(t))return[];const m=t.match(/\d[\d,]*(?:\.\d+)?/),x=m&&m[0].replace(/,/g,'');if(!x||x.length<2&&!/\./.test(x))return[];const h=/切り上げ/.test(t)?'u':/切り捨て/.test(t)?'d':'r',P={'一の':0,'十の':1,'百の':2,'千の':3,'一万の':4,'万の':4,'十万の':5,'百万の':6,'小数第一':-1,'小数第二':-2},q=t.match(/(小数第[一二]|百万の|十万の|一万の|万の|千の|百の|十の|一の)位(まで|で|を)/),k=one(t,/上から\s*(\d)/);return[['tab','m1',''],['x',x,x],['hw',h,''],...(k?[['sp','k',''],['kt',k,'上から'+k+'けた']]:q?[['sp',q[2]==='まで'?'to':'at',''],['p',P[q[1]],q[0]]]:[])]},
         'kakuritsu.html':t=>{if(!/さいころ/.test(t))return[];const n=one(t,/(\d)\s*(?:つ|個|こ|回)/),v=one(t,/和が\s*(\d{1,2})/);return v!==null&&v!==undefined&&v&&!/(以上|以下|倍数)/.test(t)?[['tab','m1',''],['dn',n||2,(n||2)+'こ'],['dc','sum',''],['dv',v,'和が'+v]]:[]},
         'tenkai.html':t=>{const s=t.replace(/²/g,'^2').replace(/³/g,'^3').replace(/\s*([-+−×÷*\/^()])\s*/g,'$1').replace(/([a-z)])([23])(?!\d)/g,'$1^$2');if(s.includes('='))return[];const m=s.match(/[-+−×÷*\/^().\da-z]*[a-z][-+−×÷*\/^().\da-z]*/);if(!m||m[0].length>30||!/[-+−(]/.test(m[0])||!/\d/.test(m[0])&&!/[()+]/.test(m[0])||/[a-z]{3}/.test(m[0]))return[];return[['tab',/因数|いんすう/.test(t)||!/展開|てんかい|\(|[×÷*\/]/.test(t)&&/\^/.test(m[0])?'m2':'m1',''],['e1',m[0],m[0]]]},
@@ -577,6 +582,7 @@
           if(hit){s+=h.p+Math.min(hit-1,2)*0.5;if(h.p>best){best=h.p;r=h.r}}});
         if(x.f==='tenkai.html'&&FILL[x.f](text).length&&/^[-+−×÷*\/^().\da-z²³\s]+$/.test(text)){s+=6;r=r||'展開も因数分解も、途中の式つきで出ます'}
         if(x.f==='ichijikansu.html'&&FILL[x.f](text).length){s+=5;r=r||'直線の式や交点が、グラフと途中の式つきで出ます'}
+        if(x.f==='suuretsu.html'&&FILL[x.f](text).length){s+=5;r=r||'一般項や和が、途中の式つきで出ます'}
         if(x.f==='junjo.html'&&FILL[x.f](text).length){s+=8;r=r||'どこから計算するかを、1行ずつ見られます'}
         if(x.f==='junretsu.html'&&(/\d\s*[pc]\s*\d/.test(text)||/から.*(選|えら|並|なら)/.test(text))&&FILL[x.f](text).length){s+=4;r=r||'何通りあるかが、途中の式つきでわかります'}
         if((x.f==='bunsu.html'||x.f==='houteishiki.html')&&FILL[x.f](text).length){s+=4;r=r||'途中の式つきで、答えが出ます'} // 「1/2+1/3」「2x+3=7」のように式だけを入れたとき
