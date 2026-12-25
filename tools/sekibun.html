@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>積分の計算｜不定積分・定積分・面積を図と途中の式つきで（数学Ⅱ） | べんりツール箱</title>
+<meta name="description" content="x^2-2x+3 のような式を入れるだけで、不定積分（積分定数Cや条件つき）、定積分の値、放物線と直線・2つの放物線・3次関数とx軸で囲まれた面積を、グラフと途中の式つきで出す無料ツール。6分の1公式でのたしかめも。数学Ⅱの宿題の答え合わせに。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lv{display:block;font-size:.82rem;margin:0 0 4px;padding-top:6px}
+.lv b{display:inline-block;background:#dbeafe;color:#1d4ed8;border-radius:6px;padding:1px 8px;margin-right:4px;font-size:.78rem}
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.opts>div{min-width:0}
+.seg2{display:flex;gap:6px;margin:0 0 12px}
+.seg2 label{flex:1;position:relative;display:flex;flex-direction:column;justify-content:center;text-align:center;border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 6px;font-size:.92rem;font-weight:700;color:var(--sub);cursor:pointer;line-height:1.4}
+.seg2 small{font-weight:400}
+.seg2 input{position:absolute;left:0;opacity:0;width:1px;height:1px}
+.seg2 label:has(input:checked){background:var(--accent);border-color:var(--accent);color:#fff}
+.seg2 label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts input[type=text]{width:100%;font-size:1.15rem;letter-spacing:.03em}
+.opts select{width:100%}
+.pad{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}
+.pad button{background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;padding:0;min-height:42px;font-weight:700;font-size:1.05rem}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.read{font-size:.88rem;color:var(--sub);margin:4px 0 0;line-height:2;overflow-x:auto;white-space:nowrap}
+.read:empty{display:none}
+.read b{color:var(--text);font-size:1rem;margin-left:4px}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.85rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.75rem;font-weight:800;color:#1d4ed8;line-height:1.5;overflow-x:auto}
+.res .sub{margin:4px 0 0;font-size:.92rem;line-height:1.7}
+.stats{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+.stat .n{font-size:1.15rem;overflow-wrap:anywhere}
+.stat .n small{display:block;font-size:.8rem;font-weight:600;color:var(--sub)}
+#msg{font-weight:700;line-height:1.6;margin:4px 0 10px;color:#b45309}
+#msg:empty{display:none}
+.f{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.25;margin:0 2px;text-align:center}
+.f i{font-style:normal;padding:0 4px}.f i:first-child{border-bottom:1.8px solid currentColor}
+.res .big .f{font-size:1.4rem}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;gap:8px}
+.steps li{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;counter-increment:s}
+.steps p{margin:0 0 4px;font-size:.88rem;color:var(--sub);line-height:1.6}
+.steps p::before{content:counter(s);display:inline-block;width:1.6em;height:1.6em;line-height:1.6em;border-radius:50%;background:#dbeafe;color:#1d4ed8;font-weight:800;text-align:center;font-size:.78rem;margin-right:7px}
+.ex{font-size:1.08rem;font-weight:600;line-height:2;overflow-x:auto}
+.warn2{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:10px 14px;margin:12px 0;font-size:.9rem;line-height:1.7}
+.ex .f,.read .f{margin:5px 2px}
+.rt{white-space:nowrap}.rt i,.f i .rt i{font-style:normal;border-bottom:0!important;border-top:1.6px solid currentColor;padding:0 2px 0 1px}
+.ex .two{display:block}
+.quick button:not(.i){padding:6px 12px;font-size:.85rem;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.fig{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px}
+.fig svg{display:block;width:100%;max-width:380px;margin:0 auto;height:auto}
+.fig text{font-size:11px;fill:#475569;paint-order:stroke;stroke:#fff;stroke-width:3px}
+.fig text.p{font-size:12.5px;font-weight:700;fill:#dc2626}
+.x{font-style:italic;font-family:Georgia,"Times New Roman",serif}
+.ins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.opts .ins input[type=text]{font-size:1.02rem;padding:9px 6px}
+.ins .lbl{gap:4px;font-size:.84rem}
+.pad.p5{grid-template-columns:repeat(6,minmax(0,1fr))}
+.fig text{font-size:13px;font-weight:700;fill:#1f2328;stroke-width:4px}
+.fig text.v{fill:#1d4ed8}.fig text.q{fill:#dc2626}.fig text.s{font-size:11px;font-weight:600;fill:#64748b}
+.stat .n small{display:block;font-size:.8rem;font-weight:600;color:var(--sub)}
+.res .big small{font-size:.92rem;font-weight:600;color:var(--sub);white-space:nowrap}
+.stat .n .f{font-size:.84em}.f i{white-space:nowrap}.stat{min-width:0}.stat .n{overflow-x:auto}
+.case{font-size:1.02rem;margin:1.3em 0 .4em;color:#1d4ed8}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.tw table{width:100%;border-collapse:collapse;font-size:.95rem}
+.tw th,.tw td{border-bottom:1px solid var(--line);padding:5px 8px;text-align:center;white-space:nowrap}
+.tw th{background:#f8fafc;color:var(--sub);font-size:.84rem}
+.tw tr:last-child td{border-bottom:0}
+.tw tbody tr{cursor:pointer}.tw tr.me td{background:#eff6ff;font-weight:700}
+.seg2 label{padding:9px 3px;font-size:.86rem}
+.five{flex-wrap:wrap}.five label{flex:1 1 30%}
+.gp{display:grid;gap:10px}.gp>*,.ins>*{min-width:0}
+.ins.two2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ins.four{grid-template-columns:1.25fr 1fr 1fr 1.25fr}
+.opts .ins select{padding:9px 4px;font-size:.95rem}
+.pad{grid-template-columns:repeat(7,minmax(0,1fr))}
+.fm{margin:0;font-size:1.05rem;font-weight:600;text-align:center;background:#f8fafc;border-radius:8px;padding:6px;overflow-x:auto;white-space:nowrap}.fm b{color:#dc2626}
+.stat .n{padding-top:4px}.nw{white-space:nowrap}.note{font-size:.88rem;color:var(--sub);line-height:1.7}
+.read .f{margin:3px 2px}.res .big{line-height:1.9}
+.stat .n small{white-space:normal}
+.pad{grid-template-columns:repeat(5,minmax(0,1fr))}
+.big sup,.ex sup,.stat sup,.read sup,.steps sup,.tw sup{font-size:.68em;line-height:0}.res .big{font-size:1.3rem}.res .big small{white-space:normal}
+.read{white-space:normal;overflow-wrap:anywhere}
+.zg td{min-width:2.6em}.zg td small{display:block;font-size:.76rem;color:var(--sub)}.zg .up{color:#dc2626;font-size:1.25rem;font-weight:700}.zg .dn{color:#2563eb;font-size:1.25rem;font-weight:700}
+.tw .zg tr{cursor:default}.tw .zg tbody tr{cursor:default}.zg th{position:sticky;left:0}
+.gtbl td,.gtbl th{text-align:left!important}.gtbl td:last-child{white-space:nowrap}.gtbl td{white-space:normal!important;line-height:2}
+.more{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:12px 0}.more summary{cursor:pointer;font-weight:700;color:var(--accent)}
+.ig{display:inline-flex;align-items:center;vertical-align:middle;margin:0 1px}.ig>b{font-weight:400;font-size:1.75em;line-height:1.1}.ig>b.k{font-size:1.9em;font-weight:300}.ig>span{display:inline-flex;flex-direction:column;justify-content:space-between;font-size:.72em;line-height:1.25;gap:.55em;margin:0 3px 0 0}.ig s{text-decoration:none}.ig .f{margin:0}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>積分の計算（不定積分・定積分・面積）</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead"><span class="lv"><b>数Ⅱ</b>で習います</span>x²−2x+3 のような式を入れると、不定積分と定積分、グラフで囲まれた部分の面積を、図と途中の式つきで出します。</p>
+
+<div class="lbl">すること <button type="button" class="i" data-tip="「不定積分」は ＋C のつく答え、「定積分」は ∫ の上と下に数があるもの、「面積」はグラフと x軸、または2つのグラフで囲まれた部分の広さです。" aria-label="説明">i</button></div>
+<div class="seg2" role="radiogroup" aria-label="計算の種類"><label><input type="radio" name="mode" id="m1" value="1" checked>不定積分<small>＋C の形</small></label><label><input type="radio" name="mode" id="m2" value="2">定積分<small>a から b まで</small></label><label><input type="radio" name="mode" id="m3" value="3">面積<small>囲まれた部分</small></label></div>
+<p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
+<div class="opts">
+  <div><div class="lbl"><label for="e" id="l-e">積分する式 f(x)</label> <button type="button" class="i" data-tip="x の式を入れます。2乗は「x^2」か「x²」、分数は「1/3x^3」のように書きます。(x+1)(x-3) のような、かっこのある式も使えます。6次式までです。" aria-label="説明">i</button></div><input type="text" id="e" autocomplete="off" autocapitalize="off" placeholder="例: x^2-2x+3"></div>
+  <div id="b1"><div class="ins two2"><div><div class="lbl"><label for="u" id="l-u">条件の x</label> <button type="button" class="i" data-tip="「F(1)＝2」のような条件があるとき、かっこの中の数（1）を入れます。条件がなければ空欄にします。" aria-label="説明">i</button></div><input type="text" id="u" autocomplete="off" autocapitalize="off" placeholder="なくてもOK"></div><div><div class="lbl"><label for="v" id="l-v">そのときの F(x)</label> <button type="button" class="i" data-tip="「F(1)＝2」なら、右の数（2）を入れます。" aria-label="説明">i</button></div><input type="text" id="v" autocomplete="off" autocapitalize="off" placeholder="なくてもOK"></div></div></div>
+  <div id="b2" hidden><div class="ins two2"><div><div class="lbl"><label for="a" id="l-a">下のはし（∫ の下）</label> <button type="button" class="i" data-tip="∫ の下に書いてある数です。ここから積分を始めます。√2 のような数も使えます。" aria-label="説明">i</button></div><input type="text" id="a" autocomplete="off" autocapitalize="off" placeholder=""></div><div><div class="lbl"><label for="b" id="l-b">上のはし（∫ の上）</label> <button type="button" class="i" data-tip="∫ の上に書いてある数です。ここまで積分します。" aria-label="説明">i</button></div><input type="text" id="b" autocomplete="off" autocapitalize="off" placeholder=""></div></div></div>
+  <div id="b3" class="gp" hidden><div><div class="lbl"><label for="e2" id="l-e2">2つめの式 y ＝ g(x)</label> <button type="button" class="i" data-tip="もう1つのグラフの式です。x軸と囲まれた部分を求めるときは、空欄のままにします。" aria-label="説明">i</button></div><input type="text" id="e2" autocomplete="off" autocapitalize="off" placeholder="空欄なら x軸"></div><div class="ins two2"><div><div class="lbl"><label for="p" id="l-p">範囲の左</label> <button type="button" class="i" data-tip="「x＝0 から x＝3 まで」や「直線 x＝0、x＝3 で囲まれた」とあるときの、左の数です。なければ空欄にします。" aria-label="説明">i</button></div><input type="text" id="p" autocomplete="off" autocapitalize="off" placeholder="なくてもOK"></div><div><div class="lbl"><label for="q" id="l-q">範囲の右</label> <button type="button" class="i" data-tip="範囲の右の数です。片方だけ入れたときは、もう片方を0と考えます。" aria-label="説明">i</button></div><input type="text" id="q" autocomplete="off" autocapitalize="off" placeholder="なくてもOK"></div></div></div>
+  <p class="read" id="rd" style="margin:-4px 0 0"></p>
+  <div><div class="lbl">記号のボタン <button type="button" class="i" data-tip="スマホで出しにくい記号を、カーソルの場所に入れます。「x³」を押すと x^3 が入ります。" aria-label="説明">i</button></div><div class="pad" id="pad"><button type="button" data-t="x">x</button><button type="button" data-t="x^2">x²</button><button type="button" data-t="x^3">x³</button><button type="button" data-t="^">^</button><button type="button" data-t="(">(</button><button type="button" data-t=")">)</button><button type="button" data-t="/">/</button><button type="button" data-t="+">＋</button><button type="button" data-t="-">−</button><button type="button" data-t="" aria-label="1文字消す">⌫</button></div></div>
+  <div class="quick" id="exs"></div>
+</div>
+<p id="msg" aria-live="polite"></p>
+<div id="out"></div>
+
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>使い方</h2>
+<p>x の整式（x² や x³ の式）を<mark class="t">積分</mark>するツールです。「不定積分」「定積分」「面積」からえらんで、式を「x^2-2x+3」のように入れてください。かっこのある式は、自動で外してから積分します。面積では、2つめの式を空欄にすると、x軸と囲まれた部分を計算します。</p>
+<h2>不定積分のやり方</h2>
+<p>積分は、微分の逆の計算です。<mark class="k">右上の数を1ふやして、その数でわります</mark>。x² なら x³ を3でわった形、5 のような数だけの項は 5x になります。<mark class="t">不定積分</mark>の答えには、<b>積分定数 C</b> をわすれずにつけます。微分してもとの式にもどれば、正しく計算できています。</p>
+<h2>定積分の計算</h2>
+<p><mark class="t">定積分</mark>は、積分した式に上の数を入れた値から、下の数を入れた値をひきます。<mark class="k">ひくときは、下の数を入れた値の全体にかっこをつけます</mark>。ここで符号をまちがえる人がとても多いです。定積分では C が消えるので、書く必要はありません。</p>
+<h2>面積と定積分のちがい</h2>
+<p>グラフが x軸より下にある所では、定積分の値はマイナスになります。面積はいつもプラスなので、<mark class="k">上にある式から下にある式をひいて積分します</mark>。上下が入れかわる所があるときは、そこで分けて計算し、最後にたします。まじわる点を先に求めて、かんたんな図をかくのがコツです。</p>
+<h2>6分の1公式</h2>
+<p>放物線と直線や、2つの放物線だけで囲まれた面積は、<mark class="t">6分の1公式</mark>で早く出せます。まじわる所が α と β で、x² の係数の差が a なら、|a|÷6×(β−α)³ です。このツールでは、使える問題のときに、公式での答えも出して見くらべられます。<b>x＝0 や x＝3 のような縦の線で囲まれるときは使えません</b>。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>「不定積分」「定積分」「面積」から選びます。</li><li>式と、必要なら範囲を入れます。2乗は「x^2」と書くか、ボタンで入れます。</li><li>答えと図、途中の式が出ます。</li></ol>
+  <div class="tips">💡 「読みとった式」が、問題と同じになっているかを先にたしかめてください。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+const $=id=>document.getElementById(id);
+const ab=x=>x<0n?-x:x,gcd=(a,b)=>{a=ab(a);b=ab(b);while(b)[a,b]=[b,a%b];return a},lcm=(a,b)=>a/gcd(a,b)*b;
+const Q=(n,d=1n)=>{n=BigInt(n);d=BigInt(d);if(d<0n){n=-n;d=-d}const g=gcd(n,d)||1n;return{n:n/g,d:d/g}};
+const qa=(a,b)=>Q(a.n*b.d+b.n*a.d,a.d*b.d),qm=(a,b)=>Q(a.n*b.n,a.d*b.d),qv=(a,b)=>Q(a.n*b.d,a.d*b.n),qf=q=>Number(q.n)/Number(q.d);
+const isq=n=>{if(n<2n)return n;let x=BigInt(Math.floor(Math.sqrt(Number(n))));while(x*x>n)x--;while((x+1n)*(x+1n)<=n)x++;return x};
+const BIG=10n**24n;
+const surd=n=>{const s=isq(n);if(s*s===n)return[s,1n];let m=1n,k=n;for(let p=2n;p*p<=k&&p<4000n;p++)while(k%(p*p)===0n){k/=p*p;m*=p}const t=isq(k);return t*t===k?[m*t,1n]:[m,k]};
+// ---- √をふくむ数: {k: 分数} の和（k は√の中の整数）
+const sc=s=>{for(const k in s)if(!s[k].n)delete s[k];return s},R=q=>sc({1:q}),sa=(a,b)=>{const r={...a};for(const k in b)r[k]=r[k]?qa(r[k],b[k]):b[k];return sc(r)};
+const sm=(a,b)=>{const r={};for(const i in a)for(const j in b){const x=BigInt(i),y=BigInt(j),g=gcd(x,y),k=String(x/g*(y/g)),q=qm(qm(a[i],b[j]),Q(g));r[k]=r[k]?qa(r[k],q):q}return sc(r)};
+const sf=s=>Object.keys(s).reduce((t,k)=>t+qf(s[k])*Math.sqrt(Number(k)),0),isR=s=>Object.keys(s).every(k=>k==='1'),rq=s=>s[1]||Q(0);
+const pf=n=>{for(let p=2n;p*p<=n&&p<4000n;p++)if(n%p===0n)return p;return n};
+function inv(s){let u=R(Q(1)),t=s;for(let i=0;i<8&&!isR(t);i++){const k=Object.keys(t).find(k=>k!=='1'),p=pf(BigInt(k)),c={};for(const j in t)c[j]=BigInt(j)%p===0n?Q(-t[j].n,t[j].d):t[j];u=sm(u,c);t=sm(t,c)}return isR(t)&&rq(t).n?sm(u,R(qv(Q(1),rq(t)))):null}
+const rs=q=>{if(q.n<0n)return null;const[m,k]=surd(q.n*q.d);return sc({[k]:Q(m,q.d)})};
+function ssq(s){const K=Object.keys(s);if(!K.length)return{};if(isR(s))return rs(rq(s));if(K.length===2&&s[1]){const k=K.find(x=>x!=='1'),p=s[1],q=s[k],D=qa(qm(p,p),qm(qm(q,q),Q(-BigInt(k))));if(D.n<0n)return null;const d=rs(D);if(!isR(d))return null;const h=Q(1,2),u=rs(qm(qa(p,rq(d)),h)),w=qm(qa(p,Q(-rq(d).n,rq(d).d)),h),v=w.n<0n?null:rs(w);if(!u||!v)return null;const r=sa(u,q.n<0n?sm(v,R(Q(-1))):v);return sf(r)<0?sm(r,R(Q(-1))):r}return null}
+// ---- 値 {s:正確な形 または null, f:小数}
+const W=(s,f)=>{if(s&&Object.values(s).some(q=>ab(q.n)>BIG||q.d>BIG))s=null;return{s,f:s?sf(s):f}},wr=(n,d=1)=>W(R(Q(n,d)));
+const wa=(a,b)=>W(a.s&&b.s&&sa(a.s,b.s),a.f+b.f),wm=(...x)=>x.reduce((a,b)=>W(a.s&&b.s&&sm(a.s,b.s),a.f*b.f)),wn=a=>wm(a,wr(-1)),ws=(a,b)=>wa(a,wn(b)),wi=a=>W(a.s&&inv(a.s),1/a.f),wv=(a,b)=>wm(a,wi(b)),wq=a=>W(a.s&&ssq(a.s),Math.sqrt(Math.max(0,a.f)));
+// ---- 表示
+const fr=(a,b)=>`<span class="f"><i>${a}</i><i>${b}</i></span>`,rt=n=>/class="f"/.test(n)?`√(${n})`:`<span class="rt">√<i>${n}</i></span>`;
+const near=(x,p)=>{if(Math.abs(x)<1e-12)return'0';const a=Math.abs(x),k=p??(a>=100?2:a>=1?3:4);const s=a.toFixed(k).replace(/\.?0+$/,'');return(x<0?'−':'')+s};
+const decs=q=>{let d=q.d,a=0,b=0;while(d%2n===0n){d/=2n;a++}while(d%5n===0n){d/=5n;b++}return d===1n?Math.max(a,b):-1};
+let DE=false;
+function xs(s){const K=Object.keys(s).sort((a,b)=>+a-+b);if(K.length>1&&s[K[0]].n<0n)K.sort((a,b)=>(s[a].n<0n)-(s[b].n<0n)||+a-+b);if(!K.length)return'0';if(DE&&isR(s)&&decs(s[1])>=0&&decs(s[1])<5)return near(sf(s),6);const D=K.reduce((m,k)=>lcm(m,s[k].d),1n);const t=K.map((k,i)=>{const n=s[k].n*(D/s[k].d),a=ab(n);return(n<0n?(i?' − ':'−'):i?' ＋ ':'')+(k==='1'?a:(a===1n?'':a)+rt(k))}).join('');
+  if(D===1n)return t;const n=K.length===1&&s[K[0]].n<0n;return(n?'−':'')+fr(n?t.slice(1):t,D)}
+const X=v=>v.s?xs(v.s):'約'+near(v.f),sum=v=>v.s&&Object.keys(v.s).length>1&&!Object.values(v.s).some(q=>q.d>1n),Xp=v=>v.f<0||sum(v)?`(${X(v)})`:X(v),sqr=v=>v.s&&isR(v.s)&&rq(v.s).d===1n&&v.f>=0?X(v)+'²':`(${X(v)})²`;
+const tm=v=>v.s&&isR(v.s)&&decs(rq(v.s))>=0&&decs(rq(v.s))<5;
+const ap=v=>tm(v)&&rq(v.s).d!==1n&&!DE?near(v.f,5):v.s&&!(isR(v.s)&&(rq(v.s).d===1n||DE&&decs(rq(v.s))>=0))?'約'+near(v.f):'';
+const I=c=>`<span class="x">${c}</span>`;
+// ---- 角 {d:度(分数) または null, f:度の小数, sin, cos}
+const TB={0:['0','1'],15:['√6/4-√2/4','√6/4+√2/4'],30:['1/2','√3/2'],45:['√2/2','√2/2'],60:['√3/2','1/2'],75:['√6/4+√2/4','√6/4-√2/4'],90:['1','0']};
+const ERR=m=>{throw{m}};
+function parse(t,nm){const s=t.normalize('NFKC').replace(/[−‐―–ー]/g,'-').replace(/[×✕*・]/g,'*').replace(/÷|⁄/g,'/').replace(/[°度\s,]/g,''),T=s.match(/\d+(?:\.\d+)?|\.\d+|./g)||[];let i=0;const bad=()=>ERR(`「${nm}」の数が読めません。5 や 2.5、3/5、2√3、1+√3 のように入れてください。`);if(s.length>40)bad();
+  const num=t=>{const[a,b='']=t.split('.');if(t.length>10)bad();return R(Q(BigInt((a||'0')+b),10n**BigInt(b.length)))};
+  const E=()=>{let a=M();while(T[i]==='+'||T[i]==='-'){const o=T[i++],b=M();a=sa(a,o==='-'?sm(b,R(Q(-1))):b)}return a},M=()=>{let a=U();for(;;){if(T[i]==='*'){i++;a=sm(a,U())}else if(T[i]==='/'){i++;const b=inv(U());if(!b)bad();a=sm(a,b)}else if(T[i]==='√'||T[i]==='(')a=sm(a,P());else return a}},U=()=>T[i]==='-'?(i++,sm(U(),R(Q(-1)))):T[i]==='+'?(i++,U()):P(),
+  P=()=>{const t=T[i++];if(t==='('){const e=E();if(T[i++]!==')')bad();return e}if(t==='√'){const e=P(),r=ssq(e);if(!r)bad();return r}if(t&&/^[\d.]*\d$/.test(t))return num(t);bad()};
+  const e=E();if(i<T.length)bad();return W(e)}
+const LIT={};const lit=t=>LIT[t]||(LIT[t]=parse(t,''));
+const eqv=(a,b)=>a.s&&b.s&&!Object.keys(sa(a.s,sm(b.s,R(Q(-1))))).length;
+let ST=[];const step=(t,...e)=>ST.push([t,e.filter(Boolean).join('<br>')]);
+const tip=(t,d)=>`${t} <button type="button" class="i" data-tip="${d}" aria-label="説明">i</button>`;
+const stat=(v,l,d)=>`<div class="stat"><div class="n">${v}</div><div class="l">${tip(l,d)}</div></div>`,vv=v=>X(v)+(ap(v)?`<small>${ap(v)}</small>`:'');
+const steps=s=>`<h2 class="sub">${tip('途中の式','答えが出るまでの計算を、順番に書いたものです。自分のノートとくらべてください。')}</h2><ol class="steps">${s.map(a=>`<li><p>${a[0]}</p>${a[1]?`<div class="ex">${a[1]}</div>`:''}</li>`).join('')}</ol>`;
+function tx(h){const d=document.createElement('div');d.innerHTML=h;d.querySelectorAll('.rt>i').forEach(e=>{if(/[＋−]/.test(e.textContent))e.textContent=`(${e.textContent})`});let f;while(f=[...d.querySelectorAll('.f')].find(e=>!e.querySelector('.f'))){const[a,b]=[...f.children].map(e=>e.textContent);f.replaceWith((/[＋−]/.test(a)?`(${a})`:a)+'/'+b)}return d.textContent}
+// ---- 整式（係数は分数の配列。P[n] が xⁿ の係数）
+const Z=Q(0),ONE=Q(1),q0=q=>!q.n,qn=q=>Q(-q.n,q.d),tr=P=>{P=P.slice();while(P.length&&q0(P[P.length-1]))P.pop();return P},dg=P=>P.length-1;
+const pa=(a,b)=>tr(Array.from({length:Math.max(a.length,b.length)},(_,i)=>qa(a[i]||Z,b[i]||Z))),pk=(a,k)=>tr(a.map(x=>qm(x,k))),ps=(a,b)=>pa(a,pk(b,Q(-1))),pm=(a,b)=>{const r=Array.from({length:a.length+b.length},()=>Z);a.forEach((x,i)=>b.forEach((y,j)=>r[i+j]=qa(r[i+j],qm(x,y))));return tr(r)};
+const pd=P=>tr(P.slice(1).map((c,i)=>qm(c,Q(i+1)))),pf0=P=>{const c=P.map(qf);return x=>c.reduceRight((s,k)=>s*x+k,0)},pq=(P,x)=>P.reduceRight((s,k)=>qa(qm(s,x),k),Z),pw=(P,v)=>P.reduceRight((s,k)=>wa(wm(s,v),W(R(k))),W({}));
+const pdiv=(a,b)=>{a=tr(a);const q=[];while(a.length>=b.length){const c=qv(a[a.length-1],b[b.length-1]),k=a.length-b.length;q[k]=c;a=tr(ps(a,Array.from({length:k},()=>Z).concat(pk(b,c))))}return[Array.from(q,x=>x||Z),a]},pg=(a,b)=>{while(b.length)[a,b]=[b,pdiv(a,b)[1]];return pk(a,qv(ONE,a[a.length-1]))};
+// 実数の答えを小さい順に全部（重なる答えは1つ）。分数・√で書けるものは正確に
+function nums(P){const n=dg(P);if(n<1)return[];if(n===1)return[-qf(P[0])/qf(P[1])];const f=pf0(P),B=1+Math.max(...P.slice(0,-1).map(c=>Math.abs(qf(c)/qf(P[n])))),T=[-B,...nums(pd(P)).filter(x=>Math.abs(x)<B),B],r=[];for(let i=0;i<T.length-1;i++){let a=T[i],b=T[i+1],fa=f(a),fb=f(b);if(fa*fb>0)continue;if(fa===0){r.push(a);continue}if(fb===0){r.push(b);continue}for(let j=0;j<200;j++){const m=(a+b)/2;if(m===a||m===b)break;f(m)*fa>0?a=m:b=m}r.push((a+b)/2)}return r.filter((x,i)=>!i||x-r[i-1]>1e-12)}
+function roots(P){P=tr(P);if(dg(P)<1)return[];const g=pg(P,pd(P));if(dg(g)>0)P=pdiv(P,g)[0];const out=[];const L=P.reduce((m,c)=>lcm(m,c.d),1n),lead=ab(P[dg(P)].n*(L/P[dg(P)].d)),ds=[];for(let d=1n;d<=3000n&&d<=lead;d++)if(lead%d===0n)ds.push(d);if(lead<10n**15n&&!ds.includes(lead))ds.push(lead);
+  for(const x of nums(P))for(const d of ds){const y=x*Number(d);if(Math.abs(y)>1e14)break;const c=Q(BigInt(Math.round(y)),d);if(Math.abs(y-Math.round(y))<1e-5*(1+Math.abs(y)*1e-6)&&q0(pq(P,c))){out.push(W(R(c)));P=pdiv(P,[qn(c),ONE])[0];break}}
+  const n=dg(P);if(n===2){const[c,b,a]=P,D=qa(qm(b,b),qm(Q(-4),qm(a,c)));if(D.n>0n){const s=wq(W(R(D))),h=W(R(qv(ONE,qm(Q(2),a)))),m=W(R(qn(b)));out.push(wm(ws(m,s),h),wm(wa(m,s),h))}}else if(n===4&&q0(P[1])&&q0(P[3])){for(const u of roots([P[0],P[2],P[4]]))if(u.f>1e-12){const s=wq(u);out.push(s,wn(s))}}else if(n>0)nums(P).forEach(x=>out.push(W(null,x)));return out.sort((a,b)=>a.f-b.f)}
+// ---- 表示
+let VX='x';const vx=()=>`<i class="x">${VX}</i>`,sp=n=>n<2?'':`<sup>${n}</sup>`,cs=(q,one)=>one&&ab(q.n)===q.d?'':xs(R(Q(ab(q.n),q.d)));
+const term=(q,n,v=vx())=>cs(q,n>0)+(n?v+sp(n):''),pstr=(P,v)=>{let s='';for(let n=dg(P);n>=0;n--){const q=P[n];if(q0(q))continue;s+=(s?(q.n<0n?' − ':' ＋ '):q.n<0n?'−':'')+term(q,n,v)}return s||'0'};
+const xm=(v,n)=>{const h=z0(v)?vx():v.f<0?`(${vx()} ＋ ${X(wn(v))})`:`(${vx()} − ${sum(v)?`(${X(v)})`:X(v)})`;return h+(n>1?sp(n):'')},z0=v=>v.s?!Object.keys(v.s).length:Math.abs(v.f)<1e-12;
+// 因数の形（答えが全部分数か√のとき）。r: 答え
+function fac(P,r){if(!r.length||r.some(v=>!v.s))return'';let A=P,h='';for(const v of r.slice().sort((a,b)=>Math.abs(a.f)-Math.abs(b.f)||b.f-a.f)){if(!isR(v.s))continue;let m=0;const d=[qn(rq(v.s)),ONE];for(;;){const[q,e]=pdiv(A,d);if(e.length)break;A=q;m++}if(m)h+=xm(v,m)}if(!h)return'';if(dg(A)===0){const c=A[0];return(ab(c.n)===c.d?c.n<0n?'−':'':X(W(R(c))))+h}const g=A.reduce((m,c)=>({n:gcd(m.n,c.n),d:lcm(m.d,c.d)}),{n:0n,d:1n});let k=Q(g.n,g.d);if(A[dg(A)].n<0n)k=qn(k);return(ab(k.n)===k.d?k.n<0n?'−':'':X(W(R(k))))+h+`(${pstr(pk(A,qv(ONE,k)))})`}
+// 代入した式
+const subst=(P,v)=>{let s='';const b=v.f<0||!(v.s&&isR(v.s)&&rq(v.s).d===1n)?`(${X(v)})`:X(v);for(let n=dg(P);n>=0;n--){const q=P[n];if(q0(q))continue;const c=cs(q,n>0);s+=(s?(q.n<0n?' − ':' ＋ '):q.n<0n?'−':'')+c+(n?(c?' × ':'')+b+sp(n):'')}return s||'0'};
+// ---- 式の読みとり（x の整式。eval は使わない）
+function poly(t,nm){let s=t.normalize('NFKC').toLowerCase().replace(/[−‐―–ー]/g,'-').replace(/[×✕*・]/g,'*').replace(/÷|⁄/g,'/').replace(/\s/g,'').replace(/^(?:y|f\(x\)|g\(x\))=/,'');s=t.match(/[²³⁴⁵⁶]/)?t.replace(/[²³⁴⁵⁶]/g,c=>'^'+'²³⁴⁵⁶'.indexOf(c).toString().replace(/\d/,d=>+d+2)).normalize('NFKC').toLowerCase().replace(/[−‐―–ー]/g,'-').replace(/[×✕*・]/g,'*').replace(/÷|⁄/g,'/').replace(/\s/g,'').replace(/^(?:y|f\(x\)|g\(x\))=/,''):s;
+  s=s.replace(/([x)])(\d)/g,'$1^$2');const bad=m=>ERR(m||`「${nm}」が読めません。x^3-3x+1 のように、x の式を入れてください。`);if(s.length>80)bad('式が長すぎます。');if(/sin|cos|tan|log|√|e\^/.test(s))bad('このツールは、x² や x³ などの整式だけに対応しています。sin・cos・log・√ のある式は計算できません。');if(/[a-wyz]/.test(s))bad('文字は x だけにしてください。');const T=s.match(/\d+(?:\.\d+)?|\.\d+|./g)||[];let i=0,raw=false;const lim=p=>{if(dg(p)>6)bad('6次式までに対応しています。');if(p.some(c=>ab(c.n)>10n**15n||c.d>10n**9n))bad('数が大きすぎます。');return p};
+  const E=()=>{let a=M();while(T[i]==='+'||T[i]==='-'){const o=T[i++],b=M();a=o==='+'?pa(a,b):ps(a,b)}return a},M=()=>{let a=U();for(;;){if(T[i]==='*'){i++;a=lim(pm(a,U()))}else if(T[i]==='/'){i++;const b=U();if(dg(b)>0)bad('x でわる式（分母に x がある式）には対応していません。');if(!b.length)bad('0でわることはできません。');a=pk(a,qv(ONE,b[0]))}else if(T[i]==='x'||T[i]==='('||T[i]&&/[\d.]/.test(T[i]))a=lim(pm(a,Pw()));else return a}},U=()=>T[i]==='-'?(i++,pk(U(),Q(-1))):T[i]==='+'?(i++,U()):Pw(),
+  Pw=()=>{let a=At();while(T[i]==='^'){i++;const n=T[i++];if(!/^\d+$/.test(n||'')||+n>6)bad('2乗、3乗などの右上の数は、0から6までの整数にしてください。');let r=[ONE];for(let k=0;k<+n;k++)r=lim(pm(r,a));a=r}return a},At=()=>{const t=T[i++];if(t==='('){raw=true;const e=E();if(T[i++]!==')')bad();return e}if(t==='x')return[Z,ONE];if(t&&/^[\d.]+$/.test(t)&&/\d/.test(t)){if(t.length>12)bad('数が大きすぎます。');const[a,b='']=t.split('.');return tr([Q(BigInt((a||'0')+b),10n**BigInt(b.length))])}bad()};
+  if(!s)return Object.assign([],{});const e=E();if(i<T.length)bad();e.raw=raw||(s.match(/x/g)||[]).length>e.filter((c,k)=>k&&!q0(c)).length;return e}
+const blank=id=>!$(id).value.trim(),rat=(id,nm)=>{if(blank(id))return Z;const v=parse($(id).value,nm);if(!v.s||!isR(v.s))ERR(`「${nm}」は、√のない数で入れてください。`);if(Math.abs(v.f)>1e6)ERR(`「${nm}」の数が大きすぎます。`);return rq(v.s)};
+// ---- グラフ（よこ・たての目もりは1ずつ。広いときだけまとめる）
+function plot(o){let xa=Math.min(...o.xs),xb=Math.max(...o.xs),d=xb-xa,pad=Math.max(d*.28,1.2);xa-=pad;xb+=pad;if(xb-xa<5){const m=(xa+xb)/2;xa=m-2.5;xb=m+2.5}let ys=o.ys.slice();let ya=Math.min(...ys),yb=Math.max(...ys);const yp=Math.max((yb-ya)*.22,1.5);ya-=yp;yb+=yp;if(yb-ya<5){const m=(ya+yb)/2;ya=m-2.5;yb=m+2.5}if(!isFinite(xb-xa)||xb-xa>1e5||yb-ya>1e8)return'';
+  const L=30,Rr=330,W0=300,H=Math.max(200,Math.min(320,W0*(yb-ya)/(xb-xa))),sx=W0/(xb-xa),sy=H/(yb-ya),px=x=>L+(x-xa)*sx,py=y=>14+(yb-y)*sy,nice=(r)=>{let k=1;const S=[1,2,5];let i=0;while(r/k>45){i++;k=S[i%3]*10**Math.floor(i/3)}return k},gx=nice(xb-xa),gy=nice(yb-ya),lab=(g,s,m)=>{let i=0,k=g;const S=[1,2,5];while(k*s<m){i++;k=g*S[i%3]*10**Math.floor(i/3)}return k},lx=lab(gx,sx,22),ly=lab(gy,sy,16),f1=x=>x.toFixed(1);let s=`<defs><clipPath id="cp"><rect x="${L}" y="14" width="${W0}" height="${f1(H)}"/></clipPath></defs>`;
+  for(let i=Math.ceil(xa/gx);i*gx<=xb;i++)s+=`<path d="M${f1(px(i*gx))} 14V${f1(14+H)}" stroke="${i%5?'#e6ebf1':'#cbd5e1'}"/>`;for(let i=Math.ceil(ya/gy);i*gy<=yb;i++)s+=`<path d="M${L} ${f1(py(i*gy))}H${Rr}" stroke="${i%5?'#e6ebf1':'#cbd5e1'}"/>`;
+  const ax=Math.max(L,Math.min(Rr,px(0))),ay=Math.max(14,Math.min(14+H,py(0)));s+=`<g clip-path="url(#cp)">${(o.area||[]).map(a=>{const N=80,q=[];for(let i=0;i<=N;i++)q.push([a.a+(a.b-a.a)*i/N,1]);const up=q.map(([x])=>`${f1(px(x))} ${f1(py(a.f(x)))}`),dn=q.slice().reverse().map(([x])=>`${f1(px(x))} ${f1(py(a.g(x)))}`);return`<path d="M${up.join('L')}L${dn.join('L')}z" fill="${a.c||'#93c5fd'}" fill-opacity=".55"/>`}).join('')}${(o.vl||[]).map(x=>`<path d="M${f1(px(x))} 14V${f1(14+H)}" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="5 4"/>`).join('')}</g><path d="M${L} ${f1(py(0))}H${Rr}" stroke="#475569" stroke-width="1.5" ${ya<=0&&yb>=0?'':'opacity="0"'}/><path d="M${f1(px(0))} 14V${f1(14+H)}" stroke="#475569" stroke-width="1.5" ${xa<=0&&xb>=0?'':'opacity="0"'}/>`;
+  for(let i=Math.ceil(xa/lx);i*lx<=xb;i++)if(i||!(xa<0&&ya<0))s+=`<text class="s" x="${f1(px(i*lx))}" y="${f1(Math.min(14+H+13,ay+13))}" text-anchor="middle">${neg0(i*lx)}</text>`;for(let i=Math.ceil(ya/ly);i*ly<=yb;i++)if(i)s+=`<text class="s" x="${f1(Math.max(L-3,ax-4))}" y="${f1(py(i*ly)+4)}" text-anchor="end">${neg0(i*ly)}</text>`;if(xa<0&&ya<0&&xb>0&&yb>0)s+=`<text class="s" x="${f1(ax-4)}" y="${f1(ay+13)}" text-anchor="end">O</text>`;
+  s+='<g clip-path="url(#cp)">';for(const c of o.cs){let D='',up=0;for(let i=0;i<=400;i++){const x=xa+(xb-xa)*i/400,y=c.f(x);if(y>yb+(yb-ya)||y<ya-(yb-ya)){up=0;continue}D+=(up?'L':'M')+f1(px(x))+' '+f1(py(y));up=1}s+=`<path d="${D}" fill="none" stroke="${c.c}" stroke-width="${c.w||2.6}" ${c.d?`stroke-dasharray="${c.d}"`:''}/>`}s+='</g>';
+  const us=[];(o.pts||[]).forEach(p=>{const x=px(p.x),y=py(p.y);if(x<L-1||x>Rr+1||y<13||y>15+H||us.some(u=>Math.hypot(u[0]-x,u[1]-y)<1))return;us.push([x,y]);s+=`<circle cx="${f1(x)}" cy="${f1(y)}" r="4.2" fill="${p.o?'#fff':'#dc2626'}" stroke="#dc2626" stroke-width="1.6"/>`;if(p.t){const w=p.t.length*6.6,r=x+w/2>Rr+6?'end':x-w/2<L?'start':'middle';let yy=p.dn?y+19:y-10;if(yy<24)yy=y+19;if(yy>12+H)yy=y-10;s+=`<text class="p" x="${f1(x+(r==='end'?4:r==='start'?-4:0))}" y="${f1(yy)}" text-anchor="${r}">${p.t}</text>`}});return`<div class="fig"><svg viewBox="0 0 340 ${f1(H+32)}" style="max-width:440px" role="img" aria-label="グラフ">${s}</svg>${o.cap?`<p class="note" style="margin:2px 6px 4px">${o.cap}</p>`:''}</div>`}
+const neg0=x=>String(+x.toPrecision(10)).replace('-','−');
+const ptt=(x,y)=>{const a=tx(X(x)).replace('約',''),b=tx(X(y)).replace('約','');return(a+b).length>13?`(${near(x.f,2)}, ${near(y.f,2)})`:`(${a}, ${b})`},pth=(x,y)=>`(${X(x)}, ${X(y)})`,xap=v=>X(v)+(ap(v)&&!(v.s&&isR(v.s))?`<small>（${ap(v)}）</small>`:'');
+let share='';
+const V=c=>`<i class="x">${c}</i>`,fx=(n='f')=>`${n}(${vx()})`,big=(h,l,d)=>`<div class="res"><div class="lb">${tip(l,d)}</div><div class="big">${h}</div></div>`,getF=()=>poly($('e').value,'式'),pt=v=>tx(X(v)),ps1=P=>tx(pstr(P).replace(/<sup>(\d)<\/sup>/g,(m,n)=>'⁰¹²³⁴⁵⁶⁷'[n])).replace(/(\d+\/\d+)(?=x)/g,'($1)'),nr=v=>`<span class="nw">${X(v)}</span>`,xa2=v=>v.s&&isR(v.s)&&rq(v.s).d!==1n?`${X(v)}<small>（約${near(v.f)}）</small>`:xap(v);
+const ig=(a,b,f)=>`<span class="ig"><b>∫</b><span><s>${X(b)}</s><s>${X(a)}</s></span></span>${/ [−＋] /.test(f)?`(${f})`:f} d${vx()}`,bk=(F,a,b)=>`<span class="ig"><b class="k">[</b></span> ${F} <span class="ig"><b class="k">]</b><span><s>${X(b)}</s><s>${X(a)}</s></span></span>`;
+const pint=P=>P.length?[Z,...P.map((c,i)=>qv(c,Q(i+1)))]:[],pr=h=>/[−＋]/.test(h)?`(${h})`:h,defi=(F,a,b)=>ws(pw(F,b),pw(F,a));
+const istep=(f,F)=>{const L=[];for(let n=dg(f);n>=0;n--)if(!q0(f[n]))L.push(`∫ ${f[n].n<0n?`(−${term(f[n],n)})`:term(f[n],n)||'1'} d${vx()} ＝ ${n&&ab(f[n].n)!==f[n].d?`${X(W(R(f[n])))} × ${fr(1,n+1)}${vx()}${sp(n+1)} ＝ `:''}${f[n].n<0n?'−':''}${term(F[n+1],n+1)}`);step('項を1つずつ積分します。右上の数を1ふやして、その数でわります。数だけの項には、x をつけます。',...L)};
+function go1(){const f=getF(),F=pint(f),c=!blank('u')||!blank('v');if(f.raw)step('かっこを外して、整理します。',`${fx()} ＝ ${pstr(f)}`);if(f.length)istep(f,F);const FC=`${F.length?pstr(F)+' ＋ ':''}${V('C')}`;step('全部たして、最後に積分定数 C をつけます。',`∫ ${/ [−＋] /.test(pstr(f))?`(${pstr(f)})`:pstr(f)} d${vx()} ＝ ${FC}`);share=`∫(${ps1(f)})dx ＝ ${F.length?ps1(F)+' ＋ ':''}C（Cは積分定数）`;let r='';
+  if(c){const u=rat('u','x の値'),v=rat('v','F(x) の値'),C=qa(v,qn(pq(F,u))),G=pa(F,[C]);step(`F(${X(W(R(u)))}) ＝ ${X(W(R(v)))} になるように、C を決めます。`,`${F.length?subst(F,W(R(u)))+' ＋ ':''}${V('C')} ＝ ${X(W(R(v)))}`,`${V('C')} ＝ ${X(W(R(C)))}`,`${fx('F')} ＝ ${pstr(G)}`);r=big(`${fx('F')} ＝ ${pstr(G)}`,'条件に合う F(x)','F′(x)＝f(x) となる関数のうち、入れた条件に合うものです。');share+=`\nF(x)＝${ps1(G)}`}
+  step('答えを微分して、もとの式にもどるかをたしかめます。',`(${FC})′ ＝ ${pstr(pd(F))} ✓`);
+  return big(`${FC}`,'不定積分（C は積分定数）','微分すると、入れた式になる関数です。数だけの項は微分すると0になるので、＋C をつけて、全部をまとめて表します。')+r+steps(ST)}
+const val=(id,nm)=>{if(blank(id))return W({});const v=parse($(id).value,nm);if(Math.abs(v.f)>1e6)ERR(`「${nm}」の数が大きすぎます。`);return v};
+function go2(){const f=getF(),a=val('a','下のはし'),b=val('b','上のはし'),F=pint(f),A=pw(F,a),B=pw(F,b),r=ws(B,A);if(f.raw)step('かっこを外して、整理します。',`${fx()} ＝ ${pstr(f)}`);if(f.length)istep(f,F);step('積分した式を [ ] に入れ、上の数を入れた値から、下の数を入れた値をひきます。定積分では C は消えるので、つけません。',`${ig(a,b,pstr(f))}`,`＝ ${bk(pstr(F),a,b)}`);step('上の数と下の数を、それぞれ入れます。',`${V('x')} ＝ ${X(b)} のとき ${F.length?subst(F,b)+' ＝ ':''}${nr(B)}`,`${V('x')} ＝ ${X(a)} のとき ${F.length?subst(F,a)+' ＝ ':''}${nr(A)}`,`${X(B)} − ${pr(X(A))} ＝ <b>${X(r)}</b>`);
+  let nt='';if(!z0(a)&&eqv(a,wn(b))&&dg(f)>0){const odd=f.every((c,i)=>i%2||q0(c)),ev=f.every((c,i)=>!(i%2)||q0(c));nt=`<div class="warn2">💡 範囲が 0 をはさんで左右同じ（${X(a)} から ${X(b)}）なので、${odd?'x や x³ だけの式（奇関数）は、計算しなくても答えが0とわかります。':ev?'x² や数だけの式（偶関数）は、0 から先を計算して2倍しても出せます。':'x や x³ の項（奇数乗）は0になります。x² や数だけの項を、0 から先で計算して2倍すると楽です。'}</div>`}
+  share=`∫(${ps1(f)})dx（${pt(a)} から ${pt(b)} まで）＝ ${pt(r)}`;const lo=Math.min(a.f,b.f),hi=Math.max(a.f,b.f),G=pf0(f),R0=roots(f).map(v=>v.f).filter(x=>x>lo&&x<hi),cut=[lo,...R0,hi],par=[];let neg=0;for(let i=1;i<cut.length;i++){const m=G((cut[i-1]+cut[i])/2);if(m<0)neg=1;par.push({a:cut[i-1],b:cut[i],f:G,g:()=>0,c:m<0?'#fca5a5':'#93c5fd'})}
+  const g=hi>lo&&f.length?plot({xs:[lo,hi],ys:[0,...rng(G,lo,hi)],area:par,vl:[lo,hi],cs:[{f:G,c:'#2563eb'}],cap:`青い所はプラス${neg?'、赤い所（x軸より下）はマイナス':''}として数えます。${neg?'定積分の値と面積は、ちがう値になります。':''}`}):'';
+  return big(xa2(r),'定積分の値','グラフと x軸ではさまれた部分を、x軸より上はプラス、下はマイナスとして合わせた値です。')+nt+g+steps(ST)}
+const rng=(G,a,b)=>{const q=[];for(let i=0;i<=60;i++)q.push(G(a+(b-a)*i/60));return[Math.min(...q),Math.max(...q)]};
+function go3(){const f=getF(),g=blank('e2')?[]:poly($('e2').value,'2つめの式'),hr=!blank('p')||!blank('q'),D=ps(f,g),ax=!g.length;if(!D.length)ERR(ax?'y ＝ 0 は x軸そのものなので、面積はありません。':'2つの式が同じなので、囲まれた部分はありません。');if(f.raw||g.raw)step('かっこを外して、整理します。',`${V('y')} ＝ ${pstr(f)}`,ax?'':`${V('y')} ＝ ${pstr(g)}`);const r=roots(D);let L;const h=fac(D,r);
+  step(ax?'グラフと x軸がまじわる所（y ＝ 0）を求めます。':'2つのグラフがまじわる所を求めます。',ax?`${pstr(f)} ＝ 0`:`${pstr(f)} ＝ ${pstr(g)}`,ax?'':`${pstr(D)} ＝ 0`,h&&dg(D)>1&&h!==pstr(D)?`${h} ＝ 0`:'',r.length?`${vx()} ＝ ${r.map(xap).join('、')}`:'実数の答えはありません（まじわりません）。');
+  if(hr){const p=val('p','範囲の左'),q=val('q','範囲の右');if(p.f>=q.f)ERR('範囲は、左の数が右の数より小さくなるように入れてください（空欄は0と考えます）。');L=[p,...r.filter(x=>x.f>p.f+1e-10&&x.f<q.f-1e-10),q]}else{L=r;if(r.length<2)ERR(`${ax?'グラフと x軸':'2つのグラフ'}が${r.length?'1か所でしかまじわらない（または接する）':'まじわらない'}ので、囲まれた部分がありません。「x ＝ 1 から x ＝ 3 まで」のような範囲があるときは、「範囲の左」「範囲の右」に入れてください。`)}
+  const F0=pf0(f),G0=pf0(g),D0=pf0(D),PT=[];for(let i=1;i<L.length;i++){const a=L[i-1],b=L[i],up=D0((a.f+b.f)/2)>0,E=up?D:pk(D,Q(-1)),I=pint(E),s=defi(I,a,b);PT.push({a,b,up,s});const nu=up?pstr(f):ax?'0':pstr(g),nl=up?ax?'0':pstr(g):pstr(f);step(`${X(a)} ≦ ${vx()} ≦ ${X(b)} では、${ax?(up?'グラフが x軸より上にあります。':'グラフが x軸より下にあるので、式にマイナスをつけて積分します。'):`${V('y')} ＝ ${nu} のほうが上にあります。「上の式 − 下の式」を積分します。`}`,`${L.length>2?`S<sub>${i}</sub>`:V('S')} ＝ ${ax?ig(a,b,up?pstr(f):`−(${pstr(f)})`):ig(a,b,`${nu} − ${pz(nl)}`)}`,ax&&up?'':`＝ ${ig(a,b,pstr(E))}`,`＝ ${bk(pstr(I),a,b)}`,a.s&&b.s?`＝ ${pr(X(pw(I,b)))} − ${pr(X(pw(I,a)))} ＝ <b>${X(s)}</b>`:`＝ <b>${X(s)}</b>`)}
+  const S=PT.reduce((x,p)=>wa(x,p.s),W({}));if(PT.length>1)step('部分の面積を全部たします。',`${V('S')} ＝ ${PT.map(p=>X(p.s)).join(' ＋ ')} ＝ <b>${X(S)}</b>`);
+  let nt='';if(!hr&&dg(D)===2&&r.length===2){const a=W(R(Q(ab(D[2].n),D[2].d))),d=ws(r[1],r[0]);nt=`<div class="warn2"><b>💡 6分の1公式でたしかめ</b><br>x² の係数の差を a、まじわる所を α、β とすると、面積は ${fr('|a|',6)}(β − α)³ です。<br>|a| ＝ ${X(a)}、β − α ＝ ${X(d)} なので、${fr(1,6)} × ${pr(X(a))} × ${pr(X(d))}³ ＝ <b>${X(wm(wm(wr(1,6),a),wm(d,wm(d,d))))}</b></div>`}
+  const lo=L[0].f,hi=L[L.length-1].f;share=`y＝${ps1(f)} と ${ax?'x軸':'y＝'+ps1(g)} で囲まれた面積${hr?`（${pt(L[0])}≦x≦${pt(L[L.length-1])}）`:''}\nS＝${pt(S)}`;const cr=r.filter(x=>x.f>=lo-1e-9&&x.f<=hi+1e-9);
+  return big(`${V('S')} ＝ ${xa2(S)}`,'面積','囲まれた部分の広さです。上にある式から下にある式をひいて積分します。いつも0以上になります。')+plot({xs:[lo,hi],ys:[...(ax?[0]:[]),...rng(F0,lo,hi),...rng(G0,lo,hi)],area:PT.map((p,i)=>({a:p.a.f,b:p.b.f,f:F0,g:G0,c:i%2?'#fcd34d':'#93c5fd'})),vl:hr?[lo,hi]:[],cs:[...(ax?[]:[{f:G0,c:'#f97316'}]),{f:F0,c:'#2563eb'}],pts:cr.map(x=>({x:x.f,y:F0(x.f),t:ptt(x,pw(f,x))})),cap:`青＝${V('y')} ＝ ${pstr(f)}${ax?'':`、オレンジ＝${V('y')} ＝ ${pstr(g)}`}。ぬった所が、求める部分です。`})+(PT.length>1?`<div class="stats">${PT.map((p,i)=>stat(vv(p.s),`${i+1}つめの部分`,`左から${i+1}番目の、囲まれた部分の面積です。`)).join('')}</div>`:'')+nt+steps(ST)}
+const pz=h=>/ [−＋] /.test(h)||h.startsWith('−')?`(${h})`:h;
+const EX={1:[['3x²−4x+5',{e:'3x^2-4x+5',u:'',v:''}],['F(1)＝5',{e:'6x^2-2x+1',u:'1',v:'5'}],['(x+1)(x−3)',{e:'(x+1)(x-3)',u:'',v:''}]],2:[['0 から 2',{e:'x^2-2x+3',a:'0',b:'2'}],['−1 から 3',{e:'x^3-3x^2+2',a:'-1',b:'3'}],['−2 から 2',{e:'x^3+3x^2-x+1',a:'-2',b:'2'}]],3:[['放物線と x軸',{e:'x^2-4x+3',e2:'',p:'',q:''}],['放物線と直線',{e:'x^2',e2:'x+2',p:'',q:''}],['2つの放物線',{e:'x^2-2x',e2:'-x^2+4',p:'',q:''}],['3次と x軸',{e:'x^3-x^2-2x',e2:'',p:'',q:''}],['範囲 0≦x≦3',{e:'x^2-2x',e2:'',p:'0',q:'3'}]]};
+const mode=()=>+document.querySelector('input[name=mode]:checked').value;
+function calc(){const m=mode();for(let i=1;i<4;i++)$('b'+i).hidden=m!==i;$('l-e').textContent=m===3?'1つめの式 y ＝ f(x)':'積分する式 f(x)';if($('exs').dataset.k!==String(m)){$('exs').dataset.k=m;$('exs').innerHTML='<span class="lbl" style="margin:0">'+tip('例','押すと、見本の式が入ります（今の入力は消えます）。')+'</span>'+EX[m].map((e,i)=>`<button type="button" data-e="${i}">${e[0]}</button>`).join('')}
+  $('msg').textContent='';$('rd').innerHTML='';ST=[];DE=false;VX='x';share='';if(blank('e')&&(m!==3||blank('e2'))){$('out').innerHTML='<p class="note">式を入れると、ここに答えが出ます。「例」を押すと、見本が入ります。</p>';return}try{$('rd').innerHTML=`読みとった式：<b>${m===3?V('y'):fx()} ＝ ${pstr(getF())}</b>${m===3?`<br>2つめ：<b>${V('y')} ＝ ${pstr(poly($('e2').value,'2つめの式'))}</b>${blank('e2')?'（x軸）':''}`:''}`;$('out').innerHTML=[go1,go2,go3][m-1]()}catch(e){if(!e||!e.m)throw e;$('msg').textContent=e.m;$('out').innerHTML='';share=''}}
+const put=(id,v)=>{const el=$(id);el.value=v;el.dispatchEvent(new Event(el.tagName==='SELECT'?'change':'input',{bubbles:true}))};
+let foc=null;document.querySelectorAll('.opts input[type=text]').forEach(e=>e.addEventListener('focus',()=>foc=e));
+$('pad').addEventListener('mousedown',e=>e.preventDefault());
+$('pad').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const el=foc&&foc.offsetParent?foc:$('e');let a=el.selectionStart??el.value.length,z=el.selectionEnd??a;if(document.activeElement!==el)a=z=el.value.length;if(b.dataset.t)el.setRangeText(b.dataset.t,a,z,'end');else if(a!==z)el.setRangeText('',a,z,'end');else if(a)el.setRangeText('',a-1,a,'end');el.dispatchEvent(new Event('input',{bubbles:true}))});
+$('exs').addEventListener('click',e=>{const b=e.target.closest('button[data-e]');if(b){const x=EX[mode()][b.dataset.e][1];for(const k in x)put(k,x[k])}});
+['input','change'].forEach(t=>document.querySelector('main').addEventListener(t,e=>{if(e.target.closest('.opts,.seg2')&&(t==='input'||/^(radio|select-one)$/.test(e.target.type)))calc()}));
+window.btShare=()=>share;
+calc();window.addEventListener('load',calc);
+</script>
+<script src="../common.js"></script>
+</body>
+</html>

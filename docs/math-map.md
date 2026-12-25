@@ -63,7 +63,7 @@
 | H7 ✅ | ベクトル | tools/vector.html | 数C |
 | H8 ✅ | 三角関数 | tools/sankakukansu.html | 数Ⅱ |
 | H9 ✅ | 微分（多項式） | tools/bibun.html | 数Ⅱ |
-| H10 | 積分（多項式） | tools/sekibun.html | 数Ⅱ |
+| H10 ✅ | 積分（多項式） | tools/sekibun.html | 数Ⅱ |
 | H11 | 関数のグラフを描く | tools/kansu-graph.html | 数Ⅰ〜Ⅲ |
 | H12 | 点・直線・円の方程式 | tools/zukei-houteishiki.html | 数Ⅱ |
 | H13 | 高次方程式・複素数・整式のわり算 | tools/koujishiki.html | 数Ⅱ |
