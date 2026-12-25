@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AIプロンプト作成｜レポート・ES・自己PRの例文テンプレート（ChatGPT・Claude・Gemini） | べんりツール箱</title>
+<meta name="description" content="場面を選んで空欄をうめるだけで、AIへの頼み方（プロンプト）が完成する無料ツール。レポート構成・要約・ノート整理・ES添削・自己PR・面接練習・メール・旅行・献立の10場面。ChatGPT・Claude・Geminiに合わせてコピーできます。入力は送信されません。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.step{display:flex;align-items:center;gap:8px;font-size:1.05rem;margin:1.5em 0 .5em;scroll-margin-top:10px}
+.step .no{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;font-size:.9rem;flex:none}
+.gt{font-size:.85rem;color:var(--sub);font-weight:700;margin:10px 0 5px}
+.scs{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:8px}
+.sc{display:flex;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;min-width:0}
+.sc.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent);background:#eff6ff}
+.sc button{background:transparent;color:var(--text);border-radius:0;min-height:50px}
+.sc .pick{flex:1;min-width:0;text-align:left;font-weight:700;padding:8px 0 8px 10px;font-size:.88rem;line-height:1.35}
+.sc .star{flex:none;width:40px;padding:0;font-size:1.25rem;color:#64748b}
+.sc .star.on{color:#d97706}
+.form{display:grid;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.fd{min-width:0}
+.fd.un{opacity:.55}
+.lbl{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:.92rem;font-weight:700;margin:0 0 5px}
+.lbl .st{font-size:.75rem;font-weight:700;border-radius:999px;padding:1px 8px;background:#fef08a;color:#713f12}
+.lbl .st.ok{background:#d1fae5;color:#065f46}
+.lbl .st.no{background:#e5e7eb;color:#374151}
+.form input[type=text],.form input[type=date],.form textarea{width:100%;min-width:0;font-size:16px}
+.form textarea{min-height:120px}
+.form .unit{display:flex;align-items:center;gap:8px}.form .unit input{max-width:11em}
+.cs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}
+.cs button{background:#fff;color:var(--text);border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:.88rem;min-height:40px}
+.cs button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.fbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:10px 0 0;font-size:.88rem;color:var(--sub)}
+.fbar label{display:flex;align-items:center;gap:6px}
+.fbar button.ghost,.fv button{min-height:40px;font-size:.88rem}
+button.sure{background:#b91c1c!important;color:#fff!important;border-color:#b91c1c!important}
+.sw{margin:0 0 10px}
+.sw .lbl{font-size:.82rem;color:var(--sub);margin-bottom:4px}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.seg button{flex:1;min-width:0;background:transparent;color:var(--text);border-radius:0;min-height:44px;padding:8px 4px;font-weight:700}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button.on{background:var(--accent);color:#fff}
+.note{font-size:.85rem;color:var(--sub);margin:6px 0}
+.det{display:flex;align-items:center;gap:6px;font-size:.92rem;margin:0 0 10px}
+.det label{display:flex;align-items:center;gap:6px}
+.res{background:var(--card);border:2px solid #93c5fd;border-radius:14px;padding:12px 14px}
+.rh{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 8px;font-size:.88rem}
+.rh>span{display:inline-flex;align-items:center;gap:5px}
+#left{font-weight:700;background:#fef08a;color:#713f12;border-radius:999px;padding:2px 10px}
+#left.ok{background:#d1fae5;color:#065f46}
+#pv{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.93rem;line-height:1.8;max-height:60vh;overflow:auto;background:var(--bg);border-radius:10px;padding:12px;user-select:text;-webkit-user-select:text}
+#pv .miss{background:#fef08a;border-radius:3px;cursor:pointer;font-weight:700}
+#pv .val{color:#1d4ed8}
+#cp{width:100%;min-height:54px;font-size:1.08rem;font-weight:700;margin-top:10px}
+.msg{margin:8px 0 0;font-size:.88rem;font-weight:700;color:#047857}
+.msg.ng{color:#b45309}
+.msg:empty{display:none}
+.warn{background:#fffbeb;border:1px solid #fcd34d;border-radius:10px;padding:8px 12px;font-size:.88rem;margin:10px 0 0}
+.go{font-size:.9rem;margin:8px 0 0}
+.go a,.src a{color:var(--accent);overflow-wrap:anywhere}
+.why{background:#ecfdf5;border:1px solid #a7f3d0;border-radius:12px;padding:10px 14px;margin:14px 0 0}
+.why b{display:flex;align-items:center;gap:6px}
+.why p{margin:4px 0 0;font-size:.93rem}
+.svf{display:flex;gap:8px}
+.svf input{flex:1;min-width:0;font-size:16px}
+.svf button{flex:none;font-weight:700}
+.fv{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0 0}
+.fv b{display:block;overflow-wrap:anywhere}
+.fv small{color:var(--sub)}
+.fv .b{display:flex;gap:6px;margin-top:6px}
+.fv .b button{flex:1;padding:6px 4px}
+.fv .del{background:#fff;color:#b91c1c;border:1px solid #fca5a5}
+details.box{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:10px 0;padding:0 14px}
+details.box summary{cursor:pointer;font-weight:700;padding:13px 0}
+.bad{border-top:1px solid var(--line);padding:9px 0;font-size:.92rem}
+.bad b{display:block}
+.ba{white-space:pre-wrap;background:var(--bg);border-radius:10px;padding:10px 12px;font-size:.9rem;margin:4px 0 10px}
+.src{font-size:.9rem;padding-left:1.2em;margin:0 0 8px}
+.src li{margin:6px 0}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>AIプロンプト作成</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead" style="margin-top:8px">場面を選んで空欄をうめると、AIへの頼み方（プロンプト）ができあがります。コピーして、ChatGPT・Claude・Geminiに貼るだけ。大学のレポート、就活、毎日のことに使えます。</p>
+
+<div class="warn" style="margin:0 0 4px">🔒 名前・学籍番号・連絡先・ほかの人の情報は、【A社】などに置きかえてください。このツールは何も送信しませんが、<b>コピーしてAIに貼ると、そのAIの会社に送られます</b>。</div>
+
+<div id="favbox" hidden>
+  <h2 class="step">☆ 保存した内容 <button type="button" class="i" data-tip="名前をつけて保存した場面と入力です。「呼び出す」で続きから使えます。「上書き」は、いま画面に入れている内容に置きかえます。この端末のブラウザの中だけに保存しています。" aria-label="説明">i</button></h2>
+  <div id="favs"></div>
+  <p class="msg" id="fmsg" aria-live="polite"></p>
+</div>
+
+<h2 class="step"><span class="no">1</span>場面を選ぶ <button type="button" class="i" data-tip="AIに頼みたいことに近い場面を押してください。右の☆を押すと、その場面がいちばん上に出ます。" aria-label="説明">i</button></h2>
+<div id="scenes"></div>
+
+<div id="work" hidden>
+  <h2 class="step" id="s2"><span class="no">2</span><span id="s2t">空欄をうめる</span></h2>
+  <p class="note">※入力しなかった項目は、【字数】のように残ります（「0」にはしません）。コピーしたあとに書きかえても大丈夫です。</p>
+  <div class="form" id="form"></div>
+  <div class="fbar">
+    <label><input type="checkbox" id="memo"> この端末に入力を覚えておく</label><button type="button" class="i" data-tip="オンにすると、入れた内容をこのブラウザの中だけに保存し、次に開いたときに続きから使えます。共用のパソコンではオフにしてください。「☆保存」した内容は、オフにしても残ります。" aria-label="説明">i</button>
+    <button type="button" class="ghost" id="clr">この場面の入力を消す</button><button type="button" class="i" data-tip="いま選んでいる場面の入力だけを消します（2回押すと消えます）。「☆保存」した内容は消えません。" aria-label="説明">i</button>
+  </div>
+
+  <h2 class="step" id="s3"><span class="no">3</span>完成。コピーして使う</h2>
+  <div class="sw"><div class="lbl">長さ <button type="button" class="i" data-tip="「完全版」は、進め方や出力の形まで細かく指定した文です。「短縮版」は、急いでいるときのための1〜3文の文です。まずは完全版がおすすめです。" aria-label="説明">i</button></div>
+    <div class="seg" id="ver" role="group" aria-label="長さ"><button type="button" data-v="full">完全版</button><button type="button" data-v="short">短縮版</button></div></div>
+  <div class="sw"><div class="lbl">使うAI <button type="button" class="i" data-tip="基本はどのAIでも同じ文で大丈夫です。変わるのは、材料の区切り方・並べる順番・番号のつけ方だけです。Claudeはタグ（＜資料＞など）、ChatGPTとGeminiは見出し（# 資料）で材料を区切ります。" aria-label="説明">i</button></div>
+    <div class="seg" id="ai" role="group" aria-label="使うAI"><button type="button" data-v="claude">Claude</button><button type="button" data-v="gpt">ChatGPT</button><button type="button" data-v="gemini">Gemini</button></div>
+    <p class="note" id="ainote"></p></div>
+  <div class="det" id="detw" hidden><label><input type="checkbox" id="det"> くわしく説明してほしい</label><button type="button" class="i" data-tip="Geminiは、ふつうに頼むと短めに答えやすいため、くわしい答えがほしいときにオンにします。最後に「くわしく説明してください。」を足します。" aria-label="説明">i</button></div>
+
+  <div class="res">
+    <div class="rh"><span><span id="left" aria-live="polite"></span><button type="button" class="i" data-tip="まだ入れていない空欄の数です。下の文の黄色いところを押すと、その入力欄に移動します。" aria-label="説明">i</button></span>
+      <span><span id="len"></span><button type="button" class="i" data-tip="完成したプロンプトの文字数です（改行は数えません）。" aria-label="説明">i</button></span></div>
+    <div id="pv" tabindex="0" role="region" aria-label="完成したプロンプト"></div>
+    <button type="button" id="cp">📋 コピーする</button>
+    <p class="msg" id="cmsg" aria-live="polite"></p>
+    <p class="go" id="go" hidden></p>
+    <div class="warn" id="pii" hidden></div>
+  </div>
+
+  <div class="why"><b>💡 なぜ効くのか</b><p id="why"></p></div>
+  <p class="note" id="rule"></p>
+
+  <h2 class="step">☆ この内容を保存 <button type="button" class="i" data-tip="いまの場面と入力した内容に名前をつけて、この端末に保存します。ES添削を会社ごとに分けておく、といった使い方ができます。50こまで保存できます。" aria-label="説明">i</button></h2>
+  <div class="svf"><input type="text" id="svn" maxlength="40" placeholder="例: A社のES" aria-label="保存する名前"><button type="button" id="sv">☆ 保存</button></div>
+  <p class="msg" id="smsg" aria-live="polite"></p>
+</div>
+
+<div class="ad">広告スペース</div>
+
+<details class="box"><summary>⚠️ よくある失敗と直し方</summary><div id="bads"></div>
+  <p style="margin:12px 0 4px;font-weight:700">直す前</p><div class="ba">自己PRを書いて。いい感じで。</div>
+  <p style="margin:0 0 4px;font-weight:700">直した後</p><div class="ba">【業界】志望の自己PRを【字数】字以内で作りたいです。
+材料は、【経験】で【行動】をしたことです。
+まず、足りない情報を3つ質問してください。話していない事実は足さないでください。</div>
+</details>
+<details class="box"><summary>📚 参考にした公式ガイド（出典）</summary>
+  <ul class="src">
+    <li><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/be-clear-and-direct" target="_blank" rel="noopener noreferrer">Anthropic: プロンプトのベストプラクティス</a>（英語）</li>
+    <li><a href="https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations" target="_blank" rel="noopener noreferrer">Anthropic: 誤情報を減らす方法</a>（英語）</li>
+    <li><a href="https://learn.chatgpt.com/docs/prompting" target="_blank" rel="noopener noreferrer">OpenAI: プロンプトの基本</a>（英語）</li>
+    <li><a href="https://help.openai.com/en/articles/10032626-prompt-engineering-best-practices-for-chatgpt" target="_blank" rel="noopener noreferrer">OpenAI ヘルプセンター: ChatGPTのプロンプトのコツ</a>（英語）</li>
+    <li><a href="https://academy.openai.com/public/resources/chatgpt-for-career-readiness-npower-resource-hub-2026-07-16" target="_blank" rel="noopener noreferrer">OpenAI Academy: 就職準備の教材</a>（英語）</li>
+    <li><a href="https://ai.google.dev/gemini-api/docs/prompting-strategies" target="_blank" rel="noopener noreferrer">Google: Geminiのプロンプト設計</a>（英語）</li>
+    <li><a href="https://workspace.google.com/intl/en_ph/resources/ai/writing-effective-prompts" target="_blank" rel="noopener noreferrer">Google Workspace: プロンプトガイド</a>（英語）</li>
+  </ul>
+  <p class="note">最終確認日: 2026年12月25日<br>例文は公式ガイドの考え方をもとに作ったもので、3つのAIで効果をくらべたテストはしていません。</p>
+</details>
+
+<section class="guide">
+<h2>AIへの頼み方（プロンプト）の作り方</h2>
+<p><mark class="t">プロンプト</mark>とは、AIに渡すお願いの文のことです。「いい感じに書いて」だけでは、AIはあなたの事情を知らないので、だれにでも当てはまる答えを返しがちです。このツールでは、レポート構成・要約・ノート整理・言いかえ・ES添削・自己PR・面接練習・メール・旅行プラン・献立の<b>10場面</b>から選び、空欄をうめるだけで、目的・材料・出力の形がそろった文になります。<mark class="k">材料（自分の考えや経験、資料）をたくさん渡すほど、自分に合った答えになります。</mark></p>
+<p>じっくり頼みたいときは<b>完全版</b>、急いでいるときは<b>短縮版</b>を選んでください。ChatGPT・Claude・Geminiは、基本的に同じ文で使えます。切りかえると、材料の区切り方や順番だけが変わります。1回で思いどおりにならなくても、「どこが・なぜ・どう」ちがうのかを伝えて、会話を続けながら直していきましょう。</p>
+<h2>レポートやESで使うときの注意</h2>
+<p>AIは、実在しない<mark class="t">判例</mark>や文献を、本物のように答えることがあります。<mark class="k">出てきた資料は、必ず自分で原典を確かめてください。</mark>レポートの場面は、本文を書いてもらうのではなく、自分の考えを引き出して構成を整理する作りにしています。AIを使ってよいか、使ったことをどう書くかは、自分の大学・先生のルールを確認しましょう。</p>
+<p><mark class="t">ES（エントリーシート）</mark>や自己PRでは、話していない経験や数字を足さないように頼む文を入れています。できた文章に事実とちがうところがないか読み直し、企業の募集要項も確認してから出してください。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>「レポート構成」「ES添削」など、頼みたい場面を選びます。</li><li>空欄をうめます。わからないところは空けたままで大丈夫です。</li><li>使うAIを選んで「コピーする」を押し、AIのチャットに貼りつけます。</li></ol>
+  <div class="tips">💡 よく使う場面は☆を押すと上に出ます。入力した内容は「☆ 保存」で名前をつけて残せます。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const KEY='benri-prompt-v1',OFF='bt-memo-off',MAXF=50;
+
+// 入力欄。t: num=数字 date=日付 long=長い文 text=1行。c=選択肢、m=いくつも選べる、u=単位、yen=3けた区切り
+// 同じidの欄は、場面を切りかえても入力を引きつぐ
+const F={
+  kamoku:{l:'科目名',e:'例: 憲法',d:'授業の名前です。どの分野の話かがAIに伝わり、合った言葉で答えやすくなります。'},
+  kadai:{l:'課題文',t:'long',e:'レポートの課題文をそのまま貼ります',d:'先生から出された課題の文を、省略せずに貼ってください。条件の見落としを防げます。'},
+  ji:{l:'字数',t:'num',u:'字',e:'例: 2000',d:'書く文章の長さです。「800〜1000」のような書き方もできます。ほかの場面にも引きつがれます。'},
+  due:{l:'提出日',t:'date',d:'レポートの締め切りの日です。'},
+  kangae:{l:'今の自分の考え',t:'long',e:'例: 表現の自由は大事だけど、SNSのひぼう中傷には規制も必要だと思う',d:'いま思っていることを、一言でもよいので書きます。まとまっていなくて大丈夫です。'},
+  shiryo:{l:'資料の文章',t:'long',e:'要約してほしい文章を貼ります',d:'要約したい文章です。ファイルをAIに直接わたすときは、「添付したファイル」と書いてください。'},
+  ymoku:{l:'要約の目的',c:['授業の予習','レポートの準備'],e:'ほかの目的を書く',d:'何のために要約するかです。目的に合わせて、残すところが変わります。'},
+  kosu:{l:'説明してほしい専門用語の数',t:'num',u:'個',c:['3','5'],e:'例: 3',d:'むずかしい言葉をいくつ説明してもらうかです。'},
+  memo:{l:'授業のメモ',t:'long',e:'メモや板書の文字を貼ります',d:'授業中にとったメモや、板書を文字にしたものです。順番がバラバラでも大丈夫です。'},
+  kai:{l:'第何回の授業',t:'num',u:'回',e:'例: 5',d:'何回目の授業のメモかです。ノートを回ごとに分けるときに役立ちます。'},
+  nmoku:{l:'ノートの使いみち',c:['定期試験','復習'],e:'ほかの使いみちを書く',d:'何に使うノートかです。'},
+  bun:{l:'自分が書いた文章',t:'long',e:'言いかえたい文章を貼ります',d:'自分で書いた文章だけを入れてください。ほかの人の文章を言いかえて自分の文章として出すと、剽窃（ひょうせつ）になることがあります。'},
+  buntai:{l:'文体',c:['だ・である調','です・ます調'],e:'ほかの文体を書く',d:'レポートや論文は「だ・である調」、メールや発表の原稿は「です・ます調」がよく使われます。'},
+  yomite:{l:'読み手',c:['教授','高校生'],e:'ほかの読み手を書く',d:'だれが読む文章かです。言葉のむずかしさが変わります。'},
+  imoku:{l:'言いかえの目的',c:['かたい表現をやわらかくしたい','話し言葉をなくしたい'],e:'ほかの目的を書く',d:'どんなふうに変えたいかです。'},
+  gyokai:{l:'業界',e:'例: 食品メーカー',d:'志望している業界です。'},
+  setsumon:{l:'設問文',t:'long',e:'例: 学生時代に力を入れたことを教えてください',d:'ESの質問の文を、そのまま貼ります。設問に答えられているかを見てもらうために必要です。'},
+  shibo:{l:'志望先（会社名・職種）',e:'例: A社・営業職',d:'会社の名前は「A社」のように置きかえても使えます。'},
+  jinbutsu:{l:'求める人物像',t:'long',e:'採用ページの「求める人物像」を貼ります',d:'会社の採用ページにのっている、ほしい人の特徴です。見てもらう基準になります。'},
+  es:{l:'自分のES',t:'long',e:'自分で書いたESを貼ります',d:'自分で書いた文章を貼ります。名前や学校名は消しておくと安心です。面接練習にも引きつがれます。'},
+  gakunen:{l:'学年・学部',e:'例: 大学3年・法学部',d:'学校の名前は書かなくて大丈夫です。'},
+  gyoshoku:{l:'志望する業界・職種',e:'例: IT業界・営業',d:'どんな仕事に向けた自己PRかです。まだ決まっていなければ、気になる業界を書きます。'},
+  keiken:{l:'使えそうな経験',t:'long',e:'例:\n・カフェのバイト2年（新人に教える係）\n・簿記の資格の勉強',d:'バイト・部活・資格・授業などを、箇条書きで書きます。小さなことでも大丈夫です。'},
+  tsuyomi:{l:'伝えたい強み',c:['未定'],e:'例: 人の話を聞く力',d:'まだ決まっていなければ「未定」を押してください。AIが経験から候補を出してくれます。'},
+  kaisha:{l:'会社名・業界',e:'例: A社・食品業界',d:'面接を受ける会社や業界です。「A社」のように置きかえても使えます。'},
+  dankai:{l:'面接の段階',c:['一次','最終'],e:'ほかの段階を書く（例: 二次）',d:'一次と最終では、聞かれやすいことがちがいます。'},
+  shokushu:{l:'職種',e:'例: 営業',d:'受けたい仕事の種類です。'},
+  renshu:{l:'練習したい点',c:['深掘りへの対応','簡潔に話す'],m:1,e:'ほかの点を書く',d:'苦手なところを選びます。いくつでも選べます。'},
+  monsu:{l:'質問の数',t:'num',u:'問',c:['3','5','10'],e:'例: 5',d:'何問で終わりにするかです。はじめは5問くらいがやりやすいです。'},
+  aite:{l:'送る相手',c:['教授','バイト先の店長','企業の採用担当'],e:'ほかの相手を書く',d:'相手の名前ではなく、立場を書きます。言葉のていねいさが変わります。'},
+  mmoku:{l:'メールの目的',c:['欠席の連絡','日程変更のお願い'],e:'ほかの目的を書く',d:'何のためのメールかを、短く書きます。'},
+  jijitsu:{l:'相手に知ってほしいこと',t:'long',e:'例:\n・1月15日の授業を休む\n・体調不良のため',d:'伝えたい事実を箇条書きにします。書いていない理由は、AIが足さないように頼んであります。'},
+  hoshii:{l:'相手にしてほしいこと',c:['返信','承認'],e:'ほかのことを書く',d:'メールを読んだあと、相手に何をしてほしいかです。'},
+  kigen:{l:'返事などの期限',t:'date',d:'いつまでにしてほしいかの日付です。'},
+  funiki:{l:'メールの雰囲気',c:['丁寧でかたすぎない','とても丁寧'],e:'ほかの雰囲気を書く',d:'文章の感じです。'},
+  iku:{l:'行き先',e:'例: 金沢',d:'旅行で行く場所です。'},
+  nissu:{l:'旅行の日数',c:['日帰り','1泊2日','2泊3日'],e:'例: 3泊4日',d:'何日間の旅行かです。'},
+  eki:{l:'出発地（駅名）',e:'例: 名古屋駅',d:'スタートする駅です。家の住所は書かないでください。'},
+  hi:{l:'出発する日',t:'date',d:'旅行に出発する日です。お店の休みや料金を調べるときに使われます。'},
+  tnin:{l:'旅行の人数',t:'num',u:'人',e:'例: 4',d:'自分も入れた人数です。'},
+  kankei:{l:'いっしょに行く人',c:['1人旅','友人','家族','恋人'],e:'ほかの関係を書く',d:'だれと行くかで、おすすめの場所が変わります。'},
+  tyen:{l:'1人あたりの予算',t:'num',u:'円',yen:1,e:'例: 30000',d:'1人が使えるお金の合計です。'},
+  fukumu:{l:'予算にふくむもの',c:['交通費・宿泊費を含む','交通費・宿泊費を含まない'],e:'例: 交通費だけ含む',d:'ここを決めておくと、「交通費は別だった」というずれを防げます。'},
+  ido:{l:'移動手段',c:['電車','レンタカー'],m:1,e:'例: 高速バス',d:'旅行中の移動のしかたです。いくつでも選べます。'},
+  basho:{l:'絶対に行きたい場所',e:'例: 兼六園、近江町市場',d:'必ず入れてほしい場所です。'},
+  saketai:{l:'避けたいこと',c:['朝早い出発','長い徒歩'],m:1,e:'ほかのことを書く',d:'いやなことを先に伝えておくと、直してもらう回数がへります。'},
+  knin:{l:'食べる人数',t:'num',u:'人',e:'例: 2',d:'何人分を作るかです。'},
+  kniti:{l:'何日分',t:'num',u:'日',c:['3','5','7'],e:'例: 5',d:'夕食を何日分考えてもらうかです。'},
+  kyen:{l:'予算の合計',t:'num',u:'円',yen:1,e:'例: 3000',d:'全部の日の食材にかけるお金の合計です。'},
+  fun:{l:'1食の調理時間',t:'num',u:'分以内',c:['15','20','30'],e:'例: 20',d:'1回の夕食を作るのにかけられる時間です。'},
+  shoku:{l:'家にある食材',t:'long',e:'例: 卵、玉ねぎ、豚こま肉、キャベツ半分',d:'冷蔵庫にあるものを書くと、買い足しがへります。'},
+  kigu:{l:'使える器具',c:['フライパン','なべ','電子レンジ','炊飯器','オーブントースター'],m:1,e:'ほかの器具を書く',d:'家にある調理器具です。いくつでも選べます。'},
+  are:{l:'アレルギー',c:['なし'],e:'食材名を書く（例: えび、かに）',d:'必ず確認してください。AIの答えだけに頼らず、買うときは食品表示も見てください。'},
+  nigate:{l:'苦手なもの',c:['なし'],e:'例: なす、しいたけ',d:'食べられるけれど、入れてほしくない食材です。'},
+};
+
+// 場面。{欄|【】の中の文字} が空欄。行の頭の @@見出し|欄|文字 は、貼りつける材料（AIごとに区切り方と置き場所が変わる）
+// 文面のもとは docs/prompt-tool.md。変えるときは両方直す
+const G=[['大学',['report','youyaku','note','iikae']],['就活',['esten','jikopr','mensetsu']],['日常',['mail','trip','kondate']]];
+const RU='AIを使ってよいか、使ったことをどう書くかは、自分の大学・先生のルールを確認してください。';
+const RS='応募にAIを使ってよいかは、企業の募集要項を確認してください。';
+const SC={
+report:{n:'📝 レポート構成',r:RU,
+full:`あなたは{kamoku|科目名}のレポート指導をする先輩です。
+目的：自分の考えを整理して、説得力のある構成を作りたい。
+@@課題文|kadai|課題文を貼る
+字数：{ji|字数}字 提出日：{due|日付}
+今の自分の考え：{kangae|一言でも可}
+進め方：
+1. まず、私の考えや経験を引き出す質問を5つしてください。構成はまだ書かないでください。
+2. 私が答えたら、その答えを軸に「見出し・書く内容・字数の目安」を表にしてください。
+3. 最後に、予想される反論を2つと、調べるべき資料の種類を挙げてください。
+
+本文は私が書くので、書かないでください。
+判例・統計・文献を挙げるときは、確認できないものに「要確認」と付けてください。`,
+short:`{kadai|課題文}について{ji|字数}字のレポートを書きます。まず私の考えを引き出す質問を5つして、答えを軸に構成だけを表にしてください。`,
+why:'先に質問させると、自分の意見という材料がそろいます。材料がないまま頼むと、AIは一般論で埋めるしかありません。'},
+youyaku:{n:'📄 要約',r:RU,
+full:`@@資料|shiryo|文章を貼る、またはファイルを添付
+
+上の資料を、{ymoku|授業の予習／レポートの準備}のために要約してください。
+1. まず、要点の根拠になる箇所を3〜5か所、短く抜き出してください。
+2. その箇所をもとに、{ji|字数}字以内で要約してください。
+3. 筆者の主張と、事実の説明を分けてください。
+4. 専門用語を{kosu|個数}個選び、一言で説明してください。
+
+資料に書かれていないことは足さず、読み取れない点は「資料からは不明」と書いてください。`,
+short:`{shiryo|資料}を{ymoku|目的}のために{ji|字数}字以内で要約してください。根拠の箇所を先に抜き出し、資料にないことは足さないでください。`,
+why:'先に引用を抜き出させ、資料の外の知識を使わせない方法は、Anthropicの誤り対策ガイドにも載っています。'},
+note:{n:'📒 ノート整理',r:RU,
+full:`@@授業メモ|memo|メモや板書の文字を貼る
+
+{kamoku|科目名}第{kai|回数}回のメモを、{nmoku|定期試験／復習}用のノートに整理してください。
+出力の形：
+・この回の結論（2文以内）
+・重要語句の表（用語｜意味｜具体例）
+・流れや対立点の箇条書き
+・確認問題3問（答えは最後にまとめる）
+メモにない内容を補うときは【補足】と付けてください。
+メモどうしが食い違う箇所は、直さずに指摘してください。`,
+short:`{memo|メモ}を「結論・用語の表・確認問題3問」に整理してください。メモにない内容には【補足】と付けてください。`,
+why:'完成形を先に決めるので、毎回同じ形のノートになります。【補足】の印があれば、先生の説明とAIの追加を見分けられます。'},
+iikae:{n:'🔁 言いかえ',r:RU,
+full:`次の文章を{buntai|だ・である調／です・ます調}に言いかえてください。
+読み手：{yomite|教授／高校生 など}
+目的：{imoku|かたい表現をやわらかくしたい など}
+残すこと：主張、数字、固有名詞、専門用語
+長さ：元の文章と同じくらい
+@@文章|bun|自分が書いた文章を貼る
+
+出力：①言いかえた文章 ②変えた点と理由を3つ
+意味が変わりそうな箇所は、勝手に直さず質問してください。`,
+short:`{bun|自分の文章}を{yomite|読み手}向けに{buntai|文体}へ言いかえてください。主張・数字・専門用語は変えず、変更点を3つ説明してください。`,
+why:'「残すこと」を書くと、意味まで変わる事故を防げます。他人の文章を言いかえて自分の文章として出すと剽窃になりうるため、自分の文章だけに使います。'},
+esten:{n:'✏️ ES添削',r:RS,
+full:`あなたは{gyokai|業界}の新卒採用で、多くのESを読んできた採用担当者です。
+設問：{setsumon|設問文}
+字数制限：{ji|字数}字
+志望先：{shibo|会社名・職種}
+@@求める人物像|jinbutsu|採用ページから貼る
+@@ES|es|自分のESを貼る
+
+次の順で添削してください。
+1. 設問に答えられているか（はい／一部／いいえ と理由）
+2. 良い点を3つ
+3. 直す点を3つ（該当する文｜理由｜改善案 の表）
+4. 内容を深めるために私に聞きたい質問を3つ
+
+私が書いていない経験・数字・成果は足さないでください。
+全文の書き直しは、質問に答えた後にお願いします。`,
+short:`{gyokai|業界}の採用担当者として、設問{setsumon|設問}への{es|ES}を添削してください。良い点と直す点を3つずつ、理由と改善案も付け、書いていない事実は足さないでください。`,
+why:'評価の基準（設問と求める人物像）を渡すので、「もっと具体的に」だけの浅い指摘で終わりにくくなります。'},
+jikopr:{n:'🙌 自己PR',r:RS,
+full:`自己PRを一緒に作ってください。私は{gakunen|学年・学部}で、{gyoshoku|業界・職種}を志望しています。
+使えそうな経験：{keiken|バイト／部活／資格／授業 など、箇条書き}
+伝えたい強み：{tsuyomi|強み。未定なら「未定」}
+字数：{ji|字数}字
+進め方：
+1. 経験を深掘りする質問を、1つずつしてください（全部で5問まで）。
+2. 答えをもとに、強みの候補を3つと、その根拠になる私の行動を示してください。
+3. 私が1つ選んだら「結論→状況→行動→結果→仕事での活かし方」の順で下書きしてください。
+
+私の言葉づかいをなるべく残し、話していない事実は【要記入】と書いてください。`,
+short:`{keiken|経験}をもとに、{gyoshoku|業界}向けの自己PRを{ji|字数}字で作りたいです。深掘りの質問を1つずつ、5問してから下書きしてください。話していない事実は足さないでください。`,
+why:'1問ずつ答えると、自分では当たり前だと思っていた行動が出てきます。空欄を【要記入】にさせれば、作り話が紛れません。'},
+mensetsu:{n:'🎤 面接練習',r:RS,
+full:`あなたは{kaisha|会社名・業界}の{dankai|一次／最終}面接官です。模擬面接をしてください。
+職種：{shokushu|職種}
+@@私のES|es|貼る
+練習したい点：{renshu|深掘りへの対応／簡潔に話す など}
+ルール：
+・質問は1つずつ。私が答えるまで次に進まない。
+・答えがあいまいなら、本番のように深掘りする。
+・途中で講評しない。
+・{monsu|質問数}問で終了し、最後にまとめて講評する。
+講評は「質問｜良い点｜直す点｜改善した答え方の例」の表にし、最後に最優先で直す点を1つ挙げてください。`,
+short:`{kaisha+shokushu|会社・職種}の{dankai|一次／最終}面接官として、1問ずつ{monsu|質問数}問質問してください。講評は最後に表でまとめてください。`,
+why:'「1つずつ」「途中で講評しない」と決めないと、AIが質問と模範解答を一度に並べることがあります。音声入力で答えると、話す練習にもなります。'},
+mail:{n:'✉️ メール',
+full:`{aite|相手：教授／バイト先の店長／企業の採用担当}に送るメールを下書きしてください。
+目的：{mmoku|欠席の連絡／日程変更のお願い など}
+相手に知ってほしいこと：{jijitsu|事実を箇条書き}
+相手にしてほしいこと：{hoshii|返信／承認 など}と期限{kigen|日付}
+雰囲気：{funiki|丁寧でかたすぎない など}
+出力：件名と本文（{ji|字数}字以内）
+私の名前や連絡先は【 】のまま残してください。
+書いていない理由や約束は足さないでください。`,
+short:`{aite|相手}に{mmoku|用件}を伝え、{hoshii|してほしいこと}を{kigen|期限}までに頼むメールを、件名付きで{ji|字数}字以内で下書きしてください。書いていない理由は足さないでください。`,
+why:'相手に「知ってほしいこと」と「してほしいこと」を分けると、用件の伝わるメールになります。氏名を空欄にしておけば、個人情報の入力も減らせます。'},
+trip:{n:'🧳 旅行プラン',
+full:`{iku|行き先}への{nissu|日数}の旅行プランを作ってください。
+出発地：{eki|駅名} 日程：{hi|日付} 人数：{tnin&kankei|人数と関係}
+予算：1人{tyen|金額}円（{fukumu|交通費・宿泊費を含む／含まない}）
+移動手段：{ido|電車／レンタカー}
+絶対に行きたい場所：{basho|場所}
+避けたいこと：{saketai|朝早い出発／長い徒歩 など}
+出力：日ごとの表（時刻｜場所｜移動時間｜費用の目安）と、雨の日の代案
+営業時間・料金・運行時刻は最新情報を検索して出典を付け、確認できないものは「要確認」と書いてください。
+条件が足りなければ、作る前に質問してください。`,
+short:`{eki|出発地}から{iku|行き先}へ{hi|日付}に{tnin|人数}人、1人{tyen|金額}円で行く{nissu|日数}のプランを表にしてください。料金と時刻は検索し、未確認なら「要確認」と書いてください。`,
+why:'予算に何を含むかまで書くと、総額のずれを防げます。料金や時刻は変わるため、検索と「要確認」を指定します。'},
+kondate:{n:'🍳 献立',dot:1,
+full:`{knin|人数}人分の夕食を{kniti|日数}日分考えてください。
+予算：合計{kyen|金額}円 調理時間：1食{fun|分数}分以内
+家にある食材：{shoku|食材}
+使える器具：{kigu|フライパン・電子レンジ など}
+アレルギー：{are|なし／食材名} 苦手なもの：{nigate|食材}
+出力：
+1. 献立の表（日｜主菜｜副菜｜調理時間）
+2. 買い物リスト（売り場ごと、分量付き）
+3. 余った食材の使い道
+
+同じ食材を2日以上で使い回し、アレルギーの食材は調味料も含めて避けてください。`,
+short:`{shoku|食材}を使い、{knin|人数}人分・{kniti|日数}日分の夕食を合計{kyen|金額}円、1食{fun|分数}分以内で考えてください。アレルギーは{are|食材／なし}です。買い物リストも付けてください。`,
+why:'「家にある食材」と「使い回し」を書くと、買い足しが減ります。アレルギーがある場合は、AIの答えだけに頼らず食品表示を必ず確認してください。'},
+};
+const BAD=[
+['「いい感じに直して」','直す方向がAI任せになる','「結論を先に」「200字以内」のように測れる言葉にする'],
+['材料を渡さない','誰にでも当てはまる文章になる','経験や下書きを貼る。なければ先に質問してもらう'],
+['一度に全部頼む','一つひとつが浅くなる','構成→下書き→添削に分ける'],
+['指示が食い違う（「詳しく、でも短く」）','どちらかが無視される','優先順位を書く。「400字以内を優先し、具体例は1つ」'],
+['「絶対」「必ず」を連発する','最近のモデルは過剰に反応することがある','本当に守ることだけに使う'],
+['答えをそのまま信じる','実在しない判例や文献が混ざる','「わからなければそう書いて」と頼み、原典を自分で確認する'],
+['個人情報を貼る','情報が漏れるおそれがある','氏名・学籍番号・他人の情報を【A社】などに置きかえる'],
+['1回であきらめる','惜しい答えのまま終わる','「どこが・なぜ・どう」を伝えて直してもらう']];
+const AIS={claude:['Claude','https://claude.ai/'],gpt:['ChatGPT','https://chatgpt.com/'],gemini:['Gemini','https://gemini.google.com/']};
+
+// ---- 保存（この端末のブラウザの中だけ） ----
+const memoOn=()=>{try{return localStorage.getItem(OFF)!=='1'}catch(e){return true}};
+const obj=o=>o&&typeof o==='object'&&!Array.isArray(o)?o:{};
+const cleanV=v=>{const r={};for(const k in obj(v))if(F[k]&&typeof v[k]==='string')r[k]=v[k];return r};
+let S={sc:'',ai:'claude',ver:'full',det:false,v:{},star:[],favs:[]};
+try{const d=obj(JSON.parse(localStorage.getItem(KEY)));
+  S.sc=SC[d.sc]?d.sc:'';S.ai=AIS[d.ai]?d.ai:'claude';S.ver=d.ver==='short'?'short':'full';S.det=!!d.det;S.v=cleanV(d.v);
+  S.star=(Array.isArray(d.star)?d.star:[]).filter(k=>SC[k]);
+  S.favs=(Array.isArray(d.favs)?d.favs:[]).filter(f=>f&&SC[f.sc]).map(f=>({id:String(f.id),n:String(f.n),sc:f.sc,ai:AIS[f.ai]?f.ai:'claude',ver:f.ver==='short'?'short':'full',det:!!f.det,v:cleanV(f.v)}));
+}catch(e){}
+if(!memoOn())S.v={};
+function save(){
+  try{localStorage.setItem(KEY,JSON.stringify(memoOn()?S:{...S,v:{},sc:''}));return true}catch(e){return false}
+}
+let saveT=0;const saveSoon=()=>{clearTimeout(saveT);saveT=setTimeout(save,300)};
+addEventListener('pagehide',()=>{clearTimeout(saveT);save()});
+
+// ---- 文を組み立てる ----
+// 結果は [種類, 文字, 欄] のならび。種類: t=決まった文 v=入力 m=まだの空欄 r=下に貼った材料の名前
+const raw=k=>(S.v[k]||'').trim();
+function val(k){
+  const f=F[k];let s=raw(k);if(!s)return'';
+  if(f.t==='date'){const m=s.match(/^(\d{4})-(\d\d)-(\d\d)$/);if(!m)return s;
+    const d=new Date(+m[1],m[2]-1,+m[3]);return `${+m[1]}年${+m[2]}月${+m[3]}日（${'日月火水木金土'[d.getDay()]}）`}
+  if(f.t==='num'){const n=s.normalize('NFKC').replace(/[,\s]/g,'').replace(/(字|円|人|個|回|問|日|分|分以内)$/,'');
+    return /^\d+$/.test(n)?(f.yen?Number(n).toLocaleString('ja-JP'):String(Number(n))):n.replace(/~/g,'〜')}
+  return s;
+}
+const one=(k,label)=>val(k)?['v',val(k),k]:['m','【'+label+'】',k];
+function fill(line,short,app){ // 1行の中の {欄|文字} を入力におきかえる
+  const out=[];let p=0;
+  line.replace(/\{([a-z+&]+)\|([^}]*)\}/g,(m,ks,label,i)=>{
+    if(i>p)out.push(['t',line.slice(p,i)]);p=i+m.length;
+    if(ks.includes('+')){const[a,b]=ks.split('+');
+      if(!val(a)&&!val(b)){out.push(['m','【'+label+'】',a,b])}
+      else out.push(one(a,'会社'),['t','・'],one(b,F[b].l));return''}
+    if(ks.includes('&')){const[a,b]=ks.split('&');
+      if(!val(a)&&!val(b))out.push(['m','【'+label+'】',a,b]);
+      else out.push(one(a,'人数'),['t','人（'],one(b,'関係'),['t','）']);return''}
+    const v=val(ks);
+    if(v&&F[ks].t==='long'&&(short?/\n/.test(v)||v.length>40:/\n/.test(v))){
+      if(short){out.push(['r','【'+label+'】']);app.push([label,ks])}
+      else out.push(['t','\n'],['v',v,ks]);
+    }else out.push(one(ks,label));
+    return'';
+  });
+  if(p<line.length)out.push(['t',line.slice(p)]);
+  return out;
+}
+function build(id,ver,ai,det){
+  const s=SC[id],T=x=>['t',x];
+  if(ver==='short'){
+    const app=[],o=fill(s.short,true,app);
+    app.forEach(([l,k])=>o.push(T('\n\n【'+l+'】\n'),['v',val(k),k]));return o;
+  }
+  // 材料の行（@@）で分ける
+  const segs=[];let cur=[];
+  s.full.split('\n').forEach(l=>{const m=l.match(/^@@([^|]+)\|([^|]+)\|(.+)$/);
+    if(m){segs.push(cur);segs.push({l:m[1],k:m[2],p:m[3]});cur=[]}else cur.push(l)});
+  segs.push(cur);
+  const mats=segs.filter(x=>!Array.isArray(x));
+  const body=ls=>{let t=ls.join('\n').replace(/^\n+|\n+$/g,'');
+    if(ai==='gpt'&&s.dot)t=t.replace(/^\d+\. /gm,'・');
+    if(ai!=='gpt'&&mats.length)t=t.replace(/^次の文章を/,'上の文章を'); // 材料を上に動かすので、指す向きも合わせる
+    const o=[];t.split('\n').forEach((l,i)=>{if(i)o.push(T('\n'));o.push(...fill(l))});return t?o:[]};
+  const out=[];
+  if(ai==='gpt'){
+    segs.forEach((g,i)=>{
+      if(!Array.isArray(g)){if(out.length)out.push(T('\n\n'));out.push(T('# '+g.l+'\n'),one(g.k,g.p));return}
+      const b=body(g);if(!b.length)return;
+      if(i)out.push(T('\n\n# お願い\n'));out.push(...b)});
+  }else{
+    mats.forEach(m=>out.push(...(ai==='claude'?[T('<'+m.l+'>\n'),one(m.k,m.p),T('\n</'+m.l+'>\n\n')]:[T('# '+m.l+'\n'),one(m.k,m.p),T('\n\n')])));
+    if(ai==='gemini'&&mats.length)out.push(T('# お願い\n'));
+    out.push(...body(segs.filter(Array.isArray).flat()));
+    if(ai==='gemini'&&det)out.push(T('\n\nくわしく説明してください。'));
+  }
+  return out;
+}
+const plain=o=>o.map(x=>x[1]).join('');
+const keysOf=t=>[...new Set([...t.matchAll(/@@[^|]+\|([a-z]+)\||\{([a-z+&]+)\|/g)].flatMap(m=>(m[1]||m[2]).split(/[+&]/)))];
+const missing=(id,ver)=>keysOf(SC[id][ver]).filter(k=>!val(k)).length;
+
+// ---- 画面 ----
+const tip=d=>`<button type="button" class="i" data-tip="${esc(d)}" aria-label="説明">i</button>`;
+function drawScenes(){
+  const card=k=>{const st=S.star.includes(k),n=SC[k].n.replace(/^\S+ /,'');
+    return `<div class="sc${S.sc===k?' on':''}"><button type="button" class="pick" data-k="${k}" aria-pressed="${S.sc===k}">${SC[k].n}</button><button type="button" class="star${st?' on':''}" data-s="${k}" aria-pressed="${st}" aria-label="${n}を上に出す">${st?'★':'☆'}</button></div>`};
+  const gs=G.map(([n,l])=>[n,l.filter(k=>!S.star.includes(k))]);
+  if(S.star.length)gs.unshift(['★ よく使う場面',S.star]);
+  $('scenes').innerHTML=gs.filter(g=>g[1].length).map(([n,l])=>`<div class="gt">${n}</div><div class="scs">${l.map(card).join('')}</div>`).join('');
+}
+function drawForm(){
+  const s=SC[S.sc];
+  $('s2t').textContent=s.n.replace(/^\S+ /,'')+'の空欄をうめる';
+  $('form').innerHTML=keysOf(s.full).map(k=>{const f=F[k],v=esc(S.v[k]||'');
+    const cs=f.c?`<div class="cs">${f.c.map(c=>`<button type="button" data-k="${k}" data-c="${esc(c)}">${esc(c)}${f.t==='num'?f.u.replace('以内',''):''}</button>`).join('')}</div>`:'';
+    const inp=f.t==='long'?`<textarea id="f-${k}" data-k="${k}" placeholder="${esc(f.e||'')}">${v}</textarea>`:
+      f.t==='date'?`<input type="date" id="f-${k}" data-k="${k}" value="${v}">`:
+      f.t==='num'?`<div class="unit"><input type="text" inputmode="numeric" maxlength="20" id="f-${k}" data-k="${k}" value="${v}" placeholder="${esc(f.e||'')}"><span>${f.u}</span></div>`:
+      `<input type="text" maxlength="200" id="f-${k}" data-k="${k}" value="${v}" placeholder="${esc(f.e||'')}">`;
+    return `<div class="fd" data-f="${k}"><div class="lbl"><label for="f-${k}">${f.l}</label>${tip(f.d)}<span class="st"></span></div>${cs}${inp}</div>`}).join('');
+}
+const parts=k=>raw(k).split('、').map(x=>x.trim()).filter(Boolean);
+function draw(){
+  $('work').hidden=!S.sc;if(!S.sc)return;
+  const s=SC[S.sc],use=keysOf(s[S.ver]);
+  document.querySelectorAll('#form .fd').forEach(d=>{const k=d.dataset.f,on=use.includes(k),st=d.querySelector('.st');
+    d.classList.toggle('un',!on);st.className='st'+(!on?' no':val(k)?' ok':'');st.textContent=!on?'短縮版では使いません':val(k)?'✓':'まだ';
+    d.querySelectorAll('.cs button').forEach(b=>{const y=F[k].m?parts(k).includes(b.dataset.c):raw(k)===b.dataset.c;b.classList.toggle('on',y);b.setAttribute('aria-pressed',y)})});
+  [['ver',S.ver],['ai',S.ai]].forEach(([i,v])=>document.querySelectorAll('#'+i+' button').forEach(b=>{b.classList.toggle('on',b.dataset.v===v);b.setAttribute('aria-pressed',b.dataset.v===v)}));
+  $('detw').hidden=!(S.ai==='gemini'&&S.ver==='full');$('det').checked=S.det;
+  const o=build(S.sc,S.ver,S.ai,S.det),mine=plain(build(S.sc,S.ver,S.ai,false));
+  const same=['claude','gpt','gemini'].every(a=>plain(build(S.sc,S.ver,a,false))===mine);
+  $('ainote').textContent=same?'この文は、どのAIでも同じです。':'基本はどのAIでも同じ文で大丈夫です。区切り方・順番・番号だけを、選んだAIに合わせています。';
+  $('pv').innerHTML=o.map(([t,x,k])=>t==='m'?`<span class="miss" data-k="${k}">${esc(x)}</span>`:t==='v'?`<span class="val">${esc(x)}</span>`:esc(x)).join('');
+  const n=missing(S.sc,S.ver);
+  $('left').textContent=n?`あと${n}か所`:'✓ 全部うまりました';$('left').classList.toggle('ok',!n);
+  $('len').textContent=[...plain(o).replace(/\n/g,'')].length.toLocaleString()+'文字';
+  $('why').textContent=s.why;$('rule').textContent=s.r?'※ '+s.r:'';$('rule').hidden=!s.r;
+  const all=use.map(val).join('\n').normalize('NFKC'),hit=[];
+  if(/[\w.+-]+@[\w-]+\.[\w.]+/.test(all))hit.push('メールアドレス');
+  if(/(^|\D)0\d{1,3}[-(\s]?\d{2,4}[-)\s]?\d{4}(?!\d)/.test(all))hit.push('電話番号');
+  $('pii').hidden=!hit.length;$('pii').textContent=hit.length?`⚠️ ${hit.join('・')}のような文字が入っています。AIに貼る前に、消すか【 】に置きかえてください。`:'';
+}
+function say(id,t,ng){const m=$(id);m.textContent=t;m.classList.toggle('ng',!!ng)}
+const wipeMsg=()=>{say('cmsg','');$('go').hidden=true};
+function drawFavs(){
+  $('favbox').hidden=!S.favs.length;
+  $('favs').innerHTML=S.favs.map(f=>`<div class="fv" data-id="${esc(f.id)}"><b>${esc(f.n)}</b><small>${SC[f.sc].n}・${f.ver==='short'?'短縮版':'完全版'}・${AIS[f.ai][0]}</small><div class="b"><button type="button" data-a="load">呼び出す</button><button type="button" class="ghost" data-a="over">上書き</button><button type="button" class="del" data-a="del">消す</button></div></div>`).join('');
+}
+// 2回押しで実行（まちがい防止）
+function arm(b,label,run){
+  if(b.dataset.arm){clearTimeout(+b.dataset.arm);delete b.dataset.arm;b.classList.remove('sure');b.textContent=b.dataset.old;run();return}
+  b.dataset.old=b.textContent;b.textContent=label;b.classList.add('sure');
+  b.dataset.arm=setTimeout(()=>{delete b.dataset.arm;b.classList.remove('sure');b.textContent=b.dataset.old},4000);
+}
+const jump=el=>el.scrollIntoView({behavior:'smooth',block:'start'});
+
+$('scenes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.s){const k=b.dataset.s;S.star=S.star.includes(k)?S.star.filter(x=>x!==k):[...S.star,k];save();drawScenes();
+    const n=document.querySelector(`.star[data-s="${k}"]`);if(n)n.focus({preventScroll:true});return}
+  S.sc=b.dataset.k;save();drawScenes();drawForm();wipeMsg();say('smsg','');$('svn').value='';draw();jump($('s2'))});
+$('form').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;S.v[k]=e.target.value;wipeMsg();draw();saveSoon()});
+$('form').addEventListener('change',e=>{const k=e.target.dataset.k;if(k&&S.v[k]!==e.target.value){S.v[k]=e.target.value;draw();saveSoon()}});
+$('form').addEventListener('click',e=>{const b=e.target.closest('.cs button');if(!b)return;const k=b.dataset.k,c=b.dataset.c;
+  if(F[k].m){const p=parts(k);S.v[k]=(p.includes(c)?p.filter(x=>x!==c):[...p,c]).join('、')}
+  else S.v[k]=raw(k)===c?'':c;
+  $('f-'+k).value=S.v[k];wipeMsg();draw();saveSoon()});
+['ver','ai'].forEach(i=>$(i).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S[i]=b.dataset.v;wipeMsg();draw();save()}));
+$('det').addEventListener('change',()=>{S.det=$('det').checked;wipeMsg();draw();save()});
+$('pv').addEventListener('click',e=>{const m=e.target.closest('.miss');if(!m)return;const el=$('f-'+m.dataset.k);el.focus({preventScroll:true});el.closest('.fd').scrollIntoView({behavior:'smooth',block:'center'})});
+$('memo').checked=memoOn();
+$('memo').addEventListener('change',()=>{try{if($('memo').checked)localStorage.removeItem(OFF);else localStorage.setItem(OFF,'1')}catch(e){}save()});
+$('clr').addEventListener('click',()=>arm($('clr'),'もう一度押すと消えます',()=>{keysOf(SC[S.sc].full).forEach(k=>delete S.v[k]);save();drawForm();wipeMsg();draw()}));
+function selectAll(){const r=document.createRange(),s=getSelection();r.selectNodeContents($('pv'));s.removeAllRanges();s.addRange(r)}
+async function copyText(t){
+  try{await navigator.clipboard.writeText(t);return true}catch(e){}
+  try{const ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;left:0;opacity:0';
+    document.body.appendChild(ta);ta.select();const ok=document.execCommand('copy');ta.remove();return ok}catch(e){return false}
+}
+$('cp').addEventListener('click',async()=>{
+  const n=missing(S.sc,S.ver),ok=await copyText(plain(build(S.sc,S.ver,S.ai,S.det)));
+  if(!ok){selectAll();say('cmsg','自動でコピーできませんでした。文を選んだので、長押しして「コピー」を押してください。',true);return}
+  say('cmsg',n?`コピーしました。まだ空欄が${n}か所あるので、貼ったあとに【】を書きかえてください。`:'コピーしました。AIのチャットに貼りつけてください。',!!n);
+  $('go').innerHTML=`→ <a href="${AIS[S.ai][1]}" target="_blank" rel="noopener noreferrer">${AIS[S.ai][0]}を開く</a>`;$('go').hidden=false;
+});
+const snap=()=>{const v={};keysOf(SC[S.sc].full).forEach(k=>{if(raw(k))v[k]=S.v[k]});return{sc:S.sc,ai:S.ai,ver:S.ver,det:S.det,v}};
+$('sv').addEventListener('click',()=>{
+  if(S.favs.length>=MAXF){say('smsg',`保存できるのは${MAXF}こまでです。使わないものを消してください。`,true);return}
+  const s=snap();if(!Object.keys(s.v).length){say('smsg','まだ何も入れていません。先に空欄をうめてください。',true);return}
+  const n=$('svn').value.trim()||SC[S.sc].n.replace(/^\S+ /,'')+'（'+new Date().toLocaleDateString('ja-JP',{month:'numeric',day:'numeric'})+'）';
+  S.favs.unshift({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),n,...s});
+  if(!save()){S.favs.shift();say('smsg','保存できませんでした。ブラウザの空きが足りないか、保存が止められています。',true);return}
+  $('svn').value='';drawFavs();say('smsg',`「${n}」を保存しました。ページの上の「☆ 保存した内容」から呼び出せます。`)});
+$('favs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const id=b.closest('.fv').dataset.id,f=S.favs.find(x=>x.id===id);if(!f)return;
+  if(b.dataset.a==='load'){const go=()=>{keysOf(SC[f.sc].full).forEach(k=>delete S.v[k]);Object.assign(S.v,f.v);S.sc=f.sc;S.ai=f.ai;S.ver=f.ver;S.det=f.det;save();drawScenes();drawForm();wipeMsg();draw();say('fmsg','');jump($('s2'))};
+    // 保存していない入力が消えるときだけ確かめる
+    const ks=keysOf(SC[f.sc].full),lost=ks.some(k=>raw(k)&&raw(k)!==(f.v[k]||'').trim()&&!S.favs.some(x=>(x.v[k]||'').trim()===raw(k)));
+    if(lost)arm(b,'今の入力と入れかえる？',go);else go()}
+  else if(b.dataset.a==='del')arm(b,'本当に消す？',()=>{S.favs=S.favs.filter(x=>x.id!==id);save();drawFavs();say('smsg','')});
+  else{if(!S.sc||!Object.keys(snap().v).length){say('fmsg','上書きする内容がまだありません。先に場面を選んで、空欄をうめてください。',true);return}
+    arm(b,'今の入力で上書き？',()=>{const old={...f};Object.assign(f,snap());if(save()){drawFavs();say('fmsg',`「${f.n}」を今の入力で上書きしました。`)}else{Object.assign(f,old);say('fmsg','上書きできませんでした。',true)}})}
+});
+$('bads').innerHTML=BAD.map(b=>`<div class="bad"><b>❌ ${b[0]}</b>→ ${b[1]}<br>✅ ${b[2]}</div>`).join('');
+drawFavs();drawScenes();if(S.sc)drawForm();draw();
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
