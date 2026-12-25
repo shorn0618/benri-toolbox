@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>西暦⇔和暦 変換・早見表（令和・平成・昭和・大正・明治と年齢・干支） | べんりツール箱</title>
-<meta name="description" content="西暦と和暦（令和・平成・昭和・大正・明治）を相互に変換する無料ツール。明治元年から10年先までの早見表に、干支と今年の年齢も一覧で表示。元号が変わった年の切り替え日もわかります。">
+<title>西暦⇔和暦 変換（生年月日・まとめて変換・早見表と年齢・干支） | べんりツール箱</title>
+<meta name="description" content="西暦と和暦（令和・平成・昭和・大正・明治）を相互に変換する無料ツール。「H17.4.1」「2005/4/1」など、どの書き方でも日付のまま変換でき、何行でもまとめて可能。干支・年齢つきの早見表も！">
 <link rel="stylesheet" href="../style.css">
 <style>
 .conv{display:grid;gap:12px;margin-bottom:12px}
@@ -24,14 +24,43 @@
 .hy tr.now td{background:#fef9c3;font-weight:700}
 .hy td.w{text-align:left}
 .tw{max-height:70vh;overflow:auto;border-radius:12px}
+.seg{display:flex;gap:6px;width:100%}
+.seg label{position:relative;flex:1 1 0;min-width:0;display:flex;justify-content:center;align-items:center;background:#fff;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px 6px;min-height:44px;font-weight:600;font-size:.92rem;text-align:center;cursor:pointer}
+.seg input{position:absolute;left:0;opacity:0;pointer-events:none}
+.seg label:has(input:checked){background:var(--accent);color:#fff;border-color:var(--accent)}
+.seg label:has(input:focus-visible){outline:3px solid #93c5fd}
+.qb{display:flex;flex-wrap:wrap;gap:6px;width:100%}
+.qb button{background:#fff;color:var(--text);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:.85rem;min-height:36px;font-weight:600}
+.ttl{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:.95rem;width:100%}
+.dt{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:12px;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.dt h2{font-size:1rem;margin:0;display:flex;align-items:center;gap:6px}
+.dt textarea{min-height:110px}
+.dt select{width:100%}
+.dl{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.dl .it{border:1px solid var(--line);border-left:5px solid #f97316;border-radius:10px;padding:8px 12px;overflow-wrap:anywhere}
+.dl .it .q{font-size:.8rem;color:var(--sub)}
+.dl .it .a{font-size:1.3rem;font-weight:800;line-height:1.4}
+.dl .it .s{font-size:.85rem;color:var(--sub);line-height:1.6}
+.dl .it .c{font-size:.85rem;color:#b45309;line-height:1.6}
+.dl .it.ng{border-left-color:#cbd5e1}
 </style>
 </head>
 <body>
 <header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
 <main>
 <div class="h1row"><h1>西暦⇔和暦 変換・早見表</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
-<p class="lead">西暦を和暦に、和暦を西暦にすぐ変換。下の早見表では、年ごとの干支と今年の年齢も見られます。入力は送信されません。</p>
-<p class="note" style="margin:0 0 8px">※入力しなかった項目は計算しません（年が空欄のときは「-」と表示します）。</p>
+<p class="lead">生年月日や書類の日付を、西暦⇔和暦にすぐ変換。「H17.4.1」でも「2005/4/1」でも、好きな書き方でOK！ 何行でもまとめて変換できます。入力は送信されません。</p>
+<p class="note" style="margin:0 0 8px">※入力しなかった項目は計算しません。</p>
+<div class="dt">
+  <h2>日付をそのまま変換 <button type="button" class="i" data-tip="西暦でも和暦でも、そのまま入れると反対の書き方に直します。1行に1つずつ書けば、何行でもまとめて変換できます。年だけ・年と月だけも使えます。" aria-label="説明">i</button></h2>
+  <textarea id="tx" rows="2" aria-label="変換したい日付" placeholder="例&#10;2005/4/1&#10;H17.4.1&#10;平成17年"></textarea>
+  <div class="qb" id="ex"><button type="button" data-v="2005/4/1">2005/4/1</button><button type="button" data-v="H17.4.1">H17.4.1</button><button type="button" data-v="昭和64年">昭和64年</button><button type="button" data-v="">消す</button></div>
+  <label><span class="ttl">和暦の書き方 <button type="button" class="i" data-tip="西暦を和暦に直すときの形です。書類の見本に合わせて選んでください。" aria-label="説明">i</button></span><select id="fw"><option value="k">令和8年4月1日</option><option value="z">令和08年04月01日</option><option value="r">R8.4.1</option><option value="n">令和八年四月一日</option></select></label>
+  <label><span class="ttl">西暦の書き方 <button type="button" class="i" data-tip="和暦を西暦に直すときの形です。Excelに貼るときは「2026/04/01」が便利です。" aria-label="説明">i</button></span><select id="fs"><option value="k">2026年4月1日</option><option value="s">2026/04/01</option><option value="h">2026-04-01</option></select></label>
+  <div class="dl" id="dl"></div>
+  <button type="button" id="cpd" hidden>答えだけをまとめてコピー</button>
+</div>
+<h2 style="margin-top:1em">年だけ変換</h2>
 <div class="conv">
   <div class="box">
     <h2>西暦 → 和暦</h2>
@@ -56,10 +85,12 @@
 <div class="ad">広告スペース</div>
 <section class="guide">
 <h2>使い方</h2>
-<p>上の欄に<b>西暦</b>を入れると<mark class="t">和暦</mark>に、元号と年を選ぶと西暦に、入れたそばから変換します。履歴書やエントリーシートの学歴欄、役所や銀行の書類、契約書など、<mark class="k">和暦で書くように決められている書類を書くときに便利です</mark>。「平成17年生まれは西暦で何年？」「2008年は平成何年？」といった、ふとした疑問もすぐに解決できます。</p>
+<p>いちばん上の欄に日付を入れると、西暦は<mark class="t">和暦</mark>に、和暦は西暦に自動で直します。<b>2005/4/1</b>、<b>平成17年4月1日</b>、<b>H17.4.1</b>、<b>20050401</b> のどれでも読みとれます。Excelの列や名簿をコピーして貼れば、<mark class="k">1行ずつまとめて変換して、答えだけをコピーできます</mark>。曜日・干支・その日に生まれた人のいまの年齢も一緒に出ます。</p>
+<p>年だけ知りたいときは「年だけ変換」が早いです。履歴書やエントリーシートの学歴欄、役所や銀行の書類、契約書など、<mark class="k">和暦で書くように決められている書類を書くときに便利です</mark>。「平成17年生まれは西暦で何年？」「2008年は平成何年？」といった、ふとした疑問もすぐに解決できます。</p>
 <p>下の<mark class="t">早見表</mark>には、明治元年（1868年）から10年先までの西暦・和暦・<mark class="t">干支</mark>・今年の年齢をまとめています。<b>令和</b>・<b>平成</b>などのボタンを押すと、その元号の年だけに絞りこめます。今年の行は黄色になっているので、自分や家族の生まれ年を探すときの目印になります。</p>
 <h2>元号が変わった年に注意</h2>
-<p>元号はその年の1月1日ではなく、途中の日から切り替わっています。たとえば2019年は4月30日までが平成31年、<b>5月1日</b>からが令和元年です。1989年は1月7日までが昭和64年、<b>1月8日</b>からが平成元年です。<mark class="k">切り替わった年に生まれた人は、誕生日で和暦が変わる</mark>ので、書類に書くときは月日まで確認しましょう。</p>
+<p>元号はその年の1月1日ではなく、途中の日から切り替わっています。たとえば2019年は4月30日までが平成31年、<b>5月1日</b>からが令和元年です。1989年は1月7日までが昭和64年、<b>1月8日</b>からが平成元年です。<mark class="k">切り替わった年に生まれた人は、誕生日で和暦が変わる</mark>ので、書類に書くときは月日まで確認しましょう。日付まで入れれば、このツールが正しい元号を選びます。「平成31年5月1日」のような、<b>本当はない日付</b>も知らせます。</p>
+<p>大正と昭和が始まった日（1912年7月30日・1926年12月25日）は、前の元号の最後の日でもあります。また、<mark class="t">旧暦</mark>が使われていた1872年（明治5年）までは、いまの暦と月日がずれるため、年だけのめやすを出します。</p>
 <h2>計算のしかた</h2>
 <p>西暦から和暦にするには、西暦からその元号の「0年」にあたる数を引きます。令和は2018、平成は1988、昭和は1925を引くと出せます。たとえば2005年なら 2005−1988＝平成17年 です。反対に和暦から西暦にするときは、その数を足します。なお、1年目は「1年」ではなく<mark class="t">元年</mark>と書くのが一般的です。</p>
 </section>
@@ -67,7 +98,7 @@
 </main>
 <dialog id="howto" class="help">
   <h2>かんたん使い方</h2>
-  <ol><li>「西暦→和暦」なら西暦を、「和暦→西暦」なら元号と年を入れます。</li><li>入れるとすぐに答えが表示されます。</li><li>下の早見表で、干支や今年の年齢もまとめて確認できます。</li></ol>
+  <ol><li>上の欄に、変換したい日付を入れます（西暦でも和暦でもOK）。</li><li>すぐに答えが出ます。何行か書けばまとめて変換します。</li><li>下の早見表で、干支や今年の年齢もまとめて確認できます。</li></ol>
   <div class="tips">💡 元号が変わった年（2019年・1989年など）は、月日によって和暦がちがいます。</div>
   <button class="close">閉じる</button>
 </dialog>
@@ -113,9 +144,64 @@ $('filt').innerHTML=['すべて',...ERAS.map(e=>e[0])].map(n=>`<button type="but
 $('filt').addEventListener('click',e=>{const b=e.target.closest('button[data-e]');if(!b)return;cur=b.dataset.e;
   $('filt').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));table();});
 $('sy').addEventListener('input',s2w);$('wy').addEventListener('input',w2s);$('we').addEventListener('change',w2s);
-s2w();w2s();table();
+// ---- 日付をそのまま変換 ----
+const p2=n=>String(n).padStart(2,'0');
+// 元号, はじまりの日, 終わりの日（変わり目の日は、大正・昭和だけ前の元号と重なる）
+const ED=[['令和','R',20190501,99999999],['平成','H',19890108,20190430],['昭和','S',19261225,19890107],['大正','T',19120730,19261225],['明治','M',18680101,19120730]];
+const KN='〇一二三四五六七八九';
+const toKan=n=>n<10?KN[n]:(n>=20?KN[Math.floor(n/10)]:'')+'十'+(n%10?KN[n%10]:'');
+function kanNum(t){if(!t.includes('十'))return [...t].map(c=>KN.indexOf(c)).join('');
+  const [a,b]=t.split('十');return String((a?KN.indexOf(a):1)*10+(b?KN.indexOf(b):0))}
+const dim=(y,m)=>new Date(Date.UTC(y,m,0)).getUTCDate();
+function read(line){
+  let t=line.normalize('NFKC').replace(/[（(].*?[）)]/g,'').replace(/\s+/g,'').replace(/元年/,'1年').replace(/〇|零/g,'〇').replace(/[〇一二三四五六七八九十]+/g,kanNum).replace(/(生まれ|生)$/,'').replace(/日$/,'');
+  let m=t.match(/^(令和|平成|昭和|大正|明治|令|平|昭|大|明|[RHSTM])\.?(\d{1,2})(?:(?:年|[.\/\-])(?:(\d{1,2})(?:(?:月|[.\/\-])(\d{1,2})?)?)?)?$/i);
+  if(m){const e=ED.find(x=>x[0].startsWith(m[1])||x[1]===m[1].toUpperCase());const b=ERAS.find(x=>x[0]===e[0])[1];
+    return {w:e,k:+m[2],y:b+ +m[2]-1,m:m[3]?+m[3]:0,d:m[4]?+m[4]:0}}
+  m=t.match(/^(?:西暦)?(\d{4})(\d{2})(\d{2})$/)||t.match(/^(?:西暦)?(\d{4})(?:(?:年|[.\/\-])(?:(\d{1,2})(?:(?:月|[.\/\-])(\d{1,2})?)?)?)?$/);
+  return m?{y:+m[1],m:m[2]?+m[2]:0,d:m[3]?+m[3]:0}:null}
+function fmtW(n,y,m,d){const e=ED.find(x=>x[0]===n),k=y-ERAS.find(x=>x[0]===n)[1]+1,f=$('fw').value;
+  if(f==='r')return e[1]+[k,m,d].filter(Boolean).join('.');
+  const g=f==='z'?p2:f==='n'?toKan:String;
+  return n+(k===1?'元':g(k))+'年'+(m?g(m)+'月':'')+(d?g(d)+'日':'')}
+function fmtS(y,m,d){const f=$('fs').value;if(f==='k')return y+'年'+(m?m+'月':'')+(d?d+'日':'');
+  return [y,m&&p2(m),d&&p2(d)].filter(Boolean).join(f==='s'?'/':'-')}
+function one(line){
+  const r=read(line);if(!r)return {ng:'日付として読みとれませんでした。「2005/4/1」や「H17.4.1」のように入れてください。'};
+  const {y,m,d,w}=r;
+  if(w&&r.k<1)return {ng:'元号の年は1（元年）から入れてください。'};
+  if(y<1868||y>2200)return {ng:'1868年（明治元年）から2200年までに対応しています。'};
+  if(m>12||(r.m===0&&d)||(m&&d>dim(y,m)))return {ng:`${y}年に、その日付はありません。`};
+  const lo=y*10000+(m||1)*100+(d||1),hi=y*10000+(m||12)*100+(d||(m?dim(y,m):31));
+  const old=y<1873,es=ED.filter(e=>e[2]<=hi&&e[3]>=lo).reverse(); // 古い順
+  const o={y,m,d,s:[],c:''};
+  // 旧暦のころの月日は、いまの暦と合わないので年だけ
+  if(old&&m){o.c='1872年（明治5年）までは旧暦なので、月日はいまの暦とずれます。年だけのめやすです。';o.a=w?fmtS(y,0,0):fmtW('明治',y,0,0)}
+  else if(w){o.a=fmtS(y,m,d);
+    if(!es.includes(w))o.c=`⚠ ${fmtW(w[0],y,m,d)}という日付はありません。正しくは ${es.map(e=>fmtW(e[0],y,m,d)).join('／')} です。`;}
+  else if(d&&es.length>1){o.a=fmtW(es[1][0],y,m,d);o.c=`元号が変わった日です。${fmtW(es[0][0],y,m,d)} とも書けます。`}
+  else o.a=es.map(e=>fmtW(e[0],y,m,d)).join('／');
+  if(!d&&!old&&es.length>1&&!o.c){const e=es[1];o.c=`${Math.floor(e[2]/100)%100}月${e[2]%100}日から${e[0]}です。日まで入れると、どちらか決まります。`}
+  if(d&&!old)o.s.push('日月火水木金土'[new Date(Date.UTC(y,m-1,d)).getUTCDay()]+'曜日');
+  const [a,k]=etoOf(y);o.s.push(`${a}年（${k}）`);
+  if(d&&!old){const n=new Date(),v=n.getFullYear()*10000+(n.getMonth()+1)*100+n.getDate();
+    if(lo<=v)o.s.push(`この日に生まれた人は、いま${Math.floor((v-lo)/10000)}歳`)}
+  return o}
+let ANS=[];
+function dates(){const ls=$('tx').value.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,300);
+  ANS=ls.map(l=>[l,one(l)]);$('dl').textContent='';
+  for(const [l,o] of ANS){const it=document.createElement('div');it.className='it'+(o.ng?' ng':'');
+    const add=(c,t)=>{if(!t)return;const e=document.createElement('div');e.className=c;e.textContent=t;it.append(e)};
+    add('q',l);add('a',o.a);add('s',o.s&&o.s.join('・'));add('c',o.ng||o.c);$('dl').append(it)}
+  $('cpd').hidden=!ANS.some(x=>x[1].a)}
+$('tx').addEventListener('input',dates);$('fw').addEventListener('change',dates);$('fs').addEventListener('change',dates);
+$('ex').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.v,t=$('tx');
+  t.value=v?(t.value.trim()?t.value.replace(/\s+$/,'')+'\n':'')+v:'';t.dispatchEvent(new Event('input',{bubbles:true}))});
+$('cpd').addEventListener('click',async()=>{let m='コピーしました';try{await navigator.clipboard.writeText(ANS.map(x=>x[1].a||'').join('\n'))}catch(e){m='コピーできませんでした'}
+  $('cpd').textContent=m;setTimeout(()=>$('cpd').textContent='答えだけをまとめてコピー',1500)});
+s2w();w2s();table();dates();
 window.btShare=()=>{const g=(o,s)=>{const t=$(o).textContent.trim();if(!t||t==='-')return'';const u=$(s).textContent.trim();return t+(u?'（'+u+'）':'')};
-  const a=g('sOut','sSub'),b=g('wOut','wSub'),r=[];if(a)r.push('西暦'+$('sy').value+'年 → '+a);if(b)r.push($('we').selectedOptions[0].textContent+$('wy').value+'年 → '+b);return r.join('\n')};
+  const a=g('sOut','sSub'),b=g('wOut','wSub'),r=ANS.filter(x=>x[1].a).map(x=>x[0]+' → '+x[1].a);if(a)r.push('西暦'+$('sy').value+'年 → '+a);if(b)r.push($('we').selectedOptions[0].textContent+$('wy').value+'年 → '+b);return r.join('\n')};
 </script>
 <script src="../common.js"></script>
 </body>
