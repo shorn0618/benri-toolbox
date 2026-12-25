@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>モバイルバッテリーの計算｜スマホを何回充電できる？mAhとWhの換算・飛行機の持ちこみ | べんりツール箱</title>
+<meta name="description" content="モバイルバッテリーの容量（mAh）から、スマホを何回充電できるかを、減る分も考えて計算する無料ツール。mAhをWh（ワット時）に換算し、2026年4月からの飛行機のルール（160Wh以下・2個まで）に合うかをチェック。旅行に必要な容量の計算も可能。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.note{font-size:.85rem;color:var(--sub)}
+.opts>div{min-width:0}
+.opts h3{font-size:.95rem;margin:4px 0 0;display:flex;align-items:center;gap:6px}
+.md{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0 12px}
+.md.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.md label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-align:center;min-height:46px;padding:6px 4px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:700;font-size:.9rem;line-height:1.35;cursor:pointer}
+.md small{font-weight:500;font-size:.72rem;color:var(--sub)}
+.md input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0}
+.md label:has(input:checked){background:var(--accent);color:#fff;border-color:var(--accent)}
+.md label:has(input:checked) small{color:#dbeafe}
+.md label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts .md{margin:0}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g2>div{min-width:0}
+.tm{display:flex;align-items:center;gap:6px}
+.opts .tm input{width:100%;min-width:0;font-size:16px}
+.opts select{width:100%;font-size:16px}
+.tm span{flex:none;font-size:.9rem;white-space:nowrap}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.quick button{padding:6px 11px;font-size:.84rem;min-height:36px;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.7rem;font-weight:800;color:#1d4ed8;line-height:1.35;overflow-wrap:anywhere}
+.res .big small{font-size:.95rem;font-weight:600;color:var(--sub)}
+.res .sub{margin:6px 0 0;font-size:.92rem;line-height:1.8}
+.res svg{display:block;width:100%;height:auto;margin:10px 0 2px}
+.res ol,.res ul{margin:8px 0 0;padding-left:1.4em;line-height:1.8;font-size:.95rem}
+.warn{color:#b45309;font-weight:700;line-height:1.6;margin:6px 0 0;font-size:.92rem}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+.tw table{width:100%;border-collapse:collapse;font-size:.9rem}
+.tw th,.tw td{border-bottom:1px solid var(--line);padding:8px;text-align:right;white-space:nowrap}
+.tw th:first-child,.tw td:first-child{text-align:left}
+.tw th{background:#f8fafc;color:var(--sub);font-size:.8rem}
+.tw tr:last-child td{border-bottom:0}
+.tw tr.on td{background:#eff6ff;font-weight:700}
+
+.g2{align-items:end}
+.pt{display:grid;grid-template-columns:3.2em minmax(0,1.3fr) minmax(0,.8fr) minmax(0,1fr);gap:6px;align-items:center;margin-bottom:6px;font-size:.88rem}
+.opts .pt input{width:100%;min-width:0;font-size:16px;padding:8px 6px;-moz-appearance:textfield;appearance:textfield}.pt input::-webkit-inner-spin-button{display:none}
+.cells{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+.cell{position:relative;width:30px;height:48px;border:2.5px solid #334155;border-radius:6px;overflow:hidden;background:#fff}
+.cell i{position:absolute;left:0;right:0;bottom:0;background:#34d399}
+.jd{border-radius:12px;padding:12px;text-align:center;font-weight:800;font-size:1.25rem;line-height:1.5}
+.jd.ok{background:#d1fae5;color:#065f46}.jd.ng{background:#fee2e2;color:#991b1b}
+@media(max-width:350px){.md label{font-size:.78rem}.md small{font-size:.64rem}}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>モバイルバッテリーの計算</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">モバイルバッテリーでスマホを何回充電できるかを、途中で減る分も考えて計算します。飛行機に持ちこめるかのチェックと、旅行に必要な容量の計算も可能。</p>
+<p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
+<div class="md n3"><label><input type="radio" name="mode" id="m1" value="1" checked><span>何回充電？</span><small>回数を出す</small></label><label><input type="radio" name="mode" id="m2" value="2"><span>飛行機</span><small>持ちこめる？</small></label><label><input type="radio" name="mode" id="m3" value="3"><span>必要な容量</span><small>旅行・防災</small></label></div>
+<div class="opts pn p1">
+  <h3>① モバイルバッテリー</h3>
+  <div id="d-ca"><div class="lbl"><label for="ca">容量</label> <button type="button" class="i" data-tip="本体や箱に大きく書いてある数字です。「10000mAh」なら10000と入れます。" aria-label="説明">i</button></div><div class="tm"><input id="ca" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 10000"><span>mAh</span></div></div>
+  <div class="quick" id="cq"><button type="button" data-v="5000">5,000</button><button type="button" data-v="10000">10,000</button><button type="button" data-v="20000">20,000</button></div>
+  <div id="d-rc"><div class="lbl"><label for="rc">定格容量（わかれば）</label> <button type="button" class="i" data-tip="実際にスマホへ送り出せる量です。本体のうらに「定格容量 6000mAh」や「5V/6000mAh」のように小さく書いてあります。入れると、こちらを使ってくわしく計算します。" aria-label="説明">i</button></div><div class="tm"><input id="rc" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 6000"><span>mAh</span></div></div>
+  <div><div class="lbl">充電のしかた <button type="button" class="i" data-tip="置くだけのワイヤレス充電は、ケーブルより2割ほど多く電気がむだになるとして計算します。" aria-label="説明">i</button></div><div class="md "><label><input type="radio" name="wl" id="c1" value="1" checked><span>ケーブル</span></label><label><input type="radio" name="wl" id="c2" value="0.8"><span>ワイヤレス</span></label></div></div>
+</div>
+<div class="opts pn p1 p3" hidden>
+  <h3>スマホなど、充電する物 <button type="button" class="i" data-tip="機種の電池の容量は、メーカーのページの「仕様」や、機種名＋「バッテリー容量」の検索でわかります。" aria-label="説明">i</button></h3>
+  <div id="d-ph"><div class="lbl"><label for="ph">電池の容量</label> <button type="button" class="i" data-tip="充電する物の電池の大きさです。わからないときは、下のめやすのボタンを使ってください。" aria-label="説明">i</button></div><div class="tm"><input id="ph" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 4000"><span>mAh</span></div></div>
+  <div class="quick" id="pq"><button type="button" data-v="500">イヤホン 500</button><button type="button" data-v="3300">小さめスマホ 3,300</button><button type="button" data-v="4000">ふつう 4,000</button><button type="button" data-v="5000">大きめ 5,000</button><button type="button" data-v="8500">タブレット 8,500</button></div>
+</div>
+<div class="opts pn p1">
+  <div id="d-lo"><div class="lbl"><label for="lo">充電を始めるときの残り</label> <button type="button" class="i" data-tip="電池が何%残っているときに充電を始めるかです。空欄なら0%から100%までを1回と数えます。" aria-label="説明">i</button></div><div class="tm"><input id="lo" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 20"><span>%</span></div></div>
+</div>
+<div class="opts pn p2" hidden>
+  <h3>① 持っていくモバイルバッテリー <button type="button" class="i" data-tip="本体に「37Wh」のようにWhが書いてあれば、Whだけ入れます。なければmAhとV（電圧）を入れると計算します。Vが空欄のときは、よくある3.7Vで計算します。" aria-label="説明">i</button></h3>
+  <div><div class="pt"><b>1台目</b><input id="a0" type="number" inputmode="decimal" min="0" step="any" placeholder="mAh" aria-label="1台目の容量mAh"><input id="v0" type="number" inputmode="decimal" min="0" step="any" placeholder="V" aria-label="1台目の電圧V"><input id="w0" type="number" inputmode="decimal" min="0" step="any" placeholder="Wh" aria-label="1台目のWh"></div><div class="pt"><b>2台目</b><input id="a1" type="number" inputmode="decimal" min="0" step="any" placeholder="mAh" aria-label="2台目の容量mAh"><input id="v1" type="number" inputmode="decimal" min="0" step="any" placeholder="V" aria-label="2台目の電圧V"><input id="w1" type="number" inputmode="decimal" min="0" step="any" placeholder="Wh" aria-label="2台目のWh"></div><div class="pt"><b>3台目</b><input id="a2" type="number" inputmode="decimal" min="0" step="any" placeholder="mAh" aria-label="3台目の容量mAh"><input id="v2" type="number" inputmode="decimal" min="0" step="any" placeholder="V" aria-label="3台目の電圧V"><input id="w2" type="number" inputmode="decimal" min="0" step="any" placeholder="Wh" aria-label="3台目のWh"></div></div>
+  <h3>② カメラやパソコンの予備の電池 <button type="button" class="i" data-tip="機器から外して持っていくリチウムイオン電池のことです。機器に入ったままの電池は、ここに入れません。" aria-label="説明">i</button></h3>
+  <div class="g2">
+    <div id="d-s1"><div class="lbl"><label for="s1">100Whをこえるもの</label> <button type="button" class="i" data-tip="100Whをこえて160Wh以下の予備電池の数です。モバイルバッテリーと合わせて数えます。" aria-label="説明">i</button></div><div class="tm"><input id="s1" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 0"><span>こ</span></div></div>
+    <div id="d-s0"><div class="lbl"><label for="s0">100Wh以下のもの</label> <button type="button" class="i" data-tip="ふつうのカメラの予備電池は、ほとんどがこちらです。国内のルールでは数の制限がありません。" aria-label="説明">i</button></div><div class="tm"><input id="s0" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 2"><span>こ</span></div></div>
+  </div>
+</div>
+<div class="opts pn p3" hidden>
+  <h3>使う日数</h3>
+  <div class="g2">
+    <div id="d-dy"><div class="lbl"><label for="dy">コンセントなしの日数</label> <button type="button" class="i" data-tip="コンセントで充電できない日数です。毎晩ホテルで充電できるなら1と入れます。" aria-label="説明">i</button></div><div class="tm"><input id="dy" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 1"><span>日</span></div></div>
+    <div id="d-ti"><div class="lbl"><label for="ti">1日に充電する回数</label> <button type="button" class="i" data-tip="1台につき、0%から100%までの充電を1回と数えます。地図や動画をたくさん使う日は1〜1.5回くらい。" aria-label="説明">i</button></div><div class="tm"><input id="ti" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 1"><span>回</span></div></div>
+    <div id="d-pe"><div class="lbl"><label for="pe">台数</label> <button type="button" class="i" data-tip="いっしょに充電するスマホの数です。1台だけなら1と入れます。" aria-label="説明">i</button></div><div class="tm"><input id="pe" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 2"><span>台</span></div></div>
+  </div>
+</div>
+<div class="res" id="res" aria-live="polite"></div>
+
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>使い方</h2>
+<p>ライブの帰り道、電池は残り3%。やっと取り出したモバイルバッテリーも、思ったより早く空になってしまった…。10,000mAhあれば5,000mAhのスマホを2回充電できそうなのに、実際はそうなりません。このツールは、減る分もふくめた回数を出します。</p>
+<h2>書いてある容量の6〜7割が実力</h2>
+<p>中の電池は約3.7V、USBで送り出すときは5V。電圧を上げると<mark class="t">mAh</mark>の数字は小さくなり、熱になってにげる分もあります。そのため、<mark class="k">スマホに届くのは表示の60〜70%</mark>ほどです。本体に<mark class="t">定格容量</mark>が書いてあれば、それが送り出せる量なので、そちらを入れるとより正確になります。</p>
+<h2>飛行機に乗るとき</h2>
+<p>日本の飛行機では、2026年4月24日からルールが変わりました。大きさは<mark class="t">Wh</mark>（ワット時）で決まり、<mark class="k">160Wh以下のものを、1人2個まで</mark>。100Whより小さくても、3個目は持ちこめません。スーツケースに入れて預けるのは禁止で、機内でモバイルバッテリーを充電することも、モバイルバッテリーからスマホを充電することもできません。座席の上の棚には入れず、手元に置きます。</p>
+<p>WhはmAhと電圧から「mAh×V÷1000」で出せます。10,000mAhなら約37Wh、20,000mAhなら約74Wh。ふだん使う大きさなら、個数のほうに気をつければ大丈夫です。海外の航空会社はもっときびしいことがあるので、乗る会社の案内も見てください。</p>
+<h2>長く安全に使うために</h2>
+<p>ふくらんできた、熱い、変なにおいがするといったときは、すぐに使うのをやめます。暑い車の中に置きっぱなしにするのも危険です。捨てるときは、ふつうのごみに入れると火事の原因になるため、住んでいる市区町村の案内や、お店の回収を確かめましょう。計算はめやすで、入力した内容がこの端末の外に送られることはありません。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>モバイルバッテリーの容量（mAh）を入れます。</li><li>スマホの電池の容量を入れるか、めやすのボタンを押します。</li><li>何回充電できるかが出ます。</li></ol>
+  <div class="tips">💡 旅行の前は「飛行機」に切りかえて、持ちこめるかどうかを確かめてください。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+const $=id=>document.getElementById(id),qa=s=>[...document.querySelectorAll(s)];
+const num=id=>{const v=parseFloat($(id).value);return isFinite(v)&&v>0?v:0};
+const rv=n=>document.querySelector('input[name='+n+']:checked').value;
+const f=(x,d=1)=>(Math.round((x+1e-9)*10**d)/10**d).toLocaleString('ja-JP',{maximumFractionDigits:d});
+const lo1=x=>(Math.floor(x*10+1e-9)/10).toLocaleString('ja-JP'); // 回数は切り捨て（多く見せない）
+const tip=(t,x)=>`${t} <button type="button" class="i" data-tip="${x}" aria-label="説明">i</button>`;
+const ask=t=>`<div class="sub" style="margin:0">${t}</div>`;
+let share='';
+function m1(){
+  const ca=num('ca'),rc=num('rc'),ph=num('ph'),lo=Math.min(num('lo'),100),wl=+rv('wl');
+  if(!ca&&!rc)return ask('モバイルバッテリーの容量を入れると、何回充電できるかが出ます。');
+  if(ca&&rc>ca)return '<p class="warn" style="margin:0">定格容量は、大きく書いてある容量より小さい数字です。入れる場所が逆になっていないか確かめてください。</p>';
+  if(!ph)return ask('充電する物の電池の容量を入れるか、めやすのボタンを押してください。');if(lo>=100)return ask('残りは100%より小さい数字を入れてください。');
+  const need=ph*(1-lo/100),A=(rc||ca*.6)*wl,B=(rc||ca*.7)*wl,a=A/need,b=B/need,mid=(a+b)/2,rg=lo1(a)===lo1(b);
+  let h=`<div class="lb">${tip('充電できる回数',lo?`残り${f(lo,0)}%から100%までを1回と数えています。`:'0%から100%までを1回と数えています。')}</div><div class="big">約 ${lo1(a)}${rg?'':' 〜 '+lo1(b)}<small>回</small></div>`;
+  const n=Math.min(Math.ceil(mid-1e-9),14);h+=`<div class="cells" role="img" aria-label="約${lo1(mid)}回分">${Array.from({length:n},(_,k)=>`<div class="cell"><i style="height:${Math.min(1,Math.max(0,mid-k))*100}%"></i></div>`).join('')}${mid>14?'<span style="align-self:end">…</span>':''}</div>`;
+  if(mid<1)h+=`<div class="sub">1回で満タンにはできませんが、約 <b>${f(mid*need/ph*100,0)}%分</b> ふやせます。</div>`;
+  h+=`<div class="sub">スマホに届く量: ${rg?f(A,0):f(A,0)+'〜'+f(B,0)}mAh ÷ 1回に必要な ${f(need,0)}mAh</div><div class="note">${rc?`定格容量 ${f(rc,0)}mAh`:`容量 ${f(ca,0)}mAh の60〜70%`}${wl<1?' × 0.8（ワイヤレスで減る分）':''} で計算。充電しながら使うと、回数はへります。</div>`;
+  if(ca){const w=ca*3.7/1000;h+=`<div class="sub">大きさ: 約 <b>${f(w)}Wh</b>（3.7Vとして）${w>160?' — 飛行機には持ちこめない大きさです。':'。飛行機に乗るときは、上の「飛行機」で個数も確かめてください。'}</div>`}
+  share=`🔋 ${f(ca||rc,0)}mAhのモバイルバッテリーで、${f(ph,0)}mAhを 約${lo1(a)}${rg?'':'〜'+lo1(b)}回充電できます`;
+  return h;
+}
+function m2(){
+  const L=[0,1,2].map(k=>{const w=num('w'+k),a=num('a'+k),v=num('v'+k);return w?{k,w,t:'Whの表示'}:a?{k,w:a*(v||3.7)/1000,t:`${f(a,0)}mAh × ${f(v||3.7,2)}V ÷ 1000`,g:!v,lv:v>=5&&v<7}:null}).filter(Boolean),s1=Math.floor(num('s1')),s0=Math.floor(num('s0'));
+  if(!L.length&&!s1&&!s0)return ask('持っていくモバイルバッテリーのmAhかWhを入れると、持ちこめるかどうかが出ます。');
+  const ov=L.filter(x=>x.w>160),c=L.length+s1,ng=ov.length||c>2;
+  let h=`<div class="jd ${ng?'ng':'ok'}">${ng?'❌ このままでは持ちこめません':'⭕ ルールの範囲内です'}</div>`;
+  if(ov.length)h+=`<p class="warn">${ov.map(x=>x.k+1+'台目').join('・')}が160Whをこえています。160Whをこえるものは、手荷物でも預ける荷物でも運べません。</p>`;
+  if(c>2)h+=`<p class="warn">モバイルバッテリー${L.length}個${s1?`と、100Whをこえる予備電池${s1}個`:''}で、合わせて${c}個です。1人2個までなので、${c-2}個へらしてください。</p>`;
+  if(L.length)h+=`<div class="tw"><table><tr><th>モバイルバッテリー</th><th>大きさ</th></tr>${L.map(x=>`<tr><td style="white-space:normal">${x.k+1}台目<br><span class="note">${x.t}</span></td><td><b>${f(x.w)}Wh</b> ${x.w>160?'❌':'⭕'}</td></tr>`).join('')}</table></div>`;
+  if(L.some(x=>x.g))h+='<div class="note">電圧（V）が空欄のものは、3.7Vとして計算しました。本体の表示も確かめてください。</div>';
+  if(L.some(x=>x.lv))h+='<div class="note">5Vは送り出すときの電圧のことが多いです。本体に「3.7V」や「Wh」の表示があれば、そちらを使ってください。</div>';
+  if(s0)h+=`<div class="sub">100Wh以下の予備電池 ${s0}個は、国内のルールでは個数の制限がありません。</div>`;
+  h+=`<div class="lb" style="margin-top:12px">${tip('乗る前のチェック','国土交通省が発表した、2026年4月24日からのルールをもとにしています。変わることがあるので、乗る前に航空会社の案内も見てください。')}</div><ul><li>預ける荷物（スーツケース）に入れず、手荷物で持つ</li><li>端子にテープをはるか、1個ずつ袋やケースに入れる</li><li>座席の上の棚に入れず、手元に置く</li><li>機内でモバイルバッテリーを充電しない</li><li>機内でモバイルバッテリーからスマホを充電しない（座席のコンセントやUSBを使う）</li><li>海外の航空会社は、もっときびしいことがあるので確かめる</li></ul><div class="note">2026年12月に確認した内容です。</div>`;
+  share=`✈️ モバイルバッテリー ${L.map(x=>f(x.w)+'Wh').join('・')}: ${ng?'このままでは持ちこめません':'ルールの範囲内'}（160Wh以下・1人2個まで）`;
+  return h;
+}
+function m3(){
+  const ph=num('ph'),dy=num('dy'),ti=num('ti'),pe=num('pe')||1;if(!ph)return ask('充電する物の電池の容量を入れるか、めやすのボタンを押してください。');if(!dy||!ti)return ask('コンセントなしの日数と、1日に充電する回数を入れてください。');
+  const n=dy*ti*pe,mah=n*ph/.6,w=mah*3.7/1000,S=[5000,10000,20000],g=S.find(x=>x>=mah);
+  let h=`<div class="lb">${tip('必要な容量','届くのは表示の60%として、少なめに見て計算しています。')}</div><div class="big">約 ${f(Math.ceil(mah/100)*100,0)}<small>mAh</small></div><div class="note">${f(ph,0)}mAh × ${f(dy)}日 × ${f(ti)}回 × ${f(pe,0)}台 ÷ 0.6</div>`;
+  h+=`<div class="sub">選ぶなら: <b>${g?f(g,0)+'mAh を1台':`20,000mAh を${Math.ceil(mah/20000-1e-9)}台`}</b> くらい</div>`;
+  if(mah>40000)h+='<p class="warn">飛行機に持ちこめるのは1人2個までです。コンセントで充電できる場所をはさむか、使い方をへらす計画にしてください。</p>';
+  h+='<div class="note">機内モードや低電力モードを使うと、充電の回数をへらせます。寒い所では電池のへりが早くなるので、多めに見ておくと安心です。</div>';
+  if(!num('pe'))h+='<div class="note">※台数が空欄なので、1台で計算しています。</div>';
+  share=`🔋 ${f(dy)}日分に必要なモバイルバッテリー: 約${f(Math.ceil(mah/100)*100,0)}mAh`;return h;
+}
+function calc(){const m=rv('mode');share='';qa('.pn').forEach(e=>e.hidden=!e.classList.contains('p'+m));$('res').innerHTML=m==='1'?m1():m==='2'?m2():m3()}
+const mainEl=document.querySelector('main');['input','change'].forEach(t=>mainEl.addEventListener(t,e=>{if(!e.target.closest('.memo'))calc()}));
+[['cq','ca'],['pq','ph']].forEach(([q,t])=>$(q).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$(t).value=b.dataset.v;$(t).dispatchEvent(new Event('input',{bubbles:true}))}));
+window.btShare=()=>share;
+calc();window.addEventListener('load',calc);
+
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
