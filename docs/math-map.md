@@ -27,7 +27,7 @@
 | 番号 | ツール | ファイル | 範囲 |
 |---|---|---|---|
 | S1 ✅ | 面積・体積の計算 | tools/menseki.html | 小4〜6・中1 |
-| S2 | 筆算（ひっ算） | tools/hissan.html | 小2〜5 |
+| S2 ✅ | 筆算（ひっ算） | tools/hissan.html | 小2〜5 |
 | S3 | 計算の順序・かっこのある計算 | tools/junjo.html | 小4・中1 |
 | S4 | がい数・大きな数 | tools/gaisu.html | 小3〜5 |
 | S5 | 比例・反比例 | tools/hirei.html | 小5・6・中1 |

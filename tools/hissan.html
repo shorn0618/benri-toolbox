@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>筆算（ひっ算）のやり方と計算｜足し算・引き算・かけ算・わり算を1つずつ見られる（小2〜小5） | べんりツール箱</title>
+<meta name="description" content="数字を入れると、足し算・引き算・かけ算・わり算の筆算を、くり上がり・くり下がりつきで1つずつ順番に見せる無料ツール。わり算はあまり・わり進み・がい数に対応、小数の筆算もOK。小学2年生から5年生の算数の宿題の答え合わせや、やり方の確認に。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lv{display:block;font-size:.82rem;margin:0 0 4px;padding-top:6px}
+.lv b{display:inline-block;background:#dbeafe;color:#1d4ed8;border-radius:6px;padding:1px 8px;margin-right:4px;font-size:.78rem}
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.opts>div{min-width:0}
+.seg2{display:flex;gap:6px;margin:0 0 12px}
+.seg2 label{flex:1;position:relative;display:flex;flex-direction:column;text-align:center;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 2px;font-size:.8rem;font-weight:700;color:var(--sub);cursor:pointer;line-height:1.3}
+.seg2 label span{font-size:1.4rem;line-height:1.1}
+.seg2 input{position:absolute;left:0;opacity:0;width:1px;height:1px}
+.seg2 label:has(input:checked){background:var(--accent);border-color:var(--accent);color:#fff}
+.seg2 label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.nums{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:end}
+.nums input{width:100%;min-width:0;font-size:1.3rem;text-align:center;font-weight:700}
+.nums .op{font-size:1.6rem;font-weight:800;color:var(--accent);padding-bottom:4px}
+.opts select{width:100%}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.quick button:not(.i){padding:6px 12px;font-size:.85rem;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+#msg{font-weight:700;line-height:1.6;margin:4px 0 10px;color:#b45309}
+#msg:empty{display:none}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:10px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.85rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.7rem;font-weight:800;color:#1d4ed8;line-height:1.4;overflow-wrap:anywhere}
+.res .sub{margin:2px 0 0;font-size:.92rem;line-height:1.7;overflow-wrap:anywhere}
+.board{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 8px;overflow-x:auto;background-image:linear-gradient(#f1f5f9 1px,transparent 1px),linear-gradient(90deg,#f1f5f9 1px,transparent 1px);background-size:20px 20px}
+.g{width:max-content;margin:0 auto;font-variant-numeric:tabular-nums;font-weight:700}
+.rw{display:flex}
+.cl{position:relative;box-sizing:border-box;width:var(--w);height:calc(var(--w)*1.12);font-size:calc(var(--w)*.72);line-height:calc(var(--w)*1.12);text-align:center;border:0 solid #1f2328}
+.sm .cl{height:calc(var(--w)*.56);font-size:calc(var(--w)*.4);line-height:calc(var(--w)*.56);color:#ea580c}
+.cl.ul{border-bottom-width:2.5px}
+.cl.tp{border-top-width:2.5px}
+.cl.lf{border-left-width:2.5px;border-bottom-left-radius:45% 60%}
+.cl.an{color:#1d4ed8}.cl.pd{color:#94a3b8}
+.cl.xx{color:#94a3b8}.cl.xx::before{content:"";position:absolute;left:14%;right:14%;top:50%;border-top:2px solid #ef4444;transform:rotate(-32deg)}
+.cl.hl{background:#fef08a;border-radius:4px}
+.cl.dt::after{content:"";position:absolute;right:calc(var(--w)*-.07);bottom:calc(var(--w)*.17);width:calc(var(--w)*.14);height:calc(var(--w)*.14);border-radius:50%;background:currentColor;z-index:1}
+.cl.dx::after{background:#cbd5e1}
+.say{display:flex;gap:10px;align-items:flex-start;background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:10px 12px;margin:10px 0;min-height:5.6em;font-size:1rem;line-height:1.7}
+.say b.no{flex:none;background:#f59e0b;color:#fff;border-radius:999px;font-size:.78rem;padding:1px 9px;margin-top:3px}
+.nav{display:grid;grid-template-columns:auto 1fr 1.6fr auto;gap:6px}
+.nav button{min-height:48px;font-weight:700;padding:6px 10px}
+.nav button:disabled{opacity:.35}
+#rg{width:100%;margin:8px 0 0}
+details.all{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:12px 0;font-size:.92rem}
+details.all summary{cursor:pointer;font-weight:700}
+details.all li{margin:.45em 0;line-height:1.6;cursor:pointer}
+details.all li.me{background:#fef9c3;border-radius:6px}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>筆算（ひっ算）</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead"><span class="lv"><b>小2</b><b>小3</b><b>小4</b><b>小5</b>で習います</span>数字を入れると、ひっ算のやり方を1つずつ順番に見られます。くり上がり・くり下がり、わり算のあまり、小数もだいじょうぶです。</p>
+
+<div class="seg2" role="radiogroup" aria-label="計算のしゅるい"><label><input type="radio" name="op" id="o1" value="+" checked><span>＋</span>たし算</label><label><input type="radio" name="op" id="o2" value="-"><span>−</span>ひき算</label><label><input type="radio" name="op" id="o3" value="*"><span>×</span>かけ算</label><label><input type="radio" name="op" id="o4" value="/"><span>÷</span>わり算</label></div>
+<p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
+<div class="opts">
+  <div class="nums">
+    <div><div class="lbl"><label for="a">1つ目の数</label> <button type="button" class="i" data-tip="式の左の数です。ひき算は大きいほうの数、わり算は「わられる数」を入れます。小数もOKです。8けたまで入れられます。" aria-label="説明">i</button></div><input type="text" id="a" inputmode="decimal" autocomplete="off"></div>
+    <div class="op" id="ops">＋</div>
+    <div><div class="lbl"><label for="b">2つ目の数</label> <button type="button" class="i" data-tip="式の右の数です。わり算は「わる数」を入れます。小数もOKです。8けたまで入れられます。" aria-label="説明">i</button></div><input type="text" id="b" inputmode="decimal" autocomplete="off"></div>
+  </div>
+  <div id="mb" hidden><div class="lbl"><label for="md">わり算の答えの出し方</label> <button type="button" class="i" data-tip="「あまりを出す」は小3・小4、「わり切れるまで」は小4・小5、「がい数」は小5で習います。おまかせは、整数どうしならあまりを出し、小数があればわり切れるまで計算します。" aria-label="説明">i</button></div><select id="md"><option value="auto">おまかせ</option><option value="rem">商は整数で、あまりを出す</option><option value="ex">わり切れるまで（わり進む）</option><option value="r1">小数第一位までのがい数</option><option value="r2">小数第二位までのがい数</option></select></div>
+  <div class="quick" id="exs"></div>
+</div>
+<p id="msg" aria-live="polite"></p>
+<div class="res"><div class="lb">答え <button type="button" class="i" data-tip="計算の答えです。下の「たしかめ」は、答えが合っているかを、ぎゃくの計算でたしかめる式です。" aria-label="説明">i</button></div><div class="big" id="r">—</div><div class="sub" id="rs">数字を入れると、ここに答えが出ます。</div></div>
+<div id="bx" hidden>
+<h2 class="sub">ひっ算を1つずつ見る <button type="button" class="i" data-tip="「さいしょから」を押して、「次へ」で1つずつ進めます。黄色い所が、いま計算している所です。小さいオレンジの数字は、くり上がり・くり下がりのメモです。" aria-label="説明">i</button></h2>
+<div class="board"><div class="g" id="g"></div></div>
+<div class="say" aria-live="polite"><b class="no" id="no"></b><div id="tx"></div></div>
+<div class="nav"><button type="button" class="ghost" id="n0">さいしょ<br>から</button><button type="button" class="ghost" id="n1">◀ 前へ</button><button type="button" id="n2">次へ ▶</button><button type="button" class="ghost" id="n3">全部<br>見る</button></div>
+<input type="range" id="rg" min="0" value="0" data-nosave aria-label="手順を動かす">
+<details class="all"><summary>手順を全部、文で見る</summary><ol id="ol"></ol></details>
+</div>
+
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>使い方</h2>
+<p>このツールは、たし算・ひき算・かけ算・わり算の<mark class="t">筆算</mark>を、紙に書くのと同じ形で見せます。数字を入れると、答えと、できあがった筆算が出ます。<b>「さいしょから」</b>を押して<b>「次へ」</b>で進めると、どこを計算しているかが黄色く光るので、自分のノートとくらべながら、まちがえた所を見つけられます。</p>
+<h2>たし算・ひき算のコツ</h2>
+<p>たし算とひき算は、<mark class="k">位をたてにそろえて書き、一の位から順番に計算します</mark>。10をこえたら次の位に1をたします。これが<mark class="t">くり上がり</mark>です。ひけないときは、となりの位から10をもらいます。これが<mark class="t">くり下がり</mark>です。502−168のように、となりの位が0のときは、もう1つ左の位からもらってきます。</p>
+<h2>かけ算のコツ</h2>
+<p>かけ算は、下の数の一の位から順番に、九九を使ってかけていきます。<mark class="k">十の位をかけるときは、答えを1つ左にずらして書く</mark>のがたいせつです。小数のかけ算では、小数点がないものとして計算し、さいごに、2つの数の小数点より右のけた数をたした分だけ、右から数えて小数点をうちます。</p>
+<h2>わり算のコツ</h2>
+<p>わり算の筆算は、<b>「たてる→かける→ひく→おろす」</b>のくり返しです。<mark class="t">あまり</mark>は、いつもわる数より小さくなります。あまりがわる数より大きいときは、<mark class="t">商</mark>（わり算の答え）が小さすぎるということです。わる数が小数のときは、わる数が整数になるように、両方の数の小数点を同じだけ右に動かします。<mark class="k">あまりの小数点は、わられる数の、もとの小数点の位置にそろえます</mark>。</p>
+<p>おうちの人が宿題の丸つけをするときや、昔習ったやり方を思い出したいときにも使えます。学校によって、くり上がりの数字を書く場所や、書き方が少しちがうことがあります。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>＋ − × ÷ をえらびます。</li><li>2つの数を入れます。</li><li>「さいしょから」→「次へ」で、1つずつ見ます。</li></ol>
+  <div class="tips">💡 先に自分でノートに書いてから、くらべると力がつきます。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+const $=id=>document.getElementById(id),B=BigInt,p10=n=>10n**B(n);
+// ---- 手順を作る。w=書きこむマス [行,列,字,見た目]、h=光らせるマス
+let ST,RO;
+const row=(id,sm)=>{RO.push({id,sm:!!sm})};
+const st=(t,w=[],h=[])=>ST.push({t,w,h});
+const PN=p=>p<0?'小数第'+'一二三四五六七八九十'[-p-1]+'位':['一','十','百','千','一万','十万','百万','千万','一億','十億','百億','千億','一兆','十兆','百兆','千兆'][p]+'の位';
+const nv=s=>{const[i,d='']=s.split('.');return{i:i.replace(/^0+(?=\d)/,'')||'0',d,n:B(i+d),s:(i.replace(/^0+(?=\d)/,'')||'0')+(d?'.'+d:'')}};
+const str=(n,d)=>{let s=n.toString().padStart(d+1,'0');return d?s.slice(0,-d)+'.'+s.slice(-d):s},trim=s=>s.includes('.')?s.replace(/\.?0+$/,''):s;
+const at=(x,p)=>p>=0?(p<x.i.length?+x.i[x.i.length-1-p]:null):(-p<=x.d.length?+x.d[-p-1]:null);
+function addsub(a,b,op){const d=Math.max(a.d.length,b.d.length),an=a.n*p10(d-a.d.length),bn=b.n*p10(d-b.d.length),rn=op==='+'?an+bn:an-bn,rs=str(rn,d),R=nv(rs),mp=Math.max(a.i.length,b.i.length,R.i.length)-1,c=p=>1+mp-p,dt=p=>p===0&&d?' dt':'';
+  row('m',1);row('a');row('b');row('r');const w=[];for(const[x,r]of[[a,'a'],[b,'b']])for(let p=mp;p>=-d;p--){const v=at(x,p),pad=v===null&&p<0;if(v!==null||pad)w.push([r,c(p),v??0,(pad?'pd':'')+dt(p)])}
+  w.push(['b',0,op==='+'?'＋':'−','']);for(let q=0;q<=c(-d);q++)w.push(['b',q,null,'ul']);
+  st(d?'小数点の位置をたてにそろえて書きます。'+(a.d.length!==b.d.length?'たりない所は、0があると考えます。':''):'位をたてにそろえて書きます。右はしの一の位からそろえます。',w);
+  const top=[...Array(mp+1).keys()].reverse().find(p=>at(R,p))??0;
+  if(op==='+'){let k=0;for(let p=-d;p<=mp;p++){const x=at(a,p)??0,y=at(b,p)??0,na=at(a,p)===null&&p>0,nb=at(b,p)===null&&p>0;if(na&&nb&&!k)continue;const s=x+y+k,v=s%10,k2=s>9?1:0,ww=[['r',c(p),v,'an'+dt(p)]],hh=[['a',c(p)],['b',c(p)],['r',c(p)]];if(k)hh.push(['m',c(p)]);let t;if(na&&nb)t=`くり上がった1を、${PN(p)}に書きます。`;else{t=`<b>${PN(p)}</b>：${na?y:nb?x:x+'＋'+y}${k?`${na||nb?'':`＝${x+y}、`}${na||nb?'＋1':`くり上がりの1をたして`}`:''}${na||nb?(k?'＝'+s:'はそのまま'):(k?s:'＝'+s)}。`;if(k2)t+=`${v}を書いて、${PN(p+1)}に1くり上げます。`;else if(!(na||nb)||k)t+=`${v}を書きます。`}if(k2)ww.push(['m',c(p+1),1,'']);st(t,ww,hh);k=k2}}
+  else{const cur={};for(let p=-d;p<=mp;p++)cur[p]=at(a,p)??0;for(let p=-d;p<=mp;p++){const y=at(b,p)??0,ww=[],hh=[['a',c(p)],['b',c(p)],['r',c(p)]];if(at(a,p)===null&&at(b,p)===null&&p>0)continue;let t=`<b>${PN(p)}</b>：`;const x0=cur[p];
+      if(x0<y){let q=p+1;while(!cur[q])q++;const zs=q-p-1;t+=`${x0}から${y}はひけないので、${zs?`${PN(p+1)}からもらいたいのですが、0なのでもらえません。${PN(q)}から1くり下げます。${PN(q)}は${cur[q]-1}、${zs>1?'間の0':PN(p+1)}は9になります。`:`${PN(q)}から1くり下げます。${PN(q)}は${cur[q]-1}になります。`}`;cur[q]--;ww.push(['a',c(q),null,'xx'],['m',c(q),cur[q],'']);hh.push(['m',c(q)]);for(let z=q-1;z>p;z--){cur[z]=9;ww.push(['a',c(z),null,'xx'],['m',c(z),9,''])}cur[p]+=10;ww.push(['a',c(p),null,'xx'],['m',c(p),cur[p],''])}
+      const v=cur[p]-y;if(ww.length||cur[p]!==(at(a,p)??0))hh.push(['m',c(p)]);const none=p>top;t+=at(b,p)===null&&p>0?`${cur[p]}はそのまま`:`${cur[p]}−${y}＝${v}`;if(none)t+='。いちばん左の0は書きません。';else{t+=at(b,p)===null&&p>0?`、${v}を書きます。`:`。${v}を書きます。`;ww.push(['r',c(p),v,'an'+dt(p)])}st(t,ww,hh)}}
+  const ts=trim(rs);if(d){const cut=rs.length-ts.length,ww=[];for(let p=-d;p<-d+cut&&p<0;p++)ww.push(['r',c(p),null,'xx']);if(!ts.includes('.'))ww.push(['r',c(0),null,'dx']);st(`上の数にそろえて、答えの小数点をうちます。${cut?'小数点より右の、さいごの0は消します。':''}答えは ${ts} です。`,ww)}
+  return{ans:ts,w:c(-d)+1}}
+function mul(a,b){const A=a.s.replace('.',''),D=b.s.replace('.',''),an=a.n,bn=b.n,dc=a.d.length+b.d.length,rn=an*bn,rs=str(rn,dc),RD=rs.replace('.',''),W=Math.max(RD.length,A.length,D.length+1),c=j=>W-1-j,w=[];row('a');row('b');
+  const put=(x,r,S)=>{for(let j=0;j<S.length;j++)w.push([r,c(j),+S[S.length-1-j],x.d.length&&j===x.d.length?'dt':''])};put(a,'a',A);put(b,'b',D);w.push(['b',c(D.length),'×','']);for(let q=Math.min(c(D.length),c(RD.length-1));q<W;q++)w.push(['b',q,null,'ul']);st(dc?'右はしをそろえて書きます。小数点の位置は、そろえなくて大丈夫です。先に、小数点がないものとして計算します。':'右はしの一の位をそろえて書きます。',w);
+  const da=an.toString(),db=bn.toString();
+  if(!rn){row('s');const ww=[];for(let j=0;j<RD.length;j++)ww.push(['s',c(j),0,'an'+(dc&&j===dc?' dt':'')]);st('0に、どんな数をかけても、答えは0です。',ww);return{ans:'0',w:W}}
+  const ks=[...db].reverse().map((v,k)=>[+v,k]).filter(z=>z[0]),one=ks.length===1&&ks[0][1]===0,cells={};
+  [...db].reverse().forEach((v,k)=>{v=+v;const nm=db.length>1?(dc?`下の数の右から${k+1}番目の ${v}`:`下の数の${PN(k)}の ${v}`):`下の数の ${v}`;if(!v){st(`${nm} は、かけても0なので、この段は書きません（0をならべて書く方法もあります）。`,[],[['b',c(k)]]);return}
+    row('k'+k,1);row(one?'s':'p'+k);const rr=one?'s':'p'+k;let cy=0;for(let j=0;j<da.length;j++){const x=+da[da.length-1-j],m=v*x,s=m+cy,last=j===da.length-1,ww=[],hh=[['a',c(j)],['b',c(k)],[rr,c(j+k)]];if(cy)hh.push(['k'+k,c(j+k)]);let t=`${j?'':`<b>${nm}</b> をかけます。${k?`答えは、かける数字の真下（右から${k+1}番目）から書きます。`:''}<br>`}${v}×${x}＝${m}${cy?`、くり上がりの${cy}をたして${s}`:''}。`;
+      if(last){ww.push([rr,c(j+k),s%10,one?'an':'']);cells[j+k+','+k]=s%10;if(s>9){ww.push([rr,c(j+k+1),Math.floor(s/10),one?'an':'']);cells[(j+k+1)+','+k]=Math.floor(s/10);hh.push([rr,c(j+k+1)])}t+=`${s} を書きます。`}else{ww.push([rr,c(j+k),s%10,one?'an':'']);cells[j+k+','+k]=s%10;cy=Math.floor(s/10);if(cy)ww.push(['k'+k,c(j+k+1),cy,'']);t+=`${s%10}を書いて${cy?`、${cy}をくり上げます`:'、くり上がりはありません'}。`}st(t,ww,hh)}});
+  if(!one){row('ks',1);row('s');const n=rn.toString().length,ul=[];for(let q=c(Math.max(n,D.length+1)-1);q<W;q++)ul.push(['ks',q,null,'ul']);let cy=0;for(let j=0;j<n;j++){const v=ks.map(z=>cells[j+','+z[1]]).filter(x=>x!==undefined),s=v.reduce((x,y)=>x+y,0)+cy,ww=j?[]:ul,hh=[['s',c(j)],...ks.filter(z=>cells[j+','+z[1]]!==undefined).map(z=>['p'+z[1],c(j)])];if(cy)hh.push(['ks',c(j)]);const e=[...v,...(cy?[cy+'（くり上がり）']:[])];ww.push(['s',c(j),s%10,'an']);const k2=Math.floor(s/10);if(k2&&j<n-1)ww.push(['ks',c(j+1),k2,'']);st(`${j?'':'<b>さいごに、たてにたします。</b><br>'}右から${j+1}番目：${v.length?e.join('＋')+(e.length>1?'＝'+s:'はそのまま'):cy?`くり上がりの${cy}を書きます`:'何もないので0を書きます'}。${k2&&j<n-1?`${s%10}を書いて、${k2}くり上げます。`:''}`,ww,hh);cy=k2}}
+  const ts=trim(rs);if(dc){const ww=[],n=rn.toString().length;for(let j=n;j<RD.length;j++)ww.push(['s',c(j),0,'an']);ww.push(['s',c(dc),null,'dt']);st(`小数点より右のけた数は、上の数が${a.d.length}けた、下の数が${b.d.length}けたなので、合わせて${dc}けたです。答えの右から${dc}けた数えて、小数点をうちます。${RD.length>n?'たりない所には0を書きます。':''}`,ww,[['s',c(dc)]]);const cut=rs.length-ts.length;if(cut){const w2=[];for(let j=0;j<Math.min(cut,dc);j++)w2.push(['s',c(j),null,'xx']);if(!ts.includes('.'))w2.push(['s',c(dc),null,'dx']);st(`小数点より右の、さいごの0は消します。答えは ${ts} です。`,w2)}}
+  return{ans:ts,w:W}}
+function dv(a,b,md){const sh=b.d.length;let D=(a.i+a.d.padEnd(sh,'0')),ip=a.i.length+sh;while(ip>1&&D[0]==='0'){D=D.slice(1);ip--}const V=b.n,vs=V.toString(),LB=vs.length;const exact=md==='ex',rn=md==='r1'?1:md==='r2'?2:0;
+  row('q');row('d');const c=i=>LB+i,w=[];[...vs].forEach((x,i)=>w.push(['d',i,+x,'']));[...D].forEach((x,i)=>w.push(['d',c(i),+x,'tp'+(i?'':' lf')+(i===ip-1&&D.length>ip?' dt':'')]));
+  if(sh)st(`わる数 ${b.s} を整数にするために、両方の数の小数点を、右に${sh}つ動かします（${p10(sh)}倍）。<br>${a.s} ÷ ${b.s} → <b>${str(B(D),D.length-ip)} ÷ ${vs}</b>`,w);else st(`わられる数 ${a.s} を中に、わる数 ${b.s} を左に書きます。`,w);
+  let cur=0n,on=false,sub=false,rr='d',k=0,q='',i=0,W=LB+D.length,first='';const pl=i=>PN(ip-1-i);
+  for(;;i++){const dg=i<D.length?B(D[i]):0n;if(i>0&&(sub||on&&rr!=='d')){const ww=[];if(sub){ww.push([rr,c(i),Number(dg),''])}st(i<D.length?`<b>おろす</b>：わられる数の、次の ${dg} をおろします。`:'<b>おろす</b>：0をつけたして、わり進めます。',ww,[[rr,c(i)],...(i<D.length?[['d',c(i)]]:[])])}
+    cur=cur*10n+dg;W=Math.max(W,c(i)+1);if(!on&&cur<V&&i<ip-1){first=cur.toString();continue}
+    const z=cur/V,dot=i===ip-1&&0;const hh=[['q',c(i)]];for(let j=0;j<cur.toString().length;j++)hh.push([rr,c(i-j)]);
+    const ww=[['q',c(i),Number(z),'an']];let t='<b>たてる</b>：';if(!on&&first)t+=`${first} は ${V} より小さいので、${cur} で考えます。`;if(i===ip){ww.push(['q',c(ip-1),null,'dt']);t+='商に小数点をうちます。'}
+    t+=z?`${cur} の中に ${V} は ${z} 回入るので、${pl(i)}に <b>${z}</b> をたてます。`:`${cur} は ${V} より小さいので、${pl(i)}に <b>0</b> をたてます。`;st(t,ww,hh);on=true;q+=z;
+    if(z){const m=z*V,r=cur-m,ms=m.toString(),pr='p'+k,nr='r'+k;row(pr);row(nr);const cs=cur.toString().length,w2=[],h2=[];[...ms].forEach((x,j)=>{const cc=c(i-ms.length+1+j);w2.push([pr,cc,+x,'']);h2.push([pr,cc])});for(let j=0;j<cs;j++)w2.push([pr,c(i-j),null,'ul']);h2.push(['q',c(i)]);st(`<b>かける</b>：${V}×${z}＝${m} を書きます。`,w2,h2);
+      const s=r.toString(),w3=[],more=!(i>=ip-1&&(md==='rem'||r===0n&&i>=D.length-1||!exact&&rn&&i-ip+1===rn+1));if(r||!more)[...s].forEach((x,j)=>w3.push([nr,c(i-s.length+1+j),+x,'']));st(`<b>ひく</b>：${cur}−${m}＝${r}。${r?`${r} は、わる数の ${V} より小さいので、合っています。`:''}`,w3,w3.map(x=>x.slice(0,2)));cur=r;rr=nr;sub=true;k++}
+    else if(sub&&false)0;
+    if(i>=ip-1){if(md==='rem')break;if(cur===0n&&i>=D.length-1)break;if(rn&&i-ip+1===rn+1)break;if(exact&&i-ip+1>=8)break;if(cur===0n&&D.slice(i+1).replace(/0/g,'')===''&&i>=D.length-1)break}}
+  const qi=Math.max(0,i-ip+1);let qs=str(B(q),qi),ans=trim(qs),rem='',note='',ck='';const done=cur===0n&&(i>=D.length-1||/^0*$/.test(D.slice(i+1)));
+  if(md==='rem'){let rest=D.slice(i+1),R=cur*p10(rest.length)+B(rest||0),rd=rest.length+sh;if(rest&&R){const ww=[];if(rr==='d'){}else[...rest].forEach((x,j)=>ww.push([rr,c(i+1+j),+x,'']));st('わられる数の、残りの数字もそのままおろします。',ww,ww.map(x=>x.slice(0,2)))}rem=trim(str(R,rd));if(R){const hh=[];if(rr!=='d')for(let j=0;j<(cur.toString()+rest).length;j++)hh.push([rr,c(i+rest.length-j)]);st(`商は ${ans}、あまりは ${rem} です。${rd?`あまりの小数点は、わられる数の、もとの小数点の位置（${a.s}）にそろえます。`:''}`,[],hh);ck=`${b.s} × ${ans} ＋ ${rem} ＝ ${a.s}`}else{rem='';st(`わり切れました。答えは ${ans} です。`);ck=`${b.s} × ${ans} ＝ ${a.s}`}}
+  else if(done){st(`わり切れました。答えは ${ans} です。`);ck=`${b.s} × ${ans} ＝ ${a.s}`}
+  else if(rn){const n=B(q),up=n%10n>=5n,v=n/10n+(up?1n:0n);ans=str(v,rn);st(`${PN(-rn-1)}の ${n%10n} を四捨五入します（${up?'5以上なので、切り上げ':'4以下なので、切り捨て'}）。答えは 約${ans} です。`,[],[['q',c(i)]]);note='約'}
+  else{note='約';st(`まだわり切れないので、${PN(-8)}で止めました。答えは 約${qs} です（わり切れない数か、とても長く続く数です）。`);ans=qs}
+  return{ans,rem,note,ck,w:W}}
+// ---- 表示
+let K=0,cols=1,share='';
+function draw(){const m={};ST.slice(0,K+1).forEach(s=>s.w.forEach(([r,c,v,k])=>{const x=m[r+','+c]||(m[r+','+c]={v:'',k:new Set()});if(v!==null)x.v=v;(k||'').split(' ').filter(Boolean).forEach(z=>x.k.add(z))}));const hl=new Set(K===ST.length-1&&ALL?[]:ST[K].h.map(h=>h.join()));
+  const used=new Set(Object.keys(m).map(k=>k.split(',')[0]));$('g').style.setProperty('--w',Math.max(15,Math.min(38,Math.floor(($("g").parentNode.clientWidth-18)/cols)))+'px');
+  $('g').innerHTML=RO.map(r=>`<div class="rw${r.sm?' sm':''}"${used.has(r.id)?'':' style="visibility:hidden"'}>${Array.from({length:cols},(_,c)=>{const x=m[r.id+','+c];return`<div class="cl ${x?[...x.k].join(' '):''}${hl.has(r.id+','+c)?' hl':''}">${x?x.v:''}</div>`}).join('')}</div>`).join('');
+  $('no').textContent=`${K+1}/${ST.length}`;$('tx').innerHTML=ST[K].t;$('rg').max=ST.length-1;$('rg').value=K;$('n0').disabled=$('n1').disabled=!K;$('n2').disabled=$('n3').disabled=K===ST.length-1;[...$('ol').children].forEach((l,i)=>l.classList.toggle('me',i===K))}
+let ALL=true;const go=k=>{K=Math.max(0,Math.min(ST.length-1,k));ALL=false;draw()};
+const EX={'+':[['47＋38','47','38'],['356＋278','356','278'],['2.75＋1.6','2.75','1.6']],'-':[['63−27','63','27'],['502−168','502','168'],['5−1.24','5','1.24']],'*':[['47×6','47','6'],['236×45','236','45'],['1.8×2.5','1.8','2.5']],'/':[['85÷3','85','3'],['876÷24','876','24'],['7.8÷1.2','7.8','1.2'],['7÷4','7','4','ex']]};
+const SY={'+':'＋','-':'−','*':'×','/':'÷'};
+function calc(){const op=document.querySelector('input[name=op]:checked').value;$('ops').textContent=SY[op];$('mb').hidden=op!=='/';if($('exs').dataset.k!==op){$('exs').dataset.k=op;$('exs').innerHTML='<span class="lbl" style="margin:0">例 <button type="button" class="i" data-tip="押すと、見本の数字が入ります。" aria-label="説明">i</button></span>'+EX[op].map((e,i)=>`<button type="button" data-e="${i}">${e[0]}</button>`).join('')}
+  const none=m=>{$('msg').textContent=m||'';$('r').textContent='—';$('rs').textContent=m?'':'数字を入れると、ここに答えが出ます。';$('bx').hidden=true;share=''};
+  const rd=id=>$(id).value.normalize('NFKC').replace(/[,\s、]/g,'').replace(/。/g,'.'),ta=rd('a'),tb=rd('b');if(!ta&&!tb)return none();
+  const chk=t=>{t=t||'0';if(/^[-−ー]/.test(t))return'マイナスの数は使えません（中1で習います）。0より大きい数を入れてください。';if(!/^(\d+\.?\d*|\.\d+)$/.test(t))return'数字だけを入れてください（小数点は「.」）。';if(t.replace('.','').replace(/^0+(?=\d)/,'').length>8)return'8けたまでの数を入れてください。'};
+  for(const t of[ta,tb]){const e=chk(t);if(e)return none(e)}const fx=t=>nv((t||'0').replace(/^\./,'0.').replace(/\.$/,'')),a=fx(ta),b=fx(tb);ST=[];RO=[];
+  let o;if(op==='-'){const d=Math.max(a.d.length,b.d.length);if(a.n*p10(d-a.d.length)<b.n*p10(d-b.d.length))return none('2つ目の数のほうが大きいので、ひけません。大きい数を1つ目に入れてください（0より小さい答えは、中1で習います）。')}
+  if(op==='/'){if(!b.n)return none('0でわることはできません。2つ目の数（わる数）を入れてください。');let md=$('md').value;if(md==='auto')md=a.d||b.d?'ex':'rem';o=dv(a,b,md)}else o=op==='*'?mul(a,b):addsub(a,b,op);
+  cols=o.w;const f=`${a.s} ${SY[op]} ${b.s}`;$('msg').textContent='';$('r').textContent=(o.note||'')+o.ans+(o.rem?` あまり ${o.rem}`:'');
+  const ck=op==='+'?`${o.ans} − ${b.s} ＝ ${trim(a.s)}`:op==='-'?`${o.ans} ＋ ${b.s} ＝ ${trim(a.s)}`:op==='*'?'':o.ck;$('rs').innerHTML=`式：${f} ＝ ${(o.note||'')+o.ans+(o.rem?` あまり ${o.rem}`:'')}${ck?`<br>たしかめ：${ck}`:''}`;share=`${f} ＝ ${(o.note||'')+o.ans+(o.rem?` あまり ${o.rem}`:'')}`;
+  $('ol').innerHTML=ST.map((s,i)=>`<li data-i="${i}">${s.t}</li>`).join('');$('bx').hidden=false;K=ST.length-1;ALL=true;draw()}
+const put=(id,v)=>{const el=$(id);el.value=v;el.dispatchEvent(new Event(el.tagName==='SELECT'?'change':'input',{bubbles:true}))};
+$('exs').addEventListener('click',e=>{const b=e.target.closest('button[data-e]');if(!b)return;const op=document.querySelector('input[name=op]:checked').value,x=EX[op][b.dataset.e];if(op==='/')put('md',x[3]||'auto');put('a',x[1]);put('b',x[2])});
+$('n0').onclick=()=>go(0);$('n1').onclick=()=>go(K-1);$('n2').onclick=()=>go(K+1);$('n3').onclick=()=>{go(ST.length-1);ALL=true;draw()};$('rg').addEventListener('input',()=>go(+$('rg').value));
+$('ol').addEventListener('click',e=>{const l=e.target.closest('li[data-i]');if(l)go(+l.dataset.i)});
+['input','change'].forEach(t=>document.querySelector('main').addEventListener(t,e=>{if(e.target.closest('.opts,.seg2')&&(t==='input'||/^(radio|select-one)$/.test(e.target.type)))calc()}));
+addEventListener('resize',()=>{if(!$('bx').hidden)draw()});
+window.btShare=()=>share;
+calc();window.addEventListener('load',calc);
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
