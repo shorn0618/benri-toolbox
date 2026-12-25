@@ -3,24 +3,83 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>単位変換ツール（長さ・重さ・温度・面積・体積・速さ）| べんりツール箱</title>
-<meta name="description" content="cm・インチ・フィート、kg・ポンド、℃・℉、坪・畳・㎡、mL・カップ・大さじ・合、km/h・ノットなどを一度にまとめて変換する無料の単位変換ツール。数字を入れるだけで全部の単位を同時に表示。登録不要・入力はブラウザ内だけで処理します。">
+<title>単位変換ツール（長さ・重さ・面積・体積・温度）｜小学校の算数の単位（小2〜小5）は考え方つき | べんりツール箱</title>
+<meta name="description" content="cm・インチ・kg・ポンド・℃・℉・坪・畳などを一度に変換する無料の単位変換ツール。算数モードでは、mm・cm・m・km、g・kg・t、mL・dL・L、cm²・m²・a・ha・km²、cm³・m³を「何倍か」の図と式、位の表つきで。小2〜小5の宿題や練習問題にも！登録不要。">
 <link rel="stylesheet" href="../style.css">
 <style>
 .cats{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
-.cats button{background:#fff;color:var(--text);border:1px solid var(--line);padding:8px 12px;font-size:.95rem}
-.cats button[aria-pressed=true]{background:var(--accent);color:#fff;border-color:transparent}
+.cats label{position:relative;background:#fff;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:.95rem;cursor:pointer}
+.cats input,.seg2 input{position:absolute;left:0;opacity:0;width:1px;height:1px}
+.cats label:has(input:checked){background:var(--accent);color:#fff;border-color:transparent}
+.cats label:has(input:focus-visible),.seg2 label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.cats small{display:block;font-size:.72rem;opacity:.8;line-height:1.2}
+.kd label{flex:1 1 27%;text-align:center;font-weight:700;padding:7px 4px;line-height:1.35}
 .stat .n{font-size:1.1rem;word-break:break-all}
 .stat.from{outline:2px solid var(--accent)}
+.seg2{display:flex;gap:6px;margin:0 0 12px}
+.seg2 label{flex:1;position:relative;text-align:center;border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 4px;font-size:.95rem;font-weight:700;color:var(--sub);cursor:pointer;line-height:1.3}
+.seg2 label small{display:block;font-size:.72rem;font-weight:400}
+.seg2 label:has(input:checked){background:var(--accent);border-color:var(--accent);color:#fff}
+.lv{display:block;font-size:.82rem;margin:0 0 8px;color:var(--sub)}
+.lv b{display:inline-block;background:#dbeafe;color:#1d4ed8;border-radius:6px;padding:1px 8px;margin-right:4px;font-size:.78rem}
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.opts>div{min-width:0}
+.pr{display:grid;grid-template-columns:minmax(0,1fr) 6.2em;gap:6px}
+.pr input{width:100%;min-width:0;font-size:1.25rem;text-align:right;font-weight:700}
+.pr select{width:100%;font-weight:700}
+#to{width:100%;font-weight:700}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.quick button:not(.i){padding:6px 12px;font-size:.88rem;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+#wm{font-weight:700;color:#b45309;margin:4px 0 10px}#wm:empty{display:none}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:10px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.85rem;color:var(--sub);font-weight:700}
+.res .bg{font-size:1.7rem;font-weight:800;color:#1d4ed8;line-height:1.4;overflow-wrap:anywhere}
+.res .sb{margin:2px 0 0;font-size:.95rem;line-height:1.7;overflow-wrap:anywhere}
+.pn{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin:0 0 12px;overflow-x:auto}
+.ch{display:flex;align-items:stretch;min-width:max-content;justify-content:center}
+.nd{display:flex;flex-direction:column;justify-content:center;align-items:center;min-width:36px;padding:6px 3px;border:2px solid var(--line);border-radius:10px;font-weight:800;line-height:1.25;background:#fff}
+.nd.f{background:#dbeafe;border-color:#2563eb}.nd.t{background:#ffedd5;border-color:#ea580c}
+.nd small{font-size:.62rem;font-weight:700;color:var(--sub);line-height:1.2}
+.lk{display:flex;flex-direction:column;justify-content:center;align-items:center;min-width:28px;font-size:.66rem;font-weight:700;color:#94a3b8;line-height:1.2;padding:0 1px}
+.lk i{font-style:normal;font-size:1rem;line-height:1}
+.lk.on{color:#c2410c}
+@media(max-width:350px){.lk{min-width:21px;font-size:.58rem}.nd{min-width:32px;padding:6px 1px;font-size:.9rem}}
+.cap{font-size:.88rem;margin:8px 0 0;line-height:1.7}
+.stp{margin:0;padding-left:1.5em}.stp li{margin:.5em 0;line-height:1.75;overflow-wrap:anywhere}
+.stp b{color:#1d4ed8}
+.kt{border-collapse:collapse;margin:0 auto;font-variant-numeric:tabular-nums}
+.kt th,.kt td{border:1px solid #cbd5e1;min-width:22px;height:32px;padding:0 1px;text-align:center;font-weight:700;position:relative}
+.kt th{background:#f8fafc;font-size:.68rem;color:var(--sub);white-space:nowrap;line-height:1.15}
+.kt th.f{background:#dbeafe;color:#1d4ed8}.kt th.t{background:#ffedd5;color:#c2410c}
+.kt td.z{color:#ea580c}
+.kt td.dt::after{content:"";position:absolute;right:-4px;bottom:3px;width:6px;height:6px;border-radius:50%;background:#dc2626;z-index:1}
+.kt td.h{border:0;font-size:.76rem;white-space:nowrap;padding-right:5px;text-align:right}
+.rt{width:100%;border-collapse:collapse;font-size:.9rem}
+.rt th,.rt td{border-bottom:1px solid var(--line);padding:7px 5px;text-align:left;line-height:1.55;vertical-align:top}
+.rt th{color:var(--sub);font-size:.8rem;background:var(--bg)}
+.rt td:first-child{font-weight:800;white-space:nowrap}
+.rt tr:last-child td{border-bottom:0}
+.fg{display:block;width:100%;max-width:300px;margin:0 auto}
+.qq{font-size:1.25rem;font-weight:800;line-height:1.6;margin:.2em 0 .5em}
+.qa{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.qa input{flex:1 1 7em;min-width:0;width:7em;font-size:1.2rem;font-weight:700;text-align:right}
+.qa b{font-size:1.1rem}
+.qa button:not(.i){min-height:44px;font-weight:700}
+#qr{margin:10px 0 0;line-height:1.7;font-weight:700}#qr:empty{display:none}
+#qr.ok{color:#047857}#qr.ng{color:#b45309}
+.qh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:.9rem;color:var(--sub)}
 </style>
 </head>
 <body>
 <header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
 <main>
 <div class="h1row"><h1>単位変換</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
-<p class="lead">数字と単位をえらぶと、ほかの単位にまとめて変換します。長さ・重さ・温度・面積・体積・速さに対応。</p>
+<p class="lead">数字と単位をえらぶと、ほかの単位にまとめて変換します。「算数の単位」では、何倍になるかを図と式で見られて、練習問題もできます！</p>
 
-<div class="cats" id="cats" role="group" aria-label="種類"></div>
+<div class="seg2" role="radiogroup" aria-label="使い方の切りかえ"><label><input type="radio" name="mode" id="m1" value="a" checked>くらしの単位<small>インチ・坪なども一度に</small></label><label><input type="radio" name="mode" id="m2" value="s">算数の単位<small>考え方・表・練習つき</small></label></div>
+
+<div id="pa">
+<div class="cats" id="cats" role="radiogroup" aria-label="種類"></div>
 <p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
 <div class="opts">
   <label>数字
@@ -33,10 +92,45 @@
 
 <div class="stats" id="out"></div>
 <p id="msg" style="color:var(--sub);font-size:.9rem"></p>
+</div>
+
+<div id="ps" hidden>
+<span class="lv"><b>小2</b><b>小3</b><b>小4</b><b>小5</b>で習う単位です</span>
+<div class="cats kd" id="kd" role="radiogroup" aria-label="しゅるい"></div>
+<p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
+<div class="opts">
+  <div><div class="lbl"><label for="x1">なおす前の数と単位</label> <button type="button" class="i" data-tip="問題に出ている数と、その単位を入れます。「3m 20cm」のように2つの単位があるときは、大きいほうをここに、小さいほうを下の「と」に入れます。小数もOKです。" aria-label="説明">i</button></div><div class="pr"><input type="text" id="x1" inputmode="decimal" autocomplete="off" maxlength="12"><select id="u1" aria-label="なおす前の単位"></select></div></div>
+  <div id="p2"><div class="lbl"><label for="x2">と（あるときだけ）</label> <button type="button" class="i" data-tip="「3m 20cm」の「20cm」のように、もう1つ数があるときに入れます。ないときは空けておけばOKです。" aria-label="説明">i</button></div><div class="pr"><input type="text" id="x2" inputmode="decimal" autocomplete="off" maxlength="12"><select id="u2" aria-label="2つ目の単位"></select></div></div>
+  <div><div class="lbl"><label for="to">なおしたい単位</label> <button type="button" class="i" data-tip="答えの単位をえらびます。「3m 20cmは何cm？」なら「cm」です。" aria-label="説明">i</button></div><select id="to"></select></div>
+  <div class="quick" id="exs"></div>
+</div>
+<p id="wm" aria-live="polite"></p>
+<div class="res"><div class="lb">答え <button type="button" class="i" data-tip="なおした答えです。2つの単位で書けるときは、その書き方も下に出ます。大きい数には、読みやすいように「〇万」「〇億」もつけています。" aria-label="説明">i</button></div><div class="bg" id="ra">—</div><div class="sb" id="rb"></div></div>
+<h2 class="sub">何倍になる？ <button type="button" class="i" data-tip="単位を大きい順にならべた図です。青がなおす前、オレンジがなおしたあとの単位です。矢印の「×100」は、となりの単位の数にすると100倍になることを表します。" aria-label="説明">i</button></h2>
+<div class="pn"><div class="ch" id="ch"></div></div>
+<h2 class="sub">考え方 <button type="button" class="i" data-tip="答えの出し方を、順番に説明しています。小さい単位になおすとかけ算、大きい単位になおすとわり算です。" aria-label="説明">i</button></h2>
+<div class="pn"><ol class="stp" id="stp"></ol></div>
+<div id="kb"><h2 class="sub">位の表 <button type="button" class="i" data-tip="数を1けたずつマスに入れた表です。単位の名前が書いてあるマスが、その単位の「一の位」です。赤い点は小数点です。数字のならびは同じで、小数点の場所だけが動きます。オレンジの0は、たりない所に書きたした0です。" aria-label="説明">i</button></h2>
+<div class="pn"><table class="kt" id="kt"></table><p class="cap" id="kc"></p></div></div>
+<h2 class="sub"><span id="rh"></span> <button type="button" class="i" data-tip="このしゅるいの単位を、小さい順にまとめた表です。「だいたいの大きさ」を知っておくと、答えがおかしいときに気づけます。" aria-label="説明">i</button></h2>
+<div class="pn"><table class="rt" id="rt"></table><div id="fg"></div></div>
+<h2 class="sub">練習問題 <button type="button" class="i" data-tip="上でえらんだしゅるい（長さ・重さなど）の問題が、何問でも出ます。「むずかしい」にすると、小数や、はなれた単位の問題になります。" aria-label="説明">i</button></h2>
+<div class="pn">
+<div class="qh"><label>むずかしさ <select id="ql" data-nosave><option value="1">やさしい</option><option value="2">むずかしい</option></select></label><span id="qc"></span></div>
+<div class="qq" id="qq"></div>
+<div class="qa"><input type="text" id="qi" inputmode="decimal" autocomplete="off" maxlength="16" data-nosave aria-label="練習問題の答え"><b id="qu"></b><button type="button" id="qk">答え合わせ</button><button type="button" class="ghost" id="qn">次の問題</button></div>
+<p id="qr" aria-live="polite"></p>
+</div>
+</div>
 
 <div class="ad">広告スペース</div>
 <section class="guide">
-<h2>使い方</h2>
+<h2>算数の単位のなおし方（小2〜小5）</h2>
+<p>「算数の単位」に切りかえると、学校で習う単位だけを使って、なおし方を1つずつ説明します。考え方は2つだけです。<mark class="k">小さい単位になおすと数は大きくなるので「かけ算」、大きい単位になおすと数は小さくなるので「わり算」</mark>。たとえば<b>1m＝100cm</b>なので、3mは3×100＝300cm、250cmは250÷100＝2.5mです。「3m 20cm」のように単位が2つあるときは、<b>300cmと20cm</b>にそろえてからたします。</p>
+<p>単位の前につく文字には決まった意味があります。<mark class="t">k（キロ）</mark>は1000倍、<mark class="t">h（ヘクト）</mark>は100倍、<mark class="t">d（デシ）</mark>は10分の1、<mark class="t">c（センチ）</mark>は100分の1、<mark class="t">m（ミリ）</mark>は1000分の1です。だから1kmは1000m、1kgは1000g、1dLは1Lの10分の1、1haは1aの100倍になります。</p>
+<h2>面積と体積でまちがえやすい所</h2>
+<p>1m＝100cmですが、<mark class="k">1m²は100cm²ではなく、10000cm²</mark>です。1辺が100cmの正方形なので、たて100×横100＝10000と考えます。同じように、1m³は100×100×100＝1000000cm³です。<mark class="t">a（アール）</mark>は1辺10m、<mark class="t">ha（ヘクタール）</mark>は1辺100mの正方形の面積です。体積とかさはつながっていて、<b>1cm³＝1mL</b>、<b>1L＝1000cm³</b>、<b>1m³＝1000L</b>です。答えが出たら、「だいたいの大きさ」の表とくらべて、大きすぎたり小さすぎたりしないかをたしかめると、まちがいに気づけます。</p>
+<h2>くらしの単位の使い方</h2>
 <p>上のボタンで「長さ」「重さ」などの種類をえらび、数字と単位を入れると、<mark class="k">その種類のほかの単位すべてに同時に変換</mark>します。たとえば長さで<b>170</b>と<b>cm</b>を入れると、1.7m、約66.93インチ、約5.58フィートのように一度に表示されます。海外の通販サイトでサイズを見るとき、レシピの分量を量るとき、部屋の広さをくらべるときなどに便利です。ボタンをもう一度押す必要はなく、入力したそばから結果が変わります。</p>
 <p>長さの<mark class="t">インチ</mark>は2.54cm、<mark class="t">フィート</mark>は30.48cm、<mark class="t">マイル</mark>は約1.609kmです。重さの<mark class="t">ポンド</mark>は約453.6g、<mark class="t">オンス</mark>は約28.35gです。温度は単純なかけ算ではなく、<b>℉ = ℃ × 1.8 + 32</b>という式で計算します。体温の36.5℃は約97.7℉、お風呂の40℃は104℉です。</p>
 <p>面積の<mark class="t">坪</mark>は約3.306㎡、<mark class="t">畳</mark>は1.62㎡で計算しています。<mark class="k">畳の大きさは地域（江戸間・京間など）で少しちがう</mark>ため、不動産広告で使われる「1畳＝1.62㎡」を目安にしています。体積の<b>大さじ1</b>は15mL、<b>小さじ1</b>は5mL、<b>1カップ</b>は日本の計量カップの200mL、お米の<mark class="t">合</mark>は約180mLです。アメリカのレシピの1カップ（約240mL）とはちがうので注意してください。速さの<mark class="t">ノット</mark>は船や飛行機で使われる単位で、1ノット＝1.852km/hです。結果は見やすいように最大10けたで丸めています。入力した数字はこのページの中だけで計算され、外に送られることはありません。</p>
@@ -45,7 +139,7 @@
 </main>
 <dialog id="howto" class="help">
   <h2>かんたん使い方</h2>
-  <ol><li>「長さ」「重さ」などの種類をえらびます。</li><li>数字を入れて、その単位をえらびます。</li><li>ほかの単位に変換した結果が下にまとめて出ます。</li></ol>
+  <ol><li>「くらしの単位」か「算数の単位」をえらび、長さ・重さなどの種類をえらびます。</li><li>数字を入れて、その単位をえらびます。算数の単位では「なおしたい単位」もえらびます。</li><li>結果が下に出ます。算数の単位では、何倍かの図・考え方・練習問題も見られます。</li></ol>
   <div class="tips">💡 1インチ＝2.54cm、1ポンド≒453.6g、1坪≒3.306㎡。</div>
   <button class="close">閉じる</button>
 </dialog>
@@ -123,7 +217,7 @@ const toC={'℃':v=>v,'℉':v=>(v-32)/1.8,'K':v=>v-273.15};
 const fromC={'℃':c=>c,'℉':c=>c*1.8+32,'K':c=>c+273.15};
 function setCat(c,keep){
   cat=c;
-  document.querySelectorAll('#cats button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===c));
+  document.querySelectorAll('#cats input').forEach(b=>b.checked=b.value===c);
   const us=CATS[c].units;
   $('u').innerHTML=us.map(u=>`<option value="${u[0]}">${u[0]}（${u[1]}）</option>`).join('');
   $('u').value=keep||CATS[c].base;
@@ -131,6 +225,7 @@ function setCat(c,keep){
   calc();
 }
 function calc(){
+  if(!$('u').value)$('u').value=CATS[cat].base; // 前の版で覚えた単位が、いまの種類にないとき
   const v=parseFloat($('v').value)||0,from=$('u').value,us=CATS[cat].units;
   let note='';
   if(cat==='温度'){
@@ -145,12 +240,110 @@ function calc(){
   us.forEach((u,i)=>$('s'+i).classList.toggle('from',u[0]===from));
   $('msg').textContent=note||(($('v').value==='')?'数字を入れると変換します（いまは0として計算しています）。':'');
 }
-$('cats').innerHTML=Object.keys(CATS).map(c=>`<button type="button">${c}</button>`).join('');
-$('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setCat(b.textContent)});
+$('cats').innerHTML=Object.keys(CATS).map((c,i)=>`<label><input type="radio" name="cat" id="c${i+1}" value="${c}">${c}</label>`).join('');
+$('cats').addEventListener('change',e=>{if(e.target.value!==cat)setCat(e.target.value)});
 $('v').addEventListener('input',calc);$('u').addEventListener('change',calc);
 setCat('長さ');
-window.btShare=()=>{const r=[...document.querySelectorAll('#out .stat')].filter(s=>!s.classList.contains('from')).map(s=>s.querySelector('.n').textContent.trim()).filter(t=>t&&t!=='—');
+window.btShare=()=>{if($('m2').checked)return shareS();const r=[...document.querySelectorAll('#out .stat')].filter(s=>!s.classList.contains('from')).map(s=>s.querySelector('.n').textContent.trim()).filter(t=>t&&t!=='—');
   return r.length?($('v').value||0)+' '+$('u').value+' は\n'+r.map(t=>'＝ '+t).join('\n'):''};
+
+// ---- 算数の単位。どの単位も10を何回かかけた大きさなので、数は「整数 n ÷ 10の d 乗」のまま、小数点を動かすだけで正確に計算する
+// u: [記号, 読み方, 10の何乗か（いちばん小さい単位＝0）, だいたいの大きさ, 1つ下の単位とのつながり]
+const SK=[
+  {k:'長さ',g:'小2・小3',two:1,def:['m','cm','cm'],u:[['mm','ミリメートル',0,'ものさしの、いちばん小さい1めもり',''],['cm','センチメートル',1,'指のつめのはばくらい','10mm'],['m','メートル',3,'部屋のドアのはばより少し長いくらい','100cm'],['km','キロメートル',6,'歩いて12〜15分くらいの道のり','1000m']],
+    ex:[['3','m','20','cm','cm'],['45','mm','','cm','cm'],['1.8','km','','m','m'],['2350','m','','m','km']]},
+  {k:'重さ',g:'小3',two:1,def:['kg','g','g'],u:[['mg','ミリグラム',0,'1円玉の重さを1000こに分けた1つ分',''],['g','グラム',3,'1円玉1まいの重さ','1000mg'],['kg','キログラム',6,'水1Lの重さ','1000g'],['t','トン',9,'小さい自動車1台くらい','1000kg']],
+    ex:[['2','kg','300','g','g'],['1500','g','','g','kg'],['3.2','t','','kg','kg'],['0.5','g','','mg','mg']]},
+  {k:'かさ',g:'小2',two:1,def:['L','dL','dL'],u:[['mL','ミリリットル',0,'小さじ1ぱいが5mL',''],['dL','デシリットル',2,'小さいコップに半分くらい','100mL'],['L','リットル',3,'大きい牛乳パック1本','10dL'],['kL','キロリットル',6,'1辺が1mの入れものいっぱい','1000L']],
+    ex:[['2','L','3','dL','dL'],['5','dL','','mL','mL'],['1800','mL','','mL','L'],['2','kL','','L','L']]},
+  {k:'面積（広さ）',g:'小4',def:['m²','','cm²'],u:[['cm²','平方センチメートル',0,'1辺が1cmの正方形',''],['m²','平方メートル',4,'1辺が1mの正方形','10000cm²'],['a','アール',6,'1辺が10mの正方形','100m²'],['ha','ヘクタール',8,'1辺が100mの正方形','100a'],['km²','平方キロメートル',10,'1辺が1kmの正方形','100ha']],
+    ex:[['3','m²','','','cm²'],['50000','cm²','','','m²'],['4','ha','','','a'],['0.7','km²','','','m²']]},
+  {k:'体積',g:'小5',def:['m³','','cm³'],u:[['cm³','立方センチメートル',0,'1辺が1cmの立方体',''],['mL','ミリリットル',0,'1cm³と同じ大きさ','1cm³'],['dL','デシリットル',2,'小さいコップに半分くらい','100cm³'],['L','リットル',3,'1辺が10cmの立方体','1000cm³'],['m³','立方メートル',6,'1辺が1mの立方体','1000L'],['kL','キロリットル',6,'1m³と同じ大きさ','1m³']],
+    ex:[['2','m³','','','cm³'],['3500','cm³','','','L'],['0.6','m³','','','L'],['250','mL','','','cm³']]},
+];
+let K=SK[0];
+const ue=s=>K.u.find(x=>x[0]===s)[2],P=n=>10n**BigInt(n);
+// 入力の文字 → {n,d}（n÷10^d）。数でなければ null
+const pn=s=>{s=s.normalize('NFKC').replace(/[,\s]/g,'').replace(/^\./,'0.').replace(/\.$/,'');if(s==='')return{n:0n,d:0};const m=s.match(/^(\d+)(?:\.(\d+))?$/);if(!m)return null;return tr({n:BigInt(m[1]+(m[2]||'')),d:(m[2]||'').length})};
+const tr=({n,d})=>{while(d>0&&n%10n===0n){n/=10n;d--}while(d<0){n*=10n;d++}return{n,d}};
+const sft=(v,e)=>tr({n:v.n,d:v.d-e}); // 10^e 倍
+const add=(a,b)=>{const d=Math.max(a.d,b.d);return tr({n:a.n*P(d-a.d)+b.n*P(d-b.d),d})};
+const st=v=>{const s=v.n.toString().padStart(v.d+1,'0');return v.d?s.slice(0,-v.d)+'.'+s.slice(-v.d):s};
+// 1万以上の整数に「〇億〇万」の読み方をつける
+const rd=v=>{if(v.d||v.n<10000n||v.n>=P(16))return'';let n=v.n,o='';for(const[k,w]of[[12,'兆'],[8,'億'],[4,'万'],[0,'']]){const q=n/P(k);n%=P(k);if(q)o+=q+w}return o};
+const sr=v=>{const r=rd(v);return st(v)+(r?`（${r}）`:'')},ten=e=>sr({n:P(e),d:0});
+// 2つ以上の単位に分けた書き方（2350m → 2km 350m）
+function split(v,to){if(!K.two||!v.n)return'';let n=v,o=[];const L=K.u.filter(x=>x[2]<=ue(to)).sort((a,b)=>b[2]-a[2]);
+  for(let i=0;i<L.length&&n.n;i++){const lst=i===L.length-1;if(lst){o.push(st(n)+L[i][0]);break}const q=n.n/P(n.d);if(q)o.push(q+L[i][0]);n=sft(tr({n:n.n%P(n.d),d:n.d}),L[i][2]-L[i+1][2])}
+  return o.length>1||(o.length===1&&v.d)?o.join(' '):''}
+// となりの単位を1つずつたどる道（図・説明用）。同じ大きさの単位はまとめる
+const nodes=()=>{const o=[];for(const x of[...K.u].sort((a,b)=>b[2]-a[2])){const l=o[o.length-1];if(l&&l.e===x[2])l.s.push(x[0]);else o.push({e:x[2],s:[x[0]]})}return o};
+function conv(v,f,t,no){ // f→t の説明。[結果, 説明の行]
+  const e=ue(f)-ue(t),r=sft(v,e),o=[];if(f===t)return[r,o];
+  if(!e){o.push(`1${f} と 1${t} は<b>同じ大きさ</b>です。だから、数はそのままです。`);return[r,o]}
+  const a=e>0?f:t,b=e>0?t:f,N=nodes().filter(x=>x.e<=ue(a)&&x.e>=ue(b)&&(K.k!=='体積'||x.s[0]!=='dL'||x.e===ue(a)||x.e===ue(b))),nn=N.map(x=>x.e===ue(a)?a:x.e===ue(b)?b:x.s[0]),E=Math.abs(e);
+  o.push(`<b>1${a} ＝ ${ten(E)}${b}</b> です。`+(nn.length>2?`<br>${nn.slice(0,-1).map((x,i)=>`1${x}＝${st({n:P(N[i].e-N[i+1].e),d:0})}${nn[i+1]}`).join('、')} だから、${N.slice(0,-1).map((x,i)=>st({n:P(x.e-N[i+1].e),d:0})).join('×')} です。`:''));
+  o.push(e>0?`${f} より ${t} のほうが<b>小さい単位</b>なので、数は大きくなります。<b>${st({n:P(E),d:0})} をかけます</b>。`:`${f} より ${t} のほうが<b>大きい単位</b>なので、数は小さくなります。<b>${st({n:P(E),d:0})} でわります</b>。`);
+  o.push(`${st(v)} ${e>0?'×':'÷'} ${st({n:P(E),d:0})} ＝ <b>${st(r)}</b>${v.n&&(v.d||r.d)?`（小数点を${e>0?'右':'左'}へ ${E}つ動かします）`:''}`);
+  return[r,o]}
+function setK(k){K=SK.find(x=>x.k===k)||SK[0];document.querySelectorAll('#kd input').forEach(b=>b.checked=b.value===K.k);
+  const op=K.u.map(x=>`<option value="${x[0]}">${x[0]}</option>`).join('');$('u1').innerHTML=$('u2').innerHTML=op;$('to').innerHTML=K.u.map(x=>`<option value="${x[0]}">${x[0]}（${x[1]}）</option>`).join('');
+  $('u1').value=K.def[0];$('u2').value=K.def[1]||K.u[0][0];$('to').value=K.def[2];$('p2').hidden=!K.two;if(!K.two)$('x2').value='';
+  $('exs').innerHTML='<span class="lbl" style="margin:0">例</span>'+K.ex.map((x,i)=>`<button type="button" data-x="${i}">${x[0]+x[1]+(x[2]?' '+x[2]+x[3]:'')} → ${x[4]}</button>`).join('');
+  $('rh').textContent=K.k+'の単位の表';
+  $('rt').innerHTML='<tr><th>単位</th><th>読み方</th><th>1つ分の大きさ</th></tr>'+K.u.map(x=>`<tr><td>1${x[0]}</td><td>${x[1]}</td><td>${x[4]?`<b>＝${x[4]}</b>${/[0-9]0{4}/.test(x[4])?'（1万cm²）':''}<br>`:''}${x[3]}</td></tr>`).join('');
+  $('fg').innerHTML=K.k[0]==='面'?`<svg class="fg" viewBox="0 0 300 190" role="img" aria-label="1平方メートルは、1辺100センチメートルの正方形"><rect x="80" y="14" width="130" height="130" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>${[1,2,3,4,5,6,7,8,9].map(i=>`<path d="M${80+13*i} 14v130M80 ${14+13*i}h130" stroke="#93c5fd" stroke-width=".7"/>`).join('')}<rect x="104" y="64" width="82" height="30" rx="6" fill="#fff"/><text x="145" y="85" text-anchor="middle" font-size="16" font-weight="800" fill="#1d4ed8">1m²</text><text x="145" y="164" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2328">1m＝100cm</text><text x="74" y="74" text-anchor="end" font-size="13" font-weight="700" fill="#1f2328">1m＝</text><text x="74" y="91" text-anchor="end" font-size="13" font-weight="700" fill="#1f2328">100cm</text></svg><p class="cap">たて100cm × 横100cm ＝ 10000cm² だから、<b>1m²＝10000cm²</b> です。「100cm²」ではないので気をつけましょう。</p>`
+    :K.k==='体積'?`<svg class="fg" viewBox="0 0 300 200" role="img" aria-label="1立方メートルは、1辺100センチメートルの立方体"><path d="M85 60h110v110h-110z" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><path d="M85 60l38-34h110l-38 34z" fill="#eff6ff" stroke="#2563eb" stroke-width="2" stroke-linejoin="round"/><path d="M195 60l38-34v110l-38 34z" fill="#bfdbfe" stroke="#2563eb" stroke-width="2" stroke-linejoin="round"/><text x="140" y="122" text-anchor="middle" font-size="18" font-weight="800" fill="#1d4ed8">1m³</text><g font-size="13" font-weight="700" fill="#1f2328"><text x="140" y="189" text-anchor="middle">100cm</text><text x="79" y="120" text-anchor="end">100cm</text><text x="222" y="164">100cm</text></g></svg><p class="cap">100 × 100 × 100 ＝ 1000000 だから、<b>1m³＝1000000cm³（100万cm³）</b>です。1辺が10cmの立方体は 10×10×10＝1000cm³ で、これが<b>1L</b>です。</p>`:'';
+  calcS();newQ()}
+let OUT=null;
+function calcS(){const a=pn($('x1').value),b=K.two?pn($('x2').value):{n:0n,d:0},f=$('u1').value||K.def[0],g=$('u2').value||K.u[0][0],t=$('to').value||K.def[2];OUT=null;
+  const bad=!a||!b;$('wm').textContent=bad?'数だけを入れてください（れい：3.5）。':'';
+  if(bad){$('ra').textContent='—';$('rb').textContent='';$('stp').innerHTML='<li>数を入れなおすと、考え方が出ます。</li>';$('kb').hidden=true;chain(f,t);return}
+  const emp=$('x1').value.trim()===''&&$('x2').value.trim()==='',S=[];let v=a,w=f;
+  if(b.n&&a.n){w=ue(f)<=ue(g)?f:g;const p=w===f?[b,g]:[a,f],q=w===f?a:b,[r,o]=conv(p[0],p[1],w);
+    if(f!==g)S.push(`単位が2つあるので、小さいほうの <b>${w}</b> にそろえます。`,...o);v=add(r,q);S.push(`たします。${st(r)} ＋ ${st(q)} ＝ <b>${st(v)}</b>（${w}）`)}
+  else if(b.n){v=b;w=g}
+  const[r,o]=conv(v,w,t);S.push(...o);const sp=split(r,t),src=b.n&&a.n?`${st(a)}${f} ${st(b)}${g}`:st(v)+w;
+  $('ra').textContent=`${src} ＝ ${st(r)}${t}`;
+  const L=[];if(rd(r))L.push(`${rd(r)} ${t}`);if(sp)L.push(`<b>${sp}</b> とも書けます。`);if(emp)L.push('数を入れると、ここに答えが出ます（いまは0として計算しています）。');else if(w===t&&!S.length)L.push('もとの単位と同じです。「なおしたい単位」をかえてみましょう。');
+  $('rb').innerHTML=L.join('<br>');$('stp').innerHTML=(S.length?S:['「なおす前の単位」と「なおしたい単位」が同じなので、数はそのままです。']).map(x=>`<li>${x}</li>`).join('');
+  chain(w,t);table(v,w,r,t);if(!emp)OUT=[src,st(r)+t,rd(r),sp]}
+function chain(f,t){const N=nodes(),i=N.findIndex(x=>x.s.includes(f)),j=N.findIndex(x=>x.s.includes(t)),dn=i<=j;
+  $('ch').innerHTML=N.map((x,k)=>{const c=(k===i?' f':'')+(k===j&&i!==j?' t':''),nx=N[k+1],on=nx&&k>=Math.min(i,j)&&k<Math.max(i,j),m=nx&&st({n:P(x.e-nx.e),d:0}),mw=m==='10000'?'1万':m;
+    return`<div class="nd${c}">${x.s.length>1?x.s.map(y=>`<span>${y}</span>`).join(''):x.s[0]}<small>${k===i?'もと':k===j?'答え':''}</small></div>`+(nx?`<div class="lk${on?' on':''}">${on?(dn?`<span>×${mw}</span><i>→</i>`:`<span>÷${mw}</span><i>←</i>`):`<span>${mw}倍</span><i>―</i>`}</div>`:'')}).join('')}
+// 位の表: マスの番号は「いちばん小さい単位の一の位＝0」
+function table(v,f,r,t){const ef=ue(f),et=ue(t),D=(v.n?v.n.toString():''),lo=ef-v.d,hi=lo+D.length-1;$('kb').hidden=!v.n||f===t||ef===et;if($('kb').hidden)return;
+  const T=Math.max(hi,ef,et),B=Math.min(lo,ef,et);if(T-B>24){$('kb').hidden=true;return}
+  const C=[];for(let e=T;e>=B;e--)C.push(e);const hd=e=>{const x=K.u.filter(u=>u[2]===e).map(u=>u[0]);const s=e===ef?[f]:e===et?[t]:x;return`<th class="${e===ef?'f':e===et?'t':''}">${s.join('<br>')}</th>`};
+  const line=(u,eu)=>{const top=Math.max(hi,eu),bot=Math.min(lo,eu);return`<tr><td class="h">${u}</td>`+C.map(e=>{const s=e>top||e<bot?'':e<=hi&&e>=lo?D[hi-e]:'0';return`<td class="${s==='0'&&(e>hi||e<lo)?'z':''}${e===eu&&bot<eu?' dt':''}">${s}</td>`}).join('')+'</tr>'};
+  $('kt').innerHTML=`<tr><td class="h"></td>${C.map(hd).join('')}</tr>`+line(f,ef)+line(t,et);
+  $('kc').innerHTML=`数字のならびは同じです。<b>${f}</b> のマスが一の位の数を、<b>${t}</b> のマスが一の位になるように読みなおすと、<b>${st(r)}${t}</b> です。`}
+// ---- 練習問題
+let Q=null,ok=0,all=0;const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pk=a=>a[ri(0,a.length-1)];
+function newQ(){const hard=$('ql').value==='2',old=Q&&Q.q,U=K.u.filter(x=>(hard||!['mg','kL'].includes(x[0]))&&!(K.k==='体積'&&x[0]==='dL'));let q;
+  for(let c=0;c<60;c++){const A=[];U.forEach(x=>U.forEach(y=>{const d=Math.abs(x[2]-y[2]);if(x!==y&&d<=6&&(d||K.k==='体積')&&(hard||d<=4||K.k==='体積'&&d<=6)&&!(d===0&&hard)&&(hard||K.k==='体積'||!U.some(z=>z[2]>Math.min(x[2],y[2])&&z[2]<Math.max(x[2],y[2]))||x[0]+y[0]==='LmL'||x[0]+y[0]==='mLL'))A.push([x[0],y[0]])}));
+    const[f,t]=pk(A),e=ue(f)-ue(t);
+    if(K.two&&!hard&&e>0&&e<4&&Math.random()<.5){const a=ri(1,9),b=ri(1,Math.min(10**e-1,99));q={f,t,a:{n:BigInt(a),d:0},b:{n:BigInt(b),d:0},q:`${a}${f} ${b}${t} ＝ □${t}`}}
+    else{const w=ri(1,9)*(Math.random()<.4?10:1)+(Math.random()<.4?ri(1,9):0);let v;if(!hard)v=e>=0?{n:BigInt(w),d:0}:{n:BigInt(w)*P(-e),d:0};else v=e>=0?tr({n:BigInt(ri(1,99)),d:pk([1,2])}):sft({n:BigInt(ri(1,99)),d:pk([0,1])},-e);if(!hard&&e<0&&v.n>P(8))continue;q={f,t,a:v,b:null,q:`${st(v)}${f} ＝ □${t}`}}
+    if(q.q!==old)break}
+  q.r=sft(q.a,ue(q.f)-ue(q.t));if(q.b)q.r=add(q.r,q.b);Q=q;$('qq').textContent=q.q;$('qu').textContent=q.t;$('qi').value='';$('qr').textContent='';$('qr').className='';$('qk').disabled=false;$('qc').textContent=all?`${all}問中 ${ok}問せいかい`:''}
+function chk(){if(!Q||$('qk').disabled)return;const s=$('qi').value,v=pn(s);if(s.trim()===''||!v){$('qr').className='ng';$('qr').textContent='答えを数で入れてください。';return}
+  const g=v.n===Q.r.n&&v.d===Q.r.d,e=ue(Q.f)-ue(Q.t);all++;if(g)ok++;$('qk').disabled=true;$('qr').className=g?'ok':'ng';
+  const why=e?(e>0?`1${Q.f}＝${ten(e)}${Q.t}`:`1${Q.t}＝${ten(-e)}${Q.f}`):`1${Q.f}＝1${Q.t}`;
+  $('qr').textContent=(g?'⭕ せいかい！ ':'おしい！ 答えは ')+st(Q.r)+Q.t+(g?'。':'。')+why+(e?e>0?` なので、${st({n:P(e),d:0})}をかけます${Q.b?'。それから'+st(Q.b)+Q.t+'をたします':''}。`:` なので、${st({n:P(-e),d:0})}でわります。`:' です。');
+  $('qc').textContent=`${all}問中 ${ok}問せいかい`}
+$('qk').addEventListener('click',chk);$('qn').addEventListener('click',newQ);$('ql').addEventListener('change',newQ);
+$('qi').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();$('qk').disabled?newQ():chk()}});
+$('kd').innerHTML=SK.map((x,i)=>`<label><input type="radio" name="kd" id="k${i+1}" value="${x.k}">${x.k}<small>${x.g}</small></label>`).join('');
+$('kd').addEventListener('change',e=>{if(e.target.value!==K.k)setK(e.target.value)});
+['x1','x2'].forEach(i=>$(i).addEventListener('input',calcS));['u1','u2','to'].forEach(i=>$(i).addEventListener('change',calcS));
+// 例を押したとき。覚えておく機能（common.js）にも伝わるように input・change を出す
+const put=(i,v)=>{$(i).value=v;['input','change'].forEach(t=>$(i).dispatchEvent(new Event(t,{bubbles:true})))};
+$('exs').addEventListener('click',e=>{const b=e.target.closest('button[data-x]');if(!b)return;const x=K.ex[b.dataset.x];put('x1',x[0]);put('u1',x[1]);if(K.two){put('x2',x[2]);put('u2',x[3])}put('to',x[4])});
+const mode=()=>{const s=$('m2').checked;$('ps').hidden=!s;$('pa').hidden=s};
+$('m1').addEventListener('change',mode);$('m2').addEventListener('change',mode);
+setK('長さ');mode();
+const shareS=()=>OUT?`${OUT[0]} ＝ ${OUT[1]}${OUT[2]?`（${OUT[2]}）`:''}${OUT[3]?`\n${OUT[3]} とも書けます`:''}`:'';
 </script>
 <script src="../common.js"></script>
 </body>

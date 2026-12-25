@@ -72,7 +72,7 @@ h2.sub{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:1.05rem;
 </dialog>
 <footer>© べんりツール箱</footer>
 <script>
-/* 学年と単元の表。1行 = [学年, 単元の名前, ツールのファイル名]。習う順にならべる。
+/* 学年と単元の表。1行 = [学年, 単元の名前, ツールのファイル名, 開くときの指定（なくてよい）]。習う順にならべる。
    ツールが common.js の TOOLS に入ると、自動で「すぐ使える」に変わる（ここを直さなくてよい）。
    アップグレード（TODO の U1〜U4）で新しい単元が使えるようになったら、1行足す。 */
 const UNITS=[
@@ -80,11 +80,13 @@ const UNITS=[
 ['小2','たし算・ひき算のひっ算','hissan'],
 ['小2','かけ算（九九）','drill'],
 ['小2','時こくと時間','jikan-keisan'],
-['小2','長さのたんい（mm・cm・m）','tani-henkan'],
+['小2','長さのたんい（mm・cm・m）','tani-henkan','?f.tab=m2&f.tab=k1'],
+['小2','かさのたんい（mL・dL・L）','tani-henkan','?f.tab=m2&f.tab=k3'],
 ['小3','たし算・ひき算・かけ算の筆算','hissan'],
 ['小3','わり算','drill'],
 ['小3','時こくと時間（秒もふくむ）','jikan-keisan'],
-['小3','長さ（km）と重さ（g・kg・t）','tani-henkan'],
+['小3','長さ（km）のたんい','tani-henkan','?f.tab=m2&f.tab=k1'],
+['小3','重さのたんい（g・kg・t）','tani-henkan','?f.tab=m2&f.tab=k2'],
 ['小3','分数のたし算・ひき算（分母が同じ）','bunsu'],
 ['小3','大きな数（万の位）','gaisu'],
 ['小3','ぼうグラフ','graph-sansu'],
@@ -98,6 +100,7 @@ const UNITS=[
 ['小4','計算の順序と（　）のある式','junjo'],
 ['小4','角の大きさ','kakudo'],
 ['小4','長方形・正方形の面積','menseki'],
+['小4','面積のたんい（cm²・m²・a・ha・km²）','tani-henkan','?f.tab=m2&f.tab=k4'],
 ['小4','直方体・立方体の展開図','tenkaizu'],
 ['小4','折れ線グラフ','graph-sansu'],
 ['小4','そろばん','soroban'],
@@ -112,6 +115,7 @@ const UNITS=[
 ['小5','単位量あたりの大きさ・人口密度','tanniryo'],
 ['小5','三角形・平行四辺形・台形・ひし形の面積','menseki'],
 ['小5','直方体・立方体の体積','menseki'],
+['小5','体積のたんい（cm³・m³・L）','tani-henkan','?f.tab=m2&f.tab=k5'],
 ['小5','円周の長さ','menseki'],
 ['小5','三角形・四角形の角、正多角形','kakudo'],
 ['小5','比例','hirei'],
@@ -211,7 +215,7 @@ function draw(){const T=window.btTools,find=f=>T.list.find(t=>t[0]===f+'.html'),
   if(!q&&!g){$('out').innerHTML='<p class="none">学年のボタンを押すと、ここに一覧が出ます。</p>';return}
   const tag=u=>q?`<span class="tg">${u[0]}</span>`:'',ok=rows.filter(u=>find(u[2])),no=rows.filter(u=>!find(u[2]));
   let h=`<h2 class="sub">${q?`「${esc($('q').value.trim().slice(0,20))}」に合う単元`:FULL(g)+(g[0]==='小'?'の算数':g[0]==='中'?'の数学':'')} <button type="button" class="i" data-tip="単元の名前の下が、開くツールの名前です。同じツールを、ちがう単元で使うこともあります。" aria-label="説明">i</button></h2>`;
-  h+=ok.length?'<div class="ul">'+ok.map(u=>{const t=find(u[2]);return`<a class="un" href="${t[0]}">${T.icon(t[0])}<div><b>${tag(u)}${u[1]}</b><span>${t[1]}</span></div></a>`}).join('')+'</div>'
+  h+=ok.length?'<div class="ul">'+ok.map(u=>{const t=find(u[2]);return`<a class="un" href="${t[0]}${u[3]||''}">${T.icon(t[0])}<div><b>${tag(u)}${u[1]}</b><span>${t[1]}</span></div></a>`}).join('')+'</div>'
     :`<p class="none">${rows.length?'すぐ使えるツールは、まだありません。いま順番に作っています。':'合う単元が見つかりませんでした。「面積」「分数」のように、短い言葉にしてみてください。'}</p>`;
   if(no.length)h+=`<h2 class="sub">これから作ります <button type="button" class="i" data-tip="まだツールがない単元です。できると、上の一覧に入って開けるようになります。" aria-label="説明">i</button></h2><ul class="yet">${no.map(u=>`<li>${tag(u)}${u[1]}</li>`).join('')}</ul>`;
   $('out').innerHTML=h}
