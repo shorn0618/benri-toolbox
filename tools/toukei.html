@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>データの統計計算｜分散・標準偏差・四分位数・ヒストグラム・相関係数を自動計算 | べんりツール箱</title>
-<meta name="description" content="数字を貼りつけるだけで、平均・中央値・最頻値・分散・標準偏差（母集団/標本）・四分位数・標準誤差・95%信頼区間を計算し、ヒストグラムと箱ひげ図、度数分布表を作る無料ツール。2つのデータの相関係数・回帰直線・散布図も！統計の授業やレポート・卒論に。入力はブラウザ内だけで処理します。">
+<title>データの統計計算｜分散・標準偏差・度数分布表・箱ひげ図・相関係数を自動計算 | べんりツール箱</title>
+<meta name="description" content="数字を貼りつけるだけで、平均・中央値・最頻値・分散・標準偏差（母集団/標本）・四分位数・標準誤差・95%信頼区間を計算し、ヒストグラムと箱ひげ図、度数分布表を作る無料ツール。2つのデータの相関係数・散布図、度数分布表からの平均・相対度数・累積度数（中1）、箱ひげ図の2組くらべ（中2）も！授業やレポート・卒論に。入力はブラウザ内だけで処理します。">
 <link rel="stylesheet" href="../style.css">
 <style>
 .lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 3px}
@@ -36,8 +36,9 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 .tw tr.me td{background:#eff6ff;font-weight:700}
 .tips2{margin:10px 0 0;padding-left:1.2em;font-size:.9rem;line-height:1.7}
 .tips2:empty{display:none}
-.seg2{display:flex;gap:6px;margin:0 0 12px}
-.seg2 label{flex:1;position:relative;text-align:center;border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 6px;font-size:.92rem;font-weight:700;color:var(--sub);cursor:pointer}
+.seg2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 12px}
+.seg2 small{display:block;font-size:.72rem;font-weight:400;line-height:1.3}
+.seg2 label{position:relative;text-align:center;border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 6px;font-size:.92rem;font-weight:700;color:var(--sub);cursor:pointer}
 .seg2 input{position:absolute;left:0;opacity:0;width:1px;height:1px}
 .seg2 label:has(input:checked){background:var(--accent);border-color:var(--accent);color:#fff}
 .seg2 label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
@@ -53,15 +54,27 @@ textarea{min-height:150px}
 .opts .tm{max-width:14em}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .stat .n{overflow-wrap:anywhere}
+.low{min-height:76px}
+.gp{border-left:4px solid var(--c);padding-left:10px;margin:0 0 12px}
+.gp .nm{display:flex;align-items:center;gap:6px;margin:0 0 5px}
+.gp .nm input{flex:1;min-width:0;max-width:11em;font-weight:700;padding:6px 8px}
+.stp{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px 10px 2em;margin:0;font-size:.92rem;line-height:1.8}
+.stp li{margin:.35em 0;overflow-wrap:anywhere}
+.stp .cut{color:#c2410c;font-weight:800}
+#ftb th,#ftb td{padding:7px 4px;white-space:nowrap}
+#ftb .tw table{font-size:.82rem}
+#ftb th{font-size:.7rem}
+.lg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.86rem;margin:6px 2px 0}
+.lg i{display:inline-block;width:14px;height:4px;border-radius:2px;vertical-align:middle;margin-right:5px}
 </style>
 </head>
 <body>
 <header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
 <main>
 <div class="h1row"><h1>データの統計計算</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
-<p class="lead">数字を貼りつけるだけで、分散・標準偏差・四分位数などをまとめて計算し、ヒストグラムと箱ひげ図を作ります。2つのデータの関係（相関係数・回帰直線）も出せます。入力内容は送信されません。</p>
+<p class="lead">数字を貼りつけるだけで、分散・標準偏差・四分位数などをまとめて計算し、ヒストグラムと箱ひげ図を作ります。2つのデータの関係（相関係数・回帰直線）、度数分布表からの平均、箱ひげ図の組くらべもできます！</p>
 
-<div class="seg2" role="radiogroup" aria-label="計算の種類"><label><input type="radio" name="mode" id="m1" value="1" checked>1つのデータ</label><label><input type="radio" name="mode" id="m2" value="2">2つのデータの関係</label></div>
+<div class="seg2" role="radiogroup" aria-label="計算の種類"><label><input type="radio" name="mode" id="m1" value="1" checked>1つのデータ</label><label><input type="radio" name="mode" id="m2" value="2">2つのデータの関係</label><label><input type="radio" name="mode" id="m3" value="3">度数分布表から<small>中1・平均、相対・累積度数</small></label><label><input type="radio" name="mode" id="m4" value="4">箱ひげ図でくらべる<small>中2・2〜3組をならべる</small></label></div>
 <p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
 
 <section id="p1">
@@ -125,19 +138,69 @@ textarea{min-height:150px}
 <p class="hint">相関があっても、「片方がもう片方の原因」とはかぎりません。</p>
 </section>
 
+<section id="p3" hidden>
+<div class="opts"><div class="two"><div><div class="lbl"><label for="fs">はじめの階級の下の数</label> <button type="button" class="i" data-tip="いちばん小さい階級の「以上」の数です。「140以上150未満」から始まる表なら 140 です。" aria-label="説明">i</button></div><input id="fs" type="number" inputmode="decimal" step="any" placeholder="例: 140" style="width:100%"></div>
+<div><div class="lbl"><label for="fw">階級の幅</label> <button type="button" class="i" data-tip="区間1つ分の大きさです。「140以上150未満」なら 10 です。どの階級も同じ幅のときに使えます。" aria-label="説明">i</button></div><input id="fw" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 10" style="width:100%"></div></div>
+<div><div class="lbl"><label for="fd">相対度数の小数点以下</label> <button type="button" class="i" data-tip="相対度数を小数第何位まで出すかです。教科書では、小数第二位までのことが多いです。" aria-label="説明">i</button></div><select id="fd"><option value="2">2けた</option><option value="3">3けた</option><option value="4">4けた</option></select></div></div>
+<div class="gp" style="--c:#2563eb"><div class="nm"><label for="fan" style="font-size:.85rem;color:var(--sub)">名前</label><input type="text" id="fan" maxlength="8" autocomplete="off" placeholder="A"> <button type="button" class="i" data-tip="図や表に出す、このグループの名前です（例: 1組、A市）。書かなければ「A」になります。" aria-label="説明">i</button></div>
+<div class="lbl"><label for="fad"><span class="x">度数</span></label> <button type="button" class="i" data-tip="階級ごとの人数や個数を、上（小さい階級）から順に入れます。改行・スペース・カンマで区切ります。0人の階級は 0 と入れてください。" aria-label="説明">i</button></div><textarea class="low" id="fad" placeholder="例&#10;3 7 12 8 5"></textarea></div>
+<div class="gp" style="--c:#ea580c"><div class="nm"><label for="fbn" style="font-size:.85rem;color:var(--sub)">名前</label><input type="text" id="fbn" maxlength="8" autocomplete="off" placeholder="B"> <button type="button" class="i" data-tip="図や表に出す、このグループの名前です（例: 1組、A市）。書かなければ「B」になります。" aria-label="説明">i</button></div>
+<div class="lbl"><label for="fbd"><span class="x">度数</span></label> <button type="button" class="i" data-tip="人数のちがう2つのグループをくらべたいときだけ、同じ階級で入れます。ないときは空けておけばOKです。" aria-label="説明">i</button></div><textarea class="low" id="fbd" placeholder="くらべるときだけ入れます"></textarea></div>
+<div class="tools"><button type="button" class="ghost" id="ex3">例を入れる</button></div>
+<p id="msg3" aria-live="polite" style="font-weight:700;color:#b45309;line-height:1.6"></p>
+<div class="stats">
+<div class="stat"><div class="n" id="f-n">—</div><div class="l">度数の合計 <button type="button" class="i" data-tip="全部の度数を足した数です。表の「合計」と同じか確かめてください。" aria-label="説明">i</button></div></div>
+<div class="stat"><div class="n" id="f-av">—</div><div class="l">平均値（およそ） <button type="button" class="i" data-tip="階級値×度数の合計÷度数の合計です。1つ1つの数がわからないので、階級の真ん中の数（階級値）で代わりに計算します。" aria-label="説明">i</button></div></div>
+<div class="stat"><div class="n" id="f-mo">—</div><div class="l">最頻値 <button type="button" class="i" data-tip="度数がいちばん多い階級の、階級値です。" aria-label="説明">i</button></div></div>
+<div class="stat"><div class="n" id="f-md">—</div><div class="l">中央値が入る階級 <button type="button" class="i" data-tip="小さい順にならべたとき、真ん中になる人が入っている階級です。累積度数を見て決めます。" aria-label="説明">i</button></div></div>
+<div class="stat"><div class="n" id="f-sd">—</div><div class="l">標準偏差（およそ） <button type="button" class="i" data-tip="階級値を使って出した、ばらつきの大きさです（÷n）。高校の数学Ⅰで習います。" aria-label="説明">i</button></div></div>
+</div>
+<h2 class="sub">度数分布表 <button type="button" class="i" data-tip="階級値は、その階級の真ん中の数です。相対度数＝度数÷合計、累積度数は上からその階級までの度数の合計、累積相対度数＝累積度数÷合計です。" aria-label="説明">i</button></h2>
+<div id="ftb"></div>
+<h2 class="sub">グラフ <button type="button" class="i" id="fgi" data-tip="棒がヒストグラム、線が度数折れ線（度数分布多角形）です。線は、それぞれの棒の上の辺の真ん中をむすび、両はしは度数0の階級があると考えて、横の線までのばします。" aria-label="説明">i</button></h2>
+<div class="fig" id="fg3"></div><div class="lg" id="lg3"></div>
+<h2 class="sub">平均値の求め方 <button type="button" class="i" data-tip="度数分布表から平均値を求めるときの式です。テストでは、階級値×度数の列を表に書き足すとまちがえにくいです。" aria-label="説明">i</button></h2>
+<ol class="stp" id="fst"></ol>
+</section>
+
+<section id="p4" hidden>
+<div class="opts"><div><div class="lbl"><label for="bk">入れるもの</label> <button type="button" class="i" data-tip="全員分の数字があるときは「データ全部」、問題に箱ひげ図や5つの数だけがあるときは「5つの数」をえらびます。" aria-label="説明">i</button></div><select id="bk" style="max-width:100%"><option value="d">データ全部</option><option value="f">5つの数（最小・Q1・中央・Q3・最大）</option></select></div>
+<div><div class="lbl"><label for="bt">この数以上はどれくらい？</label> <button type="button" class="i" data-tip="たとえば70と入れると、それぞれの組に70以上がどれくらいいるかを、箱ひげ図から読みとります。使わないときは空けておけばOKです。" aria-label="説明">i</button></div><input id="bt" type="number" inputmode="decimal" step="any" placeholder="例: 70" style="width:9em"></div></div>
+<div class="gp" style="--c:#2563eb"><div class="nm"><label for="ban" style="font-size:.85rem;color:var(--sub)">名前</label><input type="text" id="ban" maxlength="8" autocomplete="off" placeholder="A"> <button type="button" class="i" data-tip="図や表に出す、このグループの名前です（例: 1組、A市）。書かなければ「A」になります。" aria-label="説明">i</button></div>
+<div class="lbl"><label for="bad"><span class="">データ</span></label> <button type="button" class="i" data-tip="この組の数字を、改行・スペース・カンマで区切って入れます。順番はばらばらでOKです。「5つの数」のときは、最小値・第1四分位数・中央値・第3四分位数・最大値の順に入れます。" aria-label="説明">i</button></div><textarea class="low" id="bad" placeholder="例&#10;72 85 64 90 58"></textarea></div>
+<div class="gp" style="--c:#ea580c"><div class="nm"><label for="bbn" style="font-size:.85rem;color:var(--sub)">名前</label><input type="text" id="bbn" maxlength="8" autocomplete="off" placeholder="B"> <button type="button" class="i" data-tip="図や表に出す、このグループの名前です（例: 1組、A市）。書かなければ「B」になります。" aria-label="説明">i</button></div>
+<div class="lbl"><label for="bbd"><span class="">データ</span></label> <button type="button" class="i" data-tip="くらべるもう1つの組の数字です。" aria-label="説明">i</button></div><textarea class="low" id="bbd" placeholder="例&#10;60 78 81 55 69"></textarea></div>
+<div class="gp" style="--c:#059669"><div class="nm"><label for="bcn" style="font-size:.85rem;color:var(--sub)">名前</label><input type="text" id="bcn" maxlength="8" autocomplete="off" placeholder="C"> <button type="button" class="i" data-tip="図や表に出す、このグループの名前です（例: 1組、A市）。書かなければ「C」になります。" aria-label="説明">i</button></div>
+<div class="lbl"><label for="bcd"><span class="">データ</span></label> <button type="button" class="i" data-tip="3つ目の組があるときだけ入れます。" aria-label="説明">i</button></div><textarea class="low" id="bcd" placeholder="3つ目があるときだけ"></textarea></div>
+<div class="tools"><button type="button" class="ghost" id="ex4">例を入れる</button></div>
+<p id="msg4" aria-live="polite" style="font-weight:700;color:#b45309;line-height:1.6"></p>
+<h2 class="sub">箱ひげ図をならべてくらべる <button type="button" class="i" data-tip="箱の中に、真ん中の約半分のデータが入ります。箱の中の太い線が中央値、ひし形が平均値です。ひげの長さは人数ではなく、散らばりを表します。" aria-label="説明">i</button></h2>
+<div class="fig" id="fg4"></div>
+<h2 class="sub">くらべる表 <button type="button" class="i" data-tip="範囲は最大値−最小値、四分位範囲は第3四分位数−第1四分位数です。四分位範囲は、とびぬけた数の影響を受けにくい、ばらつきの大きさです。" aria-label="説明">i</button></h2>
+<div class="tw"><table id="btb"></table></div>
+<h2 class="sub">読みとれること <button type="button" class="i" data-tip="箱ひげ図から言えることを文にしました。レポートや記述問題のヒントに使ってください。" aria-label="説明">i</button></h2>
+<ul class="stp" id="brd"></ul>
+<div id="bhw"><h2 class="sub">四分位数の求め方 <button type="button" class="i" data-tip="中学・高校の教科書の方法です。中央値で前半と後半に分け、前半の中央値が第1四分位数、後半の中央値が第3四分位数です。数が奇数のときは、真ん中の数をどちらにも入れません。" aria-label="説明">i</button></h2>
+<ol class="stp" id="bst"></ol></div>
+</section>
+
 <div class="ad">広告スペース</div>
 <section class="guide">
 <h2>使い方</h2>
 <p>このツールは、数字を貼りつけるだけで統計の数字をまとめて計算します。Excelやスプレッドシートの列をコピーして、そのまま入れられます。出てくるのは平均・<mark class="t">中央値</mark>・<mark class="t">最頻値</mark>・<mark class="t">分散</mark>・<mark class="t">標準偏差</mark>・<mark class="t">四分位数</mark>・標準誤差・95%信頼区間と、<b>ヒストグラム・箱ひげ図・度数分布表</b>です。たとえばクラスの点数を入れると、平均だけではわからない「点数がどう散らばっているか」が見えてきます。</p>
 <p>分散と標準偏差には2つの種類があります。クラス全員の点数のように全員分がそろっているなら<mark class="t">母集団</mark>（<b>nで割る</b>）、アンケートのように一部を調べて全体を推測するなら<mark class="t">標本</mark>（<b>n−1で割る</b>）を使います。<mark class="k">レポートでは、どちらを使ったかを書いておくと安心です</mark>。ExcelではSTDEV.Pが母集団、STDEV.Sが標本です。四分位数も求め方がいくつかあるので、教科書の方法とExcelの方法を選べるようにしています。</p>
 <p>「2つのデータの関係」では、勉強時間と点数のような2列の数字から、<mark class="t">相関係数</mark>・<mark class="t">回帰直線</mark>・<mark class="t">p値</mark>・散布図を出します。相関係数は<b>−1〜1</b>で、0からはなれるほど直線の関係が強いことを表します。ただし、<mark class="k">相関が強くても「片方がもう片方の原因」とは言えません</mark>。たとえばアイスの売上と水の事故はどちらも夏にふえますが、アイスが事故の原因ではなく、暑さが両方に関係しています。</p>
+<h2>度数分布表から求める（中1）</h2>
+<p>「度数分布表から」では、階級と度数だけがわかっている表から、平均値などを出せます。1人1人の数はわからないので、階級の真ん中の数＝<mark class="t">階級値</mark>を使います。140以上150未満の階級値は<b>145</b>です。<mark class="k">平均値＝（階級値×度数）の合計÷度数の合計</mark>で、本当の平均とは少しずれることがあります。人数のちがう2つのグループは、度数のままではくらべられないので、<mark class="t">相対度数</mark>（度数÷合計）にしてからくらべます。上の階級から順に足していったものが<mark class="t">累積度数</mark>で、中央値がどの階級に入るかを見つけるときに使います。</p>
+<h2>箱ひげ図でくらべる（中2）</h2>
+<p>「箱ひげ図でくらべる」では、2つか3つの組の<mark class="t">箱ひげ図</mark>を同じ目もりでならべます。データを小さい順にならべて、約4分の1ずつに分けた区切りが<mark class="t">四分位数</mark>です。<mark class="k">箱やひげが長いのは「人数が多い」のではなく「散らばっている」という意味</mark>なので、気をつけましょう。どの区切りにも、だいたい同じ人数（約25%）が入っています。箱の長さ（<mark class="t">四分位範囲</mark>）をくらべると、真ん中の半分の人のばらつきがわかります。</p>
 <p>数字が少ないと結果はぶれやすく、とびぬけた数字（<mark class="t">外れ値</mark>）が1つあるだけで平均や相関係数が大きく変わります。図も見て、入力まちがいがないか確かめてください。偏差値や「次のテストで何点必要か」は「平均点・合計の計算」が便利です。</p>
 </section>
 <div id="related"></div>
 </main>
 <dialog id="howto" class="help">
   <h2>かんたん使い方</h2>
-  <ol><li>「1つのデータ」か「2つのデータの関係」を選びます。</li><li>数字を貼りつけます。Excelの列をそのままコピーしてもOKです。</li><li>平均や標準偏差、ヒストグラムなどが自動で出ます。棒や点を押すと数がわかります。</li></ol>
+  <ol><li>「1つのデータ」「2つのデータの関係」「度数分布表から」「箱ひげ図でくらべる」から選びます。</li><li>数字を貼りつけます。Excelの列をそのままコピーしてもOKです。</li><li>平均や標準偏差、ヒストグラムなどが自動で出ます。棒や点を押すと数がわかります。</li></ol>
   <div class="tips">💡 全員分のデータなら「母集団」、一部だけ調べたなら「標本」の数字を使います。</div>
   <button class="close">閉じる</button>
 </dialog>
@@ -220,14 +283,68 @@ function two(){pts=[];let bad=0;txt2='';$('xy').value.split(/\n/).forEach(l=>{if
   pts.forEach((p,i)=>s+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="4.5" fill="#2563eb" stroke="#fff" stroke-width="1.5"/>`);
   $('sc').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="散布図と回帰直線">${s}</svg>`;const sv=$('sc').firstChild;
   sv.onclick=e=>{const q=sv.getBoundingClientRect(),x=(e.clientX-q.left)*W/q.width,y=(e.clientY-q.top)*H/q.height;let bi=-1,bd=24;pts.forEach((p,i)=>{const d=Math.hypot(X(p[0])-x,Y(p[1])-y);if(d<bd){bd=d;bi=i}});$('s-pick').textContent=bi<0?'点を押すと、その数字が出ます。':`${bi+1}組目: x＝${raw(pts[bi][0])}、y＝${raw(pts[bi][1])}`};$('s-pick').textContent='点を押すと、その数字が出ます。'}
-function calc(){const m=$('m2').checked;$('p1').hidden=m;$('p2').hidden=!m;m?two():one()}
+// ---- 度数分布表から（A と、くらべる B）
+let txt3='',txt4='';const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),nameOf=(k,d)=>$(k+'n').value.trim()||d,R0=(x,d)=>(Math.round(x*10**d*(1+1e-12))/10**d).toFixed(d);
+function frq(){const s0=parseFloat($('fs').value)||0,w=parseFloat($('fw').value)||0,dg=+$('fd').value,m=[],G=[];txt3='';
+  [['fa','A','#2563eb'],['fb','B','#ea580c']].forEach(([k,d,c])=>{const{ok,ng}=parse($(k+'d').value);if(ng.length)m.push(`読めなかった文字があります: ${ng.slice(0,3).join('、')}`);if(!ok.length)return;if(ok.some(x=>x<0||!Number.isInteger(x))){m.push('度数は、0以上の整数で入れてください。');return}const n=ok.reduce((a,b)=>a+b,0);if(!n){m.push('度数が全部0なので計算できません。');return}G.push({nm:nameOf(k,d),f:ok,n,c})});
+  const clr=t=>{['n','av','mo','md','sd'].forEach(i=>$('f-'+i).textContent='—');$('ftb').innerHTML='<p class="hint">度数を入れると、ここに表が出ます。</p>';$('fg3').innerHTML='<p class="hint" style="margin:4px">度数を入れると、ここに図が出ます。</p>';$('lg3').innerHTML='';$('fst').innerHTML='<li>平均値 ＝（階級値 × 度数）の合計 ÷ 度数の合計</li>';$('msg3').textContent=t};
+  if(!G.length)return clr(m.join(' '));if(!(w>0))return clr('階級の幅を入れてください（140以上150未満なら10）。');
+  const K=Math.max(...G.map(g=>g.f.length));if(K>40)return clr('階級は40こまでにしてください。');if(G.length>1&&G[0].f.length!==G[1].f.length)m.push(`階級の数がちがいます（${G[0].nm}は${G[0].f.length}こ、${G[1].nm}は${G[1].f.length}こ）。たりない階級は0として計算しています。`);
+  const lo=i=>+(s0+w*i).toPrecision(12),cv=i=>+(s0+w*(i+.5)).toPrecision(12),cn=i=>`${raw(lo(i))}以上${raw(lo(i+1))}未満`;
+  G.forEach(g=>{while(g.f.length<K)g.f.push(0);let c=0;g.cu=g.f.map(x=>c+=x);g.sx=+g.f.reduce((a,x,i)=>a+x*cv(i),0).toPrecision(13);g.av=g.sx/g.n;g.sd=Math.sqrt(g.f.reduce((a,x,i)=>a+x*(cv(i)-g.av)**2,0)/g.n);const mx=Math.max(...g.f);g.mo=g.f.map((x,i)=>x===mx?i:-1).filter(i=>i>=0);
+    const at=j=>g.cu.findIndex(c=>c>=j),a=at(Math.floor((g.n+1)/2)),b=at(Math.floor(g.n/2)+1);g.md=a===b?[a]:[a,b]});
+  const put=(id,f)=>$('f-'+id).innerHTML=G.length>1?G.map(g=>`<span style="color:${g.c}">${esc(g.nm)}</span> ${f(g)}`).join('<br>'):f(G[0]);
+  put('n',g=>g.n);put('av',g=>fmt(g.av,2));put('mo',g=>g.mo.length>3?'なし（同じ度数が多い）':g.mo.map(i=>raw(cv(i))).join('、'));put('md',g=>g.md.map(cn).join(' と '));put('sd',g=>fmt(g.sd,2));
+  $('ftb').innerHTML=G.map(g=>`${G.length>1?`<p style="margin:8px 0 4px;font-weight:700;color:${g.c}">${esc(g.nm)}</p>`:''}<div class="tw"><table><thead><tr><th>階級</th><th>階級値</th><th>度数</th><th>相対<br>度数</th><th>累積<br>度数</th><th>累積相対<br>度数</th><th>階級値<br>×度数</th></tr></thead><tbody>${g.f.map((x,i)=>`<tr${g.md.includes(i)?' class="me"':''}><td>${raw(lo(i))}〜${raw(lo(i+1))}</td><td>${raw(cv(i))}</td><td>${x}</td><td>${R0(x/g.n,dg)}</td><td>${g.cu[i]}</td><td>${R0(g.cu[i]/g.n,dg)}</td><td>${raw(x*cv(i))}</td></tr>`).join('')}<tr><td><b>合計</b></td><td></td><td><b>${g.n}</b></td><td><b>${R0(1,dg)}</b></td><td></td><td></td><td><b>${raw(g.sx)}</b></td></tr></tbody></table></div>`).join('')+'<p class="hint">青い行は、中央値が入る階級です。「〜」は、左の数以上・右の数未満です。</p>';
+  if(G.some(g=>Math.abs(g.f.reduce((a,x)=>a+ +R0(x/g.n,dg),0)-1)>1e-9))$('ftb').innerHTML+=`<p class="hint">※相対度数は小数第${'一二三四'[dg-1]}位に四捨五入しているので、足すとちょうど1にならないことがあります。</p>`;
+  // 図: 1つなら度数のヒストグラムと折れ線、2つなら相対度数の折れ線をかさねる
+  const two=G.length>1,W=340,H=220,L=38,B=30,T=14,val=(g,i)=>i<0||i>=K?0:two?g.f[i]/g.n:g.f[i],mx=Math.max(...G.flatMap(g=>g.f.map((x,i)=>val(g,i)))),s=two?nice(mx/4):Math.max(1,Math.ceil(nice(mx/4))),tp=Math.ceil(mx/s-1e-9)*s,bw=(W-L-12)/(K+2),X=i=>L+bw*(i+1),Y=v=>H-B-(H-B-T)*v/tp;let z='';
+  for(let v=0;v<=tp+s/2;v+=s)z+=`<path d="M${L} ${Y(v)}H${W-12}" stroke="${v?'#e5e7eb':'#9ca3af'}"/><text x="${L-5}" y="${Y(v)+4}" text-anchor="end">${raw(+v.toPrecision(6))}</text>`;
+  if(!two)G[0].f.forEach((x,i)=>{z+=`<rect x="${X(i)}" y="${Y(x)}" width="${bw}" height="${H-B-Y(x)}" fill="#bfdbfe" stroke="#fff" stroke-width="1.5"/>${x&&K<=14?`<text class="v" x="${X(i)+bw/2}" y="${Y(x)-7}" text-anchor="middle">${x}</text>`:''}`});
+  G.forEach((g,j)=>{const p=[];for(let i=-1;i<=K;i++)p.push(`${X(i)+bw/2} ${Y(val(g,i))}`);z+=`<path d="M${p.join('L')}" fill="none" stroke="${g.c}" stroke-width="2.2" stroke-linejoin="round"${j?' stroke-dasharray="6 3"':''}/>`+p.map(q=>{const[a,b]=q.split(' ');return`<circle cx="${a}" cy="${b}" r="3" fill="${g.c}"/>`}).join('')});
+  const ev=Math.ceil((K+1)/(Math.max(...[...Array(K+1)].map((_,i)=>raw(lo(i)).length))>4?5:8));for(let i=0;i<=K;i+=ev)z+=`<path d="M${X(i)} ${H-B}v4" stroke="#9ca3af"/><text x="${X(i)}" y="${H-12}" text-anchor="middle">${raw(lo(i))}</text>`;
+  $('fg3').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${two?'相対度数の折れ線':'ヒストグラムと度数折れ線'}">${z}</svg>`;
+  $('lg3').innerHTML=two?G.map(g=>`<span><i style="background:${g.c}"></i>${esc(g.nm)}（相対度数）</span>`).join(''):'<span>たての目もりは度数です。</span>';
+  $('fst').innerHTML=G.map(g=>{const t=g.f.map((x,i)=>x?`${raw(cv(i))}×${x}`:'').filter(Boolean),h=two?`<b style="color:${g.c}">${esc(g.nm)}</b>　`:'';return`<li>${h}階級値×度数をぜんぶ足す：${t.slice(0,12).join(' ＋ ')}${t.length>12?' ＋ …':''} ＝ <b>${raw(g.sx)}</b></li><li>${h}度数の合計でわる：${raw(g.sx)} ÷ ${g.n} ＝ <b>${Number.isInteger(+(g.av*100).toFixed(8))?'':'約'}${fmt(g.av,2)}</b></li><li>${h}中央値：合計${g.n}なので、小さいほうから${g.n%2?`${(g.n+1)/2}番目`:`${g.n/2}番目と${g.n/2+1}番目`}。累積度数を見ると、${g.md.map(cn).join('と')}の階級に入ります。</li>`}).join('');
+  if(two){const[a,b]=G,i=[...Array(K).keys()].reduce((q,j)=>Math.abs(val(a,j)-val(b,j))>Math.abs(val(a,q)-val(b,q))?j:q,0),d=val(a,i)-val(b,i);$('fst').innerHTML+=`<li>くらべる：平均値は ${Math.abs(a.av-b.av)<1e-9?'同じです':`<b>${esc((a.av>b.av?a:b).nm)}</b> のほうが ${fmt(Math.abs(a.av-b.av),2)} 大きいです`}。${Math.abs(d)<1e-9?'相対度数は、どの階級も同じです。':`割合がいちばんちがうのは ${cn(i)} の階級で、相対度数は ${esc(a.nm)}が${R0(val(a,i),dg)}、${esc(b.nm)}が${R0(val(b,i),dg)}です。`}</li>`}
+  $('msg3').textContent=m.join(' ');txt3=G.map(g=>`${two?`【${g.nm}】`:''}度数の合計：${g.n}\n平均値（階級値から）：${fmt(g.av,2)}\n最頻値：${g.mo.length>3?'なし':g.mo.map(i=>raw(cv(i))).join('、')}\n中央値が入る階級：${g.md.map(cn).join('と')}`).join('\n')}
+// ---- 箱ひげ図でくらべる
+function cmp(){const five=$('bk').value==='f',m=[],G=[];txt4='';
+  [['ba','A','#2563eb'],['bb','B','#ea580c'],['bc','C','#059669']].forEach(([k,d,c])=>{const{ok,ng}=parse($(k+'d').value),nm=nameOf(k,d);if(ng.length)m.push(`${nm}: 読めなかった文字があります（${ng.slice(0,3).join('、')}）。`);if(!ok.length)return;
+    if(five){if(ok.length!==5){m.push(`${nm}: 数を5つ入れてください（いま${ok.length}こ）。`);return}if(ok.some((x,i)=>i&&x<ok[i-1])){m.push(`${nm}: 小さい順（最小値・第1四分位数・中央値・第3四分位数・最大値）に入れてください。`);return}G.push({nm,c,v:ok})}
+    else{const a=ok.slice().sort((x,y)=>x-y),[q1,q3]=quart(a,'s');G.push({nm,c,a,v:[a[0],q1,med(a),q3,a[a.length-1]],av:a.reduce((x,y)=>x+y,0)/a.length});if(a.length<4)m.push(`${nm}: 数が少ないので、箱ひげ図はあまり意味がありません。`)}});
+  $('msg4').textContent=m.join(' ');$('bhw').hidden=five;
+  if(!G.length){$('fg4').innerHTML='<p class="hint" style="margin:4px">数字を入れると、ここに図が出ます。</p>';$('btb').innerHTML='<tr><td style="text-align:left;color:var(--sub)">数字を入れると表が出ます。</td></tr>';$('brd').innerHTML='<li>2つの組を入れると、くらべた文が出ます。</li>';$('bst').innerHTML='<li>小さい順にならべて、中央値で前半と後半に分けます。</li>';return}
+  const t=$('bt').value===''?null:+$('bt').value,W=340,R=16,L=16,TT=8,rh=66,H=TT+rh*G.length+26;let mn=Math.min(...G.map(g=>g.v[0])),mx=Math.max(...G.map(g=>g.v[4]));if(t!==null&&t>=mn-(mx-mn)&&t<=mx+(mx-mn)){mn=Math.min(mn,t);mx=Math.max(mx,t)}if(mn===mx){mn-=1;mx+=1}const s=nice((mx-mn)/6),l0=Math.floor(mn/s+1e-9)*s,h0=Math.ceil(mx/s-1e-9)*s,X=v=>L+(W-L-R)*(v-l0)/(h0-l0),n5=(s=>Number.isInteger(s)&&s%5===0?5:4)(s);let z='';
+  for(let i=0;l0+i*s/n5<=h0+s/99;i++){const v=l0+i*s/n5,b=i%n5===0;z+=`<path d="M${X(v)} ${TT}V${H-22}" stroke="${b?'#cbd5e1':'#f1f5f9'}"/>${b?`<text x="${X(v)}" y="${H-7}" text-anchor="middle">${raw(+v.toPrecision(10))}</text>`:''}`}
+  G.forEach((g,i)=>{const y=TT+rh*i+38,[a,b,c,d,e]=g.v.map(X);z+=`<text x="${L}" y="${y-24}" style="font-size:12px;font-weight:700;fill:${g.c};paint-order:stroke;stroke:#fff;stroke-width:4px">${esc(g.nm)}</text><g stroke="${g.c}" stroke-width="2" fill="none"><path d="M${a} ${y}H${b}M${d} ${y}H${e}M${a} ${y-9}v18M${e} ${y-9}v18"/><rect x="${b}" y="${y-15}" width="${Math.max(1,d-b)}" height="30" fill="${g.c}22"/><path d="M${c} ${y-15}v30" stroke-width="4"/></g>${g.a?`<path d="M${X(g.av)} ${y-6}l6 6-6 6-6-6z" fill="#fff" stroke="#1f2328" stroke-width="1.5"/>`:''}`});
+  if(t!==null&&t>=l0&&t<=h0)z+=`<path d="M${X(t)} ${TT}V${H-22}" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="5 3"/>`;
+  $('fg4').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="箱ひげ図をならべた図。くわしい数は下の表にあります">${z}</svg>`;
+  const D=(a,b)=>+(a-b).toPrecision(12),row=(l,f)=>`<tr><td>${l}</td>${G.map(g=>`<td>${f(g)}</td>`).join('')}</tr>`;
+  $('btb').innerHTML=`<thead><tr><th></th>${G.map(g=>`<th style="color:${g.c}">${esc(g.nm)}</th>`).join('')}</tr></thead><tbody>${five?'':row('データの数',g=>g.a.length)}${['最小値','第1四分位数','中央値','第3四分位数','最大値'].map((x,i)=>row(x,g=>raw(g.v[i]))).join('')}${row('範囲',g=>raw(D(g.v[4],g.v[0])))}${row('<b>四分位範囲</b>',g=>`<b>${raw(D(g.v[3],g.v[1]))}</b>`)}${five?'':row('平均値',g=>fmt(g.av,2))}</tbody>`;
+  const N=g=>`<b style="color:${g.c}">${esc(g.nm)}</b>`,L4=[],best=(f,big,same)=>{const v=G.map(f),M=Math.max(...v),w=G.filter((g,i)=>Math.abs(v[i]-M)<1e-9);return w.length===G.length?same:big(w.map(N).join('と'),raw(M))},il=g=>D(g.v[3],g.v[1]),rg=g=>D(g.v[4],g.v[0]),mo=G.length>2?'いちばん':'';
+  if(G.length>1){L4.push(best(g=>g.v[2],(n,v)=>`中央値が${mo}大きいのは ${n}（${v}）です。真ん中の人の数でくらべると、${n}のほうが大きいといえます。`,'中央値は、どの組も同じです。'));
+    L4.push(best(il,(n,v)=>`四分位範囲（箱の長さ）が${mo}大きいのは ${n}（${v}）です。真ん中の約半分のデータは、${n}のほうが散らばっています。`,'四分位範囲は、どの組も同じです。'));
+    L4.push(best(rg,(n,v)=>`範囲（最大値−最小値）が${mo}大きいのは ${n}（${v}）です。`,'範囲は、どの組も同じです。'));
+    const a=G.reduce((p,g)=>il(g)>il(p)?g:p),b=G.reduce((p,g)=>rg(g)>rg(p)?g:p);if(a!==b&&il(a)>il(b)&&rg(b)>rg(a))L4.push(`範囲が大きいのは ${N(b)}、四分位範囲が大きいのは ${N(a)} で、順番がちがいます。${N(b)}には、はなれた数があるのかもしれません。`)}
+  else L4.push(`${N(G[0])}の真ん中の約半分のデータは、${raw(G[0].v[1])}から${raw(G[0].v[3])}の間に入っています。もう1つの組を入れると、くらべられます。`);
+  if(t!==null)G.forEach(g=>{const[a,b,c,d,e]=g.v,x=t<=a?'全部':t<=b?'<b>約75%以上</b>':t<=c?'<b>約半分（50%）以上</b>':t<=d?'<b>約25%以上</b>':t<=e?'約25%より少なく、1つ以上':'0',k=g.a?g.a.filter(v=>v>=t).length:0;L4.push(`${N(g)}で ${raw(t)} 以上は、箱ひげ図からは ${x} といえます。${g.a?`じっさいに数えると <b>${k}こ</b>（${fmt(k/g.a.length*100,1)}%）です。`:''}`)});
+  $('brd').innerHTML=L4.map(x=>`<li>${x}</li>`).join('');
+  if(!five)$('bst').innerHTML=G.map(g=>{const a=g.a,n=a.length,h=Math.floor(n/2),j=q=>q.map(raw).join('、'),cut='<span class="cut"> ｜ </span>';if(n<2)return`<li>${N(g)}：数字が1つだけなので、分けられません。</li>`;const hv=(q,l)=>`${l}の${q.length}この中央値 ＝ ${q.length%2?raw(med(q)):`(${raw(q[q.length/2-1])}＋${raw(q[q.length/2])})÷2 ＝ ${raw(med(q))}`}`;
+    return`<li>${N(g)}（${n}こ）：${n>40?'小さい順にならべます。':`${j(a.slice(0,h))}${cut}${n%2?`<b>${raw(a[h])}</b>${cut}`:''}${j(a.slice(n-h))}`}<br>中央値 ＝ ${n%2?`真ん中の数 ${raw(a[h])}`:`真ん中の2つの平均 (${raw(a[h-1])}＋${raw(a[h])})÷2 ＝ ${raw(med(a))}`}<br>第1四分位数：${hv(a.slice(0,h),'前半')}<br>第3四分位数：${hv(a.slice(n-h),'後半')}</li>`}).join('');
+  txt4=G.map(g=>`【${g.nm}】最小 ${raw(g.v[0])}／Q1 ${raw(g.v[1])}／中央 ${raw(g.v[2])}／Q3 ${raw(g.v[3])}／最大 ${raw(g.v[4])}／四分位範囲 ${raw(il(g))}`).join('\n')}
+// 例を入れる（入力があるときは、2回押したときだけ）
+const exs=(b,ids,o)=>$(b).addEventListener('click',()=>{const B=$(b);if(ids.some(i=>$(i).value.trim())&&!B.dataset.ok){B.dataset.ok=1;B.textContent='今の入力が消えます。もう一度押すと入れます';setTimeout(()=>{delete B.dataset.ok;B.textContent='例を入れる'},3000);return}delete B.dataset.ok;B.textContent='例を入れる';Object.entries(o).forEach(([k,v])=>{$(k).value=v;['input','change'].forEach(t=>$(k).dispatchEvent(new Event(t,{bubbles:true})))})});
+exs('ex3',['fad','fbd'],{fs:140,fw:5,fan:'1組',fad:'2 5 9 11 8 5',fbn:'学年全体',fbd:'9 24 38 45 29 15'});
+exs('ex4',['bad','bbd','bcd'],{bk:'d',ban:'1組',bad:'42 55 58 61 64 66 68 70 71 73 75 78 82 90',bbn:'2組',bbd:'35 48 50 56 60 67 72 76 79 80 84 88 91 95',bcn:'',bcd:'',bt:'70'});
+function calc(){const m=[1,2,3,4].find(i=>$('m'+i).checked)||1;[1,2,3,4].forEach(i=>$('p'+i).hidden=i!==m);[one,two,frq,cmp][m-1]()}
 $('hist').addEventListener('click',e=>{const r=e.target.closest('.hit');if(!r)return;const b=bins[r.dataset.i],n=bins.reduce((s,x)=>s+x.c,0);$('h-pick').textContent=`${raw(b.lo)}以上${raw(b.hi)}未満: ${b.c}個（${fmt(b.c/n*100,1)}%）`});
-const M=document.querySelector('main');['input','change'].forEach(t=>M.addEventListener(t,e=>{if(e.target.closest('#p1,#p2,.seg2')&&(t==='input'||e.target.tagName==='SELECT'||e.target.type==='radio'))calc()}));
+const M=document.querySelector('main');['input','change'].forEach(t=>M.addEventListener(t,e=>{if(e.target.closest('#p1,#p2,#p3,#p4,.seg2')&&(t==='input'||e.target.tagName==='SELECT'||e.target.type==='radio'))calc()}));
 const ex=(b,id,v)=>$(b).addEventListener('click',()=>{const el=$(id),B=$(b);if(el.value.trim()&&!B.dataset.ok){B.dataset.ok=1;B.textContent='今の入力が消えます。もう一度押すと入れます';setTimeout(()=>{delete B.dataset.ok;B.textContent='例を入れる'},3000);return}delete B.dataset.ok;B.textContent='例を入れる';el.value=v;el.dispatchEvent(new Event('input',{bubbles:true}))});
 ex('ex1','d','72\n85\n64\n90\n58\n77\n69\n81\n73\n66\n95\n72\n48\n79\n70\n83\n61\n75\n88\n72');ex('ex2','xy','1 48\n2 55\n2 52\n3 60\n4 58\n4 66\n5 71\n6 69\n7 80\n8 84\n9 82\n10 91');
 $('cp').addEventListener('click',async()=>{const say=t=>{$('cp-m').textContent=t;setTimeout(()=>$('cp-m').textContent='',2500)};if(!bins.length)return say('先に数字を入れてください');const n=bins.reduce((s,x)=>s+x.c,0);let c=0;
   const t='以上\t未満\t度数\t相対度数\t累積相対度数\n'+bins.map(b=>{c+=b.c;return[b.lo,b.hi,b.c,+(b.c/n).toFixed(4),+(c/n).toFixed(4)].join('\t')}).join('\n');try{await navigator.clipboard.writeText(t);say('コピーしました')}catch(e){say('コピーできませんでした')}});
-window.btShare=()=>$('m2').checked?txt2:txt1;
+window.btShare=()=>$('m4').checked?txt4:$('m3').checked?txt3:$('m2').checked?txt2:txt1;
 calc();window.addEventListener('load',calc);
 </script>
 <script src="../common.js"></script>
