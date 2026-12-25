@@ -1,7 +1,7 @@
 // べんりツール箱 共通スクリプト（ⓘ説明・使い方ダイアログ・関連ツール・お気に入り・入力の保存）
 (function(){
   // ツール一覧（新しいツールを作ったらここに1行足す）
-  // [ファイル, 名前, 説明, カテゴリ(money=お金 univ=大学 sansu=算数（小学校） math=数学（中学・高校） date=日付・時間 moji=文字 health=健康 other=その他、空白で複数), 検索用のよみがな・言いかえ]
+  // [ファイル, 名前, 説明, カテゴリ(money=お金 univ=大学 sansu=算数（小学校） math=数学（中学・高校） hoken=もしものお金（保険・年金。money と一緒に書く） date=日付・時間 moji=文字 health=健康 other=その他、空白で複数), 検索用のよみがな・言いかえ]
   const TOOLS=[
     ['moji-count.html','文字数カウント','レポート・ES・SNSの文字数をすぐ確認','moji univ','もじすう もじかうんと れぽーと es 原稿用紙 げんこうようし 字数'],
     ['gpa.html','GPA・単位計算','成績と単位数からGPAと残り単位を計算','univ','じーぴーえー 単位 たんい 成績 せいせき 大学'],
@@ -30,9 +30,10 @@
     ['suimin.html','睡眠サイクル計算','寝る時刻から、起きやすい時間帯・起きづらい時間帯。何時に寝ればいいかの逆算も可能。','date health','起きやすい 起きづらい 寝られない 眠れない お酒を飲んだ日 すいみん 睡眠 ねる 寝る 起きる おきる 90分 さいくる 何時に寝る 目覚まし アラーム 仮眠 昼寝'],
     ['benkyo-keikaku.html','試験日までの勉強計画','残り日数から1日何ページ・何問？毎日の予定表も！','univ date','べんきょうけいかく 勉強計画 勉強 スケジュール 試験 しけん テスト 資格 ノルマ 逆算 ぎゃくさん 問題集 ページ'],
     ['tedori.html','手取り計算','月給・年収から税金と社会保険料を引いた手取りはいくら？','money','てどり 手取り 額面 がくめん 月給 年収 給料 給与 税金 ぜいきん 社会保険料 所得税 住民税 新社会人 初任給'],
-    ['shitsugyo.html','失業保険の計算','いくら・何日・いつからもらえる？質問に1つずつ答えるだけ。会社都合かどうかの見分けや、再就職手当のめやすも！','money','しつぎょうほけん 失業保険 失業手当 失業給付 基本手当 雇用保険 こようほけん ハローワーク 退職 離職票 自己都合 会社都合 給付制限 再就職手当 所定給付日数 高年齢求職者給付金'],
-    ['kougaku.html','高額療養費の計算','病院代が高い月に、いくら戻る？上限はいくら？2026年8月からの新しい金額で。家族の分の合計や、70歳以上の通院にも対応！','money','こうがくりょうようひ 高額療養費 高額医療費 限度額 自己負担限度額 限度額適用認定証 世帯合算 多数回該当 年間上限 入院 手術 病院代 医療費 健康保険 国保 マイナ保険証'],
-    ['shobyo.html','傷病手当金・労災の計算','病気やけがで仕事を休むと、いくら・いつからもらえる？有給を使う日も考えて計算。バイトの労災にも対応！','money','しょうびょうてあてきん 傷病手当金 労災 ろうさい 休業補償 休業給付 休職 きゅうしょく 病気 けが 入院 欠勤 健康保険 標準報酬月額 給付基礎日額 うつ病 通勤災害'],
+    ['shitsugyo.html','失業保険の計算','いくら・何日・いつからもらえる？質問に1つずつ答えるだけ。会社都合かどうかの見分けや、再就職手当のめやすも！','money hoken','しつぎょうほけん 失業保険 失業手当 失業給付 基本手当 雇用保険 こようほけん ハローワーク 退職 離職票 自己都合 会社都合 給付制限 再就職手当 所定給付日数 高年齢求職者給付金'],
+    ['kougaku.html','高額療養費の計算','病院代が高い月に、いくら戻る？上限はいくら？2026年8月からの新しい金額で。家族の分の合計や、70歳以上の通院にも対応！','money hoken','こうがくりょうようひ 高額療養費 高額医療費 限度額 自己負担限度額 限度額適用認定証 世帯合算 多数回該当 年間上限 入院 手術 病院代 医療費 健康保険 国保 マイナ保険証'],
+    ['shobyo.html','傷病手当金・労災の計算','病気やけがで仕事を休むと、いくら・いつからもらえる？有給を使う日も考えて計算。バイトの労災にも対応！','money hoken','しょうびょうてあてきん 傷病手当金 労災 ろうさい 休業補償 休業給付 休職 きゅうしょく 病気 けが 入院 欠勤 健康保険 標準報酬月額 給付基礎日額 うつ病 通勤災害'],
+    ['shussan.html','出産・育休のお金の計算','産休と育休で、いつ・いくらもらえる？予定日と月給から、出産手当金・一時金・育休の給付をまとめて計算。パパの育休も！','money hoken','しゅっさん 出産手当金 出産育児一時金 育児休業給付金 いくじきゅうぎょう 産休 さんきゅう 育休 いくきゅう 産後パパ育休 出生後休業支援給付金 妊娠 赤ちゃん 予定日 給付金'],
     ['denki.html','電気代計算','家電のW数と使う時間から1日・1か月・1年の電気代、早見表も！','money','でんきだい 電気代 電気料金 でんき 家電 エアコン ドライヤー こたつ 電子レンジ ワット w kwh 節約 せつやく 一人暮らし'],
     ['jisa.html','時差計算・世界時計','日本時間⇔海外の時間、サマータイム対応、会議の時間合わせ表も！','date','じさ 時差 世界時計 せかいどけい 海外 かいがい 日本時間 現地時間 げんちじかん サマータイム 夏時間 留学 りゅうがく 海外旅行 ニューヨーク ロンドン 会議'],
     ['seikei.html','文字の整形','改行・空白の削除、文字の置きかえ、PDFからコピーした文のつなぎ直し','moji univ','もじのせいけい 整形 せいけい 改行 かいぎょう 削除 空白 くうはく スペース 置換 ちかん 置き換え おきかえ pdf コピー つなぐ 句読点 レポート es'],
@@ -226,6 +227,7 @@
   'shitsugyo.html':['#10b981',`<path d="M6 25a18 17 0 0 1 36 0c-3-3-8-3-11 0-3-3-11-3-14 0-3-3-8-3-11 0z" fill="#fff"/><path d="M24 8V6" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M24 24v13a3.6 3.6 0 0 1-7.2 0" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="35" cy="36" r="7.5" fill="#fde68a" stroke="#fff" stroke-width="2"/><text x="35" y="40" font-size="10.5" font-weight="800" fill="#b45309" text-anchor="middle" font-family="Arial">¥</text>`],
   'kougaku.html':['#10b981',`<path d="M8 40V16l12-7 12 7v24z" fill="#fff"/><path d="M20 16v10M15 21h10" stroke="#ef4444" stroke-width="3.4" stroke-linecap="round"/><path d="M16 40v-8h8v8z" fill="#10b981"/><circle cx="35" cy="33" r="9" fill="#fde68a" stroke="#fff" stroke-width="2"/><path d="M39 31a4.6 4.6 0 1 0 .4 3.6M39.6 28v3.4h-3.4" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`],
   'shobyo.html':['#10b981',`<rect x="6" y="22" width="36" height="13" rx="3" fill="#fff"/><path d="M6 14v26M42 28v12" stroke="#fff" stroke-width="3" stroke-linecap="round"/><rect x="9" y="17" width="11" height="7" rx="3" fill="#a7f3d0"/><circle cx="33" cy="15" r="8.5" fill="#fde68a" stroke="#fff" stroke-width="2"/><text x="33" y="19.2" font-size="11.5" font-weight="800" fill="#b45309" text-anchor="middle" font-family="Arial">¥</text>`],
+  'shussan.html':['#10b981',`<path d="M10 24h26a13 13 0 0 1-26 0z" fill="#fff"/><path d="M10 24a13 13 0 0 1 13-13v13z" fill="#a7f3d0"/><path d="M36 24l5-7" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="17" cy="40" r="3.4" fill="#fff"/><circle cx="29" cy="40" r="3.4" fill="#fff"/><circle cx="34" cy="12" r="7.5" fill="#fde68a" stroke="#fff" stroke-width="2"/><text x="34" y="16" font-size="10.5" font-weight="800" fill="#b45309" text-anchor="middle" font-family="Arial">¥</text>`],
   'denki.html':['#10b981',`<path d="M27 5L13 27h10l-3 16 15-23H25z" fill="#fff" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/><circle cx="36" cy="36" r="8" fill="#fde68a"/><text x="36" y="40" font-size="10" font-weight="700" text-anchor="middle" fill="#047857" font-family="sans-serif">¥</text>`],
   'jisa.html':['#f97316',`<circle cx="22" cy="24" r="15" fill="#fff"/><path d="M7 24h30M22 9c-5 4-7 9-7 15s2 11 7 15M22 9c5 4 7 9 7 15s-2 11-7 15" fill="none" stroke="#fdba74" stroke-width="2"/><circle cx="35" cy="35" r="9" fill="#fff" stroke="#f97316" stroke-width="2"/><path d="M35 30v5l3 2" fill="none" stroke="#f97316" stroke-width="2.2" stroke-linecap="round"/>`],
   'seikei.html':['#8b5cf6',`<rect x="7" y="8" width="24" height="30" rx="3" fill="#fff"/><path d="M12 15h14M12 21h9M12 27h12" stroke="#c4b5fd" stroke-width="2.4" stroke-linecap="round"/><path d="M33 12l4 4-14 14-5 1 1-5z" fill="#fde68a" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M30 34h11M30 39h8" ${S}/>`],
@@ -351,10 +353,13 @@
   // 算数・数学のツールは数が多いので、「ツール箱 › 算数・数学 › 各ツール」の順に開く。ツール箱の一覧には入口カードを1枚だけ出し、押すと index.html#math に切りかわる（オーナーの希望 2026-12-25）。
   // ふだんの生活でも使うもの（KEEP）は、ツール箱の一覧にも残す。ツール箱の検索では全部のツールが出る
   const KEEP=['heikin.html','tani-henkan.html','percent.html','jikan-keisan.html','hajiki.html','hi.html','toukei.html'];
-  const isMath=t=>/\b(sansu|math)\b/.test(t[3]||''),folded=t=>isMath(t)&&!KEEP.includes(t[0]),mathN=TOOLS.filter(isMath).length;
+  const isMath=t=>/\b(sansu|math)\b/.test(t[3]||''),isHoken=t=>/\bhoken\b/.test(t[3]||''),folded=t=>isMath(t)&&!KEEP.includes(t[0])||isHoken(t),mathN=TOOLS.filter(isMath).length;
   // 算数・数学の分野。新しいツールはここにも足す（ないものは「そのほか」に自動で入る）
   const FIELD=[['数と計算','junjo hissan soroban drill bunsu yakusu gaisu heihoukon yuukou shinsuu'],['割合・速さ・単位','percent hajiki tanniryo hi tani-henkan jikan-keisan'],['式と方程式','tenkai houteishiki futoushiki koujishiki nikou gyouretsu'],['図形','menseki tenkaizu kakudo souji enshukaku sankakukei sanheihou sankakuhi vector zukei-houteishiki fukuso kyokusen'],['関数とグラフ','hirei ichijikansu nijikansu sankakukansu shisuu kansu-graph'],['微分・積分・数列','kyokugen bibun bibun3 sekibun sekibun3 suuretsu'],['集合・確率・データ','shuugou junretsu kakuritsu bunpu suitei toukei heikin graph-sansu']].map(x=>[x[0],x[1].split(' ')]);
   window.btTools.field=FIELD;
+  // 保険・年金のツールも同じ形で「ツール箱 › もしものお金 › 各ツール」（index.html#hoken）にまとめる（オーナーの希望 2026-12-26）。新しいツールは TOOLS のカテゴリを 'money hoken' にして、ここにも足す
+  const HFIELD=[['仕事を休む・やめる','shitsugyo shobyo'],['病院・出産','kougaku shussan']].map(x=>[x[0],x[1].split(' ')]);
+  const hokenHub=pre=>`<a class="card has-ic hub hoken" href="${pre}#hoken"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#10b981"/><path d="M8 25a16 16 0 0 1 32 0z" fill="#fff"/><path d="M18.5 25c0-8 2.5-13 5.5-16 3 3 5.5 8 5.5 16z" fill="#a7f3d0"/><path d="M24 25v11a3.6 3.6 0 0 1-7.2 0" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/><circle cx="35" cy="35.5" r="6.5" fill="#fde68a" stroke="#fff" stroke-width="2"/><text x="35" y="39.2" font-size="10" font-weight="800" fill="#b45309" text-anchor="middle" font-family="Arial">¥</text></svg><div class="ct"><b>もしものお金（保険・年金） <small>${TOOLS.filter(isHoken).length}ツール</small></b><span>仕事をやめた、入院した、赤ちゃんが生まれる。そんなときにもらえるお金を、質問に答えるだけで計算！</span></div></a>`;
   const hub=pre=>`<a class="card has-ic hub" href="${pre}#math"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#3b82f6"/><path d="M24 8v32M8 24h32" stroke="#fff" stroke-opacity=".55" stroke-width="2.4" stroke-linecap="round"/><path d="M12 16h8M16 12v8M29 16h8M12.8 28.8l6.4 6.4M19.2 28.8l-6.4 6.4M29 32h8" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><circle cx="33" cy="27.4" r="2.1" fill="#fde68a"/><circle cx="33" cy="36.6" r="2.1" fill="#fde68a"/></svg><div class="ct"><b>算数・数学 <small>${mathN}ツール</small></b><span>小1〜高校の計算ツールはここから！分野や学年でえらべて、途中の式や図もつきます</span></div></a>`;
   const card=(t,pre)=>`<a class="card has-ic" href="${pre}${t[0]}">${icon(t[0])}<div class="ct"><b>${t[1]}</b><span>${t[2]}</span></div></a>`;
   if(isTool){
@@ -372,10 +377,10 @@
       row.appendChild(wrap);wrap.appendChild(fb);if(hb)wrap.appendChild(hb);
     }
   }
-  // 算数・数学のツールの上に「ツール箱 › 算数・数学 › ツール名」を出す
+  // 算数・数学と「もしものお金」のツールの上に「ツール箱 › 算数・数学 › ツール名」を出す
   const mine=TOOLS.find(t=>t[0]===me),h1el=document.querySelector('main .h1row')||document.querySelector('main h1');
-  if(h1el&&(mine&&isMath(mine)||me==='sansu-sugaku.html')){const nv=document.createElement('nav');nv.className='bread';nv.setAttribute('aria-label','いまの場所');
-    nv.innerHTML=`<a href="../index.html">🧰 ツール箱</a><a href="../index.html#math">算数・数学</a><span>${mine?mine[1]:'学年からさがす'}</span>`;h1el.before(nv)}
+  if(h1el&&(mine&&(isMath(mine)||isHoken(mine))||me==='sansu-sugaku.html')){const nv=document.createElement('nav');nv.className='bread';nv.setAttribute('aria-label','いまの場所');
+    nv.innerHTML=`<a href="../index.html">🧰 ツール箱</a>${mine&&isHoken(mine)?'<a href="../index.html#hoken">もしものお金</a>':'<a href="../index.html#math">算数・数学</a>'}<span>${mine?mine[1]:'学年からさがす'}</span>`;h1el.before(nv)}
   const home=document.getElementById('home-favs');
   if(home){
     const pick=k=>ls.get(k).filter(known).map(f=>TOOLS.find(t=>t[0]===f));
@@ -590,8 +595,9 @@
         'benkyo-keikaku.html':[['勉強計画 勉強の計画 スケジュール 計画 計画表 ノルマ 1日何ページ 1日何問 何ページ 何問 逆算 問題集 参考書 テキスト 資格 資格試験 検定 宅建 簿記 toeic 受験 定期テスト 期末 中間 過去問 間に合う 終わらせ',3,'試験日までの日数から、1日に何ページ・何問やればいいかと毎日の予定表を作れます']],
         'tedori.html':[['手取り てどり 額面 がくめん 手取り額 実際にもらえる 振り込まれる 天引き 社会保険料 健康保険料 厚生年金 所得税 住民税 税金いくら 初任給 新社会人 月給 年収',3,'額面の月給・年収から、税金と社会保険料を引いた手取りがわかります']],
         'shitsugyo.html':[['失業保険 しつぎょうほけん 失業手当 失業給付 失業 しつぎょう 基本手当 雇用保険 こようほけん ハローワーク はろーわーく 離職票 会社都合 自己都合 給付制限 再就職手当 仕事をやめた 会社をやめた 会社を辞めた 仕事を辞めた クビ 解雇 契約終了 雇止め',3,'失業保険がいくら・何日・いつからもらえるかが、質問に答えるだけでわかります']],
-        'kougaku.html':[['高額療養費 こうがくりょうようひ 高額医療費 限度額適用認定証 限度額認定 自己負担限度額 世帯合算 多数回該当 入院費 入院費用 手術費用 手術代 病院代が高い 病院代 医療費の上限 医療費が高い',3,'病院代が高かった月に、いくら戻るか・上限はいくらかがわかります']],
+        'kougaku.html':[['入院した 入院し 手術 高額療養費 こうがくりょうようひ 高額医療費 限度額適用認定証 限度額認定 自己負担限度額 世帯合算 多数回該当 入院費 入院費用 手術費用 手術代 病院代が高い 病院代 医療費の上限 医療費が高い',3,'病院代が高かった月に、いくら戻るか・上限はいくらかがわかります']],
         'shobyo.html':[['傷病手当金 しょうびょうてあてきん 傷病手当 労災 ろうさい 休業補償 休業給付 休業手当 休職 きゅうしょく 病気で休む 病気で休んだ けがで休む けがで休んだ 仕事を休む 会社を休む 仕事中にけが 通勤中にけが バイト中にけが',3,'病気やけがで仕事を休んだとき、いくら・いつからもらえるかがわかります']],
+        'shussan.html':[['出産手当金 しゅっさんてあてきん 出産育児一時金 出産一時金 出産費用 育児休業給付 育休手当 育児休業 育休 いくきゅう 産休 さんきゅう パパ育休 産後パパ育休 妊娠 にんしん 赤ちゃんが生まれ 子どもが生まれ',3,'産休・育休で、いつ・いくらもらえるかがわかります']],
         'denki.html':[['電気代 でんきだい 電気料金 電気 でんき 光熱費 家電 エアコン クーラー 暖房 冷房 ドライヤー こたつ 電子レンジ ストーブ ホットカーペット 電気毛布 冷蔵庫 ワット w kwh 節電 つけっぱなし',3,'家電のW数と使う時間から、1日・1か月・1年の電気代がわかります']],
         'jisa.html':[['時差 じさ 世界時計 海外 日本時間 現地時間 現地 サマータイム 夏時間 留学 海外旅行 フライト 到着 ニューヨーク ロンドン パリ ハワイ ロサンゼルス シドニー ソウル 国際電話 海外の会議 オンライン会議 配信 時間帯',3,'日本時間と海外の時間を、サマータイムもふくめて変換できます']],
         'seikei.html':[['改行 かいぎょう 改行を消 改行削除 空白 スペース 空白を消 置換 置き換え 置きかえ 一括 pdf pdfからコピー コピペ 貼り付け 整形 整える 句読点 、。 ，． 表記ゆれ 1行に',3,'改行や空白をまとめて消したり、PDFからコピーした文をつなぎ直したり、文字を置きかえたりできます']],
@@ -835,27 +841,33 @@
       const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
       let cat='';
       // ツール箱の一覧の先頭に「算数・数学」の入口カード。URL が #math のときは、その中（算数・数学のツールだけ）を見せる
-      all.insertAdjacentHTML('afterbegin',hub(''));const hb=all.firstElementChild;
-      const bc=document.createElement('nav');bc.className='bread';bc.setAttribute('aria-label','いまの場所');bc.innerHTML='<a href="#box">🧰 ツール箱</a><span>算数・数学</span>';document.querySelector('main h1').before(bc);
-      const mcards=cards.filter(x=>isMath([,,,x.cs.join(' ')])),fkey=x=>{const i=FIELD.findIndex(g=>g[1].includes(x.f.slice(0,-5)));return i<0?'etc':'f'+i};
+      // 「もしものお金」（#hoken）も同じしくみ。いま見せている入口は place（''・'math'・'hoken'）
+      all.insertAdjacentHTML('afterbegin',hub('')+hokenHub(''));const hb=all.children[0],hh=all.children[1];
+      const bc=document.createElement('nav');bc.className='bread';bc.setAttribute('aria-label','いまの場所');bc.innerHTML='<a href="#box">🧰 ツール箱</a><span></span>';document.querySelector('main h1').before(bc);
+      const mcards=cards.filter(x=>isMath([,,,x.cs.join(' ')])),hcards=cards.filter(x=>isHoken([,,,x.cs.join(' ')])),hkey=x=>'h'+HFIELD.findIndex(g=>g[1].includes(x.f.slice(0,-5))),fkey=x=>{const i=FIELD.findIndex(g=>g[1].includes(x.f.slice(0,-5)));return i<0?'etc':'f'+i};
       const MCATS=[['','すべて','🧮'],['sansu','算数（小学校）','🔢'],['math','数学（中学・高校）','📐'],...FIELD.map((g,i)=>['f'+i,g[0],['➕','⚖️','✖️','📦','📈','∫','🎲'][i]||'📘']),['etc','そのほか','📘']];
-      const FL=FIELD.flatMap(g=>g[1]),ford=x=>{const i=FL.indexOf(x.f.slice(0,-5));return i<0?999:i};
-      const inCat=(x,c)=>!c||x.cs.includes(c)||math&&fkey(x)===c;
+      const HCATS=[['','すべて','☂️'],...HFIELD.map((g,i)=>['h'+i,g[0],['💼','🏥','📄'][i]||'📄'])];
+      const FL=[...FIELD,...HFIELD].flatMap(g=>g[1]),ford=x=>{const i=FL.indexOf(x.f.slice(0,-5));return i<0?999:i};
+      const inCat=(x,c)=>!c||x.cs.includes(c)||place==='math'&&fkey(x)===c||place==='hoken'&&hkey(x)===c;
       const boxChips=fd.querySelector('.chips').innerHTML,boxEx=[...fd.querySelectorAll('button.ex')].map(b=>b.textContent),H1=document.querySelector('main h1'),LD=document.querySelector('main p.lead'),h0=H1.textContent,l0=LD.textContent,lbl=fd.querySelector('label[for=find-q]'),ph0=fd.querySelector('#find-q').placeholder;
       const MEX=['2x+3=7','1/2+1/3','x^2+5x+6を因数分解','x^3-3x+1を微分','円すい 半径3 母線9 の展開図','5人から3人選ぶ','12と18の最大公約数'];
-      let math=false;
-      const setMode=()=>{math=location.hash==='#math';cat='';document.body.classList.toggle('m-math',math);
-        bc.hidden=!math;
-        H1.textContent=math?'算数・数学のツール':h0;LD.textContent=math?'小学校の算数から高校の数学まで、計算ツールをここに集めました。「x^3-3x+1を微分」のように問題を入れると、合うツールがその式を入れた状態で開きます。途中の式や図つき！':l0;
-        lbl.textContent=math?'🔍 問題や単元の名前で、ツールをさがす':'🔍 やりたいことで、ツールをさがす';fd.querySelector('#find-q').placeholder=math?'例: 2x+3=7、面積、確率':ph0;
-        fd.querySelectorAll('button.ex').forEach((b,i)=>{b.textContent=(math?MEX:boxEx)[i]});
-        fd.querySelector('.chips').innerHTML=math?MCATS.map(c=>[c,mcards.filter(x=>inCat(x,c[0])).length]).filter(c=>c[1]).map(([c,n])=>`<button type="button" data-c="${c[0]}">${c[2]} ${c[1]} <small>${n}</small></button>`).join(''):boxChips};
+      // それぞれの入口の中で見せる見出し・案内・検索の例・分野
+      const PLACE={
+        math:{name:'算数・数学',h:'算数・数学のツール',lead:'小学校の算数から高校の数学まで、計算ツールをここに集めました。「x^3-3x+1を微分」のように問題を入れると、合うツールがその式を入れた状態で開きます。途中の式や図つき！',lbl:'🔍 問題や単元の名前で、ツールをさがす',ph:'例: 2x+3=7、面積、確率',ex:MEX,cats:MCATS,cards:mcards},
+        hoken:{name:'もしものお金',h:'もしものお金（保険・年金）',lead:'仕事をやめた、病気で休む、入院した、赤ちゃんが生まれる。そんなときに保険からもらえるお金を計算するツールを、ここに集めました。質問に1つずつ答えるだけ！',lbl:'🔍 こまっていることで、ツールをさがす',ph:'例: 会社をやめた、入院、育休',ex:['会社をやめた','入院した','仕事中にけがをした','育休','病気で仕事を休む'],cats:HCATS,cards:hcards}};
+      let place='';
+      const setMode=()=>{const k=location.hash.slice(1);place=k==='math'||k==='hoken'?k:'';cat='';const P=PLACE[place];
+        bc.hidden=!P;if(P)bc.lastElementChild.textContent=P.name;
+        H1.textContent=P?P.h:h0;LD.textContent=P?P.lead:l0;
+        lbl.textContent=P?P.lbl:'🔍 やりたいことで、ツールをさがす';fd.querySelector('#find-q').placeholder=P?P.ph:ph0;
+        fd.querySelectorAll('button.ex').forEach((b,i)=>{b.textContent=(P?P.ex:boxEx)[i]});
+        fd.querySelector('.chips').innerHTML=P?P.cats.map(c=>[c,P.cards.filter(x=>inCat(x,c[0])).length]).filter(c=>c[1]).map(([c,n])=>`<button type="button" data-c="${c[0]}">${c[2]} ${c[1]} <small>${n}</small></button>`).join(''):boxChips};
       addEventListener('hashchange',()=>{q.value='';setMode();run();scrollTo(0,0)});
       const run=()=>{
         const text=norm(q.value),words=text.split(' ').filter(Boolean),on=!!(cat||words.length);
         let list=cards.map(x=>{const r=words.length?score(x,text,words):{s:1,r:''};return {x,s:r.s,r:r.r}});
-        list.forEach(o=>{o.ok=inCat(o.x,cat)&&o.s>=1&&(!math||mcards.includes(o.x))&&(math||words.length>0||!folded([o.x.f,,,o.x.cs.join(' ')]))});
-        if(words.length)list.sort((a,b)=>b.s-a.s||a.x.i-b.x.i);else list.sort((a,b)=>math&&ford(a.x)-ford(b.x)||a.x.i-b.x.i); // 算数・数学は分野の順
+        list.forEach(o=>{o.ok=inCat(o.x,cat)&&o.s>=1&&(!place||PLACE[place].cards.includes(o.x))&&(place||words.length>0||!folded([o.x.f,,,o.x.cs.join(' ')]))});
+        if(words.length)list.sort((a,b)=>b.s-a.s||a.x.i-b.x.i);else list.sort((a,b)=>place&&ford(a.x)-ford(b.x)||a.x.i-b.x.i); // 入口の中は分野の順
         let n=0;
         list.forEach(o=>{const x=o.x,base='tools/'+x.f;all.appendChild(x.a);x.a.hidden=!o.ok;x.a.classList.remove('best');
           let href=base,why='';
@@ -869,10 +881,10 @@
           x.a.setAttribute('href',href);x.why.textContent=why;x.why.hidden=!why});
         if(words.length&&n){const top=list.find(o=>o.ok);if(top&&(list.filter(o=>o.ok)[1]||{s:0}).s<top.s)top.x.a.classList.add('best')}
         fd.querySelectorAll('.chips button').forEach(b=>{const s=b.dataset.c===cat;b.classList.toggle('on',s);b.setAttribute('aria-pressed',s)});
-        gk.hidden=!(math||/算数|数学|単元|小学|中学|高校|[小中高][1-6]|数[1-3iabc]/.test(text));
+        gk.hidden=place==='hoken'||!(place==='math'||/算数|数学|単元|小学|中学|高校|[小中高][1-6]|数[1-3iabc]/.test(text));
         if(!gk.hidden){const m=text.match(/小[1-6]|中[1-3]/);gk.href='tools/sansu-sugaku.html'+(m?'#'+m[0]:'#gakunen');gk.innerHTML='<b>📚 学年と単元からさがす</b><span>小1〜高校まで、習う順にならべた一覧 →</span>'}
-        hb.hidden=math||!!words.length||!(cat===''||cat==='univ');
-        home.hidden=on||math; // しぼりこみ中は、お気に入り・最近使ったを隠して結果を見やすく
+        hb.hidden=!!place||!!words.length||!(cat===''||cat==='univ');hh.hidden=!!place||!!words.length||!(cat===''||cat==='money');
+        home.hidden=on||!!place; // しぼりこみ中は、お気に入り・最近使ったを隠して結果を見やすく
         st.innerHTML=on?(words.length?`「${esc(q.value.trim().slice(0,30))}」に合いそうなツール <b>${n}</b> 件（合う順）`:`<b>${n}</b> 件のツール`)+(n?' <button type="button" class="find-reset">すべて表示</button>':''):`全 <b>${n}</b> ツール`;
         nores.hidden=n>0;
       };
@@ -896,7 +908,7 @@
   // 行を足すタイプのツールは自分で保存しているので、そのキーを消すだけにする
   const OWN={'fukushu.html':'benri-fukushu-v1','tsuhan.html':'benri-tsuhan-v1','caffeine.html':'benri-caffeine-v1','mokuhyo-ten.html':'benri-mokuhyo-v1','shukatsu.html':'benri-shukatsu-v1','jikanwari.html':'benri-jikanwari-v1','jisshitsu-jikyu.html':'benri-jjikyu-v1','schedule.html':'benri-schedule-v1','sotsugyo-tani.html':'benri-sotsugyo-v1','benkyo-keikaku.html':'benri-benkyo-v1','denki.html':'benri-denki-v1','gpa.html':'benri-gpa-v1','warikan.html':'benri-warikan','shohizei.html':'benri-shohizei','shusseki.html':'benri-shusseki-v1','kyuryobi.html':'benri-kyuryobi-v1','tanka.html':'benri-tanka-v1','counter.html':'benri-counter-v1','osake.html':'benri-osake-v1','subsc.html':'benri-subsc-v1'};
   // ほかの入力は共通の仕組みで覚えつつ、ツールが自分で別に保存している分（消すときだけ一緒に消す）
-  const EXTRA={'shobyo.html':'benri-shobyo-step','kougaku.html':'benri-kougaku-step','shitsugyo.html':'benri-shitsugyo-step','touki.html':'benri-touki-step','drill.html':'benri-drill-v1','iro.html':'benri-iro-kept','mizu.html':'benri-mizu-log','enbun.html':'benri-enbun-list','rirekisho.html':'benri-rireki-jobs','nissu.html':'benri-nissu-dl','jisa.html':'benri-jisa-cities','kinmu-jikan.html':'benri-kinmu-shift','qr.html':'benri-qr-tab','jikan-keisan.html':'benri-jikan-rows','gaika.html':'benri-gaika-v1','kinenbi.html':'benri-kinenbi-v1','furima.html':'benri-furima-ship','kuji.html':'benri-kuji-v1'};
+  const EXTRA={'shussan.html':'benri-shussan-step','shobyo.html':'benri-shobyo-step','kougaku.html':'benri-kougaku-step','shitsugyo.html':'benri-shitsugyo-step','touki.html':'benri-touki-step','drill.html':'benri-drill-v1','iro.html':'benri-iro-kept','mizu.html':'benri-mizu-log','enbun.html':'benri-enbun-list','rirekisho.html':'benri-rireki-jobs','nissu.html':'benri-nissu-dl','jisa.html':'benri-jisa-cities','kinmu-jikan.html':'benri-kinmu-shift','qr.html':'benri-qr-tab','jikan-keisan.html':'benri-jikan-rows','gaika.html':'benri-gaika-v1','kinenbi.html':'benri-kinenbi-v1','furima.html':'benri-furima-ship','kuji.html':'benri-kuji-v1'};
   const main=document.querySelector('main'),head=main&&main.querySelector('.h1row');
   if(isTool&&head&&me!=='ai.html'&&me!=='kanji.html'&&me!=='anki.html'&&me!=='sankou.html'&&me!=='prompt.html'&&me!=='mochimono.html'){ // ツール箱AIは入力を保存しない。幹事ツールは自分で保存する（「入力を消す」で全イベントが消えないように）
     const KEY='bt-in:'+me,OFF='bt-memo-off';
@@ -1018,7 +1030,7 @@
   // 関連ツール: <div id="related"></div>
   const rel=document.getElementById('related');
   if(rel){
-    rel.innerHTML='<h2>ほかの便利ツール</h2><div class="grid">'+hub('../index.html')+TOOLS.filter(t=>t[0]!==me&&!folded(t))
+    rel.innerHTML='<h2>ほかの便利ツール</h2><div class="grid">'+(mine&&isHoken(mine)?hokenHub('../index.html')+hub('../index.html'):hub('../index.html')+hokenHub('../index.html'))+TOOLS.filter(t=>t[0]!==me&&!folded(t))
       .map(t=>card(t,'')).join('')+'</div>';
   }
 })();
