@@ -36,7 +36,7 @@
 | S8 ✅ | 九九・計算ドリル | tools/drill.html | 小1〜4 |
 | S9 ✅ | グラフ作り | tools/graph-sansu.html | 小3〜5 |
 | S10 ✅ | 展開図・見取図 | tools/tenkaizu.html | 小4・5・中1 |
-| S11 | そろばん | tools/soroban.html | 小3・4 |
+| S11 ✅ | そろばん | tools/soroban.html | 小3・4 |
 
 ### 数学（中学校）9こ
 | 番号 | ツール | ファイル | 範囲 |

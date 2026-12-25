@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>そろばん｜玉の読み方・たし算とひき算の玉の動かし方・練習問題（小3・小4） | べんりツール箱</title>
+<meta name="description" content="画面でさわれる無料のそろばん。数を入れると玉の形に、玉をさわると数になります。たし算・ひき算は、五だまやくり上がりの動かし方を1つずつ表示。小数、億の位、読み取りの練習問題も！小学3年生・4年生の宿題に。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lv{display:block;font-size:.82rem;margin:0 0 4px;padding-top:6px}
+.lv b{display:inline-block;background:#dbeafe;color:#1d4ed8;border-radius:6px;padding:1px 8px;margin-right:4px;font-size:.78rem}
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.opts>div{min-width:0}
+.seg2{display:flex;gap:6px;margin:0 0 12px}
+.seg2 label{flex:1;position:relative;display:flex;flex-direction:column;justify-content:center;text-align:center;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 3px;font-size:.88rem;font-weight:700;color:var(--sub);cursor:pointer;line-height:1.4}
+.seg2 small{font-weight:400;font-size:.68rem}
+.seg2 input{position:absolute;left:0;opacity:0;width:1px;height:1px}
+.seg2 label:has(input:checked){background:var(--accent);border-color:var(--accent);color:#fff}
+.seg2 label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts input[type=text]{width:100%;font-size:1.15rem;letter-spacing:.03em}
+.opts select{width:100%}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.85rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.75rem;font-weight:800;color:#1d4ed8;line-height:1.5;overflow-x:auto}
+.res .sub{margin:4px 0 0;font-size:.92rem;line-height:1.7}
+.stats{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+.stat .n{font-size:1.15rem;overflow-wrap:anywhere}
+.stat .n small{display:block;font-size:.8rem;font-weight:600;color:var(--sub)}
+#msg{font-weight:700;line-height:1.6;margin:4px 0 10px;color:#b45309}
+#msg:empty{display:none}
+.quick button:not(.i){padding:6px 12px;font-size:.85rem;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700;min-height:36px}
+.quick{align-items:center;margin:0 0 10px}
+.kana{font-size:1rem;font-weight:600}
+.bd{background:#fffdf8;border:1px solid var(--line);border-radius:14px;padding:8px 6px;margin:0 0 10px}
+.bd svg{display:block;width:100%;max-width:560px;margin:0 auto;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.bd text{font-weight:700;fill:#475569;text-anchor:middle}.bd text.n{fill:#1d4ed8}.bd text.z{fill:#cbd5e1}
+.bd .bead{transition:transform .28s ease-out}
+.bd .bead path{fill:#ead2ad;stroke:#a87b45;stroke-width:1.4}.bd .bead.on path{fill:#a65f23;stroke:#6b3a10}.bd .bead.mv path{fill:#f97316;stroke:#9a3412;stroke-width:2.4}
+.bd.go .bead{cursor:pointer}
+.bd [role=slider]:focus{outline:none}.bd [role=slider]:focus-visible .hit{fill:#dbeafe}
+@media(prefers-reduced-motion:reduce){.bd .bead{transition:none}}
+.key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.8rem;color:var(--sub);margin:6px 4px 0}.key i{display:inline-block;width:18px;height:10px;border-radius:5px;margin-right:5px;vertical-align:middle}
+.calc{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:8px;align-items:center}
+.say{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:10px 12px;margin:0 0 10px;min-height:7.4em;line-height:1.7}
+.say b.no{background:#f59e0b;color:#fff;border-radius:999px;font-size:.78rem;padding:1px 9px;margin-right:6px}.say p{margin:4px 0 0}.say .act{font-weight:800;font-size:1.06rem}.say .why{font-size:.92rem;color:#57534e}
+.nav{display:grid;grid-template-columns:auto 1fr 1.6fr auto;gap:6px}.nav button{min-height:48px;font-weight:700;padding:6px 8px;white-space:nowrap}.nav button:disabled{opacity:.35}
+#rg{width:100%;margin:8px 0 0}
+.lst{list-style:none;margin:0;padding:0;display:grid;gap:6px}.lst li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:.93rem;line-height:1.6}.lst li b{color:#1d4ed8}
+.lst.tap li{cursor:pointer}.lst li.me{background:#fef9c3;border-color:#fde68a}
+.qz{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:0 0 10px}.qz .q{font-weight:800;font-size:1.15rem;margin:0 0 8px;line-height:1.5}.qz .q b{font-size:1.6rem;color:#1d4ed8}
+.qa{display:flex;gap:8px;margin:0 0 8px}.qa input{flex:1;min-width:0;font-size:1.3rem;font-weight:700}
+.qb{display:grid;grid-template-columns:1fr 1fr;gap:8px}.qb button{min-height:48px;font-weight:700}
+#qm{margin:8px 0 0;font-weight:700;line-height:1.6}#qm:empty{display:none}#qm.ok{color:#047857}#qm.ng{color:#b45309}
+.ten{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:0 0 1em}.ten div{text-align:center;font-weight:800;color:#1d4ed8;background:#fffdf8;border:1px solid var(--line);border-radius:10px;padding:6px 2px}.ten svg{display:block;width:100%;max-width:56px;margin:0 auto}
+.ten path{fill:#ead2ad;stroke:#a87b45;stroke-width:1.4}.ten .on path{fill:#a65f23;stroke:#6b3a10}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>そろばん</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead"><span class="lv"><b>小3・小4</b>で習います</span>玉をさわって動かせるそろばんです。数の読み方と、たし算・ひき算の玉の動かし方を1つずつ見られます。</p>
+
+<div class="lbl">すること <button type="button" class="i" data-tip="「数を見る」は、数を玉の形にしたり、玉をさわって数を読んだりします。「たし算・ひき算」は、玉の動かし方を1つずつ見ます。「練習」は、読み取りの問題が出ます。" aria-label="説明">i</button></div>
+<div class="seg2 " role="radiogroup" aria-label="えらぶ"><label><input type="radio" name="mode" id="m1" value="1" checked>数を見る<small>玉をさわれる</small></label><label><input type="radio" name="mode" id="m2" value="2">たし算・ひき算<small>動かし方</small></label><label><input type="radio" name="mode" id="m3" value="3">練習<small>問題が出る</small></label></div>
+<p class="note" id="nt" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
+
+<div class="opts" id="b1"><div><div class="lbl"><label for="n">数</label> <button type="button" class="i" data-tip="そろばんに入れる数です。3億5000万 のような書き方や、小数もOKです。下の玉をさわると、ここの数も変わります。" aria-label="説明">i</button></div><input type="text" id="n" inputmode="decimal" autocomplete="off" placeholder="例: 2738"></div></div>
+<div class="opts" id="b2" hidden>
+<div><div class="lbl"><label for="a">はじめの数</label> <button type="button" class="i" data-tip="さいしょにそろばんに入れる数です。小数や、35億 のような大きな数もOKです。" aria-label="説明">i</button></div><input type="text" id="a" inputmode="decimal" autocomplete="off"></div>
+<div><div class="lbl"><label for="b">2つ目の数</label> <button type="button" class="i" data-tip="たす数、またはひく数です。左でたし算かひき算かをえらびます。" aria-label="説明">i</button></div><div class="calc"><select id="o1" aria-label="たすかひくか"><option value="+">たす</option><option value="-">ひく</option></select><input type="text" id="b" inputmode="decimal" autocomplete="off"></div></div>
+<div><div class="lbl"><label for="c">3つ目の数（あれば）</label> <button type="button" class="i" data-tip="3つの数の計算をするときに入れます。なければ空欄でかまいません。" aria-label="説明">i</button></div><div class="calc"><select id="o2" aria-label="たすかひくか"><option value="+">たす</option><option value="-">ひく</option></select><input type="text" id="c" inputmode="decimal" autocomplete="off"></div></div>
+</div>
+<div class="opts" id="b3" hidden>
+<div><div class="lbl">問題のしゅるい <button type="button" class="i" data-tip="「玉を読む」は、玉の形を見て数を答えます。「玉をおく」は、言われた数になるように自分で玉を動かします。" aria-label="説明">i</button></div><div class="seg2 " role="radiogroup" aria-label="えらぶ"><label><input type="radio" name="qk" id="q1" value="1" checked>玉を読む</label><label><input type="radio" name="qk" id="q2" value="2">玉をおく</label></div></div>
+<div><div class="lbl"><label for="ql">むずかしさ</label> <button type="button" class="i" data-tip="問題に出る数の大きさです。1けたから始めて、なれたら大きくしてください。" aria-label="説明">i</button></div><select id="ql"><option value="1">1けた（0〜9）</option><option value="2" selected>2けた</option><option value="3">3けた</option><option value="4">4けた</option><option value="5">5けた</option><option value="d">小数（0.1〜99.9）</option></select></div>
+</div>
+<div class="quick" id="exs"></div>
+<p id="msg" aria-live="polite"></p>
+
+<div class="res" id="rs1"><div class="lb"><span id="rl">数</span> <button type="button" class="i" data-tip="いまの答えです。「数を見る」では玉が表している数と読み方、「たし算・ひき算」では計算の答えが出ます。" aria-label="説明">i</button></div><div class="big" id="r">0</div><p class="sub" id="rs"></p></div>
+<div class="qz" id="qz" hidden><p class="q" id="qq"></p><div class="qa" id="qi"><input type="text" id="qa" inputmode="decimal" autocomplete="off" data-nosave aria-label="答え" placeholder="答え"></div><div class="qb"><button type="button" id="qc">答え合わせ</button><button type="button" class="ghost" id="qn">つぎの問題 ▶</button></div><p id="qm" aria-live="polite"></p></div>
+
+<div class="say" id="say" hidden aria-live="polite"></div>
+<div class="bd" id="bd"></div>
+<div id="nv" hidden><div class="nav"><button type="button" class="ghost" id="n0">さいしょ<br>から</button><button type="button" class="ghost" id="n1">◀ 前へ</button><button type="button" id="n2">次へ ▶</button><button type="button" class="ghost" id="n3">さいご<br>まで</button></div><input type="range" id="rg" min="0" value="0" data-nosave aria-label="手順を動かす"></div>
+<div class="key" id="key"></div>
+<div class="quick" id="tl" style="margin-top:10px"><button type="button" id="z0">ごはさん（0にする）</button><button type="button" class="i" data-tip="玉を全部もどして、0にします。そろばんでは「ご破算（ごはさん）」といいます。" aria-label="説明">i</button></div>
+<div class="opts" style="margin-top:12px"><div><div class="lbl"><label for="w">そろばんの大きさ</label> <button type="button" class="i" data-tip="「おまかせ」は、小さい数なら7けたの大きな玉、大きい数なら13けたになります。13けたでは、十億の位から 1/1000 の位まで使えます。" aria-label="説明">i</button></div><select id="w"><option value="0">おまかせ</option><option value="7">7けた（玉が大きい）</option><option value="13">13けた（億や1/1000の位まで）</option></select></div>
+<div id="bh"><label><input type="checkbox" id="hd"> 玉の下の数字をかくす <button type="button" class="i" data-tip="自分で読む練習をするときに、下に出る数字と答えをかくします。" aria-label="説明">i</button></label></div></div>
+<h2 class="sub" id="lh"></h2>
+<ol class="lst" id="ls"></ol>
+
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>使い方</h2>
+<p><b>数を見る</b>では、数を入れると玉の形になります。反対に、玉を指でさわると動いて、数と読み方が変わります。<b>たし算・ひき算</b>では、<b>次へ</b>をおすたびに玉が1回動き、なぜそう動かすのかも出ます。なれてきたら<b>練習</b>で問題にチャレンジしてみましょう。</p>
+<h2>そろばんの玉の読み方</h2>
+<p>まん中の横の板を<mark class="t">はり</mark>といいます。はりの上の玉は<mark class="t">五だま</mark>で1つが5、下の玉は<mark class="t">一だま</mark>で1つが1です。<mark class="k">はりにくっついている玉だけを数えます。</mark>五だまがはりについていて、一だまも2つついていたら、5と2で7です。</p>
+<div class="ten" id="ten"></div>
+<h2>一の位は「定位点」できめる</h2>
+<p>はりの上にある小さな点が<mark class="t">定位点（ていいてん）</mark>です。どれか1つを一の位ときめて、左へ十の位、百の位、右へ 1/10 の位とつづきます。3けたごとに点があるので、大きな数の位も見つけやすくなります。</p>
+<h2>たし算・ひき算のこつ</h2>
+<p>筆算とちがって、そろばんは<mark class="k">大きい位から順に計算します。</mark>玉がたりないときは、おきかえて考えます。4に3をたすなら、一だまはもう3つ入りません。そこで「3は、5をたして2をとるのと同じ」と考えて、五だまを入れて一だまを2つとります。</p>
+<p>10をこえるときも同じです。8に7をたすなら「7は、10をたして3をとるのと同じ」なので、3をとって、左の位に1をたします。ひき算でひけないときは反対に、<b>左の位から1をとって</b>、10から引いたのこりをたします。</p>
+<h2>指の使い方</h2>
+<p>一だまを上げるときは<b>親指</b>、一だまを下げるときと五だまを動かすときは<b>人さし指</b>を使うのが基本です。まちがえやすいのは、くり上がりで左の位に1をたすのをわすれること。ゆっくりでよいので、玉を1回動かすたびに数を声に出して読むと、まちがいがへります。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>「数を見る」「たし算・ひき算」「練習」から、することをえらびます。</li><li>数を入れるか、玉をさわって動かします。</li><li>計算では「次へ」をおして、玉の動かし方を1つずつ見ます。</li></ol>
+  <div class="tips">💡 オレンジの玉は、いま動いた玉です。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+const $=id=>document.getElementById(id);
+const bad=m=>{throw{m}};
+//--CORE--
+// 数は 1/1000 の位までを整数で持つ（12.5 → 12500）。位は e（一の位=0、十の位=1、1/10の位=-1）
+const K=1000,LIM=1e13,UN={'万':1e4,'億':1e8};
+function read(s,nm){
+  let t=String(s).normalize('NFKC').replace(/[,、\s]/g,'');if(!t)return 0;
+  if(/^[-−–ー]/.test(t))bad(`「${nm}」は、0以上の数にしてください。`);
+  if(!/^[\d.万億]+$/.test(t))bad(`「${nm}」は、2738 や 3億5000万 のように入れてください。`);
+  let r=0,last=1e9;
+  for(const m of t.matchAll(/([\d.]*)([万億]?)/g)){if(!m[0])continue;const u=m[2]?UN[m[2]]:1;
+    if(!/^(\d+\.?\d*|\.\d+)$/.test(m[1])||u>=last)bad(`「${nm}」の書き方をたしかめてください。`);last=u;
+    const[a,b='']=m[1].split('.');if(a.replace(/^0+/,'').length>10)bad(`「${nm}」は、99億までの数にしてください。`);
+    const f=b.replace(/0+$/,'');if(f.length>8)bad(`「${nm}」は、小数第三位までにしてください。`);
+    const z=Number(a||0)*u*K+(f?Number(f)*u*K/10**f.length:0);if(Math.abs(z-Math.round(z))>1e-6)bad(`「${nm}」は、小数第三位までにしてください。`);r+=Math.round(z)}
+  if(r>=LIM)bad(`「${nm}」は、99億までの数にしてください。`);return r}
+const at=(x,e)=>Math.floor(x/10**(e+3))%10;
+const raw=x=>{const f=String(x%K).padStart(3,'0').replace(/0+$/,'');return Math.floor(x/K)+(f?'.'+f:'')};
+const show=x=>{const[a,b]=raw(x).split('.');return a.replace(/\B(?=(\d{3})+(?!\d))/g,',')+(b?'.'+b:'')};
+const PL=e=>e<0?['1/10','1/100','1/1000'][-e-1]+'の位':['一','十','百','千','一万','十万','百万','千万','一億','十億'][e]+'の位';
+const KA=['','いち','に','さん','よん','ご','ろく','なな','はち','きゅう'];
+function g4(g){let k='';const d=[g/1000|0,g/100%10|0,g/10%10|0,g%10];
+  if(d[0])k+=({1:'せん',3:'さんぜん',8:'はっせん'})[d[0]]||KA[d[0]]+'せん';if(d[1])k+=({1:'ひゃく',3:'さんびゃく',6:'ろっぴゃく',8:'はっぴゃく'})[d[1]]||KA[d[1]]+'ひゃく';
+  if(d[2])k+=(d[2]>1?KA[d[2]]:'')+'じゅう';return k+KA[d[3]]}
+function yomi(x){let n=Math.floor(x/K),r=[];for(const[u,y]of[[1e8,'おく'],[1e4,'まん'],[1,'']]){const g=Math.floor(n/u);n%=u;if(g)r.push((u>1&&Math.floor(g/1000)===1?'いっせん'+g4(g%1000):g4(g))+y)}
+  const b=raw(x).split('.')[1];if(!r.length)r=[b?'れい':'れい（ゼロ）'];if(b)r.push('てん',[...b].map(c=>KA[c]||'れい').join(' '));return r.join(' ')}
+const tama=v=>v===0?'玉なし':[v>4?'五だま1つ':'',v%5?`一だま${v%5}つ`:''].filter(Boolean).join('と、');
+// ---- 玉の動かし方。x に d×10^e をたす・ひく。1回の動きごとに {x:動かしたあとの数, e, act, why}
+function moves(x0,terms){
+  let x=x0;const M=[];let t='';
+  const put=(e,d,act,why)=>{x+=d*10**(e+3);M.push({x,e,act:`${PL(e)}：${act}`,why,t})};
+  const inn=(e,d,pre)=>{const v=at(x,e),c=v%5; // 同じ位の中でたす（v+d≦9）
+    if(d<5&&c+d>4)put(e,d,`五だまを入れて、一だまを${5-d}つとります。`,`${pre}一だまが${4-c?`あと${4-c}つしかないので、`:'もうないので、'}${d} を「5をたして ${5-d} をとる」と考えます。`);
+    else put(e,d,`${tama(d)}を入れます。`,pre+`${v} に ${d} をたして ${v+d}。`)};
+  const out=(e,d,pre)=>{const v=at(x,e),c=v%5; // 同じ位の中でひく（v≧d）
+    if(d<5&&c<d)put(e,-d,`一だまを${5-d}つ入れて、五だまをとります。`,`${pre}一だまが${c?`${c}つしかないので、`:'ないので、'}${d} を「5をとって ${5-d} をたす」と考えます。`);
+    else put(e,-d,`${tama(d)}をとります。`,pre+`${v} から ${d} をとって ${v-d}。`)};
+  const add=(e,d,pre='')=>{const v=at(x,e);if(v+d<=9)return inn(e,d,pre);
+    out(e,10-d,`${pre}${v} に ${d} をたすと10${v+d===10?'になります':'をこえます'}。${d} は「10をたして ${10-d} をとる」と同じなので、先に ${10-d} をとります。`);
+    add(e+1,1,`くり上がりの 1 をたします。`)};
+  const sub=(e,d,pre='')=>{const v=at(x,e);if(v>=d)return out(e,d,pre);
+    sub(e+1,1,`${pre}${PL(e)}は ${v} なので、${d} をひけません。左の位から 1 をとります（くり下がり）。`);
+    inn(e,10-d,`10をとったので、10−${d}＝${10-d} をたします。`)};
+  for(const[o,y]of terms){for(let e=9;e>=-3;e--){const d=at(y,e);if(!d)continue;t=`${show(y)} を${o==='+'?'たす':'ひく'}（${PL(e)}の ${d}）`;(o==='+'?add:sub)(e,d)}}
+  return M}
+//--UI--
+let share='',cur=0,N=0,M=[],step=0,qx=null,qd=false,cnt=[0,0],go=false,sig='';
+const pick=n=>+document.querySelector(`input[name=${n}]:checked`).value;
+const fits=x=>x<1e5*K&&x%10===0;
+// ---- そろばんの図（玉は1度だけ作り、位置だけ動かす）
+let G={};
+const bead=(w,h)=>`M${-w/2} 0L${-w*.2} ${-h/2}H${w*.2}L${w/2} 0L${w*.2} ${h/2}H${-w*.2}Z`;
+function build(n){if(N===n)return;N=n;const W=48,H=n===7?31:42,top=n===7?42:58,hi=n===7?4:9,y1=top+7,yb=y1+H*2.15,y2=yb+9,ye=y2+H*5.1,fs=n===7?14:20,VW=n*W+20;G={W,H,y1,yb,y2,ye,hi};
+  let s=`<rect x="3" y="${top}" width="${VW-6}" height="${ye-top+7}" rx="7" fill="#7c4a1e"/><rect x="10" y="${y1}" width="${VW-20}" height="${ye-y1}" fill="#fff7e8"/>`,lab='',b='';
+  for(let i=0;i<n;i++){const e=hi-i,x=10+W*(i+.5),L=['一','十','百','千','万','十万','百万','千万','億','十億'][e];
+    if(e>=0)lab+=[...L].map((c,j)=>`<text x="${x}" y="${top-7-(L.length-1-j)*(fs+1)}" font-size="${fs}">${c}</text>`).join('');
+    else{const q=n===7?12:17;lab+=`<text x="${x}" y="${top-9-q}" font-size="${q}">1</text><path d="M${x-15} ${top-5-q}h30" stroke="#475569" stroke-width="1.6"/><text x="${x}" y="${top-5}" font-size="${q}">${10**-e}</text>`}
+    b+=`<g data-e="${e}"><rect class="hit" x="${x-W/2}" y="${y1}" width="${W}" height="${ye-y1}" fill="transparent"/><path d="M${x} ${y1}V${ye}" stroke="#c8a977" stroke-width="4"/>`+[5,0,1,2,3].map(k=>`<g class="bead" data-k="${k}"><path d="${bead(W*.92,H*.96)}"/></g>`).join('')+`</g><text class="n" data-d="${e}" x="${x}" y="${ye+(n===7?31:42)}" font-size="${n===7?22:32}"></text>`}
+  s+=b+`<rect x="6" y="${yb}" width="${VW-12}" height="${y2-yb}" fill="#7c4a1e"/>`;for(let i=0;i<n;i++)if((hi-i)%3===0)s+=`<circle cx="${10+W*(i+.5)}" cy="${(yb+y2)/2}" r="3.4" fill="#fff"/>`;
+  s+=`<circle id="pt" cx="${10+W*(hi+1)}" cy="${ye+(n===7?30:40)}" r="${n===7?2.6:4}" fill="#1d4ed8"/>`;
+  $('bd').innerHTML=`<svg viewBox="0 0 ${VW} ${ye+(n===7?38:52)}" role="group" aria-label="そろばん">${lab}${s}</svg>`}
+const ypos=(k,v)=>{const{H,y1,yb,y2,ye}=G,h=H/2;return k===5?(v>4?yb-h:y1+h):k<v%5?y2+h+k*H:ye-h-(3-k)*H};
+function draw(x,o={}){const w=+$('w').value,n=w===13||o.wide||!fits(x)?13:7;build(n);cur=x;const top=x>=K?Math.floor(Math.log10(x/K)+1e-9):0,low=x%K?-(raw(x).split('.')[1].length):0;
+  $('bd').classList.toggle('go',go);
+  document.querySelectorAll('#bd g[data-e]').forEach(g=>{const e=+g.dataset.e,v=at(x,e),p=o.from===undefined?v:at(o.from,e),X=10+G.W*(G.hi-e+.5);
+    g.querySelectorAll('.bead').forEach(b=>{const k=+b.dataset.k,on=k===5?v>4:k<v%5,was=k===5?p>4:k<p%5;b.setAttribute('class','bead'+(on?' on':'')+(on!==was?' mv':''));b.style.transform=`translate(${X}px,${ypos(k,v)}px)`});
+    if(go){g.setAttribute('role','slider');g.setAttribute('tabindex','0');g.setAttribute('aria-label',PL(e));g.setAttribute('aria-valuemin',0);g.setAttribute('aria-valuemax',9);g.setAttribute('aria-valuenow',v)}else['role','tabindex','aria-label','aria-valuemin','aria-valuemax','aria-valuenow'].forEach(a=>g.removeAttribute(a));
+    const t=document.querySelector(`#bd text[data-d="${e}"]`),use=e<=top&&e>=low;t.textContent=o.hide?'':v;t.setAttribute('class',use?'n':'n z')});
+  $('pt').style.display=o.hide||!low?'none':''}
+const KEY=[['#a65f23','数に入っている玉'],['#ead2ad','数に入らない玉']],keys=L=>$('key').innerHTML=L.map(([c,t])=>`<span><i style="background:${c}"></i>${t}</span>`).join('');
+// ---- 画面
+const EX={1:[['7',{n:'7'}],['2738',{n:'2738'}],['50602',{n:'50602'}],['12.56',{n:'12.56'}],['3億5000万',{n:'3億5000万'}]],
+2:[['2＋1',['2','+','1']],['4＋3（五だま）',['4','+','3']],['8＋7（くり上がり）',['8','+','7']],['36＋27',['36','+','27']],['99＋1',['99','+','1']],['6−2（五だま）',['6','-','2']],['12−5（くり下がり）',['12','-','5']],['100−1',['100','-','1']],['1.8＋0.7',['1.8','+','0.7']],['35億＋24億',['35億','+','24億']],['25＋38−16',['25','+','38','-','16']]].map(([t,[a,o1,b,o2='+',c='']])=>[t,{a,o1,b,o2,c}]),3:[]};
+const HD=(t,d)=>`${t} <button type="button" class="i" data-tip="${d}" aria-label="説明">i</button>`;
+function ui(){const m=pick('mode');for(let i=1;i<4;i++)$('b'+i).hidden=i!==m;$('rs1').hidden=m===3;$('qz').hidden=m!==3;$('nv').hidden=$('say').hidden=m!==2;$('tl').hidden=!(m===1||m===3&&pick('qk')===2);$('bh').hidden=m!==1;$('nt').hidden=m===3;$('lh').hidden=$('ls').hidden=m===3;
+  if($('exs').dataset.k!=m){$('exs').dataset.k=m;qs='';$('exs').hidden=!EX[m].length;$('exs').innerHTML='<span class="lbl" style="margin:0">例 <button type="button" class="i" data-tip="おすと、その数や式が入ります。" aria-label="説明">i</button></span>'+EX[m].map(([t],i)=>`<button type="button" data-x="${i}">${t}</button>`).join('')}
+  $('ls').className=m===2?'lst tap':'lst';return m}
+function calc(){const m=ui();$('msg').textContent='';share='';
+  try{if(m===1)see();else if(m===2)plan();else quiz()}catch(e){if(e.m===undefined)throw e;$('msg').textContent=e.m;$('r').textContent='—';$('rs').textContent='';$('ls').innerHTML='';$('lh').innerHTML='';sig='';M=[];if(m===2){$('nv').hidden=$('say').hidden=true;go=false;draw(0)}}}
+function see(){go=true;const x=read($('n').value,'数'),h=$('hd').checked;draw(x,{hide:h});keys(KEY);$('rl').textContent='そろばんの数';
+  if(h){$('r').textContent='？？？';$('rs').textContent='自分で読んでから、「かくす」のチェックをはずしてたしかめましょう。';$('lh').innerHTML='';$('ls').innerHTML='';return}
+  $('r').textContent=show(x);$('rs').innerHTML=`<span class="kana">${yomi(x)}</span>`;
+  $('lh').innerHTML=HD('位ごとの玉','どの位に、五だまと一だまがいくつあるかです。大きい位から順に読みます。');
+  let L='';for(let e=9;e>=-3;e--){const v=at(x,e);if(v)L+=`<li>${PL(e)}：${tama(v)} → <b>${v}</b></li>`}$('ls').innerHTML=L||'<li>はりにくっついている玉が1つもないので、0です。</li>';share=`そろばん: ${show(x)}（${yomi(x)}）`}
+let P={};
+function plan(){go=false;const a=read($('a').value,'はじめの数'),b=read($('b').value,'2つ目の数'),c=read($('c').value,'3つ目の数'),o1=$('o1').value,o2=$('o2').value,s=o=>o==='+'?'＋':'−';
+  const r1=o1==='+'?a+b:a-b;if(r1<0)bad(`${show(a)} から ${show(b)} はひけません。ひく数を小さくしてください。`);const r=o2==='+'?r1+c:r1-c;if(r<0)bad(`${show(r1)} から ${show(c)} はひけません。ひく数を小さくしてください。`);
+  if(r1>=LIM||r>=LIM)bad('答えが99億をこえるので、このそろばんに入りません。');
+  const f=`${show(a)} ${s(o1)} ${show(b)}${c?` ${s(o2)} ${show(c)}`:''}`,k=[a,o1,b,o2,c].join();
+  $('rl').textContent='答え';$('r').textContent=`${f} ＝ ${show(r)}`;$('rs').innerHTML='';
+  if(k!==sig){sig=k;step=0;M=[{x:a,act:a?`はじめに ${show(a)} を入れます。`:'はじめは 0 です。',why:a?[...Array(13)].map((_,i)=>9-i).filter(e=>at(a,e)).map(e=>`${PL(e)}に ${at(a,e)}`).join('、')+'。':'玉が1つもはりについていない形です。',t:'はじめの数'},...moves(a,[[o1,b],[o2,c]].filter(z=>z[1]))];
+    P.wide=M.some(z=>!fits(z.x))}
+  $('lh').innerHTML=HD('動かし方の一覧','玉の動かし方を全部ならべたものです。おすと、その所までそろばんが動きます。');
+  $('ls').innerHTML=M.map((z,i)=>`<li data-i="${i}">${i+1}. ${z.act}（<b>${show(z.x)}</b>）</li>`).join('');
+  keys([...KEY,['#f97316','いま動いた玉']]);share=`そろばん: ${f} ＝ ${show(r)}\n`+M.map((z,i)=>`${i+1}. ${z.act}→ ${show(z.x)}`).join('\n');paint()}
+function paint(){if(!M.length)return;const z=M[step],l=M.length-1;draw(z.x,{from:step?M[step-1].x:z.x,wide:P.wide});
+  $('say').innerHTML=`<b class="no">${step+1} / ${l+1}</b>${z.t}<p class="act">${z.act}</p><p class="why">${z.why}</p>${step===l&&l?`<p><b>できあがり！ 答えは ${show(z.x)} です。</b></p>`:''}`;
+  $('rg').max=l;$('rg').value=step;$('n0').disabled=$('n1').disabled=!step;$('n2').disabled=$('n3').disabled=step===l;document.querySelectorAll('#ls li').forEach((e,i)=>e.classList.toggle('me',i===step))}
+const mv=i=>{step=Math.max(0,Math.min(M.length-1,i));paint()};
+$('n0').onclick=()=>mv(0);$('n1').onclick=()=>mv(step-1);$('n2').onclick=()=>mv(step+1);$('n3').onclick=()=>mv(M.length-1);$('rg').addEventListener('input',e=>{e.stopPropagation();mv(+e.target.value)});
+$('ls').addEventListener('click',e=>{const l=e.target.closest('li[data-i]');if(l){mv(+l.dataset.i);$('say').scrollIntoView({behavior:'smooth',block:'nearest'})}});
+// ---- 練習
+let qs='';
+function make(){const l=$('ql').value,old=qx;do{const a=l==='d'?1:l==='1'?0:10**(l-1),b=l==='d'?999:10**l-1;qx=(a+Math.floor(Math.random()*(b-a+1)))*(l==='d'?100:K)}while(qx===old||l==='d'&&qx%K===0);qd=false;$('qa').value='';$('qm').textContent='';$('qm').className=''}
+function quiz(){const q=pick('qk'),k=q+$('ql').value;if(k!==qs){qs=k;make();cur=0}
+  go=q===2;$('qi').hidden=q===2;$('qq').innerHTML=q===1?'そろばんの数は、いくつですか？':`玉を動かして <b>${show(qx)}</b> にしましょう。`;
+  draw(q===1?qx:cur,{hide:!qd});keys(KEY);score()}
+const score=()=>{share=`そろばんの練習: ${cnt[1]}問中 ${cnt[0]}問 正かい`};
+function check(){const q=pick('qk'),m=$('qm');let a;if(q===1){if(!$('qa').value.trim()){m.className='ng';m.textContent='答えの数を入れてください。';return}try{a=read($('qa').value,'答え')}catch(e){m.className='ng';m.textContent=e.m;return}}else a=cur;
+  const ok=a===qx;if(!qd){cnt[1]++;if(ok)cnt[0]++}qd=true;m.className=ok?'ok':'ng';
+  const top=[...Array(13)].map((_,i)=>9-i).filter(e=>at(qx,e)).map(e=>`${PL(e)}は${tama(at(qx,e))}で${at(qx,e)}`).join('、');
+  m.innerHTML=(ok?`⭕ 正かい！ ${show(qx)} です。`:q===1?`答えは ${show(qx)} です。${top||'はりについている玉がないので0'}。`:`いまの玉は ${show(a)} です。${show(qx)} は、${top||'玉を全部はなした形'}。直してみましょう。`)+`<br><small>ここまで ${cnt[1]}問中 ${cnt[0]}問 正かい</small>`;
+  draw(q===1?qx:cur);score()}
+$('qc').onclick=check;$('qn').onclick=()=>{make();cur=0;quiz()};$('qa').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();check()}});
+// ---- 玉をさわる
+function set(x){if(pick('mode')===1){$('n').value=raw(x);$('n').dispatchEvent(new Event('input',{bubbles:true}))}else{draw(x,{hide:!qd})}}
+$('bd').addEventListener('click',e=>{if(!go)return;const b=e.target.closest('.bead');if(!b)return;const g=+b.parentNode.dataset.e,k=+b.dataset.k,v=at(cur,g),c=v%5;let w;if(k===5)w=v>4?v-5:v+5;else w=v-c+(k<c?k:k+1);set(cur+(w-v)*10**(g+3))});
+$('bd').addEventListener('keydown',e=>{const g=e.target.closest('[role=slider]');if(!g||!go)return;const d={ArrowUp:1,ArrowRight:1,ArrowDown:-1,ArrowLeft:-1}[e.key];if(!d)return;e.preventDefault();const p=+g.dataset.e,v=at(cur,p);if(v+d>=0&&v+d<=9)set(cur+d*10**(p+3))});
+$('z0').onclick=()=>set(0);
+$('exs').addEventListener('click',e=>{const b=e.target.closest('button[data-x]');if(!b)return;const x=EX[pick('mode')][b.dataset.x][1];for(const k in x){$(k).value=x[k];$(k).dispatchEvent(new Event('input',{bubbles:true}))}});
+['input','change'].forEach(t=>document.querySelector('main').addEventListener(t,e=>{if(e.target.closest('.opts,.seg2'))calc()}));
+$('ten').innerHTML=[...Array(10).keys()].map(v=>`<div><svg viewBox="0 0 48 150" aria-label="${v}の形"><path d="M24 2V148" style="stroke:#c8a977;stroke-width:4"/>${[5,0,1,2,3].map(k=>{const on=k===5?v>4:k<v%5,y=k===5?(on?33:12):on?55+k*20:75+k*20;return`<g class="${on?'on':''}" transform="translate(24 ${y})"><path d="${bead(42,19)}"/></g>`}).join('')}<rect y="43" width="48" height="2.500" fill="#7c4a1e"/></svg>${v}</div>`).join('');
+window.btShare=()=>share;
+calc();window.addEventListener('load',calc);
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
