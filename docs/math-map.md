@@ -74,7 +74,7 @@
 | H18 ✅ | 確率分布・正規分布 | tools/bunpu.html | 数B |
 | H19 ✅ | 標本調査・推定・検定 | tools/suitei.html | 中3・数Ⅰ・数B |
 | H20 ✅ | いろいろな関数の微分 | tools/bibun3.html | 数Ⅲ |
-| H21 | いろいろな関数の積分 | tools/sekibun3.html | 数Ⅲ |
+| H21 ✅ | いろいろな関数の積分 | tools/sekibun3.html | 数Ⅲ |
 | H22 | 極限 | tools/kyokugen.html | 数Ⅲ |
 | H23 | 複素数平面 | tools/fukuso.html | 数C |
 | H24 | 二次曲線・極座標 | tools/kyokusen.html | 数C |
