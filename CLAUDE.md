@@ -6,6 +6,7 @@
 - `index.html` トップ。ツールのカード一覧。
 - `style.css` 共通スタイル。
 - `tools/*.html` 1ツール1ファイル。ヘッダー・フッター・`<div class="ad">` は既存ツールと同じ形。
+- `tools/sansu-sugaku.html` 算数・数学を学年と単元から探すページ（ツールではない）。単元の表 `UNITS` はこの中。ツールを `common.js` の `TOOLS` に足すと自動でリンクになる。
 - `TODO.md` 作るツール候補と改善案。毎日の作業はここから選ぶ。
 - `CHANGELOG.md` 日ごとの変更記録。
 - `docs/` 仕様のメモ。`math-map.md` は算数・数学のツール集の単元の一覧（できた番号に ✅）。
