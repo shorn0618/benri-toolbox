@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>推し活の予算・貯金の計算｜ライブや遠征まで毎月いくら貯める？ | べんりツール箱</title>
+<meta name="description" content="推し活のお金の計画を立てる無料ツール。ライブ・舞台・遠征のチケット代、交通費、宿、グッズ代と日にちを入れると、毎月いくら貯めれば間に合うか、どのイベントで足りなくなるかがわかる。次の現場までのカウントダウン、1年でいくら使うかの表示も可能。登録不要、データは端末の中だけに保存します。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.note{font-size:.85rem;color:var(--sub)}
+.opts>div{min-width:0}
+.opts h3{font-size:.95rem;margin:4px 0 0;display:flex;align-items:center;gap:6px}
+.md{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0 12px}
+.md.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.md label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-align:center;min-height:46px;padding:6px 4px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:700;font-size:.9rem;line-height:1.35;cursor:pointer}
+.md small{font-weight:500;font-size:.72rem;color:var(--sub)}
+.md input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0}
+.md label:has(input:checked){background:var(--accent);color:#fff;border-color:var(--accent)}
+.md label:has(input:checked) small{color:#dbeafe}
+.md label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts .md{margin:0}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g2>div{min-width:0}
+.tm{display:flex;align-items:center;gap:6px}
+.opts .tm input{width:100%;min-width:0;font-size:16px}
+.opts select{width:100%;font-size:16px}
+.tm span{flex:none;font-size:.9rem;white-space:nowrap}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.quick button{padding:6px 11px;font-size:.84rem;min-height:36px;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.7rem;font-weight:800;color:#1d4ed8;line-height:1.35;overflow-wrap:anywhere}
+.res .big small{font-size:.95rem;font-weight:600;color:var(--sub)}
+.res .sub{margin:6px 0 0;font-size:.92rem;line-height:1.8}
+.res svg{display:block;width:100%;height:auto;margin:10px 0 2px}
+.res ol,.res ul{margin:8px 0 0;padding-left:1.4em;line-height:1.8;font-size:.95rem}
+.warn{color:#b45309;font-weight:700;line-height:1.6;margin:6px 0 0;font-size:.92rem}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+.tw table{width:100%;border-collapse:collapse;font-size:.9rem}
+.tw th,.tw td{border-bottom:1px solid var(--line);padding:8px;text-align:right;white-space:nowrap}
+.tw th:first-child,.tw td:first-child{text-align:left}
+.tw th{background:#f8fafc;color:var(--sub);font-size:.8rem}
+.tw tr:last-child td{border-bottom:0}
+.tw tr.on td{background:#eff6ff;font-weight:700}
+:root{--oshi:#ec4899}
+.cols{display:flex;flex-wrap:wrap;gap:8px}
+.cols button{width:34px;height:34px;border-radius:50%;padding:0;border:2px solid #fff;box-shadow:0 0 0 1px var(--line)}
+.cols button.on{box-shadow:0 0 0 3px #1f2328}
+.next{border-radius:16px;padding:14px 16px;margin:12px 0;background:var(--card);border:2px solid var(--oshi);border-left-width:12px}
+.next .d{font-size:2.2rem;font-weight:800;line-height:1.25}
+.next .d small{font-size:1rem;font-weight:700;color:var(--sub)}
+.next .t{font-weight:800;overflow-wrap:anywhere}
+.evs{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.ev{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--oshi);border-radius:12px;padding:10px 12px}
+.ev.past{opacity:.75;border-left-color:#cbd5e1}
+.ev summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center}
+.ev summary::-webkit-details-marker{display:none}
+.ev .nm{font-weight:800;overflow-wrap:anywhere}
+.ev .am{font-weight:800;font-size:1.1rem;white-space:nowrap}
+.ev .dt{font-size:.85rem;color:var(--sub)}
+.ev .op{font-size:.8rem;color:var(--accent);font-weight:700;text-align:right}
+.ev .bd{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}
+.ev .bd input{width:100%;min-width:0;font-size:16px}
+.ev .bd label.f{display:block;min-width:0;font-size:.8rem;color:var(--sub);font-weight:700}
+.ev .del{background:#fff;color:#b91c1c;border:1px solid #fecaca;justify-self:end;padding:8px 14px}
+.g2,.g3{align-items:end}.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.bar{display:flex;height:22px;border-radius:8px;overflow:hidden;margin:10px 0 4px;background:#f1f5f9}.bar i{display:block;height:100%}
+.leg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.84rem}.leg span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;background:var(--c)}
+.neg{color:#dc2626;font-weight:700}.pos{color:#047857;font-weight:700}
+.tw td:first-child{white-space:normal;min-width:8em}
+#add{width:100%;min-height:46px;font-weight:700;margin:10px 0 0}
+.ev .op::after{content:"くわしく ▾"}.ev[open] .op::after{content:"とじる ▴"}
+.tw td small{color:var(--sub);font-size:.76rem}
+@media(max-width:420px){.g2.ds{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>推し活の予算と貯金の計画</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">ライブや舞台、遠征の予定と費用を入れると、毎月いくら貯めれば間に合うか、どのイベントでお金が足りなくなるかがわかります。次の現場までの日数、チケット・交通費・グッズの割合の表示も可能。入力内容は送信されません。</p>
+<p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
+
+<div class="opts">
+  <div><div class="lbl">推しの色 <button type="button" class="i" data-tip="カウントダウンやイベントのわくの色が変わります。計算には関係ありません。" aria-label="説明">i</button></div><div class="cols" id="cols"></div></div>
+  <div class="g2">
+    <div><div class="lbl"><label for="sv">いま貯めてある額</label> <button type="button" class="i" data-tip="推し活に使えるお金として、いま手元にある金額です。生活費や学費は入れないでおきましょう。" aria-label="説明">i</button></div><div class="tm"><input id="sv" type="number" inputmode="numeric" min="0" placeholder="例: 10000"><span>円</span></div></div>
+    <div><div class="lbl"><label for="mo">毎月まわせる額</label> <button type="button" class="i" data-tip="毎月の給料やおこづかいから、推し活に使える（貯められる）金額です。生活費や貯金を先に取り分けて、残りから決めるのがおすすめです。" aria-label="説明">i</button></div><div class="tm"><input id="mo" type="number" inputmode="numeric" min="0" placeholder="例: 8000"><span>円</span></div></div>
+  </div>
+  <div><div class="lbl"><label for="pd">お金が入る日</label> <button type="button" class="i" data-tip="給料日やおこづかいの日です。イベントまでに何回お金が入るかを数えるのに使います。31日がない月は、その月の最後の日として数えます。" aria-label="説明">i</button></div><select id="pd"></select></div>
+</div>
+
+<div class="next" id="next" hidden></div>
+
+<h2 class="sub">イベント <button type="button" class="i" data-tip="ライブ、舞台、イベント、グッズの発売日など、お金を使う予定を入れます。30件まで。押すとひらいて、くわしい費用を入れられます。" aria-label="説明">i</button></h2>
+<div class="evs" id="evs"></div>
+<button type="button" class="ghost" id="add">＋ イベントをふやす</button>
+
+<div class="res" id="res" aria-live="polite"></div>
+<div id="plan"></div>
+<div class="res" id="cat" hidden></div>
+
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>使い方</h2>
+<p>当選メールを見て「やった！」とさけんだあと、ふと頭をよぎる交通費とホテル代。グッズの列に並んでから、財布の中を確かめた経験はありませんか？　このツールに、これから行く<mark class="t">現場</mark>（イベント）と費用を入れておくと、<mark class="k">毎月いくら貯めれば全部に間に合うか</mark>が出ます。イベントを開いて、チケット・交通費・宿・グッズなどを分けて入れてください。まだ決まっていない費用は、少し多めに見ておくと安心です。</p>
+<h2>「お金が必要な日」がポイント</h2>
+<p>チケット代は、公演の何か月も前に払うことがよくあります。そんなときは<b>お金が必要な日</b>に支払いの締め切りを入れると、その日までに足りるかどうかで計算します。空欄なら、イベント当日に必要なものとして数えます。もう払った分は<b>払った額</b>に入れれば、残りの金額だけが計画に入ります。</p>
+<h2>計画の見方</h2>
+<p>「計画の表」では、<mark class="t">いま貯めてある額</mark>に、お金が入る日ごとに毎月の額を足し、イベントの費用を順番に引いていきます。<mark class="k">赤い数字になったところが、お金が足りなくなるイベント</mark>です。足りないときは、グッズの上限を決める、夜行バスに変える、友だちと同じ部屋にする、行く公演をしぼる、といった方法で調整してみましょう。カードの<mark class="t">分割払い・リボ払い</mark>は手数料が増えるので、使う前に「分割払い・リボ払いの手数料計算」で確かめるのがおすすめです。</p>
+<h2>終わったイベントは思い出に</h2>
+<p>日にちが過ぎたイベントは、計画から外れて「終わったイベント」になります。消さずに残しておけば、今年いくら使ったか、何にいちばん使ったかをふり返れます。イベントの名前や金額は、この端末のブラウザの中だけに保存され、外に送られることはありません。機種変更やブラウザのデータ消去をすると消えるので、大事な予定はカレンダーにも書いておいてください。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>いま貯めてある額と、毎月まわせる額を入れます。</li><li>「＋ イベントをふやす」で、日にちと費用を入れます。</li><li>毎月いくら必要か、足りなくなるイベントはどれかが出ます。</li></ol>
+  <div class="tips">💡 チケット代の支払いが先なら「お金が必要な日」にその日を入れます。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pos=v=>{v=parseFloat(v);return isFinite(v)&&v>0?Math.round(v):0};
+const yen=n=>(n<0?'−':'')+Math.abs(Math.round(n)).toLocaleString()+'円';
+const tip=(t,x)=>`${t} <button type="button" class="i" data-tip="${x}" aria-label="説明">i</button>`;
+const COL=['#ef4444','#ec4899','#f9a8d4','#a855f7','#3b82f6','#22d3ee','#22c55e','#facc15','#f97316','#94a3b8'];
+const CAT=[['tk','チケット','#ec4899','チケット代と、発券やシステムの手数料です。'],['tr','交通費','#3b82f6','行き帰りの電車・新幹線・飛行機・バスなどの代金です。'],['ho','宿','#a855f7','ホテルなどの代金です。友だちと分けるなら自分の分だけ入れます。'],['gd','グッズ','#f59e0b','会場や通販で買うグッズの予算です。先に上限を決めておくと使いすぎを防げます。'],['ot','そのほか','#64748b','食事、衣装、うちわの材料、配信チケット、お茶会などの代金です。']];
+const KEY='benri-oshikatsu-v1',MAX=30,off=()=>{try{return localStorage.getItem('bt-memo-off')==='1'}catch(e){return false}};
+const blank=()=>({n:'',d:'',due:'',tk:'',tr:'',ho:'',gd:'',ot:'',pa:''});
+let S={sv:'',mo:'',pd:'31',c:COL[1],ev:[]};
+try{const o=off()?null:JSON.parse(localStorage.getItem(KEY));if(o){for(const k of ['sv','mo'])S[k]=String(o[k]||'').slice(0,12);if(+o.pd>=1&&+o.pd<=31)S.pd=String(o.pd);if(COL.includes(o.c))S.c=o.c;
+  if(Array.isArray(o.ev))S.ev=o.ev.slice(0,MAX).map(e=>{const b=blank();for(const k in b)b[k]=String(e&&e[k]||'').slice(0,k==='n'?40:12);return b})}}catch(e){}
+const save=()=>{if(off())return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+// 日にちは「1970年からの日数」で計算する（時差でずれないように）
+const dn=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||'');return m?Date.UTC(+m[1],m[2]-1,+m[3])/864e5:null};
+const now=new Date(),TD=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/864e5;
+const jd=(n,y)=>{const d=new Date(n*864e5);return (y||d.getUTCFullYear()!==now.getFullYear()?d.getUTCFullYear()+'年':'')+(d.getUTCMonth()+1)+'月'+d.getUTCDate()+'日（'+'日月火水木金土'[d.getUTCDay()]+'）'};
+// 明日から日 to まで（to をふくむ）に、お金が入る日 pd が何回あるか
+function pays(from,to,pd){let c=0;const a=new Date(from*864e5);for(let y=a.getUTCFullYear(),m=a.getUTCMonth(),i=0;i<1300;i++,m++){const last=new Date(Date.UTC(y,m+1,0)).getUTCDate(),t=Date.UTC(y,m,Math.min(pd,last))/864e5;if(t>to)break;if(t>from)c++}return c}
+const sum=e=>CAT.reduce((s,c)=>s+pos(e[c[0]]),0),rest=e=>Math.max(0,sum(e)-pos(e.pa)),name=(e,i)=>e.n.trim()||'イベント'+(i+1);
+const head=(e,i)=>{const d=dn(e.d),k=d==null?null:d-TD;return `<span class="nm">${esc(name(e,i))}</span><span class="am">${yen(sum(e))}</span><span class="dt">${d==null?'日にちを入れてください':jd(d)+(k>0?'・あと'+k.toLocaleString()+'日':k===0?'・今日！':'・終わり')}${pos(e.pa)?'・残り '+yen(rest(e)):''}</span><span class="op"></span>`};
+let open=-1;
+function render(){
+  $('evs').innerHTML=S.ev.length?S.ev.map((e,i)=>{const inp=(k,l,t,ty)=>`<div><div class="lbl" style="font-size:.8rem"><label for="e${i}-${k}">${l}</label> <button type="button" class="i" data-tip="${t}" aria-label="説明">i</button></div><input id="e${i}-${k}" data-k="${k}" ${ty==='date'?'type="date"':ty==='text'?'type="text" maxlength="40" placeholder="例: ツアー名古屋公演"':'type="number" inputmode="numeric" min="0" placeholder="円"'} value="${esc(e[k])}"></div>`;
+    return `<details class="ev${dn(e.d)!=null&&dn(e.d)<TD?' past':''}" data-i="${i}"${i===open?' open':''}><summary>${head(e,i)}</summary><div class="bd">${inp('n','イベントの名前','ライブ名や会場名など、自分がわかる名前でかまいません。','text')}<div class="g2 ds">${inp('d','イベントの日','公演やイベントのある日です。グッズの発売日でも大丈夫です。','date')}${inp('due','お金が必要な日','チケットの支払いなど、当日より前にお金がいるときだけ入れます。空欄ならイベントの日として計算します。','date')}</div><div class="g2">${CAT.map(c=>inp(c[0],c[1],c[3])).join('')}${inp('pa','払った額','もう支払いがすんだ金額です。残りの分だけを、これから貯めるお金として計算します。')}</div><button type="button" class="del">このイベントを消す</button></div></details>`}).join('')
+    :'<p class="note" style="margin:0">まだありません。下のボタンで、次に行くイベントを入れてください。</p>';
+  $('add').disabled=S.ev.length>=MAX;
+}
+let share='';
+function calc(){
+  document.documentElement.style.setProperty('--oshi',S.c);share='';
+  const sv=pos(S.sv),mo=pos(S.mo),pd=+S.pd;
+  const L=S.ev.map((e,i)=>({e,i,nm:name(e,i),d:dn(e.d),r:rest(e),t:sum(e)})),F=L.filter(x=>x.d!=null&&x.d>=TD).sort((a,b)=>a.d-b.d||a.i-b.i);
+  const nx=F[0];$('next').hidden=!nx;
+  if(nx)$('next').innerHTML=`<div class="t">${esc(nx.nm)}</div><div class="d">${nx.d===TD?'今日！🎉':'<small>あと</small> '+(nx.d-TD).toLocaleString()+'<small> 日</small>'}</div><div class="note">${jd(nx.d)}</div>`;
+  // 払う順に、残高を追いかける。必要な日が過ぎているのに残りがあれば「今日」に払うものとする
+  const Q=F.filter(x=>x.r>0).map(x=>{const u=dn(x.e.due);return{...x,u:Math.max(TD,u!=null?Math.min(u,x.d):x.d)}}).sort((a,b)=>a.u-b.u||a.i-b.i);
+  let cum=0,need=0,now0=0,bad=null;Q.forEach(x=>{cum+=x.r;x.n=pays(TD,x.u,pd);x.b=sv+x.n*mo-cum;const s=cum-sv;if(s>0){if(x.n)need=Math.max(need,s/x.n);else now0=Math.max(now0,s)}if(x.b<0&&!bad)bad=x});
+  const R=$('res'),nod=L.filter(x=>x.d==null&&x.t).length;
+  if(!Q.length){R.innerHTML=F.length&&F.some(x=>x.t)?'<div class="sub" style="margin:0">これからのイベントは、全部支払いずみです 🎉</div>':'<div class="sub" style="margin:0">イベントの日にちと費用を入れると、毎月いくら貯めればいいかが出ます。</div>';$('plan').innerHTML=''}
+  else{
+    // もう間に合わない分（now0）は別に用意し、残りを毎月の額にならす
+    if(now0){need=0;cum=0;Q.forEach(x=>{cum+=x.r;const s=cum-sv-now0;if(s>0&&x.n)need=Math.max(need,s/x.n)})}
+    const N=Math.ceil(need/100-1e-9)*100;
+    let o=`<div class="lb">${tip('毎月ためる額のめやす','これからのイベントの残りの費用が、それぞれの「お金が必要な日」までにそろうように計算した、毎月の金額です。100円単位に切り上げています。')}</div><div class="big">${N?'毎月 '+yen(N):now0?'—':'いまの貯金で足ります 👍'}</div>`;
+    if(now0)o+=`<p class="warn">次にお金が入る日より前に必要な分が、いまの貯金では ${yen(now0)} 足りません。${N?'上の金額とは別に用意が必要です。':''}</p>`;
+    o+=`<div class="sub">これから払う合計: <b>${yen(cum)}</b>（${Q.length}件）<br>`+(mo?bad?`<span class="neg">毎月 ${yen(mo)} だと「${esc(bad.nm)}」で ${yen(-bad.b)} 足りなくなります。</span>${N>mo?`あと毎月 ${yen(N-mo)} ふやすか、費用を見直しましょう。`:''}`:`<span class="pos">毎月 ${yen(mo)} なら、全部に間に合います。</span>`:'「毎月まわせる額」を入れると、足りるかどうかがわかります。')+'</div>';
+    if(nod)o+=`<div class="note">※日にちのないイベントが${nod}件あります。計画には入っていません。</div>`;
+    R.innerHTML=o;
+    $('plan').innerHTML=`<h2 class="sub">${tip('計画の表','お金が必要な日の順に、残りの費用を引いたあとの残高です。赤い数字のところで足りなくなります。「お金が入るのは〇回」は、明日からその日までに数えた回数です。')}</h2><div class="tw"><table><thead><tr><th>イベント</th><th>払う額</th><th>払ったあと</th></tr></thead><tbody>${Q.map(x=>`<tr><td>${esc(x.nm)}<br><small>${jd(x.u).replace(/（.*/,'')}まで・お金が入るのは${x.n}回</small></td><td>${yen(x.r)}</td><td class="${x.b<0?'neg':''}">${yen(x.b)}</td></tr>`).join('')}</tbody></table></div>`;
+    share=(N?'毎月ためる額のめやす：'+yen(N)+'\n':'')+Q.map(x=>`${x.nm}（${jd(x.d)}）：残り ${yen(x.r)}`).join('\n');
+  }
+  // 年ごとの合計と、何に使うか
+  const Y={};L.filter(x=>x.d!=null&&x.t).forEach(x=>{const y=new Date(x.d*864e5).getUTCFullYear();(Y[y]=Y[y]||[]).push(x)});
+  const ys=Object.keys(Y).sort((a,b)=>b-a);$('cat').hidden=!ys.length;
+  $('cat').innerHTML=`<div class="lb">${tip('1年の合計と、何に使うか','終わったイベントと、これからのイベントを合わせた、その年の合計です。')}</div>`+ys.map(y=>{const t=Y[y].reduce((s,x)=>s+x.t,0),C=CAT.map(c=>[c,Y[y].reduce((s,x)=>s+pos(x.e[c[0]]),0)]).filter(c=>c[1]);
+    return `<div style="margin-top:10px"><b>${y}年: ${yen(t)}</b> <span class="note">（${Y[y].length}件・1件あたり ${yen(t/Y[y].length)}）</span><div class="bar" aria-hidden="true">${C.map(c=>`<i style="width:${c[1]/t*100}%;background:${c[0][2]}"></i>`).join('')}</div><div class="leg">${C.map(c=>`<span style="--c:${c[0][2]}">${c[0][1]} ${yen(c[1])}（${Math.round(c[1]/t*100)}%）</span>`).join('')}</div></div>`}).join('');
+}
+$('cols').innerHTML=COL.map((c,i)=>`<button type="button" data-c="${c}" style="background:${c}" aria-label="色${i+1}"></button>`).join('');
+const mark=()=>document.querySelectorAll('#cols button').forEach(b=>{b.classList.toggle('on',b.dataset.c===S.c);b.setAttribute('aria-pressed',b.dataset.c===S.c)});
+$('cols').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.c=b.dataset.c;mark();save();calc()});
+$('pd').innerHTML=Array.from({length:30},(_,i)=>`<option value="${i+1}">毎月${i+1}日</option>`).join('')+'<option value="31">月末（31日）</option>';
+['sv','mo','pd'].forEach(k=>{$(k).value=S[k];['input','change'].forEach(t=>$(k).addEventListener(t,()=>{S[k]=$(k).value;save();calc()}))});
+$('evs').addEventListener('input',e=>{const r=e.target.closest('.ev'),k=e.target.dataset.k;if(!k)return;const i=+r.dataset.i;S.ev[i][k]=e.target.value;r.querySelector('summary').innerHTML=head(S.ev[i],i);r.classList.toggle('past',dn(S.ev[i].d)!=null&&dn(S.ev[i].d)<TD);save();calc()});
+$('evs').addEventListener('toggle',e=>{if(e.target.open)open=+e.target.dataset.i;else if(open===+e.target.dataset.i)open=-1},true);
+$('evs').addEventListener('click',e=>{const b=e.target.closest('.del');if(!b)return;if(!b.dataset.ok){b.dataset.ok=1;b.textContent='もう一度押すと消えます';return}S.ev.splice(+b.closest('.ev').dataset.i,1);open=-1;save();render();calc()});
+$('add').addEventListener('click',()=>{if(S.ev.length>=MAX)return;S.ev.push(blank());open=S.ev.length-1;save();render();calc();$('evs').lastElementChild.querySelector('input').focus()});
+window.btShare=()=>share;
+mark();render();calc();
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
