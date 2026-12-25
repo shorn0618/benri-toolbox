@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>レジンの量の計算｜型の大きさから何g必要？2液レジンの主剤と硬化剤の配合比 | べんりツール箱</title>
+<meta name="description" content="レジン液が何g・何mL必要かを、型の形（四角・円・だ円・球・半球・すい体）と大きさから計算する無料ツール。水ではかる方法にも対応。2液レジンの主剤と硬化剤の量（重量比・体積比）、着色剤の量、何回に分けて流すか、1個の材料費、いまある液で何個作れるかの計算も可能。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.note{font-size:.85rem;color:var(--sub)}
+.opts>div{min-width:0}
+.opts h3{font-size:.95rem;margin:4px 0 0;display:flex;align-items:center;gap:6px}
+.md{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0 12px}
+.md.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.md label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-align:center;min-height:46px;padding:6px 4px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:700;font-size:.9rem;line-height:1.35;cursor:pointer}
+.md small{font-weight:500;font-size:.72rem;color:var(--sub)}
+.md input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0}
+.md label:has(input:checked){background:var(--accent);color:#fff;border-color:var(--accent)}
+.md label:has(input:checked) small{color:#dbeafe}
+.md label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts .md{margin:0}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g2>div{min-width:0}
+.tm{display:flex;align-items:center;gap:6px}
+.opts .tm input{width:100%;min-width:0;font-size:16px}
+.opts select{width:100%;font-size:16px}
+.tm span{flex:none;font-size:.9rem;white-space:nowrap}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.quick button{padding:6px 11px;font-size:.84rem;min-height:36px;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.7rem;font-weight:800;color:#1d4ed8;line-height:1.35;overflow-wrap:anywhere}
+.res .big small{font-size:.95rem;font-weight:600;color:var(--sub)}
+.res .sub{margin:6px 0 0;font-size:.92rem;line-height:1.8}
+.res svg{display:block;width:100%;height:auto;margin:10px 0 2px}
+.res ol,.res ul{margin:8px 0 0;padding-left:1.4em;line-height:1.8;font-size:.95rem}
+.warn{color:#b45309;font-weight:700;line-height:1.6;margin:6px 0 0;font-size:.92rem}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+.tw table{width:100%;border-collapse:collapse;font-size:.9rem}
+.tw th,.tw td{border-bottom:1px solid var(--line);padding:8px;text-align:right;white-space:nowrap}
+.tw th:first-child,.tw td:first-child{text-align:left}
+.tw th{background:#f8fafc;color:var(--sub);font-size:.8rem}
+.tw tr:last-child td{border-bottom:0}
+.tw tr.on td{background:#eff6ff;font-weight:700}
+.shp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.shp label{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;border:1px solid var(--line);border-radius:10px;padding:7px 2px;font-size:.76rem;font-weight:700;text-align:center;line-height:1.3;cursor:pointer}
+.shp svg{width:34px;height:30px}
+.shp input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0}
+.shp label:has(input:checked){background:#eef2ff;border-color:var(--accent);color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.shp label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:end}.g3>div{min-width:0}
+.g3 .lbl{font-size:.8rem}
+.g2{align-items:end}
+.ab{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0 0}
+.ab div{border-radius:10px;padding:8px 10px;text-align:center;font-size:.85rem;font-weight:700;line-height:1.4}
+.ab b{display:block;font-size:1.5rem}
+.ab .a{background:#e0f2fe;color:#075985}.ab .b{background:#fef3c7;color:#92400e}
+.opts .g3 .tm{gap:3px}.opts .g3 .tm span{font-size:.8rem}
+.opts .g3 .tm input{padding:8px 5px;-moz-appearance:textfield;appearance:textfield}
+.g3 input::-webkit-inner-spin-button{display:none}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>レジンの量と配合の計算</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">型の形と大きさから、レジン液が何g・何mL必要かを計算します。2液レジンの主剤と硬化剤のはかり分け、着色剤の量、何回に分けて流すか、1個の材料費、いまある液で何個作れるかの計算も可能。</p>
+<p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
+
+<div class="opts">
+  <h3>① 型の形と大きさ <button type="button" class="i" data-tip="型の内側をはかります。単位はmm（ミリ）です。ハートや動物など複雑な形は「水ではかる」がかんたんで正確です。" aria-label="説明">i</button></h3>
+  <div class="shp" role="radiogroup" aria-label="型の形">
+    <label><input type="radio" name="sh" id="sh1" value="1" checked><svg viewBox="0 0 34 30"><path d="M4 10l7-6h19v15l-7 6H4zM4 10h19v15M23 10l7-6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6" stroke-linejoin="round"/></svg>四角</label>
+    <label><input type="radio" name="sh" id="sh2" value="2"><svg viewBox="0 0 34 30"><path d="M5 8v14c0 6 24 6 24 0V8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/><ellipse cx="17" cy="8" rx="12" ry="4.5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/></svg>円</label>
+    <label><input type="radio" name="sh" id="sh3" value="3"><svg viewBox="0 0 34 30"><path d="M3 10v9c0 7 28 7 28 0v-9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/><ellipse cx="17" cy="10" rx="14" ry="4.5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/></svg>だ円</label>
+    <label><input type="radio" name="sh" id="sh4" value="4"><svg viewBox="0 0 34 30"><circle cx="17" cy="15" r="12" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/><path d="M5 15c0 5 24 5 24 0" fill="none" stroke="#2563eb" stroke-width="1.2"/></svg>球</label>
+    <label><input type="radio" name="sh" id="sh5" value="5"><svg viewBox="0 0 34 30"><path d="M4 9a13 13 0 0 0 26 0" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/><ellipse cx="17" cy="9" rx="13" ry="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/></svg>半球</label>
+    <label><input type="radio" name="sh" id="sh6" value="6"><svg viewBox="0 0 34 30"><path d="M17 3L4 21l12 6 14-7zM17 3l-1 24" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6" stroke-linejoin="round"/></svg>四角すい</label>
+    <label><input type="radio" name="sh" id="sh7" value="7"><svg viewBox="0 0 34 30"><path d="M17 3L4 22c0 6 26 6 26 0z" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6" stroke-linejoin="round"/></svg>円すい</label>
+    <label><input type="radio" name="sh" id="sh8" value="8"><svg viewBox="0 0 34 30"><path d="M17 3c6 8 9 12 9 16a9 9 0 0 1-18 0c0-4 3-8 9-16z" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6" stroke-linejoin="round"/></svg>水ではかる</label>
+  </div>
+  <div class="g3">
+    <div id="d-a"><div class="lbl"><label for="a" id="l-a">たて</label> <button type="button" class="i" id="i-a" data-tip="" aria-label="説明">i</button></div><div class="tm"><input id="a" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 30"><span>mm</span></div></div>
+    <div id="d-b"><div class="lbl"><label for="b" id="l-b">よこ</label> <button type="button" class="i" id="i-b" data-tip="" aria-label="説明">i</button></div><div class="tm"><input id="b" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 30"><span>mm</span></div></div>
+    <div id="d-h"><div class="lbl"><label for="h" id="l-h">深さ</label> <button type="button" class="i" id="i-h" data-tip="" aria-label="説明">i</button></div><div class="tm"><input id="h" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 5"><span>mm</span></div></div>
+  </div>
+  <div id="d-w" hidden><div class="lbl"><label for="wt">型に入った水の重さ</label> <button type="button" class="i" data-tip="はかりに型をのせて0にし、ふちまで水を入れた重さです。水1gは1mLなので、そのまま体積になります。はかったあとは、水気を完全にふき取ってかわかしてください（レジンに水が残ると、くもりや固まらない原因になります）。" aria-label="説明">i</button></div><div class="tm"><input id="wt" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 4.5"><span>g</span></div></div>
+  <div class="g2">
+    <div><div class="lbl"><label for="n">作る個数</label> <button type="button" class="i" data-tip="同じ型で作る数です。1個だけなら1と入れます。" aria-label="説明">i</button></div><div class="tm"><input id="n" type="number" inputmode="numeric" min="0" placeholder="例: 6"><span>個</span></div></div>
+    <div><div class="lbl"><label for="in">中に入れる物</label> <button type="button" class="i" data-tip="大きなパーツや石などを入れるとき、その体積（1個分）を引きます。水を入れたコップに沈めて、ふえた量でわかります。ラメや小さなパーツなら空欄で大丈夫です。" aria-label="説明">i</button></div><div class="tm"><input id="in" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 1"><span>mL</span></div></div>
+  </div>
+  <div><div class="lbl">余分に作る量 <button type="button" class="i" data-tip="カップや混ぜ棒に残って、型に入らない分です。少ない量を作るときほど、残る割合が大きくなります。" aria-label="説明">i</button></div>
+    <div class="md n3"><label><input type="radio" name="ls" value="0">なし</label><label><input type="radio" name="ls" value="10" checked>10%</label><label><input type="radio" name="ls" value="20">20%<small>少量のとき</small></label></div></div>
+</div>
+
+<div class="opts">
+  <h3>② 使うレジン液 <button type="button" class="i" data-tip="ライトで固めるUV・LEDレジンは1液、2つの液を混ぜて時間をかけて固めるエポキシなどは2液です。" aria-label="説明">i</button></h3>
+  <div class="md"><label><input type="radio" name="lq" id="lq1" value="1" checked>UV・LEDレジン<small>1液・ライトで固める</small></label><label><input type="radio" name="lq" id="lq2" value="2">2液レジン<small>主剤と硬化剤を混ぜる</small></label></div>
+  <div><div class="lbl"><label for="sg">比重（1mLの重さ）</label> <button type="button" class="i" data-tip="レジン液1mLが何gかです。水は1.0で、レジン液は水より少し重く1.05〜1.2くらいのものが多めです。商品の説明書に書いてあれば、その数字に近いものを選んでください。" aria-label="説明">i</button></div>
+    <select id="sg"><option value="1">1.0（水と同じ）</option><option value="1.05">1.05</option><option value="1.1" selected>1.1（めやす）</option><option value="1.15">1.15</option><option value="1.2">1.2</option></select></div>
+  <div class="two2" hidden><div class="lbl">混ぜる割合（主剤：硬化剤） <button type="button" class="i" data-tip="商品ごとに決まっています。かならず説明書の数字を入れてください。目分量や、早く固めたくて硬化剤を増やすのは失敗のもとです。" aria-label="説明">i</button></div>
+    <div class="g2"><div class="tm"><input id="ra" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 2" aria-label="主剤の割合"><span>：</span></div><div class="tm"><input id="rb" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 1" aria-label="硬化剤の割合"></div></div>
+    <div class="quick" id="rq" style="margin-top:8px"><button type="button" data-v="2,1">2：1</button><button type="button" data-v="3,1">3：1</button><button type="button" data-v="1,1">1：1</button><button type="button" data-v="100,40">100：40</button><button type="button" data-v="7,3">7：3</button></div></div>
+  <div class="two2" hidden><div class="lbl">割合の種類 <button type="button" class="i" data-tip="説明書に「重量比」とあれば重さ（g）、「体積比・容量比」とあれば量（mL）ではかります。主剤と硬化剤は重さがちがうので、取りちがえると固まらないことがあります。" aria-label="説明">i</button></div>
+    <div class="md"><label><input type="radio" name="rt" value="w" checked>重さの比<small>gではかる</small></label><label><input type="radio" name="rt" value="v">体積の比<small>mLではかる</small></label></div></div>
+  <div class="g2">
+    <div><div class="lbl"><label for="cl">着色剤</label> <button type="button" class="i" data-tip="レジン液の重さに対して何%入れるかです。入れすぎると固まりにくくなるので、着色剤の説明書にある上限を守ってください。" aria-label="説明">i</button></div><div class="tm"><input id="cl" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 1"><span>%</span></div></div>
+    <div><div class="lbl"><label for="ly">1回に流せる厚さ</label> <button type="button" class="i" data-tip="説明書にある、1回に固められる（流せる）厚さです。入れると、何回に分けるかを出します。UVレジンは光が届く厚さ、2液は熱くなりすぎない厚さがあります。" aria-label="説明">i</button></div><div class="tm"><input id="ly" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 5"><span>mm</span></div></div>
+  </div>
+</div>
+
+<div class="opts">
+  <h3>③ 材料費と、作れる数（わかれば） <button type="button" class="i" data-tip="レジン液の値段と量を入れると、1個の材料費が出ます。" aria-label="説明">i</button></h3>
+  <div class="g3">
+    <div><div class="lbl"><label for="yp">液の値段</label> <button type="button" class="i" data-tip="レジン液1本（2液なら1セット）の値段です。" aria-label="説明">i</button></div><div class="tm"><input id="yp" type="number" inputmode="numeric" min="0" placeholder="1500"><span>円</span></div></div>
+    <div><div class="lbl"><label for="yg">内容量</label> <button type="button" class="i" data-tip="その値段で買った液の量です。2液なら、主剤と硬化剤を合わせた重さです。" aria-label="説明">i</button></div><div class="tm"><input id="yg" type="number" inputmode="decimal" min="0" step="any" placeholder="65"><span>g</span></div></div>
+    <div><div class="lbl"><label for="hv">いまある量</label> <button type="button" class="i" data-tip="手元に残っているレジン液の重さです。2液なら合わせた重さを入れます。" aria-label="説明">i</button></div><div class="tm"><input id="hv" type="number" inputmode="decimal" min="0" step="any" placeholder="40"><span>g</span></div></div>
+  </div>
+</div>
+
+<div class="res" id="res" aria-live="polite"></div>
+
+<div class="opts" id="fixbox" hidden>
+  <h3>主剤を出しすぎたら <button type="button" class="i" data-tip="先に主剤をカップに出したとき、それに合う硬化剤の量を出します。残りは0として計算します。" aria-label="説明">i</button></h3>
+  <div><div class="lbl"><label for="ga">カップに出した主剤</label> <button type="button" class="i" data-tip="カップの重さを引いた、主剤だけの量です。" aria-label="説明">i</button></div><div class="tm"><input id="ga" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 25"><span id="gu">g</span></div></div>
+  <div id="gr" style="font-weight:700"></div>
+</div>
+<div class="opts" style="border-color:#fcd34d;background:#fffbeb">
+  <h3>⚠️ 作る前に</h3>
+  <ul style="margin:0;padding-left:1.3em;line-height:1.75;font-size:.92rem"><li>窓を開けて換気し、手袋をつけます。固まる前の液が肌につくと、かぶれやアレルギーの原因になることがあります。</li><li>2液レジンは固まるときに熱を出します。一度にたくさん混ぜたり厚く流したりすると、熱くなって煙が出ることもあるので、説明書の量と厚さを守ってください。</li></ul>
+</div>
+
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>使い方</h2>
+<p>型にとろりと流しこんで、あと少しのところで液が足りない。混ぜなおしている間に、先に入れた分が固まりはじめる…。レジンでよくある失敗です。先に型の<mark class="t">体積</mark>を出しておけば、あわてずにすみます。このツールでは、<mark class="k">体積（mL）×比重＝重さ（g）</mark>で必要な量を計算し、カップに残る分も足して表示します。</p>
+<h2>ハートや動物の型は「水」ではかる</h2>
+<p>でこぼこした型は、はかりにのせて水を入れるのがいちばん確実です。水は1gが1mLなので、重さがそのまま体積になります。<mark class="t">比重</mark>が1.1の液なら、水が4.5g入る型にはレジンが約5g入ります。はかったあとは、すみに残った水気までしっかりかわかしましょう。</p>
+<h2>2液レジンは「重さの比」か「体積の比」か</h2>
+<p><mark class="t">主剤</mark>と<mark class="t">硬化剤</mark>の割合は、2：1や100：20など商品ごとにちがいます。同じ2：1でも、重さではかるのか量ではかるのかで中身が変わるため、<mark class="k">説明書の「重量比」「体積比」をかならず確かめてください</mark>。割合がずれると、何日待ってもベタベタしたままになることがあります。はかりは0.1g単位のものがおすすめです。</p>
+<h2>色と厚さ</h2>
+<p>着色剤は、ほんの少しでもよく色がつきます。入れすぎると固まりにくくなるので、着色剤の上限の範囲で少しずつ足してください。厚みのある作品は、何回かに分けて流すと、UVレジンなら光が奥まで届き、2液なら熱がこもりにくくなります。「<b>1回に流せる厚さ</b>」に説明書の数字を入れると、回数と1回分の量が出ます。計算はめやすで、入力した内容がこの端末の外に送られることはありません。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>型の形を選び、内側の大きさをmmで入れます（複雑な形は「水ではかる」）。</li><li>作る個数と、使うレジン液（1液か2液か）を選びます。</li><li>必要なg・mLと、主剤・硬化剤の量が出ます。</li></ol>
+  <div class="tips">💡 値段と内容量も入れると、1個の材料費がわかります。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+const $=id=>document.getElementById(id),qa=s=>[...document.querySelectorAll(s)];
+const num=id=>{const v=parseFloat($(id).value);return isFinite(v)&&v>0?v:0};
+const rv=n=>document.querySelector('input[name='+n+']:checked').value;
+const f=(x,d=1)=>(Math.round((x+1e-9)*10**d)/10**d).toLocaleString('ja-JP',{maximumFractionDigits:d});
+const g=x=>f(x,x<10?2:1); // 少ない量は0.01gまで
+const tip=(t,x)=>`${t} <button type="button" class="i" data-tip="${x}" aria-label="説明">i</button>`;
+const PI=Math.PI;
+// 形ごとの欄の名前と、体積（mm³）
+const SH={
+ 1:{a:['たて','型の内側のたての長さです。'],b:['よこ','型の内側のよこの長さです。'],h:['深さ','レジンを入れる深さです。ふちまで入れないなら、入れる高さにします。'],v:(a,b,h)=>a*b*h,t:'たて×よこ×深さ'},
+ 2:{a:['直径','円のはしからはしまで、いちばん長いところです。'],h:['深さ','レジンを入れる深さです。'],v:(a,b,h)=>PI*a*a/4*h,t:'半径×半径×3.14×深さ'},
+ 3:{a:['長い直径','だ円のいちばん長いところです。'],b:['短い直径','だ円のいちばん短いところです。'],h:['深さ','レジンを入れる深さです。'],v:(a,b,h)=>PI*a*b/4*h,t:'長い半径×短い半径×3.14×深さ'},
+ 4:{a:['直径','球のいちばん太いところの長さです。'],v:a=>PI*a**3/6,t:'4÷3×3.14×半径×半径×半径'},
+ 5:{a:['直径','半球の、平らな面の直径です。深さが半径と同じ、ちょうど半分の球として計算します。'],v:a=>PI*a**3/12,t:'球の体積÷2'},
+ 6:{a:['底のたて','底の四角のたての長さです。'],b:['底のよこ','底の四角のよこの長さです。'],h:['高さ','底からとがった先までの、まっすぐな高さです（ななめの辺ではありません）。'],v:(a,b,h)=>a*b*h/3,t:'たて×よこ×高さ÷3'},
+ 7:{a:['底の直径','底の円の直径です。'],h:['高さ','底からとがった先までの、まっすぐな高さです（ななめの辺ではありません）。'],v:(a,b,h)=>PI*a*a/12*h,t:'半径×半径×3.14×高さ÷3'},
+ 8:{}
+};
+let share='';
+function calc(){
+  const s=rv('sh'),S=SH[s],two=rv('lq')==='2',wt=s==='8';
+  ['a','b','h'].forEach(k=>{$('d-'+k).hidden=!S[k];if(S[k]){$('l-'+k).textContent=S[k][0];$('i-'+k).dataset.tip=S[k][1]}});
+  $('d-w').hidden=!wt;qa('.two2').forEach(e=>e.hidden=!two);
+  const V0=wt?num('wt'):S.v(num('a'),num('b'),num('h'))/1000,n=Math.floor(num('n')),sg=+$('sg').value,ls=+rv('ls')/100,inn=num('in');
+  const ra=num('ra'),rb=num('rb'),vol=rv('rt')==='v',U=vol?'mL':'g';$('fixbox').hidden=!(two&&ra&&rb);$('gu').textContent=U;
+  if(two&&ra&&rb){const x=num('ga');$('gr').innerHTML=x?`硬化剤を <span style="color:#1d4ed8;font-size:1.3rem">${g(x*rb/ra)}${U}</span> 入れます（合わせて ${g(x*(ra+rb)/ra)}${U}）`:'<span class="note">主剤の量を入れると、硬化剤の量が出ます。</span>'}
+  share='';const put=t=>$('res').innerHTML=t;
+  if(!V0)return put(`<div class="sub" style="margin:0">${wt?'型に入った水の重さ':'型の大きさ'}と作る個数を入れると、ここに必要な量が出ます。</div>`);
+  if(inn>=V0)return put('<p class="warn">中に入れる物の体積が、型の体積以上になっています。1個分の数字か確かめてください。</p>');
+  const V=V0-inn,N=n||1,mL=V*N*(1+ls),G=mL*sg;
+  let o=`<div class="lb">${tip('必要なレジン液'+(n?`（${n}個分）`:'（1個分）'),'型の体積×個数に、余分に作る量を足した量です。重さは体積×比重で出しています。')}</div><div class="big">${g(G)}g<small>（${g(mL)}mL）</small></div>`;
+  if(two){
+    if(ra&&rb){const T=vol?mL:G,A=T*ra/(ra+rb),B=T-A;o+=`<div class="ab"><div class="a">主剤<b>${g(A)}${U}</b></div><div class="b">硬化剤<b>${g(B)}${U}</b></div></div>`;
+      share+=`主剤 ${g(A)}${U}・硬化剤 ${g(B)}${U}（${f(ra,2)}：${f(rb,2)}・${vol?'体積':'重さ'}の比）\n`;
+      o+=`<div class="sub">${vol?'mLの目もりがあるカップや注射器型のスポイトではかります。体積の比を、そのままグラムではからないでください。':'はかりにカップをのせて0にし、主剤を入れたあと、硬化剤を足して合計 '+g(G)+'g にします。'}</div>`}
+    else o+='<p class="warn">「混ぜる割合」を入れると、主剤と硬化剤の量に分けます。</p>'}
+  if(num('cl')){const c=G*num('cl')/100;o+=`<div class="sub">着色剤: <b>${g(c)}g</b>（液の${f(num('cl'),2)}%）</div>`;share+=`着色剤 ${g(c)}g\n`}
+  o+=`<div class="sub">1個の体積: ${g(V0)}mL${inn?` − 中に入れる物 ${g(inn)}mL ＝ ${g(V)}mL`:''}（1個で約 ${g(V*sg)}g）${wt?'':`<br>式: ${S.t}（mm）÷ 1,000 ＝ mL`}</div>`;
+  const ly=num('ly'),dep=wt?0:s==='4'?num('a'):s==='5'?num('a')/2:num('h');
+  if(ly&&dep){const k=Math.ceil(dep/ly-1e-9);o+=`<div class="sub">厚さ ${f(dep)}mm なので、<b>${k}回</b>に分けて流します${k>1?`（1回 約${f(dep/k)}mm${/[123]/.test(s)?'・'+g(G/k)+'gずつ':''}）`:'（1回で大丈夫です）'}。</div>`;
+    if(k>1&&two)o+='<div class="note">2液は、流す回ごとに必要な分だけ混ぜてください。先に全部混ぜると、待っている間に固まります。</div>'}
+  else if(ly&&wt)o+='<div class="note">「水ではかる」では深さがわからないので、分ける回数は出せません。</div>';
+  const yp=num('yp'),yg=num('yg'),hv=num('hv'),one=V*(1+ls)*sg;
+  if(yp&&yg){o+=`<div class="sub">レジン代: 1個 約<b>${f(one*yp/yg,1)}円</b>${N>1?`、${N}個で約 ${f(G*yp/yg,0)}円`:''}。1本（1セット）で約 ${Math.floor(yg/one+1e-9).toLocaleString()}個作れます。</div>`;share+=`レジン代 1個 約${f(one*yp/yg,1)}円\n`}
+  if(hv){const c=Math.floor(hv/one+1e-9);o+=`<div class="sub">いまある ${f(hv)}g で、約 <b>${c.toLocaleString()}個</b>作れます${n&&c<n?`。あと ${g(G-hv)}g 足りません`:''}。</div>`}
+  if(two&&G>=100)o+='<p class="warn">一度に混ぜる量が多めです。熱がこもりやすいので、説明書の「一度に使える量」を確かめ、分けて混ぜてください。</p>';
+  if(!n)o+='<div class="note">※個数が空欄なので、1個分で計算しています。</div>';
+  put(o);
+  share=`レジン液 ${g(G)}g（${g(mL)}mL）・${N}個分\n`+share.trim();
+}
+const mainEl=document.querySelector('main');['input','change'].forEach(t=>mainEl.addEventListener(t,e=>{if(!e.target.closest('.memo'))calc()}));
+$('rq').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.v.split(',');['ra','rb'].forEach((k,i)=>{$(k).value=v[i];$(k).dispatchEvent(new Event('input',{bubbles:true}))})});
+window.btShare=()=>share;
+calc();window.addEventListener('load',calc);
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
