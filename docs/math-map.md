@@ -78,7 +78,7 @@
 | H22 ✅ | 極限 | tools/kyokugen.html | 数Ⅲ |
 | H23 ✅ | 複素数平面 | tools/fukuso.html | 数C |
 | H24 ✅ | 二次曲線・極座標 | tools/kyokusen.html | 数C |
-| H25 | 行列の計算 | tools/gyouretsu.html | 数C・大学 |
+| H25 ✅ | 行列の計算 | tools/gyouretsu.html | 数C・大学 |
 
 ## 計算ツールに向かないもの（作らない）
 - 図形の証明（合同・相似の証明）、式の証明、数学的帰納法: 答えが1つの計算ではない
