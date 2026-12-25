@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>コーヒーの分量計算｜豆は何グラム？お湯の量・アイス・水出しの比率と注ぐタイマー | べんりツール箱</title>
+<meta name="description" content="コーヒーの豆とお湯の量を、杯数と濃さから計算する無料ツール。ハンドドリップ・フレンチプレス・急冷アイスコーヒー・水出しに対応。粉が吸うお湯の分も足して計算し、注ぐ量とタイミングのタイマーつき。豆1袋で何杯とれるか、1杯いくらかの計算も可能。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.note{font-size:.85rem;color:var(--sub)}
+.opts>div{min-width:0}
+.opts h3{font-size:.95rem;margin:4px 0 0;display:flex;align-items:center;gap:6px}
+.md{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0 12px}
+.md.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.md label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-align:center;min-height:46px;padding:6px 4px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:700;font-size:.9rem;line-height:1.35;cursor:pointer}
+.md small{font-weight:500;font-size:.72rem;color:var(--sub)}
+.md input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0}
+.md label:has(input:checked){background:var(--accent);color:#fff;border-color:var(--accent)}
+.md label:has(input:checked) small{color:#dbeafe}
+.md label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts .md{margin:0}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g2>div{min-width:0}
+.tm{display:flex;align-items:center;gap:6px}
+.opts .tm input{width:100%;min-width:0;font-size:16px}
+.opts select{width:100%;font-size:16px}
+.tm span{flex:none;font-size:.9rem;white-space:nowrap}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.quick button{padding:6px 11px;font-size:.84rem;min-height:36px;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.7rem;font-weight:800;color:#1d4ed8;line-height:1.35;overflow-wrap:anywhere}
+.res .big small{font-size:.95rem;font-weight:600;color:var(--sub)}
+.res .sub{margin:6px 0 0;font-size:.92rem;line-height:1.8}
+.res svg{display:block;width:100%;height:auto;margin:10px 0 2px}
+.res ol,.res ul{margin:8px 0 0;padding-left:1.4em;line-height:1.8;font-size:.95rem}
+.warn{color:#b45309;font-weight:700;line-height:1.6;margin:6px 0 0;font-size:.92rem}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+.tw table{width:100%;border-collapse:collapse;font-size:.9rem}
+.tw th,.tw td{border-bottom:1px solid var(--line);padding:8px;text-align:right;white-space:nowrap}
+.tw th:first-child,.tw td:first-child{text-align:left}
+.tw th{background:#f8fafc;color:var(--sub);font-size:.8rem}
+.tw tr:last-child td{border-bottom:0}
+.tw tr.on td{background:#eff6ff;font-weight:700}
+.md.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g2{align-items:end}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0 0}
+.two.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.two div{border-radius:10px;padding:8px 4px;text-align:center;font-size:.85rem;font-weight:700;line-height:1.4}
+.two b{display:block;font-size:1.6rem;white-space:nowrap}.two.n3 b{font-size:1.25rem}.two b small{font-size:.6em}
+.two .be{background:#f3e8dc;color:#6b3e1d}.two .wa{background:#e0f2fe;color:#075985}.two .ic2{background:#eef2ff;color:#3730a3}
+.clock{font-size:3rem;font-weight:800;text-align:center;font-variant-numeric:tabular-nums;line-height:1.2}
+.now{text-align:center;font-weight:700;min-height:3.4em;line-height:1.6}.now b{color:#1d4ed8;font-size:1.3rem}
+.sp{list-style:none;margin:8px 0 0;padding:0}
+.sp li{display:grid;grid-template-columns:3.4em minmax(0,1fr) auto;gap:8px;align-items:center;padding:9px 8px;border-bottom:1px solid var(--line);font-size:.92rem;line-height:1.5}
+.sp li:last-child{border-bottom:0}.sp .t{font-weight:700;color:var(--sub);font-variant-numeric:tabular-nums}.sp .g{text-align:right;font-weight:800;white-space:nowrap}.sp .g small{display:block;font-weight:500;color:var(--sub);font-size:.74rem}
+.sp li.on{background:#eff6ff;border-radius:8px;box-shadow:inset 0 0 0 2px var(--accent)}.sp li.dn{opacity:.5}
+.btns{display:grid;grid-template-columns:2fr 1fr;gap:8px}.btns button{min-height:48px;font-weight:700}
+@media(max-width:350px){.md label{font-size:.8rem}.md small{font-size:.66rem}}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>コーヒーの分量計算</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">飲みたい杯数と濃さから、コーヒー豆が何gで、お湯が何mL必要かを計算します。急冷アイスと水出し、注ぐ量を教えるタイマー、豆1袋で何杯とれて1杯いくらかの計算も可能。</p>
+<p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
+<div class="md "><label><input type="radio" name="mode" id="m1" value="1" checked><span>ドリップ</span><small>ペーパーなど</small></label><label><input type="radio" name="mode" id="m2" value="2"><span>フレンチプレス</span><small>つけて待つ</small></label><label><input type="radio" name="mode" id="m3" value="3"><span>急冷アイス</span><small>氷に落とす</small></label><label><input type="radio" name="mode" id="m4" value="4"><span>水出し</span><small>冷蔵庫で8時間</small></label></div>
+<div class="opts">
+  <h3>① 作る量 <button type="button" class="i" data-tip="飲む量から計算するか、いまある豆の量から計算するかを選びます。" aria-label="説明">i</button></h3>
+  <div class="md "><label><input type="radio" name="fr" id="fc" value="c" checked><span>飲む量から</span><small>杯数を入れる</small></label><label><input type="radio" name="fr" id="fb" value="b"><span>豆の量から</span><small>あるだけ使う</small></label></div>
+  <div class="g2">
+    <div id="d-n"><div class="lbl"><label for="n">杯数</label> <button type="button" class="i" data-tip="作るコーヒーの杯数です。" aria-label="説明">i</button></div><div class="tm"><input id="n" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 2"><span>杯</span></div></div>
+    <div id="d-bn"><div class="lbl"><label for="bn">豆の量</label> <button type="button" class="i" data-tip="使う豆（粉）の重さです。豆のままでも、ひいた粉でも重さは同じです。" aria-label="説明">i</button></div><div class="tm"><input id="bn" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 20"><span>g</span></div></div>
+    <div id="d-ml"><div class="lbl"><label for="ml">1杯の量</label> <button type="button" class="i" data-tip="カップに入れるコーヒーの量です。ふつうのコーヒーカップで120〜150mL、マグカップで200〜250mLくらいです。" aria-label="説明">i</button></div><div class="tm"><input id="ml" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 150"><span>mL</span></div></div>
+  </div>
+  <div class="quick" id="mq"><button type="button" data-v="120">120 カップ</button><button type="button" data-v="150">150</button><button type="button" data-v="200">200 マグ</button><button type="button" data-v="300">300 大きめ</button><button type="button" data-v="400">400 水筒</button></div>
+</div>
+<div class="opts">
+  <h3>② 濃さ <button type="button" class="i" data-tip="豆1gに対して、お湯（水）を何g使うかの比率です。数字が小さいほど濃くなります。豆の種類や煎り方、ひき方でも変わるので、好みで少しずつ動かしてください。" aria-label="説明">i</button></h3>
+  <div class="md n4"><label><input type="radio" name="st" id="s1" value="1"><span>濃いめ</span><small></small></label><label><input type="radio" name="st" id="s2" value="2" checked><span>ふつう</span><small></small></label><label><input type="radio" name="st" id="s3" value="3"><span>うすめ</span><small></small></label><label><input type="radio" name="st" id="s4" value="4"><span>自分で</span><small>1：いくつ</small></label></div>
+  <div id="d-x"><div class="lbl"><label for="x">豆1gに対するお湯の量</label> <button type="button" class="i" data-tip="たとえば16と入れると、豆10gにお湯160gの割合（1：16）になります。" aria-label="説明">i</button></div><div class="tm"><input id="x" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 16"><span>g</span></div></div>
+  <div id="d-ice"><div class="lbl">氷の割合 <button type="button" class="i" data-tip="使う水全部のうち、氷にする割合です。残りをお湯で注ぎます。40%なら、氷がだいたい溶けてちょうど冷えるくらいです。" aria-label="説明">i</button></div><div class="md n3"><label><input type="radio" name="ic" id="i1" value="30"><span>30%</span><small>ぬるめ</small></label><label><input type="radio" name="ic" id="i2" value="40" checked><span>40%</span><small>おすすめ</small></label><label><input type="radio" name="ic" id="i3" value="50"><span>50%</span><small>よく冷える</small></label></div></div>
+</div>
+<div class="res" id="res" aria-live="polite"></div>
+<div class="opts" id="tbox" hidden>
+  <h3><span id="tt">注ぐタイマー</span> <button type="button" class="i" data-tip="はかりにドリッパーとサーバーをのせて0にし、表示の重さになるまで注ぎます。時間と回数はひとつの例です。落ちるのが早すぎるなら粉を細かく、遅すぎるなら粗くすると整います。" aria-label="説明">i</button></h3>
+  <div class="clock" id="ck">0:00</div><div class="now" id="nw"></div>
+  <div class="btns"><button type="button" id="go">スタート</button><button type="button" class="ghost" id="rs">もどす</button></div>
+  <label><input type="checkbox" id="snd"> 注ぐタイミングで音を鳴らす <button type="button" class="i" data-tip="消音モードや音量によっては聞こえないことがあります。Androidでは、ふるえてもお知らせします。" aria-label="説明">i</button></label>
+  <ol class="sp" id="sp"></ol>
+</div>
+<div class="opts">
+  <h3>③ 豆のねだん（わかれば） <button type="button" class="i" data-tip="豆1袋の値段と量を入れると、1杯いくらか、1袋で何杯とれるかが出ます。" aria-label="説明">i</button></h3>
+  <div class="g2">
+    <div id="d-yp"><div class="lbl"><label for="yp">1袋の値段</label> <button type="button" class="i" data-tip="買った豆1袋の値段です。" aria-label="説明">i</button></div><div class="tm"><input id="yp" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 1200"><span>円</span></div></div>
+    <div id="d-yg"><div class="lbl"><label for="yg">1袋の量</label> <button type="button" class="i" data-tip="豆1袋の重さです。袋のうらに書いてあります。" aria-label="説明">i</button></div><div class="tm"><input id="yg" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 200"><span>g</span></div></div>
+    <div id="d-dy"><div class="lbl"><label for="dy">1日に飲む杯数</label> <button type="button" class="i" data-tip="1袋で何日もつかの計算に使います。" aria-label="説明">i</button></div><div class="tm"><input id="dy" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 2"><span>杯</span></div></div>
+    <div id="d-sv"><div class="lbl"><label for="sv">お店で買うと1杯</label> <button type="button" class="i" data-tip="コンビニやカフェの1杯の値段です。入れると、1か月（30日）でいくら差が出るかがわかります。" aria-label="説明">i</button></div><div class="tm"><input id="sv" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 180"><span>円</span></div></div>
+  </div>
+  <div id="cost" style="font-size:.95rem;line-height:1.8"></div>
+</div>
+
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>使い方</h2>
+<p>朝、まだ静かな台所でお湯がわくのを待つ時間。いい香りがしてきたのに、飲んでみたらうすかった…という日はありませんか。コーヒーの濃さは、豆とお湯の<mark class="t">比率</mark>でほとんど決まります。杯数と1杯の量を入れると、豆のグラム数と、注ぐお湯の量が出ます。</p>
+<h2>お湯は、飲む量より多めに注ぐ</h2>
+<p>ひいた粉はお湯を吸って、カップには落ちてきません。吸う量は<mark class="k">豆1gにつき約2g</mark>がめやすで、豆20gなら40mLほど減ります。このツールでは、その分を足してお湯の量を出しています。レシピの「お湯の量」と「できあがりの量」は別のものなので、本やサイトの分量を見るときも確かめてみてください。</p>
+<h2>淹れ方ごとの比率のめやす</h2>
+<p>ハンド<mark class="t">ドリップ</mark>は豆1に対してお湯15〜17、<mark class="t">フレンチプレス</mark>は12〜15、<mark class="t">水出し</mark>は8〜12くらいがよく使われます。「<b>ふつう</b>」はこの範囲を参考に、このサイトで決めた値です。お湯の温度は90〜96℃が一般的で、苦いと感じたら少し下げ、すっぱいと感じたら上げるか、粉を細かくすると味が変わります。</p>
+<h2>アイスコーヒーは、氷も水のうち</h2>
+<p><mark class="t">急冷</mark>アイスは、サーバーに入れた氷の上へ熱いコーヒーを落とします。氷が溶けて水になるので、<mark class="k">その分だけお湯を減らす</mark>のがコツ。いつもの量のお湯で淹れて氷に注ぐと、うすくなってしまいます。水出しは粉を水につけて、冷蔵庫で8時間ほど待つだけ。寝る前に仕込めば、朝にはできあがっています。できたら粉を取り出し、冷蔵庫に入れて早めに飲みきりましょう。</p>
+<h2>スプーンではなく、はかりで</h2>
+<p>メジャースプーン1杯の量は、メーカーによって8〜12gとちがいます。同じ「すりきり1杯」でも味が変わるので、キッチンのはかりがあると、おいしかった日の味をまた作れます。計算はめやすで、入力した内容がこの端末の外に送られることはありません。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>淹れ方を選び、杯数と1杯の量を入れます。</li><li>濃さを選ぶと、豆とお湯の量が出ます。</li><li>「スタート」を押し、表示の重さになるまでお湯を注ぎます。</li></ol>
+  <div class="tips">💡 豆が少ししか残っていないときは「豆の量から」を選ぶと、何杯作れるかがわかります。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+const $=id=>document.getElementById(id),qa=s=>[...document.querySelectorAll(s)];
+const num=id=>{const v=parseFloat($(id).value);return isFinite(v)&&v>0?v:0};
+const rv=n=>document.querySelector('input[name='+n+']:checked').value;
+const f=(x,d=0)=>(Math.round((x+1e-9)*10**d)/10**d).toLocaleString('ja-JP',{maximumFractionDigits:d});
+const tip=(t,x)=>`${t} <button type="button" class="i" data-tip="${x}" aria-label="説明">i</button>`;
+const ms=s=>(s/60|0)+':'+String(s%60).padStart(2,'0');
+const AB=2; // 粉1gが吸う水（g）のめやす
+const RT={1:[14,16,18],2:[12,14,16],3:[13,15,17],4:[10,12.5,15]}; // 豆1gに対する水（g）: 濃いめ・ふつう・うすめ
+let share='',plan=[],R=null;
+function calc(){
+  const m=rv('mode'),st=rv('st'),byB=rv('fr')==='b',cold=m==='4',ice=m==='3',wn=cold?'水':'お湯';
+  [1,2,3].forEach(i=>$('s'+i).parentNode.querySelector('small').textContent='1：'+RT[m][i-1]);
+  $('d-x').hidden=st!=='4';$('d-ice').hidden=!ice;$('d-n').hidden=byB;$('d-bn').hidden=!byB;
+  document.querySelector('label[for=x]').textContent=`豆1gに対する${ice?'お湯＋氷':wn}の量`;
+  const x=st==='4'?num('x'):RT[m][st-1],ml=num('ml'),n=num('n');R=null;share='';$('tbox').hidden=true;$('cost').innerHTML='<span class="note">作る量と、1袋の値段・量を入れると出ます。</span>';
+  const put=t=>$('res').innerHTML=t,ask=t=>put(`<div class="sub" style="margin:0">${t}</div>`);
+  if(st==='4'&&!x)return ask('豆1gに対する量を入れてください。迷ったら16くらいから始めます。');
+  if(x<=AB+1)return put('<p class="warn" style="margin:0">比率が小さすぎます。粉がほとんどの水を吸ってしまうので、4以上の数字を入れてください。</p>');
+  let g,W,V;
+  if(byB){g=num('bn');if(!g)return ask('豆の量を入れると、注ぐ量とできあがりの量が出ます。');W=g*x;V=W-g*AB}
+  else{V=n*ml;if(!V)return ask('杯数と1杯の量を入れると、ここに豆とお湯の量が出ます。');g=V/(x-AB);W=g*x}
+  const c=byB?(ml?V/ml:0):n,ip=+rv('ic')/100,I=ice?W*ip:0,H=W-I;R={g,H,I,V,c,m};
+  let o=`<div class="lb">${tip('用意するもの',`粉が吸って落ちてこない分（豆1gにつき約${AB}g）も足した量です。水やお湯は1gが約1mLなので、はかりのgで量れます。`)}</div><div class="two${ice?' n3':''}"><div class="be">豆<b>${f(g,1)}<small>g</small></b></div><div class="wa">${wn}<b>${f(H)}<small>g</small></b></div>${ice?`<div class="ic2">氷<b>${f(I)}<small>g</small></b></div>`:''}</div>`;
+  o+=`<div class="sub">できあがり: 約 <b>${f(V)}mL</b>${c&&(byB||n!==1)?`（${f(ml)}mL × ${f(c,1)}杯）`:''}</div><div class="note">比率 1：${f(x,1)}。${wn}${ice?'＋氷':''} ${f(W)}g のうち、約${f(g*AB)}g は粉に残ります。</div>`;
+  o+=`<div class="note">はかりがないとき: 10gのスプーンで約${f(g/10,1)}杯（スプーンの大きさは8〜12gと商品でちがいます）。</div>`;
+  if(ice){const h=H-g*AB,T=(h*85-80*I)/(h+I);if(T>15)o+='<p class="warn">氷が少なめなので、冷たくなりきらないかもしれません。飲むときに氷を足すか、氷の割合をふやしてください。</p>';o+='<div class="note">氷はサーバーに先に入れ、その上に落とします。落ちきったら、よくまぜて氷を溶かします。</div>'}
+  if(cold){const d=new Date(Date.now()+8*36e5);o+=`<ol><li>粉をお茶パックか水出し用のポットに入れます（中細びき〜中びき）。</li><li>水 ${f(H)}g を注ぎ、粉全体をしめらせます。</li><li>冷蔵庫で約8時間。いま仕込むと、<b>${d.getDate()!==new Date().getDate()?'明日の':'今日の'}${d.getHours()}時${String(d.getMinutes()).padStart(2,'0')}分ごろ</b>にできあがります。</li><li>粉を取り出して、冷蔵庫に入れます。</li></ol>`}
+  if(g>60&&!cold)o+='<p class="warn">豆が多めです。ドリッパーやポットに入りきるか確かめて、入らなければ2回に分けて淹れてください。</p>';
+  if(g<8&&(m==='1'||ice))o+='<div class="note">豆が少ないと、お湯が早く落ちて味がうすくなりやすいです。少し細かくひくか、2杯分まとめて淹れるのがおすすめです。</div>';
+  put(o);
+  share=`☕ ${{1:'ドリップ',2:'フレンチプレス',3:'急冷アイス',4:'水出し'}[m]} ${f(V)}mL\n豆 ${f(g,1)}g・${wn} ${f(H)}g${ice?`・氷 ${f(I)}g`:''}（1：${f(x,1)}）`;
+  // 注ぐ手順
+  if(!cold){$('tbox').hidden=false;
+    if(m==='2'){$('tt').textContent='待つタイマー';plan=[[0,'お湯を全部注いで、軽くまぜる',H],[30,'ふたをして、そのまま待つ',0],[240,'ゆっくり押し下げて、すぐ注ぐ',0]]}
+    else{$('tt').textContent='注ぐタイマー';const b=Math.min(g*2,H*.3),q=(H-b)/3;plan=[[0,'蒸らし: 全体をしめらせる',b],[30,'1回目: 円をかくように注ぐ',b+q],[75,'2回目',b+q*2],[105,'3回目（注ぐのはここまで）',H],[180,'落ちきったら、ドリッパーを外す',0]]}
+    draw()}
+  const yp=num('yp'),yg=num('yg'),dy=num('dy'),sv=num('sv');
+  if(yp&&yg){const G=g*yp/yg;let t=`今回の豆代: <b>${f(G,G<100?1:0)}円</b>`;
+    if(c){const one=G/c,k=yg/(g/c);t+=`・1杯あたり <b>${f(one,1)}円</b><br>1袋で約 <b>${f(Math.floor(k+1e-9))}杯</b>`;if(dy)t+=`（1日${f(dy,1)}杯で約${f(Math.floor(k/dy+1e-9))}日分）`;share+=`\n豆代 1杯 約${f(one,1)}円`;
+      if(sv&&dy){const d=(sv-one)*dy*30;t+=`<br>お店で買うのとくらべて、1か月（30日）で約 <b>${f(Math.abs(d))}円</b> ${d>=0?'浮きます':'高くなります'}。`}else if(sv)t+='<br><span class="note">「1日に飲む杯数」も入れると、お店との差が出ます。</span>'}
+    else t+='<br><span class="note">「1杯の量」も入れると、1杯あたりの値段が出ます。</span>';
+    $('cost').innerHTML=t}
+}
+// ---- タイマー ----
+let t0=0,acc=0,tm=null,last=-1,lock=null,ac=null;
+const el=()=>acc+(t0?(Date.now()-t0)/1000:0);
+function draw(){
+  const s=Math.floor(el()),on=t0||acc>0;let k=-1;if(on)plan.forEach((p,i)=>{if(s>=p[0])k=i});
+  $('ck').textContent=ms(s);
+  $('sp').innerHTML=plan.map((p,i)=>`<li class="${i===k?'on':i<k?'dn':''}"><span class="t">${ms(p[0])}</span><span>${p[1]}</span><span class="g">${p[2]?`${f(p[2])}g<small>${i&&p[2]?'＋'+f(p[2]-(plan[i-1][2]||0))+'g':'まで'}</small>`:''}</span></li>`).join('');
+  const nx=plan[k+1];$('nw').innerHTML=k<0?'スタートと同時に注ぎはじめます':`${plan[k][1]}${plan[k][2]?`<br><b>${f(plan[k][2])}g</b> まで`:''}${nx?`<br><span class="note">つぎまで ${nx[0]-s}秒</span>`:'<br><span class="note">できあがり ☕</span>'}`;
+  if(t0&&k!==last){if(k>0){try{navigator.vibrate&&navigator.vibrate(300)}catch{}if($('snd').checked)beep()}last=k}
+  $('go').textContent=t0?'一時停止':acc>0?'つづける':'スタート';
+}
+function beep(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();[0,.25].forEach(d=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;g.gain.setValueAtTime(.25,ac.currentTime+d);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d+.2);o.connect(g).connect(ac.destination);o.start(ac.currentTime+d);o.stop(ac.currentTime+d+.2)})}catch{}}
+async function wake(on){try{if(on&&navigator.wakeLock)lock=await navigator.wakeLock.request('screen');else if(lock){await lock.release();lock=null}}catch{}}
+function stop(){acc=el();t0=0;clearInterval(tm);tm=null;wake(false)}
+$('go').onclick=()=>{if(t0)stop();else{t0=Date.now();clearInterval(tm);tm=setInterval(()=>{draw();if(el()>1800){stop();draw()}},250);wake(true);if($('snd').checked&&!acc)beep()}draw()};
+$('rs').onclick=()=>{stop();acc=0;last=-1;draw()};
+const mainEl=document.querySelector('main');['input','change'].forEach(t=>mainEl.addEventListener(t,e=>{if(e.target.closest('.memo'))return;if(e.target.name==='mode'){stop();acc=0;last=-1}calc()}));
+$('mq').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('ml').value=b.dataset.v;$('ml').dispatchEvent(new Event('input',{bubbles:true}))});
+window.btShare=()=>share;
+calc();window.addEventListener('load',calc);
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
