@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>プランター・鉢の土の量の計算｜何リットル・何袋？肥料のうすめ方と株間も | べんりツール箱</title>
+<meta name="description" content="プランターや植木鉢に入る土が何リットルで、何袋買えばよいかを計算する無料ツール。鉢の号数（3号〜10号）や大きさから計算でき、鉢底石、赤玉土と腐葉土の配合にも対応。液体肥料を500倍・1000倍にうすめる量、株の間かくから何株植えられるかの計算も可能。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.note{font-size:.85rem;color:var(--sub)}
+.opts>div{min-width:0}
+.opts h3{font-size:.95rem;margin:4px 0 0;display:flex;align-items:center;gap:6px}
+.md{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0 12px}
+.md.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.md label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-align:center;min-height:46px;padding:6px 4px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:700;font-size:.9rem;line-height:1.35;cursor:pointer}
+.md small{font-weight:500;font-size:.72rem;color:var(--sub)}
+.md input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0}
+.md label:has(input:checked){background:var(--accent);color:#fff;border-color:var(--accent)}
+.md label:has(input:checked) small{color:#dbeafe}
+.md label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts .md{margin:0}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g2>div{min-width:0}
+.tm{display:flex;align-items:center;gap:6px}
+.opts .tm input{width:100%;min-width:0;font-size:16px}
+.opts select{width:100%;font-size:16px}
+.tm span{flex:none;font-size:.9rem;white-space:nowrap}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.quick button{padding:6px 11px;font-size:.84rem;min-height:36px;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.7rem;font-weight:800;color:#1d4ed8;line-height:1.35;overflow-wrap:anywhere}
+.res .big small{font-size:.95rem;font-weight:600;color:var(--sub)}
+.res .sub{margin:6px 0 0;font-size:.92rem;line-height:1.8}
+.res svg{display:block;width:100%;height:auto;margin:10px 0 2px}
+.res ol,.res ul{margin:8px 0 0;padding-left:1.4em;line-height:1.8;font-size:.95rem}
+.warn{color:#b45309;font-weight:700;line-height:1.6;margin:6px 0 0;font-size:.92rem}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+.tw table{width:100%;border-collapse:collapse;font-size:.9rem}
+.tw th,.tw td{border-bottom:1px solid var(--line);padding:8px;text-align:right;white-space:nowrap}
+.tw th:first-child,.tw td:first-child{text-align:left}
+.tw th{background:#f8fafc;color:var(--sub);font-size:.8rem}
+.tw tr:last-child td{border-bottom:0}
+.tw tr.on td{background:#eff6ff;font-weight:700}
+.md.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.md.n4 label{font-size:.82rem}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:end}.g3>div{min-width:0}
+.g2{align-items:end}
+.g3 .lbl{font-size:.8rem;gap:4px}
+.opts .g3 .tm{gap:3px}.opts .g3 .tm span{font-size:.8rem}
+.opts .g3 .tm input{padding:8px 5px;-moz-appearance:textfield;appearance:textfield}
+.g3 input::-webkit-inner-spin-button{display:none}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>プランターの土と肥料の量</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">鉢の号数やプランターの大きさから、土が何リットルで何袋いるかを計算します。土の配合、肥料のうすめ方、何株植えられるかの計算も可能。</p>
+<p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
+
+<div class="md n3" role="radiogroup" aria-label="調べること">
+  <label><input type="radio" name="mode" id="m1" value="1" checked>土の量<small>何L・何袋</small></label>
+  <label><input type="radio" name="mode" id="m2" value="2">肥料の量<small>うすめ方</small></label>
+  <label><input type="radio" name="mode" id="m3" value="3">株の数<small>何株植わる</small></label>
+</div>
+
+<div class="opts" id="ps">
+  <h3>① 鉢の形と大きさ <button type="button" class="i" data-tip="商品に「容量○L」と書いてあれば、「容量」がいちばん正確です。わからないときは、号数か、内側の大きさをはかって入れます。" aria-label="説明">i</button></h3>
+  <div class="md n4"><label><input type="radio" name="sh" id="sh1" value="1" checked>号数</label><label><input type="radio" name="sh" id="sh2" value="2">四角</label><label><input type="radio" name="sh" id="sh3" value="3">丸</label><label id="l4"><input type="radio" name="sh" id="sh4" value="4">容量</label></div>
+  <div id="d-go"><div class="lbl"><label for="go">鉢の号数</label> <button type="button" class="i" data-tip="1号は直径3cmです。5号なら直径15cm。土の量は、深さが直径と同じくらいのふつうの鉢のめやすです。深い鉢はもっと多く、浅い鉢は少なくなります。" aria-label="説明">i</button></div>
+    <select id="go"><option value="0">えらんでください</option><option value="3">3号（直径9cm）</option><option value="4">4号（直径12cm）</option><option value="5">5号（直径15cm）</option><option value="6">6号（直径18cm）</option><option value="7">7号（直径21cm）</option><option value="8">8号（直径24cm）</option><option value="9">9号（直径27cm）</option><option value="10">10号（直径30cm）</option></select></div>
+  <div class="g3" id="d-sz" hidden>
+    <div><div class="lbl"><label for="a" id="l-a">長さ</label> <button type="button" class="i" data-tip="鉢の内側の、上のふちではかった大きさです。外側ではかると、土の量が多めに出てしまいます。" aria-label="説明">i</button></div><div class="tm"><input id="a" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 60"><span>cm</span></div></div>
+    <div id="d-b"><div class="lbl"><label for="b">幅</label> <button type="button" class="i" data-tip="長さと直角の向きの、内側の大きさです。" aria-label="説明">i</button></div><div class="tm"><input id="b" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 18"><span>cm</span></div></div>
+    <div id="d-d"><div class="lbl"><label for="d">深さ</label> <button type="button" class="i" data-tip="内側の、底からふちまでの深さです。" aria-label="説明">i</button></div><div class="tm"><input id="d" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 18"><span>cm</span></div></div>
+  </div>
+  <div class="g2" id="d-tp" hidden>
+    <div><div class="lbl"><label for="tp">底の細さ</label> <button type="button" class="i" data-tip="多くの鉢は、底にいくほど細くなっています。見た目に近い物をえらんでください。" aria-label="説明">i</button></div><select id="tp"><option value="1">まっすぐ</option><option value="0.9">少し細い</option><option value="0.8" selected>細い</option><option value="0.65">かなり細い</option></select></div>
+    <div><div class="lbl"><label for="ws">上のあき</label> <button type="button" class="i" data-tip="水やりのときに水がたまる場所です。ウォータースペースといいます。ふちいっぱいまで土を入れると、水と土があふれます。大きさに合わせて1〜4cmくらいあけます。" aria-label="説明">i</button></div><div class="tm"><input id="ws" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 2"><span>cm</span></div></div>
+  </div>
+  <div id="d-vl" hidden><div class="lbl"><label for="vl">1つに入る土の量</label> <button type="button" class="i" data-tip="商品に書いてある容量です。長さ65cmの一般的なプランターは12〜14Lくらいです。" aria-label="説明">i</button></div><div class="tm"><input id="vl" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 13"><span>L</span></div>
+    <div class="quick" id="vq" style="margin-top:8px"><button type="button" data-v="13">65cmプランター（約13L）</button></div></div>
+</div>
+
+<div class="opts" id="p1">
+  <h3>② 土の買い方 <button type="button" class="i" data-tip="鉢の数と、買う袋の大きさを入れると、何袋いるかと費用が出ます。" aria-label="説明">i</button></h3>
+  <div class="g2">
+    <div><div class="lbl"><label for="n">鉢の数</label> <button type="button" class="i" data-tip="同じ大きさの鉢がいくつあるかです。空欄なら1つ分で計算します。" aria-label="説明">i</button></div><div class="tm"><input id="n" type="number" inputmode="numeric" min="0" placeholder="例: 3"><span>こ</span></div></div>
+    <div><div class="lbl"><label for="st">鉢底石</label> <button type="button" class="i" data-tip="水はけをよくするため、底に入れる軽い石です。底がかくれるくらいなら10%、厚めに入れるなら20%がめやすです。石の分だけ土がへります。" aria-label="説明">i</button></div><select id="st"><option value="0">入れない</option><option value="0.1" selected>10%くらい</option><option value="0.2">20%くらい</option></select></div>
+    <div><div class="lbl"><label for="bg">1袋の量</label> <button type="button" class="i" data-tip="買う予定の土の袋に書いてある量です。" aria-label="説明">i</button></div><div class="tm"><input id="bg" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 14"><span>L</span></div></div>
+    <div><div class="lbl"><label for="bp">1袋の値段</label> <button type="button" class="i" data-tip="入れると、土の費用が出ます。" aria-label="説明">i</button></div><div class="tm"><input id="bp" type="number" inputmode="numeric" min="0" placeholder="例: 600"><span>円</span></div></div>
+  </div>
+  <div><div class="lbl"><label for="mx">自分で土をまぜる</label> <button type="button" class="i" data-tip="買った培養土をそのまま使うなら「まぜない」です。赤玉土7・腐葉土3は、草花や野菜によく使われる基本の割合です。" aria-label="説明">i</button></div><select id="mx"><option value="">まぜない（培養土をそのまま）</option><option value="赤玉土7,腐葉土3">赤玉土7：腐葉土3</option><option value="赤玉土6,腐葉土4">赤玉土6：腐葉土4</option><option value="古い土7,新しい土3">古い土7：新しい培養土3</option><option value="古い土5,新しい土5">古い土5：新しい培養土5</option></select></div>
+</div>
+
+<div class="opts" id="p2" hidden>
+  <h3>水でうすめる肥料 <button type="button" class="i" data-tip="液体の肥料や、水にとかす肥料です。うすめる倍率は、かならず商品の説明書どおりにしてください。こすぎると根をいためます。" aria-label="説明">i</button></h3>
+  <div class="g2">
+    <div><div class="lbl"><label for="kb">うすめる倍率</label> <button type="button" class="i" data-tip="「1000倍」は、できあがり1000に対して肥料が1です。1Lなら1mLになります。" aria-label="説明">i</button></div><div class="tm"><input id="kb" type="number" inputmode="numeric" min="0" placeholder="例: 500"><span>倍</span></div></div>
+    <div><div class="lbl"><label for="kw">作る量</label> <button type="button" class="i" data-tip="じょうろに入れる水の量です。2Lのペットボトルなら2と入れます。" aria-label="説明">i</button></div><div class="tm"><input id="kw" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 4"><span>L</span></div></div>
+  </div>
+  <div class="quick" id="kq"><button type="button" data-v="250">250倍</button><button type="button" data-v="500">500倍</button><button type="button" data-v="1000">1000倍</button><button type="button" data-v="2000">2000倍</button></div>
+  <h3 style="margin-top:8px">土にまぜる・まく肥料 <button type="button" class="i" data-tip="粒や粉の肥料です。袋に「土10Lに20g」のように書いてあります。" aria-label="説明">i</button></h3>
+  <div class="g2">
+    <div><div class="lbl"><label for="hg">土10Lあたり</label> <button type="button" class="i" data-tip="肥料の袋に書いてある、土10Lに使う量です。「1Lに2g」と書いてあれば20と入れます。" aria-label="説明">i</button></div><div class="tm"><input id="hg" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 20"><span>g</span></div></div>
+    <div><div class="lbl"><label for="hs">土の量</label> <button type="button" class="i" data-tip="肥料をまぜる土の量です。空欄なら、「土の量」で計算した量を使います。" aria-label="説明">i</button></div><div class="tm"><input id="hs" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 13"><span>L</span></div></div>
+  </div>
+</div>
+
+<div class="opts" id="p3" hidden>
+  <h3>② 株の間かく <button type="button" class="i" data-tip="種の袋や、苗についているラベルに「株間○cm」と書いてあります。たとえば、ほうれん草は6〜7cm、枝豆は20〜25cm、レタスは30cmくらいです。" aria-label="説明">i</button></h3>
+  <div class="g2">
+    <div><div class="lbl"><label for="kk">株間</label> <button type="button" class="i" data-tip="となりの株とのあいだです。" aria-label="説明">i</button></div><div class="tm"><input id="kk" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 20"><span>cm</span></div></div>
+    <div id="d-jk"><div class="lbl"><label for="jk">列の間かく</label> <button type="button" class="i" data-tip="「条間（じょうかん）」のことです。2列以上にならべるときの、列と列のあいだです。空欄なら株間と同じにします。" aria-label="説明">i</button></div><div class="tm"><input id="jk" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 15"><span>cm</span></div></div>
+  </div>
+</div>
+<div class="res" id="res"></div>
+
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>使い方</h2>
+<p>園芸売り場で、14Lと25Lの土の袋を前に立ち止まる。重い袋を2つかかえて帰ったら、1つ余った。そんな買い物をへらすためのツールです。<b>鉢の号数</b>か、プランターの内側の大きさを入れると、必要な土の量と袋の数が出ます。</p>
+<h2>「号」は直径3cmずつ</h2>
+<p>植木鉢の大きさを表す<mark class="t">号</mark>は、<mark class="k">1号につき直径3cm</mark>です。3号なら9cm、10号なら30cm。土の量は、3号で約0.3L、5号で約1L、7号で約3Lと、号数が2つ上がるだけで3倍ほどになります。直径だけでなく深さも大きくなるからです。同じ10号でも、野菜用の深い鉢には15Lほど入る物があるので、商品に容量が書いてあれば、そちらを使ってください。</p>
+<h2>上は少しあけておく</h2>
+<p>ふちから1〜4cmほどあけた場所を<mark class="t">ウォータースペース</mark>といいます。水やりのとき、ここに水がたまってから、ゆっくり土にしみこみます。土は水をやると少し沈むので、はじめに量が少し余るくらいでちょうどよくなります。</p>
+<h2>液体肥料のうすめ方</h2>
+<p>500倍なら水1Lに2mL、1000倍なら1mLです。<mark class="k">こくしても早く育つわけではなく、根をいためる原因になります</mark>。迷ったら、うすいほうを選びましょう。ペットボトルのふたは、すり切りで約7mLがめやすですが、少ない量はスポイトや計量スプーンではかると確実です。使った道具は、料理用と分けてください。</p>
+<h2>何株植えられる？</h2>
+<p>苗は小さく見えても、葉を広げると場所を取ります。<mark class="t">株間</mark>をつめすぎると風通しが悪くなり、病気や虫がふえやすくなります。トマトやナスのような実のなる野菜は、間かくだけでなく土の量も大切で、1株に20〜30Lほどあると育てやすいといわれます。計算はめやすで、入力した内容がこの端末の外に送られることはありません。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>「土の量」「肥料の量」「株の数」からえらびます。</li><li>鉢の号数か、内側の大きさを入れます。</li><li>必要な土の量・袋の数・肥料の量・株の数が出ます。</li></ol>
+  <div class="tips">💡 「容量○L」と書いてある鉢は、「容量」をえらぶといちばん正確です。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+const $=id=>document.getElementById(id),qa=s=>[...document.querySelectorAll(s)];
+const num=id=>{const v=parseFloat($(id).value);return isFinite(v)&&v>0?v:0};
+const rv=n=>document.querySelector('input[name='+n+']:checked').value;
+const f=(x,d=1)=>(Math.round((x+1e-9)*10**d)/10**d).toLocaleString('ja-JP',{maximumFractionDigits:d});
+const g=x=>f(x,x<10?2:1),up=x=>Math.ceil(x-1e-6);
+const tip=(t,x)=>`${t} <button type="button" class="i" data-tip="${x}" aria-label="説明">i</button>`;
+const GO={3:.3,4:.6,5:1,6:2,7:3,8:5,9:7,10:8.5}; // 号数ごとの土の量（L）。ふつうの深さの鉢のめやす
+let share='';
+// 鉢1つに入る量（L）。石もふくむ。まだ入っていなければ 0
+function vol(){
+  const s=rv('sh');if(s==='1')return GO[$('go').value]||0;if(s==='4')return num('vl');
+  const a=num('a'),b=num('b'),h=num('d')-num('ws'),k=+$('tp').value;if(h<=0)return 0;
+  return (s==='2'?a*b:Math.PI*a*a/4)*h*k/1000;
+}
+function calc(){
+  const m=rv('mode');let s=rv('sh');
+  [1,2,3].forEach(i=>$('p'+i).hidden=m!==String(i));$('ps').hidden=m==='2';
+  $('d-go').hidden=s!=='1';$('d-sz').hidden=s!=='2'&&s!=='3';$('d-b').hidden=s==='3';$('d-d').hidden=m==='3';$('d-tp').hidden=m==='3'||s!=='2'&&s!=='3';$('d-vl').hidden=s!=='4';
+  $('l-a').textContent=s==='3'?'直径':'長さ';$('d-jk').hidden=s!=='2';
+  share='';const put=t=>$('res').innerHTML=t,need=t=>put(`<div class="sub" style="margin:0">${t}</div>`);
+  const V=vol(),N=Math.floor(num('n'))||1,st=+$('st').value,soil=V*(1-st)*N;
+  if(m==='1'){
+    if((s==='2'||s==='3')&&num('d')&&num('ws')>=num('d'))return put('<p class="warn">上のあきが、深さ以上になっています。数字を確かめてください。</p>');
+    if(!V)return need('鉢の大きさを入れると、ここに必要な土の量が出ます。');
+    const bg=num('bg'),bp=num('bp');
+    let o=`<div class="lb">${tip(`必要な土（鉢${N}こ分）`,'鉢に入る量から鉢底石の分を引いて、鉢の数をかけた量です。水をやると少し沈むので、少し多めに用意すると安心です。')}</div><div class="big">約 ${g(soil)}L</div>`;share=`土 約${g(soil)}L（鉢${N}こ分）\n`;
+    if(bg){const k=up(soil/bg);o+=`<div class="sub">${f(bg)}L入りなら <b>${k}袋</b>（約${g(k*bg-soil)}Lあまります）</div>`;share+=`${f(bg)}L入り ${k}袋\n`;if(bp)o+=`<div class="sub">費用のめやす: ${f(bp,0)}円 × ${k}袋 ＝ <b>${f(bp*k,0)}円</b></div>`;o+=`<div class="sub">1袋で、この鉢 約<b>${f(Math.floor(bg/(V*(1-st))*10+1e-6)/10)}こ分</b>です。</div>`}
+    if(st)o+=`<div class="sub">鉢底石: 約 <b>${g(V*st*N)}L</b></div>`;
+    if($('mx').value){const p=$('mx').value.split(',').map(t=>t.match(/(\D+)(\d+)/).slice(1));o+=`<div class="sub">まぜる量: ${p.map(q=>`${q[0]} <b>${g(soil*q[1]/10)}L</b>`).join('・')}</div>`;share+=p.map(q=>`${q[0]} ${g(soil*q[1]/10)}L`).join('・')}
+    o+=`<div class="sub">1つに入る量: 約${g(V)}L${s==='1'?`（${$('go').value}号鉢のめやす）`:s==='4'?'':`<br>${s==='2'?`${f(num('a'))}×${f(num('b'))}`:`半径${f(num('a')/2,2)}×半径${f(num('a')/2,2)}×3.14`}×深さ${f(num('d')-num('ws'))}cm${+$('tp').value<1?`×${$('tp').value}（底が細い分）`:''}÷1,000`}</div>`;
+    return put(o)}
+  if(m==='2'){
+    const k=num('kb'),w=num('kw'),hg=num('hg'),hs=num('hs')||soil;let o='';
+    if(k&&w){const x=w*1000/k,sp=x>=2.5?`（小さじ 約${f(x/5)}杯）`:'';o+=`<div class="lb">${tip('入れる肥料','作る量（mL）÷倍率です。粉の肥料は、mLをgに読みかえてください。')}</div><div class="big">${g(x)}mL</div><div class="sub">${f(w,2)}Lのじょうろに ${g(x)}mL${sp}。できあがりは${f(k,0)}倍です。</div>`;share+=`肥料 ${g(x)}mL を水${f(w,2)}Lに（${f(k,0)}倍）\n`;if(x<1)o+='<p class="warn">1mLより少ない量です。はかりにくいので、作る量をふやすか、スポイトを使ってください。</p>'}
+    if(hg&&hs){const x=hg*hs/10;o+=`<div class="lb" ${o?'style="margin-top:12px"':''}>${tip('土にまぜる肥料','土10Lあたりの量×土の量÷10です。')}</div><div class="big">${f(x)}g</div><div class="sub">土 ${g(hs)}L分${num('hs')?'':'（「土の量」で計算した量）'}</div>`;share+=`土${g(hs)}Lに肥料 ${f(x)}g\n`}
+    if(!o)o='<div class="sub" style="margin:0">倍率と作る量、または土10Lあたりの量と土の量を入れると、ここに出ます。</div>';
+    o+=`<div class="tw"><table><tr><th>倍率</th><th>1L</th><th>2L</th><th>4L</th><th>6L</th></tr>${[250,500,1000,2000].map(q=>`<tr class="${q===k?'on':''}"><td>${q}倍</td>${[1,2,4,6].map(l=>`<td>${f(l*1000/q,1)}mL</td>`).join('')}</tr>`).join('')}</table></div>`;return put(o)}
+  // 株の数
+  const kk=num('kk'),D=s==='1'?+$('go').value*3:num('a'),B=num('b');
+  if(s==='4')return need('株の数は、「号数」「四角」「丸」のどれかで大きさを入れると計算できます。');
+  if(!kk||!D||s==='2'&&!B)return need('鉢の大きさと株間を入れると、ここに植えられる数が出ます。');
+  let P=[],o='';
+  if(s==='2'){const q=num('jk')||kk,nx=Math.max(1,Math.floor(D/kk+1e-6)),ny=Math.max(1,Math.floor(B/q+1e-6));if(nx*ny>2000)return put('<p class="warn">株の数が多すぎます。株間の数字（cm）を確かめてください。</p>');
+    for(let j=0;j<ny;j++)for(let i=0;i<nx;i++)P.push([(i+.5)*D/nx,(j+.5)*B/ny]);
+    o=`<div class="sub">1列に <b>${nx}株</b> × <b>${ny}列</b>。ふちからは、間かくの半分ほどあけます。</div>`;if(D<kk||ny===1&&B<kk/2)o+='<p class="warn">株間にくらべて、せまい鉢です。もう少し大きい鉢のほうが育てやすくなります。</p>'}
+  else{if(D/kk>40)return put('<p class="warn">株の数が多すぎます。株間の数字（cm）を確かめてください。</p>');P=round(D/2,kk);o=`<div class="sub">直径 ${f(D)}cm の鉢に、株間 ${f(kk)}cm でならべた数です。${P.length===1?'まん中に1株植えます。':''}</div>`;if(D<kk)o+='<p class="warn">株間にくらべて、小さい鉢です。もう少し大きい鉢のほうが育てやすくなります。</p>'}
+  o=`<div class="lb">${tip('植えられる数','株と株のあいだを、入れた株間より近づけずにならべられる数です。')}</div><div class="big">${P.length}株</div>`+o+fig(P,D,s==='2'?B:D,s!=='2',kk);
+  if(V)o+=`<div class="sub">土は1株あたり約 <b>${g(V*(1-st)/P.length)}L</b>です。実のなる野菜（トマト・ナスなど）は、1株に20〜30Lほどがめやすです。</div>`;
+  share=`${P.length}株（株間${f(kk)}cm）`;put(o);
+}
+// 丸い鉢: 中心をずらした三角のならべ方・四角のならべ方・輪のならべ方をためして、いちばん多く入るもの
+function round(R,k){
+  const r=R-k/2;let best=[[0,0]];if(r<=0)return best.map(p=>[p[0]+R,p[1]+R]);
+  const tryP=a=>{const q=a.filter(p=>Math.hypot(p[0],p[1])<=r+1e-6);if(q.length>best.length)best=q};
+  for(const hx of [1,0])for(let u=0;u<6;u++)for(let v=0;v<6;v++){const ry=hx?k*Math.sqrt(3)/2:k,n=Math.ceil(R/ry)+1,a=[];for(let j=-n;j<=n;j++)for(let i=-n-1;i<=n+1;i++)a.push([(i+u/6+(hx&&j&1?.5:0))*k,(j+v/6)*ry]);tryP(a)}
+  if(r>=k/2-1e-9){const n=r<k/2+1e-9?2:Math.floor(Math.PI/Math.asin(Math.min(1,k/2/r))+1e-6),ring=[...Array(n)].map((_,i)=>[r*Math.sin(2*Math.PI*i/n),-r*Math.cos(2*Math.PI*i/n)]);tryP(r>=k-1e-9?[...ring,[0,0]]:ring)}
+  return best.map(p=>[p[0]+R,p[1]+R]);
+}
+function fig(P,w,h,c,k){
+  const s=Math.min(300/w,170/h),W=w*s,H=h*s,x=(320-W)/2,q=Math.max(2.5,Math.min(k*s*.32,24));
+  return `<svg viewBox="0 0 320 ${H+12}" role="img" aria-label="上から見た鉢と株の位置">${c?`<circle cx="160" cy="${H/2+6}" r="${W/2}" fill="#d6b48c" stroke="#92400e" stroke-width="2"/>`:`<rect x="${x}" y="6" width="${W}" height="${H}" rx="6" fill="#d6b48c" stroke="#92400e" stroke-width="2"/>`}${P.map(p=>`<circle cx="${x+p[0]*s}" cy="${6+p[1]*s}" r="${q}" fill="#22c55e" stroke="#15803d"/>`).join('')}</svg><div class="note">上から見た図です。</div>`;
+}
+[['vq','vl'],['kq','kb']].forEach(([q,k])=>$(q).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$(k).value=b.dataset.v;$(k).dispatchEvent(new Event('input',{bubbles:true}))}));
+const mainEl=document.querySelector('main');['input','change'].forEach(t=>mainEl.addEventListener(t,e=>{if(!e.target.closest('.memo'))calc()}));
+window.btShare=()=>share.trim();
+window.btTouched=()=>!!share;
+calc();window.addEventListener('load',calc);
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
