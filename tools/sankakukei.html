@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>三角形の性質の計算｜重心・内心・外心・垂心、角の二等分線と比、チェバ・メネラウスの定理（数A） | べんりツール箱</title>
+<meta name="description" content="数A「図形の性質」の計算ツール。三角形の重心・内心・外心・垂心・傍心の長さと角、内接円と外接円の半径、角の二等分線と比、チェバの定理・メネラウスの定理を、図と途中の式つきで。√や分数の答えも！">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lv{display:block;font-size:.82rem;margin:0 0 4px;padding-top:6px}
+.lv b{display:inline-block;background:#dbeafe;color:#1d4ed8;border-radius:6px;padding:1px 8px;margin-right:4px;font-size:.78rem}
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.opts>div{min-width:0}
+.seg2{display:flex;gap:6px;margin:0 0 12px}
+.seg2 label{flex:1;position:relative;display:flex;flex-direction:column;justify-content:center;text-align:center;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 3px;font-size:.88rem;font-weight:700;color:var(--sub);cursor:pointer;line-height:1.4}
+.seg2 small{font-weight:400;font-size:.68rem}
+.seg2 input{position:absolute;left:0;opacity:0;width:1px;height:1px}
+.seg2 label:has(input:checked){background:var(--accent);border-color:var(--accent);color:#fff}
+.seg2 label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts input[type=text]{width:100%;font-size:1.15rem;letter-spacing:.03em}
+.opts select{width:100%}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.85rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.75rem;font-weight:800;color:#1d4ed8;line-height:1.5;overflow-x:auto}
+.res .sub{margin:4px 0 0;font-size:.92rem;line-height:1.7}
+.stats{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+.stat .n{font-size:1.15rem;overflow-wrap:anywhere}
+.stat .n small{display:block;font-size:.8rem;font-weight:600;color:var(--sub)}
+#msg{font-weight:700;line-height:1.6;margin:4px 0 10px;color:#b45309}
+#msg:empty{display:none}
+.f{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.25;margin:0 2px;text-align:center}
+.f>i{align-self:stretch;font-style:normal;padding:0 4px}.f>i:first-child{border-bottom:1.8px solid currentColor}.f>i:last-child:has(.rt){padding-top:3px}
+.res .big .f{font-size:1.4rem}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;gap:8px}
+.steps li{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;counter-increment:s}
+.steps p{margin:0 0 4px;font-size:.88rem;color:var(--sub);line-height:1.6}
+.steps p::before{content:counter(s);display:inline-block;width:1.6em;height:1.6em;line-height:1.6em;border-radius:50%;background:#dbeafe;color:#1d4ed8;font-weight:800;text-align:center;font-size:.78rem;margin-right:7px}
+.ex{font-size:1.08rem;font-weight:600;line-height:2;overflow-x:auto}
+.warn2{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:10px 14px;margin:12px 0;font-size:.9rem;line-height:1.7}
+.ex .f,.read .f{margin:5px 2px}
+.quick button:not(.i){padding:6px 12px;font-size:.85rem;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.opts{gap:12px}
+.v{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:1.06em}
+.res .big{overflow-wrap:anywhere;font-size:1.6rem}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px}
+.box svg{display:block;width:100%;max-width:440px;margin:0 auto}.box text{font-size:10.5px;fill:#64748b}.box text.ax{font:italic 14px Georgia,serif;fill:#1f2328}.box text.p{font-size:12.5px;font-weight:700;fill:#dc2626;paint-order:stroke;stroke:#fff;stroke-width:4px}
+.cap{font-size:.92rem;color:var(--sub);margin:6px 4px 2px;line-height:1.9}
+.gtbl td,.gtbl th{text-align:center!important;padding:8px 6px}.gtbl .f{font-size:.86rem}
+.sepl{border-top:1px dashed var(--line);padding-top:10px}
+.rt{white-space:nowrap}.rt>i{font-style:normal;border-top:1.6px solid currentColor;padding:0 2px 0 1px}
+.rt.tall{display:inline-flex;align-items:stretch;vertical-align:middle}.rt.tall>b{display:flex;align-items:center;font-weight:inherit;transform:scaleY(1.9);margin-right:-1px}.rt.tall>i{padding-top:2px}.rt.tall .f{margin:2px 1px}
+.ex{overflow-wrap:anywhere}.box text.l{font-size:14px;font-weight:700;fill:#1f2328;paint-order:stroke;stroke:#fff;stroke-width:4px}.box text.red{fill:#dc2626}
+.stat .n small{display:block}
+.seg2.w{flex-wrap:wrap}.seg2.w label{flex:1 1 40%}.gtbl-w{overflow-x:auto}.gtbl td{white-space:nowrap}
+.ex,.res .big,.read{white-space:nowrap;overflow-wrap:normal}.res .big.lng{font-size:1.25rem}.res .big.lng .f{font-size:1.1rem}
+.read{font-size:.95rem;color:var(--sub);margin:0;overflow-x:auto;line-height:2.1}.read:empty{display:none}.three{display:grid;gap:12px}
+.box text.p{font-size:14px;paint-order:stroke;stroke:#fff;stroke-width:3.5px}
+.fg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.fg.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.fg .lbl{font-size:.84rem;gap:4px}.grp{border:1px solid var(--line);border-radius:12px;padding:8px 10px 10px}.grp h3{margin:0 0 6px;font-size:.92rem;color:#1d4ed8}.res .big{white-space:nowrap;font-size:1.3rem;line-height:1.9}.res .big .f{font-size:1.1rem}.stat .n{font-size:1.02rem;overflow-x:auto}.stat .n .f{font-size:.92rem}
+.ve{position:relative;display:inline-block;font-family:Georgia,"Times New Roman",serif;font-style:italic;line-height:1;padding-top:.38em}.ve::before{content:"";position:absolute;left:0;right:-1px;top:.2em;border-top:1.4px solid currentColor}.ve::after{content:"";position:absolute;right:-1px;top:.05em;width:.24em;height:.24em;border-top:1.4px solid currentColor;border-right:1.4px solid currentColor;transform:rotate(45deg)}
+.keys{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:8px}.keys button{padding:9px 0;font-size:1.05rem;font-weight:700;background:#fff;color:#1f2328;border:1px solid var(--line);border-radius:10px}
+.kd{margin:0 0 12px}.kd select{width:100%}.keys{margin:0 0 10px}
+.xy{display:grid;grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr) auto;gap:6px;align-items:center;font-size:1.15rem}
+.ratio{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;font-size:1.2rem;font-weight:700}
+.box svg{max-width:460px}.box text.t{font-size:13px;font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.keys{grid-template-columns:repeat(5,1fr)}
+.steps .ex{line-height:2.3;white-space:normal}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>三角形の性質</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead"><span class="lv"><b>数A</b>図形の性質（中3・数Ⅰにも）</span>重心・内心・外心・垂心・傍心、角の二等分線と比、チェバの定理・メネラウスの定理の答えが、図と途中の式つきで出ます。</p>
+
+<div class="lbl">すること <button type="button" class="i" data-tip="「五心の長さ」は3つの辺から重心や内接円の半径など、「五心の角」は∠BICなどの角、「二等分線」は辺を分ける比、「チェバ」は線分の比の問題です。" aria-label="説明">i</button></div>
+<div class="seg2 w" role="radiogroup" aria-label="えらぶ"><label><input type="radio" name="mode" id="m1" value="1" checked>五心の長さ<small>重心・内心・外心…</small></label><label><input type="radio" name="mode" id="m2" value="2">五心の角<small>∠BIC・∠BOC など</small></label><label><input type="radio" name="mode" id="m3" value="3">角の二等分線<small>BD：DC と長さ</small></label><label><input type="radio" name="mode" id="m4" value="4">チェバ・メネラウス<small>線分の比・面積の比</small></label></div>
+<p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
+<div class="kd" id="kd"></div>
+<div id="ins"></div>
+<div class="keys" id="keys"><button type="button" data-k="√">√</button><button type="button" data-k="/">／</button><button type="button" data-k="(">(</button><button type="button" data-k=")">)</button><button type="button" data-k="BS">⌫</button></div>
+<div class="quick" id="exs"></div>
+<p id="msg" aria-live="polite"></p>
+<div id="figb"><h2 class="sub">図 <button type="button" class="i" data-tip="入れた長さや角のとおりの形でかいた図です。赤が求めたものです。数字を入れる前は、見本の形が出ます。" aria-label="説明">i</button></h2><div class="box" id="fig"></div><p class="cap" id="cap"></p></div>
+<div class="res"><div class="lb"><span id="rl">答え</span> <button type="button" class="i" data-tip="いちばん大事な答えです。√や分数は、そのままの形で出します。" aria-label="説明">i</button></div><div class="big" id="r">—</div></div>
+<div class="stats" id="ot"></div>
+<h2 class="sub">途中の式 <button type="button" class="i" data-tip="答えが出るまでの順番と理由です。自分のノートとくらべて、ちがう所をさがしてください。" aria-label="説明">i</button></h2>
+<ol class="steps" id="st"></ol>
+
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>使い方</h2>
+<p>上の4つからすることを選び、下のメニューで問題の形を選びます。長さには <b>√7</b> や <b>5/2</b> も入れられます。辺の名前は教科書と同じで、<b>a＝BC、b＝CA、c＝AB</b>（向かい合う頂点の小文字）です。</p>
+<h2>三角形の五心とは</h2>
+<p><mark class="t">重心</mark>は3本の<b>中線</b>（頂点と、向かい合う辺の中点を結ぶ線）の交点で、中線を頂点のほうから <b>2：1</b> に分けます。<mark class="t">内心</mark>は3つの角の<b>二等分線</b>の交点で、内接円の中心。<mark class="t">外心</mark>は3つの辺の<b>垂直二等分線</b>の交点で、外接円の中心です。<mark class="t">垂心</mark>は頂点から向かい合う辺に下ろした3本の<b>垂線</b>の交点、<mark class="t">傍心</mark>は1つの内角と2つの外角の二等分線の交点です。<mark class="k">内心は「3つの辺」までの距離が等しく、外心は「3つの頂点」までの距離が等しい</mark>、と分けて覚えると、とりちがえません。</p>
+<h2>五心の角の問題</h2>
+<p>内心 I なら ∠BIC＝90°＋∠A÷2、外心 O なら ∠BOC＝2∠A（∠A が鋭角のとき）、垂心 H なら ∠BHC＝180°−∠A（∠B と ∠C が鋭角のとき）です。外心の問題は、<mark class="k">OA＝OB＝OC なので、三角形 OAB・OBC・OCA がどれも二等辺三角形になる</mark>ところが出発点。鈍角三角形では外心と垂心が三角形の外に出るので、図で場所をたしかめてください。</p>
+<h2>角の二等分線と比</h2>
+<p>∠A の二等分線が辺 BC と交わる点を D とすると、<b>BD：DC＝AB：AC</b> です。<mark class="t">外角の二等分線</mark>では、BC をのばした線の上の点 E で <b>BE：EC＝AB：AC</b> になります。AB＝AC のときは外角の二等分線が BC と平行になるので、点 E はありません。</p>
+<h2>チェバの定理とメネラウスの定理</h2>
+<p>どちらも式は同じで、(AF/FB)×(BD/DC)×(CE/EA)＝1 です。<mark class="t">チェバの定理</mark>は「頂点からの3本の線が1点で交わる」とき、<mark class="t">メネラウスの定理</mark>は「三角形の3つの辺（またはその延長）を1本の直線が横切る」ときに使います。<mark class="k">頂点 → 分ける点 → 頂点 → 分ける点…と、三角形を1周するように書く</mark>と、分子と分母をまちがえにくくなります。メネラウスで辺の延長の上にある点も、「頂点からその点まで」「その点から次の頂点まで」と読むのは同じです。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>することと、問題の形を選びます。</li><li>わかっている辺・角・比を入れます。</li><li>図と答えと、途中の式が出ます。</li></ol>
+  <div class="tips">💡 「例」のボタンを押すと、よく出る問題が入ります。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+const $=id=>document.getElementById(id);
+const bad=m=>{throw{m}};
+//--CORE--
+// ---- 分数（BigInt）
+const gcd=(a,b)=>{if(a<0n)a=-a;if(b<0n)b=-b;while(b)[a,b]=[b,a%b];return a},Q=(n,d=1n)=>{n=BigInt(n);d=BigInt(d);if(d<0n){n=-n;d=-d}const g=gcd(n,d)||1n;return{n:n/g,d:d/g}},qa=(a,b)=>Q(a.n*b.d+b.n*a.d,a.d*b.d),qm=(a,b)=>Q(a.n*b.n,a.d*b.d);
+// ---- √をふくむ数 {√の中: 分数} の和
+const isq=n=>{if(n<2n)return n;let x=1n<<BigInt((n.toString(2).length+1)>>1);for(;;){const y=(x+n/x)>>1n;if(y>=x)return x;x=y}},rt=n=>{let o=1n;const w=isq(n);if(w*w===n)return[w,1n];for(let i=2n;i<5000n&&i*i<=n;i++)while(n%(i*i)===0n){n/=i*i;o*=i}return[o,n]};
+const R=(n,d)=>{const q=Q(n,d);return q.n?{1:q}:{}},O={},I=R(1),clean=x=>{for(const k in x)if(!x[k].n)delete x[k];return x},add=(a,b)=>{const r={...a};for(const k in b)r[k]=r[k]?qa(r[k],b[k]):b[k];return clean(r)},neg=a=>{const r={};for(const k in a)r[k]=Q(-a[k].n,a[k].d);return r},sub=(a,b)=>add(a,neg(b)),mul=(a,b)=>{let r={};for(const i in a)for(const j in b){const[o,m]=rt(BigInt(i)*BigInt(j));r=add(r,{[m]:qm(qm(a[i],b[j]),Q(o))})}return r},zero=a=>!Object.keys(a).length,isQ=a=>Object.keys(a).every(k=>k==='1'),q1=a=>a[1]||Q(0),num=a=>{let s=0;for(const k in a)s+=Number(a[k].n)/Number(a[k].d)*Math.sqrt(+k);return s},sg=a=>zero(a)?0:Math.sign(num(a)),eq=(a,b)=>zero(sub(a,b));
+const pf=n=>{for(let i=2n;i*i<=n;i++)if(n%i===0n)return i;return n},inv=a=>{if(zero(a))throw Error('0');if(isQ(a))return R(a[1].d,a[1].n);const k=Object.keys(a).find(z=>z!=='1'),p=pf(BigInt(k)),A={},B={};for(const i in a){const n=BigInt(i);if(n%p===0n)B[n/p]=a[i];else A[i]=a[i]}const cj=sub(A,mul(B,{[p]:Q(1)}));return mul(cj,inv(sub(mul(A,A),mul(mul(B,B),R(p)))))},div=(a,b)=>mul(a,inv(b)),root=q=>{const[o,m]=rt(q.n*q.d);return q.n?{[m]:Q(o,q.d)}:{}};
+// √(x)。きれいに書けないときは null
+const sqr=x=>{if(isQ(x))return q1(x).n<0n?null:root(q1(x));const K=Object.keys(x).filter(k=>k!=='1');if(K.length!==1||!x[1])return null;const p=x[1],q=x[K[0]],D=qa(qm(p,p),qm(qm(q,q),Q(-BigInt(K[0]))));if(D.n<0n)return null;const s=root(D);if(!isQ(s))return null;const h=Q(1,2),u=qm(qa(p,q1(s)),h),w=qm(qa(p,Q(-q1(s).n,q1(s).d)),h);if(u.n<0n||w.n<0n)return null;return q.n>0n?add(root(u),root(w)):sub(root(u),root(w))};
+let H=true;const plain=f=>{const o=H;H=false;try{return f()}finally{H=o}},fr=(a,b)=>H?`<span class="f"><i>${a}</i><i>${b}</i></span>`:`${/ /.test(a)?`(${a})`:a}/${b}`,rtx=n=>H?`<span class="rt">√<i>${n}</i></span>`:/[ ]/.test(n)?`√(${n})`:`√${n}`,ab=n=>n<0n?-n:n;
+const sh=a=>{const K=Object.keys(a).sort((x,y)=>x-y);if(!K.length)return'0';const L=K.reduce((l,k)=>l/gcd(l,a[k].d)*a[k].d,1n),N=K.map(k=>[a[k].n*L/a[k].d,k]);N.sort((x,y)=>(x[0]<0n)-(y[0]<0n)||x[1]-y[1]);const T=N.map(([n,k],i)=>(i?n<0n?' − ':' ＋ ':n<0n?'−':'')+(k==='1'?ab(n):(ab(n)===1n?'':ab(n))+rtx(k))).join('');if(L===1n)return T;return K.length===1&&N[0][0]<0n?'−'+fr(T.slice(1),L):fr(T,L)},sp=a=>/^−| /.test(plain(()=>sh(a)))?`(${sh(a)})`:sh(a),mi=x=>(''+x).replace('-','−'),dc=(x,k=3)=>mi(+x.toFixed(k)),near=a=>isQ(a)&&q1(a).d===1n?'':` ${isQ(a)&&1000n%q1(a).d===0n?'＝':'≒'} ${dc(num(a))}`,cf=(a,s)=>eq(a,I)?s:eq(a,neg(I))?'−'+s:(Object.keys(a).length>1?`(${sh(a)})`:sh(a))+s,lc=(p,q,x,y)=>{let s=zero(p)?'':cf(p,x);if(!zero(q))s+=s?(sg(q)<0&&Object.keys(q).length===1?' − '+cf(neg(q),y):' ＋ '+cf(q,y)):cf(q,y);return s||'0'};
+// 長さ: {e: きれいな数 or null, x: 小数, t: 表示}
+const len=q=>{const e=sqr(q);return{e,x:Math.sqrt(Math.max(0,num(q))),t:e?sh(e):rtx(sh(q)),q}},lt=l=>l.t+(l.e?near(l.e):` ≒ ${dc(l.x)}`);
+// ---- 数を読む（√・分数・かっこ）
+function rd(s,nm,K){const t=s.normalize('NFKC').toLowerCase().replace(/[−–—ー‐]/g,'-').replace(/[×*・]/g,'*').replace(/÷/g,'/').replace(/sqrt|ルート|るーと/g,'√').replace(/\s/g,'');if(!t)return K?[O,O]:O;let i=0;const er=()=>bad(`「${nm}」の「${(t.slice(i,i+6)||'おわり').replace(/</g,'＜').replace(/&/g,'＆')}」の所が読みとれませんでした。${K?'2・−1/2・k+1・2k':'3・−1/2・√3・2√3・(1+√5)/2'} のように入れてください。`);if(t.length>24)bad(`「${nm}」が長すぎます。`);
+  const pm=(a,b)=>{if(!zero(a[1])&&!zero(b[1]))bad('k² が出てくる成分には、まだ対応していません。');return[mul(a[0],b[0]),add(mul(a[1],b[0]),mul(a[0],b[1]))]},at=()=>{let m;if(t[i]==='('){i++;const r=ex();if(t[i]!==')')er();i++;return r}if(t[i]==='√'){i++;let r;if(t[i]==='('){i++;r=ex();if(t[i]!==')')er();i++}else if(m=t.slice(i).match(/^\d+/)){if(m[0].length>7)bad('√の中の数が大きすぎます。');i+=m[0].length;r=[R(m[0]),O]}else er();if(!zero(r[1])||!isQ(r[0])||sg(r[0])<0)bad('√の中は、0以上のふつうの数にしてください。');return[root(q1(r[0])),O]}if(m=t.slice(i).match(/^(\d*)\.(\d+)|^\d+/)){if(m[0].length>8)bad('数字が長すぎます。');i+=m[0].length;return[m[2]!==undefined?R(BigInt((m[1]||'0')+m[2]),10n**BigInt(m[2].length)):R(m[0]),O]}if(/[a-z]/.test(t[i]||'')){if(!K)bad(`「${nm}」は数だけを入れてください。文字を求めるときは「k を求める」を選びます。`);if(K.n&&K.n!==t[i])bad('文字は1種類だけにしてください。');K.n=t[i++];return[O,I]}er()},tm=()=>{let g=1;while(/[-+]/.test(t[i]||'')){if(t[i]==='-')g=-g;i++}let r=at();while(i<t.length&&!/[-+)]/.test(t[i])){if(t[i]==='/'){i++;const d=at();if(!zero(d[1]))bad('分母に文字は使えません。');if(zero(d[0]))bad('0でわることはできません。');const v=inv(d[0]);r=[mul(r[0],v),mul(r[1],v)]}else{if(t[i]==='*')i++;r=pm(r,at())}}return g<0?r.map(neg):r},ex=()=>{let r=tm();while(/[-+]/.test(t[i]||'')){const u=tm();r=[add(r[0],u[0]),add(r[1],u[1])]}return r};const r=ex();if(i<t.length)er();return K?r:r[0]}
+// ---- 見た目
+const TWO=R(2),HALF=R(1,2),sq=x=>mul(x,x),sum=(...x)=>x.reduce(add),lk=(v,u)=>H?`<span style="white-space:nowrap">${v}</span>`:v;
+// 比 x：y（有理数どうしなら、いちばん簡単な整数に）
+const rat=(x,y)=>{const q=div(x,y);return isQ(q)?`${q1(q).n}：${q1(q).d}`:`${sh(x)}：${sh(y)}`},sideOK=(a,b,c)=>{if([a,b,c].some(z=>sg(z)<=0))bad('3つの辺の長さを、0より大きい数で入れてください。');if([sub(add(a,b),c),sub(add(b,c),a),sub(add(c,a),b)].some(z=>sg(z)<=0))bad('この3つの長さでは三角形ができません（いちばん長い辺は、ほかの2つの辺の和より短くなります）。')};
+const eqv=l=>{const t=(l.e?near(l.e):` ≒ ${dc(l.x)}`).trim();return t?' '+lk(t):''},LT=l=>l.t+eqv(l),deg=q=>{const x=num(q),r=+x.toFixed(3);return(isQ(q)&&1000n%q1(q).d===0n?'':'約')+mi(r)+'°'},dp=q=>deg(q).replace('約','');
+const shape=(a,b,c)=>{const q=[sq(a),sq(b),sq(c)],i=[0,1,2].sort((x,y)=>num(q[y])-num(q[x]))[0],s=sg(sub(q[i],add(q[(i+1)%3],q[(i+2)%3]))),e=eq(a,b)&&eq(b,c),t=eq(a,b)||eq(b,c)||eq(a,c);return{i,s,t:e?'正三角形':s===0?(t?'直角二等辺三角形':'直角三角形')+`（∠${'ABC'[i]}＝90°）`:(t?'二等辺三角形で、':'')+(s>0?`鈍角三角形（∠${'ABC'[i]} が鈍角）`:'鋭角三角形')}};
+// 面積（ヘロンの公式を2乗のまま）
+const area=(a,b,c)=>{const p=sum(a,b,c),u=sub(add(b,c),a),v=sub(add(a,c),b),w=sub(add(a,b),c),q=div(mul(mul(p,u),mul(v,w)),R(16));return{...len(q),st:['3つの辺から面積 S を出します（ヘロンの公式、s は3辺の和の半分）。',`s ＝ (${sh(a)} ＋ ${sh(b)} ＋ ${sh(c)}) ÷ 2 ＝ ${sh(mul(p,HALF))}<br>S² ＝ s(s−a)(s−b)(s−c)<br>S² ＝ ${[p,u,v,w].map(z=>H?lk(sp(mul(z,HALF))):sp(mul(z,HALF))).join('×')} ＝ ${sh(q)}<br>S ＝ ${LT(len(q))}`]}};
+// 長さ×有理数などは2乗で計算して、きれいな形に
+const lq=(S,k)=>len(mul(S.q,sq(k))),NM='ABC';
+const tri=(a,b,c)=>{a=num(a);b=num(b);c=num(c);const x=(a*a+c*c-b*b)/2/a;return[[x,Math.sqrt(Math.max(0,c*c-x*x))],[0,0],[a,0]]},triA=(A,B)=>{const r=Math.PI/180,C=180-A-B,a=10*Math.sin(A*r),c=10*Math.sin(C*r);return[[c*Math.cos(B*r),c*Math.sin(B*r)],[0,0],[a,0]]};
+// ---- 図で使う点（座標は小数）
+const D2=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1]),mix=(p,q,t)=>[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t],bary=(T,w)=>{const s=w[0]+w[1]+w[2];return[0,1].map(i=>(w[0]*T[0][i]+w[1]*T[1][i]+w[2]*T[2][i])/s)},ftp=(p,a,b)=>mix(a,b,((p[0]-a[0])*(b[0]-a[0])+(p[1]-a[1])*(b[1]-a[1]))/D2(a,b)**2);
+const cen=T=>{const[A,B,C]=T,a=D2(B,C),b=D2(C,A),c=D2(A,B),x=a*a*(b*b+c*c-a*a),y=b*b*(c*c+a*a-b*b),z=c*c*(a*a+b*b-c*c),O=bary(T,[x,y,z]),G=bary(T,[1,1,1]);return{a,b,c,G,I:bary(T,[a,b,c]),O,H:[3*G[0]-2*O[0],3*G[1]-2*O[1]],J:bary(T,[-a,b,c])}};
+const BL='#2563eb',OR='#d97706',RE='#dc2626',GR='#16a34a',GY='#94a3b8';
+// 五心の図。k: G I O H J
+function figC(T,k){const[A,B,C]=T,z=cen(T),P=z[k],g={T,seg:[],cir:[],pts:[],ra:[],tk:[]},mid=[mix(B,C,.5),mix(C,A,.5),mix(A,B,.5)];
+  if(k==='G'){T.forEach((v,i)=>{g.seg.push([v,mid[i],i?GY:RE]);g.pts.push([mid[i],'MNL'[i],i?GY:RE]);g.tk.push([T[(i+1)%3],mid[i],i+1],[mid[i],T[(i+2)%3],i+1])});g.pts.push([P,'G',RE])}
+  if(k==='I'){const r=D2(P,ftp(P,B,C)),D=bary(T,[0,z.b,z.c]);g.cir.push([P,r,RE]);g.seg.push([A,D,GY,1],[B,P,GY,1],[C,P,GY,1],[P,ftp(P,B,C),RE,0,'r']);g.pts.push([D,'D',GY],[P,'I',RE]);g.ra.push([ftp(P,B,C),P,C])}
+  if(k==='O'){g.cir.push([P,D2(P,A),RE]);T.forEach((v,i)=>{g.seg.push([P,v,RE,0,i?'':'R']);if(D2(P,mid[i])>z.a*.02){g.seg.push([P,mid[i],GY,1]);g.ra.push([mid[i],P,T[(i+1)%3]])}});g.pts.push([P,'O',RE])}
+  if(k==='H'){T.forEach((v,i)=>{const p=T[(i+1)%3],q=T[(i+2)%3],f=ftp(v,p,q);if(D2(f,p)<1e-6*z.a||D2(f,q)<1e-6*z.a)return;const t=[v,f,P],far=t.map(u=>[D2(u,f),u]).sort((x,y)=>y[0]-x[0])[0][1];g.seg.push([v,f,i?GY:RE],[far,f,i?GY:RE,1]);if(D2(P,v)>1e-6*z.a)g.seg.push([v,P,i?GY:RE,1]);const s=D2(f,p)>D2(f,q)?p:q;if([0,1].some(j=>(f[j]-p[j])*(f[j]-q[j])>1e-9))g.seg.push([D2(f,p)<D2(f,q)?p:q,f,GY,1]);g.ra.push([f,v,s]);g.pts.push([f,'DEF'[i],i?GY:RE])});g.pts.push([P,'H',RE])}
+  if(k==='J'){const u=ftp(P,B,C),v=ftp(P,A,C),w=ftp(P,A,B);g.cir.push([P,D2(P,u),RE]);g.seg.push([B,mix(A,w,1.1),GY,1],[C,mix(A,v,1.1),GY,1],[A,P,GY,1],[B,P,GY,1],[C,P,GY,1],[P,u,RE,0,'r']);g.ra.push([u,P,C]);g.pts.push([P,'J',RE])}
+  return g}
+const S3=['s','a','辺 BC（a）','頂点 A と向かい合う辺です。√7 や 5/2 も入れられます。'],S3b=['s','b','辺 CA（b）','頂点 B と向かい合う辺です。'],S3c=['s','c','辺 AB（c）','頂点 C と向かい合う辺です。'],SS=[S3,S3b,S3c],AA=['d','A','∠A','頂点 A の角です。度（°）で入れます。'],AB=['d','B','∠B','頂点 B の角です。度（°）で入れます。'];
+const SIDES=['BC','CA','AB'],lens=['a','b','c'];
+function five(k,a,b,c){sideOK(a,b,c);const s=[a,b,c],S=area(a,b,c),Sh=shape(a,b,c),p=sum(a,b,c),T=tri(a,b,c),g=figC(T,k);g.sl=s.map(x=>plain(()=>sh(x)));const kindB=['三角形の形','いちばん長い辺の2乗と、残りの2辺の2乗の和をくらべてわかる形です。',Sh.t],SB=['面積 S','三角形 ABC の面積です。',LT(S)],o={g,S:[],B:[]};
+  const w3=(f,n)=>[0,1,2].map(i=>`${n[i]} ＝ ${LT(f(i))}`).join('<br>'),x=i=>s[i],y=i=>s[(i+1)%3],z=i=>s[(i+2)%3];
+  if(k==='G'){const m2=i=>div(sub(mul(TWO,add(sq(y(i)),sq(z(i)))),sq(x(i))),R(4)),M=i=>len(m2(i)),K=i=>len(mul(m2(i),R(4,9))),h=mul(a,HALF);o.lab='重心 G と頂点 A の距離';o.big=`AG ＝ ${LT(K(0))}`;
+    o.S.push(['重心は中線の交点です。BC の中点を M として、中線 AM の長さを中線定理 AB²＋AC²＝2(AM²＋BM²) で出します。',`BM ＝ ${sh(a)} ÷ 2 ＝ ${sh(h)}<br>${sp(c)}² ＋ ${sp(b)}² ＝ 2(AM² ＋ ${sp(h)}²)<br>AM² ＝ ${sh(add(sq(b),sq(c)))} ÷ 2 − ${sh(sq(h))} ＝ ${sh(m2(0))}<br>AM ＝ ${LT(M(0))}`],['重心は中線を、頂点のほうから 2：1 に分けます。AG は AM の 2/3 です。',`AG ＝ ${sp2(M(0))} × ${fr('2','3')} ＝ ${LT(K(0))}<br>GM ＝ ${LT(len(mul(m2(0),R(1,9))))}`],['ほかの2本の中線も、同じように計算できます。',`${w3(i=>K(i),['AG','BG','CG'])}`]);
+    o.B.push(['中線の長さ','頂点と、向かい合う辺の中点を結ぶ線の長さです。M は BC、N は CA、L は AB の中点です。',w3(M,['AM','BN','CL'])],['重心までの長さ','頂点から重心までの長さで、中線の 2/3 です。',w3(K,['AG','BG','CG'])],SB,['三角形 GBC の面積','重心と頂点を結ぶと、面積が3等分されます。',LT(lq(S,R(1,3)))],kindB)}
+  if(k==='I'){const r=lq(S,div(TWO,p));o.lab='内接円の半径 r';o.big=`r ＝ ${LT(r)}`;o.S.push(S.st,['内心 I と頂点を結ぶと、高さがどれも r の3つの三角形に分かれます。だから S ＝ r(a＋b＋c)÷2 です。',`${S.t} ＝ r × ${sp(p)} ÷ 2<br>r ＝ ${LT(r)}`],['AI の延長と BC の交点を D とすると、角の二等分線の比から AI：ID ＝ (b＋c)：a です。',`AI：ID ＝ (${sh(b)} ＋ ${sh(c)})：${sh(a)} ＝ ${rat(add(b,c),a)}`],['頂点から内接円の接点までの長さは、(となり合う2辺の和 − 向かい合う辺) ÷ 2 です。',[0,1,2].map(i=>`${NM[i]} から: (${sh(y(i))} ＋ ${sh(z(i))} − ${sp(x(i))}) ÷ 2 ＝ ${sh(mul(sub(add(y(i),z(i)),x(i)),HALF))}`).join('<br>')]);
+    o.B.push(SB,['AI：ID','D は、直線 AI と辺 BC の交点です。内心は線分 AD をこの比に分けます。',rat(add(b,c),a)],['BD：DC','角の二等分線と比の性質です。AB：AC と同じになります。',rat(c,b)],['接点までの長さ','各頂点から、内接円が辺に接する点までの長さです。',[0,1,2].map(i=>{const v=mul(sub(add(y(i),z(i)),x(i)),HALF);return`${NM[i]} から ${sh(v)}`}).join('<br>')],kindB)}
+  const Rq=div(mul(sq(a),mul(sq(b),sq(c))),mul(R(16),S.q)),Rr=len(Rq);
+  if(k==='O'){o.lab='外接円の半径 R';o.big=`R ＝ ${LT(Rr)}`;const OM=i=>len(sub(Rq,div(sq(x(i)),R(4)))),ps=Sh.s<0?'三角形の中':Sh.s?'三角形の外':`斜辺 ${SIDES[Sh.i]} の中点`;o.S.push(S.st,['S ＝ abc ÷ 4R（面積と正弦定理から出る式）を使います。',`R ＝ ${fr('abc','4S')} ＝ ${sp(a)}×${sp(b)}×${sp(c)} ÷ (4 × ${sp2(S)})<br>R ＝ ${LT(Rr)}`],['外心の場所を、いちばん大きい角で見分けます。',`${Sh.t}<br>外心は ${ps}`]);if(!Sh.s)o.S.push(['直角三角形では、斜辺が外接円の直径になります。半径は斜辺の半分です。',`R ＝ ${sh(s[Sh.i])} ÷ 2 ＝ ${LT(Rr)}`]);
+    o.B.push(['外心の場所','鋭角三角形なら中、直角三角形なら斜辺の中点、鈍角三角形なら外にあります。',ps],['外接円の直径','半径の2倍です。a ÷ sin A とも同じ値です（正弦定理）。',LT(len(mul(Rq,R(4))))],['O から辺までの距離','外心から、各辺の中点までの長さです。',w3(OM,['BC まで','CA まで','AB まで'])],SB,kindB)}
+  if(k==='H'){const h=i=>lq(S,div(TWO,x(i))),AH=i=>len(sub(mul(R(4),Rq),sq(x(i)))),om=len(sub(Rq,div(sq(a),R(4)))),ps=Sh.s<0?'三角形の中':Sh.s?'三角形の外':`頂点 ${NM[Sh.i]}（直角の頂点）`,BD=div(sub(add(sq(a),sq(c)),sq(b)),mul(TWO,a)),DC=sub(a,BD);o.lab='垂心 H と頂点 A の距離';o.big=`AH ＝ ${LT(AH(0))}`;
+    o.S.push(S.st,['垂線 AD の長さ（高さ）は、面積 × 2 ÷ 底辺です。',`AD ＝ ${S.t} × 2 ÷ ${sp(a)} ＝ ${LT(h(0))}`],['外接円の半径 R を出し、外心 O から BC までの距離 OM を三平方の定理で出します。',`R² ＝ (${fr('abc','4S')})² ＝ ${sh(Rq)}<br>OM² ＝ R² − (${sh(a)}÷2)² ＝ ${sh(om.q)}<br>OM ＝ ${LT(om)}`],['AH は、外心から BC までの距離 OM の2倍です（重心 G が OH を 1：2 に分けるため）。',`AH ＝ 2 × ${sp2(om)} ＝ ${LT(AH(0))}`]);
+    o.B.push(['垂心の場所','鋭角三角形なら中、直角三角形なら直角の頂点、鈍角三角形なら外にあります。',ps],['垂心までの長さ','各頂点から垂心までの長さです。',w3(AH,['AH','BH','CH'])],['垂線の長さ（高さ）','各頂点から、向かい合う辺（またはその延長）に下ろした垂線の長さです。D・E・F は BC・CA・AB にできる垂線の足です。',w3(h,['AD','BE','CF'])],['BD と DC','D は A から BC に下ろした垂線の足です。D が辺の外にあるときは「延長上」と出ます。',sg(BD)<0?`BD ＝ ${sh(neg(BD))}<br>DC ＝ ${sh(DC)}<small>B の側の延長上</small>`:sg(DC)<0?`BD ＝ ${sh(BD)}<br>DC ＝ ${sh(neg(DC))}<small>C の側の延長上</small>`:`BD ＝ ${sh(BD)}<br>DC ＝ ${sh(DC)}`],SB,kindB)}
+  if(k==='J'){const rr=i=>lq(S,div(TWO,sub(add(y(i),z(i)),x(i)))),d=sub(add(b,c),a);o.lab='∠A の中にある傍接円の半径';o.big=`r ＝ ${LT(rr(0))}`;o.S.push(S.st,['傍心 J と A・B・C を結びます。三角形 JAB と JCA の和から JBC をひくと、もとの三角形になります。だから S ＝ r(b＋c−a)÷2 です。',`${S.t} ＝ r × (${sh(b)} ＋ ${sh(c)} − ${sp(a)}) ÷ 2<br>r ＝ ${S.t} × 2 ÷ ${sp(d)}<br>r ＝ ${LT(rr(0))}`],['ほかの2つの傍接円も、ひく辺を変えるだけです。',w3(rr,['∠A の中','∠B の中','∠C の中'])]);const t=mul(p,HALF);
+    o.B.push(['3つの傍接円の半径','傍心は3つあります。どの角の中にある円かで分けています。',w3(rr,['∠A の中','∠B の中','∠C の中'])],['A から接点まで','A から、AB・AC の延長にある接点までの長さです。3辺の和の半分になります。',LT(len(sq(t)))],SB,kindB)}
+  return o}
+const sp2=l=>l.e?sp(l.e):l.t;
+// ---- 角の問題
+const D180=R(180),D90=R(90),D360=R(360),okA=(x,n)=>{if(sg(x)<=0||num(x)>=180)bad(`${n} は、0°より大きく180°より小さい角を入れてください。`)};
+function angs(A,B){okA(A,'∠A');okA(B,'∠B');const C=sub(D180,add(A,B));if(sg(C)<=0)bad('∠A と ∠B をたすと180°以上になるので、三角形になりません。');return C}
+function figA(k,A,B,ok){const T=triA(num(A),num(B)),g=figC(T,k),z=cen(T),P=z[k];g.pts=g.pts.filter(p=>p[1]===k);g.seg=g.seg.map(s=>[s[0],s[1],GY,s[3]]);if(k!=='H'){g.seg=[];if(k==='O')g.ra=[];else g.ra=[];T.forEach(v=>g.seg.push([v,P,'#64748b']));g.cir.forEach(c=>c[2]=GY)}else T.forEach(v=>D2(v,P)>1e-6&&g.seg.push([v,P,'#64748b']));g.arc=[];return[g,T,P]}
+const three=(A,B,C)=>['三角形の角','三角形の3つの角です。合計は180°です。',`∠A ＝ ${deg(A)}<br>∠B ＝ ${deg(B)}<br>∠C ＝ ${deg(C)}`],hf=x=>mul(x,HALF);
+// ∠A・∠B から
+function angAll(k,A,B,pre){const C=pre?sub(D180,add(A,B)):angs(A,B),V=[A,B,C],n=[k==='I'?'BIC':k==='O'?'BOC':'BHC',k==='I'?'CIA':k==='O'?'COA':'CHA',k==='I'?'AIB':k==='O'?'AOB':'AHB'],[g,T,P]=figA(k,A,B),big=V.findIndex(x=>num(x)>90),rt90=V.findIndex(x=>num(x)===90);
+  const at=i=>{if(k==='I')return add(D90,hf(V[i]));if(k==='O')return num(V[i])<=90?mul(TWO,V[i]):sub(D360,mul(TWO,V[i]));if(rt90>=0)return i===rt90?D90:null;return big>=0&&big!==i?V[i]:sub(D180,V[i])},ab=[['AB','BC'],['AC','BC'],['AC','AB']];
+  const W=[0,1,2].map(at),o={g,lab:`∠${n[0]} の大きさ`,big:W[0]?deg(W[0]):'なし（H が B か C と重なる）',S:[],B:[]};
+  if(!pre)o.S.push(['残りの角 ∠C を出します。三角形の内角の和は180°です。',`∠C ＝ 180° − ${deg(A)} − ${deg(B)} ＝ ${deg(C)}`]);
+  if(k==='I'){if(!pre)o.S.push(['内心は角の二等分線の交点なので、∠IBC と ∠ICB は ∠B・∠C の半分です。',`∠IBC ＝ ${deg(B)} ÷ 2 ＝ ${deg(hf(B))}<br>∠ICB ＝ ${deg(C)} ÷ 2 ＝ ${deg(hf(C))}`],['三角形 IBC の内角の和から出します。',`∠BIC ＝ 180° − ${deg(hf(B))} − ${deg(hf(C))} ＝ ${deg(W[0])}`],['たしかめ: ∠BIC ＝ 90° ＋ ∠A ÷ 2 でも同じになります。',`90° ＋ ${deg(A)} ÷ 2 ＝ ${deg(W[0])}`]);o.B.push(['半分の角','二等分線でできる、小さいほうの角です。',`∠IAB ＝ ∠IAC ＝ ${deg(hf(A))}<br>∠IBC ＝ ∠IBA ＝ ${deg(hf(B))}<br>∠ICA ＝ ∠ICB ＝ ${deg(hf(C))}`])}
+  if(k==='O'){const i=num(A)>90;if(!pre)o.S.push(num(A)===90?['∠A ＝ 90° なので、BC は外接円の直径です。外心 O は BC の中点になります。',`∠BOC ＝ 180°`]:i?['∠A が鈍角なので、∠A に対する弧は半円より長い側です。中心角は 2∠A、∠BOC はその残りです。',`2 × ${deg(A)} ＝ ${deg(mul(TWO,A))}<br>∠BOC ＝ 360° − ${deg(mul(TWO,A))} ＝ ${deg(W[0])}`]:['∠A は弧 BC に対する円周角、∠BOC は同じ弧の中心角です。中心角は円周角の2倍です。',`∠BOC ＝ 2 × ${deg(A)} ＝ ${deg(W[0])}`],...(num(A)===90?[]:[['OB ＝ OC なので、三角形 OBC は二等辺三角形です。',`∠OBC ＝ ∠OCB ＝ (180° − ${deg(W[0])}) ÷ 2 ＝ ${deg(hf(sub(D180,W[0])))}`]]));const m=j=>hf(sub(D180,W[j]));o.B.push(['二等辺三角形の底角','OA＝OB＝OC なので、どれも2つずつ同じ角になります。',['OBC ＝ ∠OCB','OCA ＝ ∠OAC','OAB ＝ ∠OBA'].map((t,j)=>zero(m(j))?'':`∠${t} ＝ ${deg(m(j))}`).filter(Boolean).join('<br>')],['外心の場所','鋭角三角形なら中、直角三角形なら斜辺の中点、鈍角三角形なら外です。',big>=0?'三角形の外':rt90>=0?`${SIDES[rt90]} の中点`:'三角形の中'])}
+  if(k==='H'){if(!pre)o.S.push(rt90>=0?['直角三角形では、垂心は直角の頂点と重なります。',`H は ${NM[rt90]} と同じ点`+(rt90===0?'<br>∠BHC ＝ ∠A ＝ 90°':'')]:big>0?[`∠${NM[big]} が鈍角なので、H は三角形の外にあります。垂線の足 D・E を考えると、∠BHC は ∠A と同じ大きさになります（どちらも、直角三角形で同じ角の残り）。`,`∠BHC ＝ ∠A ＝ ${deg(W[0])}`]:['B と C から下ろした垂線の足を E・F とします。四角形 AFHE（∠A が鈍角のときは、H を頂点にした四角形）には直角が2つあるので、残りの2つの角の和は180°です。',`∠BHC ＝ 180° − ${deg(A)} ＝ ${deg(W[0])}`]);if(big<0&&rt90<0)o.B.push(['垂線と辺の角','垂線でできる直角三角形から、90° − となりの角 で出ます。',`∠HAB ＝ ∠HCB ＝ ${deg(sub(D90,B))}<br>∠HBC ＝ ∠HAC ＝ ${deg(sub(D90,C))}<br>∠HCA ＝ ∠HBA ＝ ${deg(sub(D90,A))}`]);o.B.push(['垂心の場所','鋭角三角形なら中、直角三角形なら直角の頂点、鈍角三角形なら外です。',big>=0?'三角形の外':rt90>=0?`頂点 ${NM[rt90]}`:'三角形の中'])}
+  o.B.unshift(three(A,B,C),['まん中の角',`${{I:'内心 I',O:'外心 O',H:'垂心 H'}[k]} のまわりにできる3つの角です。`,W.map((w,i)=>`∠${n[i]} ＝ ${w?deg(w):'なし'}`).join('<br>')]);
+  if(pre)o.g.arc=pre(T,P);else{T.forEach((v,i)=>i<2&&g.arc.push([v,T[(i+1)%3],T[(i+2)%3],dp(V[i]),BL]));if(W[0]&&D2(P,T[0])>1e-6&&num(W[0])<179.99)g.arc.push([P,T[1],T[2],dp(W[0]),RE])}
+  return o}
+const NN={I:'内心 I',O:'外心 O',H:'垂心 H'};
+// まん中の角から ∠A
+function angBack(k,x){const n='∠B'+k+'C';if(sg(x)<=0||num(x)>(k==='O'?180:179.999))bad(`${n} は、0°より大きく180°より小さい角を入れてください。`);let A,S;if(k==='I'){if(num(x)<=90)bad('内心では、∠BIC はかならず90°より大きくなります。');A=sub(mul(TWO,x),D180);S=[['三角形 IBC で、∠IBC ＋ ∠ICB を出します。',`180° − ${deg(x)} ＝ ${deg(sub(D180,x))}`],['二等分線なので、∠B ＋ ∠C はその2倍です。',`∠B ＋ ∠C ＝ ${deg(sub(D180,x))} × 2 ＝ ${deg(sub(D360,mul(TWO,x)))}`],['残りが ∠A です。',`∠A ＝ 180° − ${deg(sub(D360,mul(TWO,x)))} ＝ ${deg(A)}`]]}
+  if(k==='O'){A=hf(x);S=[['∠BOC は中心角、∠A は同じ弧の円周角なので、半分になります。',`∠A ＝ ${deg(x)} ÷ 2 ＝ ${deg(A)}`]];if(num(x)<180)S.push(['A が反対側の短い弧の上にあるとき（∠A が鈍角のとき）は、次のようになります。',`∠A ＝ 180° − ${deg(A)} ＝ ${deg(sub(D180,A))}`])}
+  if(k==='H'){A=sub(D180,x);S=[['垂線の足を E・F とすると、四角形 AFHE には直角が2つあります。∠A と ∠BHC の和は180°です。',`∠A ＝ 180° − ${deg(x)} ＝ ${deg(A)}`]]}
+  const rest=num(sub(D180,A)),B0=k==='I'?rest*.55:rest*.53,Bq=R(Math.max(1,Math.round(B0*100)),100),o=angAll(k,A,Bq,(T,P)=>[[P,T[1],T[2],num(x)<179.9?dp(x):'',BL],[T[0],T[1],T[2],dp(A),RE]].slice(num(x)<179.9?0:1));o.lab='∠A の大きさ';o.big=deg(A)+(k==='O'&&num(x)<180?`<br><small style="font-size:.85rem">（A が O と反対側なら ${deg(sub(D180,A))}）</small>`:'');o.S=S;o.B=[['∠B ＋ ∠C','180° から ∠A をひいた残りです。∠B と ∠C のそれぞれは、これだけでは決まりません。',deg(sub(D180,A))]];o.cap=`∠B と ∠C の分け方は1つの例です。${k==='H'?'∠B と ∠C が鋭角のときの答えです。':''}`;return o}
+// 小さい角2つから残り
+function angSmall(k,p,q){if(sg(p)<=0||sg(q)<=0)bad('2つの角を、0°より大きい数で入れてください。');const r=sub(D90,add(p,q));if(sg(r)<=0)bad(`2つの角の和が90°以上だと、${NN[k]} が三角形の中にある図になりません。`);let A,B,w;if(k==='I'){A=mul(TWO,p);B=mul(TWO,q);w='内心は角の二等分線の交点なので、同じ印の角が2つずつあります。'}if(k==='O'){A=add(p,r);B=add(p,q);w='OA＝OB＝OC で二等辺三角形が3つでき、同じ角が2つずつあります。'}if(k==='H'){B=sub(D90,p);A=add(p,q);w='垂線でできる直角三角形から、∠HAB＝∠HCB、∠HBC＝∠HAC、∠HCA＝∠HBA です。同じ角が2つずつあります。'}
+  const o=angAll(k,A,B,(T,P)=>[[T[0],T[1],P,dp(p),BL],[T[1],T[2],P,dp(q),BL],[T[2],T[0],P,dp(r),RE]]),C=sub(D180,add(A,B));o.lab=`∠${k}CA の大きさ`;o.big=deg(r);o.S=[[w+'三角形の内角の和は180°なので、1つずつたすと90°です。',`∠${k}AB ＋ ∠${k}BC ＋ ∠${k}CA ＝ 90°`],['わかっている2つをひきます。',`∠${k}CA ＝ 90° − ${deg(p)} − ${deg(q)} ＝ ${deg(r)}`],['三角形の角も出せます。',`∠A ＝ ${deg(A)}、∠B ＝ ${deg(B)}、∠C ＝ ${deg(C)}`]];return o}
+// ---- 角の二等分線
+function bis(b,c,a,pre=[]){sideOK(a,b,c);const s=add(b,c),BD=div(mul(a,c),s),DC=div(mul(a,b),s),q=sub(mul(b,c),mul(BD,DC)),AD=len(q),iso=eq(b,c),T=tri(a,b,c),D=[num(BD),0],g={T,sl:[a,b,c].map(x=>plain(()=>sh(x))),seg:[[T[0],D,RE]],pts:[[D,'D',RE]],arc:[[T[0],T[1],D,'',RE],[T[0],D,T[2],'',RE]]},o={g,lab:'BD：DC',big:rat(c,b),S:[...pre,['∠A の二等分線は、BC を AB：AC に分けます。',`BD：DC ＝ AB：AC ＝ ${sh(c)}：${sh(b)}${plain(()=>rat(c,b))===plain(()=>sh(c)+'：'+sh(b))?'':` ＝ ${rat(c,b)}`}`],['BC をこの比で分けます。',`BD ＝ ${sh(a)} × ${fr(sh(c),`${sh(c)} ＋ ${sh(b)}`)} ＝ ${sh(BD)}${near(BD)}<br>DC ＝ ${sh(a)} − ${sp(BD)} ＝ ${sh(DC)}${near(DC)}`],['二等分線の長さは AD² ＝ AB×AC − BD×DC で出せます。',`AD² ＝ ${sp(c)}×${sp(b)} − ${sp(BD)}×${sp(DC)} ＝ ${sh(q)}<br>AD ＝ ${LT(AD)}`]],B:[['BD と DC','D は、∠A の二等分線と辺 BC の交点です。',`BD ＝ ${sh(BD)}${near(BD)}<br>DC ＝ ${sh(DC)}${near(DC)}`],['AD の長さ','∠A の二等分線の、A から BC までの長さです。',LT(AD)],['AI：ID','I は内心です。内心は二等分線 AD をこの比に分けます。',rat(s,a)]]};
+  if(iso){o.S.push(['AB ＝ AC なので、外角の二等分線は BC と平行です。','点 E はありません。']);o.B.push(['外角の二等分線','AB＝AC のときは BC と平行で、交わりません。','BC と平行'])}
+  else{const d=sub(c,b),k=sg(d)>0,ad=k?d:neg(d),BE=div(mul(a,c),ad),CE=div(mul(a,b),ad),E=[k?num(BE):-num(BE),0];o.S.push([`外角の二等分線は、BC の${k?' C ':' B '}の側の延長と点 E で交わり、BE：EC ＝ AB：AC です。`,`BE：EC ＝ ${rat(c,b)}<br>BE ＝ ${sh(a)} × ${fr(sh(c),k?`${sh(c)} − ${sp(b)}`:`${sh(b)} − ${sp(c)}`)} ＝ ${sh(BE)}${near(BE)}<br>EC ＝ ${sh(CE)}${near(CE)}`]);o.B.push(['外角の二等分線と E','E は、∠A の外角の二等分線と、BC の延長の交点です。',`BE ＝ ${sh(BE)}${near(BE)}<br>EC ＝ ${sh(CE)}${near(CE)}`]);const w=Math.max(num(a),num(b),num(c));if(Math.max(num(BE),num(CE))<w*2.6){g.seg.push([T[0],E,OR],[k?T[2]:T[1],E,GY,1]);g.pts.push([E,'E',OR])}else o.cap='点 E は遠いので、図には入れていません。'}
+  return o}
+// ---- チェバ・メネラウス。r=[AF:FB, BD:DC, CE:EA]、u が求めるもの
+const RN=[['AF','FB'],['BD','DC'],['CE','EA']];
+function cev(men,u,r){r.forEach((z,i)=>{if(i!==u&&(sg(z[0])<=0||sg(z[1])<=0))bad(`${RN[i].join('：')} の2つの数を、0より大きい数で入れてください。`)});const v=r.map((z,i)=>i===u?null:div(...z)),K=v.filter(Boolean).reduce(mul),x=inv(K);v[u]=x;const F=(m,n)=>fr(sh(m),sh(n)),pair=i=>i===u?[isQ(x)?R(q1(x).n):x,isQ(x)?R(q1(x).d):I]:r[i],P=[0,1,2].map(pair),nm=RN.map(z=>fr(...z)),T=[[3.6,7.6],[0,0],[9,0]],nv=v.map(num),o={B:[],lab:RN[u].join('：')};
+  if(men&&eq(v[1],I))bad(u===1?'BD：DC が 1：1 になります。これは直線 FE が BC と平行なときで、点 D はありません。':'D は BC の延長の上の点なので、BD と DC が同じ長さになることはありません。');
+  o.big=rat(P[u][0],P[u][1]);o.S=[[men?'1本の直線が三角形の辺（または延長）と D・E・F で交わるので、メネラウスの定理を使います。A から F、B、D、C、E と1周します。':'3本の線 AD・BE・CF が1点 P で交わるので、チェバの定理を使います。A から F、B、D、C、E と1周します。',`${nm.join(' × ')} ＝ 1`],['わかっている比を入れます。',`${[0,1,2].map(i=>i===u?nm[i]:F(...r[i])).join(' × ')} ＝ 1`],['数だけの所を計算して、逆数にします。',`${nm[u]} × ${sh(K)} ＝ 1<br>${nm[u]} ＝ ${sh(x)}`],['比の形に直します（分子が前、分母が後ろです）。',`${RN[u].join('：')} ＝ ${o.big}`]];
+  const Fp=mix(T[0],T[1],nv[0]/(1+nv[0])),Ep=mix(T[2],T[0],nv[2]/(1+nv[2])),tag=i=>plain(()=>i===u?rat(...P[i]):rat(...r[i])).split('：'),cl=i=>i===u?RE:BL;
+  if(!men){const Dp=mix(T[1],T[2],nv[1]/(1+nv[1])),wB=I,wA=inv(v[0]),wC=v[1],w=[wA,wB,wC],X=bary(T,w.map(num)),oth=[add(wB,wC),add(wC,wA),add(wA,wB)],cv=[['AP','PD'],['BP','PE'],['CP','PF']];o.g={T,seg:[[T[0],Dp,GY],[T[1],Ep,GY],[T[2],Fp,GY]],pts:[[Dp,'D',BL],[Ep,'E',BL],[Fp,'F',BL],[X,'P',RE]]};
+    const cb=div(add(P[1][0],P[1][1]),P[1][0]),ea=inv(v[2]),ap=div(oth[0],wA);o.S.push(['AP：PD は、三角形 ADC と直線 BE でメネラウスの定理を使うと出ます。',`${fr('AP','PD')} × ${fr('DB','BC')} × ${fr('CE','EA')} ＝ 1<br>${fr('AP','PD')} × ${sh(inv(cb))} × ${sh(v[2])} ＝ 1<br>AP：PD ＝ ${rat(oth[0],wA)}`],['面積の比は、底辺が同じ三角形どうしの高さの比で考えます。三角形 PAB と PCA は AP が共通で、比は BD：DC です。',`PAB：PCA ＝ BD：DC ＝ ${rat(wC,wB)}<br>PBC：PCA ＝ BF：FA ＝ ${rat(wA,wB)}`]);
+    const all=add(add(wA,wB),wC),it=w.every(isQ)?(()=>{const q=w.map(q1),L=q.reduce((s,z)=>s/gcd(s,z.d)*z.d,1n),n=q.map(z=>z.n*L/z.d),g=n.reduce(gcd,0n);return n.map(z=>z/g).join('：')})():w.map(sh).join('：');o.B.push(['線分の比','P は、3本の線の交点です。P が各線を分ける比です。',cv.map((n,i)=>`${n.join('：')} ＝ ${rat(oth[i],w[i])}`).join('<br>')],['面積の比 PBC：PCA：PAB','P と頂点を結んでできる、3つの三角形の面積の比です。',it],['PBC は全体の','三角形 ABC の面積を1としたときの、三角形 PBC の面積です。',sh(div(wA,all))+(isQ(wA)&&isQ(all)?'':near(div(wA,all)))]);
+    }
+  else{const m=nv[1],Dp=[9*m/(m-1),0],right=m>1,a0=v[0],d=v[1],e=v[2],af=div(a0,add(a0,I)),ae=inv(add(e,I));let n,z;if(right){n=['FE','ED'];z=mul(sub(d,I),af);o.S.push(['直線の上の比 FE：ED は、三角形 FBD と直線 AC でメネラウスの定理を使うと出ます。',`${fr('FE','ED')} × ${fr('DC','CB')} × ${fr('BA','AF')} ＝ 1<br>${fr('FE','ED')} × ${sp(inv(sub(d,I)))} × ${sp(inv(af))} ＝ 1<br>FE：ED ＝ ${rat(z,I)}`])}else{n=['EF','FD'];z=mul(sub(inv(d),I),ae);o.S.push(['直線の上の比 EF：FD は、三角形 ECD と直線 AB でメネラウスの定理を使うと出ます。',`${fr('EF','FD')} × ${fr('DB','BC')} × ${fr('CA','AE')} ＝ 1<br>${fr('EF','FD')} × ${sp(inv(sub(inv(d),I)))} × ${sp(inv(ae))} ＝ 1<br>EF：FD ＝ ${rat(z,I)}`])}
+    const bc=right?sub(d,I):sub(I,d);o.B.push([n.join('：'),'D・E・F を通る直線の上で、線分がどんな比に分かれるかです。',rat(z,I)],['BC：CD','D は BC の延長の上にあります。BC と CD の長さの比です。',rat(bc,I)],['D の場所','BD のほうが長ければ C の側、短ければ B の側の延長上です。',right?'C の側の延長上':'B の側の延長上'],['AF：AB','F は辺 AB の上の点です。',rat(a0,add(a0,I))]);
+    const far=Math.abs(Dp[0]-(right?9:0))>22;const Dd=far?null:Dp;o.g={T,seg:Dd?[[right?Fp:Ep,Dd,RE],[right?T[2]:T[1],Dd,GY,1]]:[[Fp,Ep,RE]],pts:[[Fp,'F',BL],[Ep,'E',BL],...(Dd?[[Dd,'D',BL]]:[])]};if(far)o.cap='点 D は遠いので、図には入れていません。'}
+  const t=[[T[0],Fp,0,0],[Fp,T[1],0,1],[T[2],Ep,2,0],[Ep,T[0],2,1]];if(!men){const Dp=o.g.pts[0][0];t.push([T[1],Dp,1,0],[Dp,T[2],1,1])}o.g.mk=t.map(([p,q,i,j])=>[p,q,tag(i)[j].slice(0,9),cl(i)]);if(men&&o.g.pts[2]){const Dp=o.g.pts[2][0];o.g.br=[[T[1],Dp,tag(1)[0].slice(0,9),cl(1),1],[Dp,T[2],tag(1)[1].slice(0,9),cl(1),2]]}
+  return o}
+const rr2=i=>['q','r'+i,RN[i].join('：'),i===1?'D は BC の上（メネラウスでは延長の上）の点です。B から D、D から C の順に入れます。':i?'E は CA の上の点です。C から E、E から A の順に入れます。':'F は AB の上の点です。A から F、F から B の順に入れます。'];
+const mkC=(men,u)=>({m:4,n:`${men?'メネラウス':'チェバ'}: ${RN[u].join('：')} を求める`,i:[0,1,2].filter(i=>i!==u).map(rr2),ex:[],d:men?['3','2','2','1']:['2','3','1','2'],f(...v){const r=[];let j=0;for(let i=0;i<3;i++)r.push(i===u?null:v[j++]);return cev(men,u,r)}});
+// ---- 問題の形。d: 数字を入れる前に見せる見本
+const G5=[['G','重心（中線・2：1）',['8','7','5'],'5・7・8 の重心'],['I','内心（内接円の半径）',['14','15','13'],'13・14・15 の内接円'],['O','外心（外接円の半径）',['8','7','5'],'5・7・8 の外接円'],['H','垂心（垂線の長さ）',['14','15','13'],'13・14・15 の垂心'],['J','傍心（傍接円の半径）',['5','4','3'],'3・4・5 の傍接円']],K={};
+G5.forEach(([k,n,d,e])=>K['l'+k]={m:1,n,i:SS,d,ex:[[e,d]],f:(a,b,c)=>five(k,a,b,c)});K.lO.ex.push(['鈍角（3・5・7）',['7','5','3']]);
+[['I','内心','BIC'],['O','外心','BOC'],['H','垂心','BHC']].forEach(([k,n,s])=>{K['a'+k]={m:2,n:`${n} ${k}: ∠A と ∠B から ∠${s}`,i:[AA,AB],d:['70','60'],ex:k==='O'?[]:[[`∠A＝70° の ∠${s}`,['70','60']]],f:(A,B)=>angAll(k,A,B)};K['b'+k]={m:2,n:`${n} ${k}: ∠${s} から ∠A`,i:[['d','x','∠'+s,`${n}と B・C を結んでできる角です。`]],d:[k==='O'?'130':'125'],ex:k==='I'?[['∠BIC＝125° の ∠A',['125']]]:[],f:x=>angBack(k,x)};K['c'+k]={m:2,n:`${n} ${k}: ∠${k}AB と ∠${k}BC から ∠${k}CA`,i:[['d','p',`∠${k}AB`,`${n}と頂点 A を結んだ線と、辺 AB の間の角です。`],['d','q',`∠${k}BC`,`${n}と頂点 B を結んだ線と、辺 BC の間の角です。`]],d:['20','40'],ex:k==='O'?[['∠OAB＝20°、∠OBC＝40°',['20','40']]]:[],f:(p,q)=>angSmall(k,p,q)}});
+K.d1={m:3,n:'3つの辺から BD・DC・AD',i:[['s','c','辺 AB','二等分する角 A をはさむ辺です。'],['s','b','辺 AC','角 A をはさむ、もう1つの辺です。'],['s','a','辺 BC','二等分線が交わる辺です。']],d:['6','4','5'],ex:[['AB 6・AC 4・BC 5',['6','4','5']],['AB 5・AC 5・BC 6',['5','5','6']]],f:(c,b,a)=>bis(b,c,a)};
+K.d2={m:3,n:'AB・BD・DC から AC',i:[['s','c','辺 AB','二等分する角 A をはさむ辺です。'],['s','p','BD','B から、二等分線と BC の交点 D までの長さです。'],['s','q','DC','D から C までの長さです。']],d:['6','3','2'],ex:[['AB 6・BD 3・DC 2',['6','3','2']]],f(c,p,q){if([c,p,q].some(z=>sg(z)<=0))bad('3つの長さを、0より大きい数で入れてください。');const b=div(mul(c,q),p),o=bis(b,c,add(p,q),[['BD：DC ＝ AB：AC を使います。外側どうし・内側どうしをかけると等しくなります。',`${sh(p)}：${sh(q)} ＝ ${sh(c)}：AC<br>AC ＝ ${sp(q)} × ${sp(c)} ÷ ${sp(p)} ＝ ${sh(b)}${near(b)}`]]);o.lab='AC の長さ';o.big=sh(b)+near(b);return o}};
+[0,1].forEach(m=>[1,2,0].forEach(u=>K[(m?'n':'t')+u]=mkC(m,u)));K.t1.ex=[['チェバ 2：3 と 1：2',['2','3','1','2']]];K.t2.ex=[['チェバ CE：EA',['3','2','1','4']]];K.n1.ex=[['メネラウス 3：2 と 2：1',['3','2','2','1']]];K.n0.ex=[['メネラウス AF：FB',['5','2','2','3']]];
+//--UI--
+let share='';const pick=n=>+document.querySelector(`input[name=${n}]:checked`).value,li=([a,b])=>`<li><p>${a}</p>${b?`<div class="ex">${b}</div>`:''}</li>`,box=([a,tip,x])=>`<div class="stat"><div class="l"><span>${a}</span> <button type="button" class="i" data-tip="${tip}" aria-label="説明">i</button></div><div class="n">${x}</div></div>`;
+const txt2=h=>{const d=document.createElement('div');d.innerHTML=h.replace(/<br>/g,'、');[...d.querySelectorAll('.f,.rt')].reverse().forEach(e=>{const w=x=>/ /.test(x)?`(${x})`:x;e.replaceWith(e.className==='rt'?'√'+w(e.lastElementChild.textContent):w(e.children[0].textContent)+'/'+w(e.children[1].textContent))});return d.textContent};
+// ---- 図
+function draw(g){const mi=x=>(''+x).replace('-','−'),pts=[...g.T,...(g.pts||[]).map(p=>p[0]),...(g.seg||[]).flatMap(s=>[s[0],s[1]]),...(g.cir||[]).flatMap(([p,r])=>[[p[0]-r,p[1]-r],[p[0]+r,p[1]+r]])],xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),k=Math.min(290/(x1-x0||1),270/(y1-y0||1)),Wd=350,Ht=(y1-y0)*k+76,ox=(Wd-(x1-x0)*k)/2,U=p=>[+(ox+(p[0]-x0)*k).toFixed(2),+(Ht-(g.br?50:38)-(p[1]-y0)*k).toFixed(2)],HT=g.br?Ht+24:Ht,V=q=>q&&U(q);let s='';const B=[],un=(p,q)=>{const d=Math.hypot(q[0]-p[0],q[1]-p[1])||1;return[(q[0]-p[0])/d,(q[1]-p[1])/d]},ln=(p,q,c,d,w=2)=>`<path d="M${p}L${q}" stroke="${c}" stroke-width="${w}" fill="none" ${d?'stroke-dasharray="5 4"':''} stroke-linecap="round"/>`;
+  const T=g.T.map(U),m=[(T[0][0]+T[1][0]+T[2][0])/3,(T[0][1]+T[1][1]+T[2][1])/3];
+  (g.cir||[]).forEach(([p,r,c])=>{const u=U(p);s+=`<circle cx="${u[0]}" cy="${u[1]}" r="${r*k}" fill="${c}" fill-opacity=".05" stroke="${c}" stroke-width="2"/>`});s+=`<path d="M${T.join('L')}z" fill="#3b82f6" fill-opacity=".07" stroke="#1f2937" stroke-width="2.4" stroke-linejoin="round"/>`;
+  (g.seg||[]).forEach(([p,q,c,d])=>{s+=ln(U(p),U(q),c,d)});
+  (g.ra||[]).forEach(([v,p,q])=>{const o=U(v),a=un(o,U(p)),b=un(o,U(q)),h=8;s+=`<path d="M${o[0]+a[0]*h} ${o[1]+a[1]*h}L${o[0]+(a[0]+b[0])*h} ${o[1]+(a[1]+b[1])*h}L${o[0]+b[0]*h} ${o[1]+b[1]*h}" fill="none" stroke="#64748b" stroke-width="1.4"/>`});
+  (g.tk||[]).forEach(([p,q,n])=>{const a=U(p),b=U(q),u=un(a,b),c=[(a[0]+b[0])/2,(a[1]+b[1])/2];for(let i=0;i<n;i++){const o=(i-(n-1)/2)*4,x=c[0]+u[0]*o,y=c[1]+u[1]*o;s+=`<path d="M${x-u[1]*5} ${y+u[0]*5}L${x+u[1]*5} ${y-u[0]*5}" stroke="#64748b" stroke-width="1.5"/>`}});
+  const wd=t=>[...t].reduce((a,z)=>a+(z>'\u2fff'?13:8),0),put=(t,c,Q)=>{const w=wd(t),R4=Q.map(([x,y])=>{x=Math.max(w/2+3,Math.min(Wd-w/2-3,x));y=Math.max(9,Math.min(HT-8,y));return[x-w/2,y-8,x+w/2,y+7,x,y]}),ov=r=>B.reduce((a,b)=>a+Math.max(0,Math.min(r[2],b[2])-Math.max(r[0],b[0]))*Math.max(0,Math.min(r[3],b[3])-Math.max(r[1],b[1])),0),z=R4.reduce((a,r)=>ov(r)<ov(a)-.5?r:a);B.push(z);return`<text x="${z[4]}" y="${z[5]+4.5}" text-anchor="middle" class="t" style="fill:${c}">${t}</text>`};let L='';
+  (g.pts||[]).forEach(([p])=>{const u=U(p);B.push([u[0]-4,u[1]-4,u[0]+4,u[1]+4])});
+  T.forEach((t,i)=>{const o=un(m,t);L+=put(NMX[i],'#111827',[13,16,20].map(r=>[t[0]+o[0]*r,t[1]+o[1]*r]))});
+  const ring=(p,r=[15,19,24,30])=>r.flatMap(d=>[[0,-1],[.8,-.7],[-.8,-.7],[1,0],[-1,0],[0,1],[.8,.7],[-.8,.7]].map(([a,b])=>[p[0]+a*d,p[1]+b*d*.95]));
+  (g.pts||[]).forEach(([p,t,c])=>{const u=U(p),o=un(m,u),far=t.length&&!'GIOHJP'.includes(t);L+=put(t,c===GY?'#64748b':c,far?[[u[0]+o[0]*15,u[1]+o[1]*15],...ring(u)]:ring(u))});
+  (g.arc||[]).forEach(([v,p,q,t,c])=>{const o=U(v),a=U(p),b=U(q),A=Math.atan2(a[1]-o[1],a[0]-o[0]),d=((Math.atan2(b[1]-o[1],b[0]-o[0])-A+3*Math.PI)%(2*Math.PI))-Math.PI,r=Math.min(t?19:26,Math.hypot(a[0]-o[0],a[1]-o[1])*.5,Math.hypot(b[0]-o[0],b[1]-o[1])*.5),pt=z=>[o[0]+r*Math.cos(z),o[1]+r*Math.sin(z)];s+=`<path d="M${pt(A)}A${r} ${r} 0 0 ${d>0?1:0} ${pt(A+d)}" fill="none" stroke="${c}" stroke-width="2.4"/>`;if(!t)s+=`<circle cx="${o[0]+r*Math.cos(A+d/2)}" cy="${o[1]+r*Math.sin(A+d/2)}" r="3" fill="${c}"/>`;else{const n=A+d/2,f=Math.max(1,.5/Math.max(.12,Math.abs(d)/2));L+=put(t,c,[17,22,28,36,46].flatMap(z=>[0,.25,-.25].map(e=>[o[0]+(r+z*Math.min(f,1.7))*Math.cos(n+e),o[1]+(r+z*Math.min(f,1.7))*Math.sin(n+e)])))}});
+  (g.sl||[]).forEach((t,i)=>{const p=T[(i+1)%3],q=T[(i+2)%3],u=un(p,q),c=[(p[0]+q[0])/2,(p[1]+q[1])/2];let n=[u[1],-u[0]];if((c[0]+n[0]-m[0])**2+(c[1]+n[1]-m[1])**2<(c[0]-m[0])**2+(c[1]-m[1])**2)n=[-n[0],-n[1]];const w=9+Math.abs(n[0])*wd(t)/2;L+=put(t,BL,[0,.12,-.12,.24,-.24,.34,-.34].flatMap(e=>[0,8].map(z=>[p[0]+(q[0]-p[0])*(.5+e)+n[0]*(w+z),p[1]+(q[1]-p[1])*(.5+e)+n[1]*(w+z)])))});
+  (g.mk||[]).forEach(([p,q,t,c])=>{const a=U(p),b=U(q),x=(a[0]+b[0])/2,y=(a[1]+b[1])/2,u=un(a,b);let n=[u[1],-u[0]];if((x+n[0]-m[0])*(x-m[0])+(y+n[1]-m[1])*(y-m[1])<(x-m[0])**2+(y-m[1])**2)n=[-n[0],-n[1]];const w=9+Math.abs(n[0])*wd(t)/2;L+=put(t,c,[0,6,12].map(z=>[x+n[0]*(w+z),y+n[1]*(w+z)]))});
+  (g.br||[]).forEach(([p,q,t,c,j])=>{const a=U(p),b=U(q),y=a[1]+12+j*13,x=(a[0]+b[0])/2;s+=`<path d="M${a[0]} ${y-4}V${y+4}M${b[0]} ${y-4}V${y+4}M${a[0]} ${y}H${b[0]}" stroke="${c}" stroke-width="1.5"/>`;L+=`<text x="${x}" y="${y+4.5}" text-anchor="middle" class="t" style="fill:${c}">${t}</text>`});
+  (g.seg||[]).forEach(([p,q,c,d,t])=>{if(!t)return;const a=U(p),b=U(q),x=(a[0]+b[0])/2,y=(a[1]+b[1])/2,u=un(a,b);L+=put(t,c,[11,-11,16,-16].map(z=>[x+u[1]*z,y-u[0]*z]))});
+  (g.pts||[]).forEach(([p,t,c])=>{const u=U(p);s+=`<circle cx="${u[0]}" cy="${u[1]}" r="4" fill="${c}" stroke="#fff" stroke-width="1.3"/>`});return`<svg viewBox="0 0 ${Wd} ${HT.toFixed(1)}" role="img" aria-label="三角形の図">${s}${L}</svg>`}
+const NMX=['A','B','C'];
+// ---- 入力欄（問題の形ごとに作る。id は 形＋名前）
+const TP=(t,d)=>`${t} <button type="button" class="i" data-tip="${d}" aria-label="説明">i</button>`,ids=k=>K[k].i.flatMap(([t,n])=>t==='q'?[k+n+'m',k+n+'n']:[k+n]);
+const inp=(id,l)=>`<input type="text" id="${id}" autocomplete="off" autocapitalize="off" aria-label="${l}" ${/^[abc][IOH]/.test(id)?'inputmode="decimal"':''}>`;
+$('kd').innerHTML=[1,2,3,4].map(m=>`<div id="kd${m}"><div class="lbl"><label for="k${m}">${TP('問題の形</label>','わかっていることや、求めたいものに合わせて選びます。変えると、下の入力らんも変わります。')}</div><select id="k${m}">${Object.entries(K).filter(e=>e[1].m===m).map(([k,x])=>`<option value="${k}">${x.n}</option>`).join('')}</select></div>`).join('');
+$('ins').innerHTML=Object.entries(K).map(([k,x])=>`<div class="opts" id="b-${k}" hidden>${x.i.map(([t,n,l,d])=>t==='q'?`<div><div class="lbl">${TP(l,d)}</div><div class="ratio">${inp(k+n+'m',l.split('：')[0])}<span>：</span>${inp(k+n+'n',l.split('：')[1])}</div></div>`:`<div><div class="lbl"><label for="${k+n}">${TP(l+(t==='d'?'（度）':'')+'</label>',d)}</div>${inp(k+n,l)}</div>`).join('')}</div>`).join('');
+const kind=()=>$('k'+pick('mode')).value;
+function ui(){const m=pick('mode'),k=kind();for(let i=1;i<5;i++)$('kd'+i).hidden=i!==m;for(const j in K)$('b-'+j).hidden=j!==k;$('keys').hidden=m===2;if($('exs').dataset.k!==''+m){$('exs').dataset.k=''+m;$('exs').innerHTML='<span class="lbl" style="margin:0">例 <button type="button" class="i" data-tip="押すと、よく出る問題が入ります。" aria-label="説明">i</button></span>'+Object.entries(K).filter(e=>e[1].m===m).flatMap(([j,x])=>x.ex.map((e,i)=>`<button type="button" data-j="${j}" data-e="${i}">${e[0]}</button>`)).join('')}return k}
+const val=(x,get)=>{let j=0;return x.i.map(([t,n,l])=>t==='q'?[rd(get(j++),l+' の前の数'),rd(get(j++),l+' の後ろの数')]:(t==='d'&&/√/.test(get(j))&&bad('角は、ふつうの数で入れてください。'),rd(get(j++),l)))};
+function show(g,c){$('fig').innerHTML=draw(g);$('cap').textContent=c||''}
+// 見本の図は、数字を「？」にする
+function sample(x){const o=x.f(...val(x,j=>x.d[j]));const g=o.g;if(g.sl)g.sl=g.sl.map(()=>'？');['arc','mk'].forEach(n=>(g[n]||[]).forEach(a=>{const i=n==='arc'?3:2;if(a[i])a[i]='？'}));(g.br||[]).forEach(a=>a[2]='？');show(g,'見本の図です。数字を入れると、その形に変わります。')}
+function calc(){const k=ui(),x=K[k],I0=ids(k);H=true;share='';['msg','ot'].forEach(j=>$(j).innerHTML='');$('rl').textContent='答え';$('r').innerHTML='—';$('st').innerHTML='<li><p>数字を入れると、ここに途中の式が出ます。</p></li>';if(I0.every(i=>!$(i).value.trim()))return sample(x);
+  try{const o=x.f(...val(x,j=>$(I0[j]).value));$('rl').textContent=o.lab;$('r').innerHTML=o.big;$('ot').innerHTML=o.B.map(box).join('');$('st').innerHTML=o.S.map(li).join('');show(o.g,o.cap);
+    let j=0;const w=()=>$(I0[j++]).value.trim()||'0';share=`三角形の性質（${x.i.map(([t,n,l])=>t==='q'?`${l} ＝ ${w()}：${w()}`:`${l} ${w()}${t==='d'?'°':''}`).join('、')}）\n${o.lab}: ${txt2(o.big)}\n${o.B.map(b=>b[0]+': '+txt2(b[2])).join('\n')}`}catch(e){H=true;if(e.m===undefined)throw e;sample(x);$('msg').innerHTML=e.m}}
+$('exs').addEventListener('click',e=>{const b=e.target.closest('button[data-e]');if(!b)return;const j=b.dataset.j,s=$('k'+K[j].m);s.value=j;s.dispatchEvent(new Event('change',{bubbles:true}));ids(j).forEach((i,n)=>{$(i).value=K[j].ex[b.dataset.e][1][n];$(i).dispatchEvent(new Event('input',{bubbles:true}))})});
+let last='';document.querySelector('main').addEventListener('focusin',e=>{if(e.target.matches('#ins input'))last=e.target.id});
+$('keys').addEventListener('pointerdown',e=>{if(e.target.closest('button'))e.preventDefault()});
+$('keys').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;let x=last&&$(last);if(!x||x.closest('[hidden]'))x=document.querySelector('#ins .opts:not([hidden]) input');const k=b.dataset.k,on=document.activeElement===x;let a=on?x.selectionStart:x.value.length,z=on?x.selectionEnd:a;if(k==='BS'){if(a===z&&a)a--;x.value=x.value.slice(0,a)+x.value.slice(z)}else{x.value=x.value.slice(0,a)+k+x.value.slice(z);a+=k.length}if(on)x.setSelectionRange(a,a);x.dispatchEvent(new Event('input',{bubbles:true}))});
+['input','change'].forEach(t=>document.querySelector('main').addEventListener(t,e=>{if(e.target.closest('.opts,.seg2,.kd'))calc()}));
+window.btShare=()=>share;
+calc();window.addEventListener('load',calc);
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
