@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>パーセント・割合の計算｜〇は〇の何%？〇%増し・減、増減率・前年比も | べんりツール箱</title>
-<meta name="description" content="「AはBの何%？」「Aの〇%はいくら？」「〇%増し・〇%引き」「増減率・前年比」「〇%が〇なら全体は？」をすぐ計算する無料のパーセント計算ツール。割・分・厘の言いかえと計算式も表示。レポートの統計、テストの得点率、売上の前年比、値上げ率に。入力はブラウザ内だけで処理します。">
+<title>パーセント・割合の計算｜〇は〇の何%？増減率・前年比、小5の割合の問題は図と式つき | べんりツール箱</title>
+<meta name="description" content="「AはBの何%？」「Aの〇%はいくら？」「〇%増し・〇%引き」「増減率・前年比」をすぐ計算する無料ツール。小5の割合は、もとにする量・くらべる量・割合の見分け方、線の図、3つの公式の選び方つき。百分率・歩合もOK。見分け方の練習問題も！登録不要。">
 <link rel="stylesheet" href="../style.css">
 <style>
 .tabs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin:6px 0 12px}
@@ -39,20 +39,74 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 .tw th{background:#f8fafc;color:var(--sub);font-weight:700;font-size:.78rem}
 .tw th:first-child,.tw td:first-child{text-align:left}
 .tw tr:last-child td{border-bottom:0}
+.seg2{display:flex;gap:6px;margin:0 0 12px}
+.seg2 label,.pk label{flex:1;position:relative;text-align:center;border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 4px;font-size:.95rem;font-weight:700;color:var(--sub);cursor:pointer;line-height:1.35}
+.seg2 small,.pk small{display:block;font-size:.72rem;font-weight:400}
+.seg2 input,.pk input{position:absolute;left:0;opacity:0;width:1px;height:1px}
+.seg2 label:has(input:checked),.pk label:has(input:checked){background:var(--accent);border-color:var(--accent);color:#fff}
+.seg2 label:has(input:focus-visible),.pk label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.pk{display:flex;gap:6px}
+.opts .pk label{display:block;font-size:.86rem;padding:8px 2px}
+#xb,#xc{width:100%;font-size:1.2rem;text-align:right;font-weight:700}
+.fg text{paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.lv{display:block;font-size:.82rem;margin:0 0 8px;color:var(--sub)}
+.lv b{display:inline-block;background:#dbeafe;color:#1d4ed8;border-radius:6px;padding:1px 8px;margin-right:4px;font-size:.78rem}
+#ps .opts>div{min-width:0}
+#ps .lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.pr{display:grid;grid-template-columns:minmax(0,1fr) 6.6em;gap:6px}
+.pr input{width:100%;min-width:0;font-size:1.2rem;text-align:right;font-weight:700}
+.pr input.un{text-align:left;font-size:1rem;font-weight:400}
+.pr select{width:100%}
+.dt{display:inline-block;width:.8em;height:.8em;border-radius:3px}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.quick button:not(.i){padding:6px 12px;font-size:.85rem;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+#wm{font-weight:700;color:#b45309;margin:4px 0 10px}#wm:empty{display:none}
+.pn{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin:0 0 12px;overflow-x:auto}
+.fg{display:block;width:100%;max-width:440px;margin:0 auto}
+.cap{font-size:.9rem;margin:8px 0 0;line-height:1.75}
+.stp{margin:0;padding-left:1.5em}.stp li{margin:.5em 0;line-height:1.75;overflow-wrap:anywhere}
+.stp b{color:#1d4ed8}
+.km{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.km svg{width:130px;flex:none;margin:0 auto}
+.km ul{flex:1 1 11em;margin:0;padding:0;list-style:none;font-size:.92rem;line-height:1.6}
+.km li{padding:5px 8px;border-radius:8px;margin:2px 0}
+.km li.on{background:#ffedd5;font-weight:700}
+.mw{width:100%;border-collapse:collapse;font-size:.9rem}
+.mw td{border-bottom:1px solid var(--line);padding:7px 4px;line-height:1.6;vertical-align:top}
+.mw tr:last-child td{border-bottom:0}
+.mw td:first-child{font-weight:800;white-space:nowrap;padding-right:10px}
+.cb{color:#1d4ed8}.cc{color:#c2410c}.cp{color:#047857}
+.qq{font-size:1.05rem;font-weight:700;line-height:1.8;margin:.2em 0 .6em}
+.qs{border-top:1px dashed var(--line);padding-top:10px;margin-top:10px}
+.qs p{margin:0 0 6px;font-size:.92rem;font-weight:700}
+.qb{display:flex;flex-wrap:wrap;gap:6px}
+.qb button{background:#fff;color:var(--text);border:1px solid #bfdbfe;font-weight:700;min-height:44px;flex:1 1 30%;font-size:.9rem;line-height:1.35}
+.qb button.ok{background:#d1fae5;border-color:#10b981;color:#065f46}
+.qb button.ng{background:#fef3c7;border-color:#f59e0b;color:#92400e}
+.qb button:disabled{cursor:default}
+.qa{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.qa input{flex:1 1 6em;min-width:0;width:6em;font-size:1.2rem;font-weight:700;text-align:right}
+.qa button,.qf button{min-height:44px;font-weight:700}
+.qm{font-size:.92rem;line-height:1.7;margin:6px 0 0!important}.qm:empty{display:none}
+.qf{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;align-items:center;font-size:.9rem;color:var(--sub)}
 </style>
 </head>
 <body>
 <header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
 <main>
 <div class="h1row"><h1>パーセント・割合の計算</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
-<p class="lead">「〇は〇の何%？」「〇の〇%はいくら？」「〇%増し・減」「前年比・増減率」をすぐ計算します。割・分・厘の言いかえと計算式も出ます。入力内容は送信されません。</p>
+<p class="lead">「〇は〇の何%？」「〇の〇%はいくら？」「〇%増し・減」「前年比・増減率」をすぐ計算します。割・分・厘の言いかえと計算式つき。小5の割合の問題は、見分け方と図、式の選び方がわかります！</p>
+
+<div class="seg2" role="radiogroup" aria-label="使い方の切りかえ"><label><input type="radio" name="mode" id="m1" value="a" checked>すぐ計算<small>%・増減率・前年比</small></label><label><input type="radio" name="mode" id="m2" value="s">算数の割合<small>見分け方・図・練習つき</small></label></div>
+
+<div id="pa">
 
 <div class="tabs" role="tablist">
-  <button type="button" data-t="1" class="on">何%？<br><small>AはBの何%</small></button>
-  <button type="button" data-t="2">〇%はいくら？<br><small>Bの〇%</small></button>
-  <button type="button" data-t="3">〇%増し・減<br><small>値上げ・値下げ</small></button>
-  <button type="button" data-t="4">増減率・前年比<br><small>前→今で何%</small></button>
-  <button type="button" data-t="5">全体はいくつ？<br><small>〇%が〇なら</small></button>
+  <button type="button" id="t1" data-t="1" class="on">何%？<br><small>AはBの何%</small></button>
+  <button type="button" id="t2" data-t="2">〇%はいくら？<br><small>Bの〇%</small></button>
+  <button type="button" id="t3" data-t="3">〇%増し・減<br><small>値上げ・値下げ</small></button>
+  <button type="button" id="t4" data-t="4">増減率・前年比<br><small>前→今で何%</small></button>
+  <button type="button" id="t5" data-t="5">全体はいくつ？<br><small>〇%が〇なら</small></button>
 </div>
 
 <p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
@@ -98,10 +152,47 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 <h2 class="sub">割合の言いかえ早見表 <button type="button" class="i" data-tip="同じ割合を、小数・パーセント・歩合（割・分・厘）・分数で書いた表です。1割＝10%、1分＝1%、1厘＝0.1%です。" aria-label="説明">i</button></h2>
 <div class="tw"><table><thead><tr><th>小数</th><th>パーセント</th><th>歩合</th><th>分数</th></tr></thead><tbody id="t-hy"></tbody></table></div>
 
+</div>
+<div id="ps" hidden>
+<span class="lv"><b>小4</b><b>小5</b>で習います</span>
+<p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
+<div class="opts">
+  <div><div class="lbl">求めたいもの <button type="button" class="i" data-tip="問題で「何%ですか」「何倍ですか」と聞かれていたら割合、「もとの〇〇は」「全体は」と聞かれていたら、もとにする量のことが多いです。迷ったら下の「見分け方」を見てください。" aria-label="説明">i</button></div><div class="pk" id="fk" role="radiogroup" aria-label="求めたいもの"><label><input type="radio" name="fd" id="f1" value="p" checked>割合<small>何倍・何%</small></label><label><input type="radio" name="fd" id="f2" value="c">くらべる量<small>〇〇の□%は？</small></label><label><input type="radio" name="fd" id="f3" value="b">もとにする量<small>全体は？</small></label></div></div>
+  <div id="ib"><div class="lbl"><span class="dt" style="background:#2563eb"></span><label for="xb">もとにする量</label> <button type="button" class="i" data-tip="割合の「1」（100%）にあたる量です。「クラス全体の30%」なら、クラス全体の人数です。「〜の□%」「〜をもとにすると」の「〜」がこれです。" aria-label="説明">i</button></div><input type="text" id="xb" inputmode="decimal" autocomplete="off" maxlength="12"></div>
+  <div id="ic"><div class="lbl"><span class="dt" style="background:#ea580c"></span><label for="xc">くらべる量</label> <button type="button" class="i" data-tip="もとにする量とくらべる量です。教科書では「比べられる量」と書いてあることもあります。「めがねの人は、クラス全体の30%」なら、めがねの人の人数です。" aria-label="説明">i</button></div><input type="text" id="xc" inputmode="decimal" autocomplete="off" maxlength="12"></div>
+  <div id="ip"><div class="lbl"><span class="dt" style="background:#059669"></span><label for="xp">割合</label> <button type="button" class="i" data-tip="数を入れて、右で「倍（小数）」「%」「割」をえらびます。0.3倍と30%と3割は同じです。「3割5分」のように、そのまま書いてもOKです。" aria-label="説明">i</button></div><div class="pr"><input type="text" id="xp" autocomplete="off" maxlength="12"><select id="pu" aria-label="割合の書き方"><option value="%">%</option><option value="b">倍（小数）</option><option value="w">割</option></select></div></div>
+  <div class="pr" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)"><div><div class="lbl"><label for="kd">引き・増し</label> <button type="button" class="i" data-tip="「20%引きの代金」「10%増しの量」のような問題のときにえらびます。ふつうの問題は「なし」のままでOKです。" aria-label="説明">i</button></div><select id="kd"><option value="0">なし</option><option value="-">〇%引き</option><option value="+">〇%増し</option></select></div>
+  <div><div class="lbl"><label for="un">単位</label> <button type="button" class="i" data-tip="人・円・gなど、量の単位です。答えや図に表示します。書かなくても計算できます。" aria-label="説明">i</button></div><input type="text" class="un" id="un" autocomplete="off" maxlength="5" placeholder="例 人" style="width:100%"></div></div>
+  <div class="quick" id="exs"></div>
+</div>
+<p id="wm" aria-live="polite"></p>
+<div class="res"><div class="lb"><span id="al">答え</span> <button type="button" class="i" data-tip="計算した答えです。割合は、小数（倍）・百分率（%）・歩合（割・分・厘）の3つの書き方で出ます。わり切れないときは「約」をつけています。" aria-label="説明">i</button></div><div class="big" id="ra">—</div><div class="sub" id="rb"></div></div>
+<h2 class="sub">図で見る <button type="button" class="i" data-tip="上の線が量、下の線が割合です。もとにする量が、いつも割合の「1」のところにきます。同じたての線の上にある量と割合が、1組になっています。" aria-label="説明">i</button></h2>
+<div class="pn"><div id="fg"></div><p class="cap" id="fc"></p></div>
+<h2 class="sub">考え方 <button type="button" class="i" data-tip="どの式を使うかと、計算の順番です。%や割は、小数になおしてから計算します。" aria-label="説明">i</button></h2>
+<div class="pn"><ol class="stp" id="stp"></ol></div>
+<h2 class="sub">3つの式のえらび方 <button type="button" class="i" data-tip="「く・も・わ」の図は、求めたいものを指でかくすと式がわかる、おぼえ方です。たてにならんだらわり算、横にならんだらかけ算です。" aria-label="説明">i</button></h2>
+<div class="pn"><div class="km" id="km"></div></div>
+<h2 class="sub">見分け方 <button type="button" class="i" data-tip="問題文の言葉から、もとにする量・くらべる量・割合を見つけるコツです。" aria-label="説明">i</button></h2>
+<div class="pn"><table class="mw"><tr><td class="cp">割合</td><td><b>%・割・倍</b>がついた数。いちばん見つけやすいので、先にさがします。</td></tr><tr><td class="cb">もとにする量</td><td>割合の<b>すぐ前の「〜の」</b>。「クラス全体<b>の</b>30%」なら、クラス全体。「〜をもとにすると」「〜のうち」も同じ。</td></tr><tr><td class="cc">くらべる量</td><td>のこった量。「めがねの人<b>は</b>、クラス全体の30%」の「<b>〜は</b>」のところ。</td></tr></table><p class="cap">文がみじかくて「〜の」がないときは、「何の30%かな？」と考えて、言葉をおぎないます。「20%引き」は「<b>もとのねだんの</b>20%を引く」という意味です。</p></div>
+<h2 class="sub">見分け方の練習 <button type="button" class="i" data-tip="文章の問題が何問でも出ます。もとにする量→求めるもの→答え、の順に考えます。" aria-label="説明">i</button></h2>
+<div class="pn">
+<div class="qq" id="qq"></div>
+<div class="qs"><p>① もとにする量はどれ？</p><div class="qb" id="q1"></div><p class="qm" id="h1"></p></div>
+<div class="qs" id="s2"><p>② 求めるのはどれ？</p><div class="qb" id="q2"></div><p class="qm" id="h2"></p></div>
+<div class="qs" id="s3"><p>③ 答えは？</p><div class="qa"><input type="text" id="qi" inputmode="decimal" autocomplete="off" maxlength="12" data-nosave aria-label="練習問題の答え"><b id="qu"></b><button type="button" id="qk">答え合わせ</button></div><p class="qm" id="h3" aria-live="polite"></p></div>
+<div class="qf"><button type="button" class="ghost" id="qn">次の問題</button><button type="button" class="ghost" id="qv" hidden>図で見る</button><span id="qc"></span></div>
+</div>
+</div>
+
 <div class="ad">広告スペース</div>
 <section class="guide">
 <h2>使い方</h2>
 <p>このツールは、パーセント（%）や割合の計算を5つのタブでまとめて行えます。上のタブから、やりたい計算を選んでください。<b>何%？</b>は「40人のうち12人は何%か」、<b>〇%はいくら？</b>は「3000円の15%はいくらか」、<b>〇%増し・減</b>は「時給1100円が5%上がるといくらか」、<b>増減率・前年比</b>は「250から300に変わると何%ふえたか」、<b>全体はいくつ？</b>は「20%にあたる数が2000なら全体はいくつか」を計算します。答えの下には<b>計算式</b>も出るので、レポートや宿題で式を書きたいときにも使えます。</p>
+<h2>算数の割合（小4・小5）のとき方</h2>
+<p>「算数の割合」に切りかえると、教科書と同じ言葉で、式と図を見ながら考えられます。割合の問題に出てくるのは、<mark class="t">もとにする量</mark>・<mark class="t">くらべる量</mark>・<mark class="t">割合</mark>の3つだけです。<mark class="k">もとにする量が、いつも割合の「1」（100%）になります</mark>。わかっている2つを使って、のこりの1つを次の式で求めます。割合＝くらべる量÷もとにする量、くらべる量＝もとにする量×割合、もとにする量＝くらべる量÷割合です。</p>
+<p>まちがえやすいのは、数の大きいほうを、いつも「もとにする量」だと思ってしまうことです。定員100人の車両に120人が乗っているとき、もとにする量は定員の<b>100人</b>で、割合は<b>1.2（120%）</b>になります。もう1つは、%のまま計算してしまうことです。<mark class="k">30%は0.3、3割も0.3になおしてから</mark>式に入れましょう。「20%引き」の代金は、もとのねだんの1−0.2＝<b>0.8倍</b>と考えると、1つの式で求められます。</p>
+<h2>「すぐ計算」のコツ</h2>
 <p>割合の計算は、<mark class="t">もとにする数</mark>（全体・基準）と<mark class="t">くらべる数</mark>を見分けるのがポイントです。<mark class="k">「〜のうち」「〜に対して」「〜の」が付く方が、もとにする数</mark>です。式は「割合＝くらべる数÷もとにする数」で、それを100倍するとパーセントになります。たとえば12÷40＝0.3なので<b>30%</b>、歩合でいうと<b>3割</b>です。</p>
 <p>前の数から今の数への変わり方を見るときは、<mark class="t">増減率</mark>と<mark class="t">前年比</mark>の2つの言い方があります。250から300なら、増減率は（300−250）÷250＝<b>＋20%</b>、前年比は300÷250＝<b>120%</b>です。<mark class="k">「20%ふえた」と「前年比120%」は同じ意味</mark>なので、ニュースや資料を読むときは、どちらの言い方かに気をつけましょう。また、増えた差を「ポイント」で言うこともあります（30%→45%なら15ポイント増）。</p>
 <p>値段の計算では、<mark class="k">10%上げてから10%下げても、もとの値段にはもどりません</mark>（1000円→1100円→990円）。「〇%増し・減」のタブでは、もとにもどすには何%変えればいいかも表示します。消費税や〇%オフの計算には、専用の「消費税計算」「割引計算」も便利です。入力した内容はこのページの中だけで計算され、外に送られることはありません。</p>
@@ -110,7 +201,7 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 </main>
 <dialog id="howto" class="help">
   <h2>かんたん使い方</h2>
-  <ol><li>上のタブで、やりたい計算（何%？・〇%はいくら？など）を選びます。</li><li>2つの数を入れます。</li><li>答えと、割・分・厘の言いかえ、計算式が出ます。</li></ol>
+  <ol><li>ふだんの計算は「すぐ計算」、学校の問題は「算数の割合」をえらびます。</li><li>上のタブや「求めたいもの」で、やりたい計算（何%？・〇%はいくら？など）を選び、2つの数を入れます。</li><li>答えと計算式が出ます。「算数の割合」では、図と見分け方の練習もあります。</li></ol>
   <div class="tips">💡 「〜のうち」「〜に対して」が付く方が「もとにする数」です。</div>
   <button class="close">閉じる</button>
 </dialog>
@@ -177,9 +268,101 @@ document.querySelector('main').addEventListener('input',e=>{if(e.target.closest(
 document.querySelector('main').addEventListener('change',e=>{if(e.target.name==='ud'||e.target.id==='dig')calc()});
 // 前回の入力が呼び出されたら、入力のあるタブを開く
 setTimeout(()=>{if(!touched(['a1','b1'])){for(const t of ['2','3','4','5'])if(touched(['a'+t,'b'+t])){show(t);break}}},0);
-window.btShare=()=>{if(!touched(['a'+tab,'b'+tab])||$('r-big').textContent==='—')return'';
+window.btShare=()=>{if($('m2').checked)return shareS();if(!touched(['a'+tab,'b'+tab])||$('r-big').textContent==='—')return'';
   return $('r-lb').textContent+' '+$('r-big').textContent+'\n'+$('r-sub').innerText+(!$('r-fx').hidden?'\n'+$('r-fx').textContent:'')};
 calc();
+
+// ---- 算数の割合。数は分数 [分子, 分母]（BigInt）のまま計算するので、わり切れるかどうかを正しく見分けられる
+const gc=(a,b)=>{while(b)[a,b]=[b,a%b];return a},fr=(n,d)=>{const g=gc(n,d)||1n;return[n/g,d/g]};
+const mul=(a,b)=>fr(a[0]*b[0],a[1]*b[1]),div=(a,b)=>fr(a[0]*b[1],a[1]*b[0]),sub=(a,b)=>{const n=a[0]*b[1]-b[0]*a[1],d=a[1]*b[1];return n<0n?[n,d]:fr(n,d)},plus=(a,b)=>fr(a[0]*b[1]+b[0]*a[1],a[1]*b[1]);
+const ONE=[1n,1n],H=[100n,1n],nu=q=>Number(q[0])/Number(q[1]);
+const pd=s=>{s=s.normalize('NFKC').replace(/[,\s]/g,'').replace(/^\./,'0.').replace(/\.$/,'');if(s==='')return[0n,1n];const m=s.match(/^(\d+)(?:\.(\d+))?$/);return m?fr(BigInt(m[1]+(m[2]||'')),10n**BigInt((m[2]||'').length)):null};
+// 割合の入力: 「30%」「3割5分」「0.3倍」と書いてあれば、右の選択より優先
+function pp(s,u){s=s.normalize('NFKC').replace(/\s/g,'').replace(/倍$/,()=>{u='b';return''}).replace(/(%|パーセント)$/,()=>{u='%';return''});
+  if(/[割分厘]/.test(s)){const m=s.match(/^(?:(\d+(?:\.\d+)?)割)?(?:(\d)分)?(?:(\d)厘)?$/);if(!m)return null;return plus(plus(div(pd(m[1]||''),[10n,1n]),div(pd(m[2]||''),H)),div(pd(m[3]||''),[1000n,1n]))}
+  const v=pd(s);return v&&(u==='%'?div(v,H):u==='w'?div(v,[10n,1n]):v)}
+// 小数で書く。わり切れない・けたが多いときは n けたで四捨五入して「約」
+function dc(q,n=3){let d=q[1],k=0,t=q[1];while(t%10n===0n){t/=10n;k++}let a=0,b=0;while(t%2n===0n){t/=2n;a++}while(t%5n===0n){t/=5n;b++}k+=Math.max(a,b);const ex=t===1n&&k<=6,m=ex?k:n,z=10n**BigInt(m);
+  const v=(q[0]*z*2n+d)/(d*2n);let s=v.toString().padStart(m+1,'0');if(m)s=(s.slice(0,-m)+'.'+s.slice(-m)).replace(/\.?0+$/,'');return{s,ex}}
+const D=(q,n)=>{const r=dc(q,n);return(r.ex?'':'約')+r.s};
+const bw=q=>{const t=mul(q,[1000n,1n]),ex=t[1]===1n,v=ex?t[0]:(t[0]*2n+t[1])/(t[1]*2n),w=v/100n,b=v/10n%10n,r=v%10n;return(ex?'':'約')+((w?w+'割':'')+(b?b+'分':'')+(r?r+'厘':'')||'0割')};
+const all3=q=>`${D(q)}倍 ＝ ${D(mul(q,H),1)}% ＝ ${bw(q)}`;
+let RS=null;
+const EX=[{f:'p',b:'40',c:'12',p:'',u:'%',k:'0',n:'人',t:'40人のうち12人は何%？'},{f:'c',b:'500',c:'',p:'30',u:'%',k:'0',n:'mL',t:'500mLの30%は？'},{f:'b',b:'',c:'18',p:'40',u:'%',k:'0',n:'人',t:'18人が全体の40%'},{f:'p',b:'100',c:'120',p:'',u:'%',k:'0',n:'人',t:'定員100人に120人'},{f:'c',b:'2500',c:'',p:'20',u:'%',k:'-',n:'円',t:'2500円の20%引き'},{f:'b',b:'',c:'1400',p:'3',u:'w',k:'-',n:'円',t:'3割引きで1400円'},{f:'c',b:'160',c:'',p:'25',u:'%',k:'+',n:'g',t:'160gの25%増し'}];
+const G=()=>(document.querySelector('input[name=fd]:checked')||{}).value||'p';
+function calcS(){const g=G(),k=$('kd').value,n=$('un').value.trim(),e=x=>$(x).value.trim()==='';RS=null;
+  $('ib').hidden=g==='b';$('ic').hidden=g==='c';$('ip').hidden=g==='p';kumowa(g);
+  $('al').textContent={p:k==='0'?'割合':k==='-'?'何%引き':'何%増し',c:k==='0'?'くらべる量':k==='-'?'引いたあとの量':'増えたあとの量',b:'もとにする量'}[g];
+  let b=pd($('xb').value),c=pd($('xc').value),p=pp($('xp').value,$('pu').value),er='';
+  const no=(m,s)=>{$('wm').textContent=m;$('ra').textContent='—';$('rb').innerHTML=s||'';$('stp').innerHTML=`<li>${LAW3[g]}</li>`;$('fg').innerHTML=fig(null);$('fc').textContent='数を入れると、この図に数が入ります。'};
+  if(g!=='b'&&!b||g!=='c'&&!c)return no('量は、数だけを入れてください（れい：40）。');if(g!=='p'&&!p)return no('割合は「30」「0.3」「3割5分」のように入れてください。');
+  const emp=(g==='b'||e('xb'))&&(g==='c'||e('xc'))&&(g==='p'||e('xp'));if(emp)return no('','2つの数を入れると、ここに答えが出ます。');
+  // q ＝ くらべる量がもとの何倍か（引き・増しのときは 1−p、1＋p）
+  let q;const S=[],sg=k==='-'?'−':'＋',w=k==='0'?'':k==='-'?'引き':'増し';
+  const pl=()=>{const u=$('pu').value,s=$('xp').value.normalize('NFKC').trim(),t=/[%割分厘倍]|パーセント/.test(s)?s:s+{'%':'%',b:'倍',w:'割'}[u];return t||'0%'};
+  if(g!=='p'){if(k==='-'&&nu(p)>1)return no('100%より多く引くことはできません。割合を見なおしてください。');q=k==='0'?p:k==='-'?sub(ONE,p):plus(ONE,p);
+    if(!/^[\d.]+倍$/.test(pl()))S.push(`割合を小数になおします。${pl()} ＝ <b>${D(p,6)}</b>`);if(k!=='0')S.push(`もとにする量を1とすると、${pl()}${w}は 1 ${sg} ${D(p,6)} ＝ <b>${D(q,6)}</b> にあたります。`)}
+  let r,big,L=[];
+  if(g==='p'){if(!b[0])return no('もとにする量が0だと、割合は計算できません。');q=div(c,b);if(k==='-'&&nu(q)>1)return no('くらべる量のほうが大きいので「引き」になりません。「増し」か「なし」にしてください。');if(k==='+'&&nu(q)<1)return no('くらべる量のほうが小さいので「増し」になりません。「引き」か「なし」にしてください。');
+    r=k==='0'?q:k==='-'?sub(ONE,q):sub(q,ONE);big=D(mul(r,H),1)+'%'+w;L.push(`<b>${all3(r)}</b>${w?`（${w}）`:''}`);
+    S.push(`<b>割合 ＝ くらべる量 ÷ もとにする量</b> の式を使います。`,`${D(c,6)} ÷ ${D(b,6)} ＝ <b>${D(q)}</b>`);if(k!=='0')S.push(`もとにする量は1なので、${k==='-'?`1 − ${D(q)}`:`${D(q)} − 1`} ＝ <b>${D(r)}</b> が${w==='引き'?'引いた':'増えた'}割合です。`);S.push(`百分率（%）になおすには100をかけます。${dc(r).ex?'':'（わり切れないので、およその数です）'} → <b>${D(mul(r,H),1)}%</b>`)}
+  else if(g==='c'){r=c=mul(b,q);big=D(r)+n;S.push(`<b>くらべる量 ＝ もとにする量 × 割合</b> の式を使います。`,`${D(b,6)} × ${D(q,6)} ＝ <b>${D(r)}</b>${n}`);if(k!=='0')L.push(`${k==='-'?'引いた':'増えた'}量は <b>${D(mul(b,p))}${n}</b> です（${D(b,6)} × ${D(p,6)}）。`)}
+  else{if(!q[0])return no('割合が0だと、もとにする量は計算できません。');r=b=div(c,q);big=D(r)+n;S.push(`<b>もとにする量 ＝ くらべる量 ÷ 割合</b> の式を使います。`,`${D(c,6)} ÷ ${D(q,6)} ＝ <b>${D(r)}</b>${n}`);L.push(`たしかめ：${D(r)} × ${D(q,6)} ＝ ${dc(r).ex?D(c,6):'約'+dc(c,6).s}`)}
+  if(!dc(r).ex&&g!=='p')L.push('わり切れないので、小数第三位までのおよその数です。');
+  $('wm').textContent='';$('ra').textContent=big;$('rb').innerHTML=L.join('<br>');$('stp').innerHTML=S.map(x=>`<li>${x}</li>`).join('');
+  $('fg').innerHTML=fig({b,c,q,g,n});$('fc').innerHTML=cap(b,c,q,g,n);
+  RS=[$('al').textContent,big,g==='p'?all3(r):'',S[S.length-(g==='p'?(k==='0'?2:3):1)].replace(/<[^>]+>/g,'')]}
+const LAW3={p:'割合 ＝ くらべる量 ÷ もとにする量',c:'くらべる量 ＝ もとにする量 × 割合',b:'もとにする量 ＝ くらべる量 ÷ 割合'};
+const cap=(b,c,q,g,n)=>{const v=nu(q);return`もとにする量 <b class="cb">${D(b)}${n}</b> を1とすると、くらべる量 <b class="cc">${D(c)}${n}</b> は <b class="cp">${D(q)}</b> にあたります。`+(v>1?'くらべる量のほうが大きいので、割合は1より大きくなります。':v===1?'同じ量なので、割合はちょうど1です。':'')};
+// 2本の線の図。文字は「もと」と「くらべる」で段を分けるので、近くても重ならない
+function fig(o){const X0=34,X1=330,q=o?nu(o.q):.4,m=Math.max(1,q),x=v=>X0+(X1-X0)*Math.min(v/m,1),xb=x(1),xc=x(q),t=(X,y,s,c,z=12)=>{const w=[...s].reduce((k,x)=>k+(/[ -~]/.test(x)?.68:1.02),0)*z/2;return`<text x="${Math.max(w+2,Math.min(358-w,X))}" y="${y}" text-anchor="middle" font-size="${z}" font-weight="800" fill="${c}">${s}</text>`};
+  const B='#1d4ed8',C='#c2410c',P='#047857',un=o?o.n:'',a=k=>o&&o.g===k,s=(k,v)=>o?(a(k)?'□＝':'')+D(v)+un:'？';
+  return`<svg class="fg" viewBox="0 0 360 206" role="img" aria-label="量と割合の線の図"><path d="M${xb} 58v84" stroke="#93c5fd" stroke-width="2" stroke-dasharray="4 3"/><path d="M${xc} 34v132" stroke="#fdba74" stroke-width="2" stroke-dasharray="4 3"/>
+<g stroke-linecap="round" stroke-width="7"><path d="M${X0} 72H${xb}" stroke="#bfdbfe"/><path d="M${X0} 72H${xc}" stroke="#ea580c" stroke-width="3.5"/></g><path d="M${X0} 128H${X1}" stroke="#059669" stroke-width="3" stroke-linecap="round"/>
+<g stroke="#1f2328" stroke-width="2">${[X0,xb,xc].map(v=>`<path d="M${v} 65v14M${v} 121v14"/>`).join('')}</g>
+<text x="6" y="76" font-size="12" font-weight="700" fill="#6b7280">量</text><text x="4" y="132" font-size="11" font-weight="700" fill="#6b7280">割合</text>
+<text x="${X0}" y="94" text-anchor="middle" font-size="11" fill="#6b7280">0</text><text x="${X0}" y="116" text-anchor="middle" font-size="11" fill="#6b7280">0</text>
+${t(xc,28,'くらべる量 '+(o?s('c',o.c):'？'),C,13)}${t(xb,52,'もとにする量 '+(o?s('b',o.b):'？'),B,13)}${t(xb,155,'1（100%）',B,12)}${t(xc,182,'割合 '+(o?(a('p')?'□＝':'')+D(o.q)+'（'+D(mul(o.q,H),1)+'%）':'？'),P,13)}</svg>`}
+function kumowa(g){const f=k=>g===k?'#ffedd5':'#fff',z=k=>g===k?'#c2410c':'#1f2328';
+  $('km').innerHTML=`<svg viewBox="0 0 130 130" role="img" aria-label="く・も・わの図"><clipPath id="kc"><circle cx="65" cy="65" r="60"/></clipPath><g clip-path="url(#kc)"><path d="M0 0h130v65H0z" fill="${f('c')}"/><path d="M0 65h65v65H0z" fill="${f('b')}"/><path d="M65 65h65v65H65z" fill="${f('p')}"/></g><circle cx="65" cy="65" r="60" fill="none" stroke="#2563eb" stroke-width="3"/><path d="M5 65h120M65 65v60" stroke="#2563eb" stroke-width="3"/><g font-size="26" font-weight="800" text-anchor="middle"><text x="65" y="48" fill="${z('c')}">く</text><text x="38" y="98" fill="${z('b')}">も</text><text x="92" y="98" fill="${z('p')}">わ</text></g></svg><ul>${['p','c','b'].map(k=>`<li class="${g===k?'on':''}">${LAW3[k]}</li>`).join('')}</ul>`}
+// ---- 見分け方の練習。b＝もと、c＝くらべる、p＝割合（%）。o は①の選択肢（1つ目が正解）
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pk=a=>a[ri(0,a.length-1)],P1=[5,10,15,20,25,30,35,40,45,60,75,80],wr=p=>p%10?`${Math.floor(p/10)||''}${p>9?'割':''}${p%10}分`:p/10+'割';
+const TM=[
+ {f:'p',B:[20,25,30,40],P:P1,u:'人',a:'%',t:o=>`クラス${o.b}人のうち、めがねをかけている人は${o.c}人です。めがねをかけている人は、クラス全体の何%ですか。`,o:['クラス全体の人数','めがねをかけている人の人数'],h:'「クラス全体<b>の</b>何%」と聞いているので、もとにする量はクラス全体です。'},
+ {f:'p',B:[60,80,120,200,240],P:P1,u:'m²',a:'%',t:o=>`花だんの面積は${o.c}m²、畑の面積は${o.b}m²です。花だんの面積は、畑の面積の何%ですか。`,o:['畑の面積','花だんの面積'],h:'先に出てくる数が、もとにする量とはかぎりません。「畑の面積<b>の</b>何%」なので、畑です。'},
+ {f:'p',B:[20,25,40,50],P:[20,40,60,80,36,48,56,64],u:'回',a:'倍',t:o=>`シュートを${o.b}回して、${o.c}回入りました。入った回数は、シュートした回数の何倍ですか。小数で答えましょう。`,o:['シュートした回数','入った回数'],h:'「シュートした回数<b>の</b>何倍」なので、シュートした回数をもとにします。'},
+ {f:'p',B:[80,100,120,140],P:[110,115,120,125,130,150],u:'人',a:'%',t:o=>`定員${o.b}人の車両に、${o.c}人が乗っています。乗っている人数は、定員の何%ですか。`,o:['定員','乗っている人数'],h:'数が大きいほうではなく、「定員<b>の</b>何%」の定員が、もとにする量です。'},
+ {f:'p',B:[2,3,4,5,6,8],P:[200,300,400,500],u:'m',a:'倍',t:o=>`赤いリボンは${o.b}m、青いリボンは${o.c}mです。青いリボンの長さは、赤いリボンの長さの何倍ですか。`,o:['赤いリボンの長さ','青いリボンの長さ'],h:'「赤いリボンの長さ<b>の</b>何倍」なので、赤いリボンをもとにします。'},
+ {f:'c',B:[200,300,500,800,1000],P:P1,u:'mL',a:'mL',t:o=>`${o.b}mLのジュースがあり、そのうち${o.p}%が果じゅうです。果じゅうは何mLですか。`,o:['ジュース全体の量','果じゅうの量'],h:'「ジュース全体<b>の</b>'+'〇%」が果じゅうなので、もとにする量はジュース全体です。'},
+ {f:'c',B:[120,160,200,240,360,400],P:P1,u:'人',a:'人',t:o=>`5年生は${o.b}人います。そのうち${wr(o.p)}の人が、犬をかっています。犬をかっている人は何人ですか。`,o:['5年生の人数','犬をかっている人の人数'],h:'「5年生の人数<b>の</b>〇割」なので、5年生の人数をもとにします。'},
+ {f:'b',B:[20,40,60,80,120,150,200],P:P1,u:'人',a:'人',t:o=>`図書室に、5年生が${o.c}人います。これは、図書室にいる人全体の${o.p}%です。図書室には、全部で何人いますか。`,o:['図書室にいる人全体の人数','図書室にいる5年生の人数'],h:'「図書室にいる人全体<b>の</b>〇%」なので、全体がもとにする量です。まだわからない量でも、もとにする量になります。'},
+ {f:'b',B:[500,800,1000,1200,1500,2000],P:[10,20,30,40,60,70,80],u:'円',a:'円',t:o=>`持っていたお金の${wr(o.p)}を使って、${o.c}円の本を買いました。はじめに持っていたお金は何円ですか。`,o:['はじめに持っていたお金','本のねだん'],h:'「持っていたお金<b>の</b>〇割」なので、はじめに持っていたお金がもとにする量です。'},
+ {f:'c',k:'-',B:[800,1200,1500,2000,2500,3000],P:[10,15,20,25,30,40],u:'円',a:'円',t:o=>`${o.b}円のTシャツが、${o.p}%引きで売られています。代金は何円ですか。`,o:['もとのねだん','引いたあとの代金'],h:'「〇%引き」は、「もとのねだん<b>の</b>〇%を引く」という意味です。'},
+ {f:'c',k:'+',B:[80,120,160,200,300],P:[10,15,20,25,30],u:'g',a:'g',t:o=>`${o.b}g入りのおかしが、${o.p}%増量して売られています。いまの中身は何gですか。`,o:['増える前の量','増えたあとの量'],h:'「〇%増量」は、「増える前の量<b>の</b>〇%だけ増える」という意味です。'},
+ {f:'b',k:'-',B:[1000,1500,2000,2400,3000,4000],P:[10,20,25,30,40],u:'円',a:'円',t:o=>`くつを、もとのねだんの${o.p}%引きの${o.c}円で買いました。もとのねだんは何円ですか。`,o:['もとのねだん','買ったねだん'],h:'「もとのねだん<b>の</b>〇%引き」なので、まだわからない「もとのねだん」がもとにする量です。'},
+];
+let Q=null,LT=-1,ok=0,al=0;const NM={p:'割合',c:'くらべる量',b:'もとにする量'};
+function newQ(){let i;do i=ri(0,TM.length-1);while(i===LT);LT=i;const T=TM[i];let b,p,c;for(let z=0;z<300;z++){b=pk(T.B);p=pk(T.P);const m=T.k==='-'?100-p:T.k==='+'?100+p:p;c=b*m/100;if(Number.isInteger(c)&&c!==b)break}
+  Q={T,b,p,c,miss:0,ans:T.f==='p'?(T.a==='倍'?div([BigInt(c),1n],[BigInt(b),1n]):[BigInt(p),1n]):[BigInt(T.f==='c'?c:b),1n]};
+  $('qq').textContent=T.t(Q);const o=T.o.map((x,j)=>[x,j]);if(Math.random()<.5)o.reverse();$('q1').innerHTML=o.map(x=>`<button type="button" data-v="${x[1]}">${x[0]}</button>`).join('');$('q2').innerHTML=['p','c','b'].map(k=>`<button type="button" data-v="${k}">${NM[k]}</button>`).join('');
+  $('s2').hidden=$('s3').hidden=$('qv').hidden=true;['h1','h2','h3'].forEach(x=>$(x).innerHTML='');$('qi').value='';$('qu').textContent=T.a;$('qk').disabled=false}
+const lock=(id,b)=>{$(id).querySelectorAll('button').forEach(x=>x.disabled=true);b.classList.add('ok')};
+$('q1').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;if(b.dataset.v==='0'){lock('q1',b);$('h1').innerHTML='⭕ '+Q.T.h;$('s2').hidden=false}else{b.classList.add('ng');Q.miss++;$('h1').textContent='おしい！ 「何の〇%かな？」と考えてみましょう。'}});
+$('q2').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;if(b.dataset.v===Q.T.f){lock('q2',b);$('h2').innerHTML='⭕ 式は「<b>'+LAW3[Q.T.f]+'</b>」です。'+(Q.T.k?`${Q.p}%${Q.T.k==='-'?'引き':'増し'}なので、くらべる量の割合は 1${Q.T.k==='-'?'−':'＋'}${Q.p/100} になります。`:'');$('s3').hidden=false}else{b.classList.add('ng');Q.miss++;$('h2').textContent=`おしい！ 聞かれているのは「${Q.T.f==='p'?'何'+Q.T.a:Q.T.f==='b'?Q.T.o[0]:Q.T.o[1]}」です。`}});
+function chk(){if(!Q||$('qk').disabled)return;const s=$('qi').value,v=pd(s.replace(/[%％倍]|人|円|mL|g$/g,''));if(s.trim()===''||!v){$('h3').textContent='答えを数で入れてください。';return}
+  const g=v[0]===Q.ans[0]&&v[1]===Q.ans[1],T=Q.T,m=T.k==='-'?100-Q.p:T.k==='+'?100+Q.p:Q.p,x=D([BigInt(m),100n]);al++;if(g)ok++;$('qk').disabled=true;$('qv').hidden=false;
+  $('h3').innerHTML=(g?'⭕ せいかい！ ':`おしい！ 答えは <b>${D(Q.ans)}${T.a}</b>。`)+(T.f==='p'?`${Q.c}÷${Q.b}＝${x}${T.a==='%'?`、${x}×100＝${m}%`:''}`:T.f==='c'?`${Q.b}×${x}＝${Q.c}`:`${Q.c}÷${x}＝${Q.b}`)+' です。';$('qc').textContent=`${al}問中 ${ok}問せいかい`}
+$('qk').addEventListener('click',chk);$('qn').addEventListener('click',newQ);$('qi').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();chk()}});
+// 例や「図で見る」で入力欄に入れる。覚えておく機能（common.js）にも伝わるように input・change を出す
+const put=(i,v)=>{$(i).value=v;['input','change'].forEach(t=>$(i).dispatchEvent(new Event(t,{bubbles:true})))};
+const load=x=>{document.querySelector(`input[name=fd][value=${x.f}]`).click();put('xb',x.b);put('xc',x.c);put('xp',x.p);put('pu',x.u);put('kd',x.k);put('un',x.n)};
+$('qv').addEventListener('click',()=>{const T=Q.T;load({f:T.f,b:T.f==='b'?'':Q.b,c:T.f==='c'?'':Q.c,p:T.f==='p'?'':Q.p,u:'%',k:T.k||'0',n:T.u});$('ra').scrollIntoView({block:'center',behavior:'smooth'})});
+$('exs').innerHTML='<span class="lbl" style="margin:0">例</span>'+EX.map((x,i)=>`<button type="button" data-x="${i}">${x.t}</button>`).join('');
+$('exs').addEventListener('click',e=>{const b=e.target.closest('button[data-x]');if(b)load(EX[b.dataset.x])});
+['xb','xc','xp','un'].forEach(i=>$(i).addEventListener('input',calcS));['pu','kd'].forEach(i=>$(i).addEventListener('change',calcS));$('fk').addEventListener('change',calcS);
+const mode=()=>{const s=$('m2').checked;$('ps').hidden=!s;$('pa').hidden=s};$('m1').addEventListener('change',mode);$('m2').addEventListener('change',mode);
+calcS();newQ();mode();
+const shareS=()=>RS?`${RS[0]}：${RS[1]}${RS[2]?`\n${RS[2]}`:''}\n${RS[3]}`:'';
 </script>
 <script src="../common.js"></script>
 </body>
