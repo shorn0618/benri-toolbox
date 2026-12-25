@@ -76,7 +76,7 @@
 | H20 ✅ | いろいろな関数の微分 | tools/bibun3.html | 数Ⅲ |
 | H21 ✅ | いろいろな関数の積分 | tools/sekibun3.html | 数Ⅲ |
 | H22 ✅ | 極限 | tools/kyokugen.html | 数Ⅲ |
-| H23 | 複素数平面 | tools/fukuso.html | 数C |
+| H23 ✅ | 複素数平面 | tools/fukuso.html | 数C |
 | H24 | 二次曲線・極座標 | tools/kyokusen.html | 数C |
 | H25 | 行列の計算 | tools/gyouretsu.html | 数C・大学 |
 
