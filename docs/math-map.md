@@ -59,7 +59,7 @@
 | H3 ✅ | 確率 | tools/kakuritsu.html | 中2・数A |
 | H4 ✅ | 数列とΣ | tools/suuretsu.html | 数B |
 | H5 ✅ | 指数・対数 | tools/shisuu.html | 数Ⅱ |
-| H6 | 不等式を解く | tools/futoushiki.html | 数Ⅰ |
+| H6 ✅ | 不等式を解く | tools/futoushiki.html | 数Ⅰ |
 | H7 | ベクトル | tools/vector.html | 数C |
 | H8 | 三角関数 | tools/sankakukansu.html | 数Ⅱ |
 | H9 | 微分（多項式） | tools/bibun.html | 数Ⅱ |
