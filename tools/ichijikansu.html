@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一次関数の計算｜2点を通る直線の式・傾きと切片・変域・交点をグラフと途中の式つきで（中2） | べんりツール箱</title>
+<meta name="description" content="2点を通る直線の式、傾きと1点からの式、y の変域、変化の割合、2直線の交点と三角形の面積を、途中の式とグラフつきで求める無料ツール。分数の傾きや 2x+3y=6 の形にも対応。中学2年の数学「一次関数」の宿題の答え合わせに。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lv{display:block;font-size:.82rem;margin:0 0 4px;padding-top:6px}
+.lv b{display:inline-block;background:#dbeafe;color:#1d4ed8;border-radius:6px;padding:1px 8px;margin-right:4px;font-size:.78rem}
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.opts>div{min-width:0}
+.seg2{display:flex;gap:6px;margin:0 0 12px}
+.seg2 label{flex:1;position:relative;display:flex;flex-direction:column;justify-content:center;text-align:center;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 3px;font-size:.88rem;font-weight:700;color:var(--sub);cursor:pointer;line-height:1.4}
+.seg2 small{font-weight:400;font-size:.68rem}
+.seg2 input{position:absolute;left:0;opacity:0;width:1px;height:1px}
+.seg2 label:has(input:checked){background:var(--accent);border-color:var(--accent);color:#fff}
+.seg2 label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts input[type=text]{width:100%;font-size:1.15rem;letter-spacing:.03em}
+.opts select{width:100%}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.85rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.75rem;font-weight:800;color:#1d4ed8;line-height:1.5;overflow-x:auto}
+.res .sub{margin:4px 0 0;font-size:.92rem;line-height:1.7}
+.stats{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+.stat .n{font-size:1.15rem;overflow-wrap:anywhere}
+.stat .n small{display:block;font-size:.8rem;font-weight:600;color:var(--sub)}
+#msg{font-weight:700;line-height:1.6;margin:4px 0 10px;color:#b45309}
+#msg:empty{display:none}
+.f{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.25;margin:0 2px;text-align:center}
+.f>i{font-style:normal;padding:0 4px}.f>i:first-child{border-bottom:1.8px solid currentColor}.f>i:last-child:has(.rt){padding-top:3px}
+.res .big .f{font-size:1.4rem}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;gap:8px}
+.steps li{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;counter-increment:s}
+.steps p{margin:0 0 4px;font-size:.88rem;color:var(--sub);line-height:1.6}
+.steps p::before{content:counter(s);display:inline-block;width:1.6em;height:1.6em;line-height:1.6em;border-radius:50%;background:#dbeafe;color:#1d4ed8;font-weight:800;text-align:center;font-size:.78rem;margin-right:7px}
+.ex{font-size:1.08rem;font-weight:600;line-height:2;overflow-x:auto}
+.warn2{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:10px 14px;margin:12px 0;font-size:.9rem;line-height:1.7}
+.ex .f,.read .f{margin:5px 2px}
+.quick button:not(.i){padding:6px 12px;font-size:.85rem;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.opts{gap:12px}
+.v{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:1.06em}
+.res .big{overflow-wrap:anywhere;font-size:1.6rem}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px}
+.box svg{display:block;width:100%;max-width:440px;margin:0 auto}.box text{font-size:10.5px;fill:#64748b}.box text.ax{font:italic 14px Georgia,serif;fill:#1f2328}.box text.p{font-size:12.5px;font-weight:700;fill:#dc2626;paint-order:stroke;stroke:#fff;stroke-width:4px}
+.cap{font-size:.92rem;color:var(--sub);margin:6px 4px 2px;line-height:1.9}
+.gtbl td,.gtbl th{text-align:center!important;padding:8px 6px}.gtbl .f{font-size:.86rem}
+.sepl{border-top:1px dashed var(--line);padding-top:10px}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>一次関数の計算</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead"><span class="lv"><b>中2</b>で習います</span>2点を通る直線の式、変域、2本の直線の交点などを求めます。途中の式とグラフもいっしょに出ます。</p>
+
+<div class="lbl">すること <button type="button" class="i" data-tip="「式を求める」は、点や傾きから y＝ax＋b の式を作ります。「式を調べる」は、式からグラフ・y の値・変域を出します。「2直線の交点」は、2つの式から交わる点を求めます。" aria-label="説明">i</button></div>
+<div class="seg2" role="radiogroup" aria-label="することを選ぶ"><label><input type="radio" name="mode" id="m1" value="1" checked>式を求める<small>2点・傾きと1点</small></label><label><input type="radio" name="mode" id="m2" value="2">式を調べる<small>グラフ・変域</small></label><label><input type="radio" name="mode" id="m3" value="3">2直線の交点<small>面積も</small></label></div>
+<p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
+<div class="opts" id="b1"><div><div class="lbl"><label for="how">わかっていること</label> <button type="button" class="i" data-tip="問題文でわかっているものを選んでください。「変化の割合が3」は、傾きが3と同じ意味です。" aria-label="説明">i</button></div><select id="how"><option value="two">通る2点</option><option value="ap">傾きと、通る1点</option><option value="bp">切片と、通る1点</option><option value="ab">傾きと切片</option><option value="par">平行な直線と、通る1点</option></select></div>
+  <div id="fa"><div class="lbl"><label for="a">傾き（変化の割合）</label> <button type="button" class="i" data-tip="x が1増えたときに y がいくつ増えるかです。1/2 や −3 のように入れます。" aria-label="説明">i</button></div><input type="text" id="a" autocomplete="off" placeholder="例: 3"></div>
+  <div id="fb"><div class="lbl"><label for="b">切片</label> <button type="button" class="i" data-tip="グラフが y軸と交わる所の y座標です。" aria-label="説明">i</button></div><input type="text" id="b" autocomplete="off" placeholder="例: −4"></div>
+  <div id="fp"><div class="lbl"><label for="pl">平行な直線の式</label> <button type="button" class="i" data-tip="y=2x+1 のように入れてください。2x+3y=6 の形でも大丈夫です。" aria-label="説明">i</button></div><input type="text" id="pl" autocomplete="off" placeholder="例: y=2x+1"></div>
+  <div id="b1a"><div class="two"><div><div class="lbl"><label for="x1">点の x座標</label> <button type="button" class="i" data-tip="点 (○, △) の、前の数です。マイナスや分数もOKです。" aria-label="説明">i</button></div><input type="text" id="x1" autocomplete="off" placeholder="例: 1"></div><div><div class="lbl"><label for="y1">点の y座標</label> <button type="button" class="i" data-tip="点 (○, △) の、うしろの数です。" aria-label="説明">i</button></div><input type="text" id="y1" autocomplete="off" placeholder="例: 5"></div></div></div>
+  <div id="b1b"><div class="two"><div><div class="lbl"><label for="x2">2つ目の点の x座標</label> <button type="button" class="i" data-tip="もう1つの点 (○, △) の、前の数です。" aria-label="説明">i</button></div><input type="text" id="x2" autocomplete="off" placeholder="例: 3"></div><div><div class="lbl"><label for="y2">2つ目の点の y座標</label> <button type="button" class="i" data-tip="点 (○, △) の、うしろの数です。" aria-label="説明">i</button></div><input type="text" id="y2" autocomplete="off" placeholder="例: 9"></div></div></div></div>
+<div class="opts" id="b2" hidden><div><div class="lbl"><label for="e">直線の式</label> <button type="button" class="i" data-tip="y=2x−3 や 2x+3y=6 のように入れてください。分数は y=1/2x+3（2分の1 x）と書きます。" aria-label="説明">i</button></div><input type="text" id="e" autocomplete="off" placeholder="例: y=2x−3"></div>
+  <div class="two"><div><div class="lbl"><label for="xv">x の値</label> <button type="button" class="i" data-tip="この x のときの、y の値を求めます。いらなければ空欄のままにしてください。" aria-label="説明">i</button></div><input type="text" id="xv" autocomplete="off" placeholder="なければ空欄"></div><div><div class="lbl"><label for="yv">y の値</label> <button type="button" class="i" data-tip="y がこの値になる x を求めます。いらなければ空欄のままにしてください。" aria-label="説明">i</button></div><input type="text" id="yv" autocomplete="off" placeholder="なければ空欄"></div></div>
+  <div class="sepl"><div class="two"><div><div class="lbl"><label for="d1">x の変域：小さいほう</label> <button type="button" class="i" data-tip="−1≦x≦4 なら −1 です。y の変域と、変化の割合を求めます。両方空欄なら、変域の計算はしません。" aria-label="説明">i</button></div><input type="text" id="d1" autocomplete="off" placeholder="例: −1"></div><div><div class="lbl"><label for="d2">x の変域：大きいほう</label> <button type="button" class="i" data-tip="−1≦x≦4 なら 4 です。" aria-label="説明">i</button></div><input type="text" id="d2" autocomplete="off" placeholder="例: 4"></div></div></div>
+  <div><div class="lbl"><label for="di">両はしをふくむ？</label> <button type="button" class="i" data-tip="≦ はその数をふくみ、＜ はふくみません。問題文の記号に合わせてください。" aria-label="説明">i</button></div><select id="di"><option value="11">○ ≦ x ≦ △</option><option value="00">○ ＜ x ＜ △</option><option value="10">○ ≦ x ＜ △</option><option value="01">○ ＜ x ≦ △</option></select></div></div>
+<div class="opts" id="b3" hidden><div><div class="lbl"><label for="e1">直線①の式</label> <button type="button" class="i" data-tip="y=x+1 や 2x+y=5 のように入れてください。x=3 のような、たての直線もOKです。" aria-label="説明">i</button></div><input type="text" id="e1" autocomplete="off" placeholder="例: y=x+1"></div>
+  <div><div class="lbl"><label for="e2">直線②の式</label> <button type="button" class="i" data-tip="もう1本の直線の式です。" aria-label="説明">i</button></div><input type="text" id="e2" autocomplete="off" placeholder="例: y=−2x+7"></div></div>
+<div class="quick" id="exs"></div>
+<p id="msg" aria-live="polite"></p>
+<div class="res"><div class="lb"><span id="rl">直線の式</span> <button type="button" class="i" data-tip="答えです。分数は、約分した形で出ます。" aria-label="説明">i</button></div><div class="big" id="r">—</div><div class="sub" id="rs"></div></div>
+<div class="stats" id="ot"></div>
+<div id="figb" hidden><h2 class="sub">グラフ <button type="button" class="i" data-tip="赤い点は、問題に出てくる点や交点です。白い丸（○）は、その点をふくまないしるしです。数が大きいときは、たてと横の1目もりの大きさが変わります。" aria-label="説明">i</button></h2><div class="box" id="fig"></div></div>
+<h2 class="sub">途中の式 <button type="button" class="i" data-tip="答えが出るまでの順番です。自分のノートとくらべて、ちがう所をさがしてください。" aria-label="説明">i</button></h2>
+<ol class="steps" id="st"></ol>
+<div id="tbb" hidden><h2 class="sub">x と y の表 <button type="button" class="i" data-tip="x の値を順番に入れたときの、y の値です。y がいつも同じ数ずつ変わるのが、一次関数の特ちょうです。" aria-label="説明">i</button></h2><div class="gtbl-w"><table class="gtbl" id="tb"></table></div></div>
+
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>使い方</h2>
+<p>「2点(1, 5)、(3, 9)を通る直線の式」なら、「式を求める」で<b>通る2点</b>を選び、座標を入れます。答えの<b>y＝2x＋3</b>と、グラフ、途中の式が出ます。式がわかっていて変域や y の値を知りたいときは「式を調べる」、2本の直線が交わる点は「2直線の交点」を選んでください。</p>
+<h2>一次関数の式と、傾き・切片</h2>
+<p>一次関数は<b>y＝ax＋b</b>の形で表せます。aを<mark class="t">傾き</mark>、bを<mark class="t">切片</mark>といいます。水そうに3cmまで水が入っていて、1分に2cmずつ増えるなら、y＝2x＋3。<mark class="k">はじめの量がb、1ずつ増える量がa</mark>と考えると、文章題でも式が作れます。</p>
+<h2>2点から式を求める手順</h2>
+<p>まず「yの増えた量÷xの増えた量」で傾きを出し、次に片方の点を入れて切片を出します。まちがえやすいのは、ひく順番です。<mark class="k">yを「2つ目−1つ目」でひいたら、xも「2つ目−1つ目」でひいてください</mark>。片方だけ逆にすると、傾きの符号が反対になります。さいごに、もう1つの点を式に入れて、たしかめると安心です。</p>
+<h2>変化の割合と変域</h2>
+<p>「yの増加量÷xの増加量」を<mark class="t">変化の割合</mark>といい、一次関数ではいつも傾きと同じです。<mark class="t">変域</mark>は、xやyが動くはんいのこと。両はしのxを式に入れて求めますが、傾きが−のときは大小がひっくり返るので、小さいほうの数を左に書くのを忘れないでください。</p>
+<h2>2直線の交点と連立方程式</h2>
+<p>2本の直線の交点は、2つの式を<mark class="t">連立方程式</mark>として解いた答えと同じです。グラフを目で読むだけでは分数の座標がわからないので、計算で求めます。傾きが同じ2本は平行なので、交点はありません。入試でよく出る「直線とy軸で囲まれた三角形の面積」も、交点の座標がわかれば、切片の差を底辺にして計算できます。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>したいことを選びます。</li><li>点の座標や式を入れます（例: y=2x−3）。</li><li>答え・グラフ・途中の式が出ます。</li></ol>
+  <div class="tips">💡 マイナスは「-」、分数は「1/2」のように入れてください。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+const $=id=>document.getElementById(id);
+const bad=m=>{throw{m}};
+// ---- 分数（BigInt）
+const ab=x=>x<0n?-x:x,gcd=(a,b)=>{a=ab(a);b=ab(b);while(b)[a,b]=[b,a%b];return a},Q=(n,d=1n)=>{n=BigInt(n);d=BigInt(d);if(d<0n){n=-n;d=-d}const g=gcd(n,d)||1n;return{n:n/g,d:d/g}},add=(a,b)=>Q(a.n*b.d+b.n*a.d,a.d*b.d),sub=(a,b)=>Q(a.n*b.d-b.n*a.d,a.d*b.d),mul=(a,b)=>Q(a.n*b.n,a.d*b.d),div=(a,b)=>Q(a.n*b.d,a.d*b.n),neg=a=>Q(-a.n,a.d),O=Q(0),eq=(a,b)=>a.n===b.n&&a.d===b.d,lt=(a,b)=>a.n*b.d<b.n*a.d,num=a=>Number(a.n)/Number(a.d);
+let H=true;const fr=(a,b)=>H?`<span class="f"><i>${a}</i><i>${b}</i></span>`:`${a}/${b}`,sh=q=>(q.n<0n?'−':'')+(q.d===1n?ab(q.n):fr(ab(q.n),q.d)),sp=q=>q.n<0n||q.d!==1n&&!H?`(${sh(q)})`:sh(q),v=c=>H?`<i class="v">${c}</i>`:c;
+const co=(q,c)=>q.n===q.d?v(c):q.n===-q.d?'−'+v(c):sh(q)+v(c),plus=q=>!q.n?'':q.n<0n?` − ${sh(neg(q))}`:` ＋ ${sh(q)}`;
+// 直線: {m,k}＝ y=mx+k、{x}＝ x=一定
+const rhs=l=>l.m.n?co(l.m,'x')+plus(l.k):sh(l.k),ls=l=>l.x?`${v('x')} ＝ ${sh(l.x)}`:`${v('y')} ＝ ${rhs(l)}`,pt=p=>`(${sh(p[0])}, ${sh(p[1])})`,at=(l,x)=>add(mul(l.m,x),l.k);
+const nf=s=>s.normalize('NFKC').toLowerCase().replace(/[−–—ー‐]/g,'-').replace(/\s/g,'');
+function rat(s,nm){const t=nf(s);if(!t)return O;const m=t.match(/^([+-]?)\(?(\d*\.?\d*)(?:\/(\d+))?\)?$/);if(!m||!/\d/.test(m[2])||t.length>14)bad(`「${nm}」は、−3・1/2・1.5 のように入れてください。`);const[a,b='']=m[2].split('.');if(m[3]&&!+m[3])bad('分母が0の分数はありません。');const q=Q(BigInt((a||'0')+b),10n**BigInt(b.length)*BigInt(m[3]||1));return m[1]==='-'?neg(q):q}
+// 直線の式を読む → a x + b y = c
+function eqn(s,nm){let t=nf(s).replace(/[×*・]/g,'');if(!t)bad(`「${nm}」を入れてください（例: y=2x+3）。`);if(!t.includes('='))t='y='+t;const p=t.split('=');if(p.length!==2||!p[0]||!p[1])bad(`「${nm}」は、y=2x+3 のように「＝」を1つ入れてください。`);if(/x\^?2|x²|xy|yx/.test(t))bad('x² や xy のある式は、一次関数ではありません。');const S=[O,O,O];p.forEach((e,i)=>{let r=e,k=0;while(r){const m=r.match(/^([+-]?)(\(?-?\d+\/\d+\)?|\d+\.?\d*|\.\d+)?([xy])?(?:\/(\d+))?/);if(!m||!m[0]||!m[2]&&!m[3]||k&&!m[1])bad(`「${nm}」の「${r.slice(0,8).replace(/</g,'＜').replace(/&/g,'＆')}」の所が読みとれませんでした。y=2x+3 や 2x+3y=6、y=(1/2)x−1 のように入れてください。`);if(m[0].length>22)bad('数字が長すぎます。');k=1;let c=m[2]?rat(m[2].replace(/[()]/g,''),nm):Q(1);if(m[4]){if(!+m[4])bad('分母が0の分数はありません。');c=div(c,Q(m[4]))}if(m[1]==='-')c=neg(c);if(i)c=neg(c);const j=m[3]==='x'?0:m[3]==='y'?1:2;S[j]=add(S[j],c);r=r.slice(m[0].length)}});
+  const[a,b,c0]=S,c=neg(c0);if(!a.n&&!b.n)bad(`「${nm}」に、x や y が残りません。式をたしかめてください。`);const L=b.n?{m:neg(div(a,b)),k:div(c,b)}:{x:div(c,a)};const raw=!/^y=[^y]*$|^[^y]*=y$/.test(t)&&!!b.n;return{L,raw,a,b,c}}
+const general=e=>(e.a.n?co(e.a,'x'):'')+(e.b.n?(e.a.n?(e.b.n<0n?' − ':' ＋ '):e.b.n<0n?'−':'')+co(Q(ab(e.b.n),e.b.d),'y'):'')+` ＝ ${sh(e.c)}`;
+// ---- 1. 式を求める
+function make({how,a,b,P,R,par}){const S=[];let l;
+  if(how==='two'){if(eq(P[0],R[0])){if(eq(P[1],R[1]))bad('2つの点が同じなので、直線が1本に決まりません。ちがう点を入れてください。');S.push(['2点の x座標が同じなので、y軸に平行なたての直線です。これは一次関数ではありません（傾きは決まりません）。',`${v('x')} ＝ ${sh(P[0])}`]);return{l:{x:P[0]},S,pts:[P,R]}}
+    const dx=sub(R[0],P[0]),dy=sub(R[1],P[1]);a=div(dy,dx);S.push(['まず、<mark class="t">傾き</mark>を求めます。傾きは「y の増えた量 ÷ x の増えた量」です。',`${fr(`${sh(R[1])} − ${sp(P[1])}`,`${sh(R[0])} − ${sp(P[0])}`)} ＝ ${dx.d===1n&&dy.d===1n&&!(a.n===dy.n&&a.d===dx.n)?`${fr(sh(dy),sh(dx))} ＝ `:dx.d===1n&&dy.d===1n?'':`${sh(dy)} ÷ ${sp(dx)} ＝ `}${sh(a)}`])}
+  if(how==='par'){if(par.L.x){S.push(['y軸に平行な直線なので、点の x座標がそのまま式になります。',`${v('x')} ＝ ${sh(P[0])}`]);return{l:{x:P[0]},S,pts:[P],ex:par.L}}a=par.L.m;S.push(['平行な直線は、傾きが同じです。',(par.raw?`${general(par)} → `:'')+`${ls(par.L)} の傾きは ${sh(a)}`])}
+  if(how==='ab'){l={m:a,k:b};S.push([`一次関数の式は y＝ax＋b。a に傾き、b に<mark class="t">切片</mark>を入れます。`,ls(l)]);return{l,S,pts:[]}}
+  if(how==='bp'){if(!P[0].n){if(eq(P[1],b))bad('点が y軸の上にあって切片と同じなので、直線が1本に決まりません。');bad('切片と、点の y座標が合いません。x座標が0の点は、切片と同じはずです。')}a=div(sub(P[1],b),P[0]);S.push([`切片が ${sh(b)} なので、式は y＝ax${b.n<0n?'−':'＋'}${sh(Q(ab(b.n),b.d))} と書けます。点 ${pt(P)} を通るので、x と y に数を入れます。`,`${sh(P[1])} ＝ ${v('a')} × ${sp(P[0])}${plus(b)}`]);S.push(['a について解きます。',`${co(P[0],'a')} ＝ ${sh(sub(P[1],b))}　→　${v('a')} ＝ ${sh(a)}`]);l={m:a,k:b}}
+  else{const t=mul(a,P[0]),k=sub(P[1],t);S.push([`傾きが ${sh(a)} なので、式は y＝ax＋b の a に入れた形です。点 ${pt(P)} を通るので、x と y に数を入れます。`,`${sh(P[1])} ＝ ${sh(a)} × ${sp(P[0])} ＋ ${v('b')}`]);S.push(['b について解きます。',`${v('b')} ＝ ${sh(P[1])}${t.n<0n?' ＋ '+sh(neg(t)):' − '+sh(t)} ＝ ${sh(k)}`]);l={m:a,k}}
+  S.push(['答えの式です。',ls(l)+(l.m.n?'':'<br>傾きが0なので、x軸に平行な横の直線です。')]);if(how==='two')S.push([`たしかめ: もう1つの点 ${pt(R)} も通ります。`,`${sh(l.m)} × ${sp(R[0])}${plus(l.k)} ＝ ${sh(at(l,R[0]))}`]);return{l,S,pts:how==='two'?[P,R]:[P],ex:how==='par'?par.L:null}}
+// ---- 2. y の変域。[下,上]と、ふくむか
+function domain(l,p,q,ip,iq){const y1=at(l,p),y2=at(l,q);return l.m.n===0n?{lo:y1,hi:y1,il:true,ih:true,y1,y2}:lt(y1,y2)?{lo:y1,hi:y2,il:ip,ih:iq,y1,y2}:{lo:y2,hi:y1,il:iq,ih:ip,y1,y2}}
+// ---- 3. 2直線の交点
+function cross(A,B){const S=[],a=A.L,b=B.L;[[A,'①'],[B,'②']].forEach(([e,n])=>{if(e.raw)S.push([`${n}を y＝ の形に直します。`,`${general(e)}　→　${ls(e.L)}`])});if(a.x&&b.x){const s=eq(a.x,b.x);S.push([s?'2つは同じ直線です。':'どちらも y軸に平行なので、交わりません。','']);return{S,same:s}}
+  if(a.x||b.x){const x=a.x||b.x,l=a.x?b:a,y=at(l,x);S.push([`x はいつも ${sh(x)} なので、もう1つの式に入れます。`,`${v('y')} ＝ ${l.m.n?`${sh(l.m)} × ${sp(x)}${plus(l.k)} ＝ `:''}${sh(y)}`]);return{S,p:[x,y]}}
+  if(eq(a.m,b.m)){const s=eq(a.k,b.k);S.push([s?'傾きも切片も同じなので、2つはぴったり重なる同じ直線です。交点は無数にあります。':'傾きが同じで切片がちがうので、平行です。交点はありません。',`傾き ${sh(a.m)}、切片 ${sh(a.k)} と ${sh(b.k)}`]);return{S,same:s}}
+  const c=sub(a.m,b.m),d=sub(b.k,a.k),x=div(d,c),y=at(a,x);S.push(['交点では、2つの式の x と y が同じです。右側どうしを「＝」でつなぎます（連立方程式）。',`${rhs(a)} ＝ ${rhs(b)}`]);S.push(['x の項を左に、数を右に集めます。',`${co(c,'x')} ＝ ${sh(d)}`+(c.n===c.d?'':`　→　${v('x')} ＝ ${sh(x)}`)]);const u=a.m.n?a:b;S.push([`x の値を、${u===a?'①':'②'}の式に入れて y を求めます。`,`${v('y')} ＝ ${eq(u.m,Q(1n))?sh(x):`${sh(u.m)} × ${sp(x)}`}${plus(u.k)} ＝ ${sh(y)}`]);return{S,p:[x,y]}}
+//--UI--
+let share='';const pick=n=>document.querySelector(`input[name=${n}]:checked`).value,li=(t,e)=>`<li><p>${t}</p>${e?`<div class="ex">${e}</div>`:''}</li>`,box=(t,tip,x)=>`<div class="stat"><div class="l"><span>${t}</span> <button type="button" class="i" data-tip="${tip}" aria-label="説明">i</button></div><div class="n">${x}</div></div>`;
+const EX={1:[['2点 (1,5) と (3,9)',{how:'two',x1:'1',y1:'5',x2:'3',y2:'9'}],['2点 (−2,4) と (4,1)',{how:'two',x1:'−2',y1:'4',x2:'4',y2:'1'}],['傾き3で (2,1) を通る',{how:'ap',a:'3',x1:'2',y1:'1'}],['切片−4で (3,2) を通る',{how:'bp',b:'−4',x1:'3',y1:'2'}],['y=2x+1 に平行',{how:'par',pl:'y=2x+1',x1:'1',y1:'−3'}]],2:[['y=2x−3 (−1≦x≦4)',{e:'y=2x−3',d1:'−1',d2:'4',di:'11'}],['y=−1/2x+3',{e:'y=−1/2x+3',d1:'−2',d2:'6',di:'11'}],['2x+3y=6',{e:'2x+3y=6',d1:'',d2:''}]],3:[['y=x+1 と y=−2x+7',{e1:'y=x+1',e2:'y=−2x+7'}],['2x+y=5 と x−3y=6',{e1:'2x+y=5',e2:'x−3y=6'}],['平行な2直線',{e1:'y=3x−1',e2:'y=3x+2'}]]};
+// グラフ。L=[[直線,色]…]、P=[[点,名前]…]、seg=[x1,x2]（太くする所）
+function graph(L,P,seg){const xs=[0],ys=[0];P.forEach(([p])=>{xs.push(num(p[0]));ys.push(num(p[1]))});L.forEach(([l])=>{if(l.x)xs.push(num(l.x));else{ys.push(num(l.k));if(l.m.n){const z=-num(l.k)/num(l.m);if(Math.abs(z)<=Math.max(12,...xs.map(Math.abs)))xs.push(z)}}});if(seg)seg.forEach(x=>{xs.push(num(x));ys.push(num(at(L[0][0],x)))});let Rx=Math.max(5,Math.ceil(Math.max(...xs.map(Math.abs))*1.15+.3)),Ry=Math.max(5,Math.ceil(Math.max(...ys.map(Math.abs))*1.15+.3));if(Math.max(Rx,Ry)<=14||Math.max(Rx,Ry)/Math.min(Rx,Ry)<1.6)Rx=Ry=Math.max(Rx,Ry);if(!(Rx<1e7&&Ry<1e7))return'';
+  const W=340,X=x=>170+x/Rx*160,Y=y=>170-y/Ry*160,st=R=>{const t=R/6,p=10**Math.floor(Math.log10(t));return[1,2,5,10].map(k=>k*p).find(k=>k>=t)>1?[1,2,5,10].map(k=>k*p).find(k=>k>=t):1},sx=st(Rx),sy=st(Ry),f=n=>n<0?'−'+-n:n;let g='<defs><clipPath id="cp"><rect x="8" y="8" width="324" height="324"/></clipPath></defs>';
+  const gx=Rx<=14?1:sx,gy=Ry<=14?1:sy;for(let i=-Math.floor(Rx/gx);i*gx<=Rx;i++)g+=`<path d="M${X(i*gx)} 10V330" stroke="#e2e8f0"/>`;for(let i=-Math.floor(Ry/gy);i*gy<=Ry;i++)g+=`<path d="M10 ${Y(i*gy)}H330" stroke="#e2e8f0"/>`;g+='<path d="M8 170H332M170 332V8" stroke="#475569" stroke-width="1.6"/><path d="M336 170l-8-4v8zM170 4l-4 8h8z" fill="#475569"/><text x="329" y="186" class="ax">x</text><text x="178" y="16" class="ax">y</text><text x="160" y="184">O</text>';
+  for(let i=-Math.floor(Rx/sx);i*sx<=Rx*.94;i++)if(i)g+=`<text x="${X(i*sx)}" y="184" text-anchor="middle">${f(i*sx)}</text>`;for(let i=-Math.floor(Ry/sy);i*sy<=Ry*.94;i++)if(i)g+=`<text x="164" y="${Y(i*sy)+4}" text-anchor="end">${f(i*sy)}</text>`;
+  g+='<g clip-path="url(#cp)">'+L.map(([l,c],i)=>{const d=l.x?`M${X(num(l.x))} 0V340`:`M${X(-Rx*1.1)} ${Y(num(l.m)*-Rx*1.1+num(l.k))}L${X(Rx*1.1)} ${Y(num(l.m)*Rx*1.1+num(l.k))}`;return`<path d="${d}" stroke="${c}" stroke-width="${seg?1.6:2.6}" fill="none"${seg||i&&c==='#94a3b8'?' stroke-dasharray="5 4"':''}/>`}).join('')+(seg?`<path d="M${X(num(seg[0]))} ${Y(num(at(L[0][0],seg[0])))}L${X(num(seg[1]))} ${Y(num(at(L[0][0],seg[1])))}" stroke="${L[0][1]}" stroke-width="4"/>`:'')+'</g>';
+  P.forEach(([p,n,o])=>{const x=X(num(p[0])),y=Y(num(p[1]));H=false;const t=(n||'')+pt(p);H=true;const tr=!L[0][0].x&&L[0][0].m.n<0n,left=L.length>1&&L[1][1]!=='#94a3b8'?x>210:tr?x>265:x>=80,up=(left!==tr||L.length>1&&L[1][1]!=='#94a3b8')&&y>=30;g+=`<circle cx="${x}" cy="${y}" r="5" fill="${o?'#fff':'#dc2626'}" stroke="#dc2626" stroke-width="2"/><text class="p" x="${x+(left?-9:9)}" y="${y+(up?-8:18)}" text-anchor="${left?'end':'start'}">${t}</text>`});return`<svg viewBox="0 0 ${W} 340" role="img" aria-label="グラフ">${g}</svg>`}
+const VIS={two:['b1b'],ap:['fa'],bp:['fb'],ab:['fa','fb'],par:['fp']};
+function ui(){const m=+pick('mode');for(let i=1;i<4;i++)$('b'+i).hidden=i!==m;const h=$('how').value;['fa','fb','fp','b1b'].forEach(k=>$(k).hidden=!VIS[h].includes(k));$('b1a').hidden=h==='ab';if($('exs').dataset.k!=m){$('exs').dataset.k=m;$('exs').innerHTML='<span class="lbl" style="margin:0">例 <button type="button" class="i" data-tip="押すと、よくある問題の数が入ります。" aria-label="説明">i</button></span>'+EX[m].map((e,i)=>`<button type="button" data-e="${i}">${e[0]}</button>`).join('')}return m}
+const val=(id,nm)=>rat($(id).value,nm);
+function calc(){const m=ui();H=true;share='';$('msg').textContent='';$('r').innerHTML='—';$('rs').innerHTML='';$('ot').innerHTML='';$('st').innerHTML='<li><p>数や式を入れると、ここに途中の式が出ます。</p></li>';$('figb').hidden=$('tbb').hidden=true;$('rl').textContent=['','直線の式','式の形','交点の座標'][m];if(![...$('b'+m).querySelectorAll('input[type=text]')].some(x=>x.offsetParent&&x.value.trim()))return;
+  try{[0,go1,go2,go3][m]()}catch(e){H=true;if(e.m===undefined)throw e;$('msg').textContent=e.m}}
+const fig=h=>{if(h){$('fig').innerHTML=h;$('figb').hidden=false}};
+const feat=l=>l.x?'':box('傾き','x が1増えたときに、y がいくつ増えるかです。変化の割合と同じ数です。',sh(l.m))+box('切片','グラフが y軸と交わる所の y座標です。x が0のときの y の値です。',sh(l.k))+(l.m.n?box('x軸との交点','y が0になる所です。式の y に0を入れて求めます。',pt([neg(div(l.k,l.m)),O])):'');
+function table(l){if(l.x)return;const d=l.m.d>1n&&l.m.d<=12n?l.m.d:1n,X=[-3,-2,-1,0,1,2,3].map(i=>Q(BigInt(i)*d));$('tb').innerHTML=`<tr><th>${v('x')}</th>${X.map(x=>`<td>${sh(x)}</td>`).join('')}</tr><tr><th>${v('y')}</th>${X.map(x=>`<td>${sh(at(l,x))}</td>`).join('')}</tr>`;$('tbb').hidden=false}
+function go1(){const how=$('how').value,has=k=>VIS[how].includes(k),o={how};if(has('fa'))o.a=val('a','傾き');if(has('fb'))o.b=val('b','切片');if(has('fp'))o.par=eqn($('pl').value,'平行な直線');if(how!=='ab')o.P=[val('x1','点の x座標'),val('y1','点の y座標')];if(how==='two')o.R=[val('x2','2つ目の x座標'),val('y2','2つ目の y座標')];const{l,S,pts,ex}=make(o);$('r').innerHTML=ls(l);$('st').innerHTML=S.map(x=>li(...x)).join('');$('ot').innerHTML=feat(l);table(l);fig(graph([[l,'#2563eb'],...(ex?[[ex,'#94a3b8']]:[])],pts.map(p=>[p])));H=false;share=(how==='two'?`2点 ${pt(o.P)}、${pt(o.R)} を通る直線: `:'直線の式: ')+ls(l);H=true}
+function go2(){const e=eqn($('e').value,'一次関数の式'),l=e.L,S=[];$('r').innerHTML=ls(l);if(e.raw)S.push(['y について解いて、y＝ax＋b の形に直します。',`${general(e)}　→　${ls(l)}`]);if(l.x){$('st').innerHTML=li('y がない式なので、y軸に平行なたての直線です。一次関数ではありません。',ls(l));fig(graph([[l,'#2563eb']],[]));share='x＝'+num(l.x);return}
+  S.push([l.m.n?`x の前の数が傾き、うしろの数が切片です。傾きが${l.m.n>0n?'＋なので、右上がり':'−なので、右下がり'}のグラフになります。`:'x の項がないので、傾きは0。x軸に平行な横の直線です。',`傾き ${sh(l.m)}、切片 ${sh(l.k)}`]);let o=feat(l);const pts=[[[O,l.k]]];let seg=null;
+  if(l.m.n)S.push([`グラフは、切片の (0, ${sh(l.k)}) から、右へ ${l.m.d}、${l.m.n>0n?'上':'下'}へ ${ab(l.m.n)} 進んだ点を結んでかきます。`,`(0, ${sh(l.k)})　→　${pt([Q(l.m.d),add(l.k,Q(l.m.n))])}`]);if(l.m.n&&!$('d1').value.trim()&&!$('d2').value.trim())pts.push([[Q(l.m.d),add(l.k,Q(l.m.n))]]);
+  if($('xv').value.trim()){const x=val('xv','x の値'),y=at(l,x);S.push([`x＝${sh(x)} のときの y を求めます。`,`${v('y')} ＝ ${sh(l.m)} × ${sp(x)}${plus(l.k)} ＝ ${sh(y)}`]);o+=box(`x が ${plainT(x)} のとき`,'x の値を式に入れて求めた、y の値です。',`${v('y')} ＝ ${sh(y)}`);pts.push([[x,y]])}
+  if($('yv').value.trim()){const y=val('yv','y の値');if(l.m.n){const x=div(sub(y,l.k),l.m);S.push([`y＝${sh(y)} になる x を求めます。`,`${sh(y)} ＝ ${rhs(l)}　→　${v('x')} ＝ ${sh(x)}`]);o+=box(`y が ${plainT(y)} のとき`,'y の値を式に入れて、方程式を解いて求めた x の値です。',`${v('x')} ＝ ${sh(x)}`);pts.push([[x,y]])}}
+  if($('d1').value.trim()||$('d2').value.trim()){const p=val('d1','x の変域（小さいほう）'),q=val('d2','x の変域（大きいほう）'),di=$('di').value,ip=di[0]==='1',iq=di[1]==='1';if(!lt(p,q))bad('x の変域は、小さいほうの数を先に入れてください。');const r=domain(l,p,q,ip,iq),sy=x=>x?' ≦ ':' ＜ ',ans=l.m.n?`${sh(r.lo)}${sy(r.il)}${v('y')}${sy(r.ih)}${sh(r.hi)}`:`${v('y')} ＝ ${sh(l.k)}`;S.push([`<mark class="t">変域</mark>: x の両はしの値を、式に入れます。`,`${v('x')} ＝ ${sh(p)} のとき ${v('y')} ＝ ${sh(r.y1)}<br>${v('x')} ＝ ${sh(q)} のとき ${v('y')} ＝ ${sh(r.y2)}`]);S.push([l.m.n<0n?'傾きが − なので、x が大きいほど y は小さくなります。大小がひっくり返るので、小さいほうを左に書きます。':'小さいほうを左に書きます。',ans]);const dx=sub(q,p);if(l.m.n)S.push(['<mark class="t">変化の割合</mark>をたしかめます。「y の増加量 ÷ x の増加量」は、いつも傾きと同じです。',`${sh(sub(r.y2,r.y1))} ÷ ${sh(dx)} ＝ ${sh(l.m)}`]);o=box('y の変域','x が変域の中を動くとき、y が動くはんいです。',ans)+box('y の増加量','x が変域の左はしから右はしまで増えたときの、y の増えた量です（−なら減っています）。',sh(sub(r.y2,r.y1)))+o;seg=[p,q];pts.splice(0,pts.length,[[p,r.y1],'',!ip],[[q,r.y2],'',!iq])}
+  $('st').innerHTML=S.map(x=>li(...x)).join('');$('ot').innerHTML=o;table(l);fig(graph([[l,'#2563eb']],pts,seg));H=false;share=`${ls(l)}（傾き ${sh(l.m)}、切片 ${sh(l.k)}）`+(seg?`、${(()=>{const di=$('di').value,r=domain(l,seg[0],seg[1],di[0]==='1',di[1]==='1');return l.m.n?`y の変域 ${sh(r.lo)}${r.il?'≦':'＜'}y${r.ih?'≦':'＜'}${sh(r.hi)}`:`y の変域 y＝${sh(r.lo)}`})()}`:'');H=true}
+const plainT=q=>{H=false;const s=sh(q);H=true;return s};
+function go3(){if(!$('e1').value.trim()||!$('e2').value.trim())bad('2本の直線の式を、両方入れてください。');const A=eqn($('e1').value,'直線①'),B=eqn($('e2').value,'直線②'),R=cross(A,B),S=R.S,a=A.L,b=B.L,pts=[];let o='';$('r').innerHTML=R.p?pt(R.p):R.same?'同じ直線です':'交点はありません（平行）';
+  if(R.p){pts.push([R.p]);if(!a.x&&!b.x){const h=q=>Q(ab(q.n),q.d),w=h(sub(a.k,b.k)),ht=h(R.p[0]);if(ht.n&&w.n){const s=div(mul(w,ht),Q(2));o+=box('y軸とで囲む三角形の面積','2本の直線と y軸で囲まれた三角形です。底辺は切片の差、高さは交点の x座標（＋にした数）です。',sh(s));S.push(['2本の直線と y軸で囲まれた三角形の面積です。底辺は切片どうしの間、高さは y軸から交点までの長さです。',`${sh(w)} × ${sh(ht)} ÷ 2 ＝ ${sh(s)}`])}if(a.m.n&&b.m.n&&R.p[1].n){const xa=neg(div(a.k,a.m)),xb=neg(div(b.k,b.m)),w2=h(sub(xa,xb)),h2=h(R.p[1]);if(w2.n){const s=div(mul(w2,h2),Q(2));o+=box('x軸とで囲む三角形の面積','2本の直線と x軸で囲まれた三角形です。底辺は x軸との交点の間、高さは交点の y座標（＋にした数）です。',sh(s))}}if(eq(mul(a.m,b.m),Q(-1)))o+=box('2直線の角','傾きをかけると −1 になる2本の直線は、直角に交わります（数Ⅱ）。','垂直に交わる')}}
+  $('st').innerHTML=S.map(x=>li(...x)).join('');$('ot').innerHTML=o;fig(graph([[a,'#2563eb'],[b,'#f59e0b']],pts)+`<p class="cap"><b style="color:#2563eb">━</b> ① ${ls(a)}　<b style="color:#f59e0b">━</b> ② ${ls(b)}</p>`);H=false;share=`${ls(a)} と ${ls(b)} の交点: ${R.p?pt(R.p):R.same?'同じ直線':'なし（平行）'}`;H=true}
+$('exs').addEventListener('click',e=>{const b=e.target.closest('button[data-e]');if(!b)return;const x=EX[pick('mode')][b.dataset.e][1];if(pick('mode')==='2')['xv','yv'].forEach(k=>x[k]=x[k]||'');for(const k in x){$(k).value=x[k];$(k).dispatchEvent(new Event('input',{bubbles:true}))}calc()});
+['input','change'].forEach(t=>document.querySelector('main').addEventListener(t,e=>{if(e.target.closest('.opts,.seg2'))calc()}));
+window.btShare=()=>share;
+calc();window.addEventListener('load',calc);
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
