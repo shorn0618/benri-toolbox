@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>面積・体積の計算｜三角形・台形・円・おうぎ形・円柱・円すい・球を図と式つきで（小4〜中1） | べんりツール箱</title>
+<meta name="description" content="三角形・平行四辺形・台形・ひし形・円・おうぎ形の面積と、直方体・角柱・円柱・角すい・円すい・球の体積と表面積を、図と途中の式つきで計算する無料ツール。円周率は3.14とπを選べます。面積から高さや半径を出す逆の計算も。小4〜小6の算数と中1の数学の宿題の答え合わせに。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lv{display:block;font-size:.82rem;margin:0 0 4px;padding-top:6px}
+.lv b{display:inline-block;background:#dbeafe;color:#1d4ed8;border-radius:6px;padding:1px 8px;margin-right:4px;font-size:.78rem}
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.opts>div{min-width:0}
+.seg2{display:flex;gap:6px;margin:0 0 12px}
+.seg2 label,.sh label,.opts .pi label{position:relative;display:flex;justify-content:center;align-items:center;text-align:center;border:1px solid var(--line);background:#fff;border-radius:10px;font-weight:700;color:var(--sub);cursor:pointer}
+.seg2 label{flex:1;padding:10px 6px;font-size:.92rem}
+.seg2 input,.sh input,.pi input{position:absolute;left:0;opacity:0;width:1px;height:1px}
+.seg2 label:has(input:checked),.pi label:has(input:checked){background:var(--accent);border-color:var(--accent);color:#fff!important}
+.seg2 label:has(input:focus-visible),.sh label:has(input:focus-visible),.pi label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.sh{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 12px}
+.sh label{flex-direction:column;gap:2px;padding:8px 2px 6px;font-size:.76rem;line-height:1.3;color:var(--text)}
+.sh svg{width:38px;height:30px}
+.sh svg *{fill:#dbeafe;stroke:#1d4ed8;stroke-width:1.8;stroke-linejoin:round}
+.sh svg .nf{fill:none}
+.sh label:has(input:checked){background:#eff6ff;border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);color:#1d4ed8}
+.pi{display:flex;gap:6px}
+.opts .pi label{flex:1;padding:8px;font-size:.92rem;min-height:42px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.two select,.cs select{width:100%}
+.ins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
+.inp{display:flex;align-items:center;gap:6px}
+.inp input{width:100%;min-width:0;font-size:1.05rem}
+.inp span{white-space:nowrap;color:var(--sub);font-size:.9rem}
+.fig{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px;margin:12px 0}
+.fig svg{display:block;width:100%;max-width:380px;margin:0 auto;height:auto}
+.fig text{font-size:12.5px;font-weight:700;fill:#1f2328;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.fig text.q{fill:#dc2626}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.85rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.75rem;font-weight:800;color:#1d4ed8;line-height:1.5;overflow-x:auto}
+.res .sub{margin:4px 0 0;font-size:.92rem;line-height:1.7}
+.stats{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+.stat .n{font-size:1.15rem;overflow-wrap:anywhere}
+.stat .n small{display:block;font-size:.8rem;font-weight:600;color:var(--sub)}
+#msg{font-weight:700;line-height:1.6;margin:4px 0 10px;color:#b45309}
+#msg:empty{display:none}
+.f{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.25;margin:0 2px;text-align:center}
+.f i{font-style:normal;padding:0 4px}.f i:first-child{border-bottom:1.8px solid currentColor}
+.res .big .f{font-size:1.4rem}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;gap:8px}
+.steps li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;counter-increment:s}
+.steps p{margin:0 0 4px;font-size:.88rem;color:var(--sub);line-height:1.6}
+.steps p::before{content:counter(s);display:inline-block;width:1.6em;height:1.6em;line-height:1.6em;border-radius:50%;background:#dbeafe;color:#1d4ed8;font-weight:800;text-align:center;font-size:.78rem;margin-right:7px}
+.ex{font-size:1.08rem;font-weight:600;line-height:2;overflow-x:auto}
+.warn2{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:10px 14px;margin:12px 0;font-size:.9rem;line-height:1.7}
+.quick button{padding:6px 12px;font-size:.85rem;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>面積・体積の計算</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead"><span class="lv"><b>小4〜小6</b><b>中1</b>で習います</span>形を選んで長さを入れると、面積や体積を、図と途中の式つきで出します。面積から高さや半径をもとめる、逆の計算もできます。</p>
+
+<div class="seg2" role="radiogroup" aria-label="平面か立体か"><label><input type="radio" name="dim" id="d2" value="2" checked>平らな形（面積）</label><label><input type="radio" name="dim" id="d3" value="3">立体（体積）</label></div>
+<div class="lbl">形をえらぶ <button type="button" class="i" data-tip="計算したい形を押してください。長方形・正方形・直方体・立方体は小4〜5、三角形・平行四辺形・台形・ひし形は小5、円は小6（円周は小5）、角柱・円柱の体積は小6、おうぎ形・角すい・円すい・球は中1で習います。" aria-label="説明">i</button></div>
+<div class="sh" id="sh2" role="radiogroup" aria-label="平らな形"></div>
+<div class="sh" id="sh3" role="radiogroup" aria-label="立体" hidden></div>
+<p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
+<div class="opts">
+  <div class="cs"><div class="lbl"><label for="cs">わかっていること → もとめるもの</label> <button type="button" class="i" data-tip="ふつうは、いちばん上のままで大丈夫です。「面積はわかっているけれど高さがわからない」ようなときは、ここで変えてください。" aria-label="説明">i</button></div><select id="cs" data-nosave></select></div>
+  <div class="ins" id="ins"></div>
+  <div class="two">
+    <div><div class="lbl"><label for="un">長さの単位</label> <button type="button" class="i" data-tip="入れた長さの単位です。長さの単位がちがうときは、先に同じ単位にそろえてから入れてください（1m＝100cm）。" aria-label="説明">i</button></div><select id="un"><option value="cm">cm</option><option value="mm">mm</option><option value="m">m</option><option value="km">km</option><option value="-">単位なし</option></select></div>
+    <div id="pib"><div class="lbl">円周率 <button type="button" class="i" data-tip="小学校では3.14、中学校からはπ（パイ）を使います。πにすると、答えが「25π」の形と、小数のめやすの両方で出ます。" aria-label="説明">i</button></div><div class="pi" role="radiogroup" aria-label="円周率"><label><input type="radio" name="pi" id="pi1" value="1" checked>3.14</label><label><input type="radio" name="pi" id="pi2" value="2">π</label></div></div>
+  </div>
+  <div class="quick"><button type="button" id="ex">例を入れる</button></div>
+</div>
+<p id="msg" aria-live="polite"></p>
+<div class="fig" id="fig"></div>
+<div class="res"><div class="lb"><span id="rl">答え</span> <button type="button" class="i" data-tip="わり切れないときは、分数と、四捨五入した小数（約〇）で出します。" aria-label="説明">i</button></div><div class="big" id="r">—</div><div class="sub" id="rs"></div></div>
+<div class="stats" id="ot"></div>
+<h2 class="sub">途中の式 <button type="button" class="i" data-tip="答えが出るまでの計算を、順番に書いたものです。自分の式とくらべて、ちがう所をさがしてください。" aria-label="説明">i</button></h2>
+<ol class="steps" id="st"></ol>
+<div class="warn2" id="ti"></div>
+
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>使い方</h2>
+<p>三角形や円などの<mark class="t">面積</mark>と、角柱や円すいなどの<mark class="t">体積</mark>・<mark class="t">表面積</mark>を計算するツールです。形を選んで長さを入れると、答えといっしょに、図と途中の式が出ます。<b>「わかっていること → もとめるもの」</b>を変えると、面積から高さ、円周から半径のような<b>逆の計算</b>もできます。</p>
+<h2>公式の覚え方</h2>
+<p>三角形の面積は<b>底辺×高さ÷2</b>です。同じ三角形を2つくっつけると平行四辺形になるので、最後に2でわります。台形の<b>（上底＋下底）×高さ÷2</b>も同じ考え方です。<mark class="k">「高さ」は、ななめの辺の長さではなく、底辺からまっすぐ（垂直に）はかった長さ</mark>です。ここをまちがえる人がとても多いので、図の赤い点線を見てたしかめてください。</p>
+<p>円は、<mark class="t">円周</mark>が<b>直径×円周率</b>、面積が<b>半径×半径×円周率</b>です。<mark class="k">問題に書いてあるのが「直径」なら、面積を出す前に2でわって半径に直します</mark>。<mark class="t">おうぎ形</mark>は、円全体の「中心角÷360」の分だけと考えます。</p>
+<h2>立体のポイント</h2>
+<p>角柱と円柱の体積は、<mark class="t">底面積</mark>×高さです。角すいと円すいは、同じ底面・同じ高さの柱の<b>3分の1</b>になります。<mark class="k">すい体の体積で「×1/3」を忘れるのが、いちばん多いまちがい</mark>です。円すいの表面積は、側面のおうぎ形の面積（円周率×母線×半径）と底面の円をたします。<mark class="t">母線</mark>は、てっぺんから底面のふちまでの、ななめの長さです。</p>
+<p>長さの単位がまざっているときは、先にそろえます。1㎡は1mが100cmなので、100cm×100cm＝<b>10000cm²</b>です。100cm²ではないので気をつけましょう。体積は<b>1000cm³＝1L</b>です。部屋の広さなど、mで計算したときは、畳や坪のめやすも出ます。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>「平らな形」か「立体」を選んで、形を押します。</li><li>図を見ながら、長さを入れます。</li><li>答えと途中の式が出ます。</li></ol>
+  <div class="tips">💡 面積から高さを出したいときは「わかっていること → もとめるもの」を変えてください。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+const $=id=>document.getElementById(id);
+// ---- 分数のまま計算する（ap=四捨五入ずみ、c=3.14をかけた数、pi=πがつく数）
+const ab=x=>x<0n?-x:x,gcd=(a,b)=>{a=ab(a);b=ab(b);while(b)[a,b]=[b,a%b];return a};
+const Q=(n,d=1n,o={})=>{n=BigInt(n);d=BigInt(d);if(d<0n){n=-n;d=-d}const g=gcd(n,d)||1n;return{n:n/g,d:d/g,ap:!!o.ap,c:!!o.c,pi:!!o.pi}};
+const fl=(a,b)=>({ap:a.ap||b.ap,c:a.c||b.c,pi:a.pi||b.pi});
+const mul=(...x)=>x.reduce((a,b)=>Q(a.n*b.n,a.d*b.d,fl(a,b))),div=(a,b)=>Q(a.n*b.d,a.d*b.n,{ap:a.ap||b.ap,c:a.c||b.c,pi:a.pi&&!b.pi}),add=(a,b)=>Q(a.n*b.d+b.n*a.d,a.d*b.d,fl(a,b)),sub=(a,b)=>add(a,Q(-b.n,b.d,b));
+const N=(n,d=1)=>Q(n,d),F=q=>Number(q.n)/Number(q.d)*(q.pi?Math.PI:1);
+let PI=false;const pie=()=>PI?Q(1,1,{pi:true}):Q(157,50,{c:true}),PS=()=>PI?'π':'3.14';
+function parse(s){s=s.normalize('NFKC').replace(/[,\s]/g,'');if(!s)return N(0);let m=s.match(/^(\d{1,9})\/(\d{1,9})$/);if(m)return BigInt(m[2])?Q(m[1],m[2]):null;m=s.match(/^(\d{0,9})(?:\.(\d{0,6}))?$/);if(!m||!(m[1]||m[2]))return null;const b=m[2]||'';return Q((m[1]||'0')+b,10n**BigInt(b.length))}
+// k乗して q になる数。ぴったりでなければ約の数
+const iroot=(n,k)=>{let x=BigInt(Math.round(Math.pow(Number(n),1/k)));for(const d of[-2n,-1n,0n,1n,2n]){const y=x+d;if(y>=0n&&y**BigInt(k)===n)return y}return null};
+function root(q,k){const a=iroot(q.n,k),b=iroot(q.d,k);if(a!=null&&b!=null&&!q.ap)return Q(a,b);const x=Math.pow(F(q),1/k),e=Math.max(0,12-Math.ceil(Math.log10(x||1)));return Q(BigInt(Math.round(x*10**Math.min(e,12))),10n**BigInt(Math.min(e,12)),{ap:true})}
+// ---- 数の書き方
+const decs=q=>{let d=q.d,a=0,b=0;while(d%2n===0n){d/=2n;a++}while(d%5n===0n){d/=5n;b++}return d===1n?Math.max(a,b):-1};
+const com=s=>s.replace(/^\d+/,m=>m.replace(/\B(?=(\d{3})+$)/g,','));
+function rnd(x){if(!x)return'0';const a=Math.abs(x),p=a>=100?2:a>=1?3:Math.min(12,3-Math.floor(Math.log10(a)));return x.toFixed(p).replace(/\.?0+$/,'')}
+const exact=q=>{const k=decs(q);return!q.ap&&k>=0&&k<=8};
+const dec=q=>{const k=decs(q),s=(q.n*10n**BigInt(k)/q.d).toString().padStart(k+1,'0');return k?s.slice(0,-k)+'.'+s.slice(-k):s};
+const fr=(n,d)=>`<span class="f"><i>${n}</i><i>${d}</i></span>`;
+// 式の中の数
+const L=(q,c,f)=>{const p=q.pi?'π':'';if(f)return q.d===1n?String(q.n):fr(q.n,q.d);if(exact(q)){const s=dec(q);return p&&s==='1'?p:(c?com(s):s)+p}if(q.ap||q.c)return'約'+(c?com(rnd(F({...q,pi:false}))):rnd(F({...q,pi:false})))+p;return fr(q.n,q.d)+p};
+const T=q=>{const p=q.pi?'π':'';return exact(q)?(p&&dec(q)==='1'?p:com(dec(q))+p):q.ap||q.c?'約'+com(rnd(F({...q,pi:false})))+p:`${q.n}/${q.d}${p}`};
+const near=q=>(q.pi||(!exact(q)&&!q.ap&&!q.c))?'約'+com(rnd(F(q))):'';
+const sq=q=>exact(q)&&!q.ap?`${L(q)}²`:`（${L(q)}）²`,cu=q=>exact(q)?`${L(q)}³`:`（${L(q)}）³`;
+let UN='cm';const u=k=>UN==='-'||!k?(k==='d'?'度':''):k==='d'?'度':UN+['','','²','³'][k];
+const A=(q,k)=>`${L(q)}${u(k)}`;
+const circleEx=r=>PI?`π × ${sq(r)}`:`${L(r)} × ${L(r)} × 3.14`;
+const rootSt=(q,k,name)=>{const r=root(q,k);return[k===2?`同じ数を2回かけて ${L(q)} になる数をさがします。`:`同じ数を3回かけて ${L(q)} になる数をさがします。`,`${name} ＝ ${PI&&r.ap?(k===2?'√':'³√')+`（${L(q)}） ＝ `:''}${L(r)}${u(1)}`]};
+// ---- 形ごとの項目 [名前, 説明, 種類(1=長さ 2=面積 3=体積 d=角度), わかれば(任意)]
+const HT='底辺からまっすぐ（垂直に）はかった長さです。ななめの辺の長さではありません。';
+const S={
+rect:{n:'長方形',g:2,ic:'<rect x="4" y="7" width="30" height="17"/>',i:{a:['たて','たての辺の長さです。',1],b:['よこ','よこの辺の長さです。',1],S:['面積','わかっている面積です。',2]},ex:{a:6,b:8,S:48},tip:'まわりの長さは「たて＋よこ」の2つ分です。面積（かけ算）とまざりやすいので、何を聞かれているかをたしかめましょう。',
+ c:[['たて・よこ → 面積','ab',x=>{const s=mul(x.a,x.b),p=mul(N(2),add(x.a,x.b));return{o:[['面積',s,2],['まわりの長さ',p,1]],s:[['長方形の面積は、たて×よこです。',`${L(x.a)} × ${L(x.b)} ＝ ${A(s,2)}`],['まわりの長さは、（たて＋よこ）×2 です。',`（${L(x.a)} ＋ ${L(x.b)}） × 2 ＝ ${A(p,1)}`]]}}],
+  ['面積・よこ → たて','Sb',x=>{const a=div(x.S,x.b);return{o:[['たて',a,1]],d:{a},s:[['たて×よこ＝面積 なので、面積をよこでわります。',`${L(x.S)} ÷ ${L(x.b)} ＝ ${A(a,1)}`]]}}],
+  ['面積・たて → よこ','Sa',x=>{const b=div(x.S,x.a);return{o:[['よこ',b,1]],d:{b},s:[['たて×よこ＝面積 なので、面積をたてでわります。',`${L(x.S)} ÷ ${L(x.a)} ＝ ${A(b,1)}`]]}}]]},
+squ:{n:'正方形',g:2,ic:'<rect x="9" y="5" width="20" height="20"/>',i:{a:['1辺','1つの辺の長さです。4つとも同じ長さです。',1],S:['面積','わかっている面積です。',2]},ex:{a:7,S:49},tip:'1辺の長さが2倍になると、面積は2倍ではなく4倍（2×2）になります。',
+ c:[['1辺 → 面積','a',x=>{const s=mul(x.a,x.a),p=mul(N(4),x.a);return{o:[['面積',s,2],['まわりの長さ',p,1]],s:[['正方形の面積は、1辺×1辺です。',`${L(x.a)} × ${L(x.a)} ＝ ${A(s,2)}`],['まわりの長さは、1辺の4つ分です。',`${L(x.a)} × 4 ＝ ${A(p,1)}`]]}}],
+  ['面積 → 1辺','S',x=>{const a=root(x.S,2);return{o:[['1辺',a,1]],d:{a},s:[rootSt(x.S,2,'1辺')]}}]]},
+tri:{n:'三角形',g:2,ic:'<path d="M4 25L15 4 34 25z"/>',i:{b:['底辺','底にする辺の長さです。どの辺を底辺にしてもかまいません。',1],h:['高さ',HT,1],S:['面積','わかっている面積です。',2]},ex:{b:8,h:5,S:20},tip:'最後の「÷2」を忘れないようにしましょう。同じ三角形を2つくっつけると、平行四辺形になるからです。',
+ c:[['底辺・高さ → 面積','bh',x=>{const s=div(mul(x.b,x.h),N(2));return{o:[['面積',s,2]],s:[['三角形の面積は、底辺×高さ÷2 です。',`${L(x.b)} × ${L(x.h)} ÷ 2 ＝ ${A(s,2)}`]]}}],
+  ['面積・底辺 → 高さ','Sb',x=>{const t=mul(x.S,N(2)),h=div(t,x.b);return{o:[['高さ',h,1]],d:{h},s:[['面積を2倍して、底辺×高さ の答えにもどします。',`${L(x.S)} × 2 ＝ ${L(t)}`],['底辺でわると、高さが出ます。',`${L(t)} ÷ ${L(x.b)} ＝ ${A(h,1)}`]]}}],
+  ['面積・高さ → 底辺','Sh',x=>{const t=mul(x.S,N(2)),b=div(t,x.h);return{o:[['底辺',b,1]],d:{b},s:[['面積を2倍して、底辺×高さ の答えにもどします。',`${L(x.S)} × 2 ＝ ${L(t)}`],['高さでわると、底辺が出ます。',`${L(t)} ÷ ${L(x.h)} ＝ ${A(b,1)}`]]}}]]},
+para:{n:'平行四辺形',g:2,ic:'<path d="M11 6h24l-8 19H3z"/>',i:{b:['底辺','底にする辺の長さです。',1],h:['高さ',HT,1],S:['面積','わかっている面積です。',2]},ex:{b:9,h:4,S:36},tip:'ななめの辺をかけてしまうまちがいが多い形です。使うのは、底辺と垂直な「高さ」です。',
+ c:[['底辺・高さ → 面積','bh',x=>{const s=mul(x.b,x.h);return{o:[['面積',s,2]],s:[['はしの三角形を切って反対側に動かすと、長方形になります。面積は、底辺×高さです。',`${L(x.b)} × ${L(x.h)} ＝ ${A(s,2)}`]]}}],
+  ['面積・底辺 → 高さ','Sb',x=>{const h=div(x.S,x.b);return{o:[['高さ',h,1]],d:{h},s:[['底辺×高さ＝面積 なので、面積を底辺でわります。',`${L(x.S)} ÷ ${L(x.b)} ＝ ${A(h,1)}`]]}}],
+  ['面積・高さ → 底辺','Sh',x=>{const b=div(x.S,x.h);return{o:[['底辺',b,1]],d:{b},s:[['底辺×高さ＝面積 なので、面積を高さでわります。',`${L(x.S)} ÷ ${L(x.h)} ＝ ${A(b,1)}`]]}}]]},
+trap:{n:'台形',g:2,ic:'<path d="M12 6h13l10 19H3z"/>',i:{a:['上底','平行な2つの辺のうち、上の辺の長さです。',1],b:['下底','平行な2つの辺のうち、下の辺の長さです。',1],h:['高さ','上底と下底のあいだを、まっすぐ（垂直に）はかった長さです。',1],S:['面積','わかっている面積です。',2]},ex:{a:4,b:10,h:6,S:42},tip:'同じ台形をさかさまにしてくっつけると、底辺が「上底＋下底」の平行四辺形になります。だから最後に2でわります。',
+ c:[['上底・下底・高さ → 面積','abh',x=>{const t=add(x.a,x.b),s=div(mul(t,x.h),N(2));return{o:[['面積',s,2]],s:[['台形の面積は、（上底＋下底）×高さ÷2 です。先に（　）の中を計算します。',`${L(x.a)} ＋ ${L(x.b)} ＝ ${L(t)}`],['高さをかけて、2でわります。',`${L(t)} × ${L(x.h)} ÷ 2 ＝ ${A(s,2)}`]]}}],
+  ['面積・上底・下底 → 高さ','Sab',x=>{const t=add(x.a,x.b),w=mul(x.S,N(2)),h=div(w,t);return{o:[['高さ',h,1]],d:{h},s:[['面積を2倍します。',`${L(x.S)} × 2 ＝ ${L(w)}`],['上底＋下底 でわると、高さが出ます。',`${L(w)} ÷ （${L(x.a)} ＋ ${L(x.b)}） ＝ ${A(h,1)}`]]}}],
+  ['面積・片方の底・高さ → もう片方の底','Sbh',x=>{const w=div(mul(x.S,N(2)),x.h),a=sub(w,x.b);if(a.n<=0n)return{e:'この面積と高さでは、下底だけで大きくなりすぎて、台形になりません。数字を見なおしてください。'};return{o:[['もう片方の底',a,1]],d:{a},s:[['面積を2倍して高さでわると、上底＋下底 が出ます。',`${L(x.S)} × 2 ÷ ${L(x.h)} ＝ ${L(w)}`],['わかっているほうの底をひきます。',`${L(w)} − ${L(x.b)} ＝ ${A(a,1)}`]]}}]]},
+rhom:{n:'ひし形',g:2,ic:'<path d="M19 3l16 12-16 12L3 15z"/>',i:{p:['対角線①','向かいあう角をむすぶ線の1本目の長さです。',1],q:['対角線②','向かいあう角をむすぶ線の2本目の長さです。',1],S:['面積','わかっている面積です。',2]},ex:{p:6,q:10,S:30},tip:'ひし形は、対角線をたて・よことする長方形の、ちょうど半分です。正方形も、対角線の長さがわかればこの式で出せます。',
+ c:[['2本の対角線 → 面積','pq',x=>{const s=div(mul(x.p,x.q),N(2));return{o:[['面積',s,2]],s:[['ひし形の面積は、対角線×対角線÷2 です。',`${L(x.p)} × ${L(x.q)} ÷ 2 ＝ ${A(s,2)}`]]}}],
+  ['面積・対角線1本 → もう1本','Sp',x=>{const t=mul(x.S,N(2)),q=div(t,x.p);return{o:[['もう1本の対角線',q,1]],d:{q},s:[['面積を2倍します。',`${L(x.S)} × 2 ＝ ${L(t)}`],['わかっている対角線でわります。',`${L(t)} ÷ ${L(x.p)} ＝ ${A(q,1)}`]]}}]]},
+circ:{n:'円',g:2,p:1,ic:'<circle cx="19" cy="15" r="12"/>',i:{r:['半径','円の中心から、円のふちまでの長さです。直径の半分です。',1],R:['直径','中心を通って、円のはしからはしまでの長さです。',1],S:['面積','わかっている面積です。円周率をπにしたときは「25π」の25だけを入れてください。',2,0,1],C:['円周','円のまわりの長さです。円周率をπにしたときは「10π」の10だけを入れてください。',1,0,1]},ex:{r:5,R:10},exf:()=>PI?{S:25,C:10}:{S:'78.5',C:'31.4'},tip:'「直径」と「半径」の読みまちがいに注意しましょう。円周は直径、面積は半径×半径を使います。',
+ c:[['半径 → 面積・円周','r',x=>circ(x.r)],['直径 → 面積・円周','R',x=>{const r=div(x.R,N(2)),o=circ(r);o.d={r};o.s.unshift(['直径を2でわって、半径にします。',`${L(x.R)} ÷ 2 ＝ ${A(r,1)}`]);return o}],
+  ['面積 → 半径','S',x=>{const t=div(x.S,pie()),r=root(t,2),d=mul(r,N(2));return{o:[['半径',r,1],['直径',d,1]],d:{r},s:[[`半径×半径×${PS()}＝面積 なので、面積を ${PS()} でわります。`,`${L(x.S)} ÷ ${PS()} ＝ ${L(t)}`],rootSt(t,2,'半径')]}}],
+  ['円周 → 半径・面積','C',x=>{const D=div(x.C,pie()),r=div(D,N(2)),s=mul(r,r,pie());return{o:[['半径',r,1],['直径',D,1],['面積',s,2]],d:{r},s:[[`直径×${PS()}＝円周 なので、円周を ${PS()} でわると直径が出ます。`,`${L(x.C)} ÷ ${PS()} ＝ ${A(D,1)}`],['2でわって、半径にします。',`${L(D)} ÷ 2 ＝ ${A(r,1)}`],[`面積は、半径×半径×${PS()} です。`,`${circleEx(r)} ＝ ${A(s,2)}`]]}}]]},
+sect:{n:'おうぎ形',g:2,p:1,ic:'<path d="M19 27L4 11a21 21 0 0130 0z"/>',i:{r:['半径','おうぎ形の、まっすぐな辺の長さです。',1],t:['中心角','2本の半径のあいだの角度です。半円なら180度、4分の1の円なら90度です。',"d"],l:['弧の長さ','まるくなっている線の長さです。円周率をπにしたときは「4π」の4だけを入れてください。',1,0,1],S:['面積','わかっている面積です。円周率をπにしたときは「12π」の12だけを入れてください。',2,0,1]},ex:{r:6,t:120},exf:()=>PI?{l:4,S:12}:{l:'12.56',S:'37.68'},tip:'「まわりの長さ」を聞かれたら、弧の長さに半径2本分をたします。弧だけを答えてしまうまちがいが多い所です。',
+ c:[['半径・中心角 → 面積・弧・まわり','rt',x=>{if(F(x.t)>360)return{e:'中心角は360度までで入れてください。'};const k=div(x.t,N(360)),l=mul(N(2),x.r,k,pie()),s=mul(x.r,x.r,k,pie()),w=mul(N(2),x.r);
+    return{o:[['面積',s,2],['弧の長さ',l,1],['まわりの長さ',l,1,w]],s:[['円全体（360度）の何分の1かを考えます。',`${fr(L(x.t),360)} ＝ ${L(k,0,1)}`],[`面積は、半径×半径×${PS()}×（中心角÷360）です。`,`${circleEx(x.r)} × ${L(k,0,1)} ＝ ${A(s,2)}`],[`弧の長さは、直径×${PS()}×（中心角÷360）です。`,`${PI?`2π × ${L(x.r)}`:`${L(w)} × 3.14`} × ${L(k,0,1)} ＝ ${A(l,1)}`],['まわりの長さは、弧に半径2本分をたします。',PI?`${L(l)} ＋ ${L(x.r)} × 2 ＝ ${L(l)} ＋ ${L(w)}${UN==='-'?'':`（${UN}）`}`:`${L(l)} ＋ ${L(x.r)} × 2 ＝ ${A(add(l,w),1)}`]]}}],
+  ['半径・弧の長さ → 中心角・面積','rl',x=>{const c=mul(N(2),x.r,pie()),t=mul(div(x.l,c),N(360));if(F(t)>360.0001)return{e:'弧の長さが、円周より長くなっています。数字を見なおしてください。'};const s=div(mul(x.l,x.r),N(2));return{o:[['中心角',t,'d'],['面積',s,2]],d:{t},s:[['円全体の円周を出します。',`${L(x.r)} × 2 × ${PS()} ＝ ${A(c,1)}`],['弧が円周のどれだけにあたるかに、360度をかけます。',`360 × ${fr(L(x.l),L(c))} ＝ ${A(t,'d')}`],['面積は、弧の長さ×半径÷2 でも出せます。',`${L(x.l)} × ${L(x.r)} ÷ 2 ＝ ${A(s,2)}`]]}}],
+  ['半径・面積 → 中心角','rS',x=>{const c=mul(x.r,x.r,pie()),t=mul(div(x.S,c),N(360));if(F(t)>360.0001)return{e:'面積が、円全体より大きくなっています。数字を見なおしてください。'};return{o:[['中心角',t,'d']],d:{t},s:[['円全体の面積を出します。',`${circleEx(x.r)} ＝ ${A(c,2)}`],['おうぎ形が円全体のどれだけにあたるかに、360度をかけます。',`360 × ${fr(L(x.S),L(c))} ＝ ${A(t,'d')}`]]}}]]},
+box:{n:'直方体',g:3,ic:'<path d="M4 11l8-6h22v14l-8 6H4z"/><path class="nf" d="M4 11h22v14M26 11l8-6"/>',i:{a:['たて','底の面の、おくに向かう辺の長さです。',1],b:['よこ','底の面の、よこの辺の長さです。',1],h:['高さ','底の面から、上の面までの長さです。',1],V:['体積','わかっている体積です。',3]},ex:{a:4,b:6,h:5,V:120},tip:'水そうなどの「容積」は、厚みをのぞいた内側の長さ（内のり）で計算します。1000cm³で1Lです。',
+ c:[['たて・よこ・高さ → 体積・表面積','abh',x=>{const v=mul(x.a,x.b,x.h),p=mul(x.a,x.b),q=mul(x.b,x.h),r=mul(x.a,x.h),t=add(add(p,q),r),s=mul(t,N(2));return{o:[['体積',v,3],['表面積',s,2]],s:[['直方体の体積は、たて×よこ×高さです。',`${L(x.a)} × ${L(x.b)} × ${L(x.h)} ＝ ${A(v,3)}`],['表面積は、同じ面が2つずつあるので、3つの面をたして2倍します。',`（${L(p)} ＋ ${L(q)} ＋ ${L(r)}） × 2 ＝ ${A(s,2)}`]]}}],
+  ['体積・たて・よこ → 高さ','Vab',x=>{const p=mul(x.a,x.b),h=div(x.V,p);return{o:[['高さ',h,1]],d:{h},s:[['たて×よこ で、底の面の面積を出します。',`${L(x.a)} × ${L(x.b)} ＝ ${A(p,2)}`],['体積を底の面の面積でわります。',`${L(x.V)} ÷ ${L(p)} ＝ ${A(h,1)}`]]}}]]},
+cube:{n:'立方体',g:3,ic:'<path d="M8 11l6-6h16v15l-6 6H8z"/><path class="nf" d="M8 11h16v15M24 11l6-6"/>',i:{a:['1辺','1つの辺の長さです。全部同じ長さです。',1],V:['体積','わかっている体積です。',3]},ex:{a:3,V:27},tip:'1辺が2倍になると、表面積は4倍、体積は8倍（2×2×2）になります。',
+ c:[['1辺 → 体積・表面積','a',x=>{const v=mul(x.a,x.a,x.a),p=mul(x.a,x.a),s=mul(p,N(6));return{o:[['体積',v,3],['表面積',s,2]],s:[['立方体の体積は、1辺×1辺×1辺です。',`${L(x.a)} × ${L(x.a)} × ${L(x.a)} ＝ ${A(v,3)}`],['表面積は、正方形の面が6つ分です。',`${L(p)} × 6 ＝ ${A(s,2)}`]]}}],
+  ['体積 → 1辺','V',x=>{const a=root(x.V,3);return{o:[['1辺',a,1]],d:{a},s:[rootSt(x.V,3,'1辺')]}}]]},
+pris:{n:'角柱',g:3,ic:'<path d="M5 24V9l12-5 16 5v15H5z"/><path class="nf" d="M5 9h28"/>',i:{b:['底面の底辺','底面（三角形・台形）の底辺の長さです。台形なら下底です。',1],a:['底面の上底','底面の台形の、上底の長さです。',1],k:['底面の高さ','底面の三角形・台形の高さです。底辺からまっすぐはかった長さで、立体の高さとはちがいます。',1],B:['底面積','底面の面積です。五角柱や六角柱は、底面の面積を先に出して、ここに入れます。',2],h:['柱の高さ','2つの底面のあいだの長さです。',1],w:['底面のまわり','わかれば入れてください。底面の辺を全部たした長さです。入れると、側面積と表面積も出ます。',1,1],V:['体積','わかっている体積です。',3]},ex:{b:6,a:4,k:4,B:12,h:10,w:16,V:120},tip:'「底面の高さ」と「柱の高さ」は別のものです。どちらの高さか、図でたしかめましょう。',
+ c:[['底面が三角形（三角柱）→ 体積','bkhw',x=>{const B=div(mul(x.b,x.k),N(2));return pris(B,x,[['底面の三角形の面積を出します。',`${L(x.b)} × ${L(x.k)} ÷ 2 ＝ ${A(B,2)}`]])}],
+  ['底面が台形（四角柱）→ 体積','abkhw',x=>{const B=div(mul(add(x.a,x.b),x.k),N(2));return pris(B,x,[['底面の台形の面積を出します。',`（${L(x.a)} ＋ ${L(x.b)}） × ${L(x.k)} ÷ 2 ＝ ${A(B,2)}`]])},{a:4,b:10,k:4,h:10,w:24}],
+  ['底面積・高さ → 体積','Bhw',x=>pris(x.B,x,[])],
+  ['体積・底面積 → 高さ','VB',x=>{const h=div(x.V,x.B);return{o:[['柱の高さ',h,1]],d:{h},s:[['底面積×高さ＝体積 なので、体積を底面積でわります。',`${L(x.V)} ÷ ${L(x.B)} ＝ ${A(h,1)}`]]}}]]},
+cyl:{n:'円柱',g:3,p:1,ic:'<path d="M8 8v14c0 2.5 5 4.5 11 4.5s11-2 11-4.5V8z"/><ellipse cx="19" cy="8" rx="11" ry="4.5"/>',i:{r:['底面の半径','底面の円の半径です。',1],R:['底面の直径','底面の円の直径です。',1],h:['高さ','2つの底面のあいだの長さです。',1],V:['体積','わかっている体積です。円周率をπにしたときは「90π」の90だけを入れてください。',3,0,1]},ex:{r:3,R:6,h:10},exf:()=>PI?{V:90}:{V:'282.6'},tip:'側面を切って開くと長方形になります。よこの長さは、底面の円周と同じです。',
+ c:[['半径・高さ → 体積・表面積','rh',x=>cyl(x.r,x.h)],['直径・高さ → 体積・表面積','Rh',x=>{const r=div(x.R,N(2)),o=cyl(r,x.h);o.d={r};o.s.unshift(['直径を2でわって、半径にします。',`${L(x.R)} ÷ 2 ＝ ${A(r,1)}`]);return o}],
+  ['体積・半径 → 高さ','Vr',x=>{const B=mul(x.r,x.r,pie()),h=div(x.V,B);return{o:[['高さ',h,1]],d:{h},s:[['底面の円の面積を出します。',`${circleEx(x.r)} ＝ ${A(B,2)}`],['体積を底面積でわります。',`${L(x.V)} ÷ ${L(B)} ＝ ${A(h,1)}`]]}}]]},
+pyr:{n:'角すい',g:3,ic:'<path d="M19 3L4 21l11 6 19-7z"/><path class="nf" d="M19 3l-4 24"/>',i:{a:['底面の1辺','底面の正方形の、1つの辺の長さです。',1],p:['底面のたて','底面の長方形の、たての長さです。',1],q:['底面のよこ','底面の長方形の、よこの長さです。',1],B:['底面積','底面の面積です。三角すいなどは、底面の面積を先に出して、ここに入れます。',2],h:['高さ','てっぺんから底面まで、まっすぐおろした長さです。側面にそったななめの長さではありません。',1],s:['側面の三角形の高さ','わかれば入れてください。側面の三角形の、底辺からてっぺんまでの長さです。空欄のときは、三平方の定理（中3）で計算して出します。',1,1],V:['体積','わかっている体積です。',3]},ex:{a:6,p:5,q:6,B:30,h:4,s:5,V:40},tip:'体積の「×1/3」を忘れるまちがいが、いちばん多い所です。角すい3こ分で、同じ底面・高さの角柱になります。',
+ c:[['底面が正方形（正四角すい）→ 体積・表面積','ahs',x=>{const B=mul(x.a,x.a),v=div(mul(B,x.h),N(3)),half=div(x.a,N(2)),t=add(mul(half,half),mul(x.h,x.h)),c=root(t,2),g=x.s.n>0n,s=g?x.s:c;
+    const st=[['底面の正方形の面積を出します。',`${L(x.a)} × ${L(x.a)} ＝ ${A(B,2)}`],['角すいの体積は、底面積×高さ×1/3 です。',`${L(B)} × ${L(x.h)} × ${fr(1,3)} ＝ ${A(v,3)}`]];
+    if(g&&F(x.s)<=F(half))return{e:'側面の三角形の高さが短すぎて、角すいになりません。空欄にすると、自動で計算します。'};
+    if(!g)st.push(['側面の三角形の高さを、三平方の定理（中3）で出します。',`√（${sq(half)} ＋ ${sq(x.h)}） ＝ √${exact(t)?L(t):`（${L(t)}）`} ＝ ${A(s,1)}`]);
+    const one=div(mul(x.a,s),N(2)),sd=mul(one,N(4)),al=add(B,sd);st.push(['側面は、同じ三角形が4つです。',`${L(x.a)} × ${L(s)} ÷ 2 × 4 ＝ ${A(sd,2)}`],['底面積と側面積をたして、表面積です。',`${L(B)} ＋ ${L(sd)} ＝ ${A(al,2)}`]);
+    return{o:[['体積',v,3],['表面積',al,2],['側面積',sd,2],['底面積',B,2]],s:st,w:g&&Math.abs(F(c)-F(s))>F(c)*.01?`入れた「高さ」と「側面の三角形の高さ」が合っていません。この底面と高さなら、側面の三角形の高さは${T(c)}${u(1)}になるはずです。`:''}}],
+  ['底面が長方形 → 体積','pqh',x=>{const B=mul(x.p,x.q),v=div(mul(B,x.h),N(3));return{o:[['体積',v,3],['底面積',B,2]],s:[['底面の長方形の面積を出します。',`${L(x.p)} × ${L(x.q)} ＝ ${A(B,2)}`],['角すいの体積は、底面積×高さ×1/3 です。',`${L(B)} × ${L(x.h)} × ${fr(1,3)} ＝ ${A(v,3)}`]]}}],
+  ['底面積・高さ → 体積','Bh',x=>{const v=div(mul(x.B,x.h),N(3));return{o:[['体積',v,3]],s:[['角すいの体積は、底面積×高さ×1/3 です。',`${L(x.B)} × ${L(x.h)} × ${fr(1,3)} ＝ ${A(v,3)}`]]}}],
+  ['体積・底面積 → 高さ','VB',x=>{const t=mul(x.V,N(3)),h=div(t,x.B);return{o:[['高さ',h,1]],d:{h},s:[['体積を3倍して、底面積×高さ の答えにもどします。',`${L(x.V)} × 3 ＝ ${L(t)}`],['底面積でわります。',`${L(t)} ÷ ${L(x.B)} ＝ ${A(h,1)}`]]}}]]},
+cone:{n:'円すい',g:3,p:1,ic:'<path d="M19 3L7 22c0 2.5 5 4.5 12 4.5s12-2 12-4.5z"/><path class="nf" d="M7 22c0-2.5 5-4 12-4s12 1.5 12 4"/>',i:{r:['底面の半径','底面の円の半径です。',1],h:['高さ','てっぺんから底面まで、まっすぐおろした長さです。',1],l:['母線','てっぺんから底面のふちまでの、ななめの長さです。',1],m:['母線','わかれば入れてください。てっぺんから底面のふちまでの、ななめの長さです。空欄のときは、三平方の定理（中3）で計算して出します。',1,1],V:['体積','わかっている体積です。円周率をπにしたときは「12π」の12だけを入れてください。',3,0,1]},ex:{r:3,h:4,l:5,m:5},exf:()=>PI?{V:12}:{V:'37.68'},tip:'高さ（まっすぐ）は体積に、母線（ななめ）は表面積に使います。側面のおうぎ形の中心角は 360×半径÷母線 で出せます。',
+ c:[['半径・高さ → 体積・表面積','rhm',x=>{const B=mul(x.r,x.r,pie()),v=div(mul(B,x.h),N(3)),t=add(mul(x.r,x.r),mul(x.h,x.h)),c=root(t,2),g=x.m.n>0n,l=g?x.m:c;if(g&&F(l)<=F(x.r))return{e:'母線は、底面の半径より長くないと円すいになりません。空欄にすると、自動で計算します。'};
+    const st=[['底面の円の面積を出します。',`${circleEx(x.r)} ＝ ${A(B,2)}`],['円すいの体積は、底面積×高さ×1/3 です。',`${L(B)} × ${L(x.h)} × ${fr(1,3)} ＝ ${A(v,3)}`]];if(!g)st.push(['母線を、三平方の定理（中3）で出します。',`√（${sq(x.r)} ＋ ${sq(x.h)}） ＝ √${exact(t)?L(t):`（${L(t)}）`} ＝ ${A(l,1)}`]);
+    const k=cone(x.r,l,B,st);return{o:[['体積',v,3],...k.o],d:{l},s:k.s,w:g&&Math.abs(F(c)-F(l))>F(c)*.01?`入れた「高さ」と「母線」が合っていません。この半径と高さなら、母線は${T(c)}${u(1)}になるはずです。`:''}}],
+  ['半径・母線 → 表面積・中心角','rl',x=>{if(F(x.l)<=F(x.r))return{e:'母線は、底面の半径より長くないと円すいになりません。'};const B=mul(x.r,x.r,pie());return cone(x.r,x.l,B,[['底面の円の面積を出します。',`${circleEx(x.r)} ＝ ${A(B,2)}`]])}],
+  ['体積・半径 → 高さ','Vr',x=>{const B=mul(x.r,x.r,pie()),t=mul(x.V,N(3)),h=div(t,B);return{o:[['高さ',h,1]],d:{h},s:[['底面の円の面積を出します。',`${circleEx(x.r)} ＝ ${A(B,2)}`],['体積を3倍して、底面積でわります。',`${L(x.V)} × 3 ÷ ${L(B)} ＝ ${A(h,1)}`]]}}]]},
+sph:{n:'球・半球',g:3,p:1,ic:'<circle cx="19" cy="15" r="12"/><ellipse class="nf" cx="19" cy="15" rx="12" ry="4"/>',i:{r:['半径','球の中心から、表面までの長さです。',1],R:['直径','球の中心を通って、はしからはしまでの長さです。',1],V:['体積','わかっている体積です。円周率をπにしたときは「36π」の36だけを入れてください。',3,0,1]},ex:{r:3,R:6},exf:()=>PI?{V:36}:{V:'113.04'},tip:'体積は半径を3回、表面積は半径を2回かけます。「身の上に心配あるので参上（3分の4πrの3乗）」という有名な覚え方があります。',
+ c:[['半径 → 体積・表面積','r',x=>sph(x.r)],['直径 → 体積・表面積','R',x=>{const r=div(x.R,N(2)),o=sph(r);o.d={r};o.s.unshift(['直径を2でわって、半径にします。',`${L(x.R)} ÷ 2 ＝ ${A(r,1)}`]);return o}],
+  ['半球（球の半分）の半径 → 体積・表面積','r',x=>{const r=x.r,c=mul(r,r,r),v=mul(c,N(2,3),pie()),k=mul(r,r),s=mul(k,N(3),pie());return{h:1,o:[['体積',v,3],['表面積',s,2]],s:[['球の体積（4/3×円周率×半径³）の半分なので、2/3 になります。',`${fr(2,3)} × ${PS()} × ${cu(r)} ＝ ${A(v,3)}`],['表面積は、まるい所（球の半分）と、平らな円をたします。',`2 × ${PS()} × ${sq(r)} ＋ ${PS()} × ${sq(r)} ＝ 3 × ${PS()} × ${L(k)} ＝ ${A(s,2)}`]]}}],
+  ['体積 → 半径','V',x=>{const t=div(mul(x.V,N(3,4)),pie()),r=root(t,3);return{o:[['半径',r,1]],d:{r},s:[['4/3×円周率×半径³＝体積 なので、体積に3/4をかけて、円周率でわります。',`${L(x.V)} × ${fr(3,4)} ÷ ${PS()} ＝ ${L(t)}`],rootSt(t,3,'半径')]}}]]}
+};
+function circ(r){const d=mul(r,N(2)),s=mul(r,r,pie()),c=mul(d,pie());return{o:[['面積',s,2],['円周',c,1]],s:[[`円の面積は、半径×半径×${PS()} です。`,`${circleEx(r)} ＝ ${A(s,2)}`],[`円周は、直径×${PS()} です。`,`${PI?`2π × ${L(r)}`:`${L(d)} × 3.14`} ＝ ${A(c,1)}`]]}}
+function cyl(r,h){const B=mul(r,r,pie()),v=mul(B,h),c=mul(N(2),r,pie()),sd=mul(c,h),s=add(mul(B,N(2)),sd);return{o:[['体積',v,3],['表面積',s,2],['側面積',sd,2],['底面積',B,2]],s:[['底面の円の面積を出します。',`${circleEx(r)} ＝ ${A(B,2)}`],['体積は、底面積×高さです。',`${L(B)} × ${L(h)} ＝ ${A(v,3)}`],['側面を開くと長方形です。よこは底面の円周と同じ長さです。',`${L(r)} × 2 × ${PS()} × ${L(h)} ＝ ${A(sd,2)}`],['底面2つ分と側面積をたして、表面積です。',`${L(B)} × 2 ＋ ${L(sd)} ＝ ${A(s,2)}`]]}}
+function pris(B,x,st){const v=mul(B,x.h),o=[['体積',v,3],['底面積',B,2]];st.push(['角柱の体積は、底面積×高さです。',`${L(B)} × ${L(x.h)} ＝ ${A(v,3)}`]);if(x.w.n>0n){const sd=mul(x.w,x.h),s=add(mul(B,N(2)),sd);o.splice(1,0,['表面積',s,2],['側面積',sd,2]);st.push(['側面積は、底面のまわりの長さ×高さです。',`${L(x.w)} × ${L(x.h)} ＝ ${A(sd,2)}`],['底面2つ分と側面積をたして、表面積です。',`${L(B)} × 2 ＋ ${L(sd)} ＝ ${A(s,2)}`])}return{o,s:st}}
+function cone(r,l,B,st){const sd=mul(r,l,pie()),s=add(B,sd),t=mul(N(360),div(r,l));st.push([`側面積は、${PS()}×母線×半径 です。`,`${PS()} × ${L(l)} × ${L(r)} ＝ ${A(sd,2)}`],['底面積と側面積をたして、表面積です。',`${L(B)} ＋ ${L(sd)} ＝ ${A(s,2)}`],['側面を開いたおうぎ形の中心角は、360×半径÷母線 です。',`360 × ${fr(L(r),L(l))} ＝ ${A(t,'d')}`]);return{o:[['表面積',s,2],['側面積',sd,2],['側面の中心角',t,'d']],s:st}}
+function sph(r){const c=mul(r,r,r),v=mul(c,N(4,3),pie()),k=mul(r,r),s=mul(k,N(4),pie());return{o:[['体積',v,3],['表面積',s,2]],s:[['球の体積は、4/3×円周率×半径³ です。',`${fr(4,3)} × ${PS()} × ${cu(r)} ＝ ${A(v,3)}`],['球の表面積は、4×円周率×半径² です。',`4 × ${PS()} × ${sq(r)} ＝ ${A(s,2)}`]]}}
+// ---- 図
+const cl=(x,a,b)=>Math.min(b,Math.max(a,x));
+function fig(k,x,d,ci,half){const s=S[k],v={},real={};for(const n in s.i){const q=d[n]||x[n];v[n]=q?F(q):0;real[n]=!!q}
+  const nm=n=>{const i=s.i[n],q=d[n]||x[n];return(q&&q.n>0n?`${T(q)}${u(i[2])}`:i[0])},tx=(X,Y,n,an='middle')=>`<text x="${X}" y="${Y}" text-anchor="${an}"${d[n]?' class="q"':''}>${nm(n)}</text>`;
+  const B='fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.2" stroke-linejoin="round"',O='fill="none" stroke="#1d4ed8" stroke-width="2.2" stroke-linejoin="round"',D='fill="none" stroke="#1d4ed8" stroke-width="1.5" stroke-dasharray="4 4" opacity=".6"',R='fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="5 4"';
+  const fit=(w,h,W=190,H=115)=>{const r=w>0&&h>0?cl(w/h,.45,2.6):1.4;return r>W/H?[W,W/r]:[H*r,H]};
+  const ra=(X,Y)=>`<path d="M${X} ${Y-9}h9v9" fill="none" stroke="#dc2626" stroke-width="1.5"/>`;let g='';const cx=150,by=155;
+  if(k==='rect'||k==='squ'){const[w,h]=k==='squ'?[112,112]:fit(v.b,v.a);g=`<rect x="${cx-w/2}" y="${by-h}" width="${w}" height="${h}" ${B}/>`+(k==='squ'?tx(cx,by+20,'a'):tx(cx,by+20,'b')+tx(cx-w/2-8,by-h/2+4,'a','end'))}
+  if(k==='tri'){const[w,h]=fit(v.b,v.h),x0=cx-w/2,ap=x0+w*.38;g=`<path d="M${x0} ${by}L${ap} ${by-h}L${x0+w} ${by}z" ${B}/><path d="M${ap} ${by-h}V${by}" ${R}/>${ra(ap,by)}`+tx(cx,by+20,'b')+tx(ap+8,by-h*.4,'h','start')}
+  if(k==='para'){const[w,h]=fit(v.b,v.h,170),q=34,x0=cx-(w+q)/2;g=`<path d="M${x0+q} ${by-h}h${w}l${-q} ${h}h${-w}z" ${B}/><path d="M${x0+q} ${by-h}V${by}" ${R}/>${ra(x0+q,by)}`+tx(x0+w/2,by+20,'b')+tx(x0+q+8,by-h*.4,'h','start')}
+  if(k==='trap'){const m=Math.max(v.a,v.b)||1,[w,h]=fit(m,v.h),a=v.a&&v.b?w*cl(v.a/m,.15,1):w*.45,b=v.a&&v.b?w*cl(v.b/m,.15,1):w,xa=cx-w/2+(w-a)*.4,xb=cx-w/2+(w-b)*.4,hx=cl(Math.max(xa,xb),0,Math.min(xa+a,xb+b));g=`<path d="M${xa} ${by-h}h${a}L${xb+b} ${by}h${-b}z" ${B}/><path d="M${hx} ${by-h}V${by}" ${R}/>${ra(hx,by)}`+tx(xa+a/2,by-h-8,'a')+tx(xb+b/2,by+20,'b')+tx(hx+8,by-h*.4,'h','start')}
+  if(k==='rhom'){const[w,h]=fit(v.q,v.p,190,125),y=95;g=`<path d="M${cx} ${y-h/2}l${w/2} ${h/2} ${-w/2} ${h/2} ${-w/2} ${-h/2}z" ${B}/><path d="M${cx} ${y-h/2}v${h}M${cx-w/2} ${y}h${w}" ${R}/>`+tx(cx,y-h/2-7,'p')+tx(cx+w/2+6,y+4,'q','start')}
+  if(k==='circ'){const r=68,y=92;g=`<circle cx="${cx}" cy="${y}" r="${r}" ${B}/><circle cx="${cx}" cy="${y}" r="3" fill="#dc2626"/>`+(ci===1?`<path d="M${cx-r} ${y}h${2*r}" ${R}/>`+tx(cx,y-9,'R'):`<path d="M${cx} ${y}h${r}" ${R}/>`+tx(cx+r/2,y-9,'r'))+(ci===3?tx(cx,y+r+18,'C'):'')}
+  if(k==='sect'){const t=cl(v.t||120,8,359.9)*Math.PI/180,W=t>=Math.PI?2:2*Math.sin(t/2),up=1,dn=t>Math.PI?-Math.cos(t/2):0,r=Math.min(75*1.5,135/(up+dn),200/W),y=22+r,x1=cx-r*Math.sin(t/2),y1=y-r*Math.cos(t/2),x2=cx+r*Math.sin(t/2);
+    g=`<path d="M${cx} ${y}L${x1} ${y1}A${r} ${r} 0 ${t>Math.PI?1:0} 1 ${x2} ${y1}z" ${B}/><path d="M${cx+20*Math.sin(-t/2)} ${y-20*Math.cos(t/2)}A20 20 0 ${t>Math.PI?1:0} 1 ${cx+20*Math.sin(t/2)} ${y-20*Math.cos(t/2)}" fill="none" stroke="#dc2626" stroke-width="2"/>`+tx(cx,y-28,'t')+tx((cx+x2)/2+8,(y+y1)/2+(t>Math.PI?-6:14),'r','start')+(ci===1?tx(cx,14,'l'):'')}
+  if(k==='box'||k==='cube'){const m=Math.max(v.a,v.b,v.h)||1,c=k==='cube',b=c?90:cl((v.b||m*.9)/m,.25,1)*125,h=c?90:cl((v.h||m*.7)/m,.25,1)*100,a=c?38:cl((v.a||m*.6)/m,.25,1)*52,x0=cx-(b+a)/2,y0=162;
+    g=`<path d="M${x0} ${y0}v${-h}l${a} ${-a*.75}h${b}v${h}l${-a} ${a*.75}z" ${B}/><path d="M${x0} ${y0-h}h${b}v${h}M${x0+b} ${y0-h}l${a} ${-a*.75}" ${O}/><path d="M${x0+a} ${y0-h-a*.75}v${h}h${b}M${x0+a} ${y0-a*.75}L${x0} ${y0}" ${D}/>`+(c?tx(x0+b/2,y0+18,'a'):tx(x0+b/2,y0+18,'b')+tx(x0+b+a/2+8,y0-a*.3+10,'a','start')+tx(x0-7,y0-h/2+4,'h','end'))}
+  if(k==='pris'){const m=Math.max(v.b||0,v.h||0)||1,h=ci>=2?90:cl((v.h||m)/m,.4,1)*100,w=ci>=2?100:cl((v.b||m*.7)/m,.45,1)*120,z=30,x0=cx-w/2,y0=160,tp=ci===1,c1=x0+w*(tp?.28:.42),c2=x0+w*(tp?.75:.42);
+    g=`<path d="M${x0} ${y0}v${-h}L${c1} ${y0-h-z}L${c2} ${y0-h-z}L${x0+w} ${y0-h}v${h}z" ${B}/><path d="M${x0} ${y0-h}h${w}" ${O}/><path d="M${x0} ${y0}L${c1} ${y0-z}L${c2} ${y0-z}L${x0+w} ${y0}M${c1} ${y0-z}v${-h}M${c2} ${y0-z}v${-h}" ${D}/>`+(ci<2?`<path d="M${c1} ${y0-z}v${z}" ${R}/>`+tx(cx,y0+18,'b')+tx(c1+6,y0-10,'k','start')+(tp?tx((c1+c2)/2,y0-h-z-7,'a'):''):tx(cx,y0-8,'B'))+tx(x0+w+7,y0-h/2,'h','start')}
+  if(k==='cyl'){const[w,h]=fit(2*v.r||v.R,v.h,140,105),r=w/2,e=Math.max(9,r*.28),y0=155;g=`<path d="M${cx-r} ${y0-h}v${h}a${r} ${e} 0 0 0 ${2*r} 0v${-h}" ${B}/><ellipse cx="${cx}" cy="${y0-h}" rx="${r}" ry="${e}" ${B}/><path d="M${cx-r} ${y0}a${r} ${e} 0 0 1 ${2*r} 0" ${D}/>`+(ci===1?`<path d="M${cx-r} ${y0-h}h${2*r}" ${R}/>`+tx(cx,y0-h-e-6,'R'):`<path d="M${cx} ${y0-h}h${r}" ${R}/>`+tx(cx+r/2,y0-h-e-6,'r'))+tx(cx+r+7,y0-h/2+4,'h','start')}
+  if(k==='pyr'){const[w,h]=fit(v.a||v.q,v.h,120,115),z=26,x0=cx-w/2-14,y0=162,ax=cx,ay=y0-z/2-h+8;g=`<path d="M${ax} ${ay}L${x0} ${y0}h${w}l28 ${-z}z" ${B}/><path d="M${ax} ${ay}L${x0+w} ${y0}" ${O}/><path d="M${x0} ${y0}l28 ${-z}h${w}M${x0+28} ${y0-z}L${ax} ${ay}" ${D}/><path d="M${ax} ${ay}V${y0-z/2}" ${R}/>`+tx(ax-6,y0-z/2-h*.3,'h','end')+(ci===0?tx(x0+w/2,y0+18,'a')+(x.s&&x.s.n>0n?`<path d="M${ax} ${ay}L${x0+w+14} ${y0-z/2}" stroke="#7c3aed" stroke-width="2" stroke-dasharray="5 4"/>`+tx(x0+w+22,y0-z-h*.35,'s','start'):''):ci===1?tx(x0+w/2,y0+18,'q')+tx(x0+w+20,y0-4,'p','start'):tx(x0+w/2,y0+18,'B'))}
+  if(k==='cone'){const hh=v.h||(v.l>v.r?Math.sqrt(v.l**2-v.r**2):0),[w,h]=fit(2*v.r,hh,150,118),r=w/2,e=Math.max(9,r*.25),y0=155,lk=ci===1?'l':'m';g=`<path d="M${cx} ${y0-h}L${cx-r} ${y0}a${r} ${e} 0 0 0 ${2*r} 0z" ${B}/><path d="M${cx-r} ${y0}a${r} ${e} 0 0 1 ${2*r} 0" ${D}/><path d="M${cx} ${y0}h${r}${ci===1?'':`M${cx} ${y0-h}V${y0}`}" ${R}/>`+tx(cx+r/2,y0-5,'r')+(ci===1?'':tx(cx-6,y0-h*.38,'h','end'))+(ci===2?'':ci===0&&!(x.m&&x.m.n>0n)&&d.l?`<text x="${cx+r/2+10}" y="${y0-h/2}">${T(d.l)}${u(1)}</text>`:tx(cx+r/2+10,y0-h/2,lk,'start'))}
+  if(k==='sph'){const r=68,y=half?125:92;g=half?`<path d="M${cx-r*1.2} ${y}a${r*1.2} ${r*1.2} 0 0 1 ${r*2.4} 0a${r*1.2} 20 0 0 1 ${-r*2.4} 0z" ${B}/><path d="M${cx-r*1.2} ${y}a${r*1.2} 20 0 0 1 ${r*2.4} 0" ${D}/><path d="M${cx} ${y}h${r*1.2}" ${R}/>`+tx(cx+r*.6,y-7,'r'):`<circle cx="${cx}" cy="${y}" r="${r}" ${B}/><path d="M${cx-r} ${y}a${r} 18 0 0 0 ${2*r} 0" ${O}/><path d="M${cx-r} ${y}a${r} 18 0 0 1 ${2*r} 0" ${D}/>`+(ci===1?`<path d="M${cx-r} ${y}h${2*r}" ${R}/>`+tx(cx,y-8,'R'):`<path d="M${cx} ${y}h${r}" ${R}/>`+tx(cx+r/2,y-8,'r'))}
+  return`<svg viewBox="0 0 300 186" role="img" aria-label="${s.n}の図">${g}</svg>`}
+// ---- 画面
+for(const g of[2,3])$('sh'+g).innerHTML=Object.keys(S).filter(k=>S[k].g===g).map((k,i)=>`<label><input type="radio" name="shape${g}" id="sh-${k}" value="${k}"${i?'':' checked'}><svg viewBox="0 0 38 30" aria-hidden="true">${S[k].ic}</svg>${S[k].n}</label>`).join('');
+$('ins').innerHTML=Object.keys(S).map(k=>Object.keys(S[k].i).map(n=>{const[t,h,ty,op]=S[k].i[n];return`<div data-k="${k}" data-n="${n}" hidden><div class="lbl"><label for="${k}-${n}">${t}${op?'（わかれば）':''}</label> <button type="button" class="i" data-tip="${h}" aria-label="説明">i</button></div><div class="inp"><input type="text" id="${k}-${n}" inputmode="decimal" autocomplete="off"><span data-u="${ty}"></span></div></div>`}).join('')).join('');
+// どの「もとめるもの」を選んだかは、形ごとに覚えておく（共通の入力保存で残るように、見えない欄に入れる）
+$('ins').insertAdjacentHTML('beforeend',Object.keys(S).map(k=>`<input type="text" id="c-${k}" value="0" hidden aria-hidden="true" tabindex="-1">`).join(''));
+let last='',share='';
+const cur=()=>{const g=$('d3').checked?3:2;return document.querySelector(`input[name=shape${g}]:checked`).value};
+function none(m,t){$('msg').textContent=m||'';$('r').textContent='—';$('rs').textContent=t||'';$('ot').innerHTML='';$('st').innerHTML='<li><p>長さを入れると、ここに途中の式が出ます。</p></li>';share=''}
+function calc(){const g=$('d3').checked?3:2;$('sh2').hidden=g!==2;$('sh3').hidden=g!==3;const k=cur(),s=S[k];PI=$('pi2').checked;UN=$('un').value;
+  let ci=+$('c-'+k).value;if(!s.c[ci])ci=0;if(last!==k){$('cs').innerHTML=s.c.map((c,i)=>`<option value="${i}">${c[0]}</option>`).join('');last=k}$('cs').value=ci;
+  const c=s.c[ci],keys=[...c[1]];$('pib').hidden=!s.p;$('ti').innerHTML='💡 '+s.tip;
+  document.querySelectorAll('#ins [data-k]').forEach(e=>{e.hidden=e.dataset.k!==k||!keys.includes(e.dataset.n);if(!e.hidden){e.style.order=keys.indexOf(e.dataset.n);const i=s.i[e.dataset.n];e.querySelector('[data-u]').textContent=(PI&&i[4]?'π ':'')+u(i[2])}});
+  const x={};let bad='',any=false,zero='';for(const n of keys){const t=$(k+'-'+n).value;if(t.trim())any=true;let q=parse(t);if(!q){bad=bad||s.i[n][0];q=N(0)}if(PI&&s.i[n][4]&&q.n)q=Q(q.n,q.d,{pi:true});x[n]=q;if(q.n===0n&&!s.i[n][3])zero=zero||s.i[n][0]}
+  const half=k==='sph'&&ci===2;$('rl').textContent='答え';
+  if(bad||!any||zero){$('fig').innerHTML=fig(k,x,{},ci,half);return none(bad?`「${bad}」には、0以上の数を入れてください（整数は9けた、小数は6けたまで。1/2 のような分数もOK）。`:any?`「${zero}」が0だと、形になりません。${zero}を入れてください。`:'','長さを入れると、ここに答えが出ます。')}
+  const o=c[2](x);if(o.e){$('fig').innerHTML=fig(k,x,{},ci,half);return none(o.e)}
+  $('fig').innerHTML=fig(k,x,o.d||{},ci,half);$('msg').textContent=o.w||'';
+  const val=(q,t,plus)=>plus?(q.pi?`${L(q,1)} ＋ ${L(plus,1)}`:L(add(q,plus),1))+(t?' '+u(t):''):`${L(q,1)}${t==='d'?'':' '}${u(t)}`,nr=(q,t,plus)=>plus&&q.pi?`約${com(rnd(F(q)+F(plus)))}${t==='d'?'':' '}${u(t)}`:!plus&&near(q)?`${near(q)}${t==='d'?'':' '}${u(t)}`:'';
+  const[m,...rest]=o.o;$('rl').textContent=m[0];$('r').innerHTML=val(m[1],m[2]);const cv=conv(m[1],m[2]);$('rs').innerHTML=[nr(m[1],m[2]),cv].filter(Boolean).join('<br>');
+  const TP={面積:'形の広さです。',円周:'円のまわりの長さです。直径×円周率で出します。',まわりの長さ:'形のふちを1周した長さです。',弧の長さ:'まるい線の部分の長さです。',表面積:'立体の表面を全部たした広さです。展開図の面積と同じです。',側面積:'まわりの面だけの広さです。底面はふくみません。',底面積:'底の面1つ分の広さです。',側面の中心角:'側面を開いてできる、おうぎ形の中心角です。展開図をかくときに使います。',中心角:'おうぎ形の2本の半径のあいだの角度です。',直径:'半径の2倍の長さです。'};
+  $('ot').innerHTML=rest.map(r=>`<div class="stat"><div class="n">${val(r[1],r[2],r[3])}${nr(r[1],r[2],r[3])?`<small>${nr(r[1],r[2],r[3])}</small>`:''}</div><div class="l">${r[0]} <button type="button" class="i" data-tip="${TP[r[0]]||r[0]}" aria-label="説明">i</button></div></div>`).join('');
+  $('st').innerHTML=o.s.map(a=>`<li><p>${a[0]}</p><div class="ex">${a[1]}</div></li>`).join('');
+  const pt=(q,t,pl)=>(pl?(q.pi?T(q)+' ＋ '+T(pl):T(add(q,pl))):T(q))+u(t)+(nr(q,t,pl)?`（${nr(q,t,pl)}）`:'');
+  share=`${s.n}（${keys.filter(n=>x[n].n>0n).map(n=>`${s.i[n][0]} ${T(x[n])}${u(s.i[n][2])}`).join('、')}）\n`+o.o.map(r=>`${r[0]}：${pt(r[1],r[2],r[3])}`).join('\n')}
+// ほかの単位で
+function conv(q,t){const v=F(q),f=(x,n)=>`${exact(q)&&!q.pi?'':'約'}${com(rnd(x))}${n}`;if(UN==='-')return'';
+  if(t===2){if(UN==='m')return`ほかの単位では 約${com(rnd(v/1.62))}畳・約${com(rnd(v*121/400))}坪（1畳＝1.62㎡のめやす）`+(v>=100?`・${f(v/100,'a（アール）')}`:'');if(UN==='cm')return v>=1000?`ほかの単位では ${f(v/10000,'m²')}`:'';if(UN==='mm')return`ほかの単位では ${f(v/100,'cm²')}`;if(UN==='km')return`ほかの単位では ${f(v*100,'ha（ヘクタール）')}`}
+  if(t===3){if(UN==='cm')return`水なら ${v>=1000?f(v/1000,'L'):f(v,'mL')} 入る大きさです`;if(UN==='m')return`水なら ${f(v*1000,'L')} 入る大きさです`;if(UN==='mm')return`ほかの単位では ${f(v/1000,'cm³')}`}return''}
+document.querySelector('main').addEventListener('input',e=>{if(e.target.id==='cs')$('c-'+cur()).value=$('cs').value;if(e.target.closest('.opts,.seg2,.sh'))calc()});
+document.querySelector('main').addEventListener('change',e=>{if(e.target.id==='cs'){const h=$('c-'+cur());h.value=$('cs').value;h.dispatchEvent(new Event('change',{bubbles:true}));calc()}else if(/radio|select-one/.test(e.target.type))calc()});
+$('ex').addEventListener('click',()=>{const k=cur(),s=S[k],e={...s.ex,...(s.exf?s.exf():{})},c=s.c[+$('c-'+k).value]||s.c[0];if(c[3])Object.assign(e,c[3]);for(const n of c[1]){const el=$(k+'-'+n);el.value=e[n]??'';el.dispatchEvent(new Event('input',{bubbles:true}))}});
+window.btShare=()=>share;
+calc();window.addEventListener('load',calc);
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
