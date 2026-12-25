@@ -30,7 +30,7 @@
 | S2 ✅ | 筆算（ひっ算） | tools/hissan.html | 小2〜5 |
 | S3 ✅ | 計算の順序・かっこのある計算 | tools/junjo.html | 小4・中1 |
 | S4 ✅ | がい数・大きな数 | tools/gaisu.html | 小3〜5 |
-| S5 | 比例・反比例 | tools/hirei.html | 小5・6・中1 |
+| S5 ✅ | 比例・反比例 | tools/hirei.html | 小5・6・中1 |
 | S6 | 角度と多角形 | tools/kakudo.html | 小4・5・中2 |
 | S7 | 単位量あたり・人口密度 | tools/tanniryo.html | 小5 |
 | S8 | 九九・計算ドリル | tools/drill.html | 小1〜4 |
