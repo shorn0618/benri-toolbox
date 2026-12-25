@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BPM計算・測定｜たたいてテンポを測る、音符の長さ（ms）、曲の長さと小節数 | べんりツール箱</title>
+<meta name="description" content="曲に合わせてボタンをたたくだけでBPM（テンポ）を測れる無料ツール。BPMから4分音符・8分音符・付点・3連符の長さをミリ秒で出せるので、ディレイタイムの設定に便利。小節数から曲の長さ、決まった秒数に合うBPM、テンポを変えたときの長さの計算、メトロノームも可能。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.note{font-size:.85rem;color:var(--sub)}
+.opts>div{min-width:0}
+.opts h3{font-size:.95rem;margin:4px 0 0;display:flex;align-items:center;gap:6px}
+.md{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0 12px}
+.md.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.md label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-align:center;min-height:46px;padding:6px 4px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:700;font-size:.9rem;line-height:1.35;cursor:pointer}
+.md small{font-weight:500;font-size:.72rem;color:var(--sub)}
+.md input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0}
+.md label:has(input:checked){background:var(--accent);color:#fff;border-color:var(--accent)}
+.md label:has(input:checked) small{color:#dbeafe}
+.md label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts .md{margin:0}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g2>div{min-width:0}
+.tm{display:flex;align-items:center;gap:6px}
+.opts .tm input{width:100%;min-width:0;font-size:16px}
+.opts select{width:100%;font-size:16px}
+.tm span{flex:none;font-size:.9rem;white-space:nowrap}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.quick button{padding:6px 11px;font-size:.84rem;min-height:36px;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.7rem;font-weight:800;color:#1d4ed8;line-height:1.35;overflow-wrap:anywhere}
+.res .big small{font-size:.95rem;font-weight:600;color:var(--sub)}
+.res .sub{margin:6px 0 0;font-size:.92rem;line-height:1.8}
+.res svg{display:block;width:100%;height:auto;margin:10px 0 2px}
+.res ol,.res ul{margin:8px 0 0;padding-left:1.4em;line-height:1.8;font-size:.95rem}
+.warn{color:#b45309;font-weight:700;line-height:1.6;margin:6px 0 0;font-size:.92rem}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+.tw table{width:100%;border-collapse:collapse;font-size:.9rem}
+.tw th,.tw td{border-bottom:1px solid var(--line);padding:8px;text-align:right;white-space:nowrap}
+.tw th:first-child,.tw td:first-child{text-align:left}
+.tw th{background:#f8fafc;color:var(--sub);font-size:.8rem}
+.tw tr:last-child td{border-bottom:0}
+.tw tr.on td{background:#eff6ff;font-weight:700}
+.md.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:360px){.md.n4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#tap{width:100%;min-height:132px;border-radius:18px;font-size:1.25rem;font-weight:800;line-height:1.4;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#tap small{display:block;font-size:.85rem;font-weight:600;color:#dbeafe}
+#tap.hit{background:#1d4ed8;transform:scale(.985)}
+.bp{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:8px;align-items:center}
+.bp button{height:48px;font-size:1.4rem;padding:0;background:#fff;color:var(--accent);border:1px solid #bfdbfe;font-weight:700}
+.opts .bp input{width:100%;height:52px;font-size:1.5rem;font-weight:800;text-align:center;-moz-appearance:textfield;appearance:textfield}
+.bp input::-webkit-inner-spin-button{display:none}
+.met{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.met button#play{min-height:44px;font-weight:700;min-width:9.5em}
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.dots i{width:14px;height:14px;border-radius:50%;background:#e2e8f0}.dots i:first-child{background:#fecaca}
+.dots i.on{background:#2563eb}.dots i.on:first-child{background:#dc2626}
+.ms{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto;gap:5px;align-items:center}
+.opts .ms input{width:100%;min-width:0;font-size:16px}
+.ms span{font-size:.9rem}
+@media(max-width:360px){.tw th,.tw td{padding:8px 5px;font-size:.84rem}}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>曲のテンポ（BPM）計算</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">曲に合わせてボタンをたたくと、BPMが測れます。音符の長さ（ミリ秒）、曲の長さと小節数、テンポを変えたときの長さ、メトロノームも可能。</p>
+<p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
+
+<div class="opts">
+  <div class="lbl" style="margin:0">たたいて測る <button type="button" class="i" data-tip="曲を聞きながら、手拍子をする感じで同じ間かくでたたきます。4回目から数字が出て、たたくほど正確になります。2.5秒たたかないと、次は最初からになります。パソコンならスペースキーでもたたけます。" aria-label="説明">i</button></div>
+  <button type="button" id="tap">ここを、曲に合わせてたたく<small id="tn">4回以上たたいてください</small></button>
+  <div class="quick"><button type="button" id="hf">半分にする（÷2）</button><button type="button" id="db">2倍にする（×2）</button><button type="button" id="rd">整数にまるめる</button></div>
+</div>
+
+<div class="opts">
+  <div><div class="lbl"><label for="bpm">BPM（テンポ）</label> <button type="button" class="i" data-tip="1分間に何拍あるかです。上でたたくと自動で入ります。わかっているときは、直接入れてください。下の計算は全部、この数字を使います。" aria-label="説明">i</button></div>
+    <div class="bp"><button type="button" id="mi" aria-label="1へらす">−</button><input id="bpm" type="number" inputmode="decimal" min="0" max="999" step="any" placeholder="例: 120"><button type="button" id="pl" aria-label="1ふやす">＋</button></div><div class="note" id="wd"></div></div>
+  <div class="g2">
+    <div><div class="lbl"><label for="mt">拍子</label> <button type="button" class="i" data-tip="1小節の長さです。ポップスやロックの多くは4/4、ワルツは3/4です。" aria-label="説明">i</button></div>
+      <select id="mt"><option>4/4</option><option>3/4</option><option>2/4</option><option>2/2</option><option>6/8</option><option>9/8</option><option>12/8</option><option>5/4</option><option>7/8</option></select></div>
+    <div><div class="lbl"><label for="un">1拍にする音符</label> <button type="button" class="i" data-tip="楽譜の「♩＝120」の音符のところです。ふつうは4分音符のままで大丈夫です。6/8や12/8の曲で「タタタ・タタタ」の3つを1拍と数えるときは、付点4分音符をえらびます。" aria-label="説明">i</button></div>
+      <select id="un"><option value="1">4分音符 ♩</option><option value="1.5">付点4分音符 ♩.</option><option value="2">2分音符</option><option value="0.5">8分音符 ♪</option></select></div>
+  </div>
+  <div><div class="lbl">メトロノーム <button type="button" class="i" data-tip="入れたBPMで音を鳴らします。小節の最初の拍は高い音です。音が出ないときは、音量とマナーモードを確かめてください。画面を閉じたり、ほかのアプリに切りかえると止まります。" aria-label="説明">i</button></div>
+    <div class="met"><button type="button" id="play">▶ 鳴らす</button><div class="dots" id="dots"></div></div></div>
+</div>
+
+<div class="md n3" role="radiogroup" aria-label="調べること">
+  <label><input type="radio" name="mode" id="m1" value="1" checked>音符の長さ<small>ミリ秒</small></label>
+  <label><input type="radio" name="mode" id="m2" value="2">曲の長さ<small>小節・秒</small></label>
+  <label><input type="radio" name="mode" id="m3" value="3">テンポ変更<small>長さ・音の高さ</small></label>
+</div>
+
+<div class="opts" id="p2" hidden>
+  <div><div class="lbl"><label for="ba">小節の数</label> <button type="button" class="i" data-tip="長さを知りたい小節の数です。入れると、上のBPMで何分何秒になるかを出します。" aria-label="説明">i</button></div><div class="tm"><input id="ba" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 32"><span>小節</span></div></div>
+  <div><div class="lbl">決まっている長さ <button type="button" class="i" data-tip="「動画に合わせて30秒ちょうど」のように、長さが決まっているときに入れます。その長さに何小節入るかを出します。小節の数と両方入れると、ちょうど合うBPMも出ます。" aria-label="説明">i</button></div>
+    <div class="ms"><input id="tm" type="number" inputmode="numeric" min="0" placeholder="例: 0" aria-label="分"><span>分</span><input id="ts" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 30" aria-label="秒"><span>秒</span></div></div>
+</div>
+<div class="opts" id="p3" hidden>
+  <div><div class="lbl">変え方 <button type="button" class="i" data-tip="「BPM150にしたい」のように決まっていればBPMで、動画やプレーヤーの「1.25倍速」のような設定なら速さでえらびます。" aria-label="説明">i</button></div>
+    <div class="md"><label><input type="radio" name="wy" value="b" checked>新しいBPMで</label><label><input type="radio" name="wy" value="r">何倍速かで</label></div></div>
+  <div id="w-b"><div class="lbl"><label for="nb">新しいBPM</label> <button type="button" class="i" data-tip="変えたあとのテンポです。もとのテンポは、上のBPMの欄です。" aria-label="説明">i</button></div><input id="nb" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 140" style="width:100%"></div>
+  <div id="w-r" hidden><div class="lbl"><label for="sp">速さ</label> <button type="button" class="i" data-tip="もとの速さを1としたときの倍率です。1.25なら25%速く、0.8なら20%おそくなります。" aria-label="説明">i</button></div><div class="tm"><input id="sp" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 1.25"><span>倍</span></div></div>
+  <div><div class="lbl">もとの曲の長さ <button type="button" class="i" data-tip="入れると、テンポを変えたあとの長さが出ます。" aria-label="説明">i</button></div>
+    <div class="ms"><input id="om" type="number" inputmode="numeric" min="0" placeholder="例: 4" aria-label="分"><span>分</span><input id="os" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 15" aria-label="秒"><span>秒</span></div></div>
+</div>
+<div class="res" id="res"></div>
+
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>使い方</h2>
+<p>イヤホンから流れてきた曲が、カラオケの練習曲にも、ダンスの振り付けにも、DJの次の1曲にも合いそう。でも、この曲のテンポはいくつだろう？　そんなときは、曲に合わせて大きなボタンを手拍子のようにたたいてください。<mark class="t">BPM</mark>は「Beats Per Minute」の略で、<mark class="k">1分間に何拍あるか</mark>を表します。BPM60なら、時計の秒針と同じ速さです。</p>
+<h2>数字が半分や2倍に見えるとき</h2>
+<p>同じ曲でも、ゆっくり乗る人は70、細かく乗る人は140と数えることがあります。どちらもまちがいではないので、使いたいほうに<b>÷2</b>や<b>×2</b>のボタンで合わせましょう。パソコンで作られた曲は整数のテンポが多いため、<b>整数にまるめる</b>と本来の数字に近づくことがあります。生演奏の曲は、途中で少しずつ速さが変わります。</p>
+<h2>音符の長さとディレイタイム</h2>
+<p>4分音符が1拍のとき、<mark class="k">4分音符の長さ（ミリ秒）＝60,000÷BPM</mark>です。BPM120なら500ミリ秒、8分音符はその半分の250ミリ秒。やまびこのように音をくり返す<mark class="t">ディレイ</mark>の時間を、8分音符や<mark class="t">付点8分音符</mark>（8分音符の1.5倍）の長さに合わせると、曲のリズムにぴったり乗ります。「音符の長さ」の表から、そのまま数字を写してください。</p>
+<h2>動画の長さに曲を合わせる</h2>
+<p>「16小節の曲を30秒ちょうどにしたい」ときは、「曲の長さ」に小節の数と長さの両方を入れます。4/4で16小節・30秒なら、BPM128でぴったりです。</p>
+<h2>テンポを変えると、音の高さも変わる？</h2>
+<p>レコードのように回転を速めると、音も高くなります。たとえば約1.06倍で半音ぶん上がります。いまのプレーヤーや編集ソフトの多くには、高さをそのままにして速さだけ変える機能（<mark class="t">キーロック</mark>やタイムストレッチなど）があります。測ったBPMはめやすです。入力した内容が、この端末の外に送られることはありません。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>曲に合わせて、大きなボタンを4回以上たたきます（BPMがわかっていれば直接入力）。</li><li>「音符の長さ」「曲の長さ」「テンポ変更」から、調べたいことをえらびます。</li><li>すぐ下に答えが出ます。</li></ol>
+  <div class="tips">💡 「▶ 鳴らす」を押すと、そのテンポのメトロノームになります。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+const $=id=>document.getElementById(id);
+const num=id=>{const v=parseFloat($(id).value);return isFinite(v)&&v>0?v:0};
+const rv=n=>document.querySelector('input[name='+n+']:checked').value;
+const f=(x,d=1)=>(Math.round((x+1e-9)*10**d)/10**d).toLocaleString('ja-JP',{maximumFractionDigits:d});
+const tip=(t,x)=>`${t} <button type="button" class="i" data-tip="${x}" aria-label="説明">i</button>`;
+// 秒 → 「3分05.2秒」
+const mmss=s=>{s=Math.round(s*10)/10;const m=Math.floor(s/60),r=Math.round((s-m*60)*10)/10;return m?`${m}分${f(r)}秒`:`${f(r)}秒`};
+const fire=id=>$(id).dispatchEvent(new Event('input',{bubbles:true}));
+const setB=v=>{$('bpm').value=Math.round(v*10)/10;fire('bpm')};
+let share='';
+const quarter=b=>60000/b/+$('un').value; // 4分音符の長さ（ms）
+const barQ=()=>{const [a,b]=$('mt').value.split('/');return a*4/b}; // 1小節は4分音符いくつ分か
+const WORDS=[[20,40,'グラーヴェ','とてもおそく重く'],[40,60,'ラルゴ','ゆるやかに'],[60,76,'アダージョ','ゆっくりと'],[76,108,'アンダンテ','歩くような速さで'],[108,120,'モデラート','中くらいの速さで'],[120,156,'アレグロ','速く、明るく'],[156,176,'ヴィヴァーチェ','いきいきと速く'],[176,300,'プレスト','とても速く']];
+function calc(){
+  const b=num('bpm'),m=rv('mode');$('p2').hidden=m!=='2';$('p3').hidden=m!=='3';
+  $('w-b').hidden=rv('wy')!=='b';$('w-r').hidden=rv('wy')!=='r';
+  const w=+$('un').value===1&&WORDS.find(r=>b>=r[0]&&b<r[1]);$('wd').textContent=w?`速さのことばのめやす: ${w[2]}（${w[3]}）`:'';
+  dots();share='';const put=t=>$('res').innerHTML=t,need='<div class="sub" style="margin:0">';
+  if(!b&&!(m==='2'&&num('ba')&&(num('tm')||num('ts'))))return put(need+'BPMを入れるか、ボタンを曲に合わせてたたくと、ここに結果が出ます。</div>');
+  const q=b?quarter(b):0,bar=q*barQ();
+  if(m==='1'){
+    const N=[['全音符',4],['2分音符',2],['4分音符',1],['8分音符',.5],['16分音符',.25],['32分音符',.125]];
+    share=`BPM ${f(b)}\n4分音符 ${f(q)}ms・8分音符 ${f(q/2)}ms・付点8分音符 ${f(q*.75)}ms\n1小節（${$('mt').value}） ${f(bar)}ms`;
+    return put(`<div class="lb">${tip('4分音符の長さ','60,000（1分のミリ秒）を、1分間にある4分音符の数で割った長さです。')}</div><div class="big">${f(q)}ミリ秒</div>
+<div class="sub">1小節（${$('mt').value}）は <b>${f(bar)}ミリ秒</b>（${f(bar/1000,2)}秒）</div>
+<div class="tw"><table><tr><th>音符（ms）</th><th>ふつう</th><th>付点</th><th>3連符</th></tr>${N.map(r=>`<tr class="${r[1]===1?'on':''}"><td>${r[0]}</td><td>${f(q*r[1])}</td><td>${f(q*r[1]*1.5)}</td><td>${f(q*r[1]*2/3)}</td></tr>`).join('')}</table></div>
+<div class="note">付点は1.5倍、3連符は1つ分の長さ（3分の2）です。ディレイの時間には、8分音符・付点8分音符・4分音符がよく使われます。</div>`)}
+  if(m==='2'){
+    const n=num('ba'),t=num('tm')*60+num('ts');if(!n&&!t)return put(need+'小節の数か、決まっている長さを入れてください。両方入れると、ちょうど合うBPMも出ます。</div>');
+    let o='';
+    if(n&&t){const x=n*barQ()/+$('un').value*60/t;o+=`<div class="lb">${tip(`${f(n,2)}小節を ${mmss(t)} ちょうどにするBPM`,'小節の数×1小節の拍の数÷長さ（分）で出しています。')}</div><div class="big">BPM ${f(x,2)}</div>`;share+=`${f(n,2)}小節を${mmss(t)}にするBPM: ${f(x,2)}\n`;
+      if(b&&Math.abs(x/b-1)>.0005)o+=`<div class="sub">いまのBPM ${f(b)} の <b>${f(x/b,3)}倍</b>の速さです。</div>`}
+    if(b&&n){const s=n*bar/1000;o+=n&&t?`<div class="sub">BPM ${f(b)} のままなら、${f(n,2)}小節は <b>${mmss(s)}</b></div>`:`<div class="lb">${tip(`${f(n,2)}小節の長さ`,'1小節の長さ×小節の数です。')}</div><div class="big">${mmss(s)}</div><div class="sub">1小節 ${f(bar/1000,3)}秒 × ${f(n,2)}小節</div>`;share+=`BPM ${f(b)}・${f(n,2)}小節の長さ: ${mmss(s)}\n`}
+    if(b&&t){const k=t*1000/bar,w=Math.floor(k+1e-6),r=t-w*bar/1000;const d=r>.05?`<br>${w?`${w}小節で切ると ${mmss(w*bar/1000)}（${f(r)}秒あまります）`:'1小節に足りません'}`:'（ぴったりです）';o+=n?`<div class="sub">${mmss(t)} には、BPM ${f(b)} だと <b>${f(k,2)}小節</b>入ります${d}</div>`:`<div class="lb">${tip(`${mmss(t)} に入る小節の数`,'決まっている長さ÷1小節の長さです。')}</div><div class="big">${f(k,2)}小節</div><div class="sub">1小節 ${f(bar/1000,3)}秒${d}</div>`;share+=`BPM ${f(b)}で${mmss(t)}に入る小節: ${f(k,2)}\n`}
+    return put(o)}
+  const r=rv('wy')==='b'?num('nb')/b:num('sp');if(!r)return put(need+(rv('wy')==='b'?'新しいBPM':'速さ')+'を入れてください。</div>');
+  const nb=b*r,l=num('om')*60+num('os'),st=12*Math.log2(r);
+  let o=`<div class="lb">${tip('テンポを変えると','新しいBPM÷もとのBPMが、速さの倍率です。長さは、倍率で割ると出ます。')}</div><div class="big">${rv('wy')==='b'?f(r,3)+'倍の速さ':'BPM '+f(nb)}<small>（${Math.abs(r-1)<1e-9?'同じ速さ':r>1?'+'+f((r-1)*100)+'%':'−'+f((1-r)*100)+'%'}）</small></div>`;
+  if(l)o+=`<div class="sub">曲の長さ: ${mmss(l)} → <b>${mmss(l/r)}</b>（${Math.abs(r-1)<1e-9?'変わりません':mmss(Math.abs(l-l/r))+(r>1?'短くなります':'長くなります')}）</div>`;
+  o+=`<div class="sub">音の高さを保つ機能を使わないとき: ${Math.abs(st)<.05?'ほとんど変わりません':`半音 <b>${f(Math.abs(st))}個分</b> ${st>0?'高く':'低く'}なります`} <button type="button" class="i" data-tip="回転数や再生速度だけを変えたときの、音の高さの変化です。半音12個で1オクターブ。キーロックやタイムストレッチを使えば、高さは変わりません。" aria-label="説明">i</button></div>`;
+  share=`BPM ${f(b)} → ${f(nb)}（${f(r,3)}倍）`+(l?`\n曲の長さ ${mmss(l)} → ${mmss(l/r)}`:'');put(o);
+}
+// ---- たたいて測る ----
+let T=[];
+function hit(t){
+  if(T.length&&t-T[T.length-1]>2500)T=[];if(T.length&&t-T[T.length-1]<120)return; // 2.5秒あいたら最初から。近すぎるのは二重押し
+  T.push(t);if(T.length>32)T.shift();
+  $('tap').classList.add('hit');setTimeout(()=>$('tap').classList.remove('hit'),90);
+  const n=T.length;if(n<4){$('tn').textContent=`${n}回目…（4回目から数字が出ます）`;return}
+  // 時刻の並びに直線をあてはめた傾き＝1拍の長さ（1回のずれに引っぱられにくい）
+  const mx=(n-1)/2,my=T.reduce((a,b)=>a+b,0)/n;let a=0,c=0;T.forEach((y,i)=>{a+=(i-mx)*(y-my);c+=(i-mx)**2});
+  const p=a/c,b=60000/p,sd=Math.sqrt(T.reduce((s,y,i)=>s+(y-my-p*(i-mx))**2,0)/n)/p;
+  setB(b);$('tn').textContent=`BPM ${(Math.round(b*10)/10).toFixed(1)}・${n}回${n<8?'（あと少しつづけると正確に）':sd<.05?'（安定しています）':'（間かくが少しばらついています）'}`;
+}
+$('tap').addEventListener('pointerdown',e=>{if(e.button)return;hit(e.timeStamp)});
+$('tap').addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')){e.preventDefault();if(!e.repeat)hit(e.timeStamp)}});
+document.addEventListener('keydown',e=>{if(e.key===' '&&!e.repeat&&(e.target===document.body)){e.preventDefault();hit(e.timeStamp)}});
+$('hf').onclick=()=>{if(num('bpm'))setB(num('bpm')/2)};$('db').onclick=()=>{if(num('bpm'))setB(num('bpm')*2)};$('rd').onclick=()=>{if(num('bpm'))setB(Math.round(num('bpm')))};
+$('mi').onclick=()=>setB(Math.max(1,num('bpm')-1));$('pl').onclick=()=>setB(num('bpm')+1);
+// ---- メトロノーム（少し先の音まで予約しておき、画面の動きに関係なくずれないようにする） ----
+let ac=null,tm=0,next=0,bt=0,nd='';
+const beats=()=>{const n=barQ()/+$('un').value;return Math.abs(n-Math.round(n))<1e-9?Math.round(n):0};
+function dots(){const n=beats()||1,k=String(n);if(nd===k)return;nd=k;$('dots').innerHTML='<i></i>'.repeat(n);bt=0}
+function click(t,hi){const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=hi?1600:1000;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.6,t+.002);g.gain.exponentialRampToValueAtTime(.0001,t+.06);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.07)}
+function tick(){
+  const b=num('bpm');if(!b){stop();return}
+  while(next<ac.currentTime+.12){const n=beats(),i=n?bt%n:0;click(next,n?i===0:false);
+    setTimeout(()=>{[...$('dots').children].forEach((d,j)=>d.classList.toggle('on',j===i));if(!n)setTimeout(()=>$('dots').firstChild&&$('dots').firstChild.classList.remove('on'),80)},Math.max(0,(next-ac.currentTime)*1000));
+    next+=60/Math.min(b,600);bt++}
+}
+function stop(){clearInterval(tm);tm=0;$('play').textContent='▶ 鳴らす';if(ac){ac.close();ac=null}[...$('dots').children].forEach(d=>d.classList.remove('on'))}
+$('play').onclick=()=>{
+  if(tm){stop();return}
+  if(!num('bpm')){$('wd').textContent='先に、BPMを入れてください。';$('bpm').focus();return}
+  const A=window.AudioContext||window.webkitAudioContext;if(!A){$('wd').textContent='このブラウザでは音を出せません。';return}
+  ac=new A();ac.resume&&ac.resume();next=ac.currentTime+.1;bt=0;$('play').textContent='■ 止める';tm=setInterval(tick,25);tick();
+};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&tm)stop()});
+const mainEl=document.querySelector('main');['input','change'].forEach(t=>mainEl.addEventListener(t,e=>{if(!e.target.closest('.memo'))calc()}));
+window.btShare=()=>share.trim();
+calc();window.addEventListener('load',calc);
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
