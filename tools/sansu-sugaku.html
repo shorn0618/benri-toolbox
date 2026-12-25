@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>算数・数学の計算ツール一覧｜小学校・中学・高校の学年と単元からさがす | べんりツール箱</title>
+<title>算数・数学の計算ツール一覧｜小学校・中学・高校を分野と学年からさがす | べんりツール箱</title>
 <meta name="description" content="小1〜小6の算数、中1〜中3の数学、高校の数学Ⅰ・A・Ⅱ・B・Ⅲ・Cを、学年と単元から選べる無料の計算ツール一覧。分数、割合、速さ、比、素因数分解、箱ひげ図など、途中の式つきで答え合わせができます。登録不要。">
 <link rel="stylesheet" href="../style.css">
 <style>
@@ -28,19 +28,28 @@ h2.sub{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:1.05rem;
 .yet li:last-child{border-bottom:0}
 .yet .tg{background:#f1f5f9;color:var(--sub)}
 .none{color:var(--sub);font-size:.92rem;margin:.4em 0}
+.tabs2,.fl{display:grid;gap:6px}.tabs2{grid-template-columns:1fr 1fr;margin:12px 0}.fl{grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 10px}
+.tabs2 button,.fl button{background:#fff;color:var(--sub);border:1px solid var(--line);border-radius:10px;min-height:44px;font-weight:700;padding:6px 4px;font-size:.95rem}.fl button{font-size:.86rem;color:var(--text)}.fl small{font-weight:400}
+.tabs2 button.on{background:var(--accent);border-color:var(--accent);color:#fff}.fl button.on{background:#dbeafe;border-color:#60a5fa;color:#1d4ed8}
+.jp{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 4px}.jp button{background:#f1f5f9;color:#1d4ed8;border:0;border-radius:999px;padding:7px 12px;font-size:.84rem;font-weight:700;min-height:36px}
+#out h2.sub{scroll-margin-top:14px}#byg{display:grid;gap:12px}#byg[hidden]{display:none}
+.un .one{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 </style>
 </head>
 <body>
 <header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
 <main>
-<div class="h1row"><h1>算数・数学を学年でさがす</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
-<p class="lead">学年を押すと、その学年で習うことに使える計算ツールが出ます。途中の式つきなので、宿題の答え合わせにどうぞ。</p>
+<div class="h1row"><h1>算数・数学のツール</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">小学校の算数から高校の数学まで、計算ツールをここに集めました。途中の式つきなので、宿題の答え合わせにどうぞ！</p>
 
-<div class="opts">
+<div class="opts" style="margin-bottom:0">
+  <div><div class="lbl"><label for="q">単元の名前でさがす</label> <button type="button" class="i" data-tip="「面積」「方程式」のように、単元の名前を入れると、全部の学年からさがします。空欄にすると、もとの一覧にもどります。" aria-label="説明">i</button></div><input type="search" id="q" placeholder="例: 分数、面積、箱ひげ図" autocomplete="off" enterkeyhint="search"></div>
+</div>
+<div class="tabs2" role="group" aria-label="さがし方"><button type="button" data-v="f">分野でさがす</button><button type="button" data-v="g">学年でさがす</button></div>
+<div class="opts" id="byg" hidden>
   <div><div class="lbl">小学校（算数） <button type="button" class="i" data-tip="小学1年生から6年生までの算数です。いまの学年を押してください。" aria-label="説明">i</button></div><div class="gr" id="g-s" role="group" aria-label="小学校の学年"></div></div>
   <div><div class="lbl">中学校（数学） <button type="button" class="i" data-tip="中学1年生から3年生までの数学です。" aria-label="説明">i</button></div><div class="gr" id="g-m" role="group" aria-label="中学校の学年"></div></div>
   <div><div class="lbl">高校（数学） <button type="button" class="i" data-tip="高校の数学は、学年ではなく科目で分かれています。数学Ⅰ・数学Aは高1、数学Ⅱ・数学Bは高2、数学Ⅲ・数学Cは高2〜高3で習う学校が多いです。" aria-label="説明">i</button></div><div class="gr" id="g-h" role="group" aria-label="高校の科目"></div></div>
-  <div><div class="lbl"><label for="q">単元の名前でさがす</label> <button type="button" class="i" data-tip="「面積」「方程式」のように、単元の名前を入れると、全部の学年からさがします。空欄にすると、学年ごとの一覧にもどります。" aria-label="説明">i</button></div><input type="search" id="q" placeholder="例: 分数、面積、箱ひげ図" autocomplete="off" enterkeyhint="search"></div>
 </div>
 
 <div id="out" aria-live="polite"></div>
@@ -48,7 +57,7 @@ h2.sub{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:1.05rem;
 <div class="ad">広告スペース</div>
 <section class="guide">
 <h2>使い方</h2>
-<p>このページは、算数と数学の計算ツールを<b>習う学年と単元の順</b>にならべた一覧です。いまの学年のボタンを押すと、すぐ使えるツールが上に出ます。名前を押すと、そのツールが開きます。<mark class="k">前に選んだ学年は、この端末が覚えているので、次からは選びなおさなくて大丈夫です</mark>。</p>
+<p>このページは、算数と数学の計算ツールをまとめた一覧です。<b>「分野でさがす」</b>では図形や関数などのなかまごとに、<b>「学年でさがす」</b>では習う単元の順にならびます。名前を押すと、そのツールが開きます。<mark class="k">前に選んだ学年は、この端末が覚えているので、次からは選びなおさなくて大丈夫です</mark>。</p>
 <p>ひとつの<mark class="t">単元</mark>は、前の学年で習ったことの上に積み重なっています。たとえば小6の「分数のわり算」でつまずいたら、小5の<mark class="t">約分</mark>と<mark class="t">通分</mark>にもどると、わかりやすくなります。中2の確率が苦手なら、小6の「場合の数」からやり直すのもおすすめです。学年のボタンで、<b>前の学年にもどって復習</b>できます。</p>
 <p>答えを写すだけでは、テストのときに解けません。<mark class="k">先に自分で計算してから、途中の式とくらべて、どこでまちがえたかを見つける</mark>使い方がいちばん力になります。高校の数学は、<b>数学Ⅰ・A・Ⅱ・B・Ⅲ・C</b>の科目で分けてあります。どの順番で習うかは学校によってちがうので、教科書の表紙の名前で選んでください。</p>
 <p>「これから作ります」と書いてある単元は、いま準備しているところです。できたものから、この一覧で開けるようになります。単元の分け方は、文部科学省の<mark class="t">学習指導要領</mark>をもとにしています。教科書によって、習う学年や単元の名前が少しちがうことがあります。</p>
@@ -57,7 +66,7 @@ h2.sub{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:1.05rem;
 </main>
 <dialog id="howto" class="help">
   <h2>かんたん使い方</h2>
-  <ol><li>学年（高校は科目）のボタンを押します。</li><li>習っている単元を見つけます。</li><li>名前を押すと、計算ツールが開きます。</li></ol>
+  <ol><li>「分野でさがす」か「学年でさがす」を選びます。</li><li>使いたいツールや、習っている単元を見つけます。</li><li>名前を押すと、計算ツールが開きます。</li></ol>
   <div class="tips">💡 学年がわからないときは「単元の名前でさがす」に「面積」などと入れてください。</div>
   <button class="close">閉じる</button>
 </dialog>
@@ -187,12 +196,17 @@ const FULL=g=>g[0]==='小'?`小学${g[1]}年`:g[0]==='中'?`中学${g[1]}年`:`�
 const $=id=>document.getElementById(id),esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 // 「はこひげ」「ＢＡＫＯ」などの表記のちがいをそろえる（全角半角・カタカナ→ひらがな・割り算→わり算など）
 const nm=s=>s.normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96)).replace(/足し算/g,'たし算').replace(/引き算/g,'ひき算').replace(/掛け算/g,'かけ算').replace(/割り算/g,'わり算').replace(/筆算/g,'ひっ算').replace(/時刻/g,'時こく').replace(/棒ぐらふ/g,'ぼうぐらふ').replace(/組合せ/g,'組み合わせ').replace(/2次/g,'二次').replace(/1次/g,'一次').replace(/\s+/g,' ').trim();
-let g='';
+// 分野ごとの一覧。ここにないツールは「そのほか」に自動で入る
+const FIELD=[['数と計算','junjo hissan drill bunsu yakusu gaisu heihoukon yuukou'],['割合・速さ・単位','percent hajiki tanniryo hi tani-henkan jikan-keisan'],['式と方程式','tenkai houteishiki futoushiki'],['図形','menseki tenkaizu kakudo souji enshukaku sanheihou sankakuhi vector'],['関数とグラフ','hirei ichijikansu nijikansu sankakukansu shisuu kansu-graph'],['微分・積分・数列','bibun sekibun suuretsu'],['確率・データ','junretsu kakuritsu toukei heikin graph-sansu']].map(x=>[x[0],x[1].split(' ')]);
+let g='',view='f',fl='';
+function field(){const T=window.btTools,has=(t,k)=>(t[3]||'').split(' ').includes(k),all=T.list.filter(t=>has(t,'sansu')||has(t,'math')),L=all.filter(t=>!fl||has(t,fl)),used=new Set(),G=FIELD.map(([n,f])=>[n,f.map(x=>L.find(t=>t[0]===x+'.html')).filter(Boolean)]);G.forEach(x=>x[1].forEach(t=>used.add(t)));G.push(['そのほか',L.filter(t=>!used.has(t))]);const S=G.filter(x=>x[1].length);
+  $('out').innerHTML='<div class="fl" role="group" aria-label="しぼりこみ">'+[['','すべて',all.length],['sansu','算数（小）',all.filter(t=>has(t,'sansu')).length],['math','数学（中高）',all.filter(t=>has(t,'math')).length]].map(x=>`<button type="button" data-fl="${x[0]}" class="${fl===x[0]?'on':''}" aria-pressed="${fl===x[0]}">${x[1]} <small>${x[2]}</small></button>`).join('')+'</div><div class="jp">'+S.map((x,i)=>`<button type="button" data-j="${i}">${x[0]}</button>`).join('')+'</div>'+S.map((x,i)=>`<h2 class="sub" id="fd${i}">${x[0]}</h2><div class="ul">${x[1].map(t=>`<a class="un" href="${t[0]}">${T.icon(t[0])}<div><b>${t[1]}</b><span class="one">${esc(t[2])}</span></div></a>`).join('')}</div>`).join('')}
 function draw(){const T=window.btTools,find=f=>T.list.find(t=>t[0]===f+'.html'),q=nm($('q').value),ws=q.split(' ').filter(Boolean);
   // 単元の名前と学年でさがし、見つからないときだけツールの説明の言葉でもさがす
   const hit=f=>UNITS.filter(u=>{const h=nm([u[0],FULL(u[0]),u[1],f?f(u):''].join(' '));return ws.every(w=>h.includes(w))});
   let rows=q?hit():UNITS.filter(u=>u[0]===g);
   if(q&&!rows.length)rows=hit(u=>{const t=find(u[2]);return t?t[1]+' '+t[4].replace(/(^| )([小中][1-6]|数[1-3A-CI]+)(?= |$)/g,' '):''});
+  document.querySelectorAll('.tabs2 button').forEach(b=>{const on=!q&&b.dataset.v===view;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});$('byg').hidden=view!=='g'||!!q;if(!q&&view==='f'){field();return}
   document.querySelectorAll('.gr button').forEach(b=>{const on=!q&&b.dataset.g===g;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
   if(!q&&!g){$('out').innerHTML='<p class="none">学年のボタンを押すと、ここに一覧が出ます。</p>';return}
   const tag=u=>q?`<span class="tg">${u[0]}</span>`:'',ok=rows.filter(u=>find(u[2])),no=rows.filter(u=>!find(u[2]));
@@ -202,11 +216,12 @@ function draw(){const T=window.btTools,find=f=>T.list.find(t=>t[0]===f+'.html'),
   if(no.length)h+=`<h2 class="sub">これから作ります <button type="button" class="i" data-tip="まだツールがない単元です。できると、上の一覧に入って開けるようになります。" aria-label="説明">i</button></h2><ul class="yet">${no.map(u=>`<li>${tag(u)}${u[1]}</li>`).join('')}</ul>`;
   $('out').innerHTML=h}
 for(const k in GR)$('g-'+k).innerHTML=GR[k].map(x=>`<button type="button" data-g="${x}">${x}</button>`).join('');
-document.querySelector('.opts').addEventListener('click',e=>{const b=e.target.closest('button[data-g]');if(!b)return;g=b.dataset.g;$('q').value='';try{localStorage.setItem(KEY,g)}catch(e){}draw()});
+document.querySelector('.tabs2').addEventListener('click',e=>{const b=e.target.closest('button');if(b){view=b.dataset.v;$('q').value='';draw()}});
+$('out').addEventListener('click',e=>{const b=e.target.closest('button[data-fl],button[data-j]');if(!b)return;if(b.dataset.j!==undefined)$('fd'+b.dataset.j).scrollIntoView({behavior:'smooth'});else{fl=b.dataset.fl;draw()}});
+$('byg').addEventListener('click',e=>{const b=e.target.closest('button[data-g]');if(!b)return;g=b.dataset.g;$('q').value='';try{localStorage.setItem(KEY,g)}catch(e){}draw()});
 $('q').addEventListener('input',draw);
 document.addEventListener('DOMContentLoaded',()=>{let s='';try{s=localStorage.getItem(KEY)||''}catch(e){}
-  const h=decodeURIComponent(location.hash.slice(1)),sm=h==='sansu'?GR.s:h==='math'?[...GR.m,...GR.h]:null;
-  g=ALL.includes(h)?h:sm?(sm.includes(s)?s:h==='sansu'?'小5':'中1'):ALL.includes(s)?s:'';draw()});
+  const h=decodeURIComponent(location.hash.slice(1));g=ALL.includes(h)?h:ALL.includes(s)?s:'';if(ALL.includes(h))view='g';else if(h==='sansu'||h==='math')fl=h;draw()});
 </script>
 <script src="../common.js"></script>
 </body>
