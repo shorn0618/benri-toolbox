@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1RM計算｜ベンチプレスなどの最大重量（MAX）を重さと回数から・換算表つき | べんりツール箱</title>
+<meta name="description" content="筋トレで持ち上げた重さと回数から、1RM（1回だけ上げられる最大重量・MAX）のめやすを計算する無料ツール。ベンチプレス・スクワット・デッドリフトのMAX換算、10回・8回・5回で使う重さ、%ごとの重さと回数の表、バーの片側につけるプレートもわかります。入力はブラウザ内だけで処理します。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 3px}
+.opts>div{min-width:0}
+.tm{display:flex;align-items:center;gap:5px}
+.opts .tm input[type=number]{width:100%;min-width:0}
+.tm span{white-space:nowrap;font-size:.9rem}
+.tm select{width:auto}
+.quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.quick button{padding:5px 10px;font-size:.82rem;background:#fff;color:#be185d;border:1px solid #fbcfe8;border-radius:999px;font-weight:700}
+.hint{font-size:.8rem;color:var(--sub);margin:3px 0 0;line-height:1.5}
+.res{background:var(--card);border:2px solid #fbcfe8;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.85rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.75rem;font-weight:800;color:#be185d;line-height:1.35}
+.res .big small{font-size:.9rem;font-weight:600;color:var(--sub)}
+.res .sub{margin:6px 0 0;font-size:.92rem;line-height:1.7}
+.stats{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+.stat .n{font-size:1.15rem}
+#msg{font-weight:700;line-height:1.6;margin:4px 0 10px;color:#b45309}
+#msg:empty{display:none}
+h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5em}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.tw table{width:100%;border-collapse:collapse;font-size:.86rem}
+.tw th,.tw td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:right;white-space:nowrap}
+.tw th{background:#f8fafc;color:var(--sub);font-weight:700;font-size:.76rem;white-space:normal}
+.tw th:first-child,.tw td:first-child{text-align:left}
+.tw tr:last-child td{border-bottom:0}
+.tw tr.click{cursor:pointer}
+.tw tr.me td{background:#fdf2f8;font-weight:700}
+.tips2{margin:10px 0 0;padding-left:1.2em;font-size:.9rem;line-height:1.7}
+.tips2:empty{display:none}
+.vu{max-width:18em}
+.res .big{word-break:keep-all}
+.pl{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:8px 0 0}
+.pl i{font-style:normal;font-weight:700;font-size:.8rem;border-radius:6px;padding:6px 7px;color:#fff;background:#64748b}
+.pl u{display:block;height:8px;width:26px;background:#94a3b8;border-radius:3px}
+#tb td:nth-child(4){text-align:left;white-space:normal;color:var(--sub);font-size:.78rem}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>筋トレの最大重量（1RM）計算</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">持ち上げた重さと回数から、1回だけ上げられる最大重量（1RM・MAX）のめやすを出します。目標の回数で使う重さや、バーにつけるプレートもわかります。入力内容は送信されません。</p>
+
+<p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
+
+<div class="opts">
+  <div><div class="lbl"><label for="w">持ち上げた重さ</label> <button type="button" class="i" data-tip="1セットで使った重さです。バーベルならバーの重さ（ふつうの長いバーは20kg）もふくめた合計を入れます。ダンベルは片方の重さでかまいません（結果も片方の重さになります）。" aria-label="説明">i</button></div>
+    <div class="tm vu"><input id="w" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 60"><select id="u" aria-label="重さの単位"><option value="kg" selected>kg</option><option value="lb">lb（ポンド）</option></select></div></div>
+  <div><div class="lbl"><label for="r">上げた回数</label> <button type="button" class="i" data-tip="その重さを、休まずに続けて正しいフォームで上げられた回数です。2〜10回のセットで計算すると、本当の1RMに近い数字になりやすいです。" aria-label="説明">i</button></div>
+    <div class="tm vu"><input id="r" type="number" inputmode="numeric" min="0" step="1" placeholder="例: 8"><span>回</span></div>
+    <div class="quick" data-for="r"><button type="button" data-v="3">3回</button><button type="button" data-v="5">5回</button><button type="button" data-v="8">8回</button><button type="button" data-v="10">10回</button></div></div>
+  <div><div class="lbl"><label for="rir">あと何回できそうだった？</label> <button type="button" class="i" data-tip="限界まで上げたなら0のままでOKです。「あと2回はできた」なら2を入れると、限界までやった回数（上げた回数＋2回）として計算します。むりに限界までやらなくても、めやすが出せます。" aria-label="説明">i</button></div>
+    <div class="tm vu"><input id="rir" type="number" inputmode="numeric" min="0" step="1" placeholder="限界までなら空欄"><span>回</span></div></div>
+  <div><div class="lbl"><label for="bw">体重（なくてもOK）</label> <button type="button" class="i" data-tip="入れると、1RMが体重の何倍かが出ます。成長をくらべるときに便利です。単位は上の重さと同じです。" aria-label="説明">i</button></div>
+    <div class="tm vu"><input id="bw" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 60"><span class="un">kg</span></div></div>
+  <div><div class="lbl"><label for="fm">計算の式</label> <button type="button" class="i" data-tip="1RMの式はいくつかあり、少しずつ答えがちがいます。迷ったら「3つの式の平均」のままでOKです。" aria-label="説明">i</button></div>
+    <select id="fm" style="max-width:20em"><option value="avg" selected>3つの式の平均（おすすめ）</option><option value="ep">Epley（エプリー）の式</option><option value="br">Brzycki（ブリジッキ）の式</option><option value="oc">O'Conner（オコナー）の式</option></select></div>
+  <div><div class="lbl"><label for="st">重さのきざみ</label> <button type="button" class="i" data-tip="表の重さを、ジムで作れる重さにまるめます。バーベルは2.5きざみ、ダンベルは1や2きざみのことが多いです。1RMそのものは0.1きざみで出します。" aria-label="説明">i</button></div>
+    <select id="st" style="max-width:20em"><option value="2.5" selected>2.5きざみ（バーベル）</option><option value="5">5きざみ</option><option value="2">2きざみ（ダンベル）</option><option value="1">1きざみ</option><option value="0.1">まるめない（0.1）</option></select></div>
+</div>
+
+<div class="res" id="res"><div class="lb">1RM（最大重量）のめやす <button type="button" class="i" data-tip="1RM（ワン・アールエム）は、正しいフォームで1回だけ上げられるいちばん重い重さです。「MAX」とも言います。計算で出しためやすで、本当の1RMとは10%以上ちがうこともあります。" aria-label="説明">i</button></div>
+  <div class="big" id="r-big">—</div><div class="sub" id="r-sub"></div>
+</div>
+<p id="msg" aria-live="polite"></p>
+
+<div class="stats">
+  <div class="stat"><div class="n" id="s-ep">—</div><div class="l">Epleyの式 <button type="button" class="i" data-tip="重さ×（1＋回数÷30）で出します。よく使われる式です。" aria-label="説明">i</button></div></div>
+  <div class="stat"><div class="n" id="s-br">—</div><div class="l">Brzyckiの式 <button type="button" class="i" data-tip="重さ÷（1.0278−0.0278×回数）で出します。10回でEpleyの式とほぼ同じになり、10回より少ないと少しひかえめな数字になります。" aria-label="説明">i</button></div></div>
+  <div class="stat"><div class="n" id="s-oc">—</div><div class="l">O'Connerの式 <button type="button" class="i" data-tip="重さ×（1＋0.025×回数）で出します。3つの中ではひかえめな数字になりやすい式です。" aria-label="説明">i</button></div></div>
+  <div class="stat"><div class="n" id="s-bw">—</div><div class="l">体重の何倍 <button type="button" class="i" data-tip="1RM÷体重です。体重を入れると出ます。" aria-label="説明">i</button></div></div>
+</div>
+
+<h2 class="sub">目標の回数で使う重さ <button type="button" class="i" data-tip="「次は5回やりたい」のように、やりたい回数を選ぶと、ぎりぎりその回数できる重さのめやすを出します。何セットもやるときは、これより少し軽くします。" aria-label="説明">i</button></h2>
+<div class="opts" style="margin:0">
+  <div><div class="lbl"><label for="tr">やりたい回数</label> <button type="button" class="i" data-tip="1セットで続けて上げたい回数です。NSCA（全米ストレングス＆コンディショニング協会）の表の割合を使います。" aria-label="説明">i</button></div>
+    <select id="tr" style="max-width:12em"></select>
+    <div class="quick" data-for="tr"><button type="button" data-v="3">3回</button><button type="button" data-v="5">5回</button><button type="button" data-v="8">8回</button><button type="button" data-v="10">10回</button><button type="button" data-v="12">12回</button></div></div>
+  <div><div class="lbl"><label for="bar">バーの重さ</label> <button type="button" class="i" data-tip="バーベルのバーだけの重さです。選ぶと、片側につけるプレートの組み合わせを出します。ジムのバーは20kg、短めのバーは15kgや10kgのことが多いです。ダンベルやマシンのときは「使わない」にしてください。" aria-label="説明">i</button></div>
+    <select id="bar" style="max-width:20em"><option value="0">使わない（ダンベル・マシン）</option><option value="20" selected>20kg（45lb）</option><option value="15">15kg（35lb）</option><option value="10">10kg（25lb）</option></select></div>
+  <div id="t-out" class="sub" style="line-height:1.7">重さと回数を入れると、ここに使う重さが出ます。</div>
+</div>
+
+<h2 class="sub">%ごとの重さと回数の表 <button type="button" class="i" data-tip="1RMの何%の重さなら何回できるかのめやす（NSCAのトレーニング負荷表）です。トレーニングのメニューの「80%で8回」などを、自分の重さに直せます。行を押すと、その回数を目標にします。" aria-label="説明">i</button></h2>
+<div class="tw"><table><thead><tr><th>1RMの%</th><th>重さ</th><th>回数</th><th style="text-align:left">向いている目的</th></tr></thead><tbody id="tb"></tbody></table></div>
+
+<h2 class="sub">目的べつの重さ・回数・休けい <button type="button" class="i" data-tip="筋力アップ・筋肉を大きくする・筋持久力の3つの目的ごとに、よく使われる重さ・回数・セット数・休けいのめやす（NSCAジャパンの資料）です。" aria-label="説明">i</button></h2>
+<div class="tw"><table><thead><tr><th>目的</th><th>重さ</th><th>回数×セット</th><th>休けい</th></tr></thead><tbody id="tg"></tbody></table></div>
+<ul class="tips2"><li>1人のときに限界の重さに挑戦するのはさけ、セーフティバーを使うか、補助の人についてもらいましょう。痛みがあるときや持病がある人は、先に医師に相談してください。</li></ul>
+
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>使い方</h2>
+<p>このツールは、筋トレで<b>持ち上げた重さと回数</b>から、<mark class="t">1RM</mark>（ワン・アールエム。1回だけ上げられる最大重量で、「MAX」とも言います）のめやすを計算します。たとえばベンチプレスで<b>60kgを8回</b>上げられたら、1RMはおよそ<b>74kg</b>です。<mark class="k">本当に1回しか上がらない重さに挑戦しなくても、ふだんのセットから自分の最大重量がわかります</mark>。限界までやらなかった日は、「あと何回できそうだった？」に回数を入れてください。</p>
+<p>式は、<mark class="t">Epley</mark>（重さ×（1＋回数÷30））・<mark class="t">Brzycki</mark>（重さ÷（1.0278−0.0278×回数））・<mark class="t">O'Conner</mark>（重さ×（1＋0.025×回数））の3つで、ふつうはその平均を使います。研究では、<mark class="k">10回以下のセットで計算したほうが、本当の1RMに近くなる</mark>とされています。それでも種目や人によって<b>10%以上</b>ちがうことがあるので、出た重さをいきなり試さず、軽い重さから少しずつ上げてください。</p>
+<p>1RMがわかると、メニューの重さを決められます。<b>10回</b>できる重さは1RMの約<b>75%</b>、<b>5回</b>なら約<b>87%</b>です（NSCAの表）。目的べつでは、<mark class="t">筋力アップ</mark>は85%以上で6回以下、<mark class="t">筋肥大</mark>（筋肉を大きくする）は67〜85%で6〜12回、<mark class="t">筋持久力</mark>は67%以下で12回以上がめやすです。「目標の回数で使う重さ」では、バーの重さを選ぶと片側につける<mark class="t">プレート</mark>の組み合わせも出ます。</p>
+<p>参考: <a href="https://dxpprod.nsca.com/contentassets/61d813865e264c6e852cadfe247eae52/nsca_training_load_chart.pdf" target="_blank" rel="noopener">NSCA Training Load Chart</a>、<a href="https://docs.nsca-japan.or.jp/pdf/jounal13_6_48-52.pdf" target="_blank" rel="noopener">NSCAジャパンの資料</a>、<a href="https://www.unm.edu/~rrobergs/478PredictionAccuracy.pdf" target="_blank" rel="noopener">1RMの式の正確さを調べた研究</a>（2026年12月確認）。食事の量は「PFCバランスの計算」、有酸素運動の強さは「心拍数ゾーンの計算」も使ってみてください。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>持ち上げた重さと、続けて上げた回数を入れます。</li><li>1RM（最大重量）のめやすが出ます。</li><li>やりたい回数を選ぶと、使う重さとバーにつけるプレートがわかります。</li></ol>
+  <div class="tips">💡 2〜10回のセットの記録を使うと、正確になりやすいです。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+const $=id=>document.getElementById(id);
+const num=id=>{const v=parseFloat($(id).value);return isFinite(v)&&v>0?v:0};
+const f1=x=>(Math.round(x*10)/10).toLocaleString('ja-JP',{maximumFractionDigits:1});
+const f2=x=>(Math.round(x*100)/100).toLocaleString('ja-JP',{maximumFractionDigits:2});
+// NSCA Training Load Chart: [回数, 1RMの%]
+const L=[[1,100],[2,95],[3,93],[4,90],[5,87],[6,85],[7,83],[8,80],[9,77],[10,75],[12,70]];
+const pctOf=r=>L.find(x=>x[0]===r)[1];
+// 目的: [名前, 下の%, 上の%, 回数, セット, 休けい]（NSCAジャパン）
+const G=[['筋力アップ',85,100,'6回以下','2〜6','2〜5分'],['筋肥大<br><small>（大きくする）</small>',67,85,'6〜12回','3〜6','30〜90秒'],['筋持久力',0,67,'12回以上','2〜3','30秒以下']];
+$('tr').innerHTML=L.map(x=>`<option value="${x[0]}"${x[0]===10?' selected':''}>${x[0]}回</option>`).join('');
+const F={ep:(w,r)=>w*(1+r/30),br:(w,r)=>w/(1.0278-0.0278*r),oc:(w,r)=>w*(1+0.025*r)};
+const PL={kg:[25,20,15,10,5,2.5,1.25],lb:[45,35,25,10,5,2.5]},BAR={20:45,15:35,10:25,0:0};
+const COL={25:'#dc2626',20:'#2563eb',15:'#ca8a04',10:'#15803d',45:'#2563eb',35:'#ca8a04'};
+const rd=x=>{const s=+$('st').value;return Math.round(Math.round(x/s+1e-9)*s*100)/100};
+let cur=0;
+function blank(t){cur=0;$('r-big').textContent='—';$('r-sub').textContent=t||'';['s-ep','s-br','s-oc','s-bw'].forEach(k=>$(k).textContent='—');out()}
+function calc(){const u=$('u').value;document.querySelectorAll('.un').forEach(e=>e.textContent=u);$('msg').textContent='';
+  if($('w').value===''&&$('r').value==='')return blank('重さと回数を入れると、ここに1RMのめやすが出ます。');
+  const w=num('w'),r0=Math.floor(num('r')),rir=Math.floor(num('rir')),r=r0+rir;
+  if(!w){$('msg').textContent='重さが0です。持ち上げた重さを入れてください。';return blank()}
+  if(!r0){$('msg').textContent='回数が0です。上げた回数を入れてください。';return blank()}
+  if(r>20){$('msg').textContent='20回をこえると、1RMのめやすは大きくずれます。もう少し重くして、10回以下でできるセットの記録を入れてください。';return blank()}
+  const v={};for(const k in F)v[k]=r===1?w:F[k](w,r);
+  v.avg=(v.ep+v.br+v.oc)/3;cur=v[$('fm').value];
+  $('r-big').innerHTML=`約${f1(cur)}${u}`+(u==='lb'?` <small>（約${f1(cur*0.45359237)}kg）</small>`:'');
+  $('r-sub').innerHTML=r===1?'1回が限界だったので、その重さがそのまま1RMです。':`${f2(w)}${u}を${rir?`${r0}回（あと${rir}回できそう ＝ 限界${r}回）`:`${r}回`}から計算。式によって <b>${f1(Math.min(v.ep,v.br,v.oc))}〜${f1(Math.max(v.ep,v.br,v.oc))}${u}</b> の幅があります。`;
+  $('s-ep').textContent=f1(v.ep)+u;$('s-br').textContent=f1(v.br)+u;$('s-oc').textContent=f1(v.oc)+u;
+  const bw=num('bw');$('s-bw').textContent=bw?f2(cur/bw)+'倍':'—';
+  if(r>10)$('msg').textContent='限界の回数が10回をこえているので、ずれが大きくなりやすいです。10回以下のセットで計算すると、より正確です。';
+  out()}
+function plates(t,u){const bar=u==='lb'?BAR[$('bar').value]:+$('bar').value;if(!bar)return'';
+  if(t<bar)return`<br>バー（${bar}${u}）より軽いので、ダンベルか軽いバーを使ってください。`;
+  let side=(t-bar)/2,ps=[];
+  for(const p of PL[u])while(side>=p-1e-9){ps.push(p);side-=p}
+  if(!ps.length&&side<0.01)return`<br>バー（${bar}${u}）だけの重さです。`;
+  const real=bar+ps.reduce((a,b)=>a+b,0)*2;
+  return`<br>片側につけるプレート（バー${bar}${u}のとき）<div class="pl"><u></u>${ps.map(p=>`<i style="background:${COL[p]||'#64748b'}">${p}</i>`).join('')||'なし'}</div>`+(side>0.01?`<span style="font-size:.82rem;color:var(--sub)">このプレートで作れるのは${f2(real)}${u}までです（あと${f2(t-real)}${u}）。</span>`:'')}
+function out(){const u=$('u').value,tr=+$('tr').value;
+  if(!cur){$('t-out').textContent='重さと回数を入れると、ここに使う重さが出ます。'}
+  else{const t=tr===1?Math.round(cur*10)/10:rd(cur*pctOf(tr)/100);$("t-out").innerHTML=`${tr}回ぎりぎりできる重さは <b style="font-size:1.25rem;color:#be185d">約${f2(t)}${u}</b>（1RMの${pctOf(tr)}%）`+plates(t,u)}
+  $('tb').innerHTML=L.map(x=>{const p=x[1],g=p>85?'筋力':p===85?'筋力・筋肥大':p>=67?'筋肥大':'筋持久力';
+    return`<tr class="click${tr===x[0]?' me':''}" data-r="${x[0]}"><td>${p}%</td><td>${cur?(p===100?f1(cur):f2(rd(cur*p/100)))+u:'—'}</td><td>${x[0]}回</td><td>${g}</td></tr>`}).join('');
+  $('tg').innerHTML=G.map(g=>`<tr><td>${g[0]}</td><td>${cur?(g[1]===0?f2(rd(cur*g[2]/100))+u+'以下':g[2]===100?f2(rd(cur*g[1]/100))+u+'以上':f2(rd(cur*g[1]/100))+'〜'+f2(rd(cur*g[2]/100))+u):(g[1]===0?'67%以下':g[2]===100?'85%以上':'67〜85%')}</td><td>${g[3]}<br>×${g[4]}</td><td>${g[5]}</td></tr>`).join('')}
+const M=document.querySelector('main');
+M.addEventListener('input',e=>{if(e.target.closest('.opts'))calc()});
+M.addEventListener('change',e=>{if(e.target.tagName==='SELECT'&&e.target.closest('.opts'))calc()});
+const put=(id,v)=>{const el=$(id);el.value=v;el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}))};
+document.querySelectorAll('.quick').forEach(q=>q.addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(b)put(q.dataset.for,b.dataset.v)}));
+$('tb').addEventListener('click',e=>{const t=e.target.closest('tr[data-r]');if(!t)return;put('tr',t.dataset.r);$('t-out').scrollIntoView({behavior:'smooth',block:'center'})});
+window.btShare=()=>{if(!cur)return'';const u=$('u').value;return`1RM（最大重量）のめやす：${$('r-big').textContent}\n${$('r-sub').textContent}\n10回なら約${f2(rd(cur*.75))}${u}・8回なら約${f2(rd(cur*.8))}${u}・5回なら約${f2(rd(cur*.87))}${u}`};
+calc();
+window.addEventListener('load',calc);
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
