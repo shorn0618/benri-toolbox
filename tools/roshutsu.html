@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>写真の露出計算｜絞り・シャッター速度・ISOの組みかえ、NDフィルター、星・画角・ボケ | べんりツール箱</title>
+<meta name="description" content="カメラの明るさを変えずに、絞り（F値）・シャッター速度・ISO感度を組みかえる無料ツール。NDフィルターをつけたときの秒数、星がぶれない秒数（500ルール・NPFルール）、星の軌跡、写る範囲（画角）、ピントが合う範囲（被写界深度）の計算も可能。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.note{font-size:.85rem;color:var(--sub)}
+.opts>div{min-width:0}
+.opts h3{font-size:.95rem;margin:4px 0 0;display:flex;align-items:center;gap:6px}
+.md{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0 12px}
+.md.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.md label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-align:center;min-height:46px;padding:6px 4px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:700;font-size:.9rem;line-height:1.35;cursor:pointer}
+.md small{font-weight:500;font-size:.72rem;color:var(--sub)}
+.md input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0}
+.md label:has(input:checked){background:var(--accent);color:#fff;border-color:var(--accent)}
+.md label:has(input:checked) small{color:#dbeafe}
+.md label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts .md{margin:0}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g2>div{min-width:0}
+.tm{display:flex;align-items:center;gap:6px}
+.opts .tm input{width:100%;min-width:0;font-size:16px}
+.opts select{width:100%;font-size:16px}
+.tm span{flex:none;font-size:.9rem;white-space:nowrap}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.quick button{padding:6px 11px;font-size:.84rem;min-height:36px;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.7rem;font-weight:800;color:#1d4ed8;line-height:1.35;overflow-wrap:anywhere}
+.res .big small{font-size:.95rem;font-weight:600;color:var(--sub)}
+.res .sub{margin:6px 0 0;font-size:.92rem;line-height:1.8}
+.res svg{display:block;width:100%;height:auto;margin:10px 0 2px}
+.res ol,.res ul{margin:8px 0 0;padding-left:1.4em;line-height:1.8;font-size:.95rem}
+.warn{color:#b45309;font-weight:700;line-height:1.6;margin:6px 0 0;font-size:.92rem}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+.tw table{width:100%;border-collapse:collapse;font-size:.9rem}
+.tw th,.tw td{border-bottom:1px solid var(--line);padding:8px;text-align:right;white-space:nowrap}
+.tw th:first-child,.tw td:first-child{text-align:left}
+.tw th{background:#f8fafc;color:var(--sub);font-size:.8rem}
+.tw tr:last-child td{border-bottom:0}
+.tw tr.on td{background:#eff6ff;font-weight:700}
+
+.g2{align-items:end}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:end}.g3>div{min-width:0}
+.g3 .lbl{font-size:.8rem;gap:4px}.opts .g3 select{padding:8px 4px}
+.set{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0 0}
+.set div{border-radius:10px;padding:8px 2px;text-align:center;font-size:.8rem;font-weight:700;line-height:1.4;background:#f1f5f9;color:var(--sub)}
+.set b{display:block;font-size:1.2rem;color:var(--text);white-space:nowrap}
+.set .hit{background:#dbeafe;color:#1d4ed8}.set .hit b{color:#1d4ed8;font-size:1.3rem}
+.res svg{max-width:460px;margin:10px auto 2px}
+@media(max-width:350px){.md label{font-size:.8rem}.md small{font-size:.66rem}.set b,.set .hit b{font-size:1.05rem}}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>写真の露出と写る範囲の計算</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">写真の明るさはそのままで、絞り・シャッター速度・ISO感度を組みかえます。NDフィルターをつけたときの秒数、星が点に写る秒数、写る範囲とピントが合う範囲の計算も可能。</p>
+<p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
+<div class="md n3"><label><input type="radio" name="mode" id="m1" value="1" checked><span>露出</span><small>組みかえ・ND</small></label><label><input type="radio" name="mode" id="m2" value="2"><span>星の写真</span><small>点・軌跡</small></label><label><input type="radio" name="mode" id="m3" value="3"><span>写る範囲</span><small>画角・ボケ</small></label></div>
+
+<div class="opts pn p1">
+  <h3>① いまの設定 <button type="button" class="i" data-tip="ちょうどいい明るさで撮れている設定を選びます。カメラのオートでためし撮りして、その数字を写すのがかんたんです。" aria-label="説明">i</button></h3>
+  <div class="g3">
+    <div id="d-f1"><div class="lbl"><label for="f1">絞り</label> <button type="button" class="i" data-tip="レンズの穴の大きさ（F値）です。小さい数字ほど明るく、背景がよくボケます。" aria-label="説明">i</button></div><select id="f1"></select></div>
+    <div id="d-s1"><div class="lbl"><label for="s1">速度</label> <button type="button" class="i" data-tip="シャッターが開いている時間です。1/125は「125分の1秒」。長いほど明るくなり、動くものはぶれます。" aria-label="説明">i</button></div><select id="s1"></select></div>
+    <div id="d-i1"><div class="lbl"><label for="i1">ISO</label> <button type="button" class="i" data-tip="光を感じる強さです。上げると暗い所でも撮れますが、ザラザラ（ノイズ）がふえます。" aria-label="説明">i</button></div><select id="i1"></select></div>
+  </div>
+</div>
+<div class="opts pn p1">
+  <h3>② 変えたい設定 <button type="button" class="i" data-tip="2つを決めると、残りの1つを、同じ明るさになるように計算します。" aria-label="説明">i</button></h3>
+  <div><div class="lbl">計算で出すもの <button type="button" class="i" data-tip="ここで選んだものを、自動で計算します。残りの2つは下で選んでください（選ばなければ、いまの設定のまま）。" aria-label="説明">i</button></div><div class="md n3"><label><input type="radio" name="out" id="os" value="s" checked><span>速度</span></label><label><input type="radio" name="out" id="of" value="f"><span>絞り</span></label><label><input type="radio" name="out" id="oi" value="i"><span>ISO</span></label></div></div>
+  <div class="g2">
+    <div id="d-f2"><div class="lbl"><label for="f2">新しい絞り</label> <button type="button" class="i" data-tip="変えないときは「そのまま」にします。" aria-label="説明">i</button></div><select id="f2"></select></div>
+    <div id="d-s2"><div class="lbl"><label for="s2">新しい速度</label> <button type="button" class="i" data-tip="変えないときは「そのまま」にします。" aria-label="説明">i</button></div><select id="s2"></select></div>
+    <div id="d-i2"><div class="lbl"><label for="i2">新しいISO</label> <button type="button" class="i" data-tip="変えないときは「そのまま」にします。" aria-label="説明">i</button></div><select id="i2"></select></div>
+  </div>
+  <div id="d-nd"><div class="lbl"><label for="nd">NDフィルター</label> <button type="button" class="i" data-tip="レンズの前につける、光をへらすサングラスのようなフィルターです。滝や海をなめらかに撮るときに使います。数字は、光を何分の1にするかです。" aria-label="説明">i</button></div><select id="nd"></select></div>
+  <div class="g2"><div id="d-ev"><div class="lbl"><label for="ev">明るさの調整</label> <button type="button" class="i" data-tip="いまより明るくしたいときの段数です。1段で2倍の明るさになります。暗くするときは右の「暗く」を選びます。空欄は同じ明るさです。" aria-label="説明">i</button></div><div class="tm"><input id="ev" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 1"><span>段</span></div></div>
+  <div><div class="md "><label><input type="radio" name="sg" id="sp" value="1" checked><span>明るく</span></label><label><input type="radio" name="sg" id="sm" value="-1"><span>暗く</span></label></div></div></div>
+</div>
+
+<div class="opts pn p2 p3" hidden>
+  <h3>カメラとレンズ</h3>
+  <div><div class="lbl"><label for="sn">カメラのセンサー</label> <button type="button" class="i" data-tip="光を受ける部分の大きさです。機種の説明に「フルサイズ」「APS-C」などと書いてあります。スマホは「フルサイズ」を選び、35mm換算の数字（広角24mmなど）を入れると、写る範囲と星の秒数のめやすが出ます。" aria-label="説明">i</button></div>
+    <select id="sn"><option value="36,24">フルサイズ（35mm判）</option><option value="23.5,15.6">APS-C（ソニー・ニコン・富士など）</option><option value="22.3,14.9">APS-C（キヤノン）</option><option value="17.3,13">マイクロフォーサーズ</option><option value="13.2,8.8">1型</option></select></div>
+  <div class="g2">
+    <div id="d-fl"><div class="lbl"><label for="fl">焦点距離</label> <button type="button" class="i" data-tip="レンズに書いてある「50mm」などの数字です。ズームなら、いま使っている位置の数字を入れます。" aria-label="説明">i</button></div><div class="tm"><input id="fl" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 24"><span>mm</span></div></div>
+    <div id="d-f3"><div class="lbl"><label for="f3">絞り</label> <button type="button" class="i" data-tip="レンズのF値です。" aria-label="説明">i</button></div><select id="f3"></select></div>
+  </div>
+  <div class="quick" id="lq"><button type="button" data-v="16">16</button><button type="button" data-v="24">24</button><button type="button" data-v="35">35</button><button type="button" data-v="50">50</button><button type="button" data-v="85">85</button><button type="button" data-v="200">200</button></div>
+</div>
+<div class="opts pn p2" hidden>
+  <div id="d-mp"><div class="lbl"><label for="mp">画素数</label> <button type="button" class="i" data-tip="カメラの画素数です。画素が多いほど、小さなぶれも見えやすくなります。入れると、きびしめの秒数（NPFルール）も出します。" aria-label="説明">i</button></div><div class="tm"><input id="mp" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 2400"><span>万画素</span></div></div>
+  <h3>星の軌跡（ぐるぐる）を撮るなら <button type="button" class="i" data-tip="短い写真を続けてたくさん撮り、あとで重ねると、星が線になった写真ができます。" aria-label="説明">i</button></h3>
+  <div class="g2">
+    <div id="d-tr"><div class="lbl"><label for="tr">撮り続ける時間</label> <button type="button" class="i" data-tip="星は1時間に約15度動きます。1時間くらい撮ると、線がはっきりします。" aria-label="説明">i</button></div><div class="tm"><input id="tr" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 60"><span>分</span></div></div>
+    <div id="d-ts"><div class="lbl"><label for="ts">1枚の秒数</label> <button type="button" class="i" data-tip="1枚あたりのシャッターの長さです。" aria-label="説明">i</button></div><div class="tm"><input id="ts" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 20"><span>秒</span></div></div>
+  </div>
+</div>
+<div class="opts pn p3" hidden>
+  <div id="d-ds"><div class="lbl"><label for="ds">撮る物までの距離</label> <button type="button" class="i" data-tip="カメラから、ピントを合わせる人や物までの距離です。" aria-label="説明">i</button></div><div class="tm"><input id="ds" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 3"><span>m</span></div></div>
+  <div class="quick" id="dq"><button type="button" data-v="0.5">0.5m 料理</button><button type="button" data-v="1.5">1.5m 上半身</button><button type="button" data-v="3">3m 全身</button><button type="button" data-v="10">10m</button><button type="button" data-v="50">50m</button></div>
+  <div><div class="lbl">カメラの向き <button type="button" class="i" data-tip="縦に構えると、写るはばと高さが入れかわります。" aria-label="説明">i</button></div><div class="md "><label><input type="radio" name="or" id="r1" value="h" checked><span>横向き</span></label><label><input type="radio" name="or" id="r2" value="v"><span>縦向き</span></label></div></div>
+</div>
+<div class="res" id="res" aria-live="polite"></div>
+
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>使い方</h2>
+<p>夕暮れの海で三脚を立てて、フィルターをつけたら真っ暗。さて、何秒開ければいいんだろう。空の色が変わっていくなかで、頭の中の計算はあせります。ためし撮りでちょうどよかった設定を入れ、変えたい所だけ選ぶと、同じ<mark class="t">露出</mark>（写真の明るさ）になる残りの設定が出ます。</p>
+<h2>「1段」で明るさは2倍</h2>
+<p>写真の明るさは「段」で数えます。シャッター速度は<b>1/125</b>から<b>1/60</b>へ、<mark class="t">ISO感度</mark>は<b>100</b>から<b>200</b>へで1段。<mark class="t">絞り</mark>だけは少し変わっていて、<b>F2.8</b>から<b>F4</b>、<b>F5.6</b>から<b>F8</b>で1段暗くなります。<mark class="k">1つを1段暗くしたら、ほかを1段明るくすれば同じ明るさ</mark>。シーソーのように考えると覚えやすくなります。</p>
+<h2>NDフィルターで長時間露光</h2>
+<p><mark class="t">NDフィルター</mark>は光をへらすフィルターで、ND8なら8分の1（3段）、ND1000なら約1000分の1（10段）になります。30秒より長くなるときは、カメラを<b>バルブ</b>（B）にして、リモコンとストップウォッチで計ってください。濃いフィルターは表示の数字と少しずれることがあるため、1枚撮ってから調整しましょう。</p>
+<h2>星が点に写る秒数</h2>
+<p>地球が回っているので、長く開けると星は線になります。昔からのめやすが<mark class="t">500ルール</mark>（500÷35mm換算の焦点距離）。画素の多い今のカメラではこれだと少し流れて見えるため、絞りと画素の大きさも入れた<mark class="t">NPFルール</mark>の秒数も出しています。<mark class="k">大きくプリントするなら短いほう</mark>を選んでください。</p>
+<h2>写る範囲とピントの範囲</h2>
+<p>「この部屋で全員入る？」は、距離とレンズで決まります。ピントが合って見える前後の幅は<mark class="t">被写界深度</mark>といい、F値を小さくする、近づく、望遠を使うのどれでもうすくなって、背景がボケます。どれも計算上のめやすで、レンズの作りによって少し変わります。入力した内容がこの端末の外に送られることはありません。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>ちょうどいい明るさで撮れた設定を選びます。</li><li>変えたい絞りやISO、NDフィルターを選びます。</li><li>同じ明るさになるシャッター速度が出ます。</li></ol>
+  <div class="tips">💡 上の「星の写真」「写る範囲」に切りかえると、星の秒数や、何m幅まで写るかがわかります。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+// ---- 目もり（1/3段きざみ）。番号の差がそのまま 1/3段の数になる ----
+const FN=[1,1.1,1.2,1.4,1.6,1.8,2,2.2,2.5,2.8,3.2,3.5,4,4.5,5,5.6,6.3,7.1,8,9,10,11,13,14,16,18,20,22,25,29,32];
+const SP=['30','25','20','15','13','10','8','6','5','4','3.2','2.5','2','1.6','1.3','1','0.8','0.6','0.5','0.4','0.3',...[4,5,6,8,10,13,15,20,25,30,40,50,60,80,100,125,160,200,250,320,400,500,640,800,1000,1250,1600,2000,2500,3200,4000,5000,6400,8000].map(x=>'1/'+x)];
+const IS=[50,64,80,100,125,160,200,250,320,400,500,640,800,1000,1250,1600,2000,2500,3200,4000,5000,6400,8000,10000,12800,16000,20000,25600,32000,40000,51200,64000,80000,102400];
+const ND=[2,4,8,16,32,64,100,200,400,500,1000,2000,4000,8000,32000];
+const sec=i=>{const s=SP[i];return s.includes('/')?1/s.slice(2):+s};
+const ndT=n=>Math.round(Math.log2(n)*3); // 何分の3段か
+const tFmt=t=>{if(t<.3)return '1/'+(1/t>=95?Math.round(1/t/10)*10:Math.round(1/t))+'秒';if(t<10)return f(t)+'秒';if(t<60)return Math.round(t)+'秒';const s=Math.round(t);if(s<3600)return (s/60|0)+'分'+(s%60?s%60+'秒':'');const m=Math.round(s/60);return (m/60|0)+'時間'+(m%60?m%60+'分':'')};
+// 露出の組みかえ: 番号で受けとる。out で求めるもの。plus=明るくする 1/3段の数
+function solve(o){ // {f1,s1,i1,f2,s2,i2,nd,plus,out}
+  const loss=ndT(o.nd||1);
+  // 明るさ＝ −s番号 ＋ i番号 − f番号 − ND
+  const E=-o.s1+o.i1-o.f1+o.plus;
+  if(o.out==='s'){const j=-(E-o.i2+o.f2+loss),t=sec(o.s1)*2**((o.s1-j)/3);return {j,t,ok:j>=0&&j<SP.length}}
+  if(o.out==='i'){const j=E+o.s2+o.f2+loss;return {j,iso:100*2**((j-3)/3),ok:j>=0&&j<IS.length}}
+  const j=-(E+o.s2-o.i2+loss);return {j,F:2**(j/6),ok:j>=0&&j<FN.length};
+}
+const ev100=(F,t,iso)=>Math.log2(F*F/t)-Math.log2(iso/100);
+const SC=[[15.5,'雪山や砂浜の晴れ'],[14.5,'晴れた昼の屋外'],[13.5,'うす曇り'],[11.5,'曇り・日かげ'],[9.5,'夕焼け・日の入りのころ'],[6.5,'明るい店内・体育館'],[4.5,'家の中・夜の明るい街'],[1.5,'街あかり・ライトアップ'],[-2,'暗い夜道・月明かりの近く'],[-99,'星空']];
+// 被写界深度（mm）。c=許容錯乱円
+function dof(fl,N,s,c){const H=fl*fl/(N*c)+fl,n=s*(H-fl)/(H+s-2*fl),far=s<H?s*(H-fl)/(H-s):Infinity;return {H,n,far}}
+// ---- 画面 ----
+const $=id=>document.getElementById(id),qa=s=>[...document.querySelectorAll(s)];
+const num=id=>{const v=parseFloat($(id).value);return isFinite(v)&&v>0?v:0};
+const rv=n=>document.querySelector('input[name='+n+']:checked').value;
+const f=(x,d=1)=>(Math.round((x+1e-9)*10**d)/10**d).toLocaleString('ja-JP',{maximumFractionDigits:d});
+const tip=(t,x)=>`${t} <button type="button" class="i" data-tip="${x}" aria-label="説明">i</button>`;
+const opt=(a,z)=>`<option value="">${z}</option>`+a.map((x,i)=>`<option value="${i}">${x}</option>`).join('');
+const Fl=FN.map(x=>'F'+x),Sl=SP.map(x=>x+'秒'),Il=IS.map(String);
+$('f1').innerHTML=opt(Fl,'選ぶ');$('s1').innerHTML=opt(SP.map(x=>x.includes('/')?x:x+'秒'),'選ぶ');$('i1').innerHTML=opt(Il,'選ぶ');
+$('f2').innerHTML=opt(Fl,'そのまま');$('s2').innerHTML=opt(Sl,'そのまま');$('i2').innerHTML=opt(Il,'そのまま');$('f3').innerHTML=opt(Fl,'選ぶ');
+$('nd').innerHTML='<option value="1">なし</option>'+ND.map(n=>`<option value="${n}">ND${n}（約${f(Math.log2(n))}段）</option>`).join('');
+let share='';
+const ask=t=>`<div class="sub" style="margin:0">${t}</div>`;
+const len=m=>m>=1000?f(m/1000,1)+'km':m>=1?f(m,m<10?2:1)+'m':f(m*100,1)+'cm';
+function m1(){
+  const g=id=>$(id).value===''?null:+$(id).value,out=rv('out');['f','s','i'].forEach(k=>$('d-'+k+'2').hidden=k===out);
+  const f1=g('f1'),s1=g('s1'),i1=g('i1');if([f1,s1,i1].includes(null))return ask('「いまの設定」の3つを選ぶと、組みかえた設定が出ます。');
+  const o={f1,s1,i1,f2:g('f2')??f1,s2:g('s2')??s1,i2:g('i2')??i1,nd:+$('nd').value,plus:Math.round(num('ev')*3)*rv('sg'),out},r=solve(o);
+  const F=out==='f'?(r.ok?Fl[r.j]:'F'+f(r.F)):Fl[o.f2],S=out==='s'?(r.ok?Sl[r.j]:tFmt(r.t)):Sl[o.s2],I=out==='i'?(r.ok?Il[r.j]:String(Math.round(r.iso))):Il[o.i2];
+  const cell=(k,n,v)=>`<div class="${out===k?'hit':''}">${n}<b>${v}</b></div>`;
+  let h=`<div class="lb">${tip('組みかえた設定','青いところが計算で出した数字です。カメラの目もり（1/3段きざみ）に合わせています。')}</div><div class="set">${cell('f','絞り',F)}${cell('s','速度',S)}${cell('i','ISO',I)}</div>`;
+  if(o.nd>1)h+=`<div class="note" style="margin-top:6px">ND${o.nd} は光を約${o.nd.toLocaleString()}分の1にします（約${f(Math.log2(o.nd))}段）。</div>`;
+  if(!r.ok){
+    if(out==='s')h+=r.j<0?`<div class="sub">30秒より長いので、カメラを <b>バルブ（B）</b> にして、<b>${tFmt(r.t)}</b> 開けます。</div>`:'<p class="warn">1/8000秒より速く、多くのカメラでは使えません。絞りをしぼる（数字を大きくする）か、ISOを下げるか、NDフィルターを使ってください。</p>';
+    if(out==='f')h+=`<p class="warn">${r.j<0?'F1より明るい絞りが必要です。シャッターを遅くするか、ISOを上げてください。':'F32より大きい絞りが必要です。シャッターを速くするか、ISOを下げてください。'}</p>`;
+    if(out==='i')h+=`<p class="warn">${r.j<0?'ISO50より低くなります。シャッターを速くするか、絞りをしぼってください。':'ISO102400をこえます。シャッターを遅くするか、絞りを開けてください。'}</p>`}
+  const t=out==='s'?r.t:sec(o.s2);
+  if(t>1/30&&t<=30)h+='<div class="sub">手持ちではぶれやすい速さです。三脚を使うか、台に置いて、セルフタイマーで撮りましょう。</div>';
+  const e=ev100(2**(f1/6),2**((15-s1)/3),IS[i1]);
+  h+=`<div class="sub">${tip('いまの場所の明るさ','EVは明るさを表す数字で、1ふえると2倍の明るさです（ISO100のとき）。場所の名前はめやすです。')}: EV ${f(e)}（${SC.find(x=>e>=x[0])[1]} くらい）</div>`;
+  // 同じ明るさの組み合わせ（1段きざみ）
+  const iso=out==='i'?Math.min(Math.max(r.j,0),IS.length-1):o.i2,rows=[];
+  for(let k=3;k<=27;k+=3){const z=solve({...o,out:'s',f2:k,i2:iso});if(z.j>=-12&&z.j<SP.length)rows.push([Fl[k],z.j>=0?Sl[z.j]:tFmt(z.t),k])}
+  const cf=out==='f'?r.j:o.f2;
+  if(rows.length)h+=`<div class="lb" style="margin-top:12px">${tip('同じ明るさになる組み合わせ','ISO'+Il[iso]+(o.nd>1?'・ND'+o.nd:'')+' のとき、どの行で撮っても写真の明るさは同じです。背景をぼかしたいなら上、全体にピントを合わせたいなら下を選びます。')}</div><div class="tw"><table><tr><th>絞り</th><th>シャッター速度</th></tr>${rows.map(x=>`<tr class="${x[2]===cf?'on':''}"><td>${x[0]}</td><td>${x[1]}</td></tr>`).join('')}</table></div>`;
+  share=`📷 ${Fl[f1]}・${Sl[s1]}・ISO${Il[i1]} → ${F}・${S}・ISO${I}${o.nd>1?'（ND'+o.nd+'）':''}`;
+  return h;
+}
+const sensor=()=>{const [w,h]=$('sn').value.split(',').map(Number);return {w,h,d:Math.hypot(w,h),crop:Math.hypot(36,24)/Math.hypot(w,h)}};
+function m2(){
+  const fl=num('fl'),X=sensor(),n=$('f3').value===''?0:FN[$('f3').value],mp=num('mp'),tr=num('tr'),ts=num('ts');
+  if(!fl)return ask('レンズの焦点距離を入れると、星が点に写る秒数が出ます。');
+  const eq=fl*X.crop,a=500/eq;let h=`<div class="lb">${tip('星が点に写る秒数（500ルール）','500÷35mm換算の焦点距離です。スマホの画面やSNSで見るくらいなら、この秒数がめやすになります。')}</div><div class="big">約 ${f(a,a<10?1:0)}<small>秒まで</small></div><div class="note">500 ÷ ${f(eq,0)}mm（35mm換算）</div>`;
+  share=`🌟 ${f(fl)}mm: 500ルール 約${f(a,a<10?1:0)}秒`;
+  if(n&&mp){const px=Math.sqrt(mp*1e4*X.w/X.h),p=X.w/px*1000,s=(35*n+30*p)/fl;h+=`<div class="sub">${tip('きびしめの秒数（NPFルール）','（35×F値＋30×画素の大きさ）÷焦点距離 で出す、画素の大きさまで考えた秒数です。大きく引きのばすときや、拡大して見るときに向いています。空の赤道の近くの星（いちばん速く動く星）で計算しています。')}: 約 <b>${f(s,s<10?1:0)}秒まで</b><br><span class="note">画素の大きさ 約${f(p,2)}μm</span></div>`;share+=`・NPFルール 約${f(s,s<10?1:0)}秒`}
+  else h+='<div class="note">絞りと画素数も入れると、きびしめの秒数も出ます。</div>';
+  h+='<div class="sub">はじめの設定のめやす: 絞りはいちばん開け、ISO1600〜6400。撮った写真を拡大して、星が点かどうか確かめます。</div>';
+  if(tr){const deg=tr/4;h+=`<div class="lb" style="margin-top:12px">星の軌跡</div><div class="sub">${tFmt(tr*60)}で、星は約 <b>${f(deg)}度</b> 動きます（円の ${f(deg/360*100,1)}%）。${ts?`<br>${f(ts)}秒ずつ撮ると、約 <b>${Math.ceil(tr*60/(ts+1)).toLocaleString()}枚</b> になります（間を1秒あけるとして）。`:''}</div>`}
+  return h;
+}
+function m3(){
+  const fl=num('fl'),X=sensor(),n=$('f3').value===''?0:FN[$('f3').value],ds=num('ds'),v=rv('or')==='v';if(!fl)return ask('レンズの焦点距離を入れてください。');
+  const w=v?X.h:X.w,h0=v?X.w:X.h,ang=x=>2*Math.atan(x/2/fl)*180/Math.PI;let h='';
+  const A=`<div class="sub">画角: はば ${f(ang(w))}度・高さ ${f(ang(h0))}度（35mm換算 ${f(fl*X.crop,0)}mm）</div>`;
+  if(!ds)return A+'<div class="note">撮る物までの距離を入れると、写るはばと高さが出ます。</div>';
+  if(ds*1000<=fl*2)return '<p class="warn" style="margin:0">距離が近すぎて計算できません。m（メートル）で入れてください。</p>';
+  const W=w*(ds*1000-fl)/fl/1000,H=h0*(ds*1000-fl)/fl/1000;
+  h=`<div class="lb">${tip(len(ds)+'先で写る範囲','ピントを合わせた距離で、画面いっぱいに写る はば×高さ です。')}</div><div class="big">${len(W)} <small>×</small> ${len(H)}<small>（はば×高さ）</small></div>`;
+  let D=null;if(n)D=dof(fl,n,ds*1000,X.d/1442);
+  h+=fig(ds,W,D,ang(w))+A;
+  h+=`<div class="sub">身長170cmの人は、${H>=1.7?`全身が入ります（高さの約${f(170/H,0)}%）`:`全身は入りません。全身を入れるなら、約${len(1.8*fl/h0+fl/1000)}まで離れます`}。</div>`;
+  if(D){const w1=(D.far-D.n)/1000;h+=`<div class="sub">${tip('ピントが合って見える範囲','被写界深度のことです。この範囲の外は、だんだんボケていきます。写真をはがきくらいの大きさで見るときのめやすで、大きく引きのばすともっとうすく感じます。')}: <b>${len(D.n/1000)} 〜 ${D.far===Infinity?'ずっと遠くまで':len(D.far/1000)}</b>${D.far===Infinity?'':`（はば ${len(w1)}）`}<br><span class="note">ピントを ${len(D.H/1000)} に合わせると、その半分の ${len(D.H/2000)} からずっと遠くまで合います（風景向き）。</span></div>`}
+  else h+='<div class="note">絞りも選ぶと、ピントが合う範囲が出ます。</div>';
+  share=`📷 ${f(fl)}mm で ${len(ds)}先: ${len(W)}×${len(H)} が写る${D?`\nピント ${len(D.n/1000)}〜${D.far===Infinity?'遠くまで':len(D.far/1000)}`:''}`;
+  return h;
+}
+function fig(ds,W,D,a){ // 上から見た図。左がカメラ
+  const x0=34,x1=218,y=70,half=Math.min(56,Math.tan(Math.min(a,120)*Math.PI/360)*(x1-x0)),X=m=>Math.min(300,x0+(x1-x0)*m/ds),e=300,hy=x=>half*(x-x0)/(x1-x0);
+  let b='';if(D){const p=Math.max(X(D.n/1000),x0+4),q=D.far===Infinity?e:X(D.far/1000),q2=Math.max(q,p+3);b=`<path d="M${p} ${y-hy(p)}L${q2} ${y-hy(q2)}V${y+hy(q2)}L${p} ${y+hy(p)}z" fill="#86efac" opacity=".75"/>`}
+  return `<svg viewBox="0 0 320 158" role="img" aria-label="上から見た、写る範囲の図"><clipPath id="cp"><rect x="0" y="4" width="320" height="132"/></clipPath><g clip-path="url(#cp)"><path d="M${x0} ${y}L${e} ${y-hy(e)}V${y+hy(e)}z" fill="#dbeafe"/>${b}<path d="M${x0} ${y}L${e} ${y-hy(e)}M${x0} ${y}L${e} ${y+hy(e)}" stroke="#2563eb" stroke-width="1.5"/></g><path d="M${x1} ${y-half}V${y+half}" stroke="#dc2626" stroke-width="2.500"/><rect x="8" y="${y-9}" width="19" height="18" rx="3" fill="#334155"/><rect x="26" y="${y-5}" width="8" height="10" fill="#64748b"/><text x="${x1+6}" y="${y+4}" font-size="12" font-weight="700" fill="#b91c1c">${len(W)}</text><path d="M${x0} 142H${x1}" stroke="#64748b"/><path d="M${x0} 138v8M${x1} 138v8" stroke="#64748b"/><text x="${(x0+x1)/2}" y="155" font-size="11.500" text-anchor="middle" fill="#334155" font-weight="700">${len(ds)}</text></svg><div class="note" style="text-align:center">上から見た図。赤い線がピントの位置${D?'、緑がピントの合う範囲':''}です</div>`;
+}
+function calc(){
+  const m=rv('mode');share='';qa('.pn').forEach(e=>e.hidden=!e.classList.contains('p'+m));$('res').innerHTML=m==='1'?m1():m==='2'?m2():m3();
+}
+const mainEl=document.querySelector('main');['input','change'].forEach(t=>mainEl.addEventListener(t,e=>{if(!e.target.closest('.memo'))calc()}));
+[['lq','fl'],['dq','ds']].forEach(([q,t])=>$(q).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$(t).value=b.dataset.v;$(t).dispatchEvent(new Event('input',{bubbles:true}))}));
+window.btShare=()=>share;
+calc();window.addEventListener('load',calc);
+
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
