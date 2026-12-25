@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>モル計算ツール｜化学式から分子量・式量、g⇔mol換算、化学反応式の係数、モル濃度、pH（途中の式つき） | べんりツール箱</title>
+<meta name="description" content="化学式から分子量・式量を計算し、g・mol・個数・気体の体積を換算する無料ツール。化学反応式の係数合わせと量的関係、質量パーセント濃度とモル濃度の換算、溶液の作り方、うすめ方、pHと中和滴定も途中の式つき。高校の化学基礎・化学の予習復習に。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.note{font-size:.85rem;color:var(--sub)}
+.opts>div{min-width:0}
+.opts h3{font-size:.95rem;margin:4px 0 0;display:flex;align-items:center;gap:6px}
+.md{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0 12px}
+.md.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.md label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-align:center;min-height:46px;padding:6px 4px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:700;font-size:.9rem;line-height:1.35;cursor:pointer}
+.md small{font-weight:500;font-size:.72rem;color:var(--sub)}
+.md input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0}
+.md label:has(input:checked){background:var(--accent);color:#fff;border-color:var(--accent)}
+.md label:has(input:checked) small{color:#dbeafe}
+.md label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts .md{margin:0}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g2>div{min-width:0}
+.tm{display:flex;align-items:center;gap:6px}
+.opts .tm input{width:100%;min-width:0;font-size:16px}
+.opts select{width:100%;font-size:16px}
+.tm span{flex:none;font-size:.9rem;white-space:nowrap}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.quick button{padding:6px 11px;font-size:.84rem;min-height:36px;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.7rem;font-weight:800;color:#1d4ed8;line-height:1.35;overflow-wrap:anywhere}
+.res .big small{font-size:.95rem;font-weight:600;color:var(--sub)}
+.res .sub{margin:6px 0 0;font-size:.92rem;line-height:1.8}
+.res svg{display:block;width:100%;height:auto;margin:10px 0 2px}
+.res ol,.res ul{margin:8px 0 0;padding-left:1.4em;line-height:1.8;font-size:.95rem}
+.warn{color:#b45309;font-weight:700;line-height:1.6;margin:6px 0 0;font-size:.92rem}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+.tw table{width:100%;border-collapse:collapse;font-size:.9rem}
+.tw th,.tw td{border-bottom:1px solid var(--line);padding:8px;text-align:right;white-space:nowrap}
+.tw th:first-child,.tw td:first-child{text-align:left}
+.tw th{background:#f8fafc;color:var(--sub);font-size:.8rem}
+.tw tr:last-child td{border-bottom:0}
+.tw tr.on td{background:#eff6ff;font-weight:700}
+.md.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g2{align-items:end}
+@media(max-width:350px){.md label{font-size:.8rem}.md small{font-size:.66rem}}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:8px 0 4px}.kv div{background:#f1f5f9;border-radius:10px;padding:7px 4px;text-align:center}.kv .on{background:#dbeafe}.kv span{display:block;font-size:.76rem;color:var(--sub);font-weight:700}.kv b{font-size:1.05rem;overflow-wrap:anywhere}
+sub,sup{font-size:.68em;line-height:0}.eqn{font-size:1.35rem!important;line-height:1.7!important}.cf{color:#dc2626;margin-right:1px}.st{overflow-wrap:anywhere}.rt td,.rt th{padding:8px 6px!important}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>化学のモル計算</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">化学式を入れると分子量や式量が出て、g・mol・粒の数・気体の体積を途中の式つきで直せます。化学反応式の係数合わせ、濃度の換算、pHと中和の計算も可能。</p>
+<p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
+<p class="note" style="margin:0 0 6px">高校の化学基礎・化学</p>
+<div class="md "><label><input type="radio" name="mode" id="m1" value="1" checked><span>モル計算</span><small>g・mol・個・L</small></label><label><input type="radio" name="mode" id="m2" value="2"><span>反応式</span><small>係数と量</small></label><label><input type="radio" name="mode" id="m3" value="3"><span>濃度</span><small>%・mol/L</small></label><label><input type="radio" name="mode" id="m4" value="4"><span>pH・中和</span><small>酸と塩基</small></label></div>
+<div class="opts" id="b1">
+  <h3>① 物質 <button type="button" class="i" data-tip="化学式を、大文字と小文字を区別して入れます。例: H2SO4、Ca(OH)2、CuSO4・5H2O。「水」「食塩」などの名前でも、よく使うものは読み取れます。" aria-label="説明">i</button></h3><div id="d-fo"><div class="lbl"><label for="fo">化学式</label> <button type="button" class="i" data-tip="数字は小さくしなくても大丈夫です。水和物の「・」は「.」や「*」でもかまいません。" aria-label="説明">i</button></div><div class="tm"><input id="fo" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="例: Ca(OH)2"></div></div><div class="quick" id="fq"><button type="button" data-v="H2O">H2O</button><button type="button" data-v="CO2">CO2</button><button type="button" data-v="NaCl">NaCl</button><button type="button" data-v="NaOH">NaOH</button><button type="button" data-v="H2SO4">H2SO4</button><button type="button" data-v="C6H12O6">C6H12O6</button><button type="button" data-v="CuSO4・5H2O">CuSO4・5H2O</button></div>
+  <h3>② わかっている量 <button type="button" class="i" data-tip="入れた量から、ほかの量を全部計算します。気体の体積は、標準状態（0℃・1.013×10⁵Pa）で1molが22.4Lとして計算します。" aria-label="説明">i</button></h3>
+  <div class="md n4"><label><input type="radio" name="un" id="u1" value="g" checked><span>質量</span><small>g</small></label><label><input type="radio" name="un" id="u2" value="mol"><span>物質量</span><small>mol</small></label><label><input type="radio" name="un" id="u3" value="n"><span>粒の数</span><small>個</small></label><label><input type="radio" name="un" id="u4" value="l"><span>気体</span><small>L</small></label></div>
+  <div id="d-am"><div class="lbl"><label for="am">量</label> <button type="button" class="i" data-tip="数を入れます。大きい数は 3.0e23 や 3.0×10^23 のように入れられます。" aria-label="説明">i</button></div><div class="tm"><input id="am" type="text" inputmode="decimal" autocomplete="off" placeholder="例: 9"><span>g</span></div></div>
+</div>
+<div class="opts" id="b2">
+  <h3>① 化学反応式 <button type="button" class="i" data-tip="係数をつけずに、物質だけを入れます。左と右のあいだは「→」のかわりに「=」や「->」でもかまいません。" aria-label="説明">i</button></h3><div id="d-eq"><div class="lbl"><label for="eq">反応式</label> <button type="button" class="i" data-tip="例のように、物質のあいだに + を入れます。先につけた係数は、消して計算しなおします。" aria-label="説明">i</button></div><div class="tm"><input id="eq" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="例: C3H8 + O2 = CO2 + H2O"></div></div><div class="quick" id="eqq"><button type="button" data-v="C3H8 + O2 = CO2 + H2O">プロパンの燃焼</button><button type="button" data-v="N2 + H2 = NH3">アンモニア</button><button type="button" data-v="Al + HCl = AlCl3 + H2">アルミと塩酸</button><button type="button" data-v="CaCO3 + HCl = CaCl2 + H2O + CO2">石灰石と塩酸</button><button type="button" data-v="Cu + HNO3 = Cu(NO3)2 + H2O + NO">銅と希硝酸</button></div>
+  <h3>② 量も計算する（あれば） <button type="button" class="i" data-tip="どれか1つの物質の量を入れると、ちょうど反応する（できる）ほかの物質の量が出ます。" aria-label="説明">i</button></h3>
+  <div class="lbl"><label for="wh">量がわかっている物質</label> <button type="button" class="i" data-tip="反応式に出てくる物質から選びます。" aria-label="説明">i</button></div><select id="wh"><option value="0">1番目</option><option value="1">2番目</option><option value="2">3番目</option><option value="3">4番目</option><option value="4">5番目</option><option value="5">6番目</option><option value="6">7番目</option><option value="7">8番目</option></select>
+  <div class="md n3"><label><input type="radio" name="ru" id="ru1" value="g" checked><span>質量</span><small>g</small></label><label><input type="radio" name="ru" id="ru2" value="mol"><span>物質量</span><small>mol</small></label><label><input type="radio" name="ru" id="ru3" value="l"><span>気体</span><small>L</small></label></div><div id="d-ra"><div class="lbl"><label for="ra">量</label> <button type="button" class="i" data-tip="上で選んだ物質の量です。空欄なら、係数だけを出します。" aria-label="説明">i</button></div><div class="tm"><input id="ra" type="text" inputmode="decimal" autocomplete="off" placeholder="例: 11"><span>g</span></div></div>
+</div>
+<div class="opts" id="b3">
+  <h3>① 求めるもの <button type="button" class="i" data-tip="問題に合わせて選びます。" aria-label="説明">i</button></h3>
+  <div class="md "><label><input type="radio" name="cs" id="c1" value="1" checked><span>溶かしたときの濃度</span><small>g → %・mol/L</small></label><label><input type="radio" name="cs" id="c2" value="2"><span>% ⇔ mol/L</span><small>密度を使う</small></label><label><input type="radio" name="cs" id="c3" value="3"><span>作り方</span><small>何g量る？</small></label><label><input type="radio" name="cs" id="c4" value="4"><span>うすめる</span><small>何mLとる？</small></label></div>
+  <div id="d-cf"><div class="lbl"><label for="cf">溶けている物質（溶質）の化学式</label> <button type="button" class="i" data-tip="溶かす物質の化学式です。CuSO4・5H2O のような水和物も使えます。" aria-label="説明">i</button></div><div class="tm"><input id="cf" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="例: NaOH"></div></div>
+  <div id="dir"><div class="lbl">換算の向き <button type="button" class="i" data-tip="わかっているほうを選びます。" aria-label="説明">i</button></div><div class="md "><label><input type="radio" name="di" id="di1" value="1" checked><span>% → mol/L</span></label><label><input type="radio" name="di" id="di2" value="2"><span>mol/L → %</span></label></div></div>
+  <div class="g2"><div id="d-cg"><div class="lbl"><label for="cg">溶質の質量</label> <button type="button" class="i" data-tip="溶かす物質の重さです。" aria-label="説明">i</button></div><div class="tm"><input id="cg" type="text" inputmode="decimal" autocomplete="off" placeholder="例: 20"><span>g</span></div></div><div id="d-cw"><div class="lbl"><label for="cw">水の質量</label> <button type="button" class="i" data-tip="溶かす前の水の重さです。1mLは約1gです。" aria-label="説明">i</button></div><div class="tm"><input id="cw" type="text" inputmode="decimal" autocomplete="off" placeholder="例: 80"><span>g</span></div></div><div id="d-cp"><div class="lbl"><label for="cp">質量％濃度</label> <button type="button" class="i" data-tip="質量パーセント濃度です。溶液100gの中に、溶質が何gあるかを表します。" aria-label="説明">i</button></div><div class="tm"><input id="cp" type="text" inputmode="decimal" autocomplete="off" placeholder="例: 98"><span>%</span></div></div><div id="d-cm"><div class="lbl"><label for="cm">モル濃度</label> <button type="button" class="i" data-tip="溶液1Lの中に、溶質が何molあるかです。" aria-label="説明">i</button></div><div class="tm"><input id="cm" type="text" inputmode="decimal" autocomplete="off" placeholder="例: 0.1"><span>mol/L</span></div></div><div id="d-cm2"><div class="lbl"><label for="cm2">うすめたあとの濃度</label> <button type="button" class="i" data-tip="作りたい溶液のモル濃度です。" aria-label="説明">i</button></div><div class="tm"><input id="cm2" type="text" inputmode="decimal" autocomplete="off" placeholder="例: 0.1"><span>mol/L</span></div></div><div id="d-cv"><div class="lbl"><label for="cv">作る溶液の体積</label> <button type="button" class="i" data-tip="できあがりの溶液全体の体積です。" aria-label="説明">i</button></div><div class="tm"><input id="cv" type="text" inputmode="decimal" autocomplete="off" placeholder="例: 500"><span>mL</span></div></div><div id="d-cd"><div class="lbl"><label for="cd">溶液の密度</label> <button type="button" class="i" data-tip="溶液1cm³（1mL）の重さです。問題文に書いてある数字を入れます。" aria-label="説明">i</button></div><div class="tm"><input id="cd" type="text" inputmode="decimal" autocomplete="off" placeholder="例: 1.84"><span>g/cm³</span></div></div></div>
+</div>
+<div class="opts" id="b4">
+  <h3>① 求めるもの <button type="button" class="i" data-tip="問題に合わせて選びます。" aria-label="説明">i</button></h3>
+  <div class="md "><label><input type="radio" name="ps" id="p1" value="1" checked><span>酸のpH</span></label><label><input type="radio" name="ps" id="p2" value="2"><span>塩基のpH</span></label><label><input type="radio" name="ps" id="p3" value="3"><span>pHから濃度</span></label><label><input type="radio" name="ps" id="p4" value="4"><span>中和の量</span></label></div>
+  <div class="g2"><div id="d-pc"><div class="lbl"><label for="pc">モル濃度</label> <button type="button" class="i" data-tip="酸（塩基）の水溶液のモル濃度です。" aria-label="説明">i</button></div><div class="tm"><input id="pc" type="text" inputmode="decimal" autocomplete="off" placeholder="例: 0.01"><span>mol/L</span></div></div><div id="d-pn"><div class="lbl"><label for="pn">価数</label> <button type="button" class="i" data-tip="1つの粒から出るH⁺（OH⁻）の数です。塩酸は1、硫酸は2、水酸化カルシウムは2です。空欄なら1価として計算します。" aria-label="説明">i</button></div><div class="tm"><input id="pn" type="text" inputmode="decimal" autocomplete="off" placeholder="例: 1"><span>価</span></div></div><div id="d-pa"><div class="lbl"><label for="pa">電離度</label> <button type="button" class="i" data-tip="溶けた粒のうち、イオンに分かれる割合です。強い酸・強い塩基は1。酢酸のような弱い酸は、問題文の数字を入れます。空欄なら1として計算します。" aria-label="説明">i</button></div><div class="tm"><input id="pa" type="text" inputmode="decimal" autocomplete="off" placeholder="例: 0.017"></div></div><div id="d-ph"><div class="lbl"><label for="ph">pH</label> <button type="button" class="i" data-tip="0〜14くらいの数です。7が中性です。" aria-label="説明">i</button></div><div class="tm"><input id="ph" type="text" inputmode="decimal" autocomplete="off" placeholder="例: 3"></div></div><div id="d-pv"><div class="lbl"><label for="pv">体積</label> <button type="button" class="i" data-tip="酸（塩基）の水溶液の体積です。" aria-label="説明">i</button></div><div class="tm"><input id="pv" type="text" inputmode="decimal" autocomplete="off" placeholder="例: 10"><span>mL</span></div></div><div id="d-qc"><div class="lbl"><label for="qc">相手のモル濃度</label> <button type="button" class="i" data-tip="中和させる相手の水溶液のモル濃度です。" aria-label="説明">i</button></div><div class="tm"><input id="qc" type="text" inputmode="decimal" autocomplete="off" placeholder="例: 0.1"><span>mol/L</span></div></div><div id="d-qn"><div class="lbl"><label for="qn">相手の価数</label> <button type="button" class="i" data-tip="相手の1つの粒から出るOH⁻（H⁺）の数です。空欄なら1価として計算します。" aria-label="説明">i</button></div><div class="tm"><input id="qn" type="text" inputmode="decimal" autocomplete="off" placeholder="例: 1"><span>価</span></div></div></div>
+</div>
+<div class="opts" id="aw"><div class="lbl">使う原子量 <button type="button" class="i" data-tip="学校の問題では、H＝1.0、C＝12 のようなおよその値がよく使われます。問題文に原子量が書いてあるときは、それを優先してください。" aria-label="説明">i</button></div><div class="md "><label><input type="radio" name="at" id="at1" value="1" checked><span>教科書のおよその値</span></label><label><input type="radio" name="at" id="at2" value="2"><span>くわしい値（4けた）</span></label></div></div>
+<div class="res" id="res" aria-live="polite"></div>
+<div id="out"></div>
+
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>使い方</h2>
+<p>「11gのプロパンを燃やすと、水は何gできるか」。ノートの前で手が止まる、あの問題。どこから式を立てればいいのか、途中の式を見ながら追いかけられるツールです。化学式を入れると分子量が出て、g・mol・個数・気体の体積がまとめてわかります。</p>
+<h2>モルは「ダース」と同じ考え方</h2>
+<p>鉛筆12本を1ダースと呼ぶように、粒が約6.0×10²³個集まったものを<b>1mol</b>と呼びます。粒は小さすぎて数えられないので、まとめて数えるための単位です。<mark class="k">1molの重さは、分子量や式量に「g」をつけたもの。</mark>水（分子量18）なら、18gで1molです。この1molあたりの重さを<mark class="t">モル質量</mark>といいます。</p>
+<h2>迷ったら、まずmolに直す</h2>
+<p>gからL、gから個数へ、一気に計算しようとすると混乱します。いったんmolに直してから、求めたいものに直すのが近道です。反応式の<mark class="t">係数</mark>が表しているのも、gではなくmolの比。だから「g → mol → 係数の比 → mol → g」の順になります。</p>
+<h2>間違えやすいところ</h2>
+<ul><li>1molが22.4Lになるのは、<b>標準状態の気体</b>だけです。水やエタノールのような液体には使えません。</li><li><mark class="t">質量パーセント濃度</mark>の分母は、水ではなく<b>溶液全体</b>（水＋溶かした物）の重さです。</li><li><mark class="t">モル濃度</mark>の分母は、溶液の体積（L）です。水1Lに溶かすのではなく、溶かしてから全体を1Lにします。</li><li>硫酸銅(Ⅱ)五水和物のような<mark class="t">水和物</mark>は、結晶の中の水も重さに入れて量ります。</li></ul>
+<h2>pHは、1ちがうと10倍</h2>
+<p><mark class="t">pH</mark>は水素イオン濃度を10の何乗かで表したものです。pH3はpH4の10倍、pH5の100倍濃い酸性。酸をどれだけうすめても、7をこえて塩基性になることはありません。答えは有効数字3けたで出しているので、提出するときは問題文のけた数に合わせてください。</p>
+<h2>確認問題</h2>
+<p>① 二酸化炭素CO₂ 8.8gは何molで、標準状態では何Lですか。② 0.10mol/Lの水酸化ナトリウム水溶液を500mL作るには、NaOHが何g必要ですか。答えは、このツールに入れて確かめてみてください（①は0.20molと4.48L、②は2.0gになります）。入力した内容が、この端末の外に送られることはありません。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>モル計算・反応式・濃度・pHから選びます。</li><li>化学式や、問題文の数字を入れます。</li><li>答えと途中の式を見て、自分の式とくらべます。</li></ol>
+  <div class="tips">💡 化学式は大文字と小文字を区別します。CO（一酸化炭素）とCo（コバルト）は別の物質です。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+const $=id=>document.getElementById(id),qa=s=>[...document.querySelectorAll(s)];
+const rv=n=>document.querySelector('input[name='+n+']:checked').value;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const tip=(t,x)=>`<span>${t}</span> <button type="button" class="i" data-tip="${x}" aria-label="説明">i</button>`;
+const SUP='⁰¹²³⁴⁵⁶⁷⁸⁹⁻';
+function num(id){let s=$(id).value.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+/g,m=>'^'+[...m].map(c=>c==='⁺'?'':SUP.indexOf(c)===10?'-':SUP.indexOf(c)).join('')).normalize('NFKC').replace(/[−ー–]/g,'-').replace(/[,\s]/g,'').replace(/[×xX*]10\^?\(?([+-]?\d+)\)?/,'e$1');const m=s.match(/^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?/i);const v=m?parseFloat(m[0]):0;return isFinite(v)&&v>0?v:0}
+// 有効数字3けた。大きい・小さい数は a×10ⁿ
+function n3(x,d=3,plain){if(!x)return'0';const e=Math.floor(Math.log10(Math.abs(x))+1e-12);let m=x/10**e;if(Math.round(m*10**(d-1))/10**(d-1)>=10)return n3(10**(e+1),d,plain);
+  if(e>=5||e<-3)return m.toFixed(d-1)+(plain?'×10^'+e:`×10<sup>${String(e).replace('-','−')}</sup>`);const k=Math.max(0,d-1-e);return k?x.toFixed(k):String(Math.round(x/10**Math.max(0,e-d+1))*10**Math.max(0,e-d+1))}
+const w=x=>String(Math.round(x*1e4)/1e4); // 入力や式量をそのまま見せる
+const wn=x=>x>=1e5||x<1e-3?n3(x):w(x);
+// ---- 原子量 ----
+const FINE=`H1.008 He4.003 Li6.941 Be9.012 B10.81 C12.01 N14.01 O16.00 F19.00 Ne20.18 Na22.99 Mg24.31 Al26.98 Si28.09 P30.97 S32.07 Cl35.45 Ar39.95 K39.10 Ca40.08 Sc44.96 Ti47.87 V50.94 Cr52.00 Mn54.94 Fe55.85 Co58.93 Ni58.69 Cu63.55 Zn65.38 Ga69.72 Ge72.63 As74.92 Se78.97 Br79.90 Kr83.80 Rb85.47 Sr87.62 Y88.91 Zr91.22 Nb92.91 Mo95.95 Ru101.1 Rh102.9 Pd106.4 Ag107.9 Cd112.4 In114.8 Sn118.7 Sb121.8 Te127.6 I126.9 Xe131.3 Cs132.9 Ba137.3 La138.9 Ce140.1 W183.8 Pt195.1 Au197.0 Hg200.6 Tl204.4 Pb207.2 Bi209.0 U238.0`,ROUGH='H1.0 He4.0 Li6.9 Be9.0 B10.8 C12 N14 O16 F19 Ne20 Na23 Mg24 Al27 Si28 P31 S32 Cl35.5 Ar40 K39 Ca40 Ti48 Cr52 Mn55 Fe56 Co59 Ni59 Cu63.5 Zn65.4 Br80 Kr84 Sr88 Ag108 Cd112 Sn119 I127 Ba137 Pt195 Au197 Hg201 Pb207';
+const tb=s=>Object.fromEntries(s.split(' ').map(x=>{const m=x.match(/^([A-Z][a-z]?)(.+)$/);return[m[1],+m[2]]}));const AF=tb(FINE),AR={...AF,...tb(ROUGH)};
+const NAME={水:'H2O',食塩:'NaCl',塩化ナトリウム:'NaCl',二酸化炭素:'CO2',一酸化炭素:'CO',酸素:'O2',水素:'H2',窒素:'N2',塩素:'Cl2',オゾン:'O3',アンモニア:'NH3',メタン:'CH4',エタン:'C2H6',プロパン:'C3H8',ブタン:'C4H10',エチレン:'C2H4',アセチレン:'C2H2',ベンゼン:'C6H6',メタノール:'CH4O',エタノール:'C2H6O',酢酸:'CH3COOH',シュウ酸:'(COOH)2',シュウ酸二水和物:'(COOH)2・2H2O',グルコース:'C6H12O6',ブドウ糖:'C6H12O6',スクロース:'C12H22O11',ショ糖:'C12H22O11',塩酸:'HCl',塩化水素:'HCl',硫酸:'H2SO4',硝酸:'HNO3',リン酸:'H3PO4',水酸化ナトリウム:'NaOH',水酸化カリウム:'KOH',水酸化カルシウム:'Ca(OH)2',炭酸カルシウム:'CaCO3',炭酸水素ナトリウム:'NaHCO3',重曹:'NaHCO3',炭酸ナトリウム:'Na2CO3',炭酸ナトリウム十水和物:'Na2CO3・10H2O',硫酸銅:'CuSO4',硫酸銅五水和物:'CuSO4・5H2O',過酸化水素:'H2O2',二酸化硫黄:'SO2',硫化水素:'H2S',尿素:'CO(NH2)2',酸化カルシウム:'CaO',塩化カルシウム:'CaCl2',塩化アンモニウム:'NH4Cl',硫酸アンモニウム:'(NH4)2SO4',過マンガン酸カリウム:'KMnO4',二クロム酸カリウム:'K2Cr2O7',ヨウ素:'I2',鉄:'Fe',銅:'Cu',アルミニウム:'Al',亜鉛:'Zn',銀:'Ag',マグネシウム:'Mg',炭素:'C',硫黄:'S',ナトリウム:'Na',酸化鉄:'Fe2O3',硝酸銀:'AgNO3',塩化銀:'AgCl',硫酸バリウム:'BaSO4'};
+const LOW=new Map(Object.values(NAME).map(x=>[x.toLowerCase(),x]));
+function formula(t){ // → {k:{元素:数}, s:表示する化学式, h:[部分]}
+  t=String(t).trim();if(!t)return null;t=t.replace(/[（）［］]/g,c=>({'（':'(','）':')','［':'[','］':']'}[c]));const key=t.replace(/[\s()（）ⅠⅡⅢⅣ]/g,'');if(NAME[key])t=NAME[key];
+  let c='';t=t.replace(/\^\{?(\d*[+\-−])\}?$|([⁰¹²³⁴⁵⁶⁷⁸⁹]*[⁺⁻])$/,m=>{c=m;return''});
+  t=t.normalize('NFKC').replace(/−/g,'-').replace(/\s/g,'').replace(/[·•・*.．･]/g,'・');
+  if(!c&&/[+-]$/.test(t)){const m=t.match(/^(.*?)(\d*)[+-]$/);t=/^[A-Z][a-z]?$/.test(m[1])?m[1]:m[2].length>1?m[1]+m[2].slice(0,-1):m[1]+m[2]}
+  if(LOW.has(t.toLowerCase())&&t===t.toLowerCase())t=LOW.get(t);
+  const K={},H=[];for(const p of t.split('・')){const m=p.match(/^(\d*)(.+)$/);if(!m)return{e:'化学式が読めません。'};const mul=+(m[1]||1),r=part(m[2]);if(r.e)return r;if(!mul)return{e:'数字の0は使えません。'};H.push({s:p,mul,k:r.k});for(const x in r.k)K[x]=(K[x]||0)+r.k[x]*mul}
+  return{k:K,s:t,h:H}}
+function part(s){let i=0;const bad=m=>({e:m});
+  function go(end){const k={};while(i<s.length){const ch=s[i];if(ch===')'||ch===']'){if(ch!==end)return bad('かっこの対応が合っていません。');return{k}}
+      let u;if(ch==='('||ch==='['){i++;const r=go(ch==='('?')':']');if(r.e)return r;if(i>=s.length)return bad('かっこが閉じていません。');i++;u=r.k}
+      else{const m=/^[A-Z][a-z]?/.exec(s.slice(i));if(!m)return bad(/[a-z]/.test(ch)?'元素記号の1文字目は、大文字で入れてください（例: NaCl）。':`「${ch}」が読めません。化学式を確かめてください。`);let e=m[0];if(!(e in AF)&&e.length>1&&e[0]in AF)return bad(`「${e}」という元素は見つかりません。大文字と小文字を確かめてください。`);if(!(e in AF))return bad(`「${e}」という元素は見つかりません（このツールに入っていない元素かもしれません）。`);i+=e.length;u={[e]:1}}
+      const q=/^\d+/.exec(s.slice(i));let n=1;if(q){n=+q[0];i+=q[0].length;if(!n||n>9999)return bad('数字を確かめてください。')}for(const x in u)k[x]=(k[x]||0)+u[x]*n}
+    return end?bad('かっこが閉じていません。'):{k}}
+  const r=go('');return r.e?r:Object.keys(r.k).length?r:bad('化学式が読めません。')}
+const show=s=>esc(s).split('・').map(p=>{const m=p.match(/^(\d*)(.*)$/);return m[1]+m[2].replace(/\d+/g,'<sub>$&</sub>')}).join('・');
+const A=()=>rv('at')==='2'?AF:AR,mass=k=>{const a=A();return Object.keys(k).reduce((s,x)=>s+a[x]*k[x],0)};
+const how=k=>{const a=A();return Object.keys(k).map(x=>`${a[x]}${k[x]>1?`×${k[x]}`:''}`).join(' ＋ ')+` ＝ <b>${w(mass(k))}</b>`};
+const steps=a=>`<ol class="st">${a.map(x=>`<li>${x}</li>`).join('')}</ol>`;
+const ION=k=>Object.keys(k).some(x=>AF[x]&&/^(Li|Na|Mg|Al|K|Ca|Sc|Ti|V|Cr|Mn|Fe|Co|Ni|Cu|Zn|Rb|Sr|Ag|Cd|Sn|Cs|Ba|Pt|Au|Hg|Pb)$/.test(x))||(k.N&&k.H>=4&&Object.keys(k).length>2&&!k.C);
+const NA=6.02e23,VM=22.4;let share='';
+const kv=a=>`<div class="kv">${a.map(x=>`<div class="${x[2]||''}"><span>${x[0]}</span><b>${x[1]}</b></div>`).join('')}</div>`;
+function moles(put,ask,bad){
+  const F=formula($('fo').value),u=rv('un');$('d-am').querySelector('.tm span').textContent={g:'g',mol:'mol',n:'個',l:'L'}[u];
+  if(!F)return ask('化学式を入れると、分子量（式量）が出ます。量も入れると、mol などに直します。');if(F.e)return bad(F.e);
+  const M=mass(F.k),nm=Object.keys(F.k).length===1&&Object.values(F.k)[0]===1?'原子量':ION(F.k)?'式量':'分子量',v=num('am');
+  let o=`<div class="lb">${tip(`${show(F.s)} の${nm}`,'化学式に出てくる原子の原子量を、全部たした数です。分子でできていない物質（金属のイオンをふくむものなど）では「式量」といいます。')}</div><div class="big">${w(M)}</div><div class="sub">${how(F.k)}</div>`;share=`🧪 ${F.s} の${nm} ${w(M)}`;
+  if(!v){put(o+`<div class="sub">1molの重さは <b>${w(M)}g</b> です。</div>`)}else{
+    const n={g:v/M,mol:v,n:v/NA,l:v/VM}[u],s=[];
+    if(u==='g')s.push(`gをmolに直す: ${wn(v)} ÷ ${w(M)} ＝ <b>${n3(n)}mol</b>`);if(u==='n')s.push(`個数をmolに直す: ${wn(v)} ÷ (6.02×10<sup>23</sup>) ＝ <b>${n3(n)}mol</b>`);if(u==='l')s.push(`LをmolLに直す: ${wn(v)} ÷ 22.4 ＝ <b>${n3(n)}mol</b>`.replace('molL','mol'));
+    if(u!=='g')s.push(`質量: ${n3(n)} × ${w(M)} ＝ <b>${n3(n*M)}g</b>`);if(u!=='n')s.push(`粒の数: ${n3(n)} × 6.02×10<sup>23</sup> ＝ <b>${n3(n*NA)}個</b>`);if(u!=='l')s.push(`標準状態の気体なら: ${n3(n)} × 22.4 ＝ <b>${n3(n*VM)}L</b>`);
+    o+=kv([['質量',n3(n*M)+'g',u==='g'?'on':''],['物質量',n3(n)+'mol',u==='mol'?'on':''],['粒の数',n3(n*NA)+'個',u==='n'?'on':''],['気体の体積',n3(n*VM)+'L',u==='l'?'on':'']])+steps(s)+`<div class="note">体積は、標準状態で気体のときだけの値です。${nm==='式量'?'この物質はふつう固体なので、体積は使えません。':''}</div>`;put(o);share+=`\n${n3(n*M,3,1)}g ＝ ${n3(n,3,1)}mol ＝ ${n3(n*NA,3,1)}個`}
+  const a=A();$('out').innerHTML=`<h2>成分の割合</h2><div class="tw"><table><tr><th>元素</th><th>原子量</th><th>数</th><th>質量の割合</th></tr>${Object.keys(F.k).map(x=>`<tr><td>${x}</td><td>${a[x]}</td><td>${F.k[x]}</td><td>${(a[x]*F.k[x]/M*100).toFixed(1)}%</td></tr>`).join('')}</table></div>`}
+// ---- 反応式 ----
+const gcd=(a,b)=>{a=a<0n?-a:a;b=b<0n?-b:b;while(b)[a,b]=[b,a%b];return a};
+class Q{constructor(n,d=1n){if(d<0n){n=-n;d=-d}const g=gcd(n,d)||1n;this.n=n/g;this.d=d/g}mul(o){return new Q(this.n*o.n,this.d*o.d)}div(o){return new Q(this.n*o.d,this.d*o.n)}sub(o){return new Q(this.n*o.d-o.n*this.d,this.d*o.d)}}
+function balance(L,R){const T=[...L,...R],E=[...new Set(T.flatMap(x=>Object.keys(x.k)))],N=T.length;
+  const lost=E.filter(e=>L.some(x=>x.k[e])!==R.some(x=>x.k[e]));if(lost.length)return{e:`「${lost.join('・')}」が、片方の側にしかありません。物質がぬけていないか確かめてください。`};
+  const M=E.map(e=>T.map((x,j)=>new Q(BigInt((x.k[e]||0)*(j<L.length?1:-1)))));let r=0;const pv=[];
+  for(let c=0;c<N&&r<M.length;c++){const p=M.findIndex((q,i)=>i>=r&&q[c].n!==0n);if(p<0)continue;[M[r],M[p]]=[M[p],M[r]];const v=M[r][c];M[r]=M[r].map(x=>x.div(v));M.forEach((q,i)=>{if(i!==r&&q[c].n!==0n){const k=q[c];M[i]=q.map((x,j)=>x.sub(k.mul(M[r][j])))}});pv.push(c);r++}
+  if(N-r===0)return{e:'どんな係数をつけても、左右の原子の数がそろいません。化学式を確かめてください。'};if(N-r>1)return{e:'係数が1とおりに決まりません。2つの反応がまざっているかもしれないので、分けて入れてください。'};
+  const fr=[...Array(N).keys()].find(c=>!pv.includes(c)),x=Array(N).fill(new Q(0n));x[fr]=new Q(1n);pv.forEach((c,i)=>x[c]=new Q(-M[i][fr].n,M[i][fr].d));
+  const l=x.reduce((a,q)=>a/gcd(a,q.d)*q.d,1n);let z=x.map(q=>q.n*(l/q.d));const g=z.reduce((a,b)=>gcd(a,b),0n);z=z.map(q=>q/g);if(z.every(q=>q<0n))z=z.map(q=>-q);if(z.some(q=>q<=0n))return{e:'係数が0やマイナスになってしまいます。反応に関係しない物質が入っていないか、左右が合っているか確かめてください。'};
+  return{c:z.map(Number),E,T}}
+function react(put,ask,bad){
+  const u=rv('ru');$('d-ra').querySelector('.tm span').textContent={g:'g',mol:'mol',l:'L'}[u];const t=$('eq').value.trim(),opt=[...$('wh').options];
+  if(!t)return ask('反応式を入れると、係数をつけます。例: C3H8 + O2 = CO2 + H2O');
+  const S=t.replace(/＋/g,'+').split(/\s*(?:-+>|=+>?|→|⟶|⇒|⇄|＝|➡)\s*/).filter((x,i)=>x||i<2);if(S.length!==2||!S[0]||!S[1])return ask('左と右を「=」か「→」で分けて入れてください。例: N2 + H2 = NH3');
+  if(/\^|[⁺⁻]|[+-]\s*(\+|$)|e-/.test(S[0]+' + '+S[1]))return bad('イオン反応式（Ag⁺ や Cl⁻ などをふくむ式）には、まだ対応していません。');
+  const P=S.map(x=>x.split('+').map(y=>formula(y.trim().normalize('NFKC').replace(/^\d+\s*(?=[A-Z(\[])/,''))));if(P.flat().some(x=>!x))return ask('「+」のあとに、物質を入れてください。');const er=P.flat().find(x=>x.e);if(er)return bad(er.e);if(P.flat().length>8)return bad('物質は、左右あわせて8つまでです。');
+  const B=balance(P[0],P[1]);opt.forEach((x,i)=>{const p=P.flat()[i];x.hidden=x.disabled=!p;x.textContent=p?p.s:`${i+1}番目`});if(+$('wh').value>=P.flat().length)$('wh').value='0';if(B.e)return bad(B.e);
+  const nl=P[0].length,one=(i,html)=>(B.c[i]>1?(html?`<b class="cf">${B.c[i]}</b>`:B.c[i]):'')+(html?show(B.T[i].s):B.T[i].s),line=h=>B.T.map((_,i)=>i).slice(0,nl).map(i=>one(i,h)).join(' + ')+' → '+B.T.map((_,i)=>i).slice(nl).map(i=>one(i,h)).join(' + ');
+  let o=`<div class="lb">${tip('係数をつけた反応式','左と右で、どの原子の数も同じになるように、いちばん簡単な整数の係数をつけています。係数の1は書きません。')}</div><div class="big eqn">${line(true)}</div>`;share='🧪 '+line(false);
+  const i=+$('wh').value,v=num('ra'),M=B.T.map(x=>mass(x.k));
+  if(v){const n={g:v/M[i],mol:v,l:v/VM}[u],k=n/B.c[i],X=B.T[i];o+=steps([u==='mol'?`${show(X.s)} は ${wn(v)}mol`:`${show(X.s)} をmolに直す: ${wn(v)} ÷ ${u==='g'?w(M[i]):'22.4'} ＝ <b>${n3(n)}mol</b>`,`係数の比は、molの比と同じ。${B.T.map((x,j)=>`${show(x.s)}：${B.c[j]}`).join('、')}`,`ほかの物質のmol ＝ ${n3(n)} × （その物質の係数 ÷ ${B.c[i]}）`,'molに分子量（式量）をかけると、g になります。']);
+    $('out').innerHTML=`<h2>反応する量・できる量</h2><div class="tw"><table class="rt"><tr><th>物質</th><th>mol</th><th>g</th><th>気体ならL</th></tr>${B.T.map((x,j)=>`<tr${j===i?' class="on"':''}><td>${j<nl?'':'→ '}${show(x.s)}</td><td>${n3(k*B.c[j])}</td><td>${n3(k*B.c[j]*M[j])}</td><td>${n3(k*B.c[j]*VM)}</td></tr>`).join('')}</table></div><div class="note">全部がちょうど反応したときの量です。反応する前と後で、gの合計は同じになります（質量保存の法則）。Lは標準状態の気体のときだけ使えます。</div>`;share+='\n'+B.T.map((x,j)=>`${x.s}: ${n3(k*B.c[j]*M[j],3,1)}g`).join('、')}
+  $('out').innerHTML+=`<h2>原子の数のたしかめ</h2><div class="tw"><table><tr><th>原子</th><th>左</th><th>右</th></tr>${B.E.map(e=>{const s=(a,b)=>B.T.map((x,j)=>j>=a&&j<b?(x.k[e]||0)*B.c[j]:0).reduce((p,q)=>p+q,0);return`<tr><td>${e}</td><td>${s(0,nl)}</td><td>${s(nl,B.T.length)}</td></tr>`}).join('')}</table></div>`;put(o)}
+// ---- 濃度 ----
+function conc(put,ask,bad){
+  const c=rv('cs'),di=rv('di'),on=(i,b)=>$('d-'+i).hidden=!b;$('dir').hidden=c!=='2';on('cf',c!=='4');on('cg',c==='1');on('cw',c==='1');on('cp',c==='2'&&di==='1');on('cm',c==='2'&&di==='2'||c==='3'||c==='4');on('cm2',c==='4');on('cv',c==='3'||c==='4');on('cd',c==='1'||c==='2');
+  document.querySelector('label[for=cm]').textContent=c==='4'?'もとの濃度':'モル濃度';document.querySelector('label[for=cd]').textContent=c==='1'?'溶液の密度（わかれば）':'溶液の密度';
+  const F=c==='4'?null:formula($('cf').value),V=num('cv'),m=num('cm'),d=num('cd');if(F&&F.e)return bad(F.e);const M=F&&mass(F.k),big=(l,t,x)=>`<div class="lb">${tip(l,x)}</div><div class="big">${t}</div>`,Mt=F&&`${show(F.s)} の1molは ${w(M)}g`;
+  const an=F&&F.h.length>1?mass(Object.keys(F.h[0].k).reduce((k,x)=>(k[x]=F.h[0].k[x]*F.h[0].mul,k),{})):0; // 水和物の、水をのぞいた重さ
+  if(c==='1'){const g=num('cg'),W=num('cw');if(!g||!W)return ask('溶質の質量と水の質量を入れると、質量パーセント濃度が出ます。化学式と密度も入れると、モル濃度も出ます。');
+    const s=an?g*an/M:g,p=s/(g+W)*100,st=[`溶液の重さ: ${wn(g)} ＋ ${wn(W)} ＝ ${wn(g+W)}g`];if(an)st.push(`結晶 ${wn(g)}g のうち、${show(F.h[0].s)} は ${wn(g)} × ${w(an)} ÷ ${w(M)} ＝ ${n3(s)}g（残りは水）`);st.push(`${n3(s)} ÷ ${wn(g+W)} × 100 ＝ <b>${n3(p)}%</b>`);let k='';
+    if(F){const n=g/M;st.push(`${Mt}。${wn(g)} ÷ ${w(M)} ＝ ${n3(n)}mol`);k=[['質量モル濃度',n3(n/((W+(an?g-s:0))/1000))+' mol/kg']];if(d){const v=(g+W)/d;st.push(`溶液の体積: ${wn(g+W)} ÷ ${wn(d)} ＝ ${n3(v)}mL`,`${n3(n)} ÷ ${n3(v/1000)}L ＝ <b>${n3(n/(v/1000))}mol/L</b>`);k.unshift(['モル濃度',n3(n/(v/1000))+' mol/L'])}k=kv(k)}
+    put(big('質量パーセント濃度',n3(p)+'%','溶質の重さ ÷ 溶液全体の重さ × 100 です。分母に、溶かした物の重さも入れるのがポイントです。')+k+steps(st));share=`🧪 質量パーセント濃度 ${n3(p,3,1)}%`;return}
+  if(c==='2'){if(!F)return ask('溶質の化学式と、濃度、溶液の密度を入れてください。');if(!d||(di==='1'?!num('cp'):!m))return ask('濃度と、溶液の密度を入れると換算できます。密度は問題文に書いてあります。');
+    if(an)return bad('ここでは、水和物ではない化学式（例: CuSO4）を入れてください。質量パーセント濃度の溶質は、結晶の水をふくまないためです。');
+    if(di==='1'){const p=num('cp');if(p>100)return bad('質量パーセント濃度は、100%までです。');const g=1000*d*p/100,r=g/M;put(big('モル濃度',n3(r)+' mol/L','溶液1Lの中に、何molの溶質があるかです。')+steps([`溶液を1L（1000cm³）とって考える。重さは 1000 × ${wn(d)} ＝ ${wn(1000*d)}g`,`そのうち溶質は ${wn(1000*d)} × ${wn(p)} ÷ 100 ＝ ${n3(g,4)}g`,`${Mt}。${n3(g,4)} ÷ ${w(M)} ＝ <b>${n3(r)}mol</b>`,'1Lの中のmolなので、これがモル濃度です。']));share=`🧪 ${F.s} ${w(p)}%（密度${w(d)}）＝ ${n3(r,3,1)}mol/L`;return}
+    const g=m*M,p=g/(1000*d)*100;if(p>100)return bad('質量パーセント濃度が100%をこえてしまいます。濃度と密度を確かめてください。');put(big('質量パーセント濃度',n3(p)+'%','溶液100gの中に、何gの溶質があるかです。')+steps([`溶液を1L（1000cm³）とって考える。重さは 1000 × ${wn(d)} ＝ ${wn(1000*d)}g`,`溶質は ${wn(m)}mol。${Mt}なので、${wn(m)} × ${w(M)} ＝ ${n3(g,4)}g`,`${n3(g,4)} ÷ ${wn(1000*d)} × 100 ＝ <b>${n3(p)}%</b>`]));share=`🧪 ${F.s} ${w(m)}mol/L（密度${w(d)}）＝ ${n3(p,3,1)}%`;return}
+  if(c==='3'){if(!F||!m||!V)return ask('化学式・モル濃度・作る体積を入れると、量る重さが出ます。');const n=m*V/1000;put(big(`${show(F.s)} を量る重さ`,n3(n*M)+' g','この重さを量りとって、水に溶かします。')+steps([`必要なmol: ${wn(m)} × ${wn(V)} ÷ 1000 ＝ ${n3(n)}mol`,`${Mt}。${n3(n)} × ${w(M)} ＝ <b>${n3(n*M)}g</b>`,`ビーカーで少なめの水に溶かし、${wn(V)}mL用のメスフラスコに移して、標線まで水を足す。`])+'<p class="note">水を先に決まった量入れてから溶かすと、全体の体積が変わってしまいます。</p>');share=`🧪 ${F.s} ${w(m)}mol/L を ${w(V)}mL → ${n3(n*M,3,1)}g`;return}
+  const m2=num('cm2');if(!m||!m2||!V)return ask('もとの濃度・うすめたあとの濃度・作る体積を入れてください。');if(m2>m)return bad('うすめたあとの濃度が、もとの濃度より大きくなっています。');const x=m2*V/m;
+  put(big('もとの溶液をとる量',n3(x)+' mL','この量をとって、水を足して全体を作る体積にします。')+steps([`うすめても、溶質のmolは変わらない。（もとの濃度）×（とる量）＝（あとの濃度）×（作る量）`,`${wn(m)} × とる量 ＝ ${wn(m2)} × ${wn(V)}`,`とる量 ＝ ${wn(m2)} × ${wn(V)} ÷ ${wn(m)} ＝ <b>${n3(x)}mL</b>`,`水を足して、全体を ${wn(V)}mL にする（水はおよそ ${n3(V-x)}mL）。`])+'<p class="warn">濃い硫酸をうすめるときは、かならず「水に硫酸を少しずつ」入れます。逆にすると、急に熱くなって飛びちるので危険です。実験は先生の指示にしたがってください。</p>');share=`🧪 ${w(m)}mol/L を ${n3(x,3,1)}mL とり、水で ${w(V)}mL に（${w(m2)}mol/L）`}
+// ---- pH・中和 ----
+function acid(put,ask,bad){
+  const p=rv('ps'),on=(i,b)=>$('d-'+i).hidden=!b;on('pc',p!=='3');on('pn',p!=='3');on('pa',p<'3');on('ph',p==='3');on('pv',p==='4');on('qc',p==='4');on('qn',p==='4');$('aw').hidden=true;
+  const c=num('pc'),n=num('pn')||1,a=num('pa')||1,big=(l,t,x)=>`<div class="lb">${tip(l,x)}</div><div class="big">${t}</div>`;
+  const bar=h=>{const x=20+Math.max(0,Math.min(14,h))/14*300;return`<svg viewBox="0 0 340 56" role="img" aria-label="pHの目もり"><defs><linearGradient id="g"><stop offset="0" stop-color="#ef4444"/><stop offset=".3" stop-color="#facc15"/><stop offset=".5" stop-color="#4ade80"/><stop offset=".72" stop-color="#38bdf8"/><stop offset="1" stop-color="#6366f1"/></linearGradient></defs><rect x="20" y="18" width="300" height="14" rx="7" fill="url(#g)"/>${[0,3,7,11,14].map(v=>`<text x="${20+v/14*300}" y="48" font-size="11" text-anchor="middle" fill="#475569">${v}</text>`).join('')}<path d="M${x} 20l-7-13h14z" fill="#1f2937"/></svg><div class="note">左ほど酸性、7が中性、右ほど塩基性（アルカリ性）です。</div>`};
+  if(p==='3'){if(nkEmpty('ph'))return ask('pHを入れると、水素イオン濃度が出ます。');const h=num('ph');if(h>14)return bad('このツールでは、pHは0〜14で入れてください。');const x=10**-h;put(big('水素イオン濃度 [H⁺]',n3(x)+' mol/L','水溶液1Lの中にある、水素イオンの物質量です。')+`<div class="sub">${Math.abs(h-7)<.005?'中性':h<7?'酸性':'塩基性'}・[OH⁻] ＝ ${n3(1e-14/x)} mol/L</div>`+bar(h)+steps([`[H⁺] ＝ 10<sup>−pH</sup> ＝ 10<sup>−${w(h)}</sup> ＝ <b>${n3(x)}mol/L</b>`,`[OH⁻] ＝ 1.0×10<sup>−14</sup> ÷ [H⁺] ＝ ${n3(1e-14/x)}mol/L`]));share=`🧪 pH ${w(h)} → [H⁺] ${n3(x,3,1)}mol/L`;return}
+  if(a>1)return bad('電離度は、0より大きく1以下の数です。');if(n>4||n%1)return bad('価数は、1〜4の整数で入れてください。');
+  if(p==='4'){const v=num('pv'),C=num('qc'),N=num('qn')||1;if(!c||!v||!C)return ask('酸（または塩基）の濃度と体積、相手の濃度を入れると、ちょうど中和する体積が出ます。');if(N>4||N%1)return bad('相手の価数は、1〜4の整数で入れてください。');const x=n*c*v/(N*C);
+    put(big('相手の水溶液の体積',n3(x)+' mL','ちょうど中和するのに必要な量です。')+steps(['ちょうど中和するとき、酸から出るH⁺のmolと、塩基から出るOH⁻のmolが同じ。',`価数 × 濃度 × 体積 が等しいので、${w(n)} × ${wn(c)} × ${wn(v)} ＝ ${w(N)} × ${wn(C)} × 体積`,`体積 ＝ <b>${n3(x)}mL</b>`])+'<p class="note">弱い酸や弱い塩基でも、中和に必要な量は電離度に関係しません。間違えやすいところです。</p>');share=`🧪 中和: ${w(c)}mol/L ${w(v)}mL（${w(n)}価）に ${w(C)}mol/L（${w(N)}価）を ${n3(x,3,1)}mL`;return}
+  if(!c)return ask(`${p==='1'?'酸':'塩基'}のモル濃度を入れると、pHが出ます。価数と電離度は、空欄なら1として計算します。`);
+  const x=c*n*a,y=(x+Math.sqrt(x*x+4e-14))/2,dl=x<1e-6,l=-Math.log10(y),h=p==='1'?l:14-l,I=p==='1'?'H⁺':'OH⁻',sg=Math.log10(x);
+  const st=[`[${I}] ＝ 価数 × 濃度 × 電離度 ＝ ${w(n)} × ${wn(c)} × ${wn(a)} ＝ <b>${n3(x)}mol/L</b>`];if(dl)st.push(`とてもうすいので、水から出る ${I} も無視できない。合わせると ${n3(y)}mol/L`);if(p==='1')st.push(`pH ＝ −log<sub>10</sub>(${n3(y)}) ＝ <b>${h.toFixed(2)}</b>`);else st.push(`[H⁺] ＝ 1.0×10<sup>−14</sup> ÷ ${n3(y)} ＝ ${n3(1e-14/y)}mol/L`,`pH ＝ −log<sub>10</sub>(${n3(1e-14/y)}) ＝ <b>${h.toFixed(2)}</b>`);
+  put(big('pH',h.toFixed(2),'水素イオン濃度を、10の何乗かで表した数です。25℃の値です。')+bar(h)+steps(st)+(x>1?'<p class="note">1mol/Lより濃い溶液では、実際のpHとのずれが大きくなります。</p>':'')+(n>1&&a===1?'<p class="note">2価以上の酸・塩基が全部電離したとして計算しています。</p>':''));share=`🧪 ${p==='1'?'酸':'塩基'} ${w(c)}mol/L（${w(n)}価・電離度${w(a)}）→ pH ${h.toFixed(2)}`}
+const nkEmpty=i=>$(i).value.trim()==='';
+function calc(){const m=rv('mode');[1,2,3,4].forEach(i=>$('b'+i).hidden=m!==''+i);$('aw').hidden=false;share='';$('out').innerHTML='';const put=t=>$('res').innerHTML=t,ask=t=>put(`<div class="sub" style="margin:0">${t}</div>`),bad=t=>put(`<p class="warn" style="margin:0">${esc(t)}</p>`);({1:moles,2:react,3:conc,4:acid})[m](put,ask,bad);if(m==='3'&&rv('cs')==='4')$('aw').hidden=true}
+[['fq','fo'],['eqq','eq']].forEach(([q,k])=>$(q).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$(k).value=b.dataset.v;$(k).dispatchEvent(new Event('input',{bubbles:true}))}));
+const mainEl=document.querySelector('main');['input','change'].forEach(t=>mainEl.addEventListener(t,e=>{if(!e.target.closest('.memo'))calc()}));
+window.btShare=()=>share;
+calc();window.addEventListener('load',calc);
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
