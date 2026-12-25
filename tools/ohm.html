@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>オームの法則・合成抵抗の計算｜直列・並列の図、電力と熱量、抵抗のカラーコード、LEDの抵抗（中2理科） | べんりツール箱</title>
+<meta name="description" content="電圧・電流・抵抗・電力のうち2つを入れると残りを計算する無料ツール。直列・並列の合成抵抗を回路の図と途中の式つきで表示。電熱線の熱量と水の温度、抵抗のカラーコードの読み方、LEDにつける抵抗の計算も可能。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.note{font-size:.85rem;color:var(--sub)}
+.opts>div{min-width:0}
+.opts h3{font-size:.95rem;margin:4px 0 0;display:flex;align-items:center;gap:6px}
+.md{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0 12px}
+.md.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.md label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-align:center;min-height:46px;padding:6px 4px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:700;font-size:.9rem;line-height:1.35;cursor:pointer}
+.md small{font-weight:500;font-size:.72rem;color:var(--sub)}
+.md input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0}
+.md label:has(input:checked){background:var(--accent);color:#fff;border-color:var(--accent)}
+.md label:has(input:checked) small{color:#dbeafe}
+.md label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts .md{margin:0}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g2>div{min-width:0}
+.tm{display:flex;align-items:center;gap:6px}
+.opts .tm input{width:100%;min-width:0;font-size:16px}
+.opts select{width:100%;font-size:16px}
+.tm span{flex:none;font-size:.9rem;white-space:nowrap}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.quick button{padding:6px 11px;font-size:.84rem;min-height:36px;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.7rem;font-weight:800;color:#1d4ed8;line-height:1.35;overflow-wrap:anywhere}
+.res .big small{font-size:.95rem;font-weight:600;color:var(--sub)}
+.res .sub{margin:6px 0 0;font-size:.92rem;line-height:1.8}
+.res svg{display:block;width:100%;height:auto;margin:10px 0 2px}
+.res ol,.res ul{margin:8px 0 0;padding-left:1.4em;line-height:1.8;font-size:.95rem}
+.warn{color:#b45309;font-weight:700;line-height:1.6;margin:6px 0 0;font-size:.92rem}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+.tw table{width:100%;border-collapse:collapse;font-size:.9rem}
+.tw th,.tw td{border-bottom:1px solid var(--line);padding:8px;text-align:right;white-space:nowrap}
+.tw th:first-child,.tw td:first-child{text-align:left}
+.tw th{background:#f8fafc;color:var(--sub);font-size:.8rem}
+.tw tr:last-child td{border-bottom:0}
+.tw tr.on td{background:#eff6ff;font-weight:700}
+.md.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g2{align-items:end}
+@media(max-width:350px){.md label{font-size:.8rem}.md small{font-size:.66rem}}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:8px 0 4px}.kv div{background:#f1f5f9;border-radius:10px;padding:7px 4px;text-align:center}.kv span{display:block;font-size:.76rem;color:var(--sub);font-weight:700}.kv b{font-size:1.05rem;overflow-wrap:anywhere}
+.opts select.us{width:auto;flex:none;padding-left:6px;padding-right:4px}.st{overflow-wrap:anywhere}.res details{margin-top:10px}.res summary{cursor:pointer;font-weight:700;padding:6px 0}.cl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;font-size:.88rem}.cl i{display:inline-block;width:16px;height:16px;border-radius:4px;border:1px solid #94a3b8;vertical-align:-3px;margin-right:2px}
+@media(max-width:350px){.tw th,.tw td{padding:8px 4px;font-size:.8rem}}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>電気の計算（オームの法則）</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">電圧・電流・抵抗・電力のうち2つを入れると、のこりが途中の式つきで出ます。直列・並列の合成抵抗、抵抗のカラーコード、LEDにつける抵抗の計算も可能。</p>
+<p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
+<div class="md "><label><input type="radio" name="mode" id="m1" value="1" checked><span>オームの法則</span><small>V・A・Ω・W</small></label><label><input type="radio" name="mode" id="m2" value="2"><span>直列・並列</span><small>合成抵抗と図</small></label><label><input type="radio" name="mode" id="m3" value="3"><span>抵抗の色</span><small>カラーコード</small></label><label><input type="radio" name="mode" id="m4" value="4"><span>LEDの抵抗</span><small>電子工作</small></label></div>
+<div class="opts" id="b1">
+  <h3>① わかっているものを2つ <button type="button" class="i" data-tip="4つのうち2つを入れると、のこりの2つを計算します。求めたいものは空欄のままにします。" aria-label="説明">i</button></h3>
+  <p class="note" style="margin:0">求めたいものは空欄のままで大丈夫です。</p>
+  <div class="g2"><div id="d-v"><div class="lbl"><label for="v">電圧（V）</label> <button type="button" class="i" data-tip="電気を流そうとするはたらきの大きさです。乾電池1本は1.5V、家のコンセントは100Vです。" aria-label="説明">i</button></div><div class="tm"><input id="v" type="number" inputmode="decimal" step="any" min="0" placeholder="例: 6"><span>V</span></div></div><div id="d-i"><div class="lbl"><label for="i">電流（I）</label> <button type="button" class="i" data-tip="電気が流れる量です。1A＝1000mA。単位はとなりで選べます。" aria-label="説明">i</button></div><div class="tm"><input id="i" type="number" inputmode="decimal" step="any" min="0" placeholder="例: 0.2"><select id="iu" class="us" aria-label="単位"><option value="1">A</option><option value="0.001">mA</option></select></div></div><div id="d-r"><div class="lbl"><label for="r">抵抗（R）</label> <button type="button" class="i" data-tip="電気の流れにくさです。数が大きいほど、電流が流れにくくなります。1kΩ＝1000Ω。" aria-label="説明">i</button></div><div class="tm"><input id="r" type="number" inputmode="decimal" step="any" min="0" placeholder="例: 30"><select id="ru" class="us" aria-label="単位"><option value="1">Ω</option><option value="1000">kΩ</option><option value="1000000">MΩ</option></select></div></div><div id="d-p"><div class="lbl"><label for="p">電力（P）</label> <button type="button" class="i" data-tip="1秒間に使う電気の力です。電圧 × 電流 で計算します。ドライヤーの「1200W」がこれです。" aria-label="説明">i</button></div><div class="tm"><input id="p" type="number" inputmode="decimal" step="any" min="0" placeholder="例: 1.2"><span>W</span></div></div></div>
+  <h3>② 流した時間（あれば） <button type="button" class="i" data-tip="時間を入れると、使った電気の量（電力量）や、出てきた熱の量も計算します。" aria-label="説明">i</button></h3>
+  <div class="g2"><div id="d-tm"><div class="lbl"><label for="tm">分</label> <button type="button" class="i" data-tip="電流を流した時間の「分」の部分です。" aria-label="説明">i</button></div><div class="tm"><input id="tm" type="number" inputmode="decimal" step="any" min="0" placeholder="例: 5"><span>分</span></div></div><div id="d-ts"><div class="lbl"><label for="ts">秒</label> <button type="button" class="i" data-tip="電流を流した時間の「秒」の部分です。分だけなら空欄でかまいません。" aria-label="説明">i</button></div><div class="tm"><input id="ts" type="number" inputmode="decimal" step="any" min="0" placeholder="例: 0"><span>秒</span></div></div></div>
+  <div id="d-wg"><div class="lbl"><label for="wg">あたためた水の重さ</label> <button type="button" class="i" data-tip="電熱線で水をあたためる実験の計算です。水1gを1℃上げるのに約4.2J必要なことを使います。水100mLは約100gです。" aria-label="説明">i</button></div><div class="tm"><input id="wg" type="number" inputmode="decimal" step="any" min="0" placeholder="例: 100"><span>g</span></div></div>
+</div>
+<div class="opts" id="b2">
+  <h3>① つなぎ方 <button type="button" class="i" data-tip="直列は1本の道、並列は道が分かれるつなぎ方です。まざった回路は2種類から選べます。" aria-label="説明">i</button></h3>
+  <div class="md "><label><input type="radio" name="sh" id="s1" value="s" checked><span>直列</span><small>1本の道</small></label><label><input type="radio" name="sh" id="s2" value="p"><span>並列</span><small>道が分かれる</small></label><label><input type="radio" name="sh" id="s3" value="a"><span>R1 と（R2・R3の並列）</span><small>まざった形①</small></label><label><input type="radio" name="sh" id="s4" value="b"><span>（R1＋R2）と R3 の並列</span><small>まざった形②</small></label></div>
+  <h3>② 抵抗の大きさ <button type="button" class="i" data-tip="使う分だけ入れます。空欄の抵抗は、ないものとして計算します。" aria-label="説明">i</button></h3>
+  <div class="g2"><div id="d-r1"><div class="lbl"><label for="r1">R1</label> <button type="button" class="i" data-tip="1つ目の抵抗の大きさです。" aria-label="説明">i</button></div><div class="tm"><input id="r1" type="number" inputmode="decimal" step="any" min="0" placeholder="例: 10"><span>Ω</span></div></div><div id="d-r2"><div class="lbl"><label for="r2">R2</label> <button type="button" class="i" data-tip="2つ目の抵抗の大きさです。" aria-label="説明">i</button></div><div class="tm"><input id="r2" type="number" inputmode="decimal" step="any" min="0" placeholder="例: 20"><span>Ω</span></div></div><div id="d-r3"><div class="lbl"><label for="r3">R3</label> <button type="button" class="i" data-tip="3つ目の抵抗の大きさです。" aria-label="説明">i</button></div><div class="tm"><input id="r3" type="number" inputmode="decimal" step="any" min="0" placeholder="例: 30"><span>Ω</span></div></div><div id="d-r4"><div class="lbl"><label for="r4">R4</label> <button type="button" class="i" data-tip="4つ目の抵抗の大きさです。" aria-label="説明">i</button></div><div class="tm"><input id="r4" type="number" inputmode="decimal" step="any" min="0" placeholder="例: 40"><span>Ω</span></div></div></div>
+  <div id="d-vv"><div class="lbl"><label for="vv">電源の電圧（あれば）</label> <button type="button" class="i" data-tip="入れると、それぞれの抵抗にかかる電圧と、流れる電流も出ます。" aria-label="説明">i</button></div><div class="tm"><input id="vv" type="number" inputmode="decimal" step="any" min="0" placeholder="例: 6"><span>V</span></div></div>
+</div>
+<div class="opts" id="b3">
+  <h3>① 調べ方 <button type="button" class="i" data-tip="抵抗器の色の帯から大きさを読むか、大きさから色を調べるかを選びます。" aria-label="説明">i</button></h3>
+  <div class="md "><label><input type="radio" name="cd" id="cd1" value="r" checked><span>色 → 大きさ</span></label><label><input type="radio" name="cd" id="cd2" value="c"><span>大きさ → 色</span></label></div>
+  <div id="bc">
+  <div class="lbl">帯の数 <button type="button" class="i" data-tip="よくある茶色っぽい抵抗は4本、青っぽい精度の高い抵抗は5本が多いです。" aria-label="説明">i</button></div>
+  <div class="md "><label><input type="radio" name="bn" id="bn4" value="4" checked><span>4本</span></label><label><input type="radio" name="bn" id="bn5" value="5"><span>5本</span></label></div>
+  <div class="g2" style="margin-top:10px"><div id="d-c1"><div class="lbl"><label for="c1">1本目</label> <button type="button" class="i" data-tip="抵抗のはしに近いほうの帯から読みます。金や銀の帯があるときは、それが右はしになるように持ちます。" aria-label="説明">i</button></div><select id="c1" class="bd"></select></div><div id="d-c2"><div class="lbl"><label for="c2">2本目</label> <button type="button" class="i" data-tip="2けた目の数字です。" aria-label="説明">i</button></div><select id="c2" class="bd"></select></div><div id="d-c3"><div class="lbl"><label for="c3">3本目</label> <button type="button" class="i" data-tip="5本の帯の抵抗だけにある、3けた目の数字です。" aria-label="説明">i</button></div><select id="c3" class="bd"></select></div><div id="d-c4"><div class="lbl"><label for="c4">かける数の帯</label> <button type="button" class="i" data-tip="数字のうしろに0を何個つけるかを表す帯です。" aria-label="説明">i</button></div><select id="c4" class="bd"></select></div><div id="d-c5"><div class="lbl"><label for="c5">誤差の帯</label> <button type="button" class="i" data-tip="表示の大きさから、何%までずれることがあるかを表します。金は±5%、茶は±1%です。" aria-label="説明">i</button></div><select id="c5" class="bd"></select></div></div>
+  </div>
+  <div id="bv"><div id="d-cv"><div class="lbl"><label for="cv">抵抗の大きさ</label> <button type="button" class="i" data-tip="調べたい抵抗の大きさです。単位はとなりで選べます。" aria-label="説明">i</button></div><div class="tm"><input id="cv" type="number" inputmode="decimal" step="any" min="0" placeholder="例: 4.7"><select id="cu" class="us" aria-label="単位"><option value="1">Ω</option><option value="1000">kΩ</option><option value="1000000">MΩ</option></select></div></div></div>
+</div>
+<div class="opts" id="b4">
+  <h3>① 電源とLED <button type="button" class="i" data-tip="LEDにそのまま電池をつなぐと、電流が流れすぎてこわれることがあります。それを防ぐ抵抗を計算します。" aria-label="説明">i</button></h3>
+  <div id="d-lv"><div class="lbl"><label for="lv">電源の電圧</label> <button type="button" class="i" data-tip="電池やUSBの電圧です。乾電池は1本1.5Vなので、2本直列なら3Vです。" aria-label="説明">i</button></div><div class="tm"><input id="lv" type="number" inputmode="decimal" step="any" min="0" placeholder="例: 5"><span>V</span></div></div>
+  <div class="quick" id="lvq"><button type="button" data-v="3">電池2本 3V</button><button type="button" data-v="4.5">電池3本 4.5V</button><button type="button" data-v="5">USB 5V</button><button type="button" data-v="9">角電池 9V</button><button type="button" data-v="12">12V</button></div>
+  <div id="d-lf"><div class="lbl"><label for="lf">LED1個の順電圧（VF）</label> <button type="button" class="i" data-tip="LEDが光っているときに、LEDにかかる電圧です。種類でちがうので、袋や説明書の「VF」の数字を入れるのが確実です。ボタンはめやすです。" aria-label="説明">i</button></div><div class="tm"><input id="lf" type="number" inputmode="decimal" step="any" min="0" placeholder="例: 2"><span>V</span></div></div>
+  <div class="quick" id="lfq"><button type="button" data-v="2">赤・黄 約2V</button><button type="button" data-v="3.2">青・白 約3.2V</button></div>
+  <div class="g2"><div id="d-li"><div class="lbl"><label for="li">流したい電流</label> <button type="button" class="i" data-tip="LEDに流す電流です。ふつうの小さいLED（5mmなど）は、10〜20mAがよく使われます。最大の値は説明書で確かめます。" aria-label="説明">i</button></div><div class="tm"><input id="li" type="number" inputmode="decimal" step="any" min="0" placeholder="例: 10"><span>mA</span></div></div><div id="d-ln"><div class="lbl"><label for="ln">直列の個数</label> <button type="button" class="i" data-tip="同じLEDを1列につなぐ数です。空欄なら1個として計算します。" aria-label="説明">i</button></div><div class="tm"><input id="ln" type="number" inputmode="decimal" step="any" min="0" placeholder="空欄は1"><span>個</span></div></div></div>
+</div>
+<div class="res" id="res" aria-live="polite"></div>
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>電気の計算のしかた</h2>
+<p>中学2年の理科で習う電流の計算と、電子工作でよく使う計算をまとめたツールです。答えだけでなく、途中の式と回路の図も出るので、宿題の答え合わせやテスト前の確認に使えます。</p>
+<h3>オームの法則</h3>
+<p><mark class="t">オームの法則</mark>は「電圧 ＝ 抵抗 × 電流」という関係です。水道にたとえると、<mark class="t">電圧</mark>は水を押す力、<mark class="t">電流</mark>は流れる水の量、<mark class="t">抵抗</mark>はホースの細さにあたります。<mark class="k">計算するときは、mAをAに、kΩをΩに直してから式に入れます。</mark>200mAを200のまま計算してしまうのが、いちばん多い間違いです。</p>
+<h3>直列と並列</h3>
+<p><mark class="t">直列回路</mark>の全体の抵抗は、そのままたし算です。<mark class="t">並列回路</mark>は、逆数をたしてから、最後にひっくり返します。<b>10Ω</b>と<b>15Ω</b>なら、直列で<b>25Ω</b>、並列で<b>6Ω</b>です。<mark class="k">並列にすると電気の通り道がふえるので、全体の抵抗はいちばん小さい抵抗よりも小さくなります。</mark></p>
+<h3>電力と熱</h3>
+<p><mark class="t">電力</mark>（W）は「電圧 × 電流」、<mark class="t">電力量</mark>（J）は「電力 × 秒」です。電熱線で水をあたためる問題は、水1gの温度を1℃上げるのに約4.2Jかかることを使います。時間は「分」ではなく「秒」に直すのを忘れないようにしましょう。</p>
+<h3>抵抗のカラーコードとLED</h3>
+<p>小さな抵抗器には、数字のかわりに色の帯がついています。これが<mark class="t">カラーコード</mark>です。4本の帯なら、はじめの2本が数字、3本目がかける数、4本目が誤差を表します。LEDを光らせるときは、電流が流れすぎないように抵抗を直列に入れます。<mark class="k">必要な大きさは「（電源の電圧 − LEDの順電圧）÷ 流したい電流」です。</mark>LEDの順電圧や最大の電流は種類でちがうので、買ったときの説明書の数字を使ってください。</p>
+<p>このツールは、電池やUSBなどの低い電圧での勉強や工作のためのものです。家のコンセントや配線の工事には使わないでください。電気代を知りたいときは「電気代計算」が使えます。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>上のボタンで、計算したいものを選びます。</li><li>わかっている数を入れます。求めたいものは空欄のままにします。</li><li>答え・図・途中の式が、すぐ下に出ます。</li></ol>
+  <div class="tips">💡 オームの法則は「わかっているもの2つ」を入れるのがコツです。単位（A・mA、Ω・kΩ）はとなりで選べます。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+
+const $=i=>document.getElementById(i),rv=n=>document.querySelector(`input[name=${n}]:checked`).value,num=i=>parseFloat($(i).value)||0;
+const tip=(l,x)=>`${l} <button type="button" class="i" data-tip="${x}" aria-label="説明">i</button>`;
+const r4=x=>+(+x).toPrecision(4),same=x=>Math.abs(r4(x)-x)<=Math.abs(x)*1e-9;
+const w=x=>x===0?'0':Math.abs(x)<1e-6||Math.abs(x)>=1e15?r4(x).toExponential():r4(x).toLocaleString('en-US',{maximumFractionDigits:12}),n=x=>(same(x)?'':'約')+w(x);
+const om=x=>x>=1e6?n(x/1e6)+'MΩ':x>=1e4?n(x/1e3)+'kΩ':n(x)+'Ω',am=x=>x<.01?`${n(x*1000)}mA（${w(x)}A）`:n(x)+'A'+(x<1?`（${w(x*1000)}mA）`:''),r3=x=>w(+x.toPrecision(3)),ta=i=>i<.1?r3(i*1000)+'mA':r3(i)+'A',tp=p=>p<.1?r3(p*1000)+'mW':r3(p)+'W',big=(l,t,x)=>`<div class="lb">${tip(l,x)}</div><div class="big">${t}</div>`;
+const steps=a=>`<div class="lb" style="margin-top:12px">${tip('計算のしかた','上から順に、答えの出し方をならべています。')}</div><ol class="st">${a.map(x=>`<li>${x}</li>`).join('')}</ol>`;
+const kv=a=>`<div class="kv">${a.map(([l,t])=>`<div><span>${l}</span><b>${t}</b></div>`).join('')}</div>`;
+let share='';
+// ---- オームの法則 ----
+const tri=f=>{const c=k=>f.includes(k)?'#fde68a':'#fff',t=(x,y,s)=>`<text x="${x}" y="${y}" font-size="26" font-weight="800" text-anchor="middle" fill="#1f2937">${s}</text>`;return`<svg viewBox="0 0 340 150" role="img" aria-label="オームの法則のおぼえ方の図"><g stroke="#1d4ed8" stroke-width="2.5" stroke-linejoin="round"><path d="M170 8L128 78H212Z" fill="${c('V')}"/><path d="M128 78L88 144H170V78Z" fill="${c('I')}"/><path d="M212 78L252 144H170V78Z" fill="${c('R')}"/></g>${t(170,64,'V')}${t(136,124,'I')}${t(204,124,'R')}<text x="8" y="30" font-size="12" fill="#475569">上 ÷ 下</text><text x="332" y="30" font-size="12" text-anchor="end" fill="#475569">横は かけ算</text></svg><p class="note" style="margin:0">黄色が、いま求めたもの。求めたい文字を指でかくすと、式が見えます。</p>`};
+function ohm(put,ask,bad){
+  let V=num('v'),I=num('i')*+$('iu').value,R=num('r')*+$('ru').value,P=num('p');const g=[['V',V],['I',I],['R',R],['P',P]];
+  if(g.some(x=>x[1]<0))return bad('0より大きい数を入れてください。');const h=g.filter(x=>x[1]>0).map(x=>x[0]).join('');
+  if(h.length<2)return ask('電圧・電流・抵抗・電力のうち、わかっているもの2つを入れると、のこりが出ます。');
+  if(h.length>2)return bad('入れるのは2つだけにしてください。求めたいものは空欄にします。');
+  const st=[],s={VI(){R=V/I;P=V*I;st.push(`抵抗 ＝ 電圧 ÷ 電流 ＝ ${n(V)} ÷ ${n(I)} ＝ <b>${om(R)}</b>`,`電力 ＝ 電圧 × 電流 ＝ ${n(V)} × ${n(I)} ＝ <b>${n(P)}W</b>`)},
+   VR(){I=V/R;P=V*I;st.push(`電流 ＝ 電圧 ÷ 抵抗 ＝ ${n(V)} ÷ ${n(R)} ＝ <b>${am(I)}</b>`,`電力 ＝ 電圧 × 電流 ＝ ${n(V)} × ${n(I)} ＝ <b>${n(P)}W</b>`)},
+   IR(){V=I*R;P=V*I;st.push(`電圧 ＝ 抵抗 × 電流 ＝ ${n(R)} × ${n(I)} ＝ <b>${n(V)}V</b>`,`電力 ＝ 電圧 × 電流 ＝ ${n(V)} × ${n(I)} ＝ <b>${n(P)}W</b>`)},
+   VP(){I=P/V;R=V/I;st.push(`電流 ＝ 電力 ÷ 電圧 ＝ ${n(P)} ÷ ${n(V)} ＝ <b>${am(I)}</b>`,`抵抗 ＝ 電圧 ÷ 電流 ＝ ${n(V)} ÷ ${n(I)} ＝ <b>${om(R)}</b>`)},
+   IP(){V=P/I;R=V/I;st.push(`電圧 ＝ 電力 ÷ 電流 ＝ ${n(P)} ÷ ${n(I)} ＝ <b>${n(V)}V</b>`,`抵抗 ＝ 電圧 ÷ 電流 ＝ ${n(V)} ÷ ${n(I)} ＝ <b>${om(R)}</b>`)},
+   RP(){I=Math.sqrt(P/R);V=I*R;st.push('電力 ＝ 電圧 × 電流 で、電圧 ＝ 抵抗 × 電流 なので、電力 ＝ 抵抗 × 電流 × 電流',`電流 × 電流 ＝ ${n(P)} ÷ ${n(R)} ＝ ${n(P/R)}。2回かけてこの数になるのは <b>${am(I)}</b>（√の計算）`,`電圧 ＝ 抵抗 × 電流 ＝ ${n(R)} × ${n(I)} ＝ <b>${n(V)}V</b>`)}};
+  s[h]();const U=$('iu').value!=='1'&&h.includes('I')||$('ru').value!=='1'&&h.includes('R');if(U)st.unshift('先に単位をそろえる（mAはAに、kΩはΩに）。'+(h.includes('I')&&$('iu').value!=='1'?`${w(num('i'))}mA ＝ ${w(I)}A。`:'')+(h.includes('R')&&$('ru').value!=='1'?`${w(num('r'))}${$('ru').value==='1000'?'kΩ':'MΩ'} ＝ ${w(R)}Ω。`:''));
+  const all={V:['電圧',n(V)+'V','電気を流そうとするはたらきの大きさです。'],I:['電流',am(I),'1秒間に流れる電気の量です。'],R:['抵抗',om(R),'電気の流れにくさです。'],P:['電力',n(P)+'W','1秒間に使う電気の力です。']},q=['V','I','R','P'].filter(k=>!h.includes(k));
+  let ex='',T=num('tm')*60+num('ts'),g2=num('wg');if(num('tm')<0||num('ts')<0||g2<0)return bad('時間と水の重さは、0以上で入れてください。');
+  if(T>0){const J=P*T;ex=kv([['電力量（熱の量）',n(J)+'J'],['Whで表すと',n(J/3600)+'Wh']]);st.push(`電力量 ＝ 電力 × 秒 ＝ ${n(P)} × ${n(T)} ＝ <b>${n(J)}J</b>（1Wh ＝ 3600J）`);
+    if(g2>0){const d=J/4.2/g2;ex+=big('水の温度の上がり方',n(d)+'℃','電熱線の熱がぜんぶ水に使われたとした、理くつの上での温度です。');st.push(`水1gを1℃上げるのに約4.2J。${n(J)} ÷ 4.2 ÷ ${n(g2)} ＝ <b>${n(d)}℃</b>`);ex+=`<p class="note">実験では、熱が空気や入れ物ににげるので、これより低くなります。${d>80?'また、水は100℃でふっとうするので、そこから先は上がりません。':''}</p>`}}
+  else if(g2>0)ex='<p class="note">水の温度は、流した時間も入れると出ます。</p>';
+  put(q.map(k=>big(...all[k])).join('')+ex+(q[0]==='P'?'':tri(q.join('')))+steps(st));share=`⚡ ${n(V)}V・${am(I)}・${om(R)}・${n(P)}W`}
+// ---- 直列・並列 ----
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+function net(put,ask,bad){
+  const s=rv('sh'),mix=s==='a'||s==='b';$('d-r4').hidden=mix;let r=[1,2,3,4].map(k=>num('r'+k));if(mix)r=r.slice(0,3);const V=num('vv');
+  if(r.some(x=>x<0)||V<0)return bad('抵抗と電圧は、0より大きい数を入れてください。');const L=r.map((x,k)=>({x,k:k+1})).filter(o=>o.x>0);
+  if(mix?L.length<3:L.length<2)return ask(mix?'R1・R2・R3 の3つを入れると、全体の抵抗が出ます。':'抵抗を2つ以上入れると、全体の抵抗（合成抵抗）が出ます。');
+  const S=s==='s'?L.map(o=>[[o]]):s==='p'?[L.map(o=>[o])]:s==='a'?[[[L[0]]],[[L[1]],[L[2]]]]:[[[L[0],L[1]],[L[2]]]];
+  const sum=a=>a.reduce((p,o)=>p+o.x,0),par=b=>1/b.reduce((p,q)=>p+1/sum(q),0),tot=S.reduce((p,b)=>p+par(b),0),st=[],pl=(v,l)=>{const z=par(v);st.push(`${l}は、逆数（1をその数で割ったもの）をたす: 1/R ＝ ${v.map(b=>'1/'+w(sum(b))).join(' ＋ ')}`);
+    if(v.every(b=>Number.isInteger(sum(b)))){const m=v.reduce((p,b)=>p/gcd(p,sum(b))*sum(b),1);if(m<1e6){const t=v.map(b=>m/sum(b)),q=t.reduce((a,b)=>a+b);st.push(`通分して ${t.map(x=>`${x}/${m}`).join(' ＋ ')} ＝ ${q}/${m}`,`ひっくり返して R ＝ ${m} ÷ ${q} ＝ <b>${n(z)}Ω</b>`);return}}
+    st.push(`1/R ＝ ${n(1/z)} なので、R ＝ 1 ÷ ${n(1/z)} ＝ <b>${n(z)}Ω</b>`)};
+  if(s==='s')st.push(`直列は、そのままたす: ${L.map(o=>w(o.x)).join(' ＋ ')} ＝ <b>${n(tot)}Ω</b>`);
+  if(s==='p')pl(S[0],'並列');
+  if(s==='a'){pl(S[1],'先に、並列の R2 と R3 をまとめる。並列');st.push(`のこりの R1 とは直列なので、たす: ${w(L[0].x)} ＋ ${n(par(S[1]))} ＝ <b>${n(tot)}Ω</b>`)}
+  if(s==='b'){st.push(`先に、上の道の R1 と R2（直列）をたす: ${w(L[0].x)} ＋ ${w(L[1].x)} ＝ ${n(L[0].x+L[1].x)}Ω`);pl(S[0],'これと R3 の並列')}
+  let tb='';if(V>0){const I=V/tot,row=[];st.push(`全体の電流 ＝ 電圧 ÷ 全体の抵抗 ＝ ${w(V)} ÷ ${n(tot)} ＝ <b>${am(I)}</b>`);S.forEach(b=>{const v=I*par(b);b.forEach(q=>{const i=v/sum(q);q.forEach(o=>row.push([o.k,o.x,i*o.x,i]))})});row.sort((a,b)=>a[0]-b[0]);
+    st.push(s==='s'?'直列では、どの抵抗にも同じ電流が流れる。電圧は 抵抗 × 電流 で分かれる':s==='p'?'並列では、どの抵抗にも電源と同じ電圧がかかる。電流は 電圧 ÷ 抵抗 で分かれる':s==='a'?`R1 の電圧は ${w(L[0].x)} × ${n(I)} ＝ ${n(I*L[0].x)}V。のこりの ${n(V-I*L[0].x)}V が、R2 と R3 の両方にかかる`:`上の道にも下の道にも ${w(V)}V がかかる。上の道は R1 と R2 に同じ電流が流れる`);
+    tb=`<div class="lb" style="margin-top:8px">${tip('それぞれの抵抗','かかる電圧と、流れる電流、使う電力です。')}</div><div class="tw" style="margin:6px 0"><table><tr><th>抵抗</th><th>電圧</th><th>電流</th><th>電力</th></tr>${row.map(([k,x,v,i])=>`<tr><td><b>R${k}</b><br>${om(x).replace('約','')}</td><td>${v<.1?r3(v*1000)+'mV':r3(v)+'V'}</td><td>${ta(i)}</td><td>${tp(v*i)}</td></tr>`).join('')}<tr class="on"><td>全体</td><td>${w(V)}V</td><td>${ta(I)}</td><td>${tp(V*I)}</td></tr></table></div>`}
+  // 図
+  const wd=S.map(b=>Math.max(...b.map(q=>q.length))),W=wd.reduce((a,b)=>a+b),u=280/W,rows=Math.max(...S.map(b=>b.length)),y0=30,dy=48,yb=y0+(rows-1)*dy+54,rs=(cx,y,o)=>`<rect x="${cx-19}" y="${y-8}" width="38" height="16" fill="#fff" stroke="#1d4ed8" stroke-width="2.5"/><text x="${cx}" y="${y-13}" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1f2937">R${o.k} ${om(o.x).replace('約','')}</text>`;
+  let x=30,g='',l='';S.forEach((b,j)=>{const ww=wd[j]*u,e=b.length>1?8:0;b.forEach((q,m)=>{const y=y0+m*dy;l+=`M${x+e} ${y}H${x+ww-e}`;q.forEach((o,t)=>g+=rs(x+e+(ww-2*e)*(t+.5)/q.length,y,o))});if(e){l+=`M${x} ${y0}H${x+ww}M${x+e} ${y0}V${y0+(b.length-1)*dy}M${x+ww-e} ${y0}V${y0+(b.length-1)*dy}`;g+=`<circle cx="${x+e}" cy="${y0}" r="3.5" fill="#334155"/><circle cx="${x+ww-e}" cy="${y0}" r="3.5" fill="#334155"/>`}x+=ww});
+  const svg=`<svg viewBox="0 0 340 ${yb+24}" role="img" aria-label="回路の図"><path d="${l}M30 ${y0}H14V${yb}H163M177 ${yb}H326V${y0}H310" fill="none" stroke="#334155" stroke-width="2.2"/>${g}<path d="M163 ${yb-15}V${yb+15}" stroke="#334155" stroke-width="2.5"/><path d="M177 ${yb-8}V${yb+8}" stroke="#334155" stroke-width="5"/><text x="150" y="${yb-7}" font-size="13" text-anchor="middle" fill="#dc2626" font-weight="700">＋</text><text x="191" y="${yb-7}" font-size="13" text-anchor="middle" fill="#1d4ed8" font-weight="700">−</text>${V>0?`<text x="200" y="${yb+18}" font-size="12" fill="#1f2937" font-weight="700">${w(V)}V</text>`:''}</svg>`;
+  const mn=Math.min(...L.map(o=>o.x));put(big('全体の抵抗（合成抵抗）',n(tot)+'Ω','いくつかの抵抗を、1つの抵抗と考えたときの大きさです。')+svg+tb+steps(st)+(s==='s'?'<p class="note">たしかめ: 直列の答えは、いちばん大きい抵抗より大きくなります。</p>':s==='p'?`<p class="note">たしかめ: 並列の答えは、いちばん小さい抵抗（${w(mn)}Ω）より小さくなります。最後にひっくり返すのを忘れると、ここで気づけます。</p>`:''));share=`⚡ ${s==='s'?'直列':s==='p'?'並列':s==='a'?'R1＋(R2とR3の並列)':'(R1＋R2)とR3の並列'} ${L.map(o=>om(o.x)).join('・')} → 合成抵抗 ${n(tot)}Ω`}
+// ---- カラーコード ----
+const C=[['黒','#111827'],['茶','#7c3f10'],['赤','#dc2626'],['橙','#f97316'],['黄','#facc15'],['緑','#16a34a'],['青','#2563eb'],['紫','#9333ea'],['灰','#9ca3af'],['白','#ffffff'],['金','#c9a227'],['銀','#cbd5e1']],TL={1:1,2:2,5:.5,6:.25,7:.1,10:5,11:10};
+const E24=[10,11,12,13,15,16,18,20,22,24,27,30,33,36,39,43,47,51,56,62,68,75,82,91],E12=[10,12,15,18,22,27,33,39,47,56,68,82];
+const opt=(i,a,f)=>$(i).innerHTML='<option value="">えらぶ</option>'+a.map(k=>`<option value="${k}">${C[k][0]}（${f(k)}）</option>`).join('');
+const D=[0,1,2,3,4,5,6,7,8,9],mu=k=>k===10?.1:k===11?.01:10**k;opt('c1',D.slice(1),k=>k);opt('c2',D,k=>k);opt('c3',D,k=>k);opt('c4',[...D,10,11],k=>'×'+(k===10?'0.1':k===11?'0.01':k<4?10**k:k<8?10**(k-4)+'万':10**(k-8)+'億'));opt('c5',[10,1,2,11,5,6,7],k=>'±'+TL[k]+'%');
+const pic=b=>{const five=b.length===5,X=five?[92,120,148,176,238]:[96,130,164,234];return`<svg viewBox="0 0 340 92" role="img" aria-label="抵抗の色の帯: ${b.map(k=>C[k][0]).join('・')}"><path d="M8 38H332" stroke="#94a3b8" stroke-width="5"/><rect x="72" y="12" width="196" height="52" rx="18" fill="${five?'#a5d8e6':'#ecd9b0'}" stroke="#64748b" stroke-width="1.5"/>${b.map((k,i)=>`<rect x="${X[i]}" y="12.800" width="14" height="50.400" fill="${C[k][1]}" stroke="#64748b" stroke-width=".7"/><text x="${X[i]+7}" y="84" font-size="13" font-weight="700" text-anchor="middle" fill="#1f2937">${C[k][0]}</text>`).join('')}</svg>`};
+function bands(x,d){let e=Math.floor(Math.log10(x)+1e-9)-(d-1),m=Math.round(x/10**e);if(m>=10**d){m=Math.round(m/10);e++}if(e<-2||e>9)return null;return{b:[...(''+m).split('').map(Number),e===-1?10:e===-2?11:e],ok:Math.abs(m*10**e-x)<x*1e-9}}
+const near=(x,E)=>{const e=Math.floor(Math.log10(x)+1e-9);let a=[];for(let k=e-2;k<=e;k++)E.forEach(v=>a.push(+(v*10**k).toPrecision(3)));a.push(+(100*10**e).toPrecision(3));return a};
+function color(put,ask,bad){
+  const c=rv('cd'),f=rv('bn')==='5';$('bc').hidden=c!=='r';$('bv').hidden=c!=='c';$('d-c3').hidden=!f;document.querySelector('label[for=c4]').textContent=(f?'4':'3')+'本目（かける数）';document.querySelector('label[for=c5]').textContent=(f?'5':'4')+'本目（誤差）';
+  if(c==='r'){const b=(f?['c1','c2','c3','c4','c5']:['c1','c2','c4','c5']).map(i=>$(i).value);if(b.some(x=>x===''))return ask('帯の色を左から順にえらぶと、抵抗の大きさが出ます。');const k=b.map(Number),d=k.slice(0,-2),v=+d.join('')*mu(k[k.length-2]),t=TL[k[k.length-1]],nm=k.map(x=>C[x][0]).join('・');
+    put(big('抵抗の大きさ',om(v)+` <small>±${t}%</small>`,'色の帯が表している大きさと、ずれの範囲です。')+pic(k)+`<div class="sub">実際の大きさは ${om(v*(1-t/100))} 〜 ${om(v*(1+t/100))} の範囲です。</div>`+steps([`${d.map(x=>`${C[x][0]}＝${x}`).join('、')} なので、数字は ${d.join('')}`,`${C[k[k.length-2]][0]}は ×${w(mu(k[k.length-2]))}。${+d.join('')} × ${w(mu(k[k.length-2]))} ＝ <b>${w(v)}Ω</b>${v>=1000?`（${v>=1e6?w(v/1e6)+'MΩ':w(v/1e3)+'kΩ'}）`:''}`,`最後の${C[k[k.length-1]][0]}は、±${t}% のずれがあるという意味`])+list());share=`🎨 ${nm} → ${om(v)} ±${t}%`;return}
+  const x=num('cv')*+$('cu').value;if(x<0)return bad('0より大きい数を入れてください。');if(!x)return ask('抵抗の大きさを入れると、色の帯が出ます。');const a=bands(x,2),b=bands(x,3);if(!a||x<.1)return bad('このツールで調べられるのは、0.1Ωから99GΩ（990億Ω）までです。');
+  const N=near(x,E24).sort((p,q)=>Math.abs(p-x)-Math.abs(q-x))[0],E=Math.abs(N-x)<x*1e-9;
+  if(!a.ok&&!(b&&b.ok))return bad(`0をのぞいた数字のけた数が多く、色の帯では表せない大きさです。いちばん近い、よく売られている大きさは ${om(N)} です。`);
+  put(big(`${om(x)} の色`,(a.ok?a:b).b.map(k=>C[k][0]).join('・'),'左から順の色です。このあとに、誤差の帯（金＝±5%、茶＝±1%など）がつきます。')+(a.ok?`<div class="sub">4本の帯（誤差±5%のとき）</div>${pic([...a.b,10])}`:'<p class="note">数字が3けたなので、4本の帯では表せません。</p>')+(b&&b.ok?`<div class="sub">5本の帯（誤差±1%のとき）</div>${pic([...b.b,1])}`:'')+(E?'<p class="note">E24という、よく売られている大きさの1つです。</p>':`<p class="note">この大きさは、よく売られているE24の大きさにはありません。いちばん近いのは <b>${om(N)}</b> です。</p>`)+list());share=`🎨 ${om(x)} → ${(a.ok?[...a.b,10]:[...b.b,1]).map(k=>C[k][0]).join('・')}`}
+const list=()=>`<details><summary>色と数字の一覧</summary><div class="cl">${C.map((c,k)=>`<div><i style="background:${c[1]}"></i>${c[0]} <b>${k<10?k:k===10?'×0.1':'×0.01'}</b></div>`).join('')}</div></details>`;
+// ---- LED ----
+function led(put,ask,bad){
+  const V=num('lv'),F=num('lf'),i=num('li')/1000,k=num('ln')||1;if([V,F,i,k].some(x=>x<0)||k%1)return bad('0より大きい数を入れてください。個数は整数です。');if(!V||!F||!i)return ask('電源の電圧・LEDの順電圧・流したい電流を入れると、必要な抵抗が出ます。');
+  const d=V-F*k;if(d<=1e-9)return bad(`電源の電圧が足りません。LED${k}個で ${w(F*k)}V 使うので、電源はそれより高くする必要があります。`+(k>1?'直列の個数をへらすか、':'')+'電圧の高い電源にしてください。');
+  const R=d/i,N=Math.min(...near(R,E12).filter(x=>x>=R*(1-1e-9))),I=d/N,P=I*I*N,need=[[.125,'1/8W'],[.25,'1/4W'],[.5,'1/2W'],[1,'1W'],[2,'2W'],[3,'3W'],[5,'5W'],[10,'10W']].find(x=>x[0]>=P*2),bb=bands(N,2);
+  put(big('使う抵抗',om(N),'計算した大きさ以上で、よく売られている大きさ（E12）の中からいちばん近いものです。大きめを選ぶと、電流が流れすぎません。')+(bb?pic([...bb.b,10]):'')+kv([['計算した大きさ',n(R)+'Ω'],['実際に流れる電流',n(I*1000)+'mA'],['抵抗が使う電力',n(P)+'W'],['抵抗の大きさ（W）',need?need[1]+'以上':'10Wより大']])
+   +(d<.5?'<p class="warn">抵抗に残る電圧が少ないので、電池がへったりLEDの個体差があったりすると、明るさが大きく変わります。電源の電圧を上げるか、個数をへらすと安定します。</p>':'')+(i>.03?'<p class="warn">30mAをこえています。ふつうの小さいLEDではこわれることがあるので、LEDの説明書の最大の電流を確かめてください。</p>':'')+(V>48?'<p class="warn">高い電圧はさわると危険です。家のコンセントには、この計算でつながないでください。</p>':'')
+   +steps([`抵抗にかかる電圧 ＝ 電源 − LEDの分 ＝ ${w(V)} − ${w(F)}${k>1?` × ${k}`:''} ＝ ${n(d)}V`,`抵抗 ＝ 電圧 ÷ 電流 ＝ ${n(d)} ÷ ${w(i)} ＝ <b>${n(R)}Ω</b>`,`売っている大きさにそろえて <b>${om(N)}</b>（電流は ${n(d)} ÷ ${w(N)} ＝ ${n(I*1000)}mA）`,`抵抗が使う電力は ${n(d)} × ${n(I)} ＝ ${n(P)}W。熱くなりすぎないように、2倍以上のゆとりがあるものを選ぶ`])+'<p class="note">LEDは向きがあります。長い足が＋、短い足が−です。並列にするときは、LED1列ごとに抵抗を1本ずつ入れます。</p>');share=`💡 ${w(V)}V・LED${k}個（VF ${w(F)}V・${w(i*1000)}mA）→ 抵抗 ${om(N)}`}
+function calc(){const m=rv('mode');[1,2,3,4].forEach(k=>$('b'+k).hidden=m!==''+k);share='';const put=t=>$('res').innerHTML=t,ask=t=>put(`<div class="sub" style="margin:0">${t}</div>`),bad=t=>put(`<p class="warn" style="margin:0">${t}</p>`);({1:ohm,2:net,3:color,4:led})[m](put,ask,bad)}
+[['lvq','lv'],['lfq','lf']].forEach(([q,k])=>$(q).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$(k).value=b.dataset.v;$(k).dispatchEvent(new Event('input',{bubbles:true}))}));
+const mainEl=document.querySelector('main');['input','change'].forEach(t=>mainEl.addEventListener(t,e=>{if(!e.target.closest('.memo'))calc()}));
+window.btShare=()=>share;
+calc();window.addEventListener('load',calc);
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
