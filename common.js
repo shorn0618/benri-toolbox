@@ -1026,6 +1026,16 @@
     }
   }
 
+  // 項目名を押したら入力欄に移る（ⓘボタンが先にある label は、ブラウザがⓘのほうを押してしまうため）。読み上げ用の名前も付ける
+  {const FLD='input:not([type=hidden]):not([type=button]),select,textarea',m=document.querySelector('main');
+    const bad=l=>l&&l.control&&l.control.matches('button.i')?l.querySelector(FLD):null;
+    const txt=e=>{const c=e.cloneNode(true);c.querySelectorAll('button,input,select,textarea,.u,small').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+    const name=e=>{if(e.labels&&e.labels.length&&[...e.labels].some(l=>l.control===e)||e.getAttribute('aria-label')||e.getAttribute('aria-labelledby')||e.title)return;
+      let t='',l=e.closest('label');if(l)t=txt(l);for(let x=e,n=0;!t&&x&&x!==m&&n<3;x=x.parentElement,n++){let q=x.previousElementSibling;while(q&&!t){if(!q.matches('.note,.lead,.res')&&!q.querySelector(FLD))t=txt(q);q=q.previousElementSibling}}
+      if(t&&t.length<=40)e.setAttribute('aria-label',t)};
+    if(m){m.querySelectorAll(FLD).forEach(name);m.addEventListener('focusin',e=>{if(e.target.matches(FLD))name(e.target)});
+      m.addEventListener('click',e=>{if(e.target.closest('button,a,'+FLD))return;const f=bad(e.target.closest('label'));if(!f||f.disabled)return;e.preventDefault();if(/^(checkbox|radio)$/.test(f.type))f.click();else f.focus()})}}
+
   // 入力をこの端末に覚えておく（次に開いたとき続きから。外部には送らない）
   // 行を足すタイプのツールは自分で保存しているので、そのキーを消すだけにする
   const OWN={'oshikatsu.html':'benri-oshikatsu-v1','fukushu.html':'benri-fukushu-v1','tsuhan.html':'benri-tsuhan-v1','caffeine.html':'benri-caffeine-v1','mokuhyo-ten.html':'benri-mokuhyo-v1','shukatsu.html':'benri-shukatsu-v1','jikanwari.html':'benri-jikanwari-v1','jisshitsu-jikyu.html':'benri-jjikyu-v1','schedule.html':'benri-schedule-v1','sotsugyo-tani.html':'benri-sotsugyo-v1','benkyo-keikaku.html':'benri-benkyo-v1','denki.html':'benri-denki-v1','gpa.html':'benri-gpa-v1','warikan.html':'benri-warikan','shohizei.html':'benri-shohizei','shusseki.html':'benri-shusseki-v1','kyuryobi.html':'benri-kyuryobi-v1','tanka.html':'benri-tanka-v1','counter.html':'benri-counter-v1','osake.html':'benri-osake-v1','subsc.html':'benri-subsc-v1'};
