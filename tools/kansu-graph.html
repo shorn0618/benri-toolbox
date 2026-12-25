@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>関数のグラフを描く｜式を入れるだけ・交点・漸近線・不等式の領域（数Ⅰ〜数Ⅲ） | べんりツール箱</title>
+<meta name="description" content="y=x³−3x、y=sin x、y=log x、x²+y²=4 のような式を入れるだけでグラフを描く無料ツール。3本まで重ねて、交点・x切片・y切片・極大と極小・漸近線を表示。不等式の表す領域や、文字 a を動かしてグラフの変化を見ることも可能。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lv{display:block;font-size:.82rem;margin:0 0 4px;padding-top:6px}
+.lv b{display:inline-block;background:#dbeafe;color:#1d4ed8;border-radius:6px;padding:1px 8px;margin-right:4px;font-size:.78rem}
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.opts>div{min-width:0}
+.seg2{display:flex;gap:6px;margin:0 0 12px}
+.seg2 label{flex:1;position:relative;display:flex;flex-direction:column;justify-content:center;text-align:center;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 3px;font-size:.88rem;font-weight:700;color:var(--sub);cursor:pointer;line-height:1.4}
+.seg2 small{font-weight:400;font-size:.68rem}
+.seg2 input{position:absolute;left:0;opacity:0;width:1px;height:1px}
+.seg2 label:has(input:checked){background:var(--accent);border-color:var(--accent);color:#fff}
+.seg2 label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts input[type=text]{width:100%;font-size:1.15rem;letter-spacing:.03em}
+.opts select{width:100%}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.85rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.75rem;font-weight:800;color:#1d4ed8;line-height:1.5;overflow-x:auto}
+.res .sub{margin:4px 0 0;font-size:.92rem;line-height:1.7}
+.stats{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+.stat .n{font-size:1.15rem;overflow-wrap:anywhere}
+.stat .n small{display:block;font-size:.8rem;font-weight:600;color:var(--sub)}
+#msg{font-weight:700;line-height:1.6;margin:4px 0 10px;color:#b45309}
+#msg:empty{display:none}
+.f{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.25;margin:0 2px;text-align:center}
+.f>i{align-self:stretch;font-style:normal;padding:0 4px}.f>i:first-child{border-bottom:1.6px solid currentColor}
+.v{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:1.06em}
+.rt{white-space:nowrap}.rt>i{font-style:normal;border-top:1.6px solid currentColor;padding:0 2px 0 1px}
+.quick{align-items:center;margin:0 0 10px}.quick button:not(.i){padding:6px 12px;font-size:.85rem;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700;min-height:36px}
+.kb{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:5px}.kb button{background:#f1f5f9;color:var(--text);border:1px solid var(--line);padding:0;min-height:40px;font-size:.95rem;font-weight:600}
+.dot{display:inline-block;width:13px;height:13px;border-radius:50%;flex:none}
+.rd{margin:5px 2px 0;font-size:.98rem;line-height:1.9;overflow-x:auto;min-height:1.9em}.rd.er{color:#b45309;font-weight:700;font-size:.9rem}.rd small{color:#b45309;font-weight:600;display:block;line-height:1.5;white-space:normal}
+.cv{position:relative;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:0 auto;max-width:560px}.cv canvas{display:block;width:100%;touch-action:none;cursor:grab}
+.zm{display:grid;grid-template-columns:1fr 1fr 1.7fr 1.5fr;gap:6px;max-width:560px;margin:8px auto}.zm button{min-height:44px;padding:4px 6px;font-weight:700;font-size:.9rem}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.pr{display:grid;grid-template-columns:auto 5em minmax(0,1fr);gap:8px;align-items:center}.pr input{width:100%}
+.pt{list-style:none;margin:0;padding:0;display:grid;gap:8px}.pt>li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0;line-height:1.9;overflow-wrap:anywhere}.pt p{margin:0 0 2px;font-size:.93rem}.pt p>b{display:inline-block;min-width:4.6em;color:var(--sub);font-size:.84rem}.pt .hd{display:flex;align-items:center;gap:7px;font-weight:700;margin:0 0 4px;font-size:1rem}
+details.mr{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 12px}details.mr summary{cursor:pointer;font-weight:700;font-size:.95rem}details.mr .two{margin-top:10px}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>関数のグラフを描く</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead"><span class="lv"><b>数Ⅰ</b><b>数Ⅱ</b><b>数Ⅲ</b>で使います</span>式を入れるだけでグラフを描きます。交点や切片、不等式の表す領域も！</p>
+<p class="note" style="margin:0 0 8px">※空欄の式は描きません。a・b の値は、入力しなければ「0」として計算します。</p>
+<div class="opts">
+<div><div class="lbl"><label for="f1"><i class="dot" style="background:#2563eb"></i>1つ目の式</label> <button type="button" class="i" data-tip="y=x^2−2x のような関数のほか、x^2+y^2=4 のような曲線、y>x+1 や 1≦x^2+y^2≦4 のような不等式も入れられます。y= は省いてもかまいません。" aria-label="説明">i</button></div><input type="text" id="f1" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="例: y=x^3-3x"></div><div class="rd" id="r1" hidden></div>
+<div><div class="lbl"><label for="f2"><i class="dot" style="background:#ea580c"></i>2つ目の式</label> <button type="button" class="i" data-tip="重ねて描く式です。1つ目のグラフとの交点も出ます。なければ空欄でかまいません。" aria-label="説明">i</button></div><input type="text" id="f2" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder=""></div><div class="rd" id="r2" hidden></div>
+<div><div class="lbl"><label for="f3"><i class="dot" style="background:#059669"></i>3つ目の式</label> <button type="button" class="i" data-tip="もう1つ重ねるときに入れます。なければ空欄でかまいません。" aria-label="説明">i</button></div><input type="text" id="f3" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder=""></div><div class="rd" id="r3" hidden></div>
+<div><div class="lbl">記号ボタン <button type="button" class="i" data-tip="えらんでいる式のらんに、記号を入れます。xⁿ は「^」が入るので、続けて指数を入れてください。log は自然対数（底が e）、log₂ は底が2です。底が10なら log_10(x) と入れます。" aria-label="説明">i</button></div><div class="kb" id="kb"><button type="button" data-k="x">x</button><button type="button" data-k="y">y</button><button type="button" data-k="^2">²</button><button type="button" data-k="^">xⁿ</button><button type="button" data-k="√(">√</button><button type="button" data-k="/">／</button><button type="button" data-k="(">(</button><button type="button" data-k=")">)</button><button type="button" data-k="|">|　|</button><button type="button" data-k="=">=</button><button type="button" data-k="&lt;">&lt;</button><button type="button" data-k="&gt;">&gt;</button><button type="button" data-k="≦">≦</button><button type="button" data-k="≧">≧</button><button type="button" data-k="π">π</button><button type="button" data-k="e">e</button><button type="button" data-k="sin(">sin</button><button type="button" data-k="cos(">cos</button><button type="button" data-k="tan(">tan</button><button type="button" data-k="log(">log</button><button type="button" data-k="log_2(">log₂</button><button type="button" data-k="a">a</button><button type="button" data-k="BS" aria-label="1文字消す">⌫</button></div></div>
+<div id="bp" hidden><div class="lbl">文字 a・b の値 <button type="button" class="i" data-tip="式に a や b を使うと、ここで値を変えられます。つまみを動かすと、グラフがどう変わるか見られます。" aria-label="説明">i</button></div>
+<div class="pr" id="wa"><label for="pa" class="v">a ＝</label><input type="text" id="pa" inputmode="text" autocomplete="off"><input type="range" id="ra" min="-5" max="5" step="0.1" value="0" data-nosave aria-label="a を動かす"></div>
+<div class="pr" id="wb" style="margin-top:6px"><label for="pb" class="v">b ＝</label><input type="text" id="pb" inputmode="text" autocomplete="off"><input type="range" id="rb" min="-5" max="5" step="0.1" value="0" data-nosave aria-label="b を動かす"></div></div>
+</div>
+<div class="quick" id="exs"></div>
+<h2 class="sub">グラフ <button type="button" class="i" data-tip="指で動かすと見る場所が変わり、2本の指で広げると大きくなります。1目もりは1です（広いはん囲では、まとめた目もりになります）。" aria-label="説明">i</button></h2>
+<div class="cv"><canvas id="cv" role="img" aria-label="グラフ"></canvas></div>
+<div class="zm"><button type="button" class="ghost" id="zi" aria-label="大きくする">＋</button><button type="button" class="ghost" id="zo" aria-label="小さくする">−</button><button type="button" class="ghost" id="zr">もとの位置</button><button type="button" class="ghost" id="sv">画像で保存</button></div>
+<p class="note" id="cap" style="font-size:.88rem;margin:0 2px 10px"></p>
+<div class="opts"><div class="two">
+<div><div class="lbl"><label for="ax">横の目もり</label> <button type="button" class="i" data-tip="sin・cos・tan のグラフは、π/2 や π の目もりにすると見やすくなります。おまかせは、式に sin などがあれば π にします。角はラジアンで計算します。" aria-label="説明">i</button></div><select id="ax" style="width:100%"><option value="0">おまかせ</option><option value="n">1、2、3…</option><option value="p">π/2、π…</option></select></div>
+<div><div class="lbl"><label for="x0">x の値</label> <button type="button" class="i" data-tip="この x のときの y の値を、下に出します。1/2 や π/6、√2 も入れられます。" aria-label="説明">i</button></div><input type="text" id="x0" autocomplete="off" style="font-size:1rem"></div></div>
+<label><input type="checkbox" id="lb" checked> 点の座標をグラフに書く <button type="button" class="i" data-tip="切片・交点・極大と極小の点に、座標を書きます。混み合うときは、はずすと見やすくなります。" aria-label="説明">i</button></label></div>
+<details class="mr"><summary>見るはん囲を数で決める</summary><div class="two">
+<div><div class="lbl"><label for="xa">x のはじめ</label> <button type="button" class="i" data-tip="グラフの左はしの x です。はじめとおわりの両方を入れると、そのはん囲で描きます。空欄ならおまかせです。" aria-label="説明">i</button></div><input type="text" id="xa" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder=""></div><div><div class="lbl"><label for="xb">x のおわり</label> <button type="button" class="i" data-tip="グラフの右はしの x です。空欄ならおまかせです。" aria-label="説明">i</button></div><input type="text" id="xb" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder=""></div><div><div class="lbl"><label for="ya">y のはじめ</label> <button type="button" class="i" data-tip="グラフのいちばん下の y です。空欄ならおまかせです。" aria-label="説明">i</button></div><input type="text" id="ya" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder=""></div><div><div class="lbl"><label for="yb">y のおわり</label> <button type="button" class="i" data-tip="グラフのいちばん上の y です。空欄ならおまかせです。" aria-label="説明">i</button></div><input type="text" id="yb" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder=""></div></div><p id="msg" aria-live="polite" style="margin-top:8px"></p></details>
+<h2 class="sub">読み取れること <button type="button" class="i" data-tip="いま画面に見えているはん囲で、切片・交点・極大と極小などをさがした結果です。コンピューターの計算で近い値をさがしているので、「約」が付いた数はめやすです。" aria-label="説明">i</button></h2>
+<ul class="pt" id="ot"></ul>
+
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>使い方</h2>
+<p>式のらんに <b>x^3-3x</b> のように入れると、すぐ下に読み取った式が、その下にグラフが出ます。思った形とちがうときは、まず読み取った式を見てください。<b>1/2x</b> は「2分の1 かける x」と読むので、分母が 2x のときは <b>1/(2x)</b> とかっこを付けます。グラフは指で動かせて、2本の指で大きさも変えられます。</p>
+<h2>入れられる式</h2>
+<p>整式、分数の式、√、|x|、2^x や e^x、log、sin・cos・tan が使えます。log だけなら<mark class="t">自然対数</mark>（底が e、数Ⅲの書き方）です。底が2なら <b>log_2(x)</b>、底が10なら <b>log_10(x)</b> と入れます。sin などの角は<mark class="t">ラジアン</mark>です。円の <b>x^2+y^2=4</b>、たての直線の <b>x=3</b> もそのまま描けます。</p>
+<h2>グラフをかくときに見る所</h2>
+<p>ノートにかくときは、<mark class="t">x切片</mark>（x軸と交わる点）、<mark class="t">y切片</mark>、<mark class="t">極大・極小</mark>、<mark class="t">漸近線</mark>の順にたしかめると形が決まります。漸近線は、グラフが限りなく近づいていく直線のことです。たとえば y=1/x は、x軸とy軸に近づきますが、ふれることはありません。まちがえやすいのは<mark class="k">√ や log の定義域</mark>。log x は、x が0以下の所にはグラフがありません。</p>
+<h2>不等式の表す領域</h2>
+<p><b>y&gt;x+1</b> は直線の上側、<b>x^2+y^2≦4</b> は円の内側を表します。2つ以上の不等式を入れると、<mark class="k">全部に当てはまる共通の部分だけ</mark>に色がつきます。≦ と ≧ は境界線をふくむので実線、＜ と ＞ はふくまないので点線です。どちら側かまよったら、(0, 0) を式に入れて、正しい式になるかたしかめるのが早道です。</p>
+<h2>文字 a を動かしてみる</h2>
+<p>式に <b>a</b> を入れると、つまみが出ます。<b>y=a*x^2</b> や <b>y=(x-a)^2</b> で動かすと、a が開き方や位置をどう変えるのかが目で見てわかります。場合分けの問題で、図を頭に思いうかべにくいときに試してみてください。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>式を入れます。3つまで重ねられます。</li><li>グラフを指で動かしたり、2本の指で大きくしたりします。</li><li>下の「読み取れること」で、交点や切片をたしかめます。</li></ol>
+  <div class="tips">💡 「例」のボタンを押すと、よく出る式が入ります。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+const $=id=>document.getElementById(id);
+const bad=m=>{throw{m}};
+//--CORE--
+// ---- 式の読み取り（eval は使わない）
+const PV={a:0,b:0},FN=['sin','cos','tan','log','ln','exp','abs','sqrt'];
+function norm(s){return String(s).replace(/³√/g,'∛').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g,c=>'^('+[...c].map(z=>'⁰¹²³⁴⁵⁶⁷⁸⁹⁻'.indexOf(z)).map(i=>i===10?'-':i).join('')+')').replace(/[₀-₉]+/g,c=>'_'+[...c].map(z=>z.charCodeAt(0)-8320).join('')).normalize('NFKC').toLowerCase()
+  .replace(/[−–—ー‐]/g,'-').replace(/[×∙・]/g,'*').replace(/÷/g,'/').replace(/≤|<=|=</g,'≦').replace(/≥|>=|=>/g,'≧').replace(/\*\*/g,'^').replace(/pi/g,'π').replace(/([\d.])\s+(?=[\d.])/g,'$1~').replace(/\s+/g,'')}
+function lex(s){const T=[];let i=0;while(i<s.length){if(s[i]==='~'){i++;continue}const r=s.slice(i),m=r.match(/^(?:\d+\.?\d*|\.\d+)/);if(m){T.push({t:'n',s:m[0]});i+=m[0].length;continue}
+  const f=FN.find(f=>r.startsWith(f)&&!(f==='exp'&&0));if(f){T.push({t:'f',s:f});i+=f.length;continue}
+  if(/[xyabeπ]/.test(r[0]))T.push({t:'v',s:r[0]});else if(/[-+*\/^()|√∛_{}]/.test(r[0]))T.push({t:r[0]==='{'?'(':r[0]==='}'?')':r[0]});else bad(/[a-z]/.test(r[0])?`文字「${r[0]}」は使えません。使える文字は x・y・a・b と、e・π です。`:`「${r[0]}」は読み取れません。`);i++}return T}
+function parse(s,notes=[]){const T=lex(s);let i=0,ab=0;const pk=()=>T[i]||{t:'$'},is=t=>pk().t===t,eat=t=>is(t)?(i++,1):0,need=t=>eat(t)||bad('かっこの数が合いません。');
+  if(!T.length)bad('＝ や ＜ の、片方に式がありません。');
+  const starts=()=>/^[nfv(√∛]$/.test(pk().t)||is('|')&&!ab;
+  function sum(){let a;if(eat('-'))a={t:'neg',a:prod()};else{eat('+');a=prod()}while(is('+')||is('-')){const o=T[i++].t;a={t:o,a,b:prod()}}return a}
+  function prod(){let a=una(),dv=false;for(;;){if(eat('*')){a={t:'*',a,b:una()};dv=false}else if(eat('/')){if(a.t==='f'&&a.np)notes.push('sin x/2 のような形は、(sin x)/2 と読みました。角を分数にするときは sin(x/2) としてください。');a={t:'/',a,b:una()};dv=true}else if(starts()){if(dv)notes.push('分数のうしろの文字は、分数の外にあると読みました。分母に入れるときは 1/(2x) のように、かっこを付けてください。');if(is('n'))bad('数と文字の順番をたしかめてください（かけ算は * か 2x の形で入れます）。');a={t:'*',a,b:pow()};dv=false}else return a}}
+  function una(){if(eat('-'))return{t:'neg',a:una()};eat('+');return pow()}
+  function pow(){const a=pri();return eat('^')?{t:'^',a,b:expo()}:a}
+  function expo(){if(eat('-'))return{t:'neg',a:expo()};const a=pri();return eat('^')?{t:'^',a,b:expo()}:a}
+  function par(){const o=ab;ab=0;const r=sum();need(')');ab=o;return r}
+  // かっこなしの中身（sin 2x、log x など）
+  function arg(){if(eat('('))return[par(),0];if(eat('-'))return[{t:'neg',a:arg()[0]},1];if(!starts()||is('f'))bad('sin や log のうしろに、x などの中身を入れてください。');let a=pow(),c=a.t==='n'||a.t==='v'&&/[eπ]/.test(a.s);while(is('v')||is('(')&&c){if(!is('('))c=c&&/[eπ]/.test(pk().s);a={t:'*',a,b:pow()}}return[a,1]}
+  function pri(){const k=T[i++];if(!k)bad('式がとちゅうで終わっています。');
+    if(k.t==='n'||k.t==='v')return{t:k.t,s:k.s};if(k.t==='(')return{t:'p',a:par()};
+    if(k.t==='|'){const o=ab;ab=1;const a=sum();ab=o;if(!eat('|'))bad('絶対値の | の数が合いません。');return{t:'f',s:'abs',a}}
+    if(k.t==='√'||k.t==='∛'){let a;if(eat('('))a=par();else a=pow();return{t:'f',s:k.t==='√'?'sqrt':'cbrt',a}}
+    if(k.t==='f'){let b=null,p=null;if(k.s==='log'){if(eat('_')){b=eat('(')?par():pri()}else if(is('n')&&(T[i+1]||{}).t==='(')b={t:'n',s:T[i++].s}}
+      if(is('^')){i++;p=expo();if(p.t==='neg'||p.t==='p'&&p.a.t==='neg')bad('sin⁻¹ のような逆三角関数は使えません。1/sin(x) のように入れてください。')}
+      const[a,np]=arg(),r={t:'f',s:k.s,a,b,np};return p?{t:'^',a:r,b:p,fp:1,np}:r}
+    bad(k.t===')'?'かっこの数が合いません。':k.t==='|'?'絶対値の | の数が合いません。':`「${k.t}」の前に、数か文字が必要です。`)}
+  const r=sum();if(i<T.length)bad(is(')')?'かっこの数が合いません。':is('_')?'「_」は log_2(x) のように、log のすぐうしろで使います。':'式の書き方をたしかめてください。');return r}
+const U1={sin:Math.sin,cos:Math.cos,tan:Math.tan,log:Math.log,ln:Math.log,exp:Math.exp,abs:Math.abs,sqrt:Math.sqrt,cbrt:Math.cbrt};
+function comp(n){const A=n.a&&comp(n.a),B=n.b&&comp(n.b);switch(n.t){case'n':{const v=+n.s;return()=>v}case'v':return n.s==='x'?(x,y)=>x:n.s==='y'?(x,y)=>y:n.s==='e'?()=>Math.E:n.s==='π'?()=>Math.PI:()=>PV[n.s];
+  case'+':return(x,y)=>A(x,y)+B(x,y);case'-':return(x,y)=>A(x,y)-B(x,y);case'*':return(x,y)=>A(x,y)*B(x,y);case'/':return(x,y)=>A(x,y)/B(x,y);case'^':return(x,y)=>A(x,y)**B(x,y);case'neg':return(x,y)=>-A(x,y);case'p':return A;
+  case'f':if(n.b)return(x,y)=>{const b=B(x,y);return b>0&&b!==1?Math.log(A(x,y))/Math.log(b):NaN};return(f=>(x,y)=>f(A(x,y)))(U1[n.s])}}
+const has=(n,r)=>!!n&&(n.t==='v'&&r.test(n.s)||has(n.a,r)||has(n.b,r)),trig=n=>!!n&&(n.t==='f'&&/sin|cos|tan/.test(n.s)||trig(n.a)||trig(n.b));
+// 値がなくなったり無限に大きくなったりする所（分母・tan・log の中・負の指数の底）
+function sing(n,L=[]){if(!n)return L;if(n.t==='/'&&has(n.b,/x/))L.push(comp(n.b));if(n.t==='f'&&n.s==='tan'){const g=comp(n.a);L.push((x,y)=>Math.cos(g(x,y)))}if(n.t==='f'&&/^(log|ln)$/.test(n.s)&&has(n.a,/x/))L.push(comp(n.a));if(n.t==='^'&&has(n.a,/x/)&&!(!has(n.b,/[xy]/)&&comp(n.b)(0,0)>0))L.push(comp(n.a));sing(n.a,L);return sing(n.b,L)}
+// 1つの欄 → {rel:[{F,op,ex(x)…}]}。op は = < > ≦ ≧
+function item(src){let s=norm(src),notes=[];if(!s)return null;s=s.replace(/f\(x\)/g,'y');const P=s.split(/([=<>≦≧])/);if(P.length>5)bad('＝ や ＜ は、2つまでにしてください。');
+  if(P.length===1){const n=parse(s,notes);if(has(n,/y/))bad('y をふくむ式には、＝ や ＜ を付けてください（例: x^2+y^2=4）。');P.unshift('y','=')}
+  const E=[];for(let i=0;i<P.length;i+=2)E.push(parse(P[i],notes));if(P.length===5&&(P[1]==='='||P[3]==='='||/[<≦]/.test(P[1])!==/[<≦]/.test(P[3])))bad('2つの記号は、1≦x≦3 のように向きをそろえてください。');
+  const rel=[];for(let i=1;i<P.length;i+=2){let a=E[(i-1)/2],b=E[(i+1)/2],op=P[i];if(!has(a,/[xy]/)&&!has(b,/[xy]/))bad('x か y をふくむ式を入れてください。');
+    const A=comp(a),B=comp(b),F=(x,y)=>A(x,y)-B(x,y),r={F,op,a,b,S:[]};
+    if(a.t==='v'&&a.s==='y'&&!has(b,/y/)){r.f=x=>B(x,0);r.S=sing(b);r.ex=1}else if(b.t==='v'&&b.s==='y'&&!has(a,/y/)){r.f=x=>A(x,0);r.S=sing(a);r.ex=1}
+    else if(has(a,/y/)||has(b,/y/)){let k=null,ok=true;for(const x of[-2.37,-.61,.83,1.94,3.3]){const u=F(x,0),v=F(x,1),w=F(x,2.5);if(!isFinite(u+v+w)||Math.abs((w-v)/1.5-(v-u))>1e-9*(1+Math.abs(u)+Math.abs(w))||k!==null&&Math.abs(v-u-k)>1e-9*(1+Math.abs(u)+Math.abs(v))){ok=false;break}k=v-u}
+      if(ok&&Math.abs(k)>1e-9){r.f=x=>-F(x,0)/(F(0.83,1)-F(0.83,0));r.S=[...sing(a),...sing(b)]}}
+    rel.push(r)}
+  return{E,ops:P.filter((_,i)=>i%2),rel,notes:[...new Set(notes)],trig:E.some(trig),pa:E.some(e=>has(e,/a/)),pb:E.some(e=>has(e,/b/)),ineq:rel[0].op!=='='}}
+// ---- 点さがし
+const snap=x=>{for(let q=1;q<=12;q++){const r=Math.round(x*q)/q;if(Math.abs(r-x)<2e-8*Math.max(1,Math.abs(x)))return r===0?0:r}return x};
+function bis(f,a,b){let fa=f(a);for(let i=0;i<70;i++){const m=(a+b)/2,v=f(m);if(v===0)return m;if((v<0)===(fa<0)){a=m;fa=v}else b=m}return(a+b)/2}
+// ある所（finite）と ない所 の境目
+function edge(f,a,b){const fa=isFinite(f(a));for(let i=0;i<60;i++){const m=(a+b)/2;if(isFinite(f(m))===fa)a=m;else b=m}return fa?a:b}
+function scan(f,xa,xb,n=1500){const d=(xb-xa)/n,X=[],Y=[];for(let i=0;i<=n;i++){const x=xa+d*(i+(i&&i<n?.0123:0));X.push(x);Y.push(f(x))}return{X,Y,d}}
+const uniq=(L,e=1e-6)=>{L.sort((a,b)=>a-b);return L.filter((x,i)=>!i||x-L[i-1]>e*Math.max(1,Math.abs(x)))};
+function extr(f,s){const{X,Y}=s,R=[],h=1e-5,df=x=>f(x+h)-f(x-h);for(let i=1;i<X.length-1;i++){const[a,b,c]=[Y[i-1],Y[i],Y[i+1]];if(!isFinite(a+b+c))continue;const t=1e-12*(1+Math.abs(b)),up=b-a>t&&b-c>t,dn=a-b>t&&c-b>t;if(!up&&!dn){// ちょうど2点にまたがる頂点
+      if(i<X.length-2&&isFinite(Y[i+2])&&Math.abs(b-c)<=t&&((b-a>t&&c-Y[i+2]>t)||(a-b>t&&Y[i+2]-c>t))){const x=snap(bis(df,X[i-1],X[i+2]));R.push({x,y:f(x),k:b>a?1:-1})}continue}
+    const l=df(X[i-1]),r=df(X[i+1]);let x;if(l*r<0)x=bis(df,X[i-1],X[i+1]);else{let u=X[i-1],v=X[i+1];const g=up?f:z=>-f(z);for(let k=0;k<80;k++){const p=u+(v-u)/3,q=v-(v-u)/3;if(g(p)<g(q))u=p;else v=q}x=(u+v)/2}
+    x=snap(x);const y=f(x);if(!isFinite(y)||Math.abs(f(x+1e-7)-y)>1e-3*(1+Math.abs(y))||Math.abs(f(x-1e-7)-y)>1e-3*(1+Math.abs(y))||(up?y<b-t:y>b+t))continue;R.push({x,y,k:up?1:-1})}return R}
+function roots(f,xa,xb,n){const s=scan(f,xa,xb,n),{X,Y}=s,R=[];let z=0;for(let i=0;i<X.length;i++){if(Y[i]===0){R.push(X[i]);if(++z>20)return null}if(!i)continue;const a=Y[i-1],b=Y[i];if(isFinite(a)&&isFinite(b)){if(a*b<0){const x=bis(f,X[i-1],X[i]),v=Math.abs(f(x));if(v<1e-6*(1+Math.min(Math.abs(a),Math.abs(b)))||Math.abs(f(snap(x)))<1e-12)R.push(snap(x))}}else if(isFinite(a)!==isFinite(b)){const x=edge(f,X[i-1],X[i]),y=snap(x);if(Math.abs(f(x))<1e-6)R.push(y)}}
+  let m=0;for(const y of Y)if(Math.abs(y)<1e-11)m++;if(m>X.length/3)return null;
+  extr(f,s).forEach(e=>{if(Math.abs(e.y)<1e-9)R.push(e.x)});return uniq(R)}
+const singX=(r,xa,xb)=>uniq((r.S||[]).flatMap(g=>roots(x=>g(x,0),xa,xb)||[]));
+// x0 に近づくと無限に大きく（小さく）なるか
+function dive(f,x0,d){const v=[1e-2,1e-4,1e-6,1e-8].map(h=>f(x0+d*h));if(v.some(isNaN))return 0;if(!isFinite(v[3]))return Math.sign(v[3]);const a=v[1]-v[0],b=v[2]-v[1],c=v[3]-v[2];return a*b>0&&b*c>0&&Math.abs(b)>.9*Math.abs(a)&&Math.abs(c)>.9*Math.abs(b)?Math.sign(c):0}
+// 横・ななめの漸近線
+function asym(f){const R=[];for(const s of[1,-1]){const X=[1e3,1e4,1e5].map(v=>v*s),Y=X.map(f);if(Y.some(y=>!isFinite(y)))continue;let m=(Y[2]-Y[1])/(X[2]-X[1]);m=Math.abs(m)<1e-6?0:near(m,1e-6);let c=near(Y[2]-m*X[2],2e-4);const e=X.map((x,i)=>Math.abs(Y[i]-m*x-c)),t=1e-9*(1+Math.abs(Y[2]));if(e[2]>2e-4+t||e[2]>e[1]+t||e[1]>e[0]+t||e[0]>.05)continue;let real=e.some(z=>z>1e-8&&z<1e-3);for(let k=1;k<400&&!real;k++){const x=s*k*.1003,z=Math.abs(f(x)-m*x-c);if(z>1e-11&&z<1e-3)real=true}if(!real)continue; /* |x| のように、途中からぴったり重なるものは漸近線にしない */if(!R.some(r=>r.m===m&&Math.abs(r.c-c)<1e-3))R.push({m,c,s})}return R}
+const near=(v,e)=>{for(let q=1;q<=12;q++){const r=Math.round(v*q)/q;if(Math.abs(r-v)<e)return r===0?0:r}return v};
+function info(r,xa,xb,ya,yb){const o={};if(r.f){const f=r.f,s=scan(f,xa,xb);o.sx=singX(r,xa,xb);const z=roots(f,xa,xb);o.zero=z?z.filter(x=>isFinite(f(x))||Math.abs(f(x+1e-9))<1e-6||Math.abs(f(x-1e-9))<1e-6).filter(x=>isFinite(f(x))||!o.sx.some(q=>Math.abs(q-x)<1e-7)):null;o.y0=isFinite(f(0))?f(0):null;o.ex=extr(f,s);
+    o.va=[];o.hole=[];for(const x of o.sx){if(dive(f,x,1)||dive(f,x,-1))o.va.push(x);else if(!isFinite(f(x))){const u=f(x-1e-6),v=f(x+1e-6);if(isFinite(u+v)&&Math.abs(u-v)<1e-4*(1+Math.abs(u)))o.hole.push({x,y:near((u+v)/2,1e-5)})}}o.as=asym(f)}
+  else{o.zero=roots(x=>r.F(x,0),xa,xb);const y=roots(y=>r.F(0,y),ya,yb);o.ys=y}return o}
+// 曲線の線分（x²+y²=4 など。マス目ごとに符号の変わる所をつなぐ）
+function march(F,v,nx,ny){const dx=(v.xb-v.xa)/nx,dy=(v.yb-v.ya)/ny,X=i=>v.xa+(i+.0137)*dx,Y=j=>v.ya+(j+.0171)*dy,G=[];for(let j=0;j<=ny;j++){const r=new Float64Array(nx+1);for(let i=0;i<=nx;i++)r[i]=F(X(i),Y(j));G.push(r)}
+  const cut=(x0,y0,a,x1,y1,b)=>{if(!(a<0&&b>=0||a>=0&&b<0))return null;let p=0,q=1,fa=a;for(let k=0;k<22;k++){const m=(p+q)/2,z=F(x0+(x1-x0)*m,y0+(y1-y0)*m);if(z<0===fa<0)p=m;else q=m}const m=(p+q)/2,z=Math.abs(F(x0+(x1-x0)*m,y0+(y1-y0)*m));return z>Math.max(Math.abs(a),Math.abs(b))*.5+1e-12?null:[x0+(x1-x0)*m,y0+(y1-y0)*m]};
+  const S=[];for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const a=G[j][i],b=G[j][i+1],c=G[j+1][i+1],d=G[j+1][i],n=(a<0)+(b<0)+(c<0)+(d<0);if(!n||n===4||!isFinite(a+b+c+d))continue;const x0=X(i),x1=X(i+1),y0=Y(j),y1=Y(j+1),P=[cut(x0,y0,a,x1,y0,b),cut(x1,y0,b,x1,y1,c),cut(x1,y1,c,x0,y1,d),cut(x0,y1,d,x0,y0,a)].filter(Boolean);if(P.length===2)S.push(P);else if(P.length===4){const m=F((x0+x1)/2,(y0+y1)/2);if(m<0===a<0)S.push([P[0],P[1]],[P[2],P[3]]);else S.push([P[0],P[3]],[P[1],P[2]])}}return S}
+// 2つの交点。null は「重なっている」
+function cross(r,s,v){if(!r.f&&s.f)[r,s]=[s,r];if(r.f){const z=roots(x=>s.f?r.f(x)-s.f(x):s.F(x,r.f(x)),v.xa,v.xb);if(!z)return null;return z.map(x=>({x,y:near(r.f(x),1e-9)})).filter(p=>isFinite(p.y)&&p.y>=v.ya&&p.y<=v.yb)}
+  const R=[];for(const[p,q]of march(r.F,v,120,120)){const a=s.F(...p),b=s.F(...q);if(!(a*b<=0))continue;let x=(p[0]+q[0])/2,y=(p[1]+q[1])/2;for(let k=0;k<30;k++){const h=1e-6,u=r.F(x,y),w=s.F(x,y),A=(r.F(x+h,y)-r.F(x-h,y))/2/h,B=(r.F(x,y+h)-r.F(x,y-h))/2/h,C=(s.F(x+h,y)-s.F(x-h,y))/2/h,D=(s.F(x,y+h)-s.F(x,y-h))/2/h,t=A*D-B*C;if(!t||!isFinite(t))break;x-=(u*D-w*B)/t;y-=(A*w-C*u)/t}
+    if(Math.abs(r.F(x,y))+Math.abs(s.F(x,y))<1e-8&&!R.some(o=>Math.hypot(o.x-x,o.y-y)<1e-5))R.push({x:near(x,1e-7),y:near(y,1e-7)})}
+  return R.filter(p=>p.x>=v.xa&&p.x<=v.xb&&p.y>=v.ya&&p.y<=v.yb).sort((a,b)=>a.x-b.x)}
+// ---- 数の見た目。ぴったりの形が見つからなければ「約」
+const M='−',sg=v=>v<0?M:'';
+function nice(v,pi,H=1){if(Math.abs(v)<1e-9)return'0';const a=Math.abs(v),T=1e-8*Math.max(1,a),fr=(n,d)=>d===1?n:H?`<span class="f"><i>${n}</i><i>${d}</i></span>`:`${n}/${d}`;
+  const t=Math.round(a*1000)/1000;if(Math.abs(t-a)<T)return sg(v)+t;
+  if(pi)for(const q of[1,2,3,4,6,12]){const n=Math.round(a/Math.PI*q);if(n&&n<200&&Math.abs(n*Math.PI/q-a)<T)return sg(v)+fr((n===1?'':n)+'π',q)}
+  for(let q=2;q<=12;q++){const n=Math.round(a*q);if(Math.abs(n/q-a)<T)return sg(v)+fr(n,q)}
+  for(const q of[1,2,3,4]){const w=a*a*q*q,n=Math.round(w);if(n>1&&n<2000&&Math.abs(Math.sqrt(n)/q-a)<T){let k=1,m=n;for(let d=2;d*d<=m;)if(m%(d*d)===0){m/=d*d;k*=d}else d++;return sg(v)+fr((k>1?k:'')+(H?`<span class="rt">√<i>${m}</i></span>`:'√'+m),q)}}
+  if(Math.abs(a-Math.E)<T)return sg(v)+'e';if(Math.abs(a-1/Math.E)<T)return sg(v)+fr(1,'e');
+  return'約'+sg(v)+(a>=1e6||a<1e-3?a.toExponential(2):a.toFixed(a<100?3:1))}
+//--UI--
+const COL=['#2563eb','#ea580c','#059669'],V=s=>`<i class="v">${s}</i>`;
+// 読み取った式を、教科書の形で
+function pr(n){const w=(m,c)=>c?`(${pr(m)})`:pr(m),un=m=>m.t==='p'?m.a:m;switch(n.t){case'n':return n.s;case'v':return n.s==='π'?'π':V(n.s);case'p':return`(${pr(n.a)})`;case'neg':return M+pr(n.a);case'+':return`${pr(n.a)} ＋ ${pr(n.b)}`;case'-':return`${pr(n.a)} ${M} ${pr(n.b)}`;
+  case'*':{const r=un(n.b),num=n.b.t==='n'||n.b.t==='^'&&n.b.a.t==='n'||n.b.t==='neg'||n.b.t==='/'&&n.b.a.t==='n';return pr(n.a)+(num?' × ':n.a.t==='f'||n.a.fp?' ':'')+pr(n.b)}case'/':return`<span class="f"><i>${pr(un(n.a))}</i><i>${pr(un(n.b))}</i></span>`;
+  case'^':if(n.fp)return`${n.a.s}<sup>${pr(un(n.b))}</sup>${n.a.np?' '+pr(n.a.a):`(${pr(n.a.a)})`}`;return`${n.a.t==='f'&&n.a.s!=='abs'?`(${pr(n.a)})`:pr(n.a)}<sup>${pr(un(n.b))}</sup>`;
+  case'f':if(n.s==='abs')return`|${pr(n.a)}|`;if(n.s==='sqrt'||n.s==='cbrt')return`${n.s==='cbrt'?'<sup>3</sup>':''}<span class="rt">√<i>${pr(n.a)}</i></span>`;return`${n.s==='ln'?'log':n.s}${n.b?`<sub>${pr(un(n.b))}</sub>`:''}${n.np?' '+pr(n.a):`(${pr(n.a)})`}`}}
+const prI=it=>it.E.map((e,i)=>pr(e)+(it.ops[i]?` ${({'=':'＝','<':'＜','>':'＞'})[it.ops[i]]||it.ops[i]} `:'')).join('');
+let I=[null,null,null],v=null,home=null,piX=false,PTS=[],share='',tm=0,Hh=0,Ww=0;
+const val=(s,nm)=>{if(!s.trim())return 0;let n;try{n=parse(norm(s))}catch(e){bad(`「${nm}」に、数を入れてください。`)}if(has(n,/[xyab]/))bad(`「${nm}」に、数を入れてください。`);const r=comp(n)(0,0);return isFinite(r)?r:bad(`「${nm}」に、数を入れてください。`)};
+// ---- 見るはん囲のおまかせ
+function auto(){const L=I.filter(Boolean),R=L.flatMap(i=>i.rel),h0=piX?7:6,big={xa:-20,xb:20,ya:-400,yb:400};let P=[];
+  R.forEach(r=>{if(r.f){const o=info(r,-20,20),A=[...(o.zero||[]).map(x=>[x,0]),...o.ex.map(e=>[e.x,e.y]),...(o.y0===null?[]:[[0,o.y0]]),...o.va.map(x=>[x,0]),...o.as.filter(a=>!a.m).map(a=>[0,a.c]),...o.hole.map(p=>[p.x,p.y])];A.sort((a,b)=>Math.abs(a[0])-Math.abs(b[0]));P.push(...(A.length>6?A.slice(0,6):A));
+      if(!A.length||A.length<7&&!A.some(p=>p[0])){const s=[];for(let x=-6;x<=6;x+=.25)if(isFinite(r.f(x)))s.push([x,r.f(x)]);if(s.length&&!s.some(p=>Math.abs(p[1])<h0*.9)){s.sort((a,b)=>Math.abs(a[1])-Math.abs(b[1]));P.push(s[0])}else if(!s.length){for(let x=-20;x<=20;x+=.25)if(isFinite(r.f(x))){P.push([x,r.f(x)])}}}}
+    else{let near=null,ok=false;for(const h of[8,20,50,120]){const S=march(r.F,{xa:-h,xb:h,ya:-h,yb:h},110,110);if(!S.length)continue;const X=S.flat(),mx=Math.max(...X.map(p=>Math.abs(p[0]))),my=Math.max(...X.map(p=>Math.abs(p[1])));if(mx<h*.97&&my<h*.97){P.push([mx,my]);ok=true;break}if(!near)near=[X.sort((a,b)=>Math.hypot(...a)-Math.hypot(...b))[0],mx<h*.97?[mx,0]:[0,0],my<h*.97?[0,my]:[0,0]]}if(!ok&&near)P.push(...near)}});
+  for(let i=0;i<R.length;i++)for(let j=0;j<i;j++){const c=cross(R[i],R[j],big);if(c&&c.length<7)P.push(...c.map(p=>[p.x,p.y]))}
+  P=P.filter(p=>isFinite(p[0]+p[1]));let hx=Math.max(h0,...P.map(p=>Math.abs(p[0])*1.25)),hy=Math.max(piX&&R.every(r=>r.f)?3:h0,...P.map(p=>Math.abs(p[1])*1.25));if(hy/hx<3.2&&hx/hy<(piX&&R.every(r=>r.f)?1:3.2))hx=hy=Math.max(hx,hy);return{xa:-hx,xb:hx,ya:-hy,yb:hy}}
+function range(){const g=['xa','xb','ya','yb'].map(k=>$(k).value.trim()),N=['x のはじめ','x のおわり','y のはじめ','y のおわり'];if((g[0]&&g[1])||(g[2]&&g[3])){const n=g.map((s,i)=>val(s,N[i])),u=auto();if(g[0]&&g[1]){if(!(n[0]<n[1]))bad('「x のおわり」は「x のはじめ」より大きくしてください。');u.xa=n[0];u.xb=n[1];
+      if(!(g[2]&&g[3])){const Y=[];I.forEach(i=>i&&i.rel.forEach(r=>{if(r.f)for(let k=0;k<=200;k++){const y=r.f(u.xa+(u.xb-u.xa)*k/200);if(isFinite(y))Y.push(y)}}));Y.sort((a,b)=>a-b);if(Y.length){let a=Y[Math.floor(Y.length*.03)],b=Y[Math.floor(Y.length*.97)];if(b-a<1){a-=1;b+=1}const p=(b-a)*.12;u.ya=a-p;u.yb=b+p}}}
+    if(g[2]&&g[3]){if(!(n[2]<n[3]))bad('「y のおわり」は「y のはじめ」より大きくしてください。');u.ya=n[2];u.yb=n[3]}return u}return auto()}
+// ---- 描く
+const cv=$('cv'),cx=cv.getContext('2d');
+const sx=x=>(x-v.xa)/(v.xb-v.xa)*Ww,sy=y=>Math.max(-3e4,Math.min(3e4,(v.yb-y)/(v.yb-v.ya)*Hh));
+function size(){const w=cv.parentNode.clientWidth;if(!w)return;Ww=w;Hh=Math.min(w,460);const d=Math.min(3,window.devicePixelRatio||1);cv.width=Math.round(Ww*d);cv.height=Math.round(Hh*d);cv.style.height=Hh+'px';cx.setTransform(d,0,0,d,0,0)}
+function stepOf(sp){if(sp<=46&&sp>=4)return[1,5];const p=10**Math.floor(Math.log10(sp/8));const k=[1,2,5,10].find(k=>sp/(p*k)<=10)||10;return[p*k,p*k*(k===2?5:k===5?2:5)]}
+const num=n=>String(+n.toPrecision(10)).replace('-',M);
+function grid(){const lx=v.xb-v.xa,ly=v.yb-v.ya;cx.fillStyle='#fff';cx.fillRect(0,0,Ww,Hh);cx.textBaseline='alphabetic';
+  const ax=(lo,hi,st,mj,f)=>{for(let k=Math.ceil(lo/st);k*st<=hi;k++)f(k*st,Math.round(k*st/mj*1e6)%1e6===0,k)};const lines=(x,h,hv)=>{cx.strokeStyle=hv?'#cbd5e1':'#e8edf3';cx.lineWidth=1;cx.beginPath();if(h){cx.moveTo(0,x);cx.lineTo(Ww,x)}else{cx.moveTo(x,0);cx.lineTo(x,Hh)}cx.stroke()};
+  const[ys,ym]=stepOf(ly);let xs,xm;if(piX){const n=lx/Math.PI;xm=n<=9?Math.PI/2:n<=18?Math.PI:Math.PI*Math.ceil(n/9);xs=n<=5?Math.PI/6:xm/2}else[xs,xm]=stepOf(lx);
+  for(const w of[0,1]){ax(v.xa,v.xb,xs,xm,(x,m)=>{if(m==w)lines(sx(x),0,m)});ax(v.ya,v.yb,ys,ym,(y,m)=>{if(m==w)lines(sy(y),1,m)})}}
+function axes(){const lx=v.xb-v.xa,ly=v.yb-v.ya,X0=Math.max(0,Math.min(Ww,sx(0))),Y0=Math.max(0,Math.min(Hh,sy(0)));cx.strokeStyle='#334155';cx.fillStyle='#334155';cx.lineWidth=1.6;if(v.ya<0&&v.yb>0){cx.beginPath();cx.moveTo(0,Y0);cx.lineTo(Ww,Y0);cx.stroke();cx.beginPath();cx.moveTo(Ww,Y0);cx.lineTo(Ww-8,Y0-4);cx.lineTo(Ww-8,Y0+4);cx.fill()}if(v.xa<0&&v.xb>0){cx.beginPath();cx.moveTo(X0,0);cx.lineTo(X0,Hh);cx.stroke();cx.beginPath();cx.moveTo(X0,0);cx.lineTo(X0-4,8);cx.lineTo(X0+4,8);cx.fill()}
+  cx.font='11px sans-serif';const put=(t,x,y,al)=>{cx.textAlign=al;cx.lineWidth=3;cx.strokeStyle='#fff';cx.strokeText(t,x,y);cx.fillStyle='#64748b';cx.fillText(t,x,y)};
+  const ly0=Math.min(Hh-5,Math.max(12,Y0+13)),lx0=Math.max(22,Math.min(Ww-4,X0-4));
+  if(piX){const n=lx/Math.PI,m=n<=9?.5:n<=18?1:Math.ceil(n/9);for(let k=Math.ceil(v.xa/Math.PI/m);k*m*Math.PI<=v.xb;k++)if(k){const q=k*m,a=Math.abs(q),t=a%1?(a*2===1?'':a*2)+'π/2':(a===1?'':a)+'π';const x=sx(q*Math.PI);if(x>14&&x<Ww-14)put((q<0?M:'')+t,x,ly0,'center')}}
+  else{const[s]=stepOf(lx),gap=Math.ceil(30/(s/lx*Ww)),st=s*(gap<=1?1:gap<=2?2:gap<=5?5:10);for(let k=Math.ceil(v.xa/st);k*st<=v.xb;k++)if(k){const x=sx(k*st);if(x>10&&x<Ww-14)put(num(k*st),x,ly0,'center')}}
+  {const[s]=stepOf(ly),gap=Math.ceil(24/(s/ly*Hh)),st=s*(gap<=1?1:gap<=2?2:gap<=5?5:10);for(let k=Math.ceil(v.ya/st);k*st<=v.yb;k++)if(k){const y=sy(k*st);if(y>14&&y<Hh-6)put(num(k*st),lx0,y+4,'right')}}
+  cx.font='italic 14px Georgia,serif';if(Y0>0&&Y0<Hh)put('x',Ww-9,Y0-8,'center');if(X0>0&&X0<Ww)put('y',X0+11,12,'center');if(X0>12&&X0<Ww&&Y0>0&&Y0<Hh-10){cx.font='11px sans-serif';put('O',X0-4,Y0+13,'right')}}
+function region(){const R=I.filter(i=>i&&i.ineq).flatMap(i=>i.rel);if(!R.length)return;const c=2,nx=Math.ceil(Ww/c),ny=Math.ceil(Hh/c),X=[...Array(nx)].map((_,i)=>v.xa+(i+.5)*c/Ww*(v.xb-v.xa));
+  const T=R.map(r=>{const s=/[<≦]/.test(r.op)?1:-1;return(x,y)=>r.F(x,y)*s<=0});cx.fillStyle='rgba(99,102,241,.24)';
+  for(let j=0;j<ny;j++){const y=v.yb-(j+.5)*c/Hh*(v.yb-v.ya);let a=-1;for(let i=0;i<=nx;i++){const k=i<nx&&T.every(t=>t(X[i],y));if(k&&a<0)a=i;else if(!k&&a>=0){cx.fillRect(a*c,j*c,(i-a)*c,c);a=-1}}}}
+function curve(r,col){cx.strokeStyle=col;cx.lineWidth=2.6;cx.lineJoin='round';cx.setLineDash(/[<>]/.test(r.op)?[7,5]:[]);cx.beginPath();
+  if(r.f){const f=r.f,Z=singX(r,v.xa,v.xb),e=(v.xb-v.xa)*1e-9,n=Math.round(Ww*1.5);let on=false,px=null,py;const go=(x,y)=>{if(on)cx.lineTo(sx(x),sy(y));else{cx.moveTo(sx(x),sy(y));on=true}};let zi=0;
+    const at=x=>{const y=f(x);if(px!==null&&isFinite(py)!==isFinite(y)){const q=edge(f,px,x);if(isFinite(py))go(q,f(q));else{on=false;go(q,f(q))}}if(isFinite(y))go(x,y);else on=false;px=x;py=y};
+    for(let i=0;i<=n;i++){const x=v.xa+(v.xb-v.xa)*(i+(i&&i<n?.0123:0))/n;while(zi<Z.length&&Z[zi]<=x){if(px!==null&&Z[zi]-e>px)at(Z[zi]-e);on=false;px=null;at(Z[zi]+e);zi++}if(px===null||x>px)at(x)}}
+  else for(const[p,q]of march(r.F,v,Math.round(Ww/3),Math.round(Hh/3))){cx.moveTo(sx(p[0]),sy(p[1]));cx.lineTo(sx(q[0]),sy(q[1]))}
+  cx.stroke();cx.setLineDash([])}
+let AS=[],X0=null;
+function draw(){if(!Ww||!v)return;grid();region();axes();cx.setLineDash([5,5]);cx.lineWidth=1.3;AS.forEach(a=>{cx.strokeStyle=a.col;cx.globalAlpha=.6;cx.beginPath();if(a.x!==undefined){cx.moveTo(sx(a.x),0);cx.lineTo(sx(a.x),Hh)}else{cx.moveTo(0,sy(a.m*v.xa+a.c));cx.lineTo(Ww,sy(a.m*v.xb+a.c))}cx.stroke();cx.globalAlpha=1});cx.setLineDash([]);
+  I.forEach((it,i)=>it&&it.rel.forEach(r=>curve(r,COL[i])));const box=[],done=[];cx.font='bold 12px sans-serif';
+  [...PTS].sort((a,b)=>b.p-a.p).forEach(p=>{const x=sx(p.x),y=sy(p.y);if(x<-2||x>Ww+2||y<-2||y>Hh+2)return;cx.beginPath();cx.arc(x,y,4.2,0,7);cx.fillStyle=p.o?'#fff':p.col;cx.fill();cx.lineWidth=1.6;cx.strokeStyle=p.o?p.col:'#fff';cx.stroke();
+    if(!$('lb').checked||done.length>=12||done.some(q=>Math.hypot(q[0]-x,q[1]-y)<3))return;done.push([x,y]);const t=`(${nice(p.x,piX,0).replace('約','')}, ${nice(p.y,false,0).replace('約','')})`,w=cx.measureText(t).width;
+    for(const[dx,dy]of[[8,-8],[8,17],[-8-w,-8],[-8-w,17],[-w/2,-14],[-w/2,24]]){const b=[x+dx-2,y+dy-12,x+dx+w+2,y+dy+4];if(b[0]<1||b[2]>Ww-1||b[1]<1||b[3]>Hh-1||box.some(q=>q[0]<b[2]&&q[2]>b[0]&&q[1]<b[3]&&q[3]>b[1]))continue;box.push(b);cx.textAlign='left';cx.lineWidth=4;cx.strokeStyle='#fff';cx.strokeText(t,x+dx,y+dy);cx.fillStyle='#1f2328';cx.fillText(t,x+dx,y+dy);break}})}
+// ---- 読み取れること
+const pt=(x,y)=>`(${nice(x,piX)}, ${nice(y)})`,some=(L,f,n=8)=>L.slice().sort((a,b)=>Math.abs(a.x??a)-Math.abs(b.x??b)).slice(0,n).sort((a,b)=>(a.x??a)-(b.x??b)).map(f).join('、')+(L.length>n?` ほか${L.length-n}こ`:'');
+const tx=h=>{const d=document.createElement('div');d.innerHTML=h.replace(/<span class="f"><i>(.*?)<\/i><i>(.*?)<\/i><\/span>/g,'$1/$2').replace(/<sup>(\w|[−])<\/sup>/g,(m,c)=>({1:'¹',2:'²',3:'³',4:'⁴',5:'⁵',6:'⁶'}[c]||'^'+c)).replace(/<sup>(.*?)<\/sup>/g,'^($1)').replace(/<\/p>/g,'\n');return d.textContent};
+function look(){PTS=[];AS=[];const L=[],x0s=$('x0').value;X0=null;let em='';try{if(x0s.trim())X0=val(x0s,'x の値')}catch(e){em=e.m}
+  const inx=(x,y)=>y>=v.ya&&y<=v.yb&&x>=v.xa&&x<=v.xb;
+  I.forEach((it,i)=>{if(!it)return;let h=`<p class="hd"><i class="dot" style="background:${COL[i]}"></i><span>${prI(it)}</span></p>`;const row=(t,b)=>{h+=`<p><b>${t}</b> ${b}</p>`};
+    it.rel.forEach(r=>{const o=info(r,v.xa,v.xb,v.ya,v.yb),add=(x,y,p,k)=>PTS.push({x,y,p,col:COL[i],o:k});
+      if(it.rel.length>1&&!h.includes('さかい目'))h+='<p><b>さかい目</b> 2本の線が境界線です。</p>';
+      if(r.f){const f=r.f;if(o.zero===null)row('x軸','x軸と重なる所があります。');else if(o.zero.length){row('x切片',some(o.zero,x=>`${V('x')} ＝ ${nice(x,piX)}`));o.zero.forEach(x=>add(x,0,1))}else row('x切片','このはん囲では、x軸と交わりません。');
+        if(o.y0!==null){row('y切片',`${V('y')} ＝ ${nice(o.y0)}`);add(0,o.y0,1)}
+        const mx=o.ex.filter(e=>e.k>0),mn=o.ex.filter(e=>e.k<0);if(mx.length)row('極大',some(mx,e=>pt(e.x,e.y),6));if(mn.length)row('極小',some(mn,e=>pt(e.x,e.y),6));o.ex.forEach(e=>add(e.x,e.y,2));
+        const A=[...o.va.map(x=>`${V('x')} ＝ ${nice(x,piX)}`)];const VA=o.va.length>6?some(o.va,x=>`${V('x')} ＝ ${nice(x,piX)}`,6):A.join('、');const HA=o.as.map(a=>{const c=nice(a.c),z=c==='0'?'':a.c<0?` − ${nice(-a.c)}`:` ＋ ${c}`;return a.m?`${V('y')} ＝ ${Math.abs(a.m)===1?sg(a.m):nice(a.m)}${V('x')}${z}`:`${V('y')} ＝ ${c}`});if(o.va.length||HA.length)row('漸近線',[VA,...HA].filter(Boolean).join('、'));o.va.forEach(x=>AS.push({x,col:COL[i]}));o.as.forEach(a=>AS.push({m:a.m,c:a.c,col:COL[i]}));
+        if(o.hole.length){row('ぬける点',some(o.hole,p=>pt(p.x,p.y))+'（分母が0になるので、ここだけ値がありません）');o.hole.forEach(p=>add(p.x,p.y,3,1))}
+        if(X0!==null){const y=f(X0);row(`${V('x')} ＝ ${nice(X0,piX)}`,isFinite(y)?`${V('y')} ＝ ${nice(y)}`:'値がありません（定義域の外です）')}}
+      else{if(o.zero&&o.zero.length){row('x軸との交点',some(o.zero,x=>`${V('x')} ＝ ${nice(x,piX)}`));o.zero.forEach(x=>add(x,0,1))}if(o.ys&&o.ys.length){row('y軸との交点',some(o.ys,y=>`${V('y')} ＝ ${nice(y)}`));o.ys.forEach(y=>add(0,y,1))}}});
+    if(it.ineq)row('境界線',it.rel.every(r=>/[≦≧]/.test(r.op))?'ふくみます（実線）。':it.rel.some(r=>/[≦≧]/.test(r.op))?'実線はふくみ、点線はふくみません。':'ふくみません（点線）。');L.push(h)});
+  for(let i=0;i<3;i++)for(let j=i+1;j<3;j++)if(I[i]&&I[j]){let same=false,P=[];I[i].rel.forEach(r=>I[j].rel.forEach(s=>{const c=cross(r,s,v);if(!c)same=true;else P.push(...c)}));P.forEach(p=>PTS.push({...p,p:4,col:'#dc2626'}));L.push(`<p class="hd"><i class="dot" style="background:${COL[i]}"></i><i class="dot" style="background:${COL[j]}"></i><span>${i+1}つ目と${j+1}つ目の式の交点</span></p><p>${same?'グラフが重なっています。':P.length?some(P,p=>pt(p.x,p.y),8):'見えているはん囲には、交点がありません。'}</p>`)}
+  $('ot').innerHTML=(em?`<li>${em}</li>`:'')+(L.map(h=>`<li>${h}</li>`).join('')||'<li>式を入れると、切片や交点がここに出ます。</li>');share=L.map(h=>tx(h).trim()).join('\n\n')
+  const q=I.filter(i=>i&&i.ineq);$('cap').textContent=q.length?(q.length>1||q[0].rel.length>1?'色をぬった所が、全部の不等式に当てはまる部分です。':'色をぬった所が、不等式の表す領域です。'):AS.length?'細い点線は漸近線です。':'';draw()}
+const later=()=>{draw();clearTimeout(tm);tm=setTimeout(look,180)};
+// ---- 入力
+let old='';
+function calc(){const key=['f1','f2','f3','xa','xb','ya','yb','ax'].map(k=>$(k).value).join('\n');
+  I=[1,2,3].map(i=>{const r=$('r'+i);r.hidden=true;r.className='rd';try{const it=item($('f'+i).value);if(it){r.hidden=false;r.innerHTML=prI(it)+it.notes.map(n=>`<small>${n}</small>`).join('')}return it}catch(e){if(e.m===undefined)throw e;r.hidden=false;r.className='rd er';r.textContent=e.m;return null}});
+  const A=I.some(i=>i&&i.pa),B=I.some(i=>i&&i.pb);$('bp').hidden=!A&&!B;$('wa').hidden=!A;$('wb').hidden=!B;['a','b'].forEach(k=>{try{PV[k]=val($('p'+k).value,k)}catch(e){PV[k]=0}$('r'+k).value=PV[k]});
+  const ax=$('ax').value;piX=ax==='p'||ax==='0'&&I.some(i=>i&&i.trig);$('msg').textContent='';if(key!==old||!v){old=key;try{home=range()}catch(e){if(e.m===undefined)throw e;$('msg').textContent=e.m;home=auto()}v={...home};fitH()}later()}
+// 図が正方形でないとき（パソコン）は、たてを合わせる
+function fitH(){if(Ww&&Hh&&Hh<Ww&&!($('ya').value&&$('yb').value)&&!($('xa').value&&$('xb').value)&&v.xb-v.xa===v.yb-v.ya){const k=Ww/Hh;v.xa*=k;v.xb*=k}}
+function zoom(k,px=Ww/2,py=Hh/2){const x=v.xa+px/Ww*(v.xb-v.xa),y=v.yb-py/Hh*(v.yb-v.ya),w=(v.xb-v.xa)*k,h=(v.yb-v.ya)*k;if(w<1e-3||w>1e5||h<1e-3||h>1e7)return;v={xa:x-(x-v.xa)*k,xb:x+(v.xb-x)*k,ya:y-(y-v.ya)*k,yb:y+(v.yb-y)*k};later()}
+$('zi').onclick=()=>zoom(.7);$('zo').onclick=()=>zoom(1/.7);$('zr').onclick=()=>{v={...home};fitH();later()};
+const pp=new Map();cv.addEventListener('pointerdown',e=>{pp.set(e.pointerId,[e.offsetX,e.offsetY]);cv.setPointerCapture(e.pointerId)});['pointerup','pointercancel','lostpointercapture'].forEach(t=>cv.addEventListener(t,e=>pp.delete(e.pointerId)));
+cv.addEventListener('pointermove',e=>{const o=pp.get(e.pointerId);if(!o)return;const n=[e.offsetX,e.offsetY];if(pp.size===1){const dx=(n[0]-o[0])/Ww*(v.xb-v.xa),dy=(n[1]-o[1])/Hh*(v.yb-v.ya);v={xa:v.xa-dx,xb:v.xb-dx,ya:v.ya+dy,yb:v.yb+dy};pp.set(e.pointerId,n);later()}else if(pp.size===2){const q=[...pp].find(([k])=>k!==e.pointerId)[1],d0=Math.hypot(o[0]-q[0],o[1]-q[1]),d1=Math.hypot(n[0]-q[0],n[1]-q[1]);pp.set(e.pointerId,n);if(d0>8&&d1>8)zoom(d0/d1,(n[0]+q[0])/2,(n[1]+q[1])/2)}});
+cv.addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();zoom(Math.exp(e.deltaY*.01),e.offsetX,e.offsetY)},{passive:false});
+$('sv').onclick=()=>{look();cv.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='graph.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3e3)})};
+let foc='f1';document.querySelector('main').addEventListener('focusin',e=>{if(/^f[123]$/.test(e.target.id))foc=e.target.id});
+$('kb').addEventListener('pointerdown',e=>{if(e.target.closest('button'))e.preventDefault()});
+$('kb').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const t=$(foc),k=b.dataset.k,on=document.activeElement===t;let s=t.value,p=on?t.selectionStart:s.length,q=on?t.selectionEnd:s.length;if(k==='BS'){if(p===q)p=Math.max(0,p-1);s=s.slice(0,p)+s.slice(q)}else{s=s.slice(0,p)+k+s.slice(q);p+=k.length}t.value=s;if(on)t.setSelectionRange(p,p);t.dispatchEvent(new Event('input',{bubbles:true}))});
+const EX=[['3次関数','y=x^3-3x'],['放物線と直線','y=x^2-2x-3','y=x+1'],['分数関数','y=(2x+1)/(x-1)'],['√ のグラフ','y=√(x+2)','y=x'],['sin と cos','y=sin x','y=cos x'],['tan','y=tan x'],['2ˣ と log₂x','y=2^x','y=log_2(x)','y=x'],['絶対値','y=|x^2-4|'],['円と直線','x^2+y^2=25','y=x+1'],['だ円','x^2/9+y^2/4=1'],['連立不等式の領域','x^2+y^2≦9','y>x-1'],['a を動かす','y=(x-a)^2+b'],['数Ⅲのグラフ','y=x*e^(-x)','y=x+1/x']];
+$('exs').innerHTML='<span class="lbl" style="margin:0">例 <button type="button" class="i" data-tip="押すと、よく出る式が入ります。" aria-label="説明">i</button></span>'+EX.map(([t],i)=>`<button type="button" data-x="${i}">${t}</button>`).join('');
+const put=(k,s)=>{$(k).value=s;$(k).dispatchEvent(new Event('input',{bubbles:true}))};
+$('exs').addEventListener('click',e=>{const b=e.target.closest('button[data-x]');if(!b)return;const x=EX[b.dataset.x];['xa','xb','ya','yb'].forEach(k=>$(k).value&&put(k,''));[1,2,3].forEach(i=>put('f'+i,x[i]||''));if(b.dataset.x==11){put('pa','2');put('pb','-1')}});
+[['ra','pa'],['rb','pb']].forEach(([r,p])=>$(r).addEventListener('input',e=>{e.stopPropagation();put(p,$(r).value)}));
+['input','change'].forEach(t=>document.querySelector('main').addEventListener(t,e=>{if(e.target.closest('.opts,.mr')){if(/^(x0|lb)$/.test(e.target.id))look();else calc()}}));
+window.btShare=()=>share;
+let rw=0;window.addEventListener('resize',()=>{const w=cv.parentNode.clientWidth;if(w!==rw){rw=w;size();if(home){v={...home};fitH()}later()}});
+size();rw=Ww;calc();look();window.addEventListener('load',()=>{size();calc();look()});
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
