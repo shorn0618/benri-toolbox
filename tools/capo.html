@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>コードのキー変更（移調）とカポの計算｜弾きやすいカポの位置がわかる | べんりツール箱</title>
+<meta name="description" content="ギターやウクレレ、ピアノのコード進行を貼るだけで、キーを半音ずつ変えたコードに直せる無料の移調ツール。カポを何フレットにつけるとバレーコード（セーハ）がいちばん少ないかを一覧で比べて、押さえるコードに直します。歌詞つきのコード譜、分数コード、カポつきの譜面にも対応。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.note{font-size:.85rem;color:var(--sub)}
+.opts>div{min-width:0}
+.opts h3{font-size:.95rem;margin:4px 0 0;display:flex;align-items:center;gap:6px}
+.md{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0 12px}
+.md.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.md label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-align:center;min-height:46px;padding:6px 4px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:700;font-size:.9rem;line-height:1.35;cursor:pointer}
+.md small{font-weight:500;font-size:.72rem;color:var(--sub)}
+.md input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0}
+.md label:has(input:checked){background:var(--accent);color:#fff;border-color:var(--accent)}
+.md label:has(input:checked) small{color:#dbeafe}
+.md label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts .md{margin:0}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g2>div{min-width:0}
+.tm{display:flex;align-items:center;gap:6px}
+.opts .tm input{width:100%;min-width:0;font-size:16px}
+.opts select{width:100%;font-size:16px}
+.tm span{flex:none;font-size:.9rem;white-space:nowrap}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.quick button{padding:6px 11px;font-size:.84rem;min-height:36px;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.7rem;font-weight:800;color:#1d4ed8;line-height:1.35;overflow-wrap:anywhere}
+.res .big small{font-size:.95rem;font-weight:600;color:var(--sub)}
+.res .sub{margin:6px 0 0;font-size:.92rem;line-height:1.8}
+.res svg{display:block;width:100%;height:auto;margin:10px 0 2px}
+.res ol,.res ul{margin:8px 0 0;padding-left:1.4em;line-height:1.8;font-size:.95rem}
+.warn{color:#b45309;font-weight:700;line-height:1.6;margin:6px 0 0;font-size:.92rem}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+.tw table{width:100%;border-collapse:collapse;font-size:.9rem}
+.tw th,.tw td{border-bottom:1px solid var(--line);padding:8px;text-align:right;white-space:nowrap}
+.tw th:first-child,.tw td:first-child{text-align:left}
+.tw th{background:#f8fafc;color:var(--sub);font-size:.8rem}
+.tw tr:last-child td{border-bottom:0}
+.tw tr.on td{background:#eff6ff;font-weight:700}
+#tx{min-height:120px;font-size:16px;line-height:1.7}
+.bp{display:grid;grid-template-columns:52px minmax(0,1fr) 52px;gap:8px;align-items:center}
+.bp button{height:50px;font-size:1.5rem;padding:0;background:#fff;color:var(--accent);border:1px solid #bfdbfe;font-weight:700}
+.bp .v{text-align:center;font-weight:800;font-size:1.25rem;line-height:1.35}
+.bp .v small{display:block;font-size:.8rem;font-weight:600;color:var(--sub)}
+.out{white-space:pre-wrap;overflow-wrap:anywhere;background:#f8fafc;border-radius:10px;padding:10px 12px;margin:8px 0 0;font-size:1.05rem;line-height:1.9}
+.out b{color:#1d4ed8}
+.cp{display:grid;gap:7px;margin:8px 0}
+.cp button{display:grid;grid-template-columns:74px minmax(0,1fr);gap:10px;align-items:center;text-align:left;background:#fff;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:9px 11px}
+.cp .k{font-weight:800;line-height:1.35}.cp .k small{display:block;font-size:.76rem;font-weight:600;color:var(--sub)}
+.cp .c{font-size:.93rem;line-height:1.6;overflow-wrap:anywhere}.cp .c i{font-style:normal;color:#b45309;font-weight:700}
+.cp .c small{display:block;color:var(--sub);font-size:.8rem}
+.cp button.on{border-color:var(--accent);box-shadow:0 0 0 2px #bfdbfe}
+.cp em{font-style:normal;background:#d1fae5;color:#065f46;border-radius:999px;padding:1px 8px;font-size:.75rem;font-weight:700;margin-left:4px}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>キー変更とカポの計算</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">コード進行を入れると、歌いやすいキーのコードに直します。カポを何フレットにつければ、むずかしい押さえ方がいちばん少ないかもわかります。歌詞つきのコード譜も可能。</p>
+<p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
+
+<div class="opts">
+  <div><div class="lbl"><label for="tx">① コード</label> <button type="button" class="i" data-tip="「C G Am F」のように、間をあけて入れます。歌詞がまじっていても、コードの部分だけを直します。英語の歌詞の「A」は、コードとまちがえることがあります。" aria-label="説明">i</button></div>
+    <textarea id="tx" placeholder="例: F C Dm Bb" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea></div>
+  <div class="quick" id="eq"><button type="button" data-v="F C Dm Bb">例1</button><button type="button" data-v="Eb Bb/D Cm7 Ab Fm7 Bb7">例2</button></div>
+  <div class="g2">
+    <div><div class="lbl"><label for="cp0">譜面のカポ</label> <button type="button" class="i" data-tip="もとの譜面に「Capo 2」のように書いてあれば、その数字をえらびます。書いてなければ「なし」です。" aria-label="説明">i</button></div><select id="cp0"></select></div>
+    <div><div class="lbl"><label for="ky">もとのキー</label> <button type="button" class="i" data-tip="実際に鳴るキーです。「自動」なら、コードのならびから見当をつけます。ちがうと思ったら、自分でえらんでください。Cと書いてある所は、短調のAmもふくみます。" aria-label="説明">i</button></div><select id="ky"></select></div>
+  </div>
+</div>
+<div class="opts">
+  <div class="lbl" style="margin:0">② キーをどれだけ変える？ <button type="button" class="i" data-tip="＋で高く、−で低くなります。1つで半音です。カラオケの「キー＋2」と同じ数え方なので、カラオケで歌いやすかった数字をそのまま使えます。" aria-label="説明">i</button></div>
+  <div class="bp"><button type="button" id="mi" aria-label="半音下げる">−</button><div class="v" id="sv" aria-live="polite"></div><button type="button" id="pl" aria-label="半音上げる">＋</button></div>
+  <input type="number" id="sh" value="0" hidden>
+  <div><div class="lbl"><label for="sp">♯と♭の書き方</label> <button type="button" class="i" data-tip="同じ音でも、C♯とD♭のように2つの書き方があります。「自動」なら、キーに合う読みやすいほうにします。" aria-label="説明">i</button></div><select id="sp"><option value="">自動</option><option value="s">♯で書く（C#）</option><option value="f">♭で書く（Db）</option></select></div>
+</div>
+<div class="res" id="res"></div>
+<div id="cap"></div>
+
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>使い方</h2>
+<p>弾き語りをしたいのに、サビの高い声が出ない。下げてみたら、今度はB♭やE♭mばかりで指が止まる。このツールは、その2つをまとめて解決します。コードを貼って、<b>−</b>と<b>＋</b>で歌いやすい高さにすると、直したコードと、<b>カポをつける位置のおすすめ</b>が出ます。</p>
+<h2>キーを変えるとは</h2>
+<p>曲ぜんぶの高さを、同じだけずらすことを<mark class="t">移調</mark>（キー変更）といいます。いちばん小さな1歩が<mark class="t">半音</mark>で、ギターなら1フレット分です。Cを半音2つ上げるとD、AmならBmになります。<mark class="k">mや7のような後ろの文字は変わらず、最初の音の名前だけが動きます</mark>。C/Eのような<mark class="t">分数コード</mark>は、下の音もいっしょに動きます。</p>
+<h2>カポのしくみ</h2>
+<p><mark class="t">カポ</mark>は、ギターの弦をまとめて押さえる道具です。1フレットにつけると、全部の音が半音上がります。つまり、<mark class="k">カポを2フレットにつけて「C」の形を押さえると、鳴るのは「D」</mark>です。これを使うと、FやBmのように人差し指で全部の弦を押さえる<mark class="t">バレーコード</mark>（セーハ）を、CやGのような押さえやすい形におきかえられます。</p>
+<h2>おすすめの決め方</h2>
+<p>カポなしから7フレットまでの全部で、バレーコードが出てくる回数を数え、少ない順にくらべています。同じ数なら、低いフレットをおすすめにしています。高いフレットほど音が明るく、細くなるので、最後は弾きくらべて決めてください。色のついたコードが、バレーになりやすいものです。Fは1・2弦だけを押さえるやさしい形もあるので、弾ける人は気にしなくて大丈夫です。</p>
+<h2>気をつけたいこと</h2>
+<p>「自動」のキーは、コードのならびから見当をつけたものです。途中で転調する曲や、コードの少ない曲では外れることがあります（キーが外れても、直したコードの音は変わらず、♯と♭の書き方だけが変わります）。入力したコードや歌詞が、この端末の外に送られることはありません。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>コードを入れます（歌詞つきの譜面を貼っても大丈夫）。</li><li>−と＋で、歌いやすいキーにします。変えないならそのままで。</li><li>直したコードと、弾きやすいカポの位置が出ます。カポの行を押すと、その形のコードになります。</li></ol>
+  <div class="tips">💡 カラオケで「＋2」が歌いやすかった曲は、＋を2回押します。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const tip=(t,x)=>`${t} <button type="button" class="i" data-tip="${x}" aria-label="説明">i</button>`;
+const LET='CDEFGAB',PC={C:0,D:2,E:4,F:5,G:7,A:9,B:11},md=x=>((x%12)+12)%12;
+const SH=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'],FL=['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B'],KEY=['C','Db','D','Eb','E','F','F#','G','Ab','A','Bb','B'],MIN=['Am','Bbm','Bm','Cm','C#m','Dm','D#m','Em','Fm','F#m','Gm','G#m'];
+const kn=k=>`${KEY[k]}（${MIN[k]}）`;
+$('cp0').innerHTML=[...Array(12)].map((_,i)=>`<option value="${i}">${i?i+'フレット':'なし'}</option>`).join('');
+$('ky').innerHTML='<option value="">自動</option>'+KEY.map((k,i)=>`<option value="${i}">${kn(i)}</option>`).join('');
+// ---- コードを読む ----
+const Q='(?:6\\/9|maj|min|dim|aug|sus|add|omit|M|m|Δ|△|ø|°|[-+](?=\\d)|\\+|[b#♭♯](?=\\d)|\\d|\\((?:[-+b#♭♯]?\\d+[,、 ]?)+\\)|\\((?:sus4|add9|omit3)\\))*';
+const RE=new RegExp('(^|[^A-Za-z0-9#♯♭.\'’/])([A-G])([#♯b♭]?)('+Q+')(?:\\/([A-G])([#♯b♭]?))?(?![A-Za-z#♯♭\'’])','gm');
+const acc=a=>a==='#'||a==='♯'?1:a==='b'||a==='♭'?-1:0;
+function parse(t){ // 文字とコードに分ける
+  const o=[];let last=0,m;RE.lastIndex=0;
+  while((m=RE.exec(t))){const s=m.index+m[1].length;if(s>last)o.push(t.slice(last,s));o.push({r:md(PC[m[2]]+acc(m[3])),q:m[4],b:m[5]?md(PC[m[5]]+acc(m[6])):null});last=RE.lastIndex;if(m[0]==='')RE.lastIndex++}
+  if(last<t.length)o.push(t.slice(last));return o;
+}
+// コードの種類: maj / m / 7 / m7 / M7 / sus / dim
+function kind(q){
+  if(/dim|°|ø|aug|\+(?!\d)/.test(q)||/m7?[-b♭(]*\(?[-b♭]5/.test(q))return 'dim';
+  if(/sus/.test(q))return 'sus';if(/^(maj|M|Δ|△)/.test(q))return 'M7';
+  const mi=/^m(?!aj)|^min/.test(q);if(mi)return /7|9|11/.test(q)&&!/add/.test(q)?'m7':'m';
+  return /^(7|9|11|13)/.test(q)?'7':'maj';
+}
+// キーの見当: そのキーでよく使うコードの数と、最初・最後のコード
+function guess(cs){
+  let best=0,bs=-1;for(let k=0;k<12;k++){let s=0;cs.forEach((c,i)=>{const d=md(c.r-k),t=kind(c.q),mi=t==='m'||t==='m7',w=mi?[2,4,9].includes(d):t==='dim'?d===11:[0,5,7].includes(d);s+=w?1:0;if(t==='7'&&d===7)s+=.6;if(t==='M7'&&(d===0||d===5))s+=.2;
+      if(i===0||i===cs.length-1){if(d===0&&!mi)s+=i?.9:.6;if(d===9&&mi)s+=i?.8:.5}});if(s>bs+1e-9){bs=s;best=k}}return best;
+}
+// ---- 音の名前 ----
+const byLetter=(l,pc)=>{const L=LET[(l+7)%7],d=md(pc-PC[L]+6)-6,n=L+(d===1?'#':d===-1?'b':'');return Math.abs(d)<2&&!['E#','B#','Cb','Fb'].includes(n)?n:null};
+function root(pc,k,q){ // キー k の中での読みやすい書き方
+  const sp=$('sp').value;if(sp)return (sp==='s'?SH:FL)[pc];
+  const d=md(pc-k),t=kind(q),mi=/^m|dim/.test(t),st=[0,mi?0:1,1,t==='dim'?1:2,2,3,3,4,mi?4:5,5,6,6][d];
+  return byLetter(LET.indexOf(KEY[k][0])+st,pc)||([5,10,3,8,1].includes(k)?FL:SH)[pc];
+}
+function bass(b,rn,rpc,k){const sp=$('sp').value;if(sp)return (sp==='s'?SH:FL)[b];
+  return byLetter(LET.indexOf(rn[0])+[0,1,1,2,2,3,3,4,5,5,6,6][md(b-rpc)],b)||([5,10,3,8,1].includes(k)?FL:SH)[b]}
+const name=(c,n,k)=>{const p=md(c.r+n),r=root(p,k,c.q);return r+c.q+(c.b===null?'':'/'+bass(md(c.b+n),r,p,k))};
+// ---- 押さえやすさ（開放弦を使う形があるか） ----
+const OPEN={maj:'C D E G A',m:'A D E',7:'A B C D E G',m7:'A D E',M7:'A C D E F G',sus:'A D E G',dim:''};
+const easy=(c,n)=>OPEN[kind(c.q)].split(' ').includes(SH[md(c.r+n)]);
+let pick=null,share='',seen='';
+function calc(){
+  // 中身が同じなら描きなおさない（入力欄からカポの行を押したとき、行が消えて押せなくなるのを防ぐ）
+  const now=JSON.stringify([$('tx').value,$('sh').value,$('cp0').value,$('ky').value,$('sp').value,pick]);if(now===seen)return;seen=now;
+  const t=$('tx').value.normalize('NFC').replace(/[Ａ-Ｇａ-ｚ０-９＃／Ｍ＋]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xfee0)),P=parse(t),cs=P.filter(x=>typeof x==='object');
+  const s=Math.max(-11,Math.min(11,Math.round(+$('sh').value||0))),c0=+$('cp0').value;share='';
+  const g=cs.length?guess(cs):null,k0=$('ky').value!==''?+$('ky').value:g===null?null:md(g+c0);
+  $('ky').options[0].textContent=g===null?'自動':`自動: ${kn(md(g+c0))}`;
+  $('sv').innerHTML=`${s?(s>0?'＋':'−')+Math.abs(s):'変えない'}<small>${k0===null?'半音いくつ分か':`${kn(k0)}${s?' → '+kn(md(k0+s)):''}`}</small>`;
+  if(!cs.length){$('res').innerHTML=`<div class="sub" style="margin:0">${t.trim()?'コードが見つかりませんでした。「C G Am F」のように、半角の大文字で入れてください。':'コードを入れると、ここに結果が出ます。'}</div>`;$('cap').innerHTML='';return}
+  const k=md(k0+s),n=s+c0,uq=[...new Map(cs.map(c=>[c.r+c.q+'/'+c.b,c])).values()];
+  const R=[...Array(8)].map((_,f)=>({f,h:cs.filter(c=>!easy(c,n-f)).length,u:uq.filter(c=>!easy(c,n-f)).length}));
+  const min=Math.min(...R.map(r=>r.h)),rec=R.find(r=>r.h===min).f;
+  const f=pick===null?0:pick,kf=md(k-f),out=(h)=>P.map(x=>typeof x==='string'?(h?esc(x):x):h?`<b>${esc(name(x,n-f,kf))}</b>`:name(x,n-f,kf)).join('');
+  $('res').innerHTML=`<div class="lb">${tip(f?`カポ${f}フレットで押さえるコード`:'鳴るコード（カポなし）',f?'カポをつけた所を0フレットと考えて、この形を押さえます。実際に鳴る音は、えらんだキーのとおりです。':'キーを変えたあとの、実際に鳴るコードです。ピアノやほかの楽器の人には、このコードを伝えます。')}</div><div class="out">${out(true)}</div><div class="sub">実際のキー: <b>${kn(k)}</b>${f?`・形のキー: ${kn(kf)}`:''}</div>${f?'<div class="quick" style="margin-top:8px"><button type="button" data-c="0">カポなしにもどす</button></div>':''}`;
+  $('cap').innerHTML=`<h2 class="sub">${tip('カポの位置をくらべる','押すと、上のコードがその位置で押さえる形にかわります。オレンジ色は、バレー（セーハ）になりやすいコードです。')}</h2><div class="cp">${R.map(r=>`<button type="button" data-c="${r.f}" class="${r.f===f?'on':''}" aria-pressed="${r.f===f}"><span class="k">${r.f?'カポ'+r.f:'カポなし'}<small>${KEY[md(k-r.f)]}の形</small></span><span class="c">${uq.slice(0,12).map(c=>{const m=esc(name(c,n-r.f,md(k-r.f)));return easy(c,n-r.f)?m:`<i>${m}</i>`}).join(' ')}${uq.length>12?' …':''}<small>${r.u?`バレー ${r.u}種類・${r.h}回`:'バレーなし！'}${r.f===rec?'<em>おすすめ</em>':''}</small></span></button>`).join('')}</div>`;
+  share=`キー ${KEY[k]}${s?`（もとの${KEY[k0]}から${s>0?'＋':'−'}${Math.abs(s)}）`:''}${f?`・カポ${f}`:''}\n${out(false).trim()}`;
+}
+const step=d=>{const v=Math.max(-11,Math.min(11,(Math.round(+$('sh').value)||0)+d));$('sh').value=v;$('sh').dispatchEvent(new Event('input',{bubbles:true}))};
+$('mi').onclick=()=>step(-1);$('pl').onclick=()=>step(1);
+$('eq').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('tx').value=b.dataset.v;$('tx').dispatchEvent(new Event('input',{bubbles:true}))};
+const mainEl=document.querySelector('main');['input','change'].forEach(t=>mainEl.addEventListener(t,e=>{if(!e.target.closest('.memo'))calc()}));
+mainEl.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b||b.classList.contains('i'))return;pick=+b.dataset.c;calc();if(b.closest('#cap'))$('res').scrollIntoView({block:'nearest',behavior:'smooth'})});
+window.btShare=()=>share;
+calc();window.addEventListener('load',calc);
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
