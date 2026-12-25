@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>数Ⅲの極限の計算｜関数・数列の極限、sin x/x、有理化、無限等比級数の和 | べんりツール箱</title>
+<meta name="description" content="sin 3x/x や √(n^2+n)-n を入れるだけで、極限の値を途中の式つきで計算。0/0・∞/∞ の形の直し方、右からと左からの極限、無限級数の和まで、近づくようすの表とグラフつきで見られる無料ツール。数学Ⅲの答え合わせに！">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lv{display:block;font-size:.82rem;margin:0 0 4px;padding-top:6px}
+.lv b{display:inline-block;background:#dbeafe;color:#1d4ed8;border-radius:6px;padding:1px 8px;margin-right:4px;font-size:.78rem}
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.opts>div{min-width:0}
+.seg2{display:flex;gap:6px;margin:0 0 12px}
+.seg2 label{flex:1;position:relative;display:flex;flex-direction:column;justify-content:center;text-align:center;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 3px;font-size:.88rem;font-weight:700;color:var(--sub);cursor:pointer;line-height:1.4}
+.seg2 small{font-weight:400;font-size:.68rem}
+.seg2 input{position:absolute;left:0;opacity:0;width:1px;height:1px}
+.seg2 label:has(input:checked){background:var(--accent);border-color:var(--accent);color:#fff}
+.seg2 label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts input[type=text]{width:100%;font-size:1.15rem;letter-spacing:.03em}
+.opts select{width:100%}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.85rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.75rem;font-weight:800;color:#1d4ed8;line-height:1.5;overflow-x:auto}
+.res .sub{margin:4px 0 0;font-size:.92rem;line-height:1.7}
+.stats{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+.stat .n{font-size:1.15rem;overflow-wrap:anywhere}
+.stat .n small{display:block;font-size:.8rem;font-weight:600;color:var(--sub)}
+#msg{font-weight:700;line-height:1.6;margin:4px 0 10px;color:#b45309}
+#msg:empty{display:none}
+.f{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.25;margin:0 2px;text-align:center}
+.f>i{align-self:stretch;font-style:normal;padding:0 4px}.f>i:first-child{border-bottom:1.8px solid currentColor}.f>i:last-child:has(.rt){padding-top:3px}
+.res .big .f{font-size:1.4rem}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;gap:8px}
+.steps li{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;counter-increment:s}
+.steps p{margin:0 0 4px;font-size:.88rem;color:var(--sub);line-height:1.6}
+.steps p::before{content:counter(s);display:inline-block;width:1.6em;height:1.6em;line-height:1.6em;border-radius:50%;background:#dbeafe;color:#1d4ed8;font-weight:800;text-align:center;font-size:.78rem;margin-right:7px}
+.ex{font-size:1.08rem;font-weight:600;line-height:2;overflow-x:auto}
+.warn2{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:10px 14px;margin:12px 0;font-size:.9rem;line-height:1.7}
+.ex .f,.read .f{margin:5px 2px}
+.quick button:not(.i){padding:6px 12px;font-size:.85rem;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.opts{gap:12px}
+.v{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:1.06em}
+.res .big{overflow-wrap:anywhere;font-size:1.6rem}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px}
+.box svg{display:block;width:100%;max-width:440px;margin:0 auto}.box text{font-size:10.5px;fill:#64748b}.box text.ax{font:italic 14px Georgia,serif;fill:#1f2328}.box text.p{font-size:12.5px;font-weight:700;fill:#dc2626;paint-order:stroke;stroke:#fff;stroke-width:4px}
+.cap{font-size:.92rem;color:var(--sub);margin:6px 4px 2px;line-height:1.9}
+.gtbl td,.gtbl th{text-align:center!important;padding:8px 6px}.gtbl .f{font-size:.86rem}
+.sepl{border-top:1px dashed var(--line);padding-top:10px}
+.rt{white-space:nowrap}.rt>i{font-style:normal;border-top:1.6px solid currentColor;padding:0 2px 0 1px}
+.rt.tall{display:inline-flex;align-items:stretch;vertical-align:middle}.rt.tall>b{display:flex;align-items:center;font-weight:inherit;transform:scaleY(1.9);margin-right:-1px}.rt.tall>i{padding-top:2px}.rt.tall .f{margin:2px 1px}
+.ex{overflow-wrap:anywhere}.box text.l{font-size:14px;font-weight:700;fill:#1f2328;paint-order:stroke;stroke:#fff;stroke-width:4px}.box text.red{fill:#dc2626}
+.stat .n small{display:block}
+.seg2.w{flex-wrap:wrap}.seg2.w label{flex:1 1 40%}.gtbl-w{overflow-x:auto}.gtbl td{white-space:nowrap}
+.ex,.res .big,.read{white-space:nowrap;overflow-wrap:normal}.res .big.lng{font-size:1.25rem}.res .big.lng .f{font-size:1.1rem}
+.read{font-size:.95rem;color:var(--sub);margin:0;overflow-x:auto;line-height:2.1}.read:empty{display:none}.three{display:grid;gap:12px}
+.box text.p{font-size:14px;paint-order:stroke;stroke:#fff;stroke-width:3.5px}
+.fg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.fg.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.fg .lbl{font-size:.84rem;gap:4px}.grp{border:1px solid var(--line);border-radius:12px;padding:8px 10px 10px}.grp h3{margin:0 0 6px;font-size:.92rem;color:#1d4ed8}.res .big{white-space:nowrap;font-size:1.3rem;line-height:1.9}.res .big .f{font-size:1.1rem}.stat .n{font-size:1.02rem;overflow-x:auto}.stat .n .f{font-size:.92rem}
+.ve{position:relative;display:inline-block;font-family:Georgia,"Times New Roman",serif;font-style:italic;line-height:1;padding-top:.38em}.ve::before{content:"";position:absolute;left:0;right:-1px;top:.2em;border-top:1.4px solid currentColor}.ve::after{content:"";position:absolute;right:-1px;top:.05em;width:.24em;height:.24em;border-top:1.4px solid currentColor;border-right:1.4px solid currentColor;transform:rotate(45deg)}
+.keys{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:8px}.keys button{padding:9px 0;font-size:1.05rem;font-weight:700;background:#fff;color:#1f2328;border:1px solid var(--line);border-radius:10px}
+.kd{margin:0 0 12px}.kd select{width:100%}.keys{margin:0 0 10px}
+.xy{display:grid;grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr) auto;gap:6px;align-items:center;font-size:1.15rem}
+.kb{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:5px;margin:0 0 12px}.kb button{background:#f1f5f9;color:var(--text);border:1px solid var(--line);padding:0;min-height:40px;font-size:.92rem;font-weight:600}
+.v{font-style:italic;font-family:Georgia,"Times New Roman",serif}.f i i.v{padding:0;border:0!important}.f i .f i:last-child{border-bottom:0}
+#e{width:100%;font-size:1.15rem;margin:0 0 8px}#in input[type=text],#in select{width:100%}
+.rdg{font-size:.88rem;color:var(--sub);margin:0 0 10px;line-height:2}.rdg:empty{display:none}.rdg b{color:var(--text);font-size:1.02rem;margin-left:8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two>div{min-width:0}.mb{margin:0 0 12px}
+.steps .ex{white-space:normal;line-height:2.3;overflow-wrap:anywhere}.steps p b{color:var(--text)}.ex sub{font-size:.68em;color:var(--sub)}
+.res .big{white-space:normal;font-size:1.3rem;line-height:2.1;overflow-wrap:anywhere}.res .big small{font-size:.86rem;font-weight:600;color:var(--sub)}.res .sub{line-height:2}
+sup{font-size:.7em;line-height:0;white-space:nowrap}.rt{display:inline-flex;align-items:stretch;vertical-align:middle;line-height:1.3}.rt>i{font-style:normal}.rt.tall>b{font-weight:400;transform:scaleY(1.7);transform-origin:50% 60%;align-self:center}
+.stats{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.stat{min-width:0}.stat .n{white-space:normal;line-height:2;font-size:1.05rem;overflow-x:auto}.stat .n small{display:block;font-size:.8rem;font-weight:600;color:var(--sub);line-height:1.8}.nw{white-space:nowrap}
+.fig{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px;margin:12px 0 4px}.fig svg{display:block;width:100%;max-width:460px;margin:0 auto;height:auto}
+.fig text.s{font-size:11px;font-weight:600;fill:#64748b;paint-order:stroke;stroke:#fff;stroke-width:3px}.fig text.p{font-size:12.5px;font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:4px}
+.cap{font-size:.84rem;color:var(--sub);margin:4px 2px 10px;line-height:1.7}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:0 0 10px}.zg{width:100%;border-collapse:collapse;font-size:.95rem}.zg th,.zg td{border-bottom:1px solid var(--line);padding:6px 7px;text-align:center;white-space:nowrap}.zg tr:last-child>*{border-bottom:0}.zg th{background:#f8fafc;position:sticky;left:0;z-index:1;border-right:1px solid var(--line)}
+.zg td.un{color:#94a3b8;background:#fff7ed}.zg td.no{background:#e2e8f0}.zg tr:first-child td{color:var(--text)}.zg small{display:block;font-size:.74rem;font-weight:700}.mx{color:#dc2626}.mn{color:#2563eb}.ip{color:#059669}.ar{width:26px;height:26px;display:block;margin:0 auto}
+.itg{white-space:nowrap;font-size:1.05em}.lm{display:inline-flex;flex-direction:column;justify-content:space-between;vertical-align:middle;font-size:.68em;line-height:1.25;margin:0 3px 0 1px;gap:.55em;text-align:left}.lm i{font-style:normal}.lm .v{font-style:italic}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>極限の計算</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead"><span class="lv"><b>数Ⅲ</b>大学の微積分にも</span>関数・数列の極限と、無限級数の和を、途中の式つきで求めます。「0/0」の形をどう直すかも、近づくようすの表とグラフも！</p>
+<div id="in">
+<div class="lbl">すること <button type="button" class="i" data-tip="「関数」は x がある数や∞に近づくとき、「数列」は n を大きくしていくときの行き先です。「無限級数」は、数列をたし続けた合計を出します。" aria-label="説明">i</button></div>
+<div class="seg2" role="radiogroup" aria-label="えらぶ"><label><input type="radio" name="mode" id="m1" value="1" checked>関数の極限<small>x → a、∞</small></label><label><input type="radio" name="mode" id="m2" value="2">数列の極限<small>n → ∞</small></label><label><input type="radio" name="mode" id="m3" value="3">無限級数<small>たし続ける</small></label></div>
+<p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
+<div class="lbl"><label for="e" id="le">式 f(x) ＝</label> <button type="button" class="i" data-tip="lim は書かずに、うしろの式だけを入れます。関数は x、数列と級数は n を使います。log は自然対数（底が e）です。" aria-label="説明">i</button></div>
+<input type="text" id="e" autocomplete="off" autocapitalize="off" spellcheck="false">
+<div class="kb" id="kb"><button type="button" data-k="x" id="vk">x</button><button type="button" data-k="^2">²</button><button type="button" data-k="^">xⁿ</button><button type="button" data-k="√(">√</button><button type="button" data-k="/">／</button><button type="button" data-k="(">(</button><button type="button" data-k=")">)</button><button type="button" data-k="-">−</button><button type="button" data-k="BS" aria-label="1文字消す">⌫</button><button type="button" data-k="sin ">sin</button><button type="button" data-k="cos ">cos</button><button type="button" data-k="tan ">tan</button><button type="button" data-k="log ">log</button><button type="button" data-k="log_2(">log₂</button><button type="button" data-k="e^">eˣ</button><button type="button" data-k="e">e</button><button type="button" data-k="π">π</button><button type="button" data-k="|" aria-label="絶対値の線">|</button></div>
+<p class="rdg" id="rd"></p>
+<div id="s1"><div class="two mb" style="margin-bottom:8px"><div><div class="lbl"><label for="a">x が近づく先</label> <button type="button" class="i" data-tip="x をどの数に近づけるかです。∞ や −∞、π/2 も入れられます。空欄なら 0 です。" aria-label="説明">i</button></div><input type="text" id="a" autocomplete="off" placeholder="0"></div><div><div class="lbl"><label for="dir">近づき方</label> <button type="button" class="i" data-tip="ふつうは「両側から」です。「x→＋0」のように書いてあるときは右から、「−0」のときは左からを選びます。∞ のときは関係ありません。" aria-label="説明">i</button></div><select id="dir"><option value="b">両側から</option><option value="r">右から（＋0）</option><option value="l">左から（−0）</option></select></div></div>
+<div class="quick mb" id="aq"><button type="button" data-a="0">0</button><button type="button" data-a="1">1</button><button type="button" data-a="∞">∞</button><button type="button" data-a="-∞">−∞</button><button type="button" data-a="π/2">π/2</button></div></div>
+<div id="s3" class="mb" hidden><div class="lbl"><label for="st">たし始め</label> <button type="button" class="i" data-tip="Σ の下に書いてある数です。n＝1 から始まる問題が多いです。" aria-label="説明">i</button></div><select id="st"><option value="1">n ＝ 1 から</option><option value="0">n ＝ 0 から</option><option value="2">n ＝ 2 から</option></select></div>
+<div class="quick" id="exs"></div>
+</div>
+<p id="msg" aria-live="polite"></p>
+<div id="out"></div>
+
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>使い方</h2>
+<p>式と「x が近づく先」を入れると、<mark class="t">極限</mark>（かぎりなく近づいていく値）を途中の式つきで出します。<b>sin 3x/x</b>、<b>√(x^2+x)-x</b> のように入れてください。数列と級数では <b>(1/2)^n</b> のように n を使います。</p>
+<h2>極限は「行き先」</h2>
+<p>駅に向かって走る電車を思いうかべてください。極限は「着いた駅」ではなく「どの駅に向かっているか」です。だから (x²−1)/(x−1) のように x＝1 で値がない式でも、x を 1 に近づけると 2 に向かう、と言えます。<mark class="k">その数での値と、極限の値は別のもの</mark>です。</p>
+<h2>不定形の直し方</h2>
+<p>そのまま近づけると 0/0 や ∞/∞ になる形を<mark class="t">不定形</mark>といいます。<mark class="k">0/0 は「0」でも「1」でもなく、まだ決まっていない</mark>という意味です。形を見て、次のように直します。</p>
+<ul><li><b>分数式の 0/0</b> → <mark class="t">因数分解して約分</mark></li><li><b>√ がある</b> → 分子と分母に √ の相手をかけて<mark class="t">有理化</mark></li><li><b>∞/∞</b> → いちばん速く大きくなる項で、分子も分母もわる</li><li><b>sin や 1−cos</b> → <b>(sin θ)/θ → 1</b>（θ → 0）の形を作る</li><li><b>(1＋小さい数) の大きい乗</b> → <b>(1＋h)^(1/h) → e</b> の形を作る</li></ul>
+<h2>右からと左から</h2>
+<p>|x|/x は、x を右から 0 に近づけると 1、左からだと −1 に向かいます。<mark class="k">右と左で行き先がちがうとき、「x → 0 の極限」はありません</mark>。このツールは両側を別々に計算してくらべています。</p>
+<h2>無限級数の和</h2>
+<p>数列をかぎりなくたし続けるのが<mark class="t">無限級数</mark>です。同じ数をかけていく<mark class="t">無限等比級数</mark>は、公比が −1 より大きく 1 より小さいときだけ収束し、和は <b>初項 ÷ (1 − 公比)</b>。残りのケーキを半分ずつ食べ続けても、合計は1個をこえないのと同じです。<mark class="k">項が 0 に近づいても、和が収束するとはかぎりません</mark>。1＋1/2＋1/3＋… は、ゆっくりですが ∞ に発散します。</p>
+<h2>答えの見方</h2>
+<p>答えは、近くの値を実際に計算したものとくらべて、合うときだけ出しています。高校の公式だけで求めにくい式では<mark class="t">ロピタルの定理</mark>を使い、そのことを表示します。階乗（n!）、漸化式だけで書かれた数列、x が入った級数の収束範囲には対応していません。漸化式は<a href="suuretsu.html">数列とΣの計算</a>で一般項を出してから入れてください。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>「関数・数列・無限級数」から選びます。</li><li>記号ボタンを使って式を入れ、関数なら x が近づく先も入れます。</li><li>答え、近づくようすの表、途中の式が出ます。</li></ol>
+  <div class="tips">💡 「読み取った式」が、思っていた形と同じか見てください。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+const $=id=>document.getElementById(id);
+const bad=m=>{throw{m}};
+// ---- 式の読み取り（eval は使わない）
+const PV={a:0,b:0},FN=['sin','cos','tan','log','ln','exp','abs','sqrt'];
+function norm(s){return String(s).replace(/³√/g,'∛').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g,c=>'^('+[...c].map(z=>'⁰¹²³⁴⁵⁶⁷⁸⁹⁻'.indexOf(z)).map(i=>i===10?'-':i).join('')+')').replace(/[₀-₉]+/g,c=>'_'+[...c].map(z=>z.charCodeAt(0)-8320).join('')).normalize('NFKC').toLowerCase()
+  .replace(/[−–—ー‐]/g,'-').replace(/[×∙・]/g,'*').replace(/÷/g,'/').replace(/≤|<=|=</g,'≦').replace(/≥|>=|=>/g,'≧').replace(/\*\*/g,'^').replace(/pi/g,'π').replace(/([\d.])\s+(?=[\d.])/g,'$1~').replace(/\s+/g,'')}
+function lex(s){const T=[];let i=0;while(i<s.length){if(s[i]==='~'){i++;continue}const r=s.slice(i),m=r.match(/^(?:\d+\.?\d*|\.\d+)/);if(m){T.push({t:'n',s:m[0]});i+=m[0].length;continue}
+  const f=FN.find(f=>r.startsWith(f)&&!(f==='exp'&&0));if(f){T.push({t:'f',s:f});i+=f.length;continue}
+  if(/[xyabeπ]/.test(r[0]))T.push({t:'v',s:r[0]});else if(/[-+*\/^()|√∛_{}]/.test(r[0]))T.push({t:r[0]==='{'?'(':r[0]==='}'?')':r[0]});else bad(/[a-z]/.test(r[0])?`文字「${r[0]}」は使えません。使える文字は x・y・a・b と、e・π です。`:`「${r[0]}」は読み取れません。`);i++}return T}
+function parse(s,notes=[]){const T=lex(s);let i=0,ab=0;const pk=()=>T[i]||{t:'$'},is=t=>pk().t===t,eat=t=>is(t)?(i++,1):0,need=t=>eat(t)||bad('かっこの数が合いません。');
+  if(!T.length)bad('＝ や ＜ の、片方に式がありません。');
+  const starts=()=>/^[nfv(√∛]$/.test(pk().t)||is('|')&&!ab;
+  function sum(){let a;if(eat('-'))a={t:'neg',a:prod()};else{eat('+');a=prod()}while(is('+')||is('-')){const o=T[i++].t;a={t:o,a,b:prod()}}return a}
+  function prod(){let a=una(),dv=false;for(;;){if(eat('*')){a={t:'*',a,b:una()};dv=false}else if(eat('/')){if(a.t==='f'&&a.np)notes.push('sin x/2 のような形は、(sin x)/2 と読みました。角を分数にするときは sin(x/2) としてください。');a={t:'/',a,b:una()};dv=true}else if(starts()){if(dv)notes.push('分数のうしろの文字は、分数の外にあると読みました。分母に入れるときは 1/(2x) のように、かっこを付けてください。');if(is('n'))bad('数と文字の順番をたしかめてください（かけ算は * か 2x の形で入れます）。');a={t:'*',a,b:pow()};dv=false}else return a}}
+  function una(){if(eat('-'))return{t:'neg',a:una()};eat('+');return pow()}
+  function pow(){const a=pri();return eat('^')?{t:'^',a,b:expo()}:a}
+  function expo(){if(eat('-'))return{t:'neg',a:expo()};const a=pri();return eat('^')?{t:'^',a,b:expo()}:a}
+  function par(){const o=ab;ab=0;const r=sum();need(')');ab=o;return r}
+  // かっこなしの中身（sin 2x、log x など）
+  function arg(){if(eat('('))return[par(),0];if(eat('-'))return[{t:'neg',a:arg()[0]},1];if(!starts()||is('f'))bad('sin や log のうしろに、x などの中身を入れてください。');let a=pow(),c=a.t==='n'||a.t==='v'&&/[eπ]/.test(a.s);while(is('v')||is('(')&&c){if(!is('('))c=c&&/[eπ]/.test(pk().s);a={t:'*',a,b:pow()}}return[a,1]}
+  function pri(){const k=T[i++];if(!k)bad('式がとちゅうで終わっています。');
+    if(k.t==='n'||k.t==='v')return{t:k.t,s:k.s};if(k.t==='(')return{t:'p',a:par()};
+    if(k.t==='|'){const o=ab;ab=1;const a=sum();ab=o;if(!eat('|'))bad('絶対値の | の数が合いません。');return{t:'f',s:'abs',a}}
+    if(k.t==='√'||k.t==='∛'){let a;if(eat('('))a=par();else a=pow();return{t:'f',s:k.t==='√'?'sqrt':'cbrt',a}}
+    if(k.t==='f'){let b=null,p=null;if(k.s==='log'){if(eat('_')){b=eat('(')?par():pri()}else if(is('n')&&(T[i+1]||{}).t==='(')b={t:'n',s:T[i++].s}}
+      if(is('^')){i++;p=expo();if(p.t==='neg'||p.t==='p'&&p.a.t==='neg')bad('sin⁻¹ のような逆三角関数は使えません。1/sin(x) のように入れてください。')}
+      const[a,np]=arg(),r={t:'f',s:k.s,a,b,np};return p?{t:'^',a:r,b:p,fp:1,np}:r}
+    bad(k.t===')'?'かっこの数が合いません。':k.t==='|'?'絶対値の | の数が合いません。':`「${k.t}」の前に、数か文字が必要です。`)}
+  const r=sum();if(i<T.length)bad(is(')')?'かっこの数が合いません。':is('_')?'「_」は log_2(x) のように、log のすぐうしろで使います。':'式の書き方をたしかめてください。');return r}
+const U1={sin:Math.sin,cos:Math.cos,tan:Math.tan,log:Math.log,ln:Math.log,exp:Math.exp,abs:Math.abs,sqrt:Math.sqrt,cbrt:Math.cbrt};
+function comp(n){const A=n.a&&comp(n.a),B=n.b&&comp(n.b);switch(n.t){case'n':{const v=+n.s;return()=>v}case'v':return n.s==='x'?(x,y)=>x:n.s==='y'?(x,y)=>y:n.s==='e'?()=>Math.E:n.s==='π'?()=>Math.PI:()=>PV[n.s];
+  case'+':return(x,y)=>A(x,y)+B(x,y);case'-':return(x,y)=>A(x,y)-B(x,y);case'*':return(x,y)=>A(x,y)*B(x,y);case'/':return(x,y)=>A(x,y)/B(x,y);case'^':return(x,y)=>A(x,y)**B(x,y);case'neg':return(x,y)=>-A(x,y);case'p':return A;
+  case'f':if(n.b)return(x,y)=>{const b=B(x,y);return b>0&&b!==1?Math.log(A(x,y))/Math.log(b):NaN};return(f=>(x,y)=>f(A(x,y)))(U1[n.s])}}
+// ---- 点さがし
+const snap=x=>{for(let q=1;q<=12;q++){const r=Math.round(x*q)/q;if(Math.abs(r-x)<2e-8*Math.max(1,Math.abs(x)))return r===0?0:r}return x};
+function bis(f,a,b){let fa=f(a);for(let i=0;i<70;i++){const m=(a+b)/2,v=f(m);if(v===0)return m;if((v<0)===(fa<0)){a=m;fa=v}else b=m}return(a+b)/2}
+// ある所（finite）と ない所 の境目
+function edge(f,a,b){const fa=isFinite(f(a));for(let i=0;i<60;i++){const m=(a+b)/2;if(isFinite(f(m))===fa)a=m;else b=m}return fa?a:b}
+function scan(f,xa,xb,n=1500){const d=(xb-xa)/n,X=[],Y=[];for(let i=0;i<=n;i++){const x=xa+d*(i+(i&&i<n?.0123:0));X.push(x);Y.push(f(x))}return{X,Y,d}}
+const uniq=(L,e=1e-6)=>{L.sort((a,b)=>a-b);return L.filter((x,i)=>!i||x-L[i-1]>e*Math.max(1,Math.abs(x)))};
+// ==== 文字式のまま計算する部分。n: 分数, x, c: e・π, +: 和, *: 係数と積, ^: 累乗, f: 関数
+const gc=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b)[a,b]=[b,a%b];return a},big=()=>bad('途中の数が大きくなりすぎました。もう少し簡単な式で試してください。');
+const nq=(n,d=1)=>{if(!d)bad('0でわる形になっています。');if(!Number.isSafeInteger(n)||!Number.isSafeInteger(d))big();if(d<0){n=-n;d=-d}const g=gc(n,d)||1;n=n/g||0;d/=g;return{t:'n',n,d,k:n+'/'+d}},ONE=nq(1),ZERO=nq(0),NEG=nq(-1),HF=nq(1,2),XX={t:'x',k:'x'},EE={t:'c',s:'e',k:'e'},PI_={t:'c',s:'π',k:'π'};
+const isN=(a,v)=>a.t==='n'&&(v===undefined||a.n===v&&a.d===1),qA=(a,b)=>nq(a.n*b.d+b.n*a.d,a.d*b.d),qM=(a,b)=>{const g=gc(a.n,b.d)||1,h=gc(b.n,a.d)||1;return nq(a.n/g*(b.n/h),a.d/h*(b.d/g))},qI=a=>nq(a.d,a.n),qv=a=>a.n/a.d,hx=n=>n.t==='x'||!!(n.L&&n.L.some(hx))||!!(n.b&&hx(n.b))||!!(n.e&&hx(n.e))||!!(n.a&&hx(n.a));
+const mk=(c,L)=>{if(!c.n)return ZERO;if(!L.length)return c;if(L.length===1&&isN(c,1))return L[0];L=L.slice().sort((a,b)=>a.k<b.k?-1:a.k>b.k?1:0);return{t:'*',c,L,k:'('+c.k+'*'+L.map(z=>z.k).join('*')+')'}},cf=a=>a.t==='n'?[a,[]]:a.t==='*'?[a.c,a.L]:[ONE,[a]],bs=a=>a.t==='^'?[a.b,a.e]:[a,ONE];
+function add(...A){const M=new Map(),put=a=>{if(a.t==='+')return a.L.forEach(put);const[c,L]=cf(a),k=L.map(z=>z.k).join('*'),o=M.get(k);if(o)o[0]=qA(o[0],c);else M.set(k,[c,L])};A.forEach(put);let L=[...M.values()].filter(z=>z[0].n);
+  // sin² ＋ cos² ＝ 1
+  for(let i=0;i<L.length;i++)for(let j=0;j<L.length;j++){if(i===j||!L[i]||!L[j]||L[i][0].k!==L[j][0].k)continue;const s=L[i][1].find(z=>z.t==='^'&&isN(z.e,2)&&z.b.t==='f'&&z.b.s==='sin');if(!s)continue;const ck=pow(fn('cos',s.b.a),nq(2)).k,c=L[j][1].find(z=>z.k===ck);if(!c)continue;const u=L[i][1].filter(z=>z!==s),v=L[j][1].filter(z=>z!==c);if(u.map(z=>z.k).join()===v.map(z=>z.k).join()){const r=[L[i][0],u],k=[...L.filter((_,n)=>n!==i&&n!==j).map(([c,F])=>mk(c,F)),mk(...r)];return add(...k)}}
+  if(!L.length)return ZERO;if(L.length===1)return mk(...L[0]);const T=L.map(([c,F])=>mk(c,F));return{t:'+',L:T,k:'('+T.map(z=>z.k).sort().join('+')+')'}}
+function mul(...A){let c=ONE;const M=new Map(),put=a=>{if(a.t==='n'){c=qM(c,a);return}if(a.t==='*'){c=qM(c,a.c);return a.L.forEach(put)}const[b,e]=bs(a),o=M.get(b.k);if(o)o[1]=add(o[1],e);else M.set(b.k,[b,e])};A.forEach(put);if(!c.n)return ZERO;
+  // 数の√どうしは1つに
+  const r=[...M.entries()].filter(([,z])=>z[0].t==='n'&&z[1].k==='1/2');if(r.length>1){let p=ONE;r.forEach(([k,z])=>{p=qM(p,z[0]);M.delete(k)});const o=pow(p,HF);const rest=[...M.values()].map(z=>pow(...z));return mul(c,o,...rest)}
+  let L=[],again=false;for(const[b,e]of M.values()){const p=pow(b,e);if(p.t==='n')c=qM(c,p);else if(p.t==='*'){c=qM(c,p.c);L.push(...p.L);again=true}else L.push(p)}const tc=L.filter(z=>bs(z)[0].t==='f'&&/tan|cos/.test(bs(z)[0].s)&&bs(z)[1].t==='n'&&bs(z)[1].d===1);for(const t of tc){if(bs(t)[0].s!=='tan')continue;const o=tc.find(z=>bs(z)[0].s==='cos'&&bs(z)[0].a.k===bs(t)[0].a.k);if(o&&bs(o)[1].n*bs(t)[1].n>0){const p=bs(t)[1],m=bs(o)[1],a=bs(t)[0].a;return mul(c,...L.filter(z=>z!==t&&z!==o),pow(fn('sin',a),p),pow(fn('cos',a),qA(m,qM(p,NEG))))}}if(L.length===1&&L[0].t==='+'&&isN(c,-1))return add(...L[0].L.map(z=>mul(NEG,z)));if(again){const K=new Set(L.map(z=>bs(z)[0].k));if(K.size<L.length)return mul(c,...L)}return mk(c,L)}
+function pow(b,e){if(isN(e,0)&&isN(b,0))bad('0の0乗の形になっています。');if(isN(e,0))return ONE;if(isN(e,1)||isN(b,1))return b;if(e.t==='n'){if(b.t==='n'){if(!b.n){if(e.n<0)bad('0でわる形になっています。');return ZERO}if(e.d===1){if(Math.abs(e.n)>60)big();const p=nq(b.n**Math.abs(e.n),b.d**Math.abs(e.n));return e.n<0?qI(p):p}if(b.n<0){if(e.d%2)return mul(nq(e.n%2?-1:1),pow(nq(-b.n,b.d),e));bad('√の中がマイナスになります。')}
+      // √・n乗根の外に出せる数を出す。分母も有理化
+      const w=Math.floor(e.n/e.d),f=nq(e.n-w*e.d,e.d),D=f.d,x=b.d===1?b.n:b.n*b.d**(D-1);if(x>1e13)return raw(b,e);let o=1,m=x;for(let i=2;i**D<=m;i++)while(m%i**D===0){m/=i**D;o*=i}const c=qM(nq(o),nq(1,b.d));if(f.n!==1)return m===1?mul(pow(c,nq(f.n)),pow(b,nq(w))):raw(b,e);return m===1?mul(c,pow(b,nq(w))):mk(qM(c,pow(b,nq(w))),[raw(nq(m),f)])}
+    if(b.t==='^'&&(e.d===1||b.b.k==='e'))return pow(b.b,mul(b.e,e));if(b.t==='^'&&b.e.t==='n'&&b.e.d===1&&b.e.n%2===0&&e.d===2)return pow(fn('abs',b.b),mul(b.e,e));if(b.t==='^'&&b.e.t==='n'&&b.e.d===1&&e.d%2)return pow(b.b,mul(b.e,e));if(b.t==='*'&&!hx(b)&&b.c.n<0&&e.d%2&&e.d>1)return mul(nq(e.n%2?-1:1),pow(mul(NEG,b),e));if(b.t==='*'&&e.d===1)return mul(pow(b.c,e),...b.L.map(z=>pow(z,e)));if(b.t==='*'&&b.c.n>0&&!isN(b.c,1)){const p=pow(b.c,e);if(p.t==='n')return mul(p,pow(mk(ONE,b.L),e))}
+    if(b.t==='f'&&b.s==='abs'&&e.d===1&&e.n%2===0)return pow(b.a,e)}
+  if(b.k==='e'){const[c,L]=cf(e);if(L.length===1&&L[0].t==='f'&&L[0].s==='log')return pow(L[0].a,c);if(e.t==='+'){const g=e.L.filter(z=>{const[c,L]=cf(z);return L.length===1&&L[0].t==='f'&&L[0].s==='log'});if(g.length)return mul(...g.map(z=>pow(EE,z)),pow(EE,add(...e.L.filter(z=>!g.includes(z)))))}}
+  return raw(b,e)}
+const raw=(b,e)=>({t:'^',b,e,k:'('+b.k+'^'+e.k+')'});
+const val=n=>ev(n)(0),sc=(p,q)=>{const t=((p*12/q)%24+24)%24;return t%1?null:t};
+function fn(s,a){if(s==='log'){if(isN(a,1))return ZERO;if(a.k==='e')return ONE;if(a.t==='^'&&a.b.k==='e')return a.e;if(a.t==='n'){if(a.n<=0)bad('log の中（真数）は、0より大きい数でないといけません。');if(a.n===1)return mul(NEG,fn('log',nq(a.d)))}if(!hx(a)&&!isFinite(Math.log(val(a))))bad('log の中（真数）は、0より大きい数でないといけません。');if(a.t==='^'&&!hx(a)&&a.e.t==='n')return mul(a.e,fn('log',a.b));if(a.t==='*'&&!hx(a)&&a.L.some(z=>z.k==='e'||z.t==='^'&&z.b.k==='e'))return add(...[a.c,...a.L].filter(z=>z.k!==ONE.k).map(z=>fn('log',z)))}
+  if(s==='abs'){if(a.t==='n')return nq(Math.abs(a.n),a.d);if(!hx(a))return val(a)<0?mul(NEG,a):a;if(a.t==='*'&&!isN(a.c,1))return mul(nq(Math.abs(a.c.n),a.c.d),fn('abs',mk(ONE,a.L)));if(a.t==='^'&&a.e.t==='n'&&a.e.d===1&&a.e.n%2===0)return a;if(a.t==='f'&&a.s==='abs')return a;if(a.t==='^'&&(a.b.k==='e'||a.b.t==='n'))return a}
+  if(/sin|cos|tan/.test(s)){const[c,L]=cf(a);if(!c.n)return s==='cos'?ONE:ZERO;if(L.length===1&&L[0].k==='π'){const t=sc(c.n,c.d);if(t!==null){const S=i=>{i=((i%24)+24)%24;const g=i>=12?NEG:ONE;i%=12;if(i>6)i=12-i;const v=[ZERO,null,HF,mul(HF,pow(nq(2),HF)),mul(HF,pow(nq(3),HF)),null,ONE][i];return v&&mul(g,v)},x=S(t),y=S(t+6);if(s==='sin'&&x)return x;if(s==='cos'&&y)return y;if(s==='tan'&&x&&y){if(isN(y,0))bad('tan の値がない角です。');return mul(x,pow(y,NEG))}}}
+    if(c.n<0){const m=fn(s,mul(NEG,a));return s==='cos'?m:mul(NEG,m)}if(a.t==='+'&&a.L.every(z=>cf(z)[0].n<0)){const m=fn(s,add(...a.L.map(z=>mul(NEG,z))));return s==='cos'?m:mul(NEG,m)}}
+  if(s==='asin'||s==='atan'){if(cf(a)[0].n<0&&a.t!=='+')return mul(NEG,fn(s,mul(NEG,a)));if(!hx(a)){const v=Math[s](val(a))*12/Math.PI;if(!Number.isFinite(v))bad('値がない所です。');if(Math.abs(v-Math.round(v))<1e-11)return mul(nq(Math.round(v),12),PI_)}}
+  return{t:'f',s,a,k:s+'('+a.k+')'}}
+// 数として計算する関数にする
+function ev(n){switch(n.t){case'n':{const v=n.n/n.d;return()=>v}case'x':return x=>x;case'c':{const v=n.s==='e'?Math.E:Math.PI;return()=>v}case'+':{const L=n.L.map(ev);return x=>{let s=0;for(const f of L)s+=f(x);return s}}case'*':{const L=n.L.map(ev),c=n.c.n/n.c.d;return x=>{let s=c;for(const f of L)s*=f(x);return s}}
+  case'^':{const b=ev(n.b);if(n.b.k==='e'){const e=ev(n.e);return x=>Math.exp(e(x))}if(n.e.t==='n'){const v=n.e.n/n.e.d;if(n.e.d===2){const m=n.e.n;return x=>{const z=b(x);return z<0?NaN:Math.sqrt(z)**m}}if(n.e.d%2&&n.e.d>1){const o=n.e.n%2;return x=>{const z=b(x);return z<0?(o?-1:1)*(-z)**v:z**v}}return x=>b(x)**v}const e=ev(n.e);return x=>b(x)**e(x)}
+  case'f':{const a=ev(n.a),g=Math[n.s];return x=>g(a(x))}}}
+// 代入
+const sub=(n,v)=>!hx(n)?n:n.t==='x'?v:n.t==='+'?add(...n.L.map(z=>sub(z,v))):n.t==='*'?mul(n.c,...n.L.map(z=>sub(z,v))):n.t==='^'?pow(sub(n.b,v),sub(n.e,v)):fn(n.s,sub(n.a,v));
+// 微分
+function d(n){if(!hx(n))return ZERO;switch(n.t){case'x':return ONE;case'+':return add(...n.L.map(d));case'*':return add(...n.L.map((z,i)=>mul(n.c,d(z),...n.L.filter((_,j)=>j!==i))));
+  case'^':if(!hx(n.e))return mul(n.e,pow(n.b,add(n.e,NEG)),d(n.b));if(!hx(n.b))return mul(n,fn('log',n.b),d(n.e));return mul(n,add(mul(d(n.e),fn('log',n.b)),mul(n.e,d(n.b),pow(n.b,NEG))));
+  case'f':{const u=d(n.a),a=n.a;return n.s==='sin'?mul(u,fn('cos',a)):n.s==='cos'?mul(NEG,u,fn('sin',a)):n.s==='tan'?mul(u,pow(fn('cos',a),nq(-2))):n.s==='asin'?mul(u,pow(add(ONE,mul(NEG,a,a)),nq(-1,2))):n.s==='atan'?mul(u,pow(add(ONE,mul(a,a)),NEG)):n.s==='log'?(a.t==='f'&&a.s==='abs'?mul(d(a.a),pow(a.a,NEG)):mul(u,pow(a,NEG))):mul(u,a,pow(n,NEG))}}}
+// かっこを開く（小さいものだけ）
+function expand(n,lim=24){const T=t=>{const[c,L]=cf(t);let R=[c];for(const z of L){const[b,e]=bs(z);if(b.t==='+'&&e.t==='n'&&e.d===1&&e.n>0&&e.n<=5){const B=b.L.flatMap(T);for(let i=0;i<e.n;i++){R=R.flatMap(p=>B.map(q=>mul(p,q)));if(R.length>300)throw{big:1}}}else R=R.map(p=>mul(p,z))}return R};try{const r=add(...(n.t==='+'?n.L:[n]).flatMap(T));return r.t==='+'&&r.L.length>lim?n:r}catch(e){if(e.big)return n;throw e}}
+const poly=n=>n.t==='n'||n.t==='x'||n.t==='c'||n.t==='^'&&(!hx(n)||n.e.t==='n'&&n.e.d===1&&n.e.n>0&&poly(n.b))||(n.t==='+'||n.t==='*')&&n.L.every(poly)||n.t==='f'&&!hx(n),alg=n=>n.t!=='f'?n.t==='^'&&hx(n.e)?false:n.L?n.L.every(alg):n.b?alg(n.b):true:!hx(n);
+// 共通な部分をくくり出して、通分する
+function tidy(n){if(n.t==='*')return mul(n.c,...n.L.map(z=>{const[b,e]=bs(z);return b.t==='+'?pow(tidy(b),e):z}));if(n.t!=='+')return n;
+  const T=n.L.map(cf),B=new Map();T.forEach(([,L])=>L.forEach(z=>{const[b,e]=bs(z),o=B.get(b.k)||{b,E:[]};o.E.push(e);B.set(b.k,o)}));const all=T.every(([,L])=>L.every(z=>alg(z))),tg=T.every(([,L])=>L.every(z=>!hx(z)||bs(z)[0].t==='f'&&/sin|cos/.test(bs(z)[0].s))),P=[];
+  for(const{b,E}of B.values()){if(E.every(e=>e.t==='n')){let m=E.reduce((a,e)=>qv(e)<qv(a)?e:a);if(E.length<T.length){if(m.n>=0||!hx(b)||!(all||tg&&b.t==='f'||b.t==='+'||alg(b)&&n.L.every(z=>!/tan/.test(z.k))))continue}if(b.t==='n'&&m.n>0)continue;P.push(pow(b,m))}else if(E.length===T.length&&E.every(e=>e.k===E[0].k))P.push(pow(b,E[0]));else if(b.k==='e'&&E.length===T.length){const C=E.map(cf),w=mk(ONE,C[0][1]).k;if(C.every(z=>mk(ONE,z[1]).k===w&&z[0].n*C[0][0].n>0)){const m=C.reduce((a,z)=>Math.abs(qv(z[0]))<Math.abs(qv(a[0]))?z:a);P.push(pow(b,mk(...m)))}}}
+  let r=n;if(P.length)r=add(...n.L.map(z=>mul(z,...P.map(p=>pow(p,NEG)))));r=expand(r);if(r.t!=='+'){return mul(...P,r)}
+  let g=0,l=1;r.L.forEach(z=>{const c=cf(z)[0];g=gc(g,c.n);l=l/gc(l,c.d)*c.d});let c=nq(g,l);const R=order(r.L);if(cf(R[0])[0].n<0&&(poly(r)&&R.length>2||r.L.every(z=>cf(z)[0].n<0)))c=qM(c,NEG);r=add(...r.L.map(z=>mul(z,qI(c))));
+  if(!P.length&&isN(c,-1)&&n.L.length>1&&!r.L.every(z=>cf(z)[0].n>0))return expand(n);return mul(c,...P,r)}
+const degx=z=>{const[,L]=cf(z);let k=0;for(const f of L){if(!hx(f))continue;const[b,e]=bs(f);if(b.t!=='x'||e.t!=='n')return null;k+=qv(e)}return k},order=L=>{const R=order0(L),i=R.findIndex(z=>cf(z)[0].n>0);return i>0&&(R.length===2||!R.every(poly))?[R[i],...R.slice(0,i),...R.slice(i+1)]:R},order0=L=>{const D=L.map(degx);const nz=L.filter((_,i)=>D[i]!==0),z=L.filter((_,i)=>D[i]===0);if(D.every(v=>v!==null))return L.map((v,i)=>[v,D[i]]).sort((a,b)=>b[1]-a[1]).map(v=>v[0]);const p=nz.filter(t=>degx(t)!==null).sort((a,b)=>degx(b)-degx(a)),o=nz.filter(t=>degx(t)===null);return p.length&&L.indexOf(p[0])<L.indexOf(o[0])?[...p,...o,...z]:[...o,...p,...z]};
+const der=n=>{let r=tidy(d(n));const s=tidy(r);if(plain(()=>sh(s)).length<=plain(()=>sh(r)).length)r=s;return r};
+// ==== 見た目。H: HTML、IN: 分数を a/b で書く（指数の中など）
+let H=true,IN=false,XN='x';const plain=f=>{const o=H;H=false;try{return f()}finally{H=o}},inl=f=>{const o=IN;IN=true;try{return f()}finally{IN=o}},SUP=n=>(''+n).replace(/-/g,'⁻').replace(/\d/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]),MI='−';
+const fr=(a,b)=>H&&!IN?`<span class="f"><i>${a}</i><i>${b}</i></span>`:`${/[ ＋−+*\-](?!$)/.test(a.replace(/<[^>]*>/g,'').slice(1))?`(${a})`:a}/${/^(\d+|[πexntuvwθ])$/.test(b.replace(/<[^>]*>/g,''))?b:`(${b})`}`,XH=()=>H?`<i class="v">${XN}</i>`:XN,PM=(s,g)=>H?(g?` ${MI} `:' ＋ '):g?'-':'+',MN=()=>H?MI:'-';
+const sup=s=>H?`<sup>${s}</sup>`:`^(${s})`,rt=s=>H?`<span class="rt${/class="f"/.test(s)?' tall':''}">${/class="f"/.test(s)?'<b>√</b>':'√'}<i>${s}</i></span>`:`√(${s})`,pr=s=>`(${s})`;
+const atom=b=>b.t==='x'||b.t==='c'||b.t==='n'&&b.d===1&&b.n>=0,arg=a=>{if(H&&a.t==='f'&&a.s==='abs')return' '+sh(a);const s=inl(()=>sh(a));return H&&(a.t!=='+'&&!/[\/(√]/.test(s.replace(/<[^>]*>/g,''))&&!/log|sin|cos|tan/.test(s)&&s[0]!==MI)?' '+s:pr(H&&!IN?sh(a):s)};
+const NM={asin:'sin⁻¹',atan:'tan⁻¹'},fx=(n,p)=>n.s==='abs'?(p?pr:z=>z)(`|${sh(n.a)}|`)+(p?(H?SUP(p):'^'+p):''):p&&n.s==='log'?`(log${arg(n.a)})`+(H?SUP(p):'^'+p):p&&!H?`(${n.s}${arg(n.a)})^${p}`:(NM[n.s]||n.s)+(p?SUP(p):'')+arg(n.a);
+// b^e（e は正）
+function pw(b,e){if(isN(e,1))return b.t==='+'||b.t==='*'?pr(sh(b)):b.t==='n'&&b.d>1?pr(sh(b)):sh(b);const W=()=>atom(b)?sh(b):b.t==='f'&&b.s==='abs'?`|${sh(b.a)}|`:pr(sh(b));if(e.t==='n'){if(e.d===1)return b.t==='f'?fx(b,e.n):W()+(H?SUP(e.n):'^'+e.n);if(e.d===2){const w=(e.n-1)/2;return(w?pw(b,nq(w))+(H?'':'*'):'')+rt(sh(b))}if(e.n<3&&e.d===3){const q=pow(b,nq(e.n));return`∛${H&&atom(q)?sh(q):pr(sh(q))}`}}
+  return W()+sup(inl(()=>sh(e)))}
+const rank=z=>{const[b]=bs(z);return!hx(z)&&b.t!=='f'?b.k==='e'&&z.t==='^'?4:b.t==='c'?1:0:b.t==='x'?2:b.t==='+'?poly(b)?3:4.5:b.t==='f'?6+['log','sin','cos','tan'].indexOf(b.s)/10:4};
+function prod(L,c){L=L.slice().sort((a,b)=>rank(a)-rank(b));const S=L.map(z=>pw(...bs(z)));let o=c===1&&S.length?'':''+c;S.forEach((s,i)=>{const p=i?S[i-1]:'';if(H)o+=(o&&(/^(sin|cos|tan|log)/.test(s)||/^(sin|cos|tan|log)[^(]*$/.test(p.replace(/<[^>]*>/g,'')))?' ':o&&/^\d/.test(s)?'×':'')+s;else o+=(o?'*':'')+s});return o}
+function sh(n){switch(n.t){case'n':{const s=n.d===1?''+Math.abs(n.n):fr(''+Math.abs(n.n),''+n.d);return n.n<0?MN()+s:s}case'x':return XH();case'c':return n.s;
+  case'+':return order(n.L).map((z,i)=>{const[c,L]=cf(z),g=c.n<0,s=sh(mk(nq(Math.abs(c.n),c.d),L));return(i?PM('',g):g?MN():'')+s}).join('');
+  case'*':{if(n.c.n<0)return MN()+sh(mk(nq(-n.c.n,n.c.d),n.L));const U=[],D=[];n.L.forEach(z=>{const[b,e]=bs(z),c=cf(e)[0];if((e.t==='n'||e.t==='*')&&c.n<0&&(b.k!=='e'||e.t==='n'))D.push(pow(b,mul(NEG,e)));else U.push(z)});if(!D.length&&n.c.d===1)return prod(U,n.c.n);if(!D.length&&hx(n)&&U.some(z=>bs(z)[0].t==='+'||z.t==='^'&&z.b.k==='e'||z.t==='f'||z.t==='^'&&z.b.t==='f')&&!IN&&H)return sh(n.c)+prod(U,1);const al=U.length===1&&n.c.n===1&&U[0].t==='+',de=D.length===1&&n.c.d===1&&bs(D[0])[0].t==='+'&&isN(bs(D[0])[1],1)?sh(D[0]):prod(D,n.c.d);return fr(al?sh(U[0]):U.length?prod(U,n.c.n):''+n.c.n,de)}
+  case'^':{const c=cf(n.e)[0];if((n.e.t==='n'||n.e.t==='*'&&n.b.k!=='e')&&c.n<0){const q=pow(n.b,mul(NEG,n.e));return fr('1',q.t==='+'?sh(q):pw(...bs(q)))}return pw(n.b,n.e)}
+  case'f':return fx(n)}}
+// 小数も付ける
+const near=n=>{if(n.t==='n'){const v=n.n/n.d;return n.d===1?'':` ${Math.abs(v*1000-Math.round(v*1000))<1e-9?'＝':'≒'} ${mi(+v.toFixed(3))}`}return` ≒ ${mi(+val(n).toFixed(3))}`},mi=x=>(''+x).replace('-','−');
+// 読み取った式を、上の形に
+function conv(n){switch(n.t){case'n':{const[a,b='']=n.s.split('.');if((a+b).length>12)bad('数字が長すぎます。');return nq(+(a+b),10**b.length)}case'v':if(n.s==='x')return XX;if(n.s==='e')return EE;if(n.s==='π')return PI_;bad(`文字「${n.s}」は使えません。使える文字は x と、e・π です。`);
+  case'p':return conv(n.a);case'neg':return mul(NEG,conv(n.a));case'+':return add(conv(n.a),conv(n.b));case'-':return add(conv(n.a),mul(NEG,conv(n.b)));case'*':return mul(conv(n.a),conv(n.b));case'/':return mul(conv(n.a),pow(conv(n.b),NEG));case'^':return pow(conv(n.a),conv(n.b));
+  case'f':{const a=conv(n.a);if(n.s==='sqrt')return pow(a,HF);if(n.s==='cbrt')return pow(a,nq(1,3));if(n.s==='exp')return pow(EE,a);if(n.s==='log'&&n.b){const b=conv(n.b);if(hx(b)||val(b)<=0||val(b)===1)bad('log の底は、1でない正の数にしてください。');return mul(fn('log',a),pow(fn('log',b),NEG))}return fn(n.s==='ln'?'log':n.s,a)}}}
+const Y=s=>`<i class="v">y</i>${'′'.repeat(s||0)}`,wr=n=>n.t==='+'||n.t==='*'&&n.c.n<0?`(${sh(n)})`:sh(n),wrs=n=>n.t==='+'||n.t==='*'||n.t==='n'&&n.n<0?`(${sh(n)})`:sh(n);
+// ==== 値さがし
+const hasT=n=>!!n&&(n.t==='f'&&/sin|cos|tan/.test(n.s)&&hx(n)||!!n.L&&n.L.some(hasT)||hasT(n.b)||hasT(n.a)||n.t==='^'&&hasT(n.e));
+// 小数から、きれいな形（分数・√・π・e・log）をさがす
+function exact(v,T=1e-11){const t=T*Math.max(1,Math.abs(v)),near=(x,m)=>{for(let q=1;q<=m;q++){const p=Math.round(x*q);if(Math.abs(p/q-x)<t/ (Math.abs(x)>1?1:1)&&Math.abs(p)<1e6)return nq(p,q)}return null};let r=near(v,24);if(r)return r;if((r=near(v/Math.PI,12)))return mul(r,PI_);
+  const lo=T>1e-9,Lx=()=>v>0&&(r=near(Math.log(v),lo?2:6))?pow(EE,r):null;if(lo&&(r=Lx()))return r;for(const p of lo?[0]:[0,1,-1,2,-2,3,-3,.5,-.5,1.5,-1.5,4,-4,5,-5,1/3,-1/3,2/3,-2/3,2.5,-2.5,.25,-.25,.75,-.75]){const w=(v-p)**2;for(let q=1;q<=(lo?4:36);q++){const m=Math.round(w*q);if(m>0&&m<(lo?30:2000)&&Math.abs(Math.sqrt(m/q)-Math.abs(v-p))<t){const P=near(p,4);return add(P,mul(v<p?NEG:ONE,pow(nq(m,q),HF)))}}}
+  if((r=Lx()))return r;if(v<0&&(r=near(Math.log(-v),6)))return mul(NEG,pow(EE,r));const w=Math.exp(v);if(Math.abs(v)<12)for(const k of[1,2,3])if((r=near(Math.exp(v*k),12))&&r.n<500&&r.d<500&&r.n>0)return mul(nq(1,k),fn('log',r));return null}
+const pt0=v=>{const n=exact(v);return n?{v:val(n),n}:{v,n:null}};
+// 0になる x（かけ算は、部分ごとにさがす）
+function zeros(n,a,b){const R=[],num=n=>{const f=ev(n),N=hasT(n)?4000:6000,X=[],Yv=[];for(let i=0;i<=N;i++){const x=a+(b-a)*(i+(i&&i<N?.0123:0))/N;X.push(x);Yv.push(f(x))}for(let i=0;i<=N;i++){const y=Yv[i];if(y===0){if((i===0||Yv[i-1]!==0)&&(i===N||Yv[i+1]!==0))R.push(X[i]);continue}if(!i||!isFinite(y))continue;const p=Yv[i-1];if(isFinite(p)&&p*y<0){const m=bis(f,X[i-1],X[i]);if(Math.abs(f(m))<=Math.max(Math.abs(p),Math.abs(y)))R.push(m)}
+        // 0にふれるだけの所
+        if(i<N&&isFinite(Yv[i+1])&&isFinite(p)&&p*y>0&&y*Yv[i+1]>0&&Math.abs(y)<=Math.abs(p)&&Math.abs(y)<=Math.abs(Yv[i+1])){let u=X[i-1],w=X[i+1];for(let k=0;k<90;k++){const s=u+(w-u)*.382,t=u+(w-u)*.618;if(Math.abs(f(s))<Math.abs(f(t)))w=t;else u=s}const m=(u+w)/2;if(Math.abs(f(m))<1e-12*(1+Math.abs(p))){const c=[24].map(()=>{for(let q=1;q<=12;q++){const r=Math.round(m*q)/q;if(Math.abs(r-m)<1e-5)return r}for(let q=1;q<=12;q++){const r=Math.round(m/Math.PI*q)/q*Math.PI;if(Math.abs(r-m)<1e-5)return r}return m})[0];R.push(c)}}}};
+  const go=n=>{if(!hx(n))return;if(n.t==='x')return R.push(0);if(n.t==='*')return n.L.forEach(go);if(n.t==='^'){if(n.b.k==='e'||!hx(n.b))return;if(!hx(n.e)&&val(n.e)<0)return;return go(n.b)}if(n.t==='f'){if(n.s==='abs')return go(n.a);if(n.s==='log')return go(add(n.a,NEG))}num(n)};go(n);return uniq(R.filter(x=>x>=a-1e-12&&x<=b+1e-12),1e-9)}
+// 式が途切れるかもしれない x
+function crit(n,a,b){const E=[],go=n=>{if(!n||!hx(n))return;if(n.t==='^'){if(hx(n.b)&&n.b.k!=='e'&&(hx(n.e)||n.e.t!=='n'||n.e.n<0||n.e.d>1))E.push(n.b)}else if(n.t==='f'){if(n.s==='log'||n.s==='abs')E.push(n.a);if(n.s==='tan')E.push(fn('cos',n.a))}(n.L||[]).forEach(go);go(n.a);go(n.b);if(n.t==='^')go(n.e)};go(n);const s=new Set();return uniq(E.filter(e=>!s.has(e.k)&&s.add(e.k)).flatMap(e=>zeros(e,a,b)),1e-9)}
+const fin=y=>{const e=expand(tidy(y));return e.t==='+'&&e.L.some(z=>/π|log/.test(z.k))&&!/\(e\^/.test(e.k)?e:tidy(e)};
+let share='';const pick=n=>+document.querySelector(`input[name=${n}]:checked`).value,li=([a,b])=>`<li><p>${a}</p>${b?`<div class="ex">${b}</div>`:''}</li>`,box=([a,tip,x])=>`<div class="stat"><div class="l"><span>${a}</span> <button type="button" class="i" data-tip="${tip}" aria-label="説明">i</button></div><div class="n">${x}</div></div>`;
+const txt2=h=>{const d=document.createElement('div');d.innerHTML=h.replace(/<br>/g,'、');[...d.querySelectorAll('.f,.rt')].reverse().forEach(e=>{const w=x=>/ /.test(x)?`(${x})`:x;e.replaceWith(e.className==='rt'?'√'+w(e.lastElementChild.textContent):w(e.children[0].textContent)+'/'+w(e.children[1].textContent))});return d.textContent};
+// ==== 表示
+const ab=v=>`約 ${mi(+v.toFixed(Math.abs(v)<.1?4:3))}`,sp=p=>p.n?sh(p.n):ab(p.v),spn=p=>p.n?sh(p.n)+(p.n.t==='n'?'':`<small>${near(p.n)}</small>`):ab(p.v),sy=p=>p.yn?sh(p.yn):ab(p.y),syn=p=>p.yn?sh(p.yn)+(p.yn.t==='n'?'':`<small>${near(p.yn)}</small>`):ab(p.y),lm=L=>L.inf?(L.inf>0?'∞':MI+'∞'):sp(L);
+// ==== グラフ
+function plot(o){let xa=Math.min(...o.xs),xb=Math.max(...o.xs),w=xb-xa;if(o.fix){xa-=w*.06;xb+=w*.06}else{const p=Math.max(w*.35,1.3);xa-=p;xb+=p;if(o.lo!==undefined&&isFinite(o.lo))xa=Math.max(xa,o.lo-.8);if(xb-xa<4){const m=(xa+xb)/2;xa=m-2;xb=m+2}}
+  const f=o.f,N=700,S=[];for(let i=0;i<=N;i++){const x=xa+(xb-xa)*(i+(i&&i<N?.0123:0))/N;if(x<o.lo-1e-9||x>o.hi+1e-9)continue;const y=f(x);S.push([x,isFinite(y)?y:NaN])}
+  const G=S.map(p=>p[1]).filter(y=>!isNaN(y)).sort((a,b)=>a-b),at=k=>G[Math.round((G.length-1)*k)];let ya=Math.min(...o.ys),yb=Math.max(...o.ys);const sd=Math.max(yb-ya,.2);let qa=at(o.va.length?.12:.03),qb=at(o.va.length?.88:.97);const lim=Math.max(sd*1.6,o.sm?0:0);if(o.ys.length>1&&yb-ya>1e-6){qa=Math.max(qa,ya-lim);qb=Math.min(qb,yb+lim)}ya=Math.min(ya,qa);yb=Math.max(yb,qb);if(yb-ya<1e-9){ya-=1;yb+=1}const e=(yb-ya)*.16;ya-=e;yb+=e;if(ya>0&&ya<(yb-ya)*.5)ya=-(yb-ya)*.08;if(yb<0&&-yb<(yb-ya)*.5)yb=(yb-ya)*.08;
+  const L=30,W0=300,Rr=L+W0,T0=12,Hh=Math.max(200,Math.min(310,W0*(yb-ya)/(xb-xa))),X=x=>L+(x-xa)/(xb-xa)*W0,Yy=y=>T0+(yb-y)/(yb-ya)*Hh,r1=x=>x.toFixed(1);
+  const stp=s=>{if(s<=45&&s>=4)return[1,5];const p=10**Math.floor(Math.log10(s/8)),k=[1,2,5,10].find(k=>s/(p*k)<=10)||10;return[p*k,p*k*(k===2?5:k===5?2:5)]};const[gy,my]=stp(yb-ya);let gx,mx;if(o.T){gx=(xb-xa)<=8?Math.PI/6:Math.PI/2;mx=(xb-xa)<=8?Math.PI/2:Math.PI}else[gx,mx]=stp(xb-xa);
+  let s=`<defs><clipPath id="cp"><rect x="${L}" y="${T0}" width="${W0}" height="${r1(Hh)}"/></clipPath></defs>`;const thick=(k,g,m)=>Math.abs(k*g/m-Math.round(k*g/m))<1e-6;
+  for(let k=Math.ceil(xa/gx);k*gx<=xb;k++)s+=`<path d="M${r1(X(k*gx))} ${T0}v${r1(Hh)}" stroke="${thick(k,gx,mx)?'#cbd5e1':'#e6ebf1'}"/>`;for(let k=Math.ceil(ya/gy);k*gy<=yb;k++)s+=`<path d="M${L} ${r1(Yy(k*gy))}h${W0}" stroke="${thick(k,gy,my)?'#cbd5e1':'#e6ebf1'}"/>`;
+  const ax=Math.max(L,Math.min(Rr,X(0))),ay=Math.max(T0,Math.min(T0+Hh,Yy(0)));if(ya<=0&&yb>=0)s+=`<path d="M${L} ${r1(Yy(0))}h${W0}" stroke="#475569" stroke-width="1.5"/>`;if(xa<=0&&xb>=0)s+=`<path d="M${r1(X(0))} ${T0}v${r1(Hh)}" stroke="#475569" stroke-width="1.5"/>`;
+  const nm=x=>String(+x.toPrecision(8)).replace('-','−'),lab=(g,px,m)=>{for(const k of[1,2,5,10,20,50])if(g*k*px>=m)return g*k;return g*100};
+  if(o.T){const st=(xb-xa)<=8?.5:(xb-xa)<=16?1:2;for(let k=Math.ceil(xa/Math.PI/st);k*st*Math.PI<=xb;k++)if(k){const q=k*st,a=Math.abs(q),t=a%1?`${a*2===1?'':a*2}π/2`:`${a===1?'':a}π`;s+=`<text class="s" x="${r1(X(q*Math.PI))}" y="${r1(Math.min(T0+Hh+13,ay+13))}" text-anchor="middle">${q<0?'−':''}${t}</text>`}}else{const g=lab(gx,W0/(xb-xa),26);for(let k=Math.ceil(xa/g);k*g<=xb;k++)if(k)s+=`<text class="s" x="${r1(X(k*g))}" y="${r1(Math.min(T0+Hh+13,ay+13))}" text-anchor="middle">${nm(k*g)}</text>`}
+  {const g=lab(gy,Hh/(yb-ya),17);for(let k=Math.ceil(ya/g);k*g<=yb;k++)if(k)s+=`<text class="s" x="${r1(Math.max(L-3,ax-4))}" y="${r1(Yy(k*g)+4)}" text-anchor="end">${nm(k*g)}</text>`}if(xa<0&&ya<0&&xb>0&&yb>0)s+=`<text class="s" x="${r1(ax-4)}" y="${r1(ay+13)}" text-anchor="end">O</text>`;
+  s+='<g clip-path="url(#cp)">';o.va.forEach(x=>s+=`<path d="M${r1(X(x))} ${T0}v${r1(Hh)}" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="5 4"/>`);(o.ln||[]).forEach(l=>s+=`<path d="M${r1(X(xa))} ${r1(Yy(l.m*xa+l.b))}L${r1(X(xb))} ${r1(Yy(l.m*xb+l.b))}" fill="none" stroke="${l.c}" stroke-width="${l.w||1.5}" ${l.d?`stroke-dasharray="${l.d}"`:''}/>`);
+  // 曲線。途切れる所では線を切る
+  let D='',on=false,px=null,py=NaN;const CR=o.cr.filter(c=>c>xa&&c<xb).sort((a,b)=>a-b);let ci=0;const cl=y=>Math.max(-3e3,Math.min(4e3,Yy(y))),go=(x,y)=>{if(isNaN(y)||!isFinite(y)){on=false;return}D+=(on?'L':'M')+r1(X(x))+' '+r1(cl(y));on=true};for(const[x,y]of S){while(ci<CR.length&&CR[ci]<=x){const c=CR[ci++],h=(xb-xa)*1e-7;for(const d of[1e-3,1e-5])go(c-(xb-xa)*d,f(c-(xb-xa)*d));go(c-h,f(c-h));const u=f(c);if(isFinite(u))go(c,u);else on=false;go(c+h,f(c+h));for(const d of[1e-5,1e-3])if(c+(xb-xa)*d<x)go(c+(xb-xa)*d,f(c+(xb-xa)*d))}go(x,y)}
+  s+=`<path d="${D}" fill="none" stroke="#2563eb" stroke-width="2.6" stroke-linejoin="round"/></g>`;
+  const us=[],bx=[];o.pts.forEach(p=>{const x=X(p.x),y=Yy(p.y);if(x<L-1||x>Rr+1||y<T0-1||y>T0+Hh+1||us.some(u=>Math.hypot(u[0]-x,u[1]-y)<3))return;us.push([x,y]);s+=`<circle cx="${r1(x)}" cy="${r1(y)}" r="4.2" fill="${p.o?'#fff':p.c||'#dc2626'}" stroke="${p.c||'#dc2626'}" stroke-width="1.6"/>`;if(!p.t)return;const w=p.t.length*(/[ぁ-龠]/.test(p.t)?12.5:7);for(const[dx,dy]of p.dn?[[-w/2,20],[7,17],[-w-7,17],[-w/2,-10],[8,-8],[-w-8,-8]]:[[-w/2,-10],[8,-8],[-w-8,-8],[-w/2,20],[7,17],[-w-7,17]]){const a=[x+dx,y+dy-11,x+dx+w,y+dy+3];if(a[0]<2||a[2]>338||a[1]<2||a[3]>T0+Hh+2||bx.some(b=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1]))continue;bx.push(a);s+=`<text class="p" x="${r1(x+dx+w/2)}" y="${r1(y+dy)}" text-anchor="middle" style="fill:${p.c||'#dc2626'}">${p.t}</text>`;break}});
+  return`<div class="fig"><svg viewBox="0 0 340 ${r1(Hh+30)}" role="img" aria-label="グラフ">${s}</svg></div>`}
+const TP=(t,d)=>`${t} <button type="button" class="i" data-tip="${d}" aria-label="説明">i</button>`,bigR=(l,d,h,s)=>`<div class="res"><div class="lb">${TP(`<span>${l}</span>`,d)}</div><div class="big">${h}</div>${s?`<p class="sub">${s}</p>`:''}</div>`,stp=L=>`<h2 class="sub">${TP('途中の式','使った公式と、当てはめた式を順番にならべています。複雑な式は、中の部分から先に微分します。')}</h2><ol class="steps">${L.map(li).join('')}</ol>`,bxs=B=>B.length?`<div class="stats">${B.map(box).join('')}</div>`:'',h2=(t,d)=>`<h2 class="sub">${TP(t,d)}</h2>`,small=h=>h.replace(/<small>/g,'（').replace(/<\/small>/g,'）');
+const nl=L=>L.map(z=>`<span class="nw">${z}</span>`).join('、');let SH=[];
+// コピー用の文
+const txt3=h=>{const d=document.createElement('div');d.innerHTML=small(h).replace(/<br>/g,'、');const w=x=>/^[A-Za-zπ]$|^\d*π?$|^[\dA-Zπa-z]?√(\w|\([^()]*\))$|^\d*[a-z][⁰-⁹²³¹]*$|^\([^()]*\)[⁰-⁹²³¹]*$/.test(x)?x:`(${x})`;[...d.querySelectorAll('.f,.rt,sup')].reverse().forEach(e=>{const t=e.textContent;e.replaceWith(e.tagName==='SUP'?'^'+w(t):e.className[0]==='r'?'√'+w(e.lastElementChild.textContent):w(e.children[0].textContent)+'/'+w(e.children[1].textContent))});return d.textContent.replace(/（ [≒＝]/g,t=>'（'+t.slice(2))};
+// ==== 極限。P: 近づく先。{inf:1} か {n,v,s}（s は右から 1・左から −1）
+const q2=(p,q=1)=>nq(p,q),neg=n=>mul(NEG,n),inv=n=>pow(n,NEG),sq=n=>pow(n,nq(2)),safe=f=>{try{return f()}catch(e){if(e.m===undefined)throw e;return null}},cx=n=>{const[c,L]=cf(n);return[mul(c,...L.filter(z=>!hx(z))),L.filter(hx)]},V=s=>`<i class="v">${s}</i>`;
+function mapT(n,f){const r=f(n);if(r)return r;return n.t==='+'?add(...n.L.map(z=>mapT(z,f))):n.t==='*'?mul(n.c,...n.L.map(z=>mapT(z,f))):n.t==='^'?pow(mapT(n.b,f),mapT(n.e,f)):n.t==='f'?fn(n.s,mapT(n.a,f)):n}
+const some=(n,f)=>!!n&&(f(n)||!!(n.L&&n.L.some(z=>some(z,f)))||some(n.b,f)||some(n.e,f)||some(n.a,f)),siz=n=>1+(n.L?n.L.reduce((s,z)=>s+siz(z),0):0)+(n.b?siz(n.b)+siz(n.e):0)+(n.a?siz(n.a):0);
+// 分数式を、整式の係数の組に（[c0, c1, …]）
+const tr=P=>{while(P.length>1&&!P[P.length-1].n)P.pop();return P},pA=(A,B)=>tr(Array.from({length:Math.max(A.length,B.length)},(_,i)=>qA(A[i]||ZERO,B[i]||ZERO))),pM=(A,B)=>{const R=Array(A.length+B.length-1).fill(ZERO);A.forEach((a,i)=>B.forEach((b,j)=>R[i+j]=qA(R[i+j],qM(a,b))));return tr(R)},pS=(A,c)=>tr(A.map(a=>qM(a,c))),pZ=P=>P.length===1&&!P[0].n;
+function pD(A,B){A=A.slice();const Q=[ZERO],l=qI(B[B.length-1]);while(A.length>=B.length&&!pZ(A)){const k=A.length-B.length,c=qM(A[A.length-1],l);while(Q.length<=k)Q.push(ZERO);Q[k]=c;A=A.map((a,i)=>i>=k?qA(a,qM(NEG,qM(c,B[i-k]))):a);A.pop();if(!A.length)A=[ZERO];A=tr(A)}return[tr(Q),A]}
+const pG=(A,B)=>{while(!pZ(B)){const r=pD(A,B)[1];A=B;B=pZ(r)?r:pS(r,qI(r[r.length-1]))}return pS(A,qI(A[A.length-1]))},pX=P=>add(...P.map((c,i)=>mul(c,pow(XX,q2(i)))));
+function ratf(n){const go=n=>{switch(n.t){case'n':return[[n],[ONE]];case'x':return[[ZERO,ONE],[ONE]];case'+':{let R=[[ZERO],[ONE]];for(const z of n.L){const a=go(z);if(!a)return null;R=[pA(pM(R[0],a[1]),pM(a[0],R[1])),pM(R[1],a[1])];const g=pG(R[0],R[1]);if(!pZ(R[0]))R=[pD(R[0],g)[0],pD(R[1],g)[0]];else R=[[ZERO],[ONE]];if(R[1].length>12)return null}return R}case'*':{let R=[[n.c],[ONE]];for(const z of n.L){const a=go(z);if(!a)return null;R=[pM(R[0],a[0]),pM(R[1],a[1])];if(R[0].length+R[1].length>20)return null}return R}
+  case'^':{if(n.e.t!=='n'||n.e.d!==1||Math.abs(n.e.n)>9)return null;const a=go(n.b);if(!a)return null;let R=[[ONE],[ONE]];for(let i=0;i<Math.abs(n.e.n);i++)R=[pM(R[0],a[0]),pM(R[1],a[1])];if(R[0].length+R[1].length>20)return null;return n.e.n<0?[R[1],R[0]]:R}}return null};return safe(()=>go(n))}
+// 分母の因数分解: 1次式と2次式に（係数は整数）
+function facD(D){let l=1;D.forEach(c=>l=l/gc(l,c.d)*c.d);let P=pS(D,q2(l)),g=0;P.forEach(c=>g=gc(g,c.n));P=pS(P,q2(1,g));if(P[P.length-1].n<0)P=pS(P,NEG);const F=[],put=f=>{const o=F.find(z=>pX(z.f).k===pX(f).k);if(o)o.m++;else F.push({f,m:1})},dv=n=>{n=Math.abs(n);if(n>2e5)return null;const R=[];for(let i=1;i*i<=n;i++)if(n%i===0)R.push(i,n/i);return R};
+  for(let go=true;go&&P.length>1;){go=false;if(P.length===2){put(P);P=[ONE];break}if(!P[0].n){put([ZERO,ONE]);P=P.slice(1);go=true;continue}const A=dv(P[0].n),B=dv(P[P.length-1].n);if(!A||!B)return null;o:for(const b of B)for(const a of A)for(const s of[1,-1]){if(gc(a,b)>1)continue;const f=[q2(-s*a),q2(b)],r=pD(P,f);if(pZ(r[1])){put(f);P=r[0];go=true;break o}}
+    if(!go&&P.length>3){const B0=dv(P[0].n);o2:for(const c of B0)for(const s of[1,-1])for(let b=-12;b<=12;b++){const f=[q2(s*c),q2(b),ONE],r=pD(P,f);if(pZ(r[1])){put(f);P=r[0];go=true;break o2}}}}
+  if(P.length===3)put(P);else if(P.length!==1)return null;return F}
+function solveQ(M){const n=M[0].length-1,m=M.length;let r=0;for(let c=0;c<n;c++){let p=-1;for(let i=r;i<m;i++)if(M[i][c].n){p=i;break}if(p<0)return null;[M[r],M[p]]=[M[p],M[r]];const v=qI(M[r][c]);M[r]=M[r].map(z=>qM(z,v));for(let i=0;i<m;i++)if(i!==r&&M[i][c].n){const k=qM(NEG,M[i][c]);M[i]=M[i].map((z,j)=>qA(z,qM(k,M[r][j])))}r++}return M.slice(0,n).map(z=>z[n])}
+function parts(N,D,F){// N/D を部分分数に
+  const U=[];F.forEach(({f,m})=>{for(let k=1;k<=m;k++){const den=Array(k).fill(f).reduce(pM,[ONE]),co=pD(D,den)[0];for(let j=f.length-2;j>=0;j--)U.push({f,k,j,P:pM(co,j?[ZERO,ONE]:[ONE])})}});const h=D.length-1,M=Array.from({length:h},(_,i)=>[...U.map(u=>u.P[i]||ZERO),N[i]||ZERO]);const S=solveQ(M);if(!S)return null;const R=[];U.forEach((u,i)=>{let o=R.find(z=>z.f===u.f&&z.k===u.k);if(!o)R.push(o={f:u.f,k:u.k,c:[ZERO,ZERO]});o.c[u.j]=S[i]});return R.filter(o=>o.c[0].n||o.c[1].n)}
+
+const inX=(v,f)=>{const o=XN;XN=v;try{return f()}finally{XN=o}},VN={x:'t',n:'t',t:'u',u:'v',v:'w',w:'t'};
+const pts=P=>P.inf?[30,300,3e3]:[1e-2,1e-3,1e-5].map(h=>P.v+P.s*h*(1+Math.abs(P.v))),sgn1=(n,P)=>{const f=ev(n),X=pts(P);for(let i=X.length-1;i>=0;i--){const y=f(X[i]);if(!isNaN(y)&&y)return Math.sign(y)}return 0};
+const N_=n=>{const v=val(n);return Math.abs(v)<1e-12?{n:ZERO,v:0}:{n,v}},isZ=e=>e.n&&e.v===0;
+// 部品ごとの近づく先を組み合わせる。決まらない形は {ind:形}
+function el(n,P){if(!hx(n))return N_(n);switch(n.t){case'x':return P.inf?{inf:1}:N_(P.n);
+  case'+':{const E=n.L.map(z=>{const e=el(z,P);if(!e.ind||!P.inf)return e;const M=mono(z,P),k=M&&M.find(v=>v);return k?k>0?{inf:sgn1(z,P)}:{n:ZERO,v:0}:e}),i=E.find(e=>e.ind||e.nan);if(i)return i;const I=E.filter(e=>e.inf);if(I.length)return I.every(e=>e.inf===I[0].inf)?I[0]:{ind:'∞ − ∞'};if(E.some(e=>e.osc))return{osc:1};return N_(add(...E.map(e=>e.n)))}
+  case'*':{const E=n.L.map(z=>el(z,P)),i=E.find(e=>e.nan)||E.find(e=>e.ind);if(i)return i;const z=E.some(isZ),f=E.filter(e=>e.inf);if(z&&f.length){const dn=n.L.filter((_,j)=>E[j].inf).every(y=>cf(bs(y)[1])[0].n<0&&bs(y)[0].k!=='e'),up=n.L.filter((_,j)=>isZ(E[j])).every(y=>cf(bs(y)[1])[0].n<0);return{ind:dn?'0/0':up?'∞/∞':'0 × ∞'}}if(E.some(e=>e.osc))return z?{n:ZERO,v:0,sq:1}:{osc:1,big:f.length};if(f.length)return{inf:E.reduce((s,e)=>s*(e.inf||Math.sign(e.v)),Math.sign(n.c.n))};const q=E.some(e=>e.sq);return{...N_(mul(n.c,...E.map(e=>e.n))),sq:q}}
+  case'^':{const b=el(n.b,P),e=el(n.e,P);if(b.nan||e.nan)return{nan:1};if(b.ind||e.ind)return b.ind?b:e;if(!hx(n.e)){const k=val(n.e);if(b.osc)return{osc:1};if(b.inf)return k<0?{n:ZERO,v:0}:{inf:n.e.t==='n'&&n.e.d%2&&n.e.n%2===0?1:b.inf<0&&n.e.d%2===0?0:b.inf};if(isZ(b)){if(k>0)return isNaN(ev(n)(pts(P)[2]))?{nan:1}:b;const s=sgn1(n,P);return s?{inf:s}:{nan:1}}const r=safe(()=>pow(b.n,n.e));return r?N_(r):{nan:1}}
+    if(e.osc)return{osc:1};if(!hx(n.b)){const u=val(n.b);if(e.inf)return(u>1)===(e.inf>0)?{inf:1}:{n:ZERO,v:0};return N_(pow(n.b,e.n))}
+    if(b.osc)return{osc:1};if(!b.inf&&!isZ(b)&&Math.abs(b.v-1)<1e-12&&e.inf)return{ind:'1^∞'};if((b.inf||isZ(b))&&isZ(e))return{ind:b.inf?'∞⁰':'0⁰'};if(!b.inf&&!isZ(b)&&!e.inf)return N_(pow(b.n,e.n));const u=b.inf?1:isZ(b)?-1:Math.log(b.v),w=e.inf||e.v;return u*w>0?{inf:1}:{n:ZERO,v:0}}
+  case'f':{const a=el(n.a,P);if(a.nan||a.ind)return a;if(n.s==='log'){if(a.inf)return a.inf>0?a:{nan:1};if(a.osc)return a;if(isZ(a))return sgn1(n.a,P)>0?{inf:-1}:{nan:1};return a.v<0?{nan:1}:N_(fn('log',a.n))}if(n.s==='abs')return a.inf?{inf:1}:a.osc?a:N_(fn('abs',a.n));if(a.inf||a.osc)return{osc:1,ub:n.s==='tan'};if(n.s==='tan'&&Math.abs(Math.cos(a.v))<1e-12){const s=sgn1(n,P);return{inf:s}}return N_(fn(n.s,a.n))}}}
+const toS=P=>P.inf?'∞':txtN(P.n)+(P.s>0?'＋0':'−0'),txtN=n=>txt3(inl(()=>sh(n))),lh=(P,f)=>`${P.m2?`lim<sub>${XN}→${txtN(P.n)}</sub>`:`lim<sub>${XN}→${toS(P)}</sub>`} ${wr2(f)}`,wr2=n=>n.t==='+'?`(${sh(n)})`:sh(n),rs=r=>r.inf?(r.inf>0?'∞':MI+'∞'):r.osc?'なし（振動）':sh(nz(r.n)),nz=n=>{const a=[n,safe(()=>fin(n)),safe(()=>tidy(n))].filter(Boolean),l=z=>plain(()=>sh(z)).length;return a.reduce((p,q)=>l(q)<l(p)?q:p)};
+// (√A − B) に (√A ＋ B) をかける
+const root=z=>some(z,y=>y.t==='^'&&hx(y.b)&&y.e.t==='n'&&(y.e.d===2||y.e.d===3));
+function conjg(f,P){for(const z of f.t==='*'?f.L:[f]){const[b,e]=bs(z);if(b.t!=='+'||e.t!=='n'||e.d!==1||!root(b))continue;const r=el(b,P);let ok=isZ(r);if(r.ind){const g=ev(b),m=Math.max(...b.L.map(y=>Math.abs(ev(y)(1e6))));ok=P.inf&&Math.abs(g(1e6))<m*1e-3}if(!ok)continue;const i=b.L.findIndex(root),A=b.L[i],B=add(...b.L.filter((_,j)=>j!==i));if(some(A,y=>y.t==='^'&&y.e.d===3)){const c=add(sq(A),neg(mul(A,B)),sq(B)),t=expand(add(pow(A,q2(3)),pow(B,q2(3))));if(root(t))continue;return[c,mul(...(f.t==='*'?[f.c,...f.L.filter(y=>y!==z)]:[]),pow(mul(t,inv(c)),e))]}const c=val0(A,P)*val0(B,P)<0?add(A,neg(B)):null;if(!c)continue;const cj=cf(order(c.L||[c])[0])[0].n<0?neg(c):c,top0=expand(add(sq(A),neg(sq(B)))),top=safe(()=>ratf(top0)?pX(ratf(top0)[0]):tidy(top0))||top0,nw=mul(cj.k===c.k?ONE:NEG,top,inv(cj));return[cj,mul(...(f.t==='*'?[f.c,...f.L.filter(y=>y!==z)]:[]),pow(nw,e))]}return null}
+const val0=(n,P)=>ev(n)(pts(P)[1]);
+// 分数式の部分だけ約分
+function cancel(f){const L=f.t==='*'?f.L:[f],R=L.filter(z=>ratf(z)),O=L.filter(z=>!ratf(z));if(!R.length)return null;const r=ratf(mul(...(f.t==='*'?[f.c]:[]),...R));if(!r)return null;const g0=pG(r[0],r[1]);if(g0.length<2)return f;const N0=pD(r[0],g0)[0],D0=pD(r[1],g0)[0];const a=tidy(pX(N0)),b=pX(D0);const g=mul(a,inv(b),...O);return g}
+const facp=n=>{const r=ratf(n);if(!r||r[1].length>1||r[0].length<3)return n;const F=facD(r[0]);if(!F)return n;let c=qM(r[0][r[0].length-1],qI(r[1][0]));F.forEach(z=>{for(let i=0;i<z.m;i++)c=qM(c,qI(z.f[z.f.length-1]))});return mul(c,...F.map(z=>pow(pX(z.f),nq(z.m))))};
+// いちばん大きい項でくくる（∞のとき）
+const comb=n=>{// 2ⁿ/3ⁿ を (2/3)ⁿ に
+  if(n.t!=='*')return n;const E=n.L.filter(z=>z.t==='^'&&z.b.t==='n'&&hx(z.e));if(E.length<2)return n;const G=new Map();E.forEach(z=>{const[c,L]=cf(z.e);if(L.length!==1||c.d!==1)return;const k=L[0].k,o=G.get(k)||[L[0],ONE,[]];o[1]=qM(o[1],nq(z.b.n**Math.abs(c.n),z.b.d**Math.abs(c.n))&&(c.n<0?qI:(q=>q))(nq(z.b.n**Math.abs(c.n),z.b.d**Math.abs(c.n))));o[2].push(z);G.set(k,o)});let L=n.L.slice(),x=[];for(const[,o]of G)if(o[2].length>1){L=L.filter(z=>!o[2].includes(z));x.push(pow(o[1],o[0]))}return mul(n.c,...L,...x)};
+const split=n=>mapT(n,z=>{if(z.t!=='^'||hx(z.b)||z.e.t!=='+')return null;const k=z.e.L.filter(y=>!hx(y)),h=z.e.L.filter(hx);if(!k.length||!h.length)return null;return mul(pow(z.b,add(...h)),pow(z.b,add(...k)))});
+const mono=(u,P)=>{// 増え方をくらべる: 指数 ＞ 累乗 ＞ log
+  const[,L]=cx(u);let ex=0,p=0,q=0;for(const z of L){const[b,e]=bs(z);if(!hx(b)){const m=el(e,P),r=el(mul(e,inv(XX)),P);if(m.inf){if(r.inf)ex+=r.inf*1e6*Math.log(val(b));else if(r.n&&!isZ(r))ex+=r.v*Math.log(val(b));else return null}else if(!m.n)return null;continue}if(e.t!=='n')return null;const v=qv(e);if(b.t==='x'){p+=v;continue}if(b.t==='f'&&b.s==='log'){const a=el(b.a,P);if(a.inf&&!some(b.a,y=>y.t==='^'&&hx(y.e))){q+=v;continue}if(isZ(a)&&0)return null}const r=el(b,P);if(r.n&&!isZ(r))continue;return null}return[ex,p,q].map(v=>Math.abs(v)<1e-12?0:v)};
+function domin(f,P){const go=(b)=>{if(b.t!=='+')return null;const T=b.L,rate=T.map(z=>mono(z.t==='+'?z:z,P));let best=-1;for(let i=0;i<T.length;i++){if(T.every((z,j)=>{if(i===j)return true;if(rate[i]&&rate[j]){for(let k=0;k<3;k++)if(rate[i][k]!==rate[j][k])return rate[i][k]>rate[j][k];return true}const r=el(comb(mul(z,inv(T[i]))),P);return!!r.n}))best=i;if(best>=0)break}if(best<0)return null;const c=cx(T[best]),t=mk(ONE,c[1].filter(z=>{const r=el(z,P);return!(r.n&&!isZ(r))}));if(t.t==='n')return null;return[t,add(...T.map(z=>comb(mul(z,inv(t)))))]};
+  const rt=z=>{const[b,e]=bs(z);if(b.t==='+'&&e.t==='n'){const nb=add(...b.L.map(y=>mapRoot(y))),g=go(nb);if(g&&!isN(g[1],0))return posx(mul(pow(g[0],e),pow(g[1],e)));return posx(pow(nb,e))}return z},mapRoot=y=>{const[c,L]=cf(y);return mul(c,...L.map(z=>root(z)?rt(z):z))};const r=safe(()=>mul(...(f.t==='*'?[f.c,...f.L.map(rt)]:[rt(f)])));return r&&comb(posx(r))}
+const posx=n=>mapT(n,z=>z.t==='f'&&z.s==='abs'&&z.a.t==='x'?XX:null);
+// a ＋ t の三角関数・指数・log をひらく
+const shift=n=>mapT(n,z=>{if(z.t==='f'&&/^(sin|cos|tan)$/.test(z.s)){const a=expand(z.a);if(a.t!=='+')return fn(z.s,a);const c=add(...a.L.filter(y=>!hx(y))),u=add(...a.L.filter(hx));if(isN(c,0))return null;const s=fn('sin',c),k=fn('cos',c),S=add(mul(s,fn('cos',u)),mul(k,fn('sin',u))),C=add(mul(k,fn('cos',u)),mul(NEG,s,fn('sin',u)));return z.s==='sin'?S:z.s==='cos'?C:isN(s,0)?fn('tan',u):mul(S,inv(C))}if(z.t==='f'&&z.s==='log'){const a=expand(z.a);if(a.t==='+'){const c=add(...a.L.filter(y=>!hx(y)));if(!isN(c,0)&&!isN(c,1)&&val(c)>0)return add(fn('log',c),fn('log',expand(mul(a,inv(c)))))}return fn('log',a)}if(z.t==='^'&&!hx(z.b)&&hx(z.e))return split(pow(z.b,expand(z.e)));if(z.t==='+'&&poly(z)&&!(z.L.every(y=>y.t==='x'||!hx(y))))return expand(add(...z.L.map(y=>y)));return null});
+// 有名な極限の形を作る。[1に近づく部分のHTML, 残り]
+function known(f,P){const L=f.t==='*'?f.L:[f],K=[],T=new Set(),R=[f.t==='*'?f.c:ONE];let hit=0;for(const z of L){const[b,e]=bs(z);const r=hx(b)&&el(b,P);if(!r||!isZ(r)||e.t!=='n'){R.push(z);continue}const put=(num,u,c,name)=>{hit=1;const neg1=e.n<0,k=nq(Math.abs(e.n),e.d),h=neg1?fr(sh(u),sh(num)):fr(sh(num),sh(u));K.push(`<span class="nw">${isN(k,1)?h:`(${h})${sup(inl(()=>sh(k)))}`}</span>`);T.add(name);R.push(pow(mul(c,u),e))};
+    if(b.t==='f'&&/^(sin|tan)$/.test(b.s)){put(b,b.a,ONE,b.s==='sin'?'(sin θ)/θ → 1':'(tan θ)/θ → 1');continue}
+    if(b.t==='f'&&b.s==='log'){const u=expand(add(b.a,NEG));put(b,u,ONE,'log(1＋h)/h → 1');continue}
+    if(b.t==='+'&&b.L.length===2){const o=b.L.find(y=>!hx(y)),t=b.L.find(hx);if(o&&t){const[c,M]=cx(t);if(M.length===1&&M[0].t==='^'&&!hx(M[0].b)){const w0=el(M[0].e,P).n;if(!w0){R.push(z);continue}const u=add(M[0].e,neg(w0)),B=M[0].b,E=B.k==='e';put(add(pow(B,u),NEG),u,neg(o),E?'(eʰ−1)/h → 1':'(aʰ−1)/h → log a');if(!E)K[K.length-1]=[K[K.length-1],pow(fn('log',B),e)];continue}}else if(!o){const[c1,m1]=cx(b.L[0]),[c2,m2]=cx(b.L[1]);if(m1.length===1&&m2.length===1&&m1[0].b&&m2[0].b&&m1[0].b.k==='e'&&m2[0].b.k==='e'&&neg(c1).k===c2.k){const w=add(m1[0].e,neg(m2[0].e));put(add(pow(EE,w),NEG),w,c1,'(eʰ−1)/h → 1');R.push(pow(m2[0],e));continue}}}
+    R.push(z)}
+  if(!hit)return null;const ex=[],H1=K.map(k=>Array.isArray(k)?(ex.push(k[1]),k[0]):k);return{H:H1,T:[...T],rest:mul(...R),ex:mul(ONE,...ex)}}
+// 1−cos θ ＝ sin²θ/(1＋cos θ)
+function cos1(f,P){for(const z of f.t==='*'?f.L:[f]){const[b,e]=bs(z);if(b.t!=='+'||b.L.length!==2||e.t!=='n')continue;const o=b.L.find(y=>!hx(y)),t=b.L.find(hx);if(!o||!t)continue;const[c,M]=cx(t);if(M.length!==1||neg(c).k!==o.k)continue;const[cb,ce]=bs(M[0]);if(cb.s!=='cos'||ce.t!=='n'||ce.d>1||ce.n<1||ce.n>6)continue;const a=cb.a;if(ce.n>1){if(!isZ(el(a,P)))continue;const F1=add(ONE,neg(cb)),F2=add(...Array.from({length:ce.n},(_,i)=>pow(cb,q2(i))));return[null,mul(...(f.t==='*'?[f.c,...f.L.filter(y=>y!==z)]:[]),pow(mul(o,F1,F2),e))]}if(!isZ(el(a,P)))continue;const g=mul(o,sq(fn('sin',a)),inv(add(ONE,fn('cos',a))));return[add(ONE,fn('cos',a)),mul(...(f.t==='*'?[f.c,...f.L.filter(y=>y!==z)]:[]),pow(g,e))]}return null}
+let steps=0;
+const deab=(f,P)=>some(f,z=>z.t==='f'&&z.s==='abs'&&hx(z))?mapT(f,z=>z.t==='f'&&z.s==='abs'?(y=>val0(y,P)<0?neg(y):y)(deab(z.a,P)):null):f;
+const numOK=(f,P,r)=>{const g=ev(f),X=P.inf?[40,400,4e3]:[1e-2,1e-3,1e-4].map(h=>P.v+P.s*h);const Y=X.map(g).filter(y=>!isNaN(y)&&(!r.n||isFinite(y)));if(!Y.length)return true;const y=Y[Y.length-1];if(r.inf)return Math.sign(y)===r.inf&&(Math.abs(y)>=Math.abs(Y[0])||!isFinite(y));if(r.n){const e=Y.map(v=>Math.abs(v-r.v));return e[e.length-1]<1e-3*(1+Math.abs(r.v))||e[e.length-1]<e[0]*.95}return true};
+function lim(f,P,dep=0,seen=new Set()){if(dep>12||++steps>400||siz(f)>140)return null;const S=[],key=f.k+(P.inf?'i':P.n.k+P.s);if(seen.has(key))return null;seen=new Set(seen).add(key);
+  const fa=safe(()=>deab(f,P));if(!fa)return null;if(fa.k!==f.k){S.push(['近づく側では、絶対値の中の符号が決まるので外す',`${sh(f)} ＝ ${sh(fa)}`]);f=fa}
+  const e=el(f,P);if(e.nan)return null;const done=(r,t,h)=>({r,S:[...S,[t,h]]}),nx=(g,t,h,Q=P)=>{if(!g||g.k===f.k&&Q===P)return null;const R=lim(g,Q,dep+1,seen);return R&&{r:R.r,S:[...S,[t,h],...R.S],lo:R.lo}};
+  if(!e.ind){if(e.osc)return done(e,'sin や cos の値が行ったり来たりして、1つの値に近づかない',`${lh(P,f)} は、なし`);if(e.sq){const L=f.t==='*'?f.L:[f],o=L.filter(z=>el(z,P).osc),w=mul(f.t==='*'?f.c:ONE,...L.filter(z=>!o.includes(z)));if(o.length===1&&/sin|cos/.test(o[0].s||''))return done(e,'はさみうちの原理（−1 ≦ sin・cos ≦ 1 を使う）',`${MI}|${sh(w)}| ≦ ${sh(f)} ≦ |${sh(w)}|<br>両はしが 0 に近づくので　${lh(P,f)} ＝ 0`)}
+    return done(e,e.inf?'かぎりなく大きく（小さく）なる':!P.inf&&!some(f,z=>z.t==='f'&&z.s==='log'&&0)?`${XN} を ${txtN(P.n)} に近づける（代入できる形）`:'それぞれの部分の近づく先をあてはめる',`${lh(P,f)} ＝ ${rs(e)}`)}
+  const alge=alg(f),A=[];
+  const tryAll=()=>{let R;
+    // log A − log B
+    {const isL=y=>y.t==='+'&&y.L.length>1&&(q=>q.ind)(el(y,P))&&y.L.every(z=>{const[c,L]=cf(z);return L.length===1&&L[0].s==='log'}),lj=y=>fn('log',tidy(mul(...y.L.map(z=>pow(cf(z)[1][0].a,cf(z)[0]))))),g=isL(f)?lj(f):f.t==='*'&&f.L.some(isL)?mul(f.c,...f.L.map(y=>isL(y)?lj(y):y)):null;if(g&&(R=nx(g,'log の差を1つにまとめる　<b>log A − log B ＝ log(A/B)</b>',`${sh(f)} ＝ ${sh(g)}`)))return R}
+    if(f.t==='f'){const R=lim(f.a,P,dep+1,seen);if(R){const q=R.r,z=f.s==='log'?q.inf>0?{inf:1}:q.n&&q.v>0?N_(fn('log',q.n)):isZ(q)?{inf:-1}:null:q.n?safe(()=>N_(fn(f.s,q.n))):null;if(z)return{r:z,S:[...S,['中の部分の極限を先に求める',lh(P,f.a)],...R.S,['もとの式にもどす',`${lh(P,f)} ＝ ${rs(z)}`]]}}}
+    // 1^∞
+    {const z=(f.t==='*'?f.L:[f]).find(z=>{if(el(z,P).ind==='1^∞')return true;if(z.t!=='^'||!hx(z.e)||!hx(z.b)||!el(z.e,P).inf||!el(z.b,P).ind)return false;const Q=lim(z.b,P,dep+3,seen);return!!Q&&!!Q.r.n&&Math.abs(Q.r.v-1)<1e-12});if(z){const u=tidy(expand(add(z.b,NEG))),w=tidy(mul(u,z.e)),Q=lim(w,P,dep+1,seen),o=f.t==='*'?mul(f.c,...f.L.filter(y=>y!==z)):ONE,q=el(o,P);if(Q&&q.n&&!q.ind){const r=Q.r.inf?Q.r.inf>0?{inf:1}:{n:ZERO,v:0}:Q.r.n?N_(mul(q.n,pow(EE,Q.r.n))):null;if(r)return{r,S:[...S,['<b>(1＋h)^(1/h) → e</b>（h → 0）の形を作る',`${V('h')} ＝ ${sh(u)} とおくと　${sh(z)} ＝ {(1＋${V('h')})<sup>1/h</sup>}<sup>${inl(()=>sh(w))}</sup>`],...(w.t==='n'?[]:Q.S.map(([a,b])=>['指数の部分: '+a,b])),['まとめる',`${lh(P,f)} ＝ ${rs(r)}`]]}}}}
+    {const z=f.t==='^'&&hx(f.e)&&/⁰/.test(e.ind)?f:null;if(z){const w=mul(z.e,fn('log',z.b)),Q=lim(w,P,dep+1,seen);if(Q&&Q.r.n){const r=N_(pow(EE,Q.r.n));return{r,S:[...S,['log をとって、指数を下ろす　<b>A ＝ e^(log A)</b>',`log(${sh(f)}) ＝ ${sh(w)}`],...Q.S,['e の肩にもどす',`${lh(P,f)} ＝ e<sup>${inl(()=>sh(Q.r.n))}</sup> ＝ ${rs(r)}`]]}}}}
+    if(P.inf){const sp=split(f);if(sp.k!==f.k&&(R=nx(sp,'指数をそろえる',`${sh(f)} ＝ ${sh(sp)}`)))return R;
+      const c=safe(()=>conjg(f,P));if(c&&(R=nx(c[1],`√ のある式は、分子と分母に ${sh(c[0])} をかける（有理化）`,`${sh(f)} ＝ ${sh(c[1])}`)))return R;
+      const M=mono(f,P);if(M&&(M[0]||M[1]||M[2])){const s=M.find(v=>v),r=s>0?{inf:sgn1(f,P)}:{n:ZERO,v:0};return done(r,'増える速さは <b>指数関数 ＞ xⁿ ＞ log x</b>（x → ∞）',`${lh(P,f)} ＝ ${rs(r)}`)}
+      const g=domin(f,P);if(g&&g.k!==f.k&&(R=nx(g,'いちばん速く大きくなる項でくくる（分母・分子をわる）',`${sh(f)} ＝ ${sh(g)}`)))return R;
+      const T=safe(()=>shift(tidy(expand(sub(f,inv(XX)))))),v=VN[XN];if(!alge&&T){const Q={n:ZERO,v:0,s:1};const R=inX(v,()=>lim(T,Q,dep+1,seen));if(R)return{r:R.r,S:[...S,[`${V(v)} ＝ ${fr('1',XH())} とおくと、${V(v)} → ＋0`,`${lh(P,f)} ＝ ${inX(v,()=>lh(Q,T))}`],...R.S],lo:R.lo}}}
+    else{const z=!P.v;const rt=safe(()=>conjg(f,P));if(rt){const g=safe(()=>cancel(rt[1]))||rt[1];if((R=nx(g,`√ のある式は、分子と分母に ${sh(rt[0])} をかける（有理化）`,`${sh(f)} ＝ ${sh(rt[1])}`+(g.k!==rt[1].k?`<br>＝ ${sh(g)}（約分）`:''))))return R}
+      const r=ratf(f),c=safe(()=>cancel(f));if(r&&c&&c.k!==f.k){const fx=safe(()=>fr(sh(facp(pX(r[0]))),sh(facp(pX(r[1])))));if((R=nx(c,'因数分解して約分する',`${sh(f)} ＝ ${fx&&fx!==sh(f)?fx+' ＝ ':''}${sh(c)}`)))return R}else if(c&&c.k!==f.k&&(R=nx(c,'約分する',`${sh(f)} ＝ ${sh(c)}`)))return R;
+      if(!alge&&!z&&some(f,y=>y.t==='f'||y.t==='^'&&hx(y.e))){const T=safe(()=>{const g=shift(sub(f,add(P.n,XX)));return mul(...(g.t==='*'?[g.c,...g.L.map(y=>{const[b,e]=bs(y);return b.t==='+'?pow(expand(b),e):y})]:[g]))}),v=VN[XN],Q={n:ZERO,v:0,s:P.s,m2:P.m2};if(T){const R=inX(v,()=>lim(T,Q,dep+1,seen));if(R)return{r:R.r,S:[...S,[`${V(v)} ＝ ${sh(add(XX,neg(P.n)))} とおくと、${V(v)} → 0`,`${lh(P,f)} ＝ ${inX(v,()=>lh(Q,T))}`],...R.S],lo:R.lo}}}
+      const c1=z&&cos1(f,P);if(c1&&!c1[0]&&(R=nx(c1[1],'因数分解する　<b>1−cⁿ ＝ (1−c)(1＋c＋…)</b>',`${sh(f)} ＝ ${sh(c1[1])}`)))return R;if(c1&&c1[0]&&(R=nx(c1[1],`分子と分母に ${sh(c1[0])} をかける　<b>1−cos²θ ＝ sin²θ</b>`,`${sh(f)} ＝ ${sh(c1[1])}`)))return R;
+      const k=z&&known(f,P);if(k){const g=mul(k.ex,k.rest),R1=lim(g,P,dep+1,seen);if(R1){const one=el(g,P);return{r:R1.r,S:[...S,['有名な極限 <b>'+k.T.join('、')+'</b> の形を作る',`${sh(f)} ＝ ${isN(k.rest,1)?'':wr2(k.rest)+'・'}${k.H.join('・')}`+(isN(k.ex,1)?`<br>${k.H.length>1?'それぞれ':'sin や e などの分数の部分は'} 1 に近づくので、残りは ${sh(g)}`:`<br>残りは ${sh(g)}`)],...R1.S],lo:R1.lo}}}
+      // たし算に分ける
+      const Lf=f.t==='*'?f.L:[f],b=Lf.find(y=>y.t==='+'&&isZ(el(y,P)));if(b){const o=mul(f.t==='*'?f.c:ONE,...Lf.filter(y=>y!==b)),E=b.L.map(y=>el(y,P)).filter(Boolean);if(E.length===b.L.length&&E.every(q=>q.n)&&b.L.length<5){const G=b.L.filter(hx).map(y=>mul(o,add(y,neg(el(y,P).n))));if(G.length>1){const Q=G.map(g=>lim(g,P,dep+1,seen));if(Q.every(q=>q&&q.r.n&&!q.lo)){const r=N_(add(...Q.map(q=>q.r.n)));return{r,S:[...S,['極限が求められる形に分ける',`${sh(f)} ＝ ${G.map((g,i)=>(i?' ＋ ':'')+wrs(g)).join('')}`],...Q.flatMap(q=>q.S),['まとめる',`${lh(P,f)} ＝ ${rs(r)}`]]}}}}}
+      if(f.t==='+'&&/∞ −/.test(e.ind)){const ds=y=>{const[c,L]=cf(y);return L.filter(q=>cf(bs(q)[1])[0].n<0&&bs(q)[0].k!=='e').map(inv)},M=new Map();f.L.forEach(y=>ds(y).forEach(q=>{const[b,x]=bs(q),o=M.get(b.k);if(!o||x.t==='n'&&qv(x)>qv(o[1]))M.set(b.k,[b,x])}));const D=mul(...[...M.values()].map(q=>pow(...q))),g=mul(expand(add(...f.L.map(y=>mul(y,D)))),inv(D));if((R=nx(g,'通分する',`${sh(f)} ＝ ${sh(g)}`)))return R}
+      const tn=z&&safe(()=>tidy(mapT(f,y=>y.t==='f'&&y.s==='tan'?mul(fn('sin',y.a),inv(fn('cos',y.a))):null)));if(tn&&tn.k!==f.k&&(R=nx(tn,'tan を sin/cos に直して、くくる',`${sh(f)} ＝ ${sh(tn)}`)))return R;
+      if(some(f,y=>y.t==='f'&&y.s==='log'&&(q=>q.inf)(el(y,P))||y.t==='^'&&!hx(y.b)&&el(y.e,P).inf)&&z){const s=P.s,T=safe(()=>shift(sub(f,mul(nq(s),inv(XX))))),v=VN[XN],Q={inf:1};if(T){const T2=mapT(T,y=>y.t==='f'&&y.s==='log'&&y.a.t==='^'&&y.a.e.t==='n'?mul(y.a.e,fn('log',y.a.b)):null),R=inX(v,()=>lim(T2,Q,dep+1,seen));if(R)return{r:R.r,S:[...S,[`${V(v)} ＝ ${s<0?MI:''}${fr('1',XH())} とおくと、${V(v)} → ∞`,`${lh(P,f)} ＝ ${inX(v,()=>lh(Q,T2))}`],...R.S],lo:R.lo}}}}
+    // ロピタル
+    {const L=f.t==='*'?f.L:[f],D=L.filter(y=>cf(bs(y)[1])[0].n<0&&bs(y)[0].k!=='e'),U=L.filter(y=>!D.includes(y));if(D.length&&U.length){const n=mul(f.c||ONE,...U),m=mul(...D.map(inv)),p=el(n,P),q=el(m,P);if(isZ(p)&&isZ(q)||p.inf&&q.inf){const g=safe(()=>{const a=tidy(d(n)),b=tidy(d(m));let h=mul(a,inv(b));const c=cancel(h);return c&&siz(c)<siz(h)?c:h});if(g&&siz(g)<90&&(R=nx(g,'<b>ロピタルの定理</b>（分子・分母をそれぞれ微分。大学の範囲なので、高校の答案では検算用に）',`${lh(P,f)} ＝ ${lh(P,g)}`)))return{...R,lo:1}}}}
+    return null};
+  return tryAll()}
+// 不定形の種類
+const kind=(f,P)=>{const L=f.t==='*'?f.L:[f],D=L.filter(y=>cf(bs(y)[1])[0].n<0&&bs(y)[0].k!=='e'),U=L.filter(y=>!D.includes(y));if(D.length){const g=n=>{const h=ev(n),X=P.inf?[30,300]:[1e-2,1e-4].map(h=>P.v+P.s*h),[a,b]=X.map(x=>Math.abs(h(x)));return b>a*1.5||!isFinite(b)?1:b<a/1.5?-1:0},u=U.length?g(mul(...U)):0,v=g(mul(...D.map(inv)));if(u===1&&v===1)return'∞/∞';if(u===-1&&v===-1)return'0/0'}return el(f,P).ind};
+function limit(f,P){steps=0;let R=null;for(const g of[f,safe(()=>tidy(f)),safe(()=>expand(f))]){if(!g||R&&g.k===f.k)continue;try{const Q=lim(g,P);if(Q&&(!Q.r.n||isFinite(Q.r.v))&&numOK(f,P,Q.r)&&(!R||R.lo&&!Q.lo)){R=Q;if(g.k!==f.k)R.S.unshift(['式を整理する',`${sh(f)} ＝ ${sh(g)}`])}}catch(e){if(e.m===undefined&&!(e instanceof RangeError))throw e}if(R&&!R.lo)break}if(R)R.i0=el(f,P).ind&&kind(f,P);return R}
+// ==== 数列: n は中では x。(−1)ⁿ などは、n が偶数・奇数のときに分ける
+const inN=s=>s.replace(/sin|tan|ln|n/g,m=>m==='n'?'x':m),negB=f=>some(f,z=>z.t==='^'&&z.b.t==='n'&&z.b.n<0&&hx(z.e)),trigN=f=>mapT(f,z=>{if(z.t!=='f'||!/^(sin|cos)$/.test(z.s))return null;const[c,L]=cf(z.a);if(c.d!==1||L.length!==2||!L.some(y=>y.k==='π')||!L.some(y=>y.t==='x'))return null;return z.s==='sin'?ZERO:c.n%2?pow(NEG,XX):ONE}),
+par=(f,o)=>mapT(f,z=>{if(z.t!=='^'||z.b.t!=='n'||z.b.n>=0||!hx(z.e))return null;const s=slope0(z.e);if(!s)bad('この形の指数は計算できません。');const k=((s[0]*o+s[1])%2+2)%2;return mul(k?NEG:ONE,pow(neg(z.b),z.e))}),slope0=e=>{const E=expand(e),a=d(E);if(a.t!=='n'||a.d!==1)return null;const b=sub(E,ZERO);return b.t==='n'&&b.d===1?[a.n,b.n]:null};
+const same=(a,b)=>a.r.inf?a.r.inf===b.r.inf:a.r.osc?!!b.r.osc:!!b.r.n&&Math.abs(a.r.v-b.r.v)<1e-9;
+function seqL(f){f=trigN(f);const P={inf:1};if(!negB(f))return limit(f,P);const E=limit(par(f,0),P),O=limit(par(f,1),P);if(!E||!O)return null;const T=t=>[`${t}のとき`,''];if(same(E,O))return{r:E.r,par:1,S:[['マイナスの数の n 乗は符号が交互に変わるので、n が偶数・奇数で分ける',`偶数： ${sh(par(f,0))}<br>奇数： ${sh(par(f,1))}`],...E.S.map(([a,b])=>['n が偶数: '+a,b]),['n が奇数のときも、同じように計算する',`どちらも ${rs(E.r)} に近づく`]]};return{r:{osc:1},S:[['マイナスの数の n 乗は符号が交互に変わるので、n が偶数・奇数で分ける',`偶数： ${lh(P,par(f,0))} ＝ ${rs(E.r)}<br>奇数： ${lh(P,par(f,1))} ＝ ${rs(O.r)}`],['近づく先がちがうので、極限はない（振動する）','']]}}
+// ==== 無限級数
+function series(f,n0){const S=[],P={inf:1},An=V('a')+'<sub>n</sub>',g0=trigN(f),A=seqL(g0),R=(o)=>({S,...o});const at=x=>{const u=par2(g0,x);return u};
+  if(isN(g0,0)){S.push(['0 をいくらたしても 0','']);return R({s:{n:ZERO,v:0}})}
+  if(!A)return R({un:1});if(A.r.osc||A.r.inf||Math.abs(A.r.v)>1e-12){S.push(...A.S,[`一般項が 0 に近づかないので、級数は発散する`,`${An} → ${rs(A.r)}`]);return R({dv:A.r.inf||(A.r.n?Math.sign(A.r.v):0),no:1})}
+  // 等比の和
+  const G=split(expand(split(g0))),T=(G.t==='+'?G.L:[G]).map(z=>{const[c,L]=cx(z);let r=ONE,q=c;for(const y of L){if(y.t!=='^'||y.b.t!=='n')return null;const s=slope0(y.e);if(!s)return null;r=mul(r,pow(y.b,q2(s[0])));q=mul(q,pow(y.b,q2(s[1])))}return r.t==='n'?{r,q}:null});
+  if(T.every(Boolean)){const M=new Map();T.forEach(t=>{const o=M.get(t.r.k);if(o)o.q=add(o.q,t.q);else M.set(t.r.k,{...t})});const L=[...M.values()];const each=L.map(t=>{const a=mul(t.q,pow(t.r,q2(n0)));return{...t,a,ok:Math.abs(qv(t.r))<1,s:mul(a,inv(add(ONE,neg(t.r))))}});if(L.length>1)S.push(['等比数列ごとに分ける',each.map(t=>`初項 ${sh(t.a)}、公比 ${sh(t.r)}`).join('<br>')]);else S.push(['初項と公比を読み取る',`初項 ${sh(each[0].a)}、公比 ${sh(each[0].r)}`]);if(each.every(t=>t.ok)){S.push(['公比の絶対値が 1 より小さいので収束する',each.map(t=>`|${sh(t.r)}| ＜ 1`).join('、')],['公式 <b>和 ＝ 初項/(1 − 公比)</b>',each.map(t=>`${fr(sh(t.a),`1 ${MI} ${wrs(t.r)}`)} ＝ ${sh(t.s)}`).join('<br>')]);const s=N_(add(...each.map(t=>t.s)));if(each.length>1)S.push(['たす',`${each.map(t=>wrs(t.s)).join(' ＋ ')} ＝ ${sh(s.n)}`]);return R({s,ge:1})}}
+  if(negB(g0))return R({un:1});
+  {const[q,L]=cx(G),i=L.findIndex(y=>y.t==='x');if(i>=0){let r=ONE,c=q;const ok=L.every((y,j)=>{if(j===i)return true;const s=y.t==='^'&&y.b.t==='n'&&slope0(y.e);if(!s)return false;r=mul(r,pow(y.b,q2(s[0])));c=mul(c,pow(y.b,q2(s[1])));return true});if(ok&&L.length>1&&r.t==='n'&&Math.abs(qv(r))<1){const D=add(ONE,neg(r)),s0=mul(c,r,pow(D,q2(-2))),s=n0>1?add(s0,neg(mul(c,r))):s0,T=V('S');S.push(['（n × 等比数列）の形。公比をかけた式を引くと、等比数列の和になる',`${T} ＝ ${sh(c)}・(1・${wrs(r)} ＋ 2・${wrs(r)}² ＋ 3・${wrs(r)}³ ＋ …)<br>(1 ${MI} ${wrs(r)})${T} ＝ ${sh(c)}・(${wrs(r)} ＋ ${wrs(r)}² ＋ ${wrs(r)}³ ＋ …) ＝ ${sh(mul(c,r,inv(D)))}`],[`両辺を ${sh(D)} でわる`,`${T} ＝ ${sh(s0)}`]);if(n0>1)S.push(['n ＝ 1 の項を引く',sh(s)]);return R({s:N_(s)})}}}
+  // となりどうしで消える形
+  const rf=ratf(g0);if(rf){const g=pG(rf[0],rf[1]),N=pD(rf[0],g)[0],D=pD(rf[1],g)[0],df=D.length-N.length;if(df===1){S.push([`${XN} が大きいとき 1/n と同じくらいの大きさ`,`1 ＋ 1/2 ＋ 1/3 ＋ … は ∞ に発散するので、この級数も発散する`]);return R({dv:Math.sign(val(D[D.length-1]))*Math.sign(val(N[N.length-1]))})}const F=facD(D);if(F&&F.length>1&&F.every(z=>z.f.length===2&&z.m===1)){const Q=parts(N,D,F);const U=Q&&Q.map(p=>({s:qM(p.f[0],qI(p.f[1])),A:qM(p.c[0],qI(p.f[1])),x:tidy(mul(pX(p.c),inv(pX(p.f))))}));if(U){U.sort((a,b)=>qv(a.s)-qv(b.s));const s0=U[0].s,k=U.map(u=>qA(u.s,neg(s0)));if(k.every(q=>q.d===1&&q.n<60)&&!qv(U.reduce((s,u)=>qA(s,u.A),ZERO))){let s=ZERO;U.forEach((u,i)=>{for(let j=0;j<k[i].n;j++)s=qA(s,qM(neg(u.A),qI(qA(qA(s0,q2(n0)),q2(j)))))});S.push(['部分分数に分ける',`${sh(f)} ＝ ${U.map((u,i)=>{const g=u.A.n<0;return(i?g?` ${MI} `:' ＋ ':g?MI:'')+sh(g?neg(u.x):u.x)}).join('')}`]);const row=n=>U.map((u,i)=>{const v=qM(u.A,qI(qA(u.s,q2(n)))),g=v.n<0;return(i?g?` ${MI} `:' ＋ ':g?MI:'')+sh(g?neg(v):v)}).join('');S.push(['書きならべると、途中が打ち消し合う',[0,1,2].map(i=>`n＝${n0+i}： ${row(n0+i)}`).join('<br>')+'<br>…']);S.push(['最後のほうの項は 0 に近づくので、残るのは最初の数項だけ',`${V('S')} ＝ ${sh(s)}`]);return R({s:N_(s)})}}}
+    S.push([`分母の次数が分子より ${df} 大きいので収束する`,'くわしい和は、高校の方法では求められません。']);return R({cv:1})}
+  const C=[g0];const cj=safe(()=>{const L=g0.t==='*'?g0.L:[g0],z=L.find(y=>{const[b,e]=bs(y);return b.t==='+'&&root(b)&&isN(e,-1)&&b.L.length===2});if(!z)return null;const b=bs(z)[0],o=add(b.L[0],neg(b.L[1])),w=expand(add(sq(b.L[0]),neg(sq(b.L[1]))));return expand(mul(g0.t==='*'?g0.c:ONE,...L.filter(y=>y!==z),o,inv(w)))});if(cj)C.push(cj);const lg=safe(()=>mapT(g0,z=>{if(z.t!=='f'||z.s!=='log')return null;const a=tidy(z.a),[c,L]=cf(a),t=L.map(y=>mul(bs(y)[1],fn('log',bs(y)[0])));return add(fn('log',c),...t)}));if(lg)C.push(expand(lg));
+  for(const g of C){if(g.t!=='+'||g.L.length!==2)continue;for(const[i,j]of[[0,1],[1,0]]){const h=g.L[i],m=neg(g.L[j]),h1=safe(()=>sub(m,add(XX,ONE)));if(!h1||expand(h1).k!==expand(h).k&&h1.k!==h.k)continue;const Lh=limit(m,P),a=safe(()=>sub(m,q2(n0)));if(!Lh||!a)continue;if(g.k!==g0.k)S.push(['引き算の形に直す',`${sh(f)} ＝ ${sh(g)}`]);const sN=add(sub(m,add(XX,ONE)),neg(a));S.push(['となりどうしが打ち消し合うので、n 項目までの和が求められる',`${V('S')}<sub>n</sub> ＝ ${sh(sN)}`]);if(Lh.r.inf){S.push(['n → ∞ とする',`${V('S')}<sub>n</sub> → ${rs(Lh.r)}`]);return R({dv:Lh.r.inf})}const s=N_(add(Lh.r.n,neg(a)));S.push(['n → ∞ とする',`${V('S')} ＝ ${sh(nz(s.n))}`]);return R({s})}}
+  {const gg=safe(()=>domin(g0,P))||g0,M=mono(gg,P),pw=M&&(z=>z.t==='n'?z:nq(Math.round(z*12),12))(-M[1]);if(M&&(M[0]<0||!M[0]&&!M[2])){const cv=M[0]<0||-M[1]>1+1e-9,sz=M[0]<0?'等比数列':isN(pw,1)?'1/n':`1/n${sup(inl(()=>sh(pw)))}`;S.push([`n が大きいときの項の大きさを、${sz} とくらべる`,M[0]<0?'公比の絶対値が 1 より小さい等比数列と同じように小さくなるので、収束する':cv?`1/n${sup('p')} の級数は p ＞ 1 のとき収束するので、この級数も収束する`:`1/n${sup('p')} の級数は p ≦ 1 のとき発散するので、この級数も発散する`]);return R(cv?{cv:1}:{dv:sgn1(g0,P)})}}
+  return R({un:1})}
+const par2=(f,n)=>ev(negB(f)?par(f,((n%2)+2)%2):f)(n);
+// ==== 画面に出す
+let RB=null;const f4=v=>isNaN(v)?'—':!isFinite(v)?(v>0?'∞':MI+'∞'):Math.abs(v)>=1e7||v&&Math.abs(v)<1e-4?mi(v.toExponential(2)).replace(/e\+?(.*)/,(m,k)=>'×10'+SUP(k.replace('−','-'))):mi(+v.toFixed(Math.abs(v)>=1000?2:5)),tb=(h,R)=>`<div class="tw"><table class="zg"><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${R.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table></div>`,EM=l=>bigR(l||'極限','式を入れると、ここに答えが出ます。','—');
+const ans=r=>r.inf?rs(r)+'<small>（発散）</small>':r.osc?'極限なし<small>（振動）</small>':(n=>sh(n)+(n.t==='n'&&n.d===1?'':`<small>${near(n)}</small>`))(nz(r.n)),tdy=S=>{const R=[];let p='';S.forEach(z=>{const k=z.join('|');if(k!==p)R.push(z);p=k});return R},loN=R=>R.lo?'<div class="warn2">高校の公式だけでは求めにくい形なので、<b>ロピタルの定理</b>（大学の範囲）を使いました。</div>':'',i0N=R=>R.i0?`そのまま近づけると「${R.i0}」の形（不定形）で、式を直してから求めます。`:'';
+const parseP=()=>{let s=$('a').value.trim();const z=s.normalize('NFKC').replace(/\s/g,'').replace(/[−ー–]/g,'-').replace(/無限大|むげん|infinity|inf|oo/gi,'∞');if(/^[+-]0$/.test(z))return{n:ZERO,v:0,dir:z[0]==='+'?'r':'l'};if(z==='∞'||z==='+∞')return{inf:1};if(z==='-∞')return{inf:-1};const m=z.match(/^(.+)([+-])0$/);let dir=$('dir').value;if(m){s=m[1];dir=m[2]==='+'?'r':'l'}if(!s)s='0';let n;try{n=conv(parse(norm(s)))}catch(e){if(e.m===undefined)throw e;bad('「x が近づく先」には、数か ∞ を入れてください。')}if(hx(n)||!isFinite(val(n)))bad('「x が近づく先」には、数か ∞ を入れてください。');return{n,v:val(n),dir}};
+const NG='この極限は、このツールの方法では求められませんでした。下の表とグラフを、めやすにしてください。';
+function gr(f,o){return plot({f,cr:o.cr||[],va:o.va||[],xs:o.xs,ys:o.ys,T:false,pts:o.pts||[],ln:o.ln||[],lo:o.lo,hi:o.hi})}
+const yy=(f,a,b)=>{const Y=[];for(let i=0;i<=80;i++){const y=f(a+(b-a)*(i+.37)/81);if(isFinite(y))Y.push(y)}Y.sort((p,q)=>p-q);if(!Y.length)return[0,1];return[Y[Math.round((Y.length-1)*.06)],Y[Math.round((Y.length-1)*.94)]]};
+function m1(F){const p=parseP(),f=ev(F);if(p.inf){const mn=p.inf<0,G=mn?sub(F,neg(XX)):F;let R;if(mn){R=inX('t',()=>limit(G,{inf:1}));if(R)R.S.unshift([`${V('t')} ＝ ${MI}${XH()} とおくと、${V('t')} → ∞`,`lim<sub>x→−∞</sub> ${wr2(F)} ＝ ${inX('t',()=>lh({inf:1},G))}`])}else R=limit(G,{inf:1});const h=`lim<sub>x→${mn?'−':''}∞</sub> ${wr2(F)}`,X=[1,10,100,1e3,1e4].map(x=>x*p.inf);const L=R&&R.r.n?R.r.v:null;const xs=mn?[-12,0]:[0,12],Y=yy(f,...(mn?[-14,-1]:[1,14]));SH=[['極限',R?ans(R.r):'求められませんでした']];
+    return bigR('極限','x をかぎりなく大きく（小さく）したとき、式の値が近づく先です。',R?ans(R.r):'—',h+(R?'':'<br>'+NG))+(R?loN(R):'')+gr(f,{xs,ys:L===null?Y:[...Y,L],cr:crit(F,-40,40),va:[],ln:L===null?[]:[{m:0,b:L,c:'#f59e0b',d:'5 4'}]})+`<p class="cap">${L===null?'':'オレンジの点線が、近づく先の値です。'}たてと横で目もりの幅がちがうことがあります。</p>`+h2('近づくようす','x を大きく（小さく）していったときの、式の値です。')+tb([V('x'),'式の値'],X.map(x=>[f4(x),f4(f(x))]))+(R?stp([...(R.i0?[[i0N(R),'']]:[]),...tdy(R.S)]):'')}
+  const side=s=>limit(F,{n:p.n,v:p.v,s}),ex=s=>[1e-3,1e-5].some(h=>!isNaN(f(p.v+s*h)));let r=p.dir!=='l'&&ex(1)?side(1):null,l=p.dir!=='r'&&ex(-1)?side(-1):null;const er=ex(1),elx=ex(-1),want=p.dir==='r'?[1]:p.dir==='l'?[-1]:[1,-1];if(!want.some(s=>s>0?er:elx))bad('近づく側に、式の値がありません（定義域の外です）。');
+  const one=want.filter(s=>s>0?er:elx),two=one.length===2,eq=two&&r&&l&&same(r,l);let big,S=[],R=r||l,note='';const an=txtN(p.n),h=`lim<sub>x→${an}${p.dir==='r'?'＋0':p.dir==='l'?'−0':''}</sub> ${wr2(F)}`;
+  if(two&&eq){const Q=limit(F,{n:p.n,v:p.v,s:1,m2:!some(F,z=>z.t==='f'&&z.s==='abs')});big=ans(R.r);S=(Q||r).S;R=Q||r;if(some(F,z=>z.t==='f'&&z.s==='abs'))S=[...r.S.map(([a,b])=>['右から: '+a,b]),['左からも、同じように計算する',`どちらも ${rs(R.r)} に近づく`]]}else if(two&&r&&l){big='極限なし';note=`右からと左からで、近づく先がちがいます。<br>右から（＋0） → ${rs(r.r)}<br>左から（−0） → ${rs(l.r)}`;S=[...r.S.map(([a,b])=>['右から: '+a,b]),...l.S.map(([a,b])=>['左から: '+a,b])];R={r:{osc:1},i0:r.i0,lo:r.lo||l.lo}}else if(two){big='—';R=null}else{if(R)big=ans(R.r),S=R.S;else big='—';if(!p.dir||p.dir==='b')note=`式の値があるのは${one[0]>0?'右':'左'}側だけなので、${one[0]>0?'右':'左'}からの極限です。`}
+  SH=[['極限',R?big+(note&&two?'<br>'+note:''):'求められませんでした']];const H=[.1,.01,.001,1e-4],L=R&&R.r.n?R.r.v:null,w=Math.max(1.5,Math.min(4,Math.abs(p.v)+1.5)),Y=yy(f,p.v-w,p.v+w),un=(()=>{const y=safe(()=>val(sub(F,p.n)));return y===null||!isFinite(y)})(),va=[r,l].some(q=>q&&q.r.inf),Pt=[];if(two&&!eq)for(const q of[r,l])if(q&&q.r.n)Pt.push({x:p.v,y:q.r.v,o:1});if(L!==null)Pt.push({x:p.v,y:L,o:un,t:'極限'});
+  return bigR('極限','x がその数にかぎりなく近づくとき、式の値が近づく先です。その数での値とは、ちがうことがあります。',big,h+(note?'<br>'+note:'')+(R?'':'<br>'+NG))+(R?loN(R):'')+gr(f,{xs:[p.v-w,p.v+w],ys:[...Y,...Pt.map(q=>q.y)],cr:uniq([...crit(F,p.v-20,p.v+20),p.v],1e-7),va:va?[p.v]:[],pts:Pt})+`<p class="cap">${un&&L!==null?'白い丸は、式の値がなくても近づいていく点です。':va?'オレンジの点線に、かぎりなく近づきます。':''}たてと横で目もりの幅がちがうことがあります。</p>`+h2('近づくようす','x を近づけていったときの、式の値です。')+tb([V('x'),'式の値'],[...(one.includes(-1)?H.map(e=>[f4(p.v-e),f4(f(p.v-e))]):[]),...(two?[[`<b>${an}</b>`,'↑↓']]:[]),...(one.includes(1)?H.slice().reverse().map(e=>[f4(p.v+e),f4(f(p.v+e))]):[])])+(R?stp([...(R.i0?[[i0N(R),'']]:[]),...tdy(S)]):'')}
+const dots=(g,N,s,L,c)=>{const Q=[];for(let n=s;n<s+N;n++){const y=g(n);if(isFinite(y))Q.push({x:n,y,c:'#2563eb'})}if(!Q.length)return'';const Y=Q.map(q=>q.y),b=L===null?(Y[0]):L;let mx=Math.max(...Y.map(Math.abs));return plot({f:x=>b,cr:[],va:[],xs:[s,s+N-1],ys:[Math.min(...Y,b),Math.max(...Y,b)],T:false,pts:Q,ln:[],fix:0,hide:L===null}).replace(/<path d="[^"]*" fill="none" stroke="#2563eb" stroke-width="2.6"/,m=>L===null?m.replace('#2563eb','none'):m.replace('#2563eb','#f59e0b').replace('2.6','2'))};
+function m2(F){const R=seqL(F),G=trigN(F),g=n=>par2(G,n),P={inf:1};SH=[['極限',R?ans(R.r):'求められませんでした']];const L=R&&R.r.n?R.r.v:null;return bigR('数列の極限','n をかぎりなく大きくしたとき、数列の値が近づく先です。',R?ans(R.r):'—',lh(P,F)+(R?'':'<br>'+NG))+(R?loN(R):'')+dots(g,12,1,L)+`<p class="cap">青い点が n ＝ 1、2、3、… の値${L===null?'':'、オレンジの線が近づく先'}です。</p>`+h2('近づくようす','n を大きくしていったときの、数列の値です。')+tb([V('n'),'数列の値'],[1,2,3,10,11,100,1000].map(n=>[n,f4(g(n))]))+(R?stp([...(R.i0?[[i0N(R),'']]:[]),...tdy(R.S)]):'')}
+function m3(F){const n0=+$('st').value,R=series(F,n0),G=trigN(F),SS=[];let t=0,c=0;for(let n=n0;n<n0+1000;n++){const y=par2(G,n);if(isNaN(y)||!isFinite(y)&&n<n0+20)bad(`n ＝ ${n} のとき、項の値がありません。`);t+=y;c++;SS[c]=t}let big,sb=`<span class="itg">Σ<span class="lm"><i>∞</i><i>n=${n0}</i></span></span> ${wr2(F)}`;if(R.s){if(Math.abs(R.s.v-t)>.2*(1+Math.abs(R.s.v)))R.s=null}
+  if(R.s)big=ans(R.s)+'<br><small>収束します</small>';else if(R.dv)big=(R.dv>0?'∞':MI+'∞')+'<small>（発散）</small>';else if(R.no)big='和なし<small>（発散）</small>';else if(R.cv)big='収束する<br><small>（1000項の和は 約 '+f4(t)+'）</small>';else big='—',sb+='<br>収束するかどうか、このツールの方法では判定できませんでした。下の部分和を、めやすにしてください。';SH=[['級数の和',big]];const L=R.s?R.s.v:null;
+  return bigR('級数の和','数列の項を、かぎりなくたし続けたときに近づく値です。',big,sb)+dots(i=>SS[i],12,1,L)+`<p class="cap">青い点が、1項目、2項目、… までの和（部分和）${L===null?'':'、オレンジの線が級数の和'}です。</p>`+h2('部分和','はじめの何項かをたした値です。この値が1つの数に近づけば「収束」です。')+tb(['たした項の数','和'],[1,2,3,5,10,100,1000].map(n=>[n,f4(SS[n])]))+(R.S.length?stp(tdy(R.S)):'')}
+const EX={1:[['約分','(x^2-1)/(x-1)','1'],['有理化','(√(x+3)-2)/(x-1)','1'],['sin','sin 3x/sin 2x','0'],['1−cos','(1-cos x)/x^2','0'],['x → ∞','(3x^2+1)/(x^2-x)','∞'],['√ − x','√(x^2+x)-x','∞'],['e の形','(1+2x)^(1/x)','0'],['x log x','x*log x','0'],['左右でちがう','|x|/x','0']],2:[['分数','(2n^2+1)/(3n^2-n)'],['√ の差','√(n^2+n)-n'],['指数','(3^(n+1)+2^n)/(3^n-2^n)'],['(1＋1/n)ⁿ','(1+1/n)^n'],['(−1)ⁿ/n','(-1)^n/n'],['振動','(-1)^n'],['はさみうち','(sin n)/n']],3:[['等比','(1/2)^n','1'],['(2ⁿ＋1)/3ⁿ','(2^n+1)/3^n','1'],['符号が交互','(-1/3)^n','0'],['部分分数','1/(n(n+1))','1'],['1つとび','1/(n(n+2))','1'],['√','1/(√(n+1)+√n)','1'],['1/n','1/n','1'],['n/(n+1)','n/(n+1)','1']]};
+function ui(){const m=pick('mode');$('s1').hidden=m!==1;$('s3').hidden=m!==3;$('le').textContent=m===1?'式 f(x) ＝':'一般項（n の式）';$('e').placeholder=m===1?'例: (x^2-1)/(x-1)':'例: (1/2)^n';$('vk').textContent=m===1?'x':'n';$('vk').dataset.k=m===1?'x':'n';if($('exs').dataset.m!==''+m){$('exs').dataset.m=m;$('exs').innerHTML='<span class="lbl" style="margin:0">例 <button type="button" class="i" data-tip="押すと、よく出る問題が入ります。" aria-label="説明">i</button></span>'+EX[m].map((e,i)=>`<button type="button" data-e="${i}">${e[0]}</button>`).join('')}return m}
+let foc='e';
+function calc(){const m=ui();H=true;IN=false;XN=m===1?'x':'n';share='';SH=[];$('msg').textContent='';$('rd').innerHTML='';const s=$('e').value.replace(/⁻ˣ/g,'^(-x)').replace(/ˣ/g,'^x ').replace(/ⁿ/g,'^n ').replace(/_n/gi,'');if(!s.trim()){$('out').innerHTML=EM(m===3?'級数の和':'極限');XN='x';return}
+  try{const N=[];let t=norm(s).replace(/^(y|f\(x\)|an?|σ|∑)=?(?=.)/,q=>/=$/.test(q)||/[σ∑]/.test(q)?'':q);if(/^lim/.test(t))bad('「lim」は書かずに、うしろの式だけを入れてください。');if(m===1&&/n/.test(t.replace(/sin|tan|ln/g,'')))bad('「関数の極限」では、文字は x を使います。n の式は「数列の極限」を選んでください。');if(m>1)t=inN(t);const F=conv(parse(t,N));$('rd').innerHTML=`読み取った式<b>${sh(F)}</b>${N.length?`<br>${N[0]}`:''}`;$('out').innerHTML=[0,m1,m2,m3][m](F);share=`${s.trim()}${m===1?`（x → ${$('a').value.trim()||0}）`:''}\n`+SH.map(([a,b])=>`${a}: ${txt3(b)}`).join('\n')}
+  catch(e){$('out').innerHTML=EM(m===3?'級数の和':'極限');if(e.m===undefined){if(e instanceof RangeError)$('msg').textContent='式が複雑すぎて計算できませんでした。';else throw e}else $('msg').innerHTML=e.m.replace('x・y・a・b と',m===1?'x と':'n と')}finally{H=true;IN=false;XN='x'}}
+$('exs').addEventListener('click',e=>{const b=e.target.closest('button[data-e]');if(!b)return;const m=pick('mode'),x=EX[m][b.dataset.e],put=(k,v)=>{const t=$(k);t.value=v;t.dispatchEvent(new Event(t.tagName==='SELECT'?'change':'input',{bubbles:true}))};if(m===1){put('a',x[2]);put('dir','b')}if(m===3)put('st',x[2]);put('e',x[1])});
+$('aq').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;$('a').value=b.dataset.a;$('a').dispatchEvent(new Event('input',{bubbles:true}))});
+document.querySelector('main').addEventListener('focusin',e=>{if(e.target.matches('#in input[type=text]'))foc=e.target.id});
+$('kb').addEventListener('pointerdown',e=>{if(e.target.closest('button'))e.preventDefault()});
+$('kb').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;let t=$(foc);if(!t.offsetParent)t=$('e');const k=b.dataset.k,on=document.activeElement===t;let s=t.value,p=on?t.selectionStart:s.length,q=on?t.selectionEnd:s.length;if(k==='BS'){if(p===q)p=Math.max(0,p-1);s=s.slice(0,p)+s.slice(q)}else{s=s.slice(0,p)+k+s.slice(q);p+=k.length}t.value=s;if(on)t.setSelectionRange(p,p);t.dispatchEvent(new Event('input',{bubbles:true}))});
+['input','change'].forEach(t=>$('in').addEventListener(t,calc));
+window.btShare=()=>share;
+calc();window.addEventListener('load',calc);
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
