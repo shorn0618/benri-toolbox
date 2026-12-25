@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>三平方の定理の計算｜直角三角形の辺・30°60°45°の比・2点の距離・対角線を√のまま（中3） | べんりツール箱</title>
+<meta name="description" content="直角三角形の2辺から残りの辺を、√のままと小数の両方で求める無料ツール。30°・60°・45°の三角形の比、正三角形の高さ、2点間の距離、直方体の対角線、円すいの高さ、直角三角形かどうかの判定も、図と途中の式つき。中学3年の数学「三平方の定理」の宿題や入試の練習に。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lv{display:block;font-size:.82rem;margin:0 0 4px;padding-top:6px}
+.lv b{display:inline-block;background:#dbeafe;color:#1d4ed8;border-radius:6px;padding:1px 8px;margin-right:4px;font-size:.78rem}
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.opts>div{min-width:0}
+.seg2{display:flex;gap:6px;margin:0 0 12px}
+.seg2 label{flex:1;position:relative;display:flex;flex-direction:column;justify-content:center;text-align:center;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 3px;font-size:.88rem;font-weight:700;color:var(--sub);cursor:pointer;line-height:1.4}
+.seg2 small{font-weight:400;font-size:.68rem}
+.seg2 input{position:absolute;left:0;opacity:0;width:1px;height:1px}
+.seg2 label:has(input:checked){background:var(--accent);border-color:var(--accent);color:#fff}
+.seg2 label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts input[type=text]{width:100%;font-size:1.15rem;letter-spacing:.03em}
+.opts select{width:100%}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.85rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.75rem;font-weight:800;color:#1d4ed8;line-height:1.5;overflow-x:auto}
+.res .sub{margin:4px 0 0;font-size:.92rem;line-height:1.7}
+.stats{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+.stat .n{font-size:1.15rem;overflow-wrap:anywhere}
+.stat .n small{display:block;font-size:.8rem;font-weight:600;color:var(--sub)}
+#msg{font-weight:700;line-height:1.6;margin:4px 0 10px;color:#b45309}
+#msg:empty{display:none}
+.f{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.25;margin:0 2px;text-align:center}
+.f>i{align-self:stretch;font-style:normal;padding:0 4px}.f>i:first-child{border-bottom:1.8px solid currentColor}.f>i:last-child:has(.rt){padding-top:3px}
+.res .big .f{font-size:1.4rem}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;gap:8px}
+.steps li{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;counter-increment:s}
+.steps p{margin:0 0 4px;font-size:.88rem;color:var(--sub);line-height:1.6}
+.steps p::before{content:counter(s);display:inline-block;width:1.6em;height:1.6em;line-height:1.6em;border-radius:50%;background:#dbeafe;color:#1d4ed8;font-weight:800;text-align:center;font-size:.78rem;margin-right:7px}
+.ex{font-size:1.08rem;font-weight:600;line-height:2;overflow-x:auto}
+.warn2{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:10px 14px;margin:12px 0;font-size:.9rem;line-height:1.7}
+.ex .f,.read .f{margin:5px 2px}
+.quick button:not(.i){padding:6px 12px;font-size:.85rem;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.opts{gap:12px}
+.v{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:1.06em}
+.res .big{overflow-wrap:anywhere;font-size:1.6rem}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px}
+.box svg{display:block;width:100%;max-width:440px;margin:0 auto}.box text{font-size:10.5px;fill:#64748b}.box text.ax{font:italic 14px Georgia,serif;fill:#1f2328}.box text.p{font-size:12.5px;font-weight:700;fill:#dc2626;paint-order:stroke;stroke:#fff;stroke-width:4px}
+.cap{font-size:.92rem;color:var(--sub);margin:6px 4px 2px;line-height:1.9}
+.gtbl td,.gtbl th{text-align:center!important;padding:8px 6px}.gtbl .f{font-size:.86rem}
+.sepl{border-top:1px dashed var(--line);padding-top:10px}
+.rt{white-space:nowrap}.rt>i{font-style:normal;border-top:1.6px solid currentColor;padding:0 2px 0 1px}
+.rt.tall{display:inline-flex;align-items:stretch;vertical-align:middle}.rt.tall>b{display:flex;align-items:center;font-weight:inherit;transform:scaleY(1.9);margin-right:-1px}.rt.tall>i{padding-top:2px}.rt.tall .f{margin:2px 1px}
+.ex{overflow-wrap:anywhere}.box text.l{font-size:14px;font-weight:700;fill:#1f2328;paint-order:stroke;stroke:#fff;stroke-width:4px}.box text.red{fill:#dc2626}
+.stat .n small{display:block}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>三平方の定理の計算</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead"><span class="lv"><b>中3</b>で習います</span>直角三角形の辺の長さを、√のままの答えと小数で出します。図と途中の式つきです。</p>
+
+<div class="lbl">すること <button type="button" class="i" data-tip="「辺を求める」は、2つの辺から残りの辺を出します。「特別な三角形」は、30°・60°・45°の三角形や正三角形。「図形の長さ」は、2点の距離や立体の対角線など。「直角か判定」は、3つの辺から角の形を判定します。" aria-label="説明">i</button></div>
+<div class="seg2" role="radiogroup" aria-label="えらぶ"><label><input type="radio" name="mode" id="m1" value="1" checked>辺を求める<small>直角三角形</small></label><label><input type="radio" name="mode" id="m2" value="2">特別な形<small>30・60・45°</small></label><label><input type="radio" name="mode" id="m3" value="3">図形の長さ<small>距離・立体</small></label><label><input type="radio" name="mode" id="m4" value="4">直角か判定<small>3辺から</small></label></div>
+<p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。<span id="nt1">ここだけは、空欄が「求める辺」になります。</span></p>
+<div class="opts" id="b1"><div class="two"><div id="f-a"><div class="lbl"><label for="a" id="l-a">辺 a</label> <button id="t-a" type="button" class="i" data-tip="直角をはさむ2つの辺の、片方です。√13 や 2√3 のようにも入れられます。求めたいときは空欄に。" aria-label="説明">i</button></div><input type="text" id="a" autocomplete="off" placeholder="例: 3"></div><div id="f-b"><div class="lbl"><label for="b" id="l-b">辺 b</label> <button id="t-b" type="button" class="i" data-tip="直角をはさむ2つの辺の、もう片方です。求めたいときは空欄に。" aria-label="説明">i</button></div><input type="text" id="b" autocomplete="off" placeholder="例: 4"></div></div><div id="f-c"><div class="lbl"><label for="c" id="l-c">斜辺 c</label> <button id="t-c" type="button" class="i" data-tip="直角の向かいにある、いちばん長い辺です。求めたいときは空欄に。" aria-label="説明">i</button></div><input type="text" id="c" autocomplete="off" placeholder="空欄なら、これを求めます"></div></div>
+<div class="opts" id="b2" hidden><div><div class="lbl"><label for="k">三角形の形</label> <button type="button" class="i" data-tip="問題の三角形に合うものを選んでください。正方形の対角線は「45°」の斜辺です。" aria-label="説明">i</button></div><select id="k"><option value="t45">45°・45°・90°（直角二等辺三角形）</option><option value="t30">30°・60°・90°</option><option value="eq">正三角形</option><option value="iso">二等辺三角形の高さ</option></select></div>
+<div id="fw"><div class="lbl"><label for="w">わかっている長さ</label> <button type="button" class="i" data-tip="どこの長さがわかっているかを選びます。" aria-label="説明">i</button></div><select id="w"></select></div>
+<div class="two"><div id="f-x"><div class="lbl"><label for="x" id="l-x">長さ</label> <button id="t-x" type="button" class="i" data-tip="選んだ所の長さです。√ も使えます。" aria-label="説明">i</button></div><input type="text" id="x" autocomplete="off" placeholder="例: 6"></div><div id="f-y"><div class="lbl"><label for="y" id="l-y">等しい辺の長さ</label> <button id="t-y" type="button" class="i" data-tip="二等辺三角形の、同じ長さの2辺のうちの1つです。" aria-label="説明">i</button></div><input type="text" id="y" autocomplete="off" placeholder="例: 5"></div></div></div>
+<div class="opts" id="b3" hidden><div><div class="lbl"><label for="g">求めるもの</label> <button type="button" class="i" data-tip="問題に合うものを選んでください。長方形の対角線は「辺を求める」で、たてと横を入れれば出ます。" aria-label="説明">i</button></div><select id="g"></select></div><div class="two"><div id="f-g1"><div class="lbl"><label for="g1" id="l-g1"></label> <button id="t-g1" type="button" class="i" data-tip="　" aria-label="説明">i</button></div><input type="text" id="g1" autocomplete="off" placeholder=""></div><div id="f-g2"><div class="lbl"><label for="g2" id="l-g2"></label> <button id="t-g2" type="button" class="i" data-tip="　" aria-label="説明">i</button></div><input type="text" id="g2" autocomplete="off" placeholder=""></div><div id="f-g3"><div class="lbl"><label for="g3" id="l-g3"></label> <button id="t-g3" type="button" class="i" data-tip="　" aria-label="説明">i</button></div><input type="text" id="g3" autocomplete="off" placeholder=""></div><div id="f-g4"><div class="lbl"><label for="g4" id="l-g4"></label> <button id="t-g4" type="button" class="i" data-tip="　" aria-label="説明">i</button></div><input type="text" id="g4" autocomplete="off" placeholder=""></div></div></div>
+<div class="opts" id="b4" hidden><div class="two"><div id="f-s1"><div class="lbl"><label for="s1" id="l-s1">1つ目の辺</label> <button id="t-s1" type="button" class="i" data-tip="順番はどれからでも大丈夫です。√ も使えます。" aria-label="説明">i</button></div><input type="text" id="s1" autocomplete="off" placeholder="例: 5"></div><div id="f-s2"><div class="lbl"><label for="s2" id="l-s2">2つ目の辺</label> <button id="t-s2" type="button" class="i" data-tip="三角形の、2つ目の辺の長さです。" aria-label="説明">i</button></div><input type="text" id="s2" autocomplete="off" placeholder="例: 12"></div></div><div id="f-s3"><div class="lbl"><label for="s3" id="l-s3">3つ目の辺</label> <button id="t-s3" type="button" class="i" data-tip="三角形の、3つ目の辺の長さです。" aria-label="説明">i</button></div><input type="text" id="s3" autocomplete="off" placeholder="例: 13"></div></div>
+<div class="quick" id="rb"><span class="lbl" style="margin:0">入力 <button type="button" class="i" data-tip="押すと、さいごにさわった欄に √ などを入れます。" aria-label="説明">i</button></span><button type="button" data-k="√">√</button><button type="button" data-k="/">/（分数）</button><button type="button" data-k="⌫">⌫</button></div>
+<div class="quick" id="exs" style="margin-top:8px"></div>
+<p id="msg" aria-live="polite"></p>
+<div class="res"><div class="lb"><span id="rl">答え</span> <button type="button" class="i" data-tip="√ のままの、ぴったりの答えです。√ の中は、いちばん小さい整数に直してあります。単位は、入れた長さと同じです（cm なら cm）。" aria-label="説明">i</button></div><div class="big" id="r">—</div><div class="sub" id="rs"></div></div>
+<div class="stats" id="ot"></div>
+<div id="figb" hidden><h2 class="sub">図 <button type="button" class="i" data-tip="赤い数が、求めた長さです。平らな図形は、だいたい本当の比でかいています。" aria-label="説明">i</button></h2><div class="box" id="fig"></div></div>
+<h2 class="sub">途中の式 <button type="button" class="i" data-tip="答えが出るまでの順番です。自分のノートとくらべて、ちがう所をさがしてください。" aria-label="説明">i</button></h2>
+<ol class="steps" id="st"></ol>
+
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>使い方</h2>
+<p>直角三角形の3つの辺のうち、わかっている2つを入れて、求めたい辺は空欄にします。3と4を入れれば斜辺は<b>5</b>、2と4なら<b>2√5</b>と、小数の約4.472が出ます。√13や2√3のような長さも、そのまま入れられます。</p>
+<h2>三平方の定理とは</h2>
+<p>直角三角形では、直角をはさむ2辺の2乗を足すと、斜辺の2乗になります。式にすると<b>a²＋b²＝c²</b>。これが<mark class="t">三平方の定理</mark>（ピタゴラスの定理）です。<mark class="t">斜辺</mark>は、直角の向かいにあるいちばん長い辺のこと。たて3m、横4mの部屋なら、角から角までをまっすぐ歩くと5mです。</p>
+<h2>まちがえやすい所</h2>
+<p><mark class="k">斜辺がわかっているときは、足し算ではなくひき算</mark>です。斜辺が13、もう1辺が5なら、13²−5²＝144で、答えは12。先にどれが斜辺かに印をつけると、まちがいがへります。また、2乗したままで終わらず、さいごに√をつけるのを忘れないでください。√20は2√5のように、√の中を小さくして答えます。</p>
+<h2>おぼえておきたい比</h2>
+<p>三角定規の2つの形は、辺の比が決まっています。45°・45°・90°は<b>1：1：√2</b>、30°・60°・90°は<b>1：2：√3</b>です。<mark class="k">2にあたるのが斜辺</mark>で、√3は2より小さい（約1.73）ことを思い出すと、並べる順番をまちがえません。3：4：5や5：12：13のように、3辺とも整数になる組もよく出ます。</p>
+<h2>距離や立体にも使えます</h2>
+<p>グラフの上の2点の距離は、横の差とたての差を2辺とする直角三角形の斜辺です。直方体の対角線は、底の面の対角線を出してから、もう一度使います。円すいの高さは、母線を斜辺と考えれば求められます。どれも<mark class="k">図の中に直角三角形を見つける</mark>のがコツです。</p>
+<h2>直角かどうかも調べられます</h2>
+<p>3つの辺の長さから、いちばん長い辺の2乗と、残り2つの2乗の和をくらべます。同じなら直角三角形です。これを<mark class="t">三平方の定理の逆</mark>といいます。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>したいことを選びます。</li><li>わかっている長さを入れます（求める辺は空欄）。</li><li>答え・図・途中の式が出ます。</li></ol>
+  <div class="tips">💡 √ は、下のボタンで入れられます。「2√3」「√5/2」もOKです。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+// ---- √をふくむ数の正確な計算（sankakuhi.html と同じ）
+const $=id=>document.getElementById(id);
+const ab=x=>x<0n?-x:x,gcd=(a,b)=>{a=ab(a);b=ab(b);while(b)[a,b]=[b,a%b];return a},lcm=(a,b)=>a/gcd(a,b)*b;
+const Q=(n,d=1n)=>{n=BigInt(n);d=BigInt(d);if(d<0n){n=-n;d=-d}const g=gcd(n,d)||1n;return{n:n/g,d:d/g}};
+const qa=(a,b)=>Q(a.n*b.d+b.n*a.d,a.d*b.d),qm=(a,b)=>Q(a.n*b.n,a.d*b.d),qv=(a,b)=>Q(a.n*b.d,a.d*b.n),qf=q=>Number(q.n)/Number(q.d);
+const isq=n=>{if(n<2n)return n;let x=BigInt(Math.floor(Math.sqrt(Number(n))));while(x*x>n)x--;while((x+1n)*(x+1n)<=n)x++;return x};
+const BIG=10n**24n;
+const surd=n=>{const s=isq(n);if(s*s===n)return[s,1n];let m=1n,k=n;for(let p=2n;p*p<=k&&p<4000n;p++)while(k%(p*p)===0n){k/=p*p;m*=p}const t=isq(k);return t*t===k?[m*t,1n]:[m,k]};
+// ---- √をふくむ数: {k: 分数} の和（k は√の中の整数）
+const sc=s=>{for(const k in s)if(!s[k].n)delete s[k];return s},R=q=>sc({1:q}),sa=(a,b)=>{const r={...a};for(const k in b)r[k]=r[k]?qa(r[k],b[k]):b[k];return sc(r)};
+const sm=(a,b)=>{const r={};for(const i in a)for(const j in b){const x=BigInt(i),y=BigInt(j),g=gcd(x,y),k=String(x/g*(y/g)),q=qm(qm(a[i],b[j]),Q(g));r[k]=r[k]?qa(r[k],q):q}return sc(r)};
+const sf=s=>Object.keys(s).reduce((t,k)=>t+qf(s[k])*Math.sqrt(Number(k)),0),isR=s=>Object.keys(s).every(k=>k==='1'),rq=s=>s[1]||Q(0);
+const pf=n=>{for(let p=2n;p*p<=n&&p<4000n;p++)if(n%p===0n)return p;return n};
+function inv(s){let u=R(Q(1)),t=s;for(let i=0;i<8&&!isR(t);i++){const k=Object.keys(t).find(k=>k!=='1'),p=pf(BigInt(k)),c={};for(const j in t)c[j]=BigInt(j)%p===0n?Q(-t[j].n,t[j].d):t[j];u=sm(u,c);t=sm(t,c)}return isR(t)&&rq(t).n?sm(u,R(qv(Q(1),rq(t)))):null}
+const rs=q=>{if(q.n<0n)return null;const[m,k]=surd(q.n*q.d);return sc({[k]:Q(m,q.d)})};
+function ssq(s){const K=Object.keys(s);if(!K.length)return{};if(isR(s))return rs(rq(s));if(K.length===2&&s[1]){const k=K.find(x=>x!=='1'),p=s[1],q=s[k],D=qa(qm(p,p),qm(qm(q,q),Q(-BigInt(k))));if(D.n<0n)return null;const d=rs(D);if(!isR(d))return null;const h=Q(1,2),u=rs(qm(qa(p,rq(d)),h)),w=qm(qa(p,Q(-rq(d).n,rq(d).d)),h),v=w.n<0n?null:rs(w);if(!u||!v)return null;const r=sa(u,q.n<0n?sm(v,R(Q(-1))):v);return sf(r)<0?sm(r,R(Q(-1))):r}return null}
+// ---- 値 {s:正確な形 または null, f:小数}
+const W=(s,f)=>{if(s&&Object.values(s).some(q=>ab(q.n)>BIG||q.d>BIG))s=null;return{s,f:s?sf(s):f}},wr=(n,d=1)=>W(R(Q(n,d)));
+const wa=(a,b)=>W(a.s&&b.s&&sa(a.s,b.s),a.f+b.f),wm=(...x)=>x.reduce((a,b)=>W(a.s&&b.s&&sm(a.s,b.s),a.f*b.f)),wn=a=>wm(a,wr(-1)),ws=(a,b)=>wa(a,wn(b)),wi=a=>W(a.s&&inv(a.s),1/a.f),wv=(a,b)=>wm(a,wi(b)),wq=a=>W(a.s&&ssq(a.s),Math.sqrt(Math.max(0,a.f)));
+// ---- 表示
+let H=true;const fr=(a,b)=>H?`<span class="f"><i>${a}</i><i>${b}</i></span>`:`${/[ ＋−]/.test(a)?`(${a})`:a}/${b}`,rt=n=>H?`<span class="rt">√<i>${n}</i></span>`:`√${n}`;
+const near=(x,p)=>{if(Math.abs(x)<1e-12)return'0';const a=Math.abs(x),k=p??(a>=100?2:a>=1?3:4);const s=a.toFixed(k).replace(/\.?0+$/,'');return(x<0?'−':'')+s};
+const decs=q=>{let d=q.d,a=0,b=0;while(d%2n===0n){d/=2n;a++}while(d%5n===0n){d/=5n;b++}return d===1n?Math.max(a,b):-1};
+let DE=false;
+function xs(s){const K=Object.keys(s).sort((a,b)=>+a-+b);if(K.length>1&&s[K[0]].n<0n)K.sort((a,b)=>(s[a].n<0n)-(s[b].n<0n)||+a-+b);if(!K.length)return'0';if(DE&&isR(s)&&decs(s[1])>=0&&decs(s[1])<5)return near(sf(s),6);const D=K.reduce((m,k)=>lcm(m,s[k].d),1n);const t=K.map((k,i)=>{const n=s[k].n*(D/s[k].d),a=ab(n);return(n<0n?(i?' − ':'−'):i?' ＋ ':'')+(k==='1'?a:(a===1n?'':a)+rt(k))}).join('');
+  if(D===1n)return t;const n=K.length===1&&s[K[0]].n<0n;return(n?'−':'')+fr(n?t.slice(1):t,D)}
+const X=v=>v.s?xs(v.s):'約'+near(v.f),sum=v=>v.s&&Object.keys(v.s).length>1&&!Object.values(v.s).some(q=>q.d>1n),Xp=v=>v.f<0||sum(v)?`(${X(v)})`:X(v),sqr=v=>v.s&&isR(v.s)&&rq(v.s).d===1n&&v.f>=0?X(v)+'²':`(${X(v)})²`;
+const tm=v=>v.s&&isR(v.s)&&decs(rq(v.s))>=0&&decs(rq(v.s))<5;
+const ap=v=>tm(v)&&rq(v.s).d!==1n&&!DE?near(v.f,5):v.s&&!(isR(v.s)&&(rq(v.s).d===1n||DE&&decs(rq(v.s))>=0))?'約'+near(v.f):'';
+const I=c=>H?`<i class="v">${c}</i>`:c;
+const ERR=m=>{throw{m}};
+function parse(t,nm){const s=t.normalize('NFKC').replace(/[−‐―–ー]/g,'-').replace(/[×✕*・]/g,'*').replace(/÷|⁄/g,'/').replace(/[°度\s,]/g,''),T=s.match(/\d+(?:\.\d+)?|\.\d+|./g)||[];let i=0;const bad=()=>ERR(`「${nm}」の数が読めません。5 や 2.5、3/5、2√3、1+√3 のように入れてください。`);if(s.length>40)bad();
+  const num=t=>{const[a,b='']=t.split('.');if(t.length>10)bad();return R(Q(BigInt((a||'0')+b),10n**BigInt(b.length)))};
+  const E=()=>{let a=M();while(T[i]==='+'||T[i]==='-'){const o=T[i++],b=M();a=sa(a,o==='-'?sm(b,R(Q(-1))):b)}return a},M=()=>{let a=U();for(;;){if(T[i]==='*'){i++;a=sm(a,U())}else if(T[i]==='/'){i++;const b=inv(U());if(!b)bad();a=sm(a,b)}else if(T[i]==='√'||T[i]==='(')a=sm(a,P());else return a}},U=()=>T[i]==='-'?(i++,sm(U(),R(Q(-1)))):T[i]==='+'?(i++,U()):P(),
+  P=()=>{const t=T[i++];if(t==='('){const e=E();if(T[i++]!==')')bad();return e}if(t==='√'){const e=P(),r=ssq(e);if(!r)bad();return r}if(t&&/^[\d.]*\d$/.test(t))return num(t);bad()};
+  const e=E();if(i<T.length)bad();return W(e)}
+const eqv=(a,b)=>a.s&&b.s&&!Object.keys(sa(a.s,sm(b.s,R(Q(-1))))).length;
+const eqX=v=>v.s?`＝ ${X(v)}${ap(v)?`（${ap(v)}）`:''}`:`≒ ${near(v.f)}`,pos=(v,n)=>{if(v.f<=1e-12)ERR(`「${n}」には、0より大きい数を入れてください。`);return v},P2=v=>wm(v,v),hf=v=>wv(v,wr(2)),PI=v=>v.s?`${eqv(v,wr(1))?'':X(v)}π`:`約${near(v.f)}π`;
+// √q を外す途中の式つき。戻り値 [値, 式]
+const sqrtOf=(n,q)=>{const v=wq(q),in1=q.s&&isR(q.s)&&(rq(q.s).d===1n||DE&&decs(rq(q.s))>=0)?rt(X(q)):q.s&&isR(q.s)?(H?`<span class="rt tall"><b>√</b><i>${X(q)}</i></span>`:`√(${X(q)})`):null,x=v.s?X(v):null;return[v,`${I(n)} ＝ ${in1||''}${x&&x!==in1?`${in1?' ＝ ':''}${x}`:!x&&!in1?'約'+near(v.f):''}${ap(v)&&(x||in1)?`（${ap(v)}）`:''}`]};
+// 斜辺 / 直角をはさむ辺
+function hyp(a,b,n=['a','b','c']){const q=wa(P2(a),P2(b)),[v,l]=sqrtOf(n[2],q);return[v,`${I(n[2])}² ＝ ${sqr(a)} ＋ ${sqr(b)} ＝ ${X(q)}<br>${l}`]}
+function leg(c,a,n=['c','a','b']){const q=ws(P2(c),P2(a)),[v,l]=sqrtOf(n[2],q);return[v,`${I(n[2])}² ＝ ${sqr(c)} − ${sqr(a)} ＝ ${X(q)}<br>${l}`]}
+const TR=[[3,4,5],[5,12,13],[8,15,17],[7,24,25],[20,21,29],[9,40,41]];
+function triple(a,b,c){for(const t of TR)for(const[x,y]of[[a,b],[b,a]]){const k=wv(x,wr(t[0]));if(eqv(wm(k,wr(t[1])),y)&&eqv(wm(k,wr(t[2])),c))return{t,k}}return null}
+// ---- 1. 直角三角形
+function right(a,b,c){const S=[];let r;if(a&&b&&c)ERR('求める辺は空欄にしてください。3つの辺がわかっているときは「直角か判定」が使えます。');if(+!!a+ +!!b+ +!!c<2)ERR('3つの辺のうち、わかっている2つを入れてください。求める辺は空欄にします。');if(a)pos(a,'辺 a');if(b)pos(b,'辺 b');if(c){pos(c,'斜辺 c');const z=a||b;if(c.f<=z.f+1e-12)ERR('斜辺 c は、直角三角形でいちばん長い辺です。ほかの辺より大きい数にしてください。')}
+  if(!c){r='c';S.push(['直角をはさむ2辺がわかっているので、<mark class="t">三平方の定理</mark> a²＋b²＝c² に入れます。',(([v,l])=>(c=v,l))(hyp(a,b))])}else{r=a?'b':'a';const z=a||b;S.push([`斜辺がわかっているので、c² から、わかっている辺の2乗を<b>ひきます</b>（足さないように注意）。`,(([v,l])=>(a?b=v:a=v,l))(leg(c,z,['c',a?'a':'b',r]))])}S.push(['長さなので、答えは＋のほうだけです。','']);return{a,b,c,r,S}}
+// ---- 2. 特別な三角形。返り値 v: 名前→値
+function special(k,w,x,y){const S=[],r2=wr(1),R2=lit3('√2'),R3=lit3('√3');pos(x,'長さ');if(k==='t45'){const a=w==='c'?wv(x,R2):x,c=w==='c'?x:wm(x,R2);S.push([`45°・45°・90° の直角三角形は、辺の比が <b>1：1：√2</b> です（√2 が斜辺）。`,w==='c'?`${I('a')} ＝ ${X(x)} ÷ √2 ${eqX(a)}`:`${I('c')} ＝ ${X(x)} × √2 ${eqX(c)}`]);if(w==='c'&&a.s)S.push(['÷√2 は、分母と分子に √2 をかけて、分母の √ をなくします（有理化）。',`${fr(X(x),rt(2))} ＝ ${fr(`${Xp(x)} × ${rt(2)}`,2)} ＝ ${X(a)}`]);return{a,b:a,c,S}}
+  if(k==='t30'){const a=w==='a'?x:w==='b'?wv(x,R3):hf(x),b=wm(a,R3),c=wm(a,wr(2));S.push(['30°・60°・90° の直角三角形は、辺の比が <b>1：2：√3</b> です。いちばん短い辺（30°の向かい）が1、斜辺が2、残りが√3。','']);if(w!=='a')S.push(['まず、いちばん短い辺を求めます。',`${I('a')} ＝ ${X(x)} ÷ ${w==='b'?'√3':'2'} ${eqX(a)}`]);if(w!=='c')S.push(['斜辺は、短い辺の2倍です。',`${I('c')} ＝ ${Xp(a)} × 2 ${eqX(c)}`]);if(w!=='b')S.push(['もう1つの辺は、短い辺の √3 倍です。',`${I('b')} ＝ ${Xp(a)} × √3 ${eqX(b)}`]);return{a,b,c,S}}
+  if(k==='eq'){const s=w==='h'?wm(wv(x,R3),wr(2)):x,h=wv(wm(s,R3),wr(2)),A=wv(wm(s,h),wr(2));S.push(['高さをひくと、30°・60°・90° の直角三角形が2つできます。比は 1：2：√3 です。','']);S.push(w==='h'?['高さが √3、1辺が2 にあたります。',`1辺 ＝ ${X(x)} × 2 ÷ √3 ${eqX(s)}`]:['1辺が2、高さが √3 にあたります。',`高さ ＝ ${X(x)} × ${fr(rt(3),2)} ${eqX(h)}`]);S.push(['面積は、底辺×高さ÷2 です。',`${Xp(s)} × ${Xp(h)} ÷ 2 ${eqX(A)}`]);return{s,h,A,S}}
+  pos(y,'等しい辺');if(y.f*2<=x.f+1e-12)ERR('等しい辺が短すぎて、三角形になりません。底辺の半分より長くしてください。');const m=hf(x),[h,l]=leg(y,m,['c','a','h']),A=wv(wm(x,h),wr(2));S.push(['てっぺんから底辺に高さ h をひくと、底辺は半分に分かれます。',`${X(x)} ÷ 2 ＝ ${X(m)}`]);S.push(['左半分の直角三角形で、三平方の定理を使います。',l]);S.push(['面積は、底辺×高さ÷2 です。',`${Xp(x)} × ${Xp(h)} ÷ 2 ${eqX(A)}`]);return{x,y,h,A,S}}
+const L3={},lit3=t=>L3[t]||(L3[t]=parse(t,''));
+// ---- 3. いろいろな図形。x: 入力の値の配列 → {big:[名前,値], more:[[名前,説明,HTML]…], S}
+const Dif=(a,b)=>`${X(b)} − ${Xp(a)}`,vol=(t,v)=>[t,'体積です。円周率は π のままです。',v];
+const SH={dist:{n:'2点の間のきょり',i:[['A の x座標','1つ目の点 (○, △) の、前の数です。マイナスもOKです。','1'],['A の y座標','1つ目の点の、うしろの数です。','2'],['B の x座標','2つ目の点の、前の数です。','4'],['B の y座標','2つ目の点の、うしろの数です。','6']],f([a,b,c,d]){const x=ws(c,a),y=ws(d,b);if(eqv(a,c)&&eqv(b,d))ERR('2つの点が同じ場所です。ちがう点を入れてください。');const[v,l]=hyp(x,y,['x','y','AB']);return{big:['AB',v],S:[['2点を結ぶ線を斜辺にして、横とたての直角三角形を考えます。',`横: ${Dif(a,c)} ＝ ${X(x)}<br>たて: ${Dif(b,d)} ＝ ${X(y)}`],['三平方の定理に入れます。マイナスの数も、2乗すると＋になります。',l]],more:[['線分ABのまん中の点','2点の座標を足して2でわった点（中点）です。',`(${X(hf(wa(a,c)))}, ${X(hf(wa(b,d)))})`]]}}},
+box:{n:'直方体の対角線',i:[['たて','直方体のたての長さです。','3'],['横','直方体の横の長さです。','4'],['高さ','直方体の高さです。立方体なら、3つとも同じ数を入れます。','5']],f(x){x.forEach((v,i)=>pos(v,this.i[i][0]));const q=wa(P2(x[0]),P2(x[1])),m=wq(q),w=wa(q,P2(x[2])),[v,l]=sqrtOf('d',w);return{big:['d',v],S:[['まず、底の長方形の対角線 m を考えます。',`${I('m')}² ＝ ${sqr(x[0])} ＋ ${sqr(x[1])} ＝ ${X(q)}`],['m と高さが直角になるので、もう一度三平方の定理を使います。m は2乗のまま使うと楽です。',`${I('d')}² ＝ ${X(q)} ＋ ${sqr(x[2])} ＝ ${X(w)}<br>${l}`],['まとめると「たて²＋横²＋高さ²」の√です。','']],more:[['底の面の対角線 m','底の長方形の、向かいあう角を結んだ長さです。',V(m)]]}}},
+chord:{n:'円の弦の長さ',i:[['半径','円の半径です。','5'],['中心から弦までのきょり','円の中心から弦に、まっすぐ（垂直に）おろした線の長さです。0なら、弦は直径です。','3']],f([r,h]){pos(r,'半径');if(h.f<0||h.f>=r.f-1e-12)ERR('中心から弦までのきょりは、0以上で、半径より小さい数にしてください。');const[m,l]=leg(r,h,['r','h','x']),v=wm(m,wr(2));return{big:['弦',v],S:[['中心から弦におろした垂線は、弦をちょうど半分に分けます。弦の半分を x とします。',''],['半径が斜辺の直角三角形ができるので、三平方の定理を使います。',l],['弦は、x の2倍です（2倍を忘れやすいので注意）。',`弦 ＝ ${Xp(m)} × 2 ${eqX(v)}`]],more:[['弦の半分 x','直角三角形の、残りの辺です。',V(m)]]}}},
+tan:{n:'円の接線の長さ',i:[['半径','円の半径です。','5'],['中心と点のきょり','円の外の点から、円の中心までの長さです。','13']],f([r,c]){pos(r,'半径');if(c.f<=r.f+1e-12)ERR('点は円の外にあるので、中心とのきょりは半径より大きい数にしてください。');const[v,l]=leg(c,r,['c','r','x']);return{big:['x',v],S:[['接線は、接点を通る半径と<b>直角</b>に交わります。だから、中心と点を結ぶ線が斜辺になります。',''],['三平方の定理に入れます。',l]],more:[]}}},
+cone:{n:'円すいの高さと体積',i:[['底面の半径','底の円の半径です。直径が書いてあるときは、半分にします。','3'],['母線','てっぺんから、底の円のふちまでの、ななめの長さです。','5']],f([r,c]){pos(r,'底面の半径');if(c.f<=r.f+1e-12)ERR('母線は、底面の半径より長くしてください。');const[h,l]=leg(c,r,['c','r','h']),v=wv(wm(P2(r),h),wr(3));return{big:['h',h],S:[['高さと底面の半径は直角なので、母線が斜辺の直角三角形ができます。',l],['体積は、底面積×高さ×1/3 です。',`π × ${sqr(r)} × ${Xp(h)} × ${fr(1,3)} ＝ ${PI(v)}`]],more:[['体積','底面積×高さ×1/3 です。',`${PI(v)}<small>約${near(v.f*Math.PI)}</small>`]]}}},
+pyr:{n:'正四角すいの高さと体積',i:[['底面の1辺','底の正方形の1辺の長さです。','6'],['側面のななめの辺','てっぺんから、底の正方形の角までの長さです。','9']],f([a,c]){pos(a,'底面の1辺');const m=wv(wm(a,lit3('√2')),wr(2));if(c.f<=m.f+1e-9)ERR('ななめの辺が短すぎて、立体になりません。底面の対角線の半分より長くしてください。');const[h,l]=leg(c,m,['c','m','h']),v=wv(wm(P2(a),h),wr(3)),q=ws(P2(c),P2(hf(a))),t=wq(q),A=wa(P2(a),wm(wr(2),a,t));return{big:['h',h],S:[['高さは、底の正方形のまん中（対角線の交点）におります。対角線の半分 m を求めます。',`${I('m')} ＝ ${Xp(a)} × √2 ÷ 2 ${eqX(m)}`],['高さ・m・ななめの辺で、直角三角形ができます。',l],['体積は、底面積×高さ×1/3 です。',`${sqr(a)} × ${Xp(h)} × ${fr(1,3)} ${eqX(v)}`]],more:[['体積','底面積×高さ×1/3 です。',V(v)],['側面の三角形の高さ','側面の二等辺三角形の高さです。体積の「高さ」とはちがいます。',V(t)],['表面積','底の正方形と、側面の三角形4つを足した広さです。',V(A)]]}}}};
+const V=v=>`${v.s?X(v):'約'+near(v.f)}${v.s&&ap(v)?`<small>${ap(v)}</small>`:''}`;
+// ---- 4. 直角かどうか
+function judge(L){const N=['1つ目の辺','2つ目の辺','3つ目の辺'];L.forEach((v,i)=>pos(v,N[i]));const[a,b,c]=L.slice().sort((x,y)=>x.f-y.f),q=wa(P2(a),P2(b)),w=P2(c),same=q.s&&w.s?eqv(q,w):Math.abs(q.f-w.f)<1e-9*w.f,S=[['いちばん長い辺を c として、a²＋b² と c² をくらべます。',`${I('a')}² ＋ ${I('b')}² ＝ ${sqr(a)} ＋ ${sqr(b)} ＝ ${X(q)}<br>${I('c')}² ＝ ${sqr(c)} ＝ ${X(w)}`]];if(a.f+b.f<=c.f+1e-12){S.push(['短い2辺を足しても、いちばん長い辺より長くなりません。',`${X(a)} ＋ ${X(b)} ≦ ${X(c)}`]);return{k:0,a,b,c,S}}const k=same?1:q.f>w.f?2:3;S.push([['','等しいので、c の向かいの角が90°の<b>直角三角形</b>です（三平方の定理の逆）。','a²＋b² のほうが大きいので、いちばん大きい角は90°より小さく、鋭角三角形です。','c² のほうが大きいので、いちばん大きい角は90°より大きく、鈍角三角形です。'][k],`${X(q)} ${['','＝','＞','＜'][k]} ${X(w)}`]);return{k,a,b,c,S,g:Math.acos((q.f-w.f)/(2*a.f*b.f))*180/Math.PI}}
+//--UI--
+let share='';const pick=n=>+document.querySelector(`input[name=${n}]:checked`).value,has=id=>$(id).value.trim()!=='',li=([t,e])=>`<li><p>${t}</p>${e?`<div class="ex">${e}</div>`:''}</li>`,box=([t,tip,x])=>`<div class="stat"><div class="l"><span>${t}</span> <button type="button" class="i" data-tip="${tip}" aria-label="説明">i</button></div><div class="n">${x}</div></div>`,plain=f=>{H=false;try{return f()}finally{H=true}},val=(id,nm)=>has(id)?parse($(id).value,nm):wr(0),PX=v=>plain(()=>v.s?X(v):'約'+near(v.f));
+const WH={t45:[['a','等しい辺（短いほう）'],['c','斜辺']],t30:[['a','いちばん短い辺（30°の向かい）'],['b','2番目の辺（60°の向かい）'],['c','斜辺']],eq:[['s','1辺'],['h','高さ']],iso:[['x','底辺']]};
+$('g').innerHTML=Object.keys(SH).map(k=>`<option value="${k}">${SH[k].n}</option>`).join('');
+const EX={1:[['3 と 4',{a:'3',b:'4',c:''}],['2 と 4',{a:'2',b:'4',c:''}],['斜辺13と 5',{a:'5',b:'',c:'13'}],['斜辺4と 2√3',{a:'',b:'2√3',c:'4'}]],2:[['45° 斜辺6',{k:'t45',w:'c',x:'6'}],['30° 斜辺8',{k:'t30',w:'c',x:'8'}],['60° 長い辺9',{k:'t30',w:'b',x:'9'}],['正三角形 1辺6',{k:'eq',w:'s',x:'6'}],['二等辺 8, 5, 5',{k:'iso',w:'x',x:'8',y:'5'}]],3:Object.keys(SH).map(k=>[SH[k].n,{g:k,...Object.fromEntries(SH[k].i.map((x,i)=>['g'+(i+1),x[2]]))}]),4:[['5, 12, 13',{s1:'5',s2:'12',s3:'13'}],['4, 5, 6',{s1:'4',s2:'5',s3:'6'}],['2, 3, 4',{s1:'2',s2:'3',s3:'4'}],['√2, √3, √5',{s1:'√2',s2:'√3',s3:'√5'}]]};
+function ui(){const m=pick('mode');for(let i=1;i<5;i++)$('b'+i).hidden=i!==m;$('nt1').hidden=m!==1;const k=$('k').value;if($('w').dataset.k!==k){const o=$('w').value;$('w').innerHTML=WH[k].map(([a,b])=>`<option value="${a}">${b}</option>`).join('');if(WH[k].some(z=>z[0]===o))$('w').value=o;$('w').dataset.k=k}$('fw').hidden=$('f-y').hidden=false;$('fw').hidden=k==='iso';$('f-y').hidden=k!=='iso';$('l-x').textContent=k==='iso'?'底辺の長さ':'長さ';const I3=SH[$('g').value].i;for(let i=1;i<5;i++){const z=I3[i-1];$('f-g'+i).hidden=!z;if(z){$('l-g'+i).textContent=z[0];$('t-g'+i).dataset.tip=z[1];$('g'+i).placeholder='例: '+z[2]}}if($('exs').dataset.k!=m){$('exs').dataset.k=m;$('exs').innerHTML='<span class="lbl" style="margin:0">例 <button type="button" class="i" data-tip="押すと、よくある問題の数が入ります。" aria-label="説明">i</button></span>'+EX[m].map((e,i)=>`<button type="button" data-e="${i}">${e[0]}</button>`).join('')}return m}
+function calc(){const m=ui();H=true;share='';['msg','rs','ot','fig'].forEach(k=>$(k).innerHTML='');$('figb').hidden=true;$('r').innerHTML='—';$('rl').textContent='答え';$('st').innerHTML='<li><p>長さを入れると、ここに途中の式が出ます。</p></li>';const T=[...$('b'+m).querySelectorAll('input[type=text]')].filter(x=>x.offsetParent);DE=T.some(x=>/[.．]/.test(x.value));if(!T.some(x=>x.value.trim()))return;
+  try{[0,go1,go2,go3,go4][m]()}catch(e){H=true;if(e.m===undefined)throw e;$('msg').textContent=e.m}}
+// ---- 図
+const svg=g=>{$('fig').innerHTML=`<svg viewBox="0 0 340 250" role="img" aria-label="図">${g}</svg>`;$('figb').hidden=false},tx=(x,y,t,red,a='middle')=>`<text class="l${red?' red':''}" x="${x}" y="${y}" text-anchor="${a}">${t}</text>`,ln=(a,b,c='#2563eb',w=2.6,d='')=>`<path d="M${a}L${b}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round"${d?` stroke-dasharray="${d}"`:''}/>`;
+function fit(P){const xs=P.map(p=>p[0]),ys=P.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),s=Math.min(200/(x1-x0||1),170/(y1-y0||1));return P.map(p=>[170+(p[0]-(x0+x1)/2)*s,125-(p[1]-(y0+y1)/2)*s])}
+const cor=(p,a,b,r=11)=>{const u=q=>{const l=Math.hypot(q[0]-p[0],q[1]-p[1])||1;return[(q[0]-p[0])/l*r,(q[1]-p[1])/l*r]},s=u(a),t=u(b);return`<path d="M${p[0]+s[0]} ${p[1]+s[1]}l${t[0]} ${t[1]}L${p[0]+t[0]} ${p[1]+t[1]}" stroke="#475569" stroke-width="1.5" fill="none"/>`},mid=(a,b,o,d=15)=>{const x=(a[0]+b[0])/2,y=(a[1]+b[1])/2,n=[b[1]-a[1],a[0]-b[0]],l=Math.hypot(...n)||1,s=(n[0]*(x-o[0])+n[1]*(y-o[1]))>0?1:-1;return[x+n[0]/l*d*s,y+n[1]/l*d*s+5,s*n[0]/l]},lab=(a,b,o,t,red)=>{const[x,y,n]=mid(a,b,o);return tx(x,y,t,red,n>.35?'start':n<-.35?'end':'middle')};
+const cl=(a,b)=>{const r=a/b;return r<.18?[.18*b,b]:r>5.5?[a,a/5.5]:[a,b]};
+function figR(a,b,La,Lb,Lc,r,ang){const[x,y]=cl(a,b),P=fit([[0,0],[x,0],[0,y]]),o=[(P[0][0]+P[1][0]+P[2][0])/3,(P[0][1]+P[1][1]+P[2][1])/3];svg(`<path d="M${P.join('L')}Z" fill="#dbeafe" stroke="#2563eb" stroke-width="2.6" stroke-linejoin="round"/>`+cor(...P)+lab(P[0],P[1],o,La,r.includes('a'))+lab(P[0],P[2],o,Lb,r.includes('b'))+lab(P[1],P[2],o,Lc,r.includes('c'))+(ang||[]).map(([i,t])=>{const p=P[i],d=[o[0]-p[0],o[1]-p[1]],l=Math.hypot(...d);return`<text x="${p[0]+d[0]/l*34}" y="${p[1]+d[1]/l*34+4}" text-anchor="middle">${t}</text>`}).join(''))}
+function figI(w,h,Lw,Ls,Lh,r){const P=fit([[0,0],[w,0],[w/2,Math.min(Math.max(h,.2*w),4*w)]]),F=[P[2][0],P[0][1]],o=[P[2][0],(P[0][1]*2+P[2][1])/3];svg(`<path d="M${P.join('L')}Z" fill="#dbeafe" stroke="#2563eb" stroke-width="2.6" stroke-linejoin="round"/>`+ln(P[2],F,'#dc2626',2,'5 4')+cor(F,P[1],P[2])+tx((P[0][0]+P[1][0])/2,P[0][1]+20,Lw,r.includes('s'))+lab(P[0],P[2],o,Ls,r.includes('s'))+tx(F[0]+7,(F[1]*1.3+P[2][1]*.7)/2,Lh,r.includes('h'),'start'))}
+const out=(big,more,S,sh)=>{$('r').innerHTML=big;$('ot').innerHTML=more.map(box).join('');$('st').innerHTML=S.map(li).join('');share=sh};
+const R1=v=>v.s?X(v):'約'+near(v.f),sub1=v=>ap(v)?`小数では ${ap(v)}`:'';
+function go1(){const g=(id,n)=>has(id)?parse($(id).value,n):null,o=right(g('a','辺 a'),g('b','辺 b'),g('c','斜辺 c')),{a,b,c,r,S}=o,v=o[r],A=hf(wm(a,b)),p=wa(wa(a,b),c),h=wv(wm(a,b),c),t=triple(a,b,c);out(`${I(r)} ＝ ${R1(v)}`,[['面積','直角をはさむ2辺をかけて、2でわった広さです。',V(A)],['まわりの長さ','3つの辺を足した長さです。',V(p)],['斜辺を底辺にした高さ','直角の角から斜辺におろした線の長さです。面積×2÷斜辺で求めます。',V(h)]],S,`直角三角形 a＝${PX(a)}、b＝${PX(b)}、斜辺 c＝${PX(c)}`+(sub1(v)?`（${r}は${ap(v)}）`:''));$('rs').innerHTML=sub1(v)+(t?`${sub1(v)?'<br>':''}3辺の比が <b>${t.t.join('：')}</b> の、よく出る直角三角形です。`:'');figR(a.f,b.f,PX(a),PX(b),PX(c),r)}
+function go2(){const k=$('k').value,w=$('w').value,x=val('x','長さ'),y=k==='iso'?val('y','等しい辺'):null,o=special(k,w,x,y),S=o.S;if(k==='t45'||k==='t30'){const{a,b,c}=o,T=k==='t45'?[['等しい辺','直角をはさむ、同じ長さの2辺です。',a,'a'],['斜辺','いちばん長い辺です。',c,'c']]:[['短い辺（30°の向かい）','いちばん短い辺です。比の1にあたります。',a,'a'],['2番目の辺（60°の向かい）','比の √3 にあたる辺です。',b,'b'],['斜辺','いちばん長い辺です。比の2にあたります。',c,'c']],N=T.filter(z=>z[3]!==w);out(N.map(z=>`${z[0].replace(/（.*/,'')} ${R1(z[2])}`).join('<br>'),[...T.map(z=>[z[0],z[1],V(z[2])]),['面積','直角をはさむ2辺をかけて、2でわった広さです。',V(hf(wm(a,b)))]],S,`${k==='t45'?'45°・45°・90°':'30°・60°・90°'}の三角形: `+T.map(z=>`${z[0]} ${PX(z[2])}`).join('、'));figR(b.f,a.f,PX(b),PX(a),PX(c),w==='a'?(k==='t45'?['c']:['b','c']).map(z=>z):k==='t45'?['a','b']:w==='b'?['b','c']:['a','b'],k==='t45'?[[1,'45°'],[2,'45°']]:[[1,'30°'],[2,'60°']])}
+  else if(k==='eq'){const{s,h,A}=o;out(w==='h'?`1辺 ${R1(s)}`:`高さ ${R1(h)}`,[['1辺','正三角形の、1つの辺の長さです。',V(s)],['高さ','1辺×√3÷2 です。',V(h)],['面積','1辺²×√3÷4 と同じです。',V(A)]],S,`正三角形: 1辺 ${PX(s)}、高さ ${PX(h)}、面積 ${PX(A)}`);$('rs').innerHTML=sub1(w==='h'?s:h);figI(s.f,h.f,PX(s),PX(s),PX(h),w==='h'?'s':'h')}
+  else{const{h,A}=o;out(`高さ ${R1(h)}`,[['高さ','てっぺんから底辺に、まっすぐおろした線の長さです。',V(h)],['面積','底辺×高さ÷2 です。',V(A)]],S,`二等辺三角形（底辺 ${PX(x)}、等しい辺 ${PX(y)}）: 高さ ${PX(h)}、面積 ${PX(A)}`);$('rs').innerHTML=sub1(h);figI(x.f,h.f,PX(x),PX(y),PX(h),'h')}}
+const FG={dist([a,b,c,d],v){const P0=[[a.f,b.f],[c.f,d.f],[c.f,b.f]],w=Math.abs(c.f-a.f),h=Math.abs(d.f-b.f);if(w&&h&&(w/h>6||h/w>6)){const sx=Math.sign(c.f-a.f),sy=Math.sign(d.f-b.f),[p,q]=cl(w,h);P0[0]=[0,0];P0[1]=[sx*p,sy*q];P0[2]=[sx*p,0]}const P=fit(P0),up=P[0][1]<P[1][1],o=[(P[0][0]+P[1][0]+P[2][0])/3,(P[0][1]+P[1][1]+P[2][1])/3];let g='';if(w&&h)g+=ln(P[0],P[2],'#94a3b8',2,'5 4')+ln(P[2],P[1],'#94a3b8',2,'5 4')+cor(P[2],P[0],P[1])+lab(P[0],P[2],o,plain(()=>near(w)))+lab(P[2],P[1],o,plain(()=>near(h)));g+=ln(P[0],P[1])+(w&&h?lab(P[0],P[1],o,PX(v),1):tx(w?170:182,w?112:130,PX(v),1,w?'middle':'start'));[[0,a,b,'A'],[1,c,d,'B']].forEach(([i,x,y,n])=>{const p=P[i],top=i?!up:up,q=h?top:false,t=`${n}(${PX(x)}, ${PX(y)})`;g+=`<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="#2563eb"/>`+tx(Math.max(48,Math.min(292,p[0])),p[1]+(q?-11:w&&h?36:22),t)});svg(g)},
+box(x,v){const M=Math.max(...x.map(z=>z.f)),[d,w,h]=x.map(z=>Math.max(.32,z.f/M)),W=w*150,Hh=h*120,D=d*62,x0=170-(W+D)/2,y0=125+(Hh+D*.7)/2,A=[x0,y0],B=[x0+W,y0],C=[x0+W+D,y0-D*.7],E=[x0+D,y0-D*.7],u=p=>[p[0],p[1]-Hh];svg(ln(A,E,'#93c5fd',1.6,'5 4')+ln(E,C,'#93c5fd',1.6,'5 4')+ln(E,u(E),'#93c5fd',1.6,'5 4')+ln(A,C,'#94a3b8',2,'5 4')+[[A,B],[B,C],[A,u(A)],[B,u(B)],[C,u(C)],[u(A),u(B)],[u(B),u(C)],[u(C),u(E)],[u(E),u(A)]].map(p=>ln(...p)).join('')+ln(A,u(C),'#dc2626',3)+tx((A[0]+B[0])/2,y0+19,PX(x[1]))+tx((B[0]+C[0])/2+8,(B[1]+C[1])/2+14,PX(x[0]),0,'start')+tx(C[0]+8,C[1]-Hh/2+5,PX(x[2]),0,'start')+tx(170,(A[1]+u(C)[1])/2-8,PX(v),1))},
+circ(r,dd,L,kind){const cx=kind?120:170,cy=125,k=kind?Math.min(95/r.f,175/dd.f):100/r.f,Rr=Math.max(14,r.f*k);let g=`<circle cx="${cx}" cy="${cy}" r="${Rr}" fill="#eff6ff" stroke="#2563eb" stroke-width="2.6"/>`;if(!kind){const h=dd.f*k,x=Math.sqrt(Math.max(0,Rr*Rr-h*h)),A=[cx-x,cy+h],B=[cx+x,cy+h],F=[cx,cy+h];g+=ln(A,B,'#dc2626',3)+(h>1?ln([cx,cy],F,'#475569',2)+cor(F,B,[cx,cy],8):'')+ln([cx,cy],A,'#475569',2)+tx(cx+8,cy+h/2+5,h>16?PX(dd):'',0,'start')+tx(cx-x/2-8,cy+h/2-8,PX(r),0,'end')+tx(cx,cy+h+19,PX(L),1)}else{const D=Math.max(dd.f*k,Rr+12),c=Rr/D,s=Math.sqrt(1-c*c),T=[cx+Rr*c,cy-Rr*s],P=[cx+D,cy];g+=ln([cx,cy],P,'#475569',2)+ln([cx,cy],T,'#475569',2)+ln(T,P,'#dc2626',3)+cor(T,[cx,cy],P,9)+tx(cx+D/2,cy+19,PX(dd))+tx(cx+Rr*c/2-8,cy-Rr*s/2,PX(r),0,'end')+tx((T[0]+P[0])/2+8,(T[1]+P[1])/2-8,PX(L),1,'start')}g+=`<circle cx="${cx}" cy="${cy}" r="3.500" fill="#1f2328"/>`;svg(g)},
+chord(x,v){this.circ(x[0],x[1],v,0)},tan(x,v){this.circ(x[0],x[1],v,1)},
+cone([r,c],h){const[p,q]=cl(r.f*2,h.f),k=Math.min(180/p,160/q),w=p/2*k,y1=205,y0=y1-q*k,e=Math.max(8,w*.25);svg(`<ellipse cx="170" cy="${y1}" rx="${w}" ry="${e}" fill="#dbeafe" stroke="#2563eb" stroke-width="2.6"/>`+ln([170-w,y1],[170,y0])+ln([170+w,y1],[170,y0])+ln([170,y0],[170,y1],'#dc2626',2.6,'5 4')+ln([170,y1],[170+w,y1],'#475569',2)+cor([170,y1],[170+w,y1],[170,y0],9)+tx(164,(y0+y1)/2+5,PX(h),1,'end')+tx(170+w/2,y1-5,PX(r))+tx(170+w/2+10,(y0+y1)/2-4,PX(c),0,'start'))},
+pyr([a,c],h){const[p,q]=cl(a.f*1.3,h.f),k=Math.min(200/p,150/q),w=p*k*.62,d=w*.42,y=222,x0=170-(w+d)/2,A=[x0,y],B=[x0+w,y],C=[x0+w+d,y-d*.7],E=[x0+d,y-d*.7],O=[(A[0]+C[0])/2,(A[1]+C[1])/2],T=[O[0],Math.max(18,O[1]-q*k)];svg(ln(A,E,'#93c5fd',1.6,'5 4')+ln(E,C,'#93c5fd',1.6,'5 4')+ln(E,T,'#93c5fd',1.6,'5 4')+ln(A,C,'#94a3b8',1.6,'5 4')+ln(T,O,'#dc2626',2.6,'5 4')+cor(O,C,T,8)+[[A,B],[B,C],[A,T],[B,T],[C,T]].map(p=>ln(...p)).join('')+tx((A[0]+B[0])/2,y+18,PX(a))+tx((C[0]+T[0])/2+9,(C[1]+T[1])/2,PX(c),0,'start')+tx(T[0]-6,(T[1]+O[1])/2+16,PX(h),1,'end'))}};
+function go3(){const k=$('g').value,s=SH[k],x=s.i.map((z,i)=>val('g'+(i+1),z[0])),o=s.f(x),[n,v]=o.big;out(`${/^[a-z]$/i.test(n)?(k==='dist'?n:{h:'高さ',d:'対角線',x:'接線'}[n]):n} ＝ ${R1(v)}`,o.more,o.S,`${s.n}: ${PX(v)}${ap(v)?`（${ap(v)}）`:''}${o.more.filter(m=>/体積|表面積/.test(m[0])).map(m=>`、${m[0]} ${/π/.test(m[2])?m[2].replace(/<small>.*/,'').replace(/<[^>]+>/g,''):''}`).filter(z=>/π/.test(z)).join('')}`);$('rs').innerHTML=sub1(v);FG[k](x,v)}
+function go4(){const o=judge(['s1','s2','s3'].map((i,n)=>val(i,`${n+1}つ目の辺`))),{k,a,b,c}=o,N=['三角形になりません','直角三角形です','鋭角三角形です','鈍角三角形です'][k];$('rl').textContent='けっか';out(N,k?[['いちばん大きい角','いちばん長い辺の向かいの角です。',k===1?'90°':'約'+near(o.g,1)+'°']]:[],o.S,`3辺 ${PX(a)}・${PX(b)}・${PX(c)}: ${N}`);$('rs').textContent=['','直角は、いちばん長い辺の向かいにあります。','3つの角が、どれも90°より小さい三角形です。','90°より大きい角が1つある三角形です。'][k];if(!k)return;const x=(a.f**2+c.f**2-b.f**2)/(2*c.f),y=Math.sqrt(Math.max(0,a.f**2-x*x)),P=fit([[0,0],[c.f,0],[x,Math.max(y,c.f*.12)]]),G=[(P[0][0]+P[1][0]+P[2][0])/3,(P[0][1]+P[1][1]+P[2][1])/3];svg(`<path d="M${P.join('L')}Z" fill="#dbeafe" stroke="#2563eb" stroke-width="2.6" stroke-linejoin="round"/>`+(k===1?cor(P[2],P[0],P[1]):'')+lab(P[0],P[1],G,PX(c))+lab(P[0],P[2],G,PX(a))+lab(P[1],P[2],G,PX(b)))}
+let last=null;document.querySelector('main').addEventListener('focusin',e=>{if(e.target.matches('.opts input[type=text]'))last=e.target});
+$('rb').addEventListener('mousedown',e=>{if(e.target.closest('button[data-k]'))e.preventDefault()});
+$('rb').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const t=last&&last.offsetParent?last:[...document.querySelectorAll('.opts input[type=text]')].find(x=>x.offsetParent),k=b.dataset.k;let s=t.selectionStart,n=t.selectionEnd;if(k==='⌫'){if(s===n&&s)s--;t.value=t.value.slice(0,s)+t.value.slice(n)}else{t.value=t.value.slice(0,s)+k+t.value.slice(n);s+=k.length}t.focus();t.setSelectionRange(s,s);t.dispatchEvent(new Event('input',{bubbles:true}))});
+$('exs').addEventListener('click',e=>{const b=e.target.closest('button[data-e]');if(!b)return;const x=EX[pick('mode')][b.dataset.e][1];for(const k in x){$(k).value=x[k];$(k).dispatchEvent(new Event('input',{bubbles:true}));$(k).dispatchEvent(new Event('change',{bubbles:true}))}calc()});
+['input','change'].forEach(t=>document.querySelector('main').addEventListener(t,e=>{if(e.target.closest('.opts,.seg2'))calc()}));
+window.btShare=()=>share;
+calc();window.addEventListener('load',calc);
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
