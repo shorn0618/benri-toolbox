@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>サイコロの確率計算｜2d6・3d6で〇以上が出る確率、期待値、有利・不利（TRPG・ボードゲーム） | べんりツール箱</title>
+<meta name="description" content="サイコロを何個かふったときの確率を計算する無料ツール。2d6や3d6+2の合計の出やすさをグラフで表示し、〇以上・〇以下が出る確率、期待値、d20の有利・不利、4d6の高い3つ、成功の数、2人の勝率がわかります。画面でサイコロをふるボタンつき。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.note{font-size:.85rem;color:var(--sub)}
+.opts>div{min-width:0}
+.opts h3{font-size:.95rem;margin:4px 0 0;display:flex;align-items:center;gap:6px}
+.md{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0 12px}
+.md.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.md label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-align:center;min-height:46px;padding:6px 4px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:700;font-size:.9rem;line-height:1.35;cursor:pointer}
+.md small{font-weight:500;font-size:.72rem;color:var(--sub)}
+.md input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0}
+.md label:has(input:checked){background:var(--accent);color:#fff;border-color:var(--accent)}
+.md label:has(input:checked) small{color:#dbeafe}
+.md label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts .md{margin:0}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g2>div{min-width:0}
+.tm{display:flex;align-items:center;gap:6px}
+.opts .tm input{width:100%;min-width:0;font-size:16px}
+.opts select{width:100%;font-size:16px}
+.tm span{flex:none;font-size:.9rem;white-space:nowrap}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.quick button{padding:6px 11px;font-size:.84rem;min-height:36px;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.7rem;font-weight:800;color:#1d4ed8;line-height:1.35;overflow-wrap:anywhere}
+.res .big small{font-size:.95rem;font-weight:600;color:var(--sub)}
+.res .sub{margin:6px 0 0;font-size:.92rem;line-height:1.8}
+.res svg{display:block;width:100%;height:auto;margin:10px 0 2px}
+.res ol,.res ul{margin:8px 0 0;padding-left:1.4em;line-height:1.8;font-size:.95rem}
+.warn{color:#b45309;font-weight:700;line-height:1.6;margin:6px 0 0;font-size:.92rem}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+.tw table{width:100%;border-collapse:collapse;font-size:.9rem}
+.tw th,.tw td{border-bottom:1px solid var(--line);padding:8px;text-align:right;white-space:nowrap}
+.tw th:first-child,.tw td:first-child{text-align:left}
+.tw th{background:#f8fafc;color:var(--sub);font-size:.8rem}
+.tw tr:last-child td{border-bottom:0}
+.tw tr.on td{background:#eff6ff;font-weight:700}
+.md.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g2{align-items:end}
+@media(max-width:350px){.md label{font-size:.8rem}.md small{font-size:.66rem}}
+.kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0 4px}.kv div{background:#f1f5f9;border-radius:10px;padding:7px 4px;text-align:center}.kv span{display:block;font-size:.76rem;color:var(--sub);font-weight:700}.kv b{font-size:1.05rem;overflow-wrap:anywhere}.kv i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px}
+#ch rect[data-v]{cursor:pointer}.res details{margin-top:8px}.res summary{cursor:pointer;font-weight:700;color:#1d4ed8;padding:6px 0}.tall{max-height:340px;overflow:auto}
+.roll{width:100%;min-height:52px;font-size:1.1rem;font-weight:800}
+.ds{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}.di{width:40px;height:40px}.di.off{opacity:.3}.tt{font-size:1.4rem;font-weight:800;color:#1d4ed8}.jd{font-size:1.15rem;font-weight:800;margin-top:6px}.jd small{font-weight:500;font-size:.8rem;color:var(--sub)}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>サイコロの確率計算</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">サイコロを何個かふったとき、合計がどれくらい出やすいかをグラフにします。「2d6で9以上」のような確率のほか、高い目だけ使うふり方、成功の数、2人の勝ち負けの計算も可能。この画面でサイコロもふれます！</p>
+<p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
+<div class="md n3"><label><input type="radio" name="mode" id="m1" value="1" checked><span>合計の確率</span><small>2d6・3d6+2</small></label><label><input type="radio" name="mode" id="m2" value="2"><span>成功の数</span><small>5以上が何個？</small></label><label><input type="radio" name="mode" id="m3" value="3"><span>勝ち負け</span><small>AとBをくらべる</small></label></div>
+<div class="opts" id="b1">
+  <h3>① ふるサイコロ <button type="button" class="i" data-tip="サイコロの種類と個数を決めます。「式で入れる」にすると、2d6+1d4+3 のように種類をまぜられます。" aria-label="説明">i</button></h3>
+  <div class="md "><label><input type="radio" name="en" id="w1" value="1" checked><span>えらぶ</span></label><label><input type="radio" name="en" id="w2" value="2"><span>式で入れる</span></label></div>
+  <div id="e1">
+    <div class="quick" id="q1"><button type="button" data-v="1,6,0,0">1d6</button><button type="button" data-v="2,6,0,0">2d6</button><button type="button" data-v="3,6,0,0">3d6</button><button type="button" data-v="1,20,0,0">1d20</button><button type="button" data-v="1,100,0,0">1d100</button><button type="button" data-v="2,20,h,1">d20 有利</button><button type="button" data-v="2,20,l,1">d20 不利</button><button type="button" data-v="4,6,h,3">4d6の高い3つ</button></div>
+    <div class="g2" style="margin-top:10px">
+      <div id="d-n"><div class="lbl"><label for="n">サイコロの数</label> <button type="button" class="i" data-tip="いっしょにふるサイコロの個数です。100個まで計算できます。" aria-label="説明">i</button></div><div class="tm"><input id="n" type="number" inputmode="decimal" step="any" placeholder="例: 2"><span>個</span></div></div><div id="d-mm"><div class="lbl"><label for="mm">面の数</label> <button type="button" class="i" data-tip="サイコロの面の数です。ふつうのサイコロは6です。1から面の数まで、どの目も同じ出やすさとして計算します。" aria-label="説明">i</button></div><div class="tm"><input id="mm" type="number" inputmode="decimal" step="any" placeholder="例: 6"><span>面</span></div></div><div id="d-ad"><div class="lbl"><label for="ad">たす数</label> <button type="button" class="i" data-tip="出た目の合計にたす数（補正）です。引くときはマイナスで入れます。なければ空欄のままでかまいません。" aria-label="説明">i</button></div><div class="tm"><input id="ad" type="text" inputmode="text" placeholder="例: 3"></div></div>
+    </div>
+    <div style="margin-top:10px"><div class="lbl">使う目 <button type="button" class="i" data-tip="ふった目のうち、どれをたすかです。D&amp;Dの「有利」は2個ふって高いほう1個、「不利」は低いほう1個を使います。" aria-label="説明">i</button></div><div class="md n3"><label><input type="radio" name="kp" id="k0" value="0" checked><span>全部たす</span></label><label><input type="radio" name="kp" id="kh" value="h"><span>高いほうだけ</span></label><label><input type="radio" name="kp" id="kl" value="l"><span>低いほうだけ</span></label></div></div>
+    <div id="d-kn"><div class="lbl"><label for="kn">使う個数</label> <button type="button" class="i" data-tip="高いほう（低いほう）から何個たすかです。" aria-label="説明">i</button></div><div class="tm"><input id="kn" type="number" inputmode="decimal" step="any" placeholder="例: 1"><span>個</span></div></div>
+  </div>
+  <div id="e2"><div id="d-ex"><div class="lbl"><label for="ex">サイコロの式</label> <button type="button" class="i" data-tip="2d6 は「6面サイコロを2個ふってたす」という意味です。+ と - でつなげます。4d6kh3 は「4個ふって高いほう3個」、2d20kl1 は「2個ふって低いほう1個」です。" aria-label="説明">i</button></div><div class="tm"><input id="ex" type="text" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="例: 2d6+1d4+3"></div></div></div>
+</div>
+<div class="opts" id="b1b">
+  <h3>② 知りたい目 <button type="button" class="i" data-tip="目標の数を入れると、その確率が出ます。グラフの棒を押しても入ります。" aria-label="説明">i</button></h3>
+  <div class="md n4"><label><input type="radio" name="cp" id="c1" value="ge" checked><span>以上</span></label><label><input type="radio" name="cp" id="c2" value="le"><span>以下</span></label><label><input type="radio" name="cp" id="c3" value="eq"><span>ちょうど</span></label><label><input type="radio" name="cp" id="c4" value="in"><span>〜から〜</span></label></div>
+  <div class="g2"><div id="d-t"><div class="lbl"><label for="t">目標の数</label> <button type="button" class="i" data-tip="サイコロの合計（たす数もふくむ）が、いくつになればよいかです。" aria-label="説明">i</button></div><div class="tm"><input id="t" type="text" inputmode="text" placeholder="例: 9"></div></div><div id="d-t2"><div class="lbl"><label for="t2">ここまで</label> <button type="button" class="i" data-tip="「〜から〜」の終わりの数です。この数もふくみます。" aria-label="説明">i</button></div><div class="tm"><input id="t2" type="text" inputmode="text" placeholder="例: 12"></div></div><div id="d-rp"><div class="lbl"><label for="rp">挑戦する回数</label> <button type="button" class="i" data-tip="同じふり方を何回かするときの回数です。「1回でも成功する確率」が出ます。1回だけなら空欄のままでかまいません。" aria-label="説明">i</button></div><div class="tm"><input id="rp" type="number" inputmode="decimal" step="any" placeholder="例: 3"><span>回</span></div></div></div>
+</div>
+<div class="opts" id="b2">
+  <h3>① ふるサイコロ <button type="button" class="i" data-tip="たくさんのサイコロをふって、「5以上が出たら成功」のように成功の数をかぞえるゲームで使います。" aria-label="説明">i</button></h3>
+  <div class="g2"><div id="d-pn"><div class="lbl"><label for="pn">サイコロの数</label> <button type="button" class="i" data-tip="いっしょにふるサイコロの個数です。" aria-label="説明">i</button></div><div class="tm"><input id="pn" type="number" inputmode="decimal" step="any" placeholder="例: 5"><span>個</span></div></div><div id="d-pm"><div class="lbl"><label for="pm">面の数</label> <button type="button" class="i" data-tip="サイコロの面の数です。ふつうのサイコロは6です。" aria-label="説明">i</button></div><div class="tm"><input id="pm" type="number" inputmode="decimal" step="any" placeholder="例: 6"><span>面</span></div></div><div id="d-ph"><div class="lbl"><label for="ph">成功になる目</label> <button type="button" class="i" data-tip="1個のサイコロで、いくつが出れば成功かです。" aria-label="説明">i</button></div><div class="tm"><input id="ph" type="number" inputmode="decimal" step="any" placeholder="例: 5"></div></div><div id="d-pk"><div class="lbl"><label for="pk">ほしい成功の数</label> <button type="button" class="i" data-tip="成功が何個以上ほしいかです。" aria-label="説明">i</button></div><div class="tm"><input id="pk" type="number" inputmode="decimal" step="any" placeholder="例: 2"><span>個以上</span></div></div></div>
+  <div class="md "><label><input type="radio" name="pd" id="p1" value="ge" checked><span>その目以上が成功</span></label><label><input type="radio" name="pd" id="p2" value="le"><span>その目以下が成功</span></label></div>
+</div>
+<div class="opts" id="b3">
+  <h3>① くらべるサイコロ <button type="button" class="i" data-tip="AとBがそれぞれの式でサイコロをふって、合計の大きいほうが勝ちとします。" aria-label="説明">i</button></h3>
+  <div id="d-xa"><div class="lbl"><label for="xa">Aの式</label> <button type="button" class="i" data-tip="2d6+1 のように入れます。4d6kh3 は「4個ふって高いほう3個」です。" aria-label="説明">i</button></div><div class="tm"><input id="xa" type="text" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="例: 2d6+1"></div></div><div id="d-xb"><div class="lbl"><label for="xb">Bの式</label> <button type="button" class="i" data-tip="Aと同じ書き方です。サイコロをふらないなら、7 のように数だけでもかまいません。" aria-label="説明">i</button></div><div class="tm"><input id="xb" type="text" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="例: 1d12"></div></div>
+</div>
+<div class="res" id="res" aria-live="polite"></div>
+<div class="opts" id="rb">
+  <h3>ふってみる <button type="button" class="i" data-tip="いま入れてあるサイコロを、この画面でふります。どの目も同じ確率で出る乱数を使っています。" aria-label="説明">i</button></h3>
+  <button type="button" id="go" class="roll">🎲 ふる</button>
+  <div id="rl" aria-live="polite"></div>
+</div>
+
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>使い方</h2>
+<p>最後の1ターン。9以上を出せば勝ち。テーブルのみんなが、あなたの手の中の2個のサイコロを見つめています。このツールは、そんな場面の「どれくらい出る？」を数字にします。個数と面の数を選んで目標を入れると、確率とグラフが出ます。2d6で9以上なら約28%。およそ4回に1回です。</p>
+<h2>「2d6」の読み方</h2>
+<p><mark class="t">2d6</mark>は「6面サイコロを2個ふって、合計する」という意味の書き方です。dはダイス（dice）の頭文字で、前が個数、後ろが面の数。「2d6+3」なら、合計に3をたします。式で入れるときは「2d6+1d4+3」のように種類をまぜることもできます。</p>
+<h2>個数がふえると、まん中に集まる</h2>
+<p>1個のサイコロは、どの目も同じ確率です。ところが2個の合計は、7がいちばん出やすく、2と12はめったに出ません。7になる組み合わせは6通りあるのに、2は「1と1」の1通りだけだからです。<mark class="k">平均が同じでも、個数が多いほど極端な目は出にくくなります。</mark>たとえば1d12と2d6で「12」が出る確率は、約8.3%と約2.8%。3倍ちがいます。</p>
+<h2>有利・不利と、成功の数</h2>
+<p>20面を2個ふって高いほうを使うのが<mark class="t">有利</mark>、低いほうを使うのが<mark class="t">不利</mark>です。目標が11なら、ふつうは50%、有利で75%、不利では25%になります。「5以上が何個出たか」をかぞえるゲームは、<b>成功の数</b>のタブを使ってください。目標の成功数に届く確率と、平均で何個成功するかがわかります。</p>
+<h2>前の結果は、次の目に影響しない</h2>
+<p>1が3回つづくと「そろそろ6が出そう」と感じますが、サイコロは前の目を覚えていません。次の1回で6が出る確率は、いつでも6分の1です。ただし「3回のうち1回でも出る確率」は、1回だけのときより高くなります。<b>挑戦する回数</b>を入れると、こちらの計算ができます。入力した内容や結果が、この端末の外に送られることはありません。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>ふるサイコロの数と面の数を選びます。</li><li>目標の数を入れると、出る確率とグラフが変わります。</li><li>「🎲 ふる」で、同じサイコロをこの画面でふれます。</li></ol>
+  <div class="tips">💡 グラフの棒を押すと、その数が目標の数に入ります。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+const $=id=>document.getElementById(id),qa=s=>[...document.querySelectorAll(s)];
+const rv=n=>document.querySelector('input[name='+n+']:checked').value;
+const nk=s=>String(s).normalize('NFKC').replace(/[−ー―–]/g,'-').replace(/\s/g,'');
+const has=id=>nk($(id).value)!=='',int=id=>{const v=parseFloat(nk($(id).value));return isFinite(v)?Math.trunc(v):0};
+const f=(x,d=0)=>x.toLocaleString('ja-JP',{maximumFractionDigits:d});
+const tip=(t,x)=>`${t} <button type="button" class="i" data-tip="${x}" aria-label="説明">i</button>`;
+let share='',SETS=[],T=null,CNT=[0,0];
+// ---- 分布: {lo:いちばん小さい合計, c:[通りの数（BigInt）]} ----
+const sum=c=>c.reduce((a,b)=>a+b,0n);
+function dice(n,m){let c=[1n];for(let i=0;i<n;i++){const o=[];let w=0n;for(let j=0;j<c.length+m-1;j++){if(j<c.length)w+=c[j];if(j>=m)w-=c[j-m];o.push(w)}c=o}return{lo:n,c}}
+function comb(n){const C=[[1n]];for(let i=1;i<=n;i++){C[i]=[1n];for(let j=1;j<=i;j++)C[i][j]=C[i-1][j-1]+(C[i-1][j]||0n)}return C}
+function keep(n,m,k,hi){ // n個ふって高い（低い）ほうk個の合計。目を大きい（小さい）順に決めていく
+  const C=comb(n),S=k*m+1;let a=[...Array(n+1)].map(()=>null);a[0]=Array(S).fill(0n);a[0][0]=1n;
+  for(let q=1;q<=m;q++){const v=hi?m+1-q:q,b=a.map(x=>x&&x.slice());
+    for(let r=0;r<n;r++){if(!a[r])continue;for(let c=1;c<=n-r;c++){const add=v*Math.min(c,Math.max(0,k-r)),w=C[n-r][c];b[r+c]=b[r+c]||Array(S).fill(0n);for(let s=0;s+add<S;s++)if(a[r][s])b[r+c][s+add]+=a[r][s]*w}}
+    a=b}
+  return{lo:k,c:a[n].slice(k)}}
+const neg=d=>({lo:-(d.lo+d.c.length-1),c:d.c.slice().reverse()});
+function conv(a,b){if(a.c.length<b.c.length)[a,b]=[b,a];const c=Array(a.c.length+b.c.length-1).fill(0n);b.c.forEach((y,j)=>{if(y)a.c.forEach((x,i)=>{c[i+j]+=x*y})});return{lo:a.lo+b.lo,c}}
+// ---- 式 → 部品 [{s:±1,n,m,k,h}] と たす数 ----
+function parse(t){
+  t=nk(t).toLowerCase().replace(/d%/g,'d100').replace(/[＋]/g,'+');if(!t)return null;
+  const re=/([+-]?)(?:(\d*)d(\d+)(?:k(h|l)?(\d+))?|(\d+))/y,P=[];let add=0,i=0;
+  while(i<t.length){re.lastIndex=i;const m=re.exec(t);if(!m||(i&&!m[1]))return{e:'読めないところがあります。2d6+3 や 4d6kh3 のような形で入れてください。'};
+    const s=m[1]==='-'?-1:1;if(m[6])add+=s*+m[6];else P.push({s,n:m[2]===''?1:+m[2],m:+m[3],k:m[5]?+m[5]:0,h:m[4]!=='l'});i=re.lastIndex}
+  return chk({P,add})}
+function chk(x){let n=0,w=0;
+  for(const p of x.P){if(!p.n||!p.m)return{e:'サイコロの数と面の数は、1以上にしてください。'};if(p.k>=p.n)p.k=0;n+=p.n;w+=(p.k||p.n)*p.m;if(p.k&&p.n*p.n*p.k*p.m*p.m>8e6)return{e:'「高いほうだけ」で計算するには大きすぎます。個数か面の数をへらしてください。'}}
+  if(n>100||w>3000)return{e:'大きすぎて計算できません。サイコロは全部で100個まで、合計の最大は3000までにしてください。'};
+  if(Math.abs(x.add)>1e6)return{e:'たす数が大きすぎます。'};return x}
+const str=x=>(x.P.map((p,i)=>(p.s<0?'−':i?'+':'')+p.n+'d'+p.m+(p.k?(p.h?'の高い':'の低い')+'ほう'+p.k+'個':'')).join('')||'')+(x.add||!x.P.length?(x.add<0?'−':x.P.length?'+':'')+Math.abs(x.add):'');
+function dist(x){let d={lo:x.add,c:[1n]};x.P.forEach(p=>{let q=p.k?keep(p.n,p.m,p.k,p.h):dice(p.n,p.m);d=conv(d,p.s<0?neg(q):q)});return d}
+// ---- 表示 ----
+const R=(c,t)=>Number(c)/Number(t);
+function pct(p){if(p<=0)return'0%';if(p>=1)return'100%';const x=p*100;if(x>99.99)return'99.99%以上';if(x<.01)return x<1e-7?'ほぼ0%':'約'+Number(x.toPrecision(2)).toFixed(10).replace(/0+$/,'')+'%';return'約'+f(x,x<1?2:1)+'%'}
+const pc=(c,t)=>c===0n?'0%':c===t?'100%':((s=>R(c,t)*100%1<1e-12&&t<10n**9n?s.replace('約',''):s)(pct(R(c,t))));
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const frac=(c,t)=>{if(t>=10n**9n||!c||c===t)return'';const g=gcd(c,t);return`${f(Number(t))}通りのうち ${f(Number(c))}通り`+(g>1n?`（${c/g}/${t/g}）`:'')};
+const once=p=>p>0&&p<.6?`およそ ${p<1e-9?'10億回以上':f(1/p,1/p<10?1:0)+'回'}に1回`:'';
+function chart(d,hit,nm,tap){
+  const n=d.c.length,W=340,H=150,L=4,w=(W-8)/n,mx=d.c.reduce((a,b)=>a>b?a:b),st=[1,2,5,10,20,50,100,200,500,1000].find(q=>q*w>=(n>999||d.lo>999?34:22))||1000;let s='';
+  const lab=w>=20;
+  d.c.forEach((c,i)=>{const v=d.lo+i,h=R(c,mx)*H,on=hit&&hit(v);s+=`<rect x="${(L+i*w+(w>4?1:0)).toFixed(2)}" y="${(H+16-h).toFixed(2)}" width="${Math.max(.6,w-(w>4?2:0)).toFixed(2)}" height="${h.toFixed(2)}" rx="${w>8?2:0}" fill="${!hit?'#60a5fa':on?'#2563eb':'#cbd5e1'}"/>`;
+    if(lab)s+=`<text x="${(L+i*w+w/2).toFixed(1)}" y="${(H+12-h).toFixed(1)}" font-size="9" text-anchor="middle" fill="#475569">${f(R(c,d.t)*100,R(c,d.t)<.0995?1:0)}</text>`;
+    if((v%st+st)%st===0||n<4)s+=`<text x="${Math.min(L+i*w+w/2,338-String(v).length*3.2).toFixed(1)}" y="${H+30}" font-size="11" text-anchor="middle" fill="#334155">${v}</text>`;
+    if(tap)s+=`<rect data-v="${v}" x="${(L+i*w).toFixed(2)}" y="0" width="${w.toFixed(2)}" height="${H+34}" fill="transparent"/>`});
+  return`<svg id="ch" viewBox="0 0 ${W} ${H+34}" role="img" aria-label="${nm}ごとの出やすさのグラフ">${s}<path d="M4 ${H+16}h332" stroke="#94a3b8"/></svg>`}
+function table(d,nm){const U=[],n=d.c.length;let le=0n;d.c.forEach((c,i)=>{const ge=d.t-le;le+=c;U.push([d.lo+i,c,ge,le])});
+  const V=n>150?U.filter(r=>R(r[1],d.t)>=.0005):U;
+  return`<details><summary>全部の確率の表</summary>${n>V.length?'<div class="note">0.05%より小さいものは、はぶいています。</div>':''}<div class="tw tall"><table><tr><th>${nm}</th><th>ちょうど</th><th>以上</th><th>以下</th></tr>${V.map(r=>`<tr><td>${r[0]}</td>${[1,2,3].map(k=>`<td>${pc(r[k],d.t).replace('約','')}</td>`).join('')}</tr>`).join('')}</table></div></details>`}
+function stat(d){let m=0;d.c.forEach((c,i)=>m+=(d.lo+i)*R(c,d.t));const mx=d.c.reduce((a,b)=>a>b?a:b),M=d.c.map((c,i)=>c===mx?d.lo+i:null).filter(v=>v!==null);let v=0;d.c.forEach((c,i)=>v+=(d.lo+i-m)**2*R(c,d.t));return{m,M,sd:Math.sqrt(v)}}
+const three=a=>`<div class="kv">${a.map(x=>`<div><span>${x[0]}</span><b>${x[1]}</b></div>`).join('')}</div>`;
+function calc(){
+  const m=rv('mode'),w=rv('en'),cp=rv('cp'),kp=rv('kp');share='';SETS=[];T=null;
+  $('b1').hidden=$('b1b').hidden=m!=='1';$('b2').hidden=m!=='2';$('b3').hidden=m!=='3';$('e1').hidden=w!=='1';$('e2').hidden=w!=='2';$('d-kn').hidden=kp==='0';$('d-t2').hidden=cp!=='in';
+  document.querySelector('label[for=t]').textContent=cp==='in'?'ここから':'目標の数';
+  const put=t=>$('res').innerHTML=t,ask=t=>{put(`<div class="sub" style="margin:0">${t}</div>`);$('rb').hidden=true},bad=t=>{put(`<p class="warn" style="margin:0">${t}</p>`);$('rb').hidden=true};
+  $('rb').hidden=false;
+  if(m==='1')one(put,ask,bad,w,cp,kp);else if(m==='2')pool(put,ask,bad);else duel(put,ask,bad);
+}
+function one(put,ask,bad,w,cp,kp){
+  let x;
+  if(w==='2'){x=parse($('ex').value);if(!x)return ask('式を入れると、ここに確率が出ます。例: 2d6+3')}
+  else{const n=int('n'),mm=int('mm');if(!n||!mm)return ask('サイコロの数と面の数を入れると、ここに確率が出ます。上の「2d6」などのボタンでも入ります。');if(n<0||mm<0)return bad('サイコロの数と面の数は、1以上にしてください。');
+    const k=int('kn');if(kp!=='0'&&k<1)return ask('使う個数を入れてください。いちばん高い（低い）目だけなら 1 です。');if(kp!=='0'&&k>n)return bad(`使う個数は、ふる数（${n}個）までにしてください。`);
+    x=chk({P:[{s:1,n,m:mm,k:kp==='0'?0:k,h:kp==='h'}],add:int('ad')})}
+  if(x.e)return bad(x.e);if(!x.P.length)return ask('2d6 のように、サイコロを1個以上入れてください。');
+  const d=dist(x);d.t=sum(d.c);const hi=d.lo+d.c.length-1,s=stat(d),nm=str(x);SETS=[{x,l:''}];
+  const a=int('t'),b=int('t2'),ok=has('t')&&(cp!=='in'||has('t2')),lo=Math.min(a,b),up=Math.max(a,b),hit=ok?{ge:v=>v>=a,le:v=>v<=a,eq:v=>v===a,in:v=>v>=lo&&v<=up}[cp]:null;let o='';
+  if(hit){T=hit;const c=d.c.reduce((q,y,i)=>hit(d.lo+i)?q+y:q,0n),p=R(c,d.t),tx={ge:`${a}以上`,le:`${a}以下`,eq:`ちょうど${a}`,in:`${lo}〜${up}`}[cp],fr=frac(c,d.t);
+    o=`<div class="lb">${tip(`${nm} で ${tx} が出る確率`,'ありえる目の出方をすべて数えて、そのうち当てはまるものの割合を出しています。')}</div><div class="big">${pc(c,d.t)}</div><div class="sub">${[once(p),fr].filter(Boolean).join('・')||(c?'かならず出ます。':`この組み合わせで出るのは ${d.lo}〜${hi} です。`)}</div>`;share=`🎲 ${nm} で ${tx}: ${pc(c,d.t)}`;
+    const rp=int('rp');if(rp>1&&rp<=1e6){const q=1-(1-p)**rp;o+=`<div class="sub">${f(rp)}回のうち、1回でも出る確率: <b>${pct(q)}</b>${rp<=1000?`<br>${f(rp)}回とも出る確率: <b>${pct(p**rp)}</b>`:''}</div>`;share+=`\n${f(rp)}回のうち1回でも: ${pct(q)}`}
+  }else{o=`<div class="lb">${tip(`${nm} の合計`,'平均は、何度もふったときに落ちつく値です。')}</div><div class="big">${d.lo}〜${hi}</div><div class="sub">②に目標の数を入れるか、下のグラフの棒を押すと、確率が出ます。</div>`;share=`🎲 ${nm}: ${d.lo}〜${hi}、平均 ${f(s.m,2)}`}
+  o+=chart(d,hit,'合計',true)+three([['平均',f(s.m,2)],['出やすい目',s.M.length>3?s.M.length===d.c.length?'どれも同じ':s.M[0]+'〜'+s.M[s.M.length-1]:s.M.join('・')],['ちらばり',`±${f(s.sd,1)}`]])+`<div class="note">ちらばりは標準偏差です。小さいほど、平均の近くにまとまって出ます。</div>`+table(d,'合計');
+  put(o)}
+function pool(put,ask,bad){
+  const n=int('pn'),m=int('pm'),h=int('ph'),k=int('pk'),le=rv('pd')==='le';
+  if(!n||!m||!h)return ask('サイコロの数・面の数・成功になる目を入れると、ここに確率が出ます。');
+  if(n<1||n>100||m<1||m>1000)return bad('サイコロは100個まで、面の数は1000までにしてください。');
+  if(h<1||h>m)return bad(`成功になる目は、1〜${m}で入れてください。`);if(k<0||k>n)return bad(`ほしい成功の数は、${n}個までにしてください。`);
+  const g=BigInt(le?h:m-h+1),b=BigInt(m)-g,C=comb(n)[n],d={lo:0,c:C.map((q,i)=>q*g**BigInt(i)*b**BigInt(n-i))};d.t=sum(d.c);
+  const c=d.c.reduce((q,y,i)=>i>=k?q+y:q,0n),s=stat(d),t1=`${h}${le?'以下':'以上'}`;SETS=[{x:{P:[{s:1,n,m,k:0}],add:0},l:'',pool:v=>le?v<=h:v>=h,k}];
+  put((k?`<div class="lb">${tip(`${n}d${m} で ${t1} が ${k}個以上 出る確率`,'1個ごとの成功の確率をもとに、成功が何個になるかのすべての場合を計算しています。')}</div><div class="big">${pc(c,d.t)}</div><div class="sub">${[once(R(c,d.t)),`1個のサイコロが成功する確率は ${g}/${m}`].filter(Boolean).join('・')}</div>`:`<div class="lb">${tip(`${n}d${m} で ${t1} が出る個数`,'平均で何個くらい成功するかです。')}</div><div class="big">平均 ${f(s.m,2)}個</div><div class="sub">「ほしい成功の数」を入れると、その確率が出ます。</div>`)+chart(d,k?v=>v>=k:null,'成功の数',false)+`<div class="note">横は成功の数です。</div>`+three([['平均',f(s.m,2)+'個'],['1個も成功しない',pc(d.c[0],d.t)],['全部成功',pc(d.c[n],d.t)]])+table(d,'成功の数'));
+  share=`🎲 ${n}d${m}で${t1}が${k?k+'個以上: '+pc(c,d.t):'出る数は平均'+f(s.m,2)+'個'}`}
+function duel(put,ask,bad){
+  const A=parse($('xa').value),B=parse($('xb').value);if(!A||!B)return ask('AとBの式を入れると、どちらがどれくらい勝ちやすいかが出ます。例: Aが 2d6+1、Bが 1d12');
+  if(A.e)return bad('Aの式: '+A.e);if(B.e)return bad('Bの式: '+B.e);if(!A.P.length&&!B.P.length)return ask('どちらかに、2d6 のようなサイコロを入れてください。');
+  const a=dist(A),b=dist(B);a.t=sum(a.c);b.t=sum(b.c);const L=[0n];b.c.forEach((c,i)=>L.push(L[i]+c));let w=0n,e=0n;
+  a.c.forEach((c,i)=>{const j=a.lo+i-b.lo;if(j>=0)w+=c*L[Math.min(j,b.c.length)];if(j>=0&&j<b.c.length)e+=c*b.c[j]});
+  const t=a.t*b.t,l=t-w-e,W=R(w,t),E=R(e,t),X=R(l,t),sa=stat(a).m,sb=stat(b).m;SETS=[{x:A,l:'A'},{x:B,l:'B'}];
+  const bar=(x,v,c,q)=>v?`<rect x="${x*340}" y="0" width="${v*340}" height="34" fill="${c}"/>`+(v>.1?`<text x="${(x+v/2)*340}" y="22" font-size="13" font-weight="700" text-anchor="middle" fill="${q}">${f(v*100,0)}%</text>`:''):'';
+  put(`<div class="lb">${tip('勝ちやすいのは','合計の大きいほうが勝ちとして、すべての出方を数えています。')}</div><div class="big">${w===l?'まったく互角':w>l?'A':'B'}${w===l?'':` <small>（${w>l?str(A):str(B)}）</small>`}</div><svg viewBox="0 0 340 34" role="img" aria-label="Aの勝ち・引き分け・Bの勝ちの割合">${bar(0,W,'#2563eb','#fff')}${bar(W,E,'#e2e8f0','#334155')}${bar(W+E,X,'#f97316','#fff')}</svg>`+three([['<i style="background:#2563eb"></i>Aの勝ち',pc(w,t)],['<i style="background:#cbd5e1"></i>引き分け',pc(e,t)],['<i style="background:#f97316"></i>Bの勝ち',pc(l,t)]])+`<div class="sub">平均は、A（${str(A)}）が ${f(sa,2)}、B（${str(B)}）が ${f(sb,2)}。</div>`+(e&&e!==t?`<div class="sub">引き分けはふり直しなら、Aの勝ちは <b>${pct(R(w,w+l))}</b>、Bの勝ちは <b>${pct(R(l,w+l))}</b>。</div>`:''));
+  share=`🎲 A ${str(A)} vs B ${str(B)}\nAの勝ち ${pc(w,t)}・引き分け ${pc(e,t)}・Bの勝ち ${pc(l,t)}`}
+// ---- ふる ----
+const rnd=m=>{const a=new Uint32Array(1),L=Math.floor(2**32/m)*m;do crypto.getRandomValues(a);while(a[0]>=L);return a[0]%m+1};
+const PIP={1:[4],2:[2,6],3:[2,4,6],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+const face=(v,m,off)=>`<svg class="di${off?' off':''}" viewBox="0 0 40 40" role="img" aria-label="${v}"><rect x="2" y="2" width="36" height="36" rx="8" fill="#fff" stroke="#94a3b8" stroke-width="2"/>${m===6?PIP[v].map(i=>`<circle cx="${10+i%3*10}" cy="${10+(i/3|0)*10}" r="${v===1?5:3.6}" fill="${v===1?'#dc2626':'#1f2937'}"/>`).join(''):`<text x="20" y="${26}" font-size="${v>99?14:18}" font-weight="800" text-anchor="middle" fill="#1f2937">${v}</text>`}</svg>`;
+let key='',hist=[];
+$('go').onclick=()=>{
+  const k=JSON.stringify([rv('mode'),SETS.map(s=>str(s.x)),share]);if(k!==key){key=k;hist=[];CNT=[0,0]}
+  let o='',V=[];SETS.forEach(S=>{let tot=S.x.add,q='',ok=0;
+    S.x.P.forEach(p=>{const r=[...Array(p.n)].map(()=>rnd(p.m)),id=r.map((v,i)=>i).sort((a,b)=>p.h?r[b]-r[a]:r[a]-r[b]).slice(0,p.k||p.n),u=new Set(id);id.forEach(i=>tot+=p.s*r[i]);if(S.pool)ok=r.filter(S.pool).length;if(p.s<0)q+='<b>−</b>';q+=r.map((v,i)=>face(v,p.m,S.pool?!S.pool(v):!u.has(i))).join('')});
+    if(S.x.add&&S.x.P.length)q+=`<b>${S.x.add<0?'−':'+'}${Math.abs(S.x.add)}</b>`;if(!S.x.P.length)tot=S.x.add;V.push(S.pool?ok:tot);
+    o+=`<div class="ds">${S.l?`<b>${S.l}</b>`:''}${q}<span class="tt">${S.pool?`成功 ${ok}個`:`＝ ${tot}`}</span></div>`});
+  let j=null,tx='';if(SETS.length>1){tx=V[0]===V[1]?'引き分け':V[0]>V[1]?'Aの勝ち！':'Bの勝ち！'}else if(SETS[0].pool){if(SETS[0].k)j=V[0]>=SETS[0].k}else if(T)j=T(V[0]);
+  if(j!==null){CNT[0]++;if(j)CNT[1]++;tx=(j?'⭕ 出た！':'✕ ざんねん')+` <small>（${CNT[0]}回ふって ${CNT[1]}回＝${f(CNT[1]/CNT[0]*100,0)}%）</small>`}
+  hist.unshift(V.join('対'));hist=hist.slice(0,12);
+  $('rl').innerHTML=o+(tx?`<div class="jd">${tx}</div>`:'')+(hist.length>1?`<div class="note">これまで（新しい順）: ${hist.join('、')}</div>`:'')};
+$('q1').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const[n,m,k,c]=b.dataset.v.split(',');$('n').value=n;$('mm').value=m;$({h:'kh',l:'kl'}[k]||'k0').checked=true;$('kn').value=c==='0'?'':c;$('n').dispatchEvent(new Event('input',{bubbles:true}))});
+$('res').addEventListener('click',e=>{const v=e.target.dataset&&e.target.dataset.v;if(v===undefined||!e.target.closest('#ch'))return;if(rv('cp')==='in')$('c3').checked=true;$('t').value=v;$('t').dispatchEvent(new Event('input',{bubbles:true}))});
+const mainEl=document.querySelector('main');['input','change'].forEach(t=>mainEl.addEventListener(t,e=>{if(!e.target.closest('.memo')){const k=JSON.stringify([...qa('main input')].map(x=>x.type==='radio'?x.checked:x.value));if(k!==calc.k){calc.k=k;$('rl').innerHTML='';calc()}}}));
+window.btShare=()=>share;
+calc();window.addEventListener('load',calc);
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
