@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>平方根（ルート）の計算｜√を簡単にする・有理化・大小くらべを途中の式つきで（中3・数Ⅰ） | べんりツール箱</title>
+<meta name="description" content="√72＝6√2 のように√（ルート）を簡単にし、足し算・引き算・かけ算・わり算、かっこの展開、分母の有理化を途中の式つきで計算する無料ツール。大小くらべや、√を小数にする方法もわかります。中学3年・数学Ⅰの宿題の答え合わせに。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lv{display:block;font-size:.82rem;margin:0 0 4px;padding-top:6px}
+.lv b{display:inline-block;background:#dbeafe;color:#1d4ed8;border-radius:6px;padding:1px 8px;margin-right:4px;font-size:.78rem}
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.opts>div{min-width:0}
+.seg2{display:flex;gap:6px;margin:0 0 12px}
+.seg2 label{flex:1;position:relative;display:flex;flex-direction:column;justify-content:center;text-align:center;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 3px;font-size:.88rem;font-weight:700;color:var(--sub);cursor:pointer;line-height:1.4}
+.seg2 small{font-weight:400;font-size:.68rem}
+.seg2 input{position:absolute;left:0;opacity:0;width:1px;height:1px}
+.seg2 label:has(input:checked){background:var(--accent);border-color:var(--accent);color:#fff}
+.seg2 label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts input[type=text]{width:100%;font-size:1.15rem;letter-spacing:.03em}
+.opts select{width:100%}
+.pad{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+.pad button{background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;padding:0;min-height:42px;font-weight:700;font-size:1.05rem}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.read{font-size:.88rem;color:var(--sub);margin:4px 0 0;line-height:2;overflow-x:auto;white-space:nowrap}
+.read:empty{display:none}
+.read b{color:var(--text);font-size:1rem;margin-left:4px}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.85rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.75rem;font-weight:800;color:#1d4ed8;line-height:1.5;overflow-x:auto}
+.res .sub{margin:4px 0 0;font-size:.92rem;line-height:1.7}
+.stats{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+.stat .n{font-size:1.15rem;overflow-wrap:anywhere}
+.stat .n small{display:block;font-size:.8rem;font-weight:600;color:var(--sub)}
+#msg{font-weight:700;line-height:1.6;margin:4px 0 10px;color:#b45309}
+#msg:empty{display:none}
+.f{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.25;margin:0 2px;text-align:center}
+.f>i{font-style:normal;padding:0 4px}.f>i:first-child{border-bottom:1.8px solid currentColor}.f>i:last-child:has(.rt){padding-top:3px}
+.res .big .f{font-size:1.4rem}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;gap:8px}
+.steps li{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;counter-increment:s}
+.steps p{margin:0 0 4px;font-size:.88rem;color:var(--sub);line-height:1.6}
+.steps p::before{content:counter(s);display:inline-block;width:1.6em;height:1.6em;line-height:1.6em;border-radius:50%;background:#dbeafe;color:#1d4ed8;font-weight:800;text-align:center;font-size:.78rem;margin-right:7px}
+.ex{font-size:1.08rem;font-weight:600;line-height:2;overflow-x:auto}
+.warn2{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:10px 14px;margin:12px 0;font-size:.9rem;line-height:1.7}
+.ex .f,.read .f{margin:5px 2px}
+.rt{white-space:nowrap}.rt>i{font-style:normal;border-top:1.6px solid currentColor;padding:0 2px 0 1px}
+.rt.tall{display:inline-flex;align-items:stretch;vertical-align:middle}.rt.tall>b{display:flex;align-items:center;font-weight:inherit;transform:scaleY(1.9);transform-origin:50% 50%;margin-right:-1px}.rt.tall>i{padding-top:2px}.rt.tall .f{margin:2px 1px}
+.wk{font-size:.94rem;line-height:2;overflow-x:auto;color:#475569;padding-left:10px;border-left:3px solid #e2e8f0;margin:2px 0 4px}
+.wk .f{margin:4px 2px}
+.quick button:not(.i){padding:6px 12px;font-size:.85rem;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.fig{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px}
+.fig svg{display:block;width:100%;max-width:380px;margin:0 auto;height:auto}
+.fig text{font-size:11px;fill:#475569;paint-order:stroke;stroke:#fff;stroke-width:3px}
+.fig text.p{font-size:12.5px;font-weight:700;fill:#dc2626}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>平方根（√）の計算</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead"><span class="lv"><b>中3</b><b>数Ⅰ</b>で習います</span>√の式をそのまま入れると、答えと途中の式が出ます。√を簡単にする、四則計算、分母の有理化、大小くらべ、小数のめやすに対応しています。</p>
+
+<div class="seg2" role="radiogroup" aria-label="することを選ぶ"><label><input type="radio" name="mode" id="m1" value="1" checked>計算<small>簡単にする・有理化</small></label><label><input type="radio" name="mode" id="m2" value="2">大小くらべ<small>どれが大きい？</small></label><label><input type="radio" name="mode" id="m3" value="3">小数にする<small>√7＝2.64…</small></label></div>
+<p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
+<div class="opts">
+  <div id="b1"><div class="lbl"><label for="e1">√の式</label> <button type="button" class="i" data-tip="√72 や √12+√27、(√3+1)²、6/√3 のように、そのまま入れてください。√のあとの数字が、√の中になります。√の中が式のときは √(2×3) のようにかっこを付けます。「ルート72」と打っても読みとれます。" aria-label="説明">i</button></div><input type="text" id="e1" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="例: √12+√27"><p class="read" id="v1"></p></div>
+  <div id="b2" hidden><div class="lbl"><label for="e2">くらべる数（「,」で区切る）</label> <button type="button" class="i" data-tip="くらべたい数を「,」で区切って、2〜6個入れてください。例: 3, √10, 2√2。分数やマイナスの数でも大丈夫です。" aria-label="説明">i</button></div><input type="text" id="e2" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="例: 3, √10, 2√2"><p class="read" id="v2"></p></div>
+  <div id="b3" hidden><div class="lbl"><label for="e3">√の中の数</label> <button type="button" class="i" data-tip="√7 を小数にしたいときは 7 と入れます。√は付けても付けなくてもかまいません。9けたまでの、0以上の数を入れてください。" aria-label="説明">i</button></div><input type="text" id="e3" inputmode="decimal" autocomplete="off" placeholder="例: 7"><p class="read" id="v3"></p></div>
+  <div id="pb"><div class="lbl">記号のボタン <button type="button" class="i" data-tip="スマホで出しにくい記号を、カーソルの場所に入れます。分数は「/」を使います（√3分の6 は 6/√3、√5−√2 分の1 は 1/(√5−√2)）。" aria-label="説明">i</button></div><div class="pad" id="pad"><button type="button" data-t="√">√</button><button type="button" data-t="(">(</button><button type="button" data-t=")">)</button><button type="button" data-t="²">²</button><button type="button" data-t="/">/</button><button type="button" data-t="" aria-label="1文字消す">⌫</button><button type="button" data-t="+">＋</button><button type="button" data-t="−">−</button><button type="button" data-t="×">×</button><button type="button" data-t="÷">÷</button><button type="button" data-t=",">,</button><button type="button" data-t=".">.</button></div></div>
+  <div class="quick" id="exs"></div>
+</div>
+<p id="msg" aria-live="polite"></p>
+<div class="res"><div class="lb"><span id="rl">答え</span> <button type="button" class="i" data-tip="いちばん簡単な形にした答えです。√の中はできるだけ小さい整数にして、分母には√を残しません。" aria-label="説明">i</button></div><div class="big" id="r">—</div><div class="sub" id="rs"></div></div>
+<div class="stats" id="ot"></div>
+<div id="gb" hidden><h2 class="sub">数直線で見ると <button type="button" class="i" data-tip="それぞれの数が、だいたいどこにあるかを表した図です。右にあるほど大きい数です。" aria-label="説明">i</button></h2><div class="fig" id="fig"></div></div>
+<h2 class="sub">途中の式 <button type="button" class="i" data-tip="答えが出るまでの順番です。自分のノートとくらべて、ちがう所をさがしてください。" aria-label="説明">i</button></h2>
+<ol class="steps" id="st"></ol>
+
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>使い方</h2>
+<p>教科書やノートの式を、そのまま入れてください。<b>√72</b>だけなら簡単な形に直し、<b>√12+√27</b>のような式なら計算します。分数は「/」で、<b>6/√3</b>のように入れます。入力欄の下に「読みとった式」が出るので、思ったとおりの形かをたしかめられます。<b>1/2√3</b>は「2√3分の1」と読みます。「2分の1 × √3」のときは <b>1/2×√3</b> と入れてください。</p>
+<h2>√の中を簡単にする</h2>
+<p>2乗してaになる数を、aの<mark class="t">平方根</mark>といいます。√の中に「2乗の形の数」がかけ算でふくまれていたら、2乗を外して√の外に出せます。たとえば72＝6²×2なので、√72＝6√2です。<mark class="k">√の中に4・9・16・25などでわれる数が残っていないか</mark>を、さいごにたしかめましょう。</p>
+<h2>たし算・ひき算と、かけ算・わり算のちがい</h2>
+<p>かけ算とわり算は、√の中どうしを計算できます（√2×√3＝√6）。<mark class="k">たし算とひき算は、√の中どうしをたせません</mark>。√2＋√3は√5ではなく、このままが答えです。まとめられるのは、2√3＋3√3＝5√3のように、√の中が同じものだけです。</p>
+<h2>分母の有理化</h2>
+<p>分母に√があるとき、√のない形に直すことを<mark class="t">有理化</mark>といいます。分母が√3なら、分母と分子の両方に√3をかけます。分母が√5−√2のように2つの項なら、真ん中の符号を変えた√5＋√2をかけます。<mark class="t">乗法公式</mark>の (a＋b)(a−b)＝a²−b² で√が消えるからです。2つの項の有理化は数Ⅰの内容です。</p>
+<h2>大小くらべと、小数のめやす</h2>
+<p>正の数は、2乗して大きいほうが、もとの数も大きくなります。3と√10なら、9と10をくらべて√10のほうが大きいとわかります。<mark class="k">マイナスの数どうしは、大小が逆になる</mark>ので気をつけてください。「小数にする」では、どの整数の間にあるかを調べてから、小数点より下を1けたずつ決めていきます。<mark class="t">整数部分</mark>と<mark class="t">小数部分</mark>もわかります。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>「計算」「大小くらべ」「小数にする」から選びます。</li><li>式や数を入れます（例: √12+√27）。</li><li>答えと途中の式が出ます。</li></ol>
+  <div class="tips">💡 √は下のボタンで入れられます。「ルート」と打っても大丈夫です。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+const $=id=>document.getElementById(id);
+// ---- 分数（BigInt）
+const ab=x=>x<0n?-x:x,gcd=(a,b)=>{a=ab(a);b=ab(b);while(b)[a,b]=[b,a%b];return a},lcm=(a,b)=>a/gcd(a,b)*b;
+const Q=(n,d=1n)=>{n=BigInt(n);d=BigInt(d);if(d<0n){n=-n;d=-d}const g=gcd(n,d)||1n;return{n:n/g,d:d/g}};
+const add=(a,b)=>Q(a.n*b.d+b.n*a.d,a.d*b.d),mul=(a,b)=>Q(a.n*b.n,a.d*b.d),div=(a,b)=>Q(a.n*b.d,a.d*b.n),neg=a=>Q(-a.n,a.d),ONE=Q(1);
+const isq=n=>{if(n<2n)return n;let x=1n<<BigInt(Math.ceil(n.toString(2).length/2));for(;;){const y=(x+n/x)/2n;if(y>=x)return x;x=y}};
+const bad=m=>{throw{m}};
+// √n ＝ m√k（kは2乗の数でわれない）
+const surd=n=>{const s=isq(n);if(s*s===n)return[s||1n,s?1n:0n];if(n>10000000000n)bad('√の中の数が大きすぎて、計算できません。もう少し小さい数で試してください。');let m=1n,k=n;for(let p=2n;p*p<=k;p++)while(k%(p*p)===0n){k/=p*p;m*=p}return[m,k]};
+// ---- 値: [[√の中, 係数], …]（√の中が1ならふつうの数。並び順は式のとおり）
+const val=l=>{const r=[];for(const[k,c]of l){const x=r.find(y=>y[0]===k);if(x)x[1]=add(x[1],c);else r.push([k,c])}return r.filter(x=>x[1].n)};
+const sorted=v=>[...v].sort((a,b)=>(a[1].n<0n)-(b[1].n<0n)||(a[0]<b[0]?-1:1));
+const rat=v=>!v.length||v.length===1&&v[0][0]===1n,rq=v=>v.length?v[0][1]:Q(0),num=q=>val([[1n,q]]);
+const m1=([k,c],[l,d])=>{const g=gcd(k,l);return[k*l/(g*g),mul(mul(c,d),Q(g))]},vm=(a,b)=>val(a.flatMap(x=>b.map(y=>m1(x,y)))),vneg=a=>a.map(([k,c])=>[k,neg(c)]);
+const same=(a,b)=>!val([...a,...vneg(b)]).length;
+const E50=10n**50n,big=v=>v.reduce((s,[k,c])=>s+c.n*isq(k*E50*E50)/c.d,0n),flo=v=>{const b=big(v),s=ab(b).toString().padStart(51,'0');return(b<0n?-1:1)*Number(s.slice(0,-50)+'.'+s.slice(-50))};
+const near=x=>{if(!x)return'0';const a=Math.abs(x),p=a>=1?3:Math.min(12,3-Math.floor(Math.log10(a)));return(x<0?'−':'')+a.toFixed(p)};
+// ---- 表示（H=true: HTML、false: 文字）
+let H=true;
+const rt=n=>H?/class="f"/.test(n)?`<span class="rt tall"><b>√</b><i>${n}</i></span>`:`<span class="rt">√<i>${n}</i></span>`:/^\d+(\.\d+)?$/.test(n)?`√${n}`:`√(${n})`,fr=(a,b)=>H?`<span class="f"><i>${a}</i><i>${b}</i></span>`:`${/^[\d]+$/.test(a)?a:`(${a})`}/${/^\d+$/.test(b)?b:`(${b})`}`;
+const mono=(c,k)=>k===1n?''+c:(c===1n?'':c)+rt(k);
+const vt=v=>{if(!v.length)return'0';const D=v.reduce((d,x)=>lcm(d,x[1].d),1n);if(v.length===1){const[k,c]=v[0],s=mono(ab(c.n),k);return(c.n<0n?'−':'')+(D===1n?s:fr(s,D))}
+  const s=v.map(([k,c],i)=>{const n=c.n*(D/c.d);return(n<0n?(i?' − ':'−'):i?' ＋ ':'')+mono(ab(n),k)}).join('');return D===1n?s:fr(s,D)};
+const SUP={2:'²',3:'³',4:'⁴',5:'⁵',6:'⁶'};
+const whole=v=>v.every(x=>x[1].d===1n),par=s=>H?`(${s})`:`(${s})`;
+const need=(n,first)=>n.t==='s'||n.t==='v'&&(n.v.length>1&&whole(n.v)||!first&&n.v.length&&n.v[0][1].n<0n&&(n.v.length===1||whole(n.v)));
+const R=n=>{switch(n.t){case'v':return vt(n.v);case'r':return rt(R(n.a));case'f':return fr(R(n.a),R(n.b));case'w':return(n.a.t==='v'&&rat(n.a.v)&&n.a.v.length&&n.a.v[0][1].n>0n&&whole(n.a.v)?R(n.a):par(R(n.a)))+SUP[n.n];
+  case's':return n.a.map((x,i)=>{const s=x.t==='s'||x.t==='v'&&(x.v.length>1&&whole(x.v)&&(n.g[i]<0||n.a.length>1)||(i||n.g[i]<0)&&x.v.length&&x.v[0][1].n<0n&&whole(x.v))?par(R(x)):R(x);return(n.g[i]<0?(i?' − ':'−'):i?' ＋ ':'')+s}).join('');
+  case'p':return n.a.map((x,i)=>{const s=need(x,!i)||x.t==='p'&&/ [×÷] /.test(R(x))?par(R(x)):R(x),pv=i&&n.a[i-1],j=n.j&&i&&(H||!(pv.t==='f'||pv.t==='v'&&!whole(pv.v)))&&(need(x)||x.t==='r'||x.t==='w'&&/^\(/.test(R(x))||x.t==='v'&&x.v.length===1&&x.v[0][0]!==1n&&x.v[0][1].n===1n&&x.v[0][1].d===1n);return(i?n.o&&n.o[i]==='÷'?' ÷ ':j?'':' × ':'')+s}).join('')}};
+// ---- 式を読む
+const norm=s=>s.replace(/²/g,'^2').replace(/³/g,'^3').normalize('NFKC').replace(/ルート|るーと|sqrt|√/gi,'√').replace(/[−–—ー‐]/g,'-').replace(/[×✕✖*・xX]/g,'×').replace(/\s/g,'').replace(/=$/,'').replace(/、/g,',');
+function parse(src){const s=norm(src);let i=0;const V=v=>({t:'v',v}),E=()=>{const a=[],g=[];let sg=1;if(/[+-]/.test(s[i]||''))sg=s[i++]==='-'?-1:1;for(;;){a.push(T());g.push(sg);if(s[i]==='+'||s[i]==='-')sg=s[i++]==='-'?-1:1;else break}return a.length===1&&g[0]>0?a[0]:{t:'s',a,g}};
+  const T=()=>{const a=[J()],o=[''];while(s[i]&&'×÷/'.includes(s[i])){const c=s[i++];const b=J();if(c==='/')a.push({t:'f',a:a.pop(),b});else{a.push(b);o.push(c)}}return a.length===1?a[0]:{t:'p',a,o}};
+  const J=()=>{if(s[i]==='-'){i++;return{t:'s',a:[J()],g:[-1]}}const a=[P()];while(s[i]==='√'||s[i]==='(')a.push(P());if(/\d/.test(s[i]||''))bad('かけ算の「×」が抜けているかもしれません。数字の前に × を入れてください。');return a.length===1?a[0]:{t:'p',a,j:1}};
+  const P=()=>{let x=A();while(s[i]==='^'){i++;const m=s.slice(i).match(/^\d+/);if(!m)bad('「^」のあとに、2 などの数を入れてください。');i+=m[0].length;const n=+m[0];if(n<1||n>6)bad('□乗は、1乗から6乗まで計算できます。');if(n>1)x={t:'w',a:x,n}}return x};
+  const N=()=>{const m=s.slice(i).match(/^(\d+\.?\d*|\.\d+)/);if(!m)return null;if(m[0].replace('.','').length>9)bad('数字は9けたまでにしてください。');i+=m[0].length;const[a,b='']=m[0].split('.');return V(num(Q(BigInt((a||'0')+b),10n**BigInt(b.length))))};
+  const A=()=>{const c=s[i];if(c==='('){i++;const x=E();if(s[i]!==')')bad('「)」が足りないようです。かっこの数をたしかめてください。');i++;return x}
+    if(c==='√'){i++;if(s[i]==='-')bad('√の中がマイナスの数は、数Ⅱで習う「虚数」になるので、ここでは計算できません。');const a=A();return{t:'r',a}}
+    const n=N();if(n)return n;if(c===undefined)bad('式がとちゅうで終わっています。続きを入れてください。');bad(c===')'?'「)」の場所が合っていないようです。':/[a-z]/i.test(c)?'文字の入った式は計算できません。数字と√だけの式を入れてください。':`「${c.replace(/[<&]/g,'')}」の所が読みとれませんでした。`)};
+  const e=E();if(i<s.length)bad(s[i]===')'?'「)」が1つ多いようです。':`「${s[i].replace(/[<&]/g,'')}」の所が読みとれませんでした。`);return e}
+// ---- 1回ぶん計算を進める。N に説明をためる
+let N;const say=(t,w)=>{if(!N.some(x=>x[0]===t&&x[1]===w))N.push([t,w])};
+const V=v=>({t:'v',v}),sg=(s,i)=>s.startsWith('−')?(i?' − ':'−')+s.slice(1):(i?' ＋ ':'')+s,pt=(v,i)=>v.length>1&&whole(v)||i&&v.length&&v[0][1].n<0n?par(vt(v)):vt(v);
+const mapK=(n,f)=>n.t==='v'?n:n.t==='f'?{...n,a:f(n.a),b:f(n.b)}:Array.isArray(n.a)?{...n,a:n.a.map(f)}:{...n,a:f(n.a)};
+const isV=n=>n.t==='v',kids=n=>n.t==='f'?[n.a,n.b]:Array.isArray(n.a)?n.a:[n.a];
+// √のない所・まとめる物のない和は、だまって1つの値にする
+const fold=n=>{n=mapK(n,fold);if(n.t==='r'&&isV(n.a)&&rat(n.a.v)){const q=rq(n.a.v);if(q.n>0n&&q.d===1n){const[m,k]=surd(q.n);if(m===1n&&k!==1n)return V([[k,ONE]])}}
+  if(n.t==='p'&&n.j&&n.a.length===2&&n.a.every(isV)&&rat(n.a[0].v)&&n.a[0].v.length&&n.a[1].v.length===1&&n.a[1].v[0][0]!==1n&&n.a[1].v[0][1].n===1n&&n.a[1].v[0][1].d===1n)return V([[n.a[1].v[0][0],n.a[0].v[0][1]]]);
+  if(n.t==='s'&&n.a.every(isV)){const l=n.a.flatMap((x,i)=>n.g[i]<0?vneg(x.v):x.v),v=val(l);if(v.length===l.length&&n.a.every(x=>x.v.length===1)&&(v.length===1||v.every(x=>x[1].d===1n)))return V(v)}
+  if(n.t==='f'&&isV(n.a)&&isV(n.b)&&rat(n.b.v)&&n.b.v.length&&whole(n.a.v)&&whole(n.b.v)){const d=n.b.v[0][1].n;if(d>0n&&n.a.v.length&&n.a.v.reduce((g,x)=>gcd(g,x[1].n),d)===1n)return V(n.a.v.map(([k,c])=>[k,div(c,Q(d))]))}
+  return n};
+const roots=n=>{n=mapK(n,roots);if(n.t!=='r'||!isV(n.a))return n;const v=n.a.v;
+  if(!rat(v)){if(v.length===2&&v.some(x=>x[0]===1n)){const p=v.find(x=>x[0]===1n)[1],[k,c]=v.find(x=>x[0]!==1n),D=add(mul(p,p),neg(mul(mul(c,c),Q(k)))),a=D.n>=0n&&isq(D.n),b=isq(D.d);if(p.n>0n&&D.n>0n&&a*a===D.n&&b*b===D.d){const r=Q(a,b),x=mul(add(p,r),Q(1,2)),y=mul(add(p,neg(r)),Q(1,2)),s=q=>{const[m,z]=surd(q.n*q.d);return[z,Q(m,q.d)]},X=s(x),Y=s(y);say(`<mark class="t">二重根号</mark>を外します。たして ${vt(num(p))}、かけて ${vt(num(mul(x,y)))} になる2つの数は ${vt(num(x))} と ${vt(num(y))} です（√の中を「○${c.n<0n?'−':'＋'}2√△」の形にして考えます）。`,`${rt(vt(v))}＝${rt(vt(num(x)))}${c.n<0n?' − ':' ＋ '}${rt(vt(num(y)))}`);return V(val([X,c.n<0n?[Y[0],neg(Y[1])]:Y]))}}
+    if(big(v)<0n)bad('√の中がマイナスになるので、ここでは計算できません（数Ⅱで習う「虚数」になります）。');bad(`√の中に√が残る形（${(H=false,rt(vt(v)))}）は、これ以上簡単にできません。`)}
+  const q=rq(v);if(q.n<0n)bad('√の中がマイナスになるので、ここでは計算できません（数Ⅱで習う「虚数」になります）。');if(!q.n){say('√0 は 0 です。','');return V([])}
+  if(q.d===1n){const[m,k]=surd(q.n);if(k===1n)say('2乗の形になっている数は、√が外れます。',`${rt(q.n)}＝${rt(m+'²')}＝${m}`);else if(m>1n)say('√の中から、2乗の形の数を外に出します。',`${rt(q.n)}＝${rt(m+'²×'+k)}＝${mono(m,k)}`);return V([[k,Q(m)]])}
+  say('分数の√は、分母と分子に分けます。',`${rt(vt(v))}＝${fr(rt(q.n),rt(q.d))}`);return{t:'f',a:{t:'r',a:V(num(Q(q.n)))},b:{t:'r',a:V(num(Q(q.d)))}}};
+const pair=(a,b)=>{// 2つの式をかける
+  if(a.length===2&&b.length===2){if(same(a,b))return square(a);const z=[[a,b],[a,[b[1],b[0]]],[[a[1],a[0]],b]];for(const[p,q]of z)if(same([p[0]],[q[0]])&&same([p[1]],vneg([q[1]]))){const x=[p[0]],y=[p[1]];say('乗法公式 (a＋b)(a−b)＝a²−b² を使います。',`${pt(a)}${pt(b,1)}＝${sq(x)} − ${sq(y)}＝${vt(vm(x,x))} − ${vt(vm(y,y))}`);return vm(a,b)}}
+  const ts=a.flatMap(x=>b.map(y=>[x,y]));say(a.length===1||b.length===1?'かっこの中の全部の項に、かけます（分配法則）。':'かっこを外します。前の項と後ろの項を、1つずつ全部かけます。',ts.map(([x,y],i)=>sg(vt([m1(x,y)]),i)).join(''));return vm(a,b)};
+const sq=x=>{const y=x[0][1].n<0n?vneg(x):x,s=vt(y);return rat(y)&&whole(y)?s+'²':par(s)+'²'};
+const square=v=>{if(v.length===2){const a=[v[0]],m=v[1][1].n<0n,b=[m?[v[1][0],neg(v[1][1])]:v[1]];const c=vm(vm(a,b),num(Q(m?-2:2)));say(`乗法公式 (a${m?'−':'＋'}b)²＝a²${m?'−':'＋'}2ab＋b² を使います。`,`${sg(vt(vm(a,a)),0)}${sg(vt(c),1)} ＋ ${vt(vm(b,b))}`)}else if(v.length===1){const[k,c]=v[0];if(k!==1n)say('√を2乗すると、√が外れます。',`${par(vt(v))}²＝${c.n*c.n===1n&&c.d===1n?'':sq(num(c))+' × '}${k}＝${vt(vm(v,v))}`);else say('2乗を計算します。',`${sq(v)}＝${vt(vm(v,v))}`)}else say('かっこを外します。前の項と後ろの項を、1つずつ全部かけます。','');return vm(v,v)};
+const red=n=>{if(n.t==='v')return n;if(!kids(n).every(isV))return mapK(n,red);
+  if(n.t==='s'){const l=n.a.flatMap((x,i)=>n.g[i]<0?vneg(x.v):x.v),v=val(l),ks=[...new Set(l.map(x=>x[0]))];
+    if(n.a.length===1){return V(v)}if(l.some(x=>x[1].d!==1n)&&!ks.some(k=>k!==1n&&l.filter(x=>x[0]===k).length>1))say('通分して、1つの分数にまとめます。','');else if(v.length<l.length)say(ks.some(k=>k!==1n&&l.filter(x=>x[0]===k).length>1)?'√の中が同じ数どうしを、まとめます。':'√のない数どうしを、まとめます。',ks.filter(k=>k!==1n&&l.filter(x=>x[0]===k).length>1).map(k=>{const c=l.filter(x=>x[0]===k).map(x=>x[1]);return`${par(c.map((q,i)=>sg(vt(num(q)),i)).join(''))}${rt(k)}＝${vt(val(c.map(q=>[k,q])))}`}).join('、'));else say('かっこを外します。','');return V(sorted(v))}
+  if(n.t==='w'){if(n.n===2)return V(square(n.a.v));say(`${n.n}乗は、2乗に分けて計算します。`,'');const a=Array.from({length:n.n>>1},()=>({t:'w',a:n.a,n:2}));if(n.n%2)a.push(n.a);return{t:'p',a}}
+  if(n.t==='p'){if(n.o&&n.o.includes('÷')){say('わり算は、分数の形に直します。','');const u=[],d=[];n.a.forEach((x,i)=>(n.o[i]==='÷'?d:u).push(x));const P=a=>a.length===1?a[0]:{t:'p',a};return{t:'f',a:P(u),b:P(d)}}
+    const mo=n.a.map(x=>x.v);if(mo.some(v=>!v.length)){say('0をかけると0になります。','');return V([])}
+    if(mo.every(v=>v.length===1)){const l=mo.map(v=>v[0]),c=l.reduce((q,x)=>mul(q,x[1]),ONE),ks=l.map(x=>x[0]).filter(k=>k!==1n),r=l.reduce((a,b)=>m1(a,b)),K=ks.reduce((a,b)=>a*b,1n);
+      if(ks.length>1){const cs=q=>q.n===1n&&q.d===1n?'':q.n===-1n&&q.d===1n?'−':vt(num(q));say('√の外どうし、√の中どうしをかけます。',`${cs(c)}${rt(ks.join('×'))}${K<1000000n&&(r[0]!==K)?`＝${cs(c)}${rt(K)}`:''}${`＝${vt([r])}`}`)}else say(ks.length?'√の外の数どうしをかけます。':'かけ算をします。','');return V([r])}
+    const x=pair(mo[0],mo[1]);return n.a.length===2?V(x):{t:'p',a:[V(x),...n.a.slice(2)]}}
+  if(n.t==='f'){let a=n.a.v,b=n.b.v;if(!b.length)bad('分母（わる数）が0になるので、計算できません。0でわることはできません。');if(!a.length){say('0を、0でない数でわると0です。','');return V([])}
+    if(rat(b)){const q=b[0][1];say(whole(a)&&whole(b)?(vt(a.map(([k,c])=>[k,div(c,q)])).includes('/')||a.some(([k,c])=>div(c,q).d!==1n)?'約分します。':'わり算をします。'):'わり算をします（分数でわるときは、ひっくり返してかけます）。','');return V(a.map(([k,c])=>[k,div(c,q)]))}
+    const D=[...a,...b].reduce((d,x)=>lcm(d,x[1].d),1n);if(D>1n){say(`分母と分子に ${D} をかけて、中の分数をなくします。`,'');const f=v=>V(v.map(([k,c])=>[k,mul(c,Q(D))]));return{t:'f',a:f(a),b:f(b)}}
+    if(b.length===1){const[k,c]=b[0];if(a.length===1&&a[0][0]%k===0n){const z=a[0][0]/k;say(z===1n?'分母と分子の、同じ√を約分します。':'わり算も、√の中どうしを計算できます。',z===1n?'':`${fr(rt(a[0][0]),rt(k))}＝${rt(fr(a[0][0],k))}＝${rt(z)}`);return V([[z,div(a[0][1],c)]])}
+      say(`<mark class="t">分母の有理化</mark>をします。分母の√をなくすために、分母と分子の両方に ${rt(k)} をかけます。`,'');const m=V([[k,ONE]]);return{t:'f',a:{t:'p',a:[n.a,m]},b:{t:'p',a:[n.b,m]}}}
+    const g=b.reduce((g,x)=>gcd(g,x[1].n),0n),h=a.reduce((g,x)=>gcd(g,x[1].n),g);if(h>1n){say(`先に、分母と分子を ${h} で約分します。`,'');const f=v=>V(v.map(([k,c])=>[k,div(c,Q(h))]));return{t:'f',a:f(a),b:f(b)}}
+    let m;if(b.length<4){m=[...b.slice(0,-1),[b[b.length-1][0],neg(b[b.length-1][1])]];say(b.length===2?`<mark class="t">分母の有理化</mark>をします。分母と分子の両方に、分母の真ん中の符号を変えた ${vt(m)} をかけます。`:`<mark class="t">分母の有理化</mark>をします。分母のさいごの項だけ符号を変えた ${vt(m)} を、分母と分子にかけて、√を1つずつへらします。`,'')}
+    else{const k=b.find(x=>x[0]!==1n)[0];let p=2n;while(k%p)p++;m=b.map(([k,c])=>[k,k%p?c:neg(c)]);say(`<mark class="t">分母の有理化</mark>をします。√をへらすために ${vt(m)} を、分母と分子にかけます。`,'')}
+    return{t:'f',a:a.length===1&&a[0][0]===1n&&a[0][1].n===1n?V(m):{t:'p',a:[n.a,V(m)]},b:{t:'p',a:[n.b,V(m)]}}}
+  return n};
+// 式を最後まで計算。L=[説明の列, 式]
+function solve(e){const L=[[[],R(e),e]];let n=fold(e),k=0;const push=()=>{const s=R(n);if(s!==L[L.length-1][1])L.push([N,s,n]);else if(N.length&&L.length>1)L[L.length-1][0].push(...N)};
+  while(!isV(n)){if(k++>60||R(n).length>20000)bad('式が長すぎて、計算しきれませんでした。短く分けて入れてください。');N=[];const m=roots(n);n=fold(N.length?m:red(n));push()}
+  const v=sorted(n.v);N=[];n=V(v);if(R(n)!==L[L.length-1][1])L.push([[['順番をととのえます。','']],R(n),n]);return{v,L}}
+// ---- 画面
+let share='',mode='1';
+const EX={1:['√72','√12+√27','2√3×√6','(√5+√2)(√5−√2)','(√3+1)²','6/√3','1/(√5−√2)'],2:['3, √10, 2√2','−3, −√8','√(1/2), 2/3, √3/2'],3:['2','3','7','50']};
+const esc=s=>s.replace(/[&<>]/g,''),st=(t,w,e)=>`<li><p>${t}</p>${w?`<div class="wk">${w}</div>`:''}${e?`<div class="ex">${e}</div>`:''}</li>`,box=(t,tip,v)=>`<div class="stat"><div class="l"><span>${t}</span> <button type="button" class="i" data-tip="${tip}" aria-label="説明">i</button></div><div class="n">${v}</div></div>`;
+const plain=f=>{H=false;const s=f();H=true;return s};
+function calc(){mode=document.querySelector('input[name=mode]:checked').value;['1','2','3'].forEach(k=>$('b'+k).hidden=k!==mode);$('pb').hidden=mode==='3';if($('exs').dataset.k!==mode){$('exs').dataset.k=mode;$('exs').innerHTML='<span class="lbl" style="margin:0">例 <button type="button" class="i" data-tip="押すと、見本の式が入ります。" aria-label="説明">i</button></span>'+EX[mode].map((e,i)=>`<button type="button" data-e="${i}">${e}</button>`).join('')}
+  H=true;share='';$('msg').textContent='';$('r').innerHTML='—';$('rs').innerHTML='';$('ot').innerHTML='';$('st').innerHTML='<li><p>式を入れると、ここに途中の式が出ます。</p></li>';$('gb').hidden=true;$('v'+mode).innerHTML='';$('rl').textContent=mode==='2'?'小さい順':'答え';const t=$('e'+mode).value;if(!t.trim())return;
+  try{mode==='1'?go1(t):mode==='2'?go2(t):go3(t)}catch(e){H=true;if(!e.m)throw e;$('msg').textContent=e.m}}
+function go1(t){const e=parse(t);$('v1').innerHTML='読みとった式<b>'+R(e)+'</b>';const{v,L}=solve(e),irr=!rat(v);$('r').innerHTML=vt(v);
+  const o=[];if(irr||v.length&&v[0][1].d!==1n)o.push(box('小数のめやす','答えを小数で表したときの、だいたいの大きさです。','約'+near(flo(v))));if(v.length===1&&irr&&!(v[0][1].d===1n&&ab(v[0][1].n)===1n)){const q=mul(mul(v[0][1],v[0][1]),Q(v[0][0]));o.push(box('全部を√の中に入れると','√の外の数を2乗して、√の中に入れた形です。大きさをくらべるときに使います。',(v[0][1].n<0n?'−':'')+rt(vt(num(q)))))}$('ot').innerHTML=o.join('');
+  $('st').innerHTML=L.length===1?st(irr?'これ以上、簡単にできません。このままが答えです。':'√のない、ふつうの数です。','',L[0][1]):st('はじめの式です。','',L[0][1])+L.slice(1).map(([n,s])=>st(n.map(x=>x[0]).filter((x,i,a)=>a.indexOf(x)===i).join('<br>')||'計算します。',n.map(x=>x[1]).filter(Boolean).slice(0,6).join('<br>'),'＝ '+s)).join('');
+  share=plain(()=>R(e)+' ＝ '+vt(v))}
+function go2(t){const ps=norm(t).split(/[,<>]+/).filter(Boolean);const es=ps.map(p=>parse(p));$('v2').innerHTML='読みとった数<b>'+es.map(R).join('、 ')+'</b>';if(es.length<2)return void($('msg').textContent='くらべる数を「,」で区切って、2つ以上入れてください。');if(es.length>6)bad('いちどにくらべられるのは、6個までです。');
+  const L=es.map(e=>({e,v:solve(e).v})).map(x=>({...x,b:big(x.v)})),S=[...L].sort((a,b)=>same(a.v,b.v)?0:a.b<b.b?-1:1);const join=f=>S.map((x,i)=>(i?same(S[i-1].v,x.v)?' ＝ ':' ＜ ':'')+f(x)).join('');$('r').innerHTML=join(x=>R(x.e));
+  $('ot').innerHTML=S.map(x=>box(R(x.e),'小数で表したときの、だいたいの大きさです。',(rat(x.v)&&whole(x.v)?'':'約')+near(flo(x.v)))).join('');
+  const simple=L.every(x=>x.v.length<2),neg2=S.filter(x=>x.b<0n).length;let h='';
+  if(simple){const sqv=x=>{const q=x.v.length?mul(mul(x.v[0][1],x.v[0][1]),Q(x.v[0][0])):Q(0);return(x.b<0n?'−':'')+rt(vt(num(q)))};h+=st('全部を「√□」の形にそろえます。√の外の数は、2乗して√の中に入れます。','',L.map(x=>{const a=R(x.e),b=sqv(x);return a===b?a:a+' ＝ '+b}).join('<br>'));
+    const D=L.reduce((d,x)=>x.v.length?lcm(d,mul(mul(x.v[0][1],x.v[0][1]),Q(x.v[0][0])).d):d,1n);if(D>1n)h+=st(`√の中の分数を通分して、分母を ${D} にそろえます。`,'',L.map(x=>{const q=x.v.length?mul(mul(x.v[0][1],x.v[0][1]),Q(x.v[0][0])):Q(0);return sqv(x)+' → '+(x.b<0n?'−':'')+rt(fr(q.n*(D/q.d),D))}).join('<br>'));
+    h+=st('√の中の数が大きいほど、大きい数です。'+(neg2?'マイナスの数は、いつもプラスの数より小さくなります。'+(neg2>1?'マイナスどうしは逆で、√の中が大きいほど小さい数です。':''):''),'',join(sqv))}
+  else h+=st('√のたし算・ひき算がふくまれるので、小数のめやすでくらべます。','',L.map(x=>R(x.e)+' ≒ '+near(flo(x.v))).join('<br>'));
+  $('st').innerHTML=h+st('もとの形で書きます。','',join(x=>R(x.e)));share=plain(()=>join(x=>R(x.e)));
+  // 数直線
+  const f=S.map(x=>flo(x.v)),lo=Math.floor(Math.min(...f)),hi0=Math.ceil(Math.max(...f)),hi=hi0===lo?lo+1:hi0,X=v=>24+(v-lo)/(hi-lo)*312,n=hi-lo,sp=Math.max(1,Math.ceil(n/8));if(hi<1e6&&lo>-1e6){let g='<line x1="10" y1="92" x2="350" y2="92" stroke="#64748b" stroke-width="2"/><path d="M350 92l-7-4v8z" fill="#64748b"/>';for(let k=lo;k<=hi;k+=sp)g+=`<line x1="${X(k)}" y1="87" x2="${X(k)}" y2="97" stroke="#64748b" stroke-width="1.5"/><text x="${X(k)}" y="112" text-anchor="middle">${k<0?'−'+-k:k}</text>`;S.forEach((x,i)=>{const y=[70,46,22][i%3];g+=`<line x1="${X(f[i])}" y1="${y+4}" x2="${X(f[i])}" y2="92" stroke="#fca5a5" stroke-width="1.2"/><circle cx="${X(f[i])}" cy="92" r="4.5" fill="#dc2626"/><text class="p" x="${Math.max(30,Math.min(330,X(f[i])))}" y="${y}" text-anchor="middle">${esc(plain(()=>R(x.e))).slice(0,14)}</text>`});$('fig').innerHTML=`<svg viewBox="0 0 360 120" role="img" aria-label="数直線">${g}</svg>`;$('gb').hidden=false}}
+function go3(t){const s=norm(t).replace(/^√/,'').replace(/^\((.*)\)$/,'$1');if(/^-/.test(s))bad('√の中がマイナスの数は、数Ⅱで習う「虚数」になるので、小数にできません。');if(!/^(\d+\.?\d*|\.\d+)$/.test(s))bad('√の中の数を、数字だけで入れてください（例: 7）。');if(s.replace('.','').length>9)bad('数字は9けたまでにしてください。');
+  const[a,b='']=s.split('.'),q=Q(BigInt((a||'0')+b),10n**BigInt(b.length)),nm=b.replace(/0+$/,'')?`${BigInt(a||'0')}.${b.replace(/0+$/,'')}`:''+BigInt(a||'0'),root=rt(nm);$('v3').innerHTML='読みとった数<b>'+root+'</b>';
+  const D=k=>isq(q.n*10n**BigInt(2*k)/q.d),ds=(n,k)=>{const z=n.toString().padStart(k+1,'0');return k?z.slice(0,-k)+'.'+z.slice(-k):z},I=D(0),ex=[0,1,2,3,4].find(k=>{const x=D(k);return Q(x*x,10n**BigInt(2*k)).n===q.n&&Q(x*x,10n**BigInt(2*k)).d===q.d});let h='';
+  const R3=(D(4)*1n+5n)/10n,ans=ex!==undefined?ds(D(ex),ex):'約'+ds(R3,3);$('r').innerHTML=root+' ＝ '+(ex!==undefined?ans:`${ds(D(6),6)}…`);
+  for(let k=0;k<=(ex===undefined?3:Math.min(ex,3));k++){const x=D(k),y=x+1n,X=ds(x,k),Y=ds(y,k);if(k===ex){h+=st('ちょうど2乗になる数が見つかりました。','',`${X}² ＝ ${nm} なので、${root} ＝ ${X}`);break}h+=st(k?`${['','小数第一位','小数第二位','小数第三位'][k]}を決めます。`:'どの整数の間にあるかを、2乗して調べます。',`${X}² ＝ ${ds(x*x,2*k)}、　${Y}² ＝ ${ds(y*y,2*k)}`,`${X} ＜ ${root} ＜ ${Y}`)}
+  if(ex===undefined)h+=st('同じことをくり返すと、いくらでもくわしくなります。√のままのほうが正確なので、答えは√で書くのがふつうです。','',`${root} ＝ ${ds(D(8),8)}…`);
+  const p=Q(q.n,q.d),f=Q(I),fv=ex===0?'0':`${root} − ${I}`;$('ot').innerHTML=box('小数第三位までのがい数','小数第四位を四捨五入した値です。',ans)+box('整数部分','小数点より左の数です。その数をこえない、いちばん大きい整数です。',''+I)+box('小数部分','もとの数から整数部分をひいた残りです。√を使って正確に書きます（数Ⅰ）。',I===0n&&ex!==0?root:fv);
+  $('st').innerHTML=h;share=plain(()=>rt(nm))+' ＝ '+(ex!==undefined?ans:ds(D(6),6)+'…')}
+const cur=()=>$('e'+mode),fire=()=>cur().dispatchEvent(new Event('input',{bubbles:true}));
+$('pad').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(!b)return;const i=cur(),s=i.selectionStart??i.value.length,f=i.selectionEnd??s,t=b.dataset.t;i.value=t?i.value.slice(0,s)+t+i.value.slice(f):i.value.slice(0,s===f?Math.max(0,s-1):s)+i.value.slice(f);const p=t?s+t.length:s===f?Math.max(0,s-1):s;i.focus();i.setSelectionRange(p,p);fire()});
+$('exs').addEventListener('click',e=>{const b=e.target.closest('button[data-e]');if(b){cur().value=EX[mode][b.dataset.e];fire()}});
+['input','change'].forEach(t=>document.querySelector('main').addEventListener(t,e=>{if(e.target.closest('.opts,.seg2')&&(t==='input'||e.target.type==='radio'))calc()}));
+window.btShare=()=>share;
+calc();window.addEventListener('load',calc);
+</script>
+<script src="../common.js"></script>
+</body>
+</html>

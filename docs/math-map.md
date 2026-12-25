@@ -43,7 +43,7 @@
 |---|---|---|---|
 | M1 ✅ | 方程式を解く | tools/houteishiki.html | 中1〜3・数Ⅰ |
 | M2 | 式の計算・展開・因数分解 | tools/tenkai.html | 中1〜3・数Ⅰ |
-| M3 | 平方根（√）の計算 | tools/heihoukon.html | 中3・数Ⅰ |
+| M3 ✅ | 平方根（√）の計算 | tools/heihoukon.html | 中3・数Ⅰ |
 | M4 | 一次関数 | tools/ichijikansu.html | 中2 |
 | M5 | 三平方の定理 | tools/sanheihou.html | 中3 |
 | M6 | 二次関数・y=ax² | tools/nijikansu.html | 中3・数Ⅰ |
