@@ -196,10 +196,10 @@ const FULL=g=>g[0]==='小'?`小学${g[1]}年`:g[0]==='中'?`中学${g[1]}年`:`�
 const $=id=>document.getElementById(id),esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 // 「はこひげ」「ＢＡＫＯ」などの表記のちがいをそろえる（全角半角・カタカナ→ひらがな・割り算→わり算など）
 const nm=s=>s.normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96)).replace(/足し算/g,'たし算').replace(/引き算/g,'ひき算').replace(/掛け算/g,'かけ算').replace(/割り算/g,'わり算').replace(/筆算/g,'ひっ算').replace(/時刻/g,'時こく').replace(/棒ぐらふ/g,'ぼうぐらふ').replace(/組合せ/g,'組み合わせ').replace(/2次/g,'二次').replace(/1次/g,'一次').replace(/\s+/g,' ').trim();
-// 分野ごとの一覧。ここにないツールは「そのほか」に自動で入る
-const FIELD=[['数と計算','junjo hissan drill bunsu yakusu gaisu heihoukon yuukou'],['割合・速さ・単位','percent hajiki tanniryo hi tani-henkan jikan-keisan'],['式と方程式','tenkai houteishiki futoushiki'],['図形','menseki tenkaizu kakudo souji enshukaku sanheihou sankakuhi vector'],['関数とグラフ','hirei ichijikansu nijikansu sankakukansu shisuu kansu-graph'],['微分・積分・数列','bibun sekibun suuretsu'],['確率・データ','junretsu kakuritsu toukei heikin graph-sansu']].map(x=>[x[0],x[1].split(' ')]);
+// 分野ごとの一覧は common.js の FIELD
+let FIELD=[];
 let g='',view='f',fl='';
-function field(){const T=window.btTools,has=(t,k)=>(t[3]||'').split(' ').includes(k),all=T.list.filter(t=>has(t,'sansu')||has(t,'math')),L=all.filter(t=>!fl||has(t,fl)),used=new Set(),G=FIELD.map(([n,f])=>[n,f.map(x=>L.find(t=>t[0]===x+'.html')).filter(Boolean)]);G.forEach(x=>x[1].forEach(t=>used.add(t)));G.push(['そのほか',L.filter(t=>!used.has(t))]);const S=G.filter(x=>x[1].length);
+function field(){const T=window.btTools;FIELD=T.field;const has=(t,k)=>(t[3]||'').split(' ').includes(k),all=T.list.filter(t=>has(t,'sansu')||has(t,'math')),L=all.filter(t=>!fl||has(t,fl)),used=new Set(),G=FIELD.map(([n,f])=>[n,f.map(x=>L.find(t=>t[0]===x+'.html')).filter(Boolean)]);G.forEach(x=>x[1].forEach(t=>used.add(t)));G.push(['そのほか',L.filter(t=>!used.has(t))]);const S=G.filter(x=>x[1].length);
   $('out').innerHTML='<div class="fl" role="group" aria-label="しぼりこみ">'+[['','すべて',all.length],['sansu','算数（小）',all.filter(t=>has(t,'sansu')).length],['math','数学（中高）',all.filter(t=>has(t,'math')).length]].map(x=>`<button type="button" data-fl="${x[0]}" class="${fl===x[0]?'on':''}" aria-pressed="${fl===x[0]}">${x[1]} <small>${x[2]}</small></button>`).join('')+'</div><div class="jp">'+S.map((x,i)=>`<button type="button" data-j="${i}">${x[0]}</button>`).join('')+'</div>'+S.map((x,i)=>`<h2 class="sub" id="fd${i}">${x[0]}</h2><div class="ul">${x[1].map(t=>`<a class="un" href="${t[0]}">${T.icon(t[0])}<div><b>${t[1]}</b><span class="one">${esc(t[2])}</span></div></a>`).join('')}</div>`).join('')}
 function draw(){const T=window.btTools,find=f=>T.list.find(t=>t[0]===f+'.html'),q=nm($('q').value),ws=q.split(' ').filter(Boolean);
   // 単元の名前と学年でさがし、見つからないときだけツールの説明の言葉でもさがす
@@ -221,7 +221,7 @@ $('out').addEventListener('click',e=>{const b=e.target.closest('button[data-fl],
 $('byg').addEventListener('click',e=>{const b=e.target.closest('button[data-g]');if(!b)return;g=b.dataset.g;$('q').value='';try{localStorage.setItem(KEY,g)}catch(e){}draw()});
 $('q').addEventListener('input',draw);
 document.addEventListener('DOMContentLoaded',()=>{let s='';try{s=localStorage.getItem(KEY)||''}catch(e){}
-  const h=decodeURIComponent(location.hash.slice(1));g=ALL.includes(h)?h:ALL.includes(s)?s:'';if(ALL.includes(h))view='g';else if(h==='sansu'||h==='math')fl=h;draw()});
+  const h=decodeURIComponent(location.hash.slice(1));g=ALL.includes(h)?h:ALL.includes(s)?s:'';if(ALL.includes(h)||h==='gakunen')view='g';else if(h==='sansu'||h==='math')fl=h;draw()});
 </script>
 <script src="../common.js"></script>
 </body>

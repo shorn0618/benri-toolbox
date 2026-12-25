@@ -308,11 +308,14 @@
   // 算数・数学を学年と単元から探すページ（tools/sansu-sugaku.html）で使う
   window.btTools={list:TOOLS,icon:f=>icon(f)};
   const icon=f=>{const d=ICONS[f];return d?`<svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="${d[0]}"/>${d[1]}</svg>`:''};
-  // 算数・数学のツールは数が多いので、トップと「ほかの便利ツール」では1枚の入口カードにまとめる（オーナーの希望 2026-12-25）。
-  // ふだんの生活でも使うもの（KEEP）は、一覧にも残す。検索では全部のツールが今までどおり出る
+  // 算数・数学のツールは数が多いので、トップでは「ツール箱」とならぶもう1つの枠（index.html#math）に分ける（オーナーの希望 2026-12-25）。
+  // ふだんの生活でも使うもの（KEEP）は、ツール箱の一覧にも残す。ツール箱の検索では全部のツールが出る
   const KEEP=['heikin.html','tani-henkan.html','percent.html','jikan-keisan.html','hajiki.html','hi.html','toukei.html'];
   const isMath=t=>/\b(sansu|math)\b/.test(t[3]||''),folded=t=>isMath(t)&&!KEEP.includes(t[0]),mathN=TOOLS.filter(isMath).length;
-  const HUB='sansu-sugaku.html',hub=pre=>`<a class="card has-ic hub" href="${pre}${HUB}#all"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#3b82f6"/><path d="M24 8v32M8 24h32" stroke="#fff" stroke-opacity=".55" stroke-width="2.4" stroke-linecap="round"/><path d="M12 16h8M16 12v8M29 16h8M12.8 28.8l6.4 6.4M19.2 28.8l-6.4 6.4M29 32h8" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><circle cx="33" cy="27.4" r="2.1" fill="#fde68a"/><circle cx="33" cy="36.6" r="2.1" fill="#fde68a"/></svg><div class="ct"><b>算数・数学 <small>${mathN}ツール</small></b><span>小1〜高校の計算ツールはここから！分野や学年でえらべて、途中の式や図もつきます</span></div></a>`;
+  // 算数・数学の分野。新しいツールはここにも足す（ないものは「そのほか」に自動で入る）
+  const FIELD=[['数と計算','junjo hissan drill bunsu yakusu gaisu heihoukon yuukou'],['割合・速さ・単位','percent hajiki tanniryo hi tani-henkan jikan-keisan'],['式と方程式','tenkai houteishiki futoushiki'],['図形','menseki tenkaizu kakudo souji enshukaku sanheihou sankakuhi vector'],['関数とグラフ','hirei ichijikansu nijikansu sankakukansu shisuu kansu-graph'],['微分・積分・数列','bibun sekibun suuretsu'],['確率・データ','junretsu kakuritsu toukei heikin graph-sansu']].map(x=>[x[0],x[1].split(' ')]);
+  window.btTools.field=FIELD;
+  const hub=()=>`<a class="card has-ic hub" href="../index.html#math"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#3b82f6"/><path d="M24 8v32M8 24h32" stroke="#fff" stroke-opacity=".55" stroke-width="2.4" stroke-linecap="round"/><path d="M12 16h8M16 12v8M29 16h8M12.8 28.8l6.4 6.4M19.2 28.8l-6.4 6.4M29 32h8" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><circle cx="33" cy="27.4" r="2.1" fill="#fde68a"/><circle cx="33" cy="36.6" r="2.1" fill="#fde68a"/></svg><div class="ct"><b>算数・数学 <small>${mathN}ツール</small></b><span>小1〜高校の計算ツールはここから！分野や学年でえらべて、途中の式や図もつきます</span></div></a>`;
   const card=(t,pre)=>`<a class="card has-ic" href="${pre}${t[0]}">${icon(t[0])}<div class="ct"><b>${t[1]}</b><span>${t[2]}</span></div></a>`;
   if(isTool){
     ls.set('bt-recent',[me].concat(ls.get('bt-recent').filter(f=>f!==me)).slice(0,6));
@@ -701,10 +704,10 @@
         '<button type="button" class="i" data-tip="ツールの名前だけでなく「3人で12000円の飲み会」「年末までにあといくら働ける？」のように、やりたいことを文で入れても大丈夫です。合いそうなツールを、合う順に上から並べて、なぜ合うかを1行で出します。文の中の金額や人数などは、そのツールに入れた状態で開きます。入れた文はこの端末の中だけで調べ、どこにも送りません。">i</button></div>'+
         '<input type="search" id="find-q" placeholder="例: 3人で12000円の飲み会" autocomplete="off" enterkeyhint="search">'+
         '<div class="find-ex"><span>例をタップ <button type="button" class="i" data-tip="押すと、その文で探した結果が出ます。使い方の見本です。">i</button></span>'+EX.map(e=>`<button type="button" class="ex">${e}</button>`).join('')+'</div>'+
-        '<div class="find-t"><span>カテゴリ</span><button type="button" class="i" data-tip="使いみちごとにツールを分けています。ボタンを押すと、そのなかまのツールだけが出ます。「すべて」で全部にもどります。「算数・数学」は、専用のページが開きます。1つのツールが2つのカテゴリに入っていることもあります（例: タイマーは「日付・時間」と「大学・勉強」）。">i</button></div>'+
+        '<div class="find-t"><span>カテゴリ</span><button type="button" class="i" data-tip="使いみちごとにツールを分けています。ボタンを押すと、そのなかまのツールだけが出ます。「すべて」で全部にもどります。1つのツールが2つのカテゴリに入っていることもあります（例: タイマーは「日付・時間」と「大学・勉強」）。">i</button></div>'+
         '<div class="chips" role="group" aria-label="カテゴリ">'+CATS.filter(c=>c[0]!=='sansu'&&c[0]!=='math').map(c=>{
-          const n=c[0]?cards.filter(x=>x.cs.includes(c[0])).length:cards.length;
-          return `<button type="button" data-c="${c[0]}">${c[2]} ${c[1]} <small>${n}</small></button>`}).join('')+`<a class="chip-l" href="tools/${HUB}#all">🧮 算数・数学 <small>${mathN}</small> ›</a></div>`+
+          const n=c[0]?cards.filter(x=>x.cs.includes(c[0])&&!folded([x.f,,,x.cs.join(' ')])).length:cards.filter(x=>!folded([x.f,,,x.cs.join(' ')])).length;
+          return `<button type="button" data-c="${c[0]}">${c[2]} ${c[1]} <small>${n}</small></button>`}).join('')+'</div>'+
         '<p class="find-st" aria-live="polite"></p>';
       sw.before(fd);
       // 「中2」「数学」などで探したときだけ、学年と単元から探すページへの案内を出す
@@ -715,14 +718,29 @@
       const q=fd.querySelector('#find-q'),st=fd.querySelector('.find-st');
       const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
       let cat='';
-      all.insertAdjacentHTML('afterbegin',hub('tools/'));const hb=all.firstElementChild;
+      // 上の2つの枠（ツール箱／算数・数学）。URL の #math で切りかえる
+      const mcards=cards.filter(x=>isMath([,,,x.cs.join(' ')])),fkey=x=>{const i=FIELD.findIndex(g=>g[1].includes(x.f.slice(0,-5)));return i<0?'etc':'f'+i};
+      const MCATS=[['','すべて','🧮'],['sansu','算数（小学校）','🔢'],['math','数学（中学・高校）','📐'],...FIELD.map((g,i)=>['f'+i,g[0],['➕','⚖️','✖️','📦','📈','∫','🎲'][i]||'📘']),['etc','そのほか','📘']];
+      const FL=FIELD.flatMap(g=>g[1]),ford=x=>{const i=FL.indexOf(x.f.slice(0,-5));return i<0?999:i};
+      const inCat=(x,c)=>!c||x.cs.includes(c)||math&&fkey(x)===c;
+      const boxChips=fd.querySelector('.chips').innerHTML,boxEx=[...fd.querySelectorAll('button.ex')].map(b=>b.textContent),H1=document.querySelector('main h1'),LD=document.querySelector('main p.lead'),h0=H1.textContent,l0=LD.textContent,lbl=fd.querySelector('label[for=find-q]'),ph0=fd.querySelector('#find-q').placeholder;
+      const MEX=['2x+3=7','1/2+1/3','x^2+5x+6を因数分解','x^3-3x+1を微分','円すい 半径3 母線9 の展開図','5人から3人選ぶ','12と18の最大公約数'];
+      let math=false;
+      const setMode=()=>{math=location.hash==='#math';cat='';document.body.classList.toggle('m-math',math);
+        document.querySelectorAll('.boxes a').forEach(a=>{const on=a.classList.contains('bx-m')===math;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+        H1.textContent=math?'算数・数学のツール':h0;LD.textContent=math?'小学校の算数から高校の数学まで、計算ツールをここに集めました。「x^3-3x+1を微分」のように問題を入れると、合うツールがその式を入れた状態で開きます。途中の式や図つき！':l0;
+        lbl.textContent=math?'🔍 問題や単元の名前で、ツールをさがす':'🔍 やりたいことで、ツールをさがす';fd.querySelector('#find-q').placeholder=math?'例: 2x+3=7、面積、確率':ph0;
+        fd.querySelectorAll('button.ex').forEach((b,i)=>{b.textContent=(math?MEX:boxEx)[i]});
+        fd.querySelector('.chips').innerHTML=math?MCATS.map(c=>[c,mcards.filter(x=>inCat(x,c[0])).length]).filter(c=>c[1]).map(([c,n])=>`<button type="button" data-c="${c[0]}">${c[2]} ${c[1]} <small>${n}</small></button>`).join(''):boxChips};
+      document.querySelectorAll('.bx-m small').forEach(e=>{e.textContent=mcards.length+'ツール'});document.querySelectorAll('.bx-t small').forEach(e=>{e.textContent=cards.filter(x=>!folded([x.f,,,x.cs.join(' ')])).length+'ツール'});
+      addEventListener('hashchange',()=>{q.value='';setMode();run()});
       const run=()=>{
         const text=norm(q.value),words=text.split(' ').filter(Boolean),on=!!(cat||words.length);
         let list=cards.map(x=>{const r=words.length?score(x,text,words):{s:1,r:''};return {x,s:r.s,r:r.r}});
-        list.forEach(o=>{o.ok=(!cat||o.x.cs.includes(cat))&&o.s>=1});
-        if(words.length)list.sort((a,b)=>b.s-a.s||a.x.i-b.x.i);else list.sort((a,b)=>a.x.i-b.x.i);
+        list.forEach(o=>{o.ok=inCat(o.x,cat)&&o.s>=1&&(!math||mcards.includes(o.x))&&(math||words.length>0||!folded([o.x.f,,,o.x.cs.join(' ')]))});
+        if(words.length)list.sort((a,b)=>b.s-a.s||a.x.i-b.x.i);else list.sort((a,b)=>math&&ford(a.x)-ford(b.x)||a.x.i-b.x.i); // 算数・数学は分野の順
         let n=0;
-        list.forEach(o=>{const x=o.x,base='tools/'+x.f;all.appendChild(x.a);x.a.hidden=!o.ok||!words.length&&folded([x.f,,,x.cs.join(' ')]);x.a.classList.remove('best');
+        list.forEach(o=>{const x=o.x,base='tools/'+x.f;all.appendChild(x.a);x.a.hidden=!o.ok;x.a.classList.remove('best');
           let href=base,why='';
           if(o.ok)n++;
           if(o.ok&&words.length){
@@ -734,11 +752,10 @@
           x.a.setAttribute('href',href);x.why.textContent=why;x.why.hidden=!why});
         if(words.length&&n){const top=list.find(o=>o.ok);if(top&&(list.filter(o=>o.ok)[1]||{s:0}).s<top.s)top.x.a.classList.add('best')}
         fd.querySelectorAll('.chips button').forEach(b=>{const s=b.dataset.c===cat;b.classList.toggle('on',s);b.setAttribute('aria-pressed',s)});
-        gk.hidden=!(/算数|数学|単元|小学|中学|高校|[小中高][1-6]|数[1-3iabc]/.test(text));
-        if(!gk.hidden){const m=text.match(/小[1-6]|中[1-3]/);gk.href='tools/sansu-sugaku.html'+(m?'#'+m[0]:'#all');gk.innerHTML='<b>📚 学年と単元からさがす</b><span>小1〜高校まで、習う順にならべた一覧 →</span>'}
-        hb.hidden=!!words.length||!(cat===''||cat==='univ');
-        home.hidden=on; // しぼりこみ中は、お気に入り・最近使ったを隠して結果を見やすく
-        st.innerHTML=on?(words.length?`「${esc(q.value.trim().slice(0,30))}」に合いそうなツール <b>${n}</b> 件（合う順）`:`<b>${n}</b> 件のツール`)+(n?' <button type="button" class="find-reset">すべて表示</button>':''):`全 <b>${cards.length}</b> ツール`;
+        gk.hidden=!(math||/算数|数学|単元|小学|中学|高校|[小中高][1-6]|数[1-3iabc]/.test(text));
+        if(!gk.hidden){const m=text.match(/小[1-6]|中[1-3]/);gk.href='tools/sansu-sugaku.html'+(m?'#'+m[0]:'#gakunen');gk.innerHTML='<b>📚 学年と単元からさがす</b><span>小1〜高校まで、習う順にならべた一覧 →</span>'}
+        home.hidden=on||math; // しぼりこみ中は、お気に入り・最近使ったを隠して結果を見やすく
+        st.innerHTML=on?(words.length?`「${esc(q.value.trim().slice(0,30))}」に合いそうなツール <b>${n}</b> 件（合う順）`:`<b>${n}</b> 件のツール`)+(n?' <button type="button" class="find-reset">すべて表示</button>':''):`全 <b>${n}</b> ツール`;
         nores.hidden=n>0;
       };
       q.addEventListener('input',run);
@@ -752,7 +769,7 @@
       // ツール箱AI（準備中）などから ?q=文 で来たら、その文で探す
       let pq='';try{pq=new URLSearchParams(location.search).get('q')||''}catch(e){}
       if(pq)q.value=pq.slice(0,100);
-      run();
+      setMode();run();
       if(pq)setTimeout(toRes,50);
     }
   }
@@ -883,7 +900,7 @@
   // 関連ツール: <div id="related"></div>
   const rel=document.getElementById('related');
   if(rel){
-    rel.innerHTML='<h2>ほかの便利ツール</h2><div class="grid">'+(me===HUB?'':hub(''))+TOOLS.filter(t=>t[0]!==me&&!folded(t))
+    rel.innerHTML='<h2>ほかの便利ツール</h2><div class="grid">'+hub()+TOOLS.filter(t=>t[0]!==me&&!folded(t))
       .map(t=>card(t,'')).join('')+'</div>';
   }
 })();
