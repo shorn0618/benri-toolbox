@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ボウリングのスコア計算｜倒した本数を押すだけ！ストライク・スペアの数え方と最高点 | べんりツール箱</title>
+<meta name="description" content="ボウリングのスコアを、倒した本数を1投ずつ押すだけで自動計算する無料ツール。ストライクとスペアの足し方をフレームごとに説明し、これから取れる最高点、目標まであと何点かも表示。6人までの順位、ハンデ、過去のスコアの記録と平均（アベレージ）の計算も可能。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.note{font-size:.85rem;color:var(--sub)}
+.opts>div{min-width:0}
+.opts h3{font-size:.95rem;margin:4px 0 0;display:flex;align-items:center;gap:6px}
+.md{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0 12px}
+.md.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.md label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-align:center;min-height:46px;padding:6px 4px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:700;font-size:.9rem;line-height:1.35;cursor:pointer}
+.md small{font-weight:500;font-size:.72rem;color:var(--sub)}
+.md input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0}
+.md label:has(input:checked){background:var(--accent);color:#fff;border-color:var(--accent)}
+.md label:has(input:checked) small{color:#dbeafe}
+.md label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts .md{margin:0}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g2>div{min-width:0}
+.tm{display:flex;align-items:center;gap:6px}
+.opts .tm input{width:100%;min-width:0;font-size:16px}
+.opts select{width:100%;font-size:16px}
+.tm span{flex:none;font-size:.9rem;white-space:nowrap}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.quick button{padding:6px 11px;font-size:.84rem;min-height:36px;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.7rem;font-weight:800;color:#1d4ed8;line-height:1.35;overflow-wrap:anywhere}
+.res .big small{font-size:.95rem;font-weight:600;color:var(--sub)}
+.res .sub{margin:6px 0 0;font-size:.92rem;line-height:1.8}
+.res svg{display:block;width:100%;height:auto;margin:10px 0 2px}
+.res ol,.res ul{margin:8px 0 0;padding-left:1.4em;line-height:1.8;font-size:.95rem}
+.warn{color:#b45309;font-weight:700;line-height:1.6;margin:6px 0 0;font-size:.92rem}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+.tw table{width:100%;border-collapse:collapse;font-size:.9rem}
+.tw th,.tw td{border-bottom:1px solid var(--line);padding:8px;text-align:right;white-space:nowrap}
+.tw th:first-child,.tw td:first-child{text-align:left}
+.tw th{background:#f8fafc;color:var(--sub);font-size:.8rem}
+.tw tr:last-child td{border-bottom:0}
+.tw tr.on td{background:#eff6ff;font-weight:700}
+.pl{display:flex;flex-wrap:wrap;gap:6px}
+.pl button{background:#fff;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:5px 11px;min-height:46px;font-weight:700;font-size:.88rem;line-height:1.3;max-width:100%;overflow-wrap:anywhere}
+.pl button small{display:block;font-weight:600;color:var(--sub);font-size:.78rem}
+.pl button.on{background:var(--accent);color:#fff;border-color:var(--accent)}.pl button.on small{color:#dbeafe}
+.pl button.add{color:var(--accent);border-style:dashed;border-color:var(--accent)}
+.sh{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.sh button{background:#fff;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:0;overflow:hidden;font-size:.95rem;display:flex;flex-direction:column;align-items:stretch}
+.sh .no{background:#f1f5f9;color:var(--sub);font-size:.72rem;font-weight:700;line-height:1.7}
+.sh .th{display:flex;border-bottom:1px solid var(--line);height:27px}
+.sh .th span{flex:1;display:flex;align-items:center;justify-content:center;font-weight:700;border-left:1px solid var(--line);min-width:0}
+.sh .th span:first-child{border-left:0}
+.sh .th .x{color:#dc2626}.sh .th .s{color:#2563eb}
+.sh .to{height:31px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.05rem;color:#1d4ed8}
+.sh .to i{font-style:normal;color:#9ca3af;font-weight:600;font-size:.8rem}
+.sh button.now{border-color:var(--accent);box-shadow:0 0 0 2px #bfdbfe}.sh button.now .no{background:var(--accent);color:#fff}
+.sh button.ed{border-color:#f59e0b;box-shadow:0 0 0 2px #fde68a}.sh button.ed .no{background:#f59e0b;color:#fff}
+.st{font-weight:700;line-height:1.5;margin:0}
+.kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.kp button{min-height:52px;font-size:1.25rem;font-weight:800;padding:2px;line-height:1.2}
+.kp button small{display:block;font-size:.68rem;font-weight:600;letter-spacing:-.04em;white-space:nowrap}
+.kp button:disabled{background:#e5e7eb;color:#9ca3af;cursor:default}
+.kp .sx{background:#dc2626}.kp .bk{background:#fff;color:var(--accent);border:1px solid var(--accent)}
+.kp .bk:disabled{background:#fff;border-color:#e5e7eb}
+.ck{display:flex;align-items:center;gap:7px;font-size:.92rem}
+.ck label{flex-wrap:nowrap}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
+.three div{background:#f8fafc;border-radius:10px;padding:8px 2px}
+.three b{display:block;font-size:1.65rem;line-height:1.3;color:#1d4ed8}
+.three span{font-size:.78rem;color:var(--sub);font-weight:700;display:flex;gap:4px;justify-content:center;align-items:center}
+.btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.btns button{min-height:46px;font-weight:700}
+.del2{background:none;color:#b91c1c;padding:6px;min-height:36px;font-size:.84rem;text-decoration:underline}
+.opts input[type=text]{width:100%;min-width:0;font-size:16px}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>ボウリングのスコア計算</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">倒した本数を1投ずつ押すだけで、スコアが出ます。ストライクとスペアの足し方の説明、これから取れる最高点、6人までの順位、過去のスコアの記録も可能。</p>
+<p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。名前や記録は、この端末の中だけに保存します。</p>
+
+<div class="opts">
+  <h3>投げる人 <button type="button" class="i" data-tip="名前を押すと、その人のスコア表にかわります。「＋人を足す」で6人まで増やせます。下の数字はいまの点です。" aria-label="説明">i</button></h3>
+  <div class="pl" id="pl"></div>
+  <div class="g2">
+    <div><div class="lbl"><label for="nm">名前</label> <button type="button" class="i" data-tip="えらんでいる人の名前です。空欄なら「1人目」のように表示します。" aria-label="説明">i</button></div><input id="nm" type="text" maxlength="10" placeholder="例: ゆう" data-nosave></div>
+    <div><div class="lbl"><label for="hd">ハンデ</label> <button type="button" class="i" data-tip="順位を決めるときに、スコアに足す点です。うまい人と初めての人で勝負するときなどに使います。使わなければ空欄で大丈夫です。" aria-label="説明">i</button></div><div class="tm"><input id="hd" type="number" inputmode="numeric" min="0" max="300" placeholder="例: 20" data-nosave><span>点</span></div></div>
+  </div>
+</div>
+
+<div class="opts">
+  <h3><span id="who"></span>のスコア表 <button type="button" class="i" data-tip="上の数字は何フレーム目か、まん中は1投ごとの本数、下はそこまでの合計です。Xはストライク、/はスペア、Gは1投目が0本（ガターなど）、−は2投目が0本。まちがえたフレームは、そのマスを押すと入れなおせます。" aria-label="説明">i</button></h3>
+  <div class="sh" id="sh"></div>
+  <p class="st" id="st" aria-live="polite"></p>
+  <div class="lbl" style="margin:0">倒した本数 <button type="button" class="i" data-tip="その1投で倒した本数を押します。押せない数字は、残りのピンより多い本数です。ファウル（線をふんだとき）は0を押します。" aria-label="説明">i</button></div>
+  <div class="kp" id="kp"></div>
+  <div class="ck" id="ckb"><label><input type="checkbox" id="au" data-nosave> 1フレームごとに次の人へ</label><button type="button" class="i" data-tip="オンにすると、フレームが終わるたびに、自動で次の人のスコア表にかわります。1人分をまとめて入れるときはオフにします。" aria-label="説明">i</button></div>
+</div>
+
+<div class="res" id="res"></div>
+<div class="opts">
+  <div><div class="lbl"><label for="gl">目標の点</label> <button type="button" class="i" data-tip="取りたい点を入れると、残りのフレームで1フレームに平均何点とればよいかを出します。" aria-label="説明">i</button></div><div class="tm"><input id="gl" type="number" inputmode="numeric" min="0" max="300" placeholder="例: 120" data-nosave><span>点</span></div></div>
+  <div id="go"></div>
+</div>
+<div id="rk"></div>
+<div class="opts">
+  <div class="btns"><button type="button" id="sv">記録して次へ</button><button type="button" class="ghost" id="nw">記録しないで消す</button></div>
+  <div class="note" id="sm" aria-live="polite">「記録して次へ」を押すと、10フレームまで終わった人のスコアを下の記録に残し、スコア表を空にします（名前とハンデは残ります）。</div>
+</div>
+<div id="lg"></div>
+
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>使い方</h2>
+<p>「今のスペアって、いつ足されるの？」。レーンの画面は勝手に計算してくれるけれど、理由まではなかなか教えてくれません。このツールは、倒した本数を<b>1投ずつ押すだけ</b>で合計が出て、<b>点の数え方をくわしく見る</b>を開くと、どの投球が足されたのかを1フレームずつ確かめられます。画面のない昔ながらのボウリング場や、紙のスコア表の答え合わせ、ゲーム機のボウリングにも使えます。</p>
+<h2>1ゲームは10フレーム</h2>
+<p>1つの<mark class="t">フレーム</mark>で投げられるのは2回まで。10本のピンを何本倒したかを、10フレーム分足していきます。2回投げてもピンが残ったフレーム（<mark class="t">オープンフレーム</mark>）は、倒した本数がそのまま点です。</p>
+<h2>ストライクとスペアの足し方</h2>
+<p>1投目で全部倒すと<mark class="t">ストライク</mark>、2投目で残りを全部倒すと<mark class="t">スペア</mark>です。<mark class="k">ストライクは10点＋次の2投の本数、スペアは10点＋次の1投の本数</mark>になります。たとえば、ストライクのあとに7本、2本と倒すと、ストライクのフレームは10＋7＋2＝19点。7と2は、次のフレームの点としてもう一度数えます。だから、ストライクやスペアの直後の1投はとても大切です。</p>
+<h2>10フレーム目だけは3回投げられる</h2>
+<p>最後のフレームでストライクかスペアを取ると、3投目まで投げられます。このときは、倒した本数をそのまま足すだけです。12回つづけてストライクを取ると、満点の<b>300点</b>（<mark class="t">パーフェクト</mark>）になります。毎フレーム9本倒しても、スペアが1つもなければ90点。<mark class="k">100点をこえる近道は、まず残ったピンを取るスペア</mark>です。</p>
+<h2>「いまの点」と「最高点」</h2>
+<p>ストライクのあとなど、まだ足す投球が残っているマスには「…」が出ます。<b>いまの点</b>は、このあと全部0本だったときの点、<b>最高点</b>は、このあと全部ストライク（ピンが残っているときはスペア）だったときの点です。計算は、いちばん広く使われている数え方によります。最近は、ストライクをいつも30点とする別の方式の大会もあるので、大会ではそのルールを確かめてください。入力した名前や記録が、この端末の外に送られることはありません。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>投げる人を足して、名前を入れます（1人ならそのままでOK）。</li><li>1投ごとに、倒した本数のボタンを押します。</li><li>合計・最高点・順位が出ます。終わったら「記録して次へ」。</li></ol>
+  <div class="tips">💡 まちがえたら「1つもどす」。前のフレームは、スコア表のマスを押すと入れなおせます。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+const $=id=>document.getElementById(id),KEY='benri-bowling-v1';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const tip=(t,x)=>`${t} <button type="button" class="i" data-tip="${x}" aria-label="説明">i</button>`;
+const blank=()=>Array.from({length:10},()=>[]);
+let S={p:[{n:'',h:'',fr:blank()}],c:0,au:true,gl:'',log:[]};
+try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&Array.isArray(d.p)&&d.p.length)S=Object.assign(S,d)}catch(e){}
+S.c=Math.min(S.c||0,S.p.length-1);
+let ed=null,hist=[],ask='',who='';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const name=(p,i)=>p.n.trim()||`${i+1}人目`;
+// ---- 計算 ----
+const done=(i,f)=>i<9?f[0]===10||f.length===2:f.length===3||f.length===2&&f[0]+f[1]<10;
+// 次の1投の前に立っているピンの数
+const stand=(i,f)=>{if(!f.length)return 10;if(i<9||f.length===1)return f[0]===10?10:10-f[0];return f[0]===10?(f[1]===10?10:10-f[1]):10};
+const cur=fr=>fr.findIndex((f,i)=>!done(i,f)); // いま投げるフレーム（終わっていれば -1）
+// フレームごとの点。まだ決まらないフレームは null。parts は足した本数
+function calc(fr){
+  const all=[],at=[];let end=false;
+  fr.forEach((f,i)=>{at.push(all.length);if(!end)all.push(...f);if(!done(i,f))end=true});
+  let sum=0,ok=true;
+  return fr.map((f,i)=>{
+    if(!ok||!done(i,f)){ok=false;return null}
+    const k=at[i],base=f.reduce((a,b)=>a+b,0),nb=i===9?0:f[0]===10?2:base===10?1:0,bo=all.slice(k+f.length,k+f.length+nb);
+    if(bo.length<nb){ok=false;return null}
+    const v=base+bo.reduce((a,b)=>a+b,0);sum+=v;return {v,sum,base,bo,k:f[0]===10?'x':base===10&&f.length===2?'s':'o'}});
+}
+// 残りの投球を全部0本（best=false）か、全部倒した（best=true）ことにした合計
+function fill(fr,best){
+  const g=fr.map(f=>f.slice());g.forEach((f,i)=>{while(!done(i,f))f.push(best?stand(i,f):0)});return calc(g)[9].sum;
+}
+const marks=(f,i)=>f.map((v,j)=>{
+  if(j===0)return v===10?'X':v===0?'G':v;
+  if(i<9)return f[0]+v===10?'/':v===0?'−':v;
+  if(j===1)return f[0]===10?(v===10?'X':v===0?'G':v):f[0]+v===10?'/':v===0?'−':v;
+  if(f[0]===10&&f[1]!==10)return f[1]+v===10?'/':v===0?'−':v;
+  return v===10?'X':v===0?'G':v});
+// ---- 画面 ----
+function draw(){
+  const P=S.p[S.c],fr=P.fr,c=calc(fr),now=ed!==null?ed:cur(fr),many=S.p.length>1;
+  $('pl').innerHTML=S.p.map((p,i)=>`<button type="button" data-p="${i}" class="${i===S.c?'on':''}" aria-pressed="${i===S.c}">${esc(name(p,i))}<small>${p.fr[0].length?fill(p.fr,false)+'点':'まだ'}</small></button>`).join('')+(S.p.length<6?'<button type="button" class="add" data-add>＋人を足す</button>':'')+(many?`<button type="button" class="del2" data-rm style="background:none;border:0">${ask==='rm'?'もう一度押すと外します':'この人を外す'}</button>`:'');
+  if(document.activeElement!==$('nm'))$('nm').value=P.n;if(document.activeElement!==$('hd'))$('hd').value=P.h;
+  $('who').textContent=name(P,S.c);$('ckb').hidden=!many;$('au').checked=S.au;
+  $('sh').innerHTML=fr.map((f,i)=>{const m=marks(f,i),n=i===9?3:2,cells=[];
+    for(let j=0;j<n;j++){let t=m[j]===undefined?'':m[j];if(i<9&&f[0]===10)t=j?'X':'';cells.push(`<span class="${t==='X'?'x':t==='/'?'s':''}">${t}</span>`)}
+    return `<button type="button" data-f="${i}" class="${ed===i?'ed':now===i?'now':''}" aria-label="${i+1}フレーム ${m.join(' ')||'まだ'} ${c[i]?'合計'+c[i].sum+'点':''}"><span class="no">${i+1}</span><span class="th">${cells.join('')}</span><span class="to">${c[i]?c[i].sum:f.length?'<i>…</i>':''}</span></button>`}).join('');
+  const nf=ed!==null?[]:now<0?null:fr[now],sd=nf?stand(now,nf):0;
+  $('st').innerHTML=now<0?'🎳 このゲームは終わりです。おつかれさまでした！':ed!==null?`${ed+1}フレーム目を入れなおします（1投目から）。`:`${now+1}フレーム目の${nf.length+1}投目${nf.length&&sd<10?`（残り${sd}本）`:''}`;
+  // 2投目以降で、残りを全部倒すボタンの名前
+  const sp=nf&&sd<10;
+  $('kp').innerHTML=[1,2,3,4,5,6,7,8,9,0].map(v=>`<button type="button" data-v="${v}" ${!nf||v>=sd?'disabled':''}>${v}</button>`).join('')+
+    `<button type="button" class="sx" data-v="${sd}" ${!nf?'disabled':''}>${sp?'/':'X'}<small>${sp?'スペア':'ストライク'}</small></button>`+
+    `<button type="button" class="bk" data-back ${hist.length||ed!==null||fr[0].length?'':'disabled'}><small>${ed!==null?'やめる':'1つもどす'}</small></button>`;
+  result(P,c,now);rank();logs();
+  $('nw').textContent=ask==='nw'?'もう一度押すと消えます':'記録しないで消す';
+}
+function result(P,c,now){
+  const fr=P.fr;
+  if(!fr[0].length){$('res').innerHTML='<div class="sub" style="margin:0">倒した本数を押すと、ここに点数が出ます。</div>';$('go').innerHTML='';goal(fr);return}
+  const lo=fill(fr,false),hi=fill(fr,true),fin=cur(fr)<0,x=c.filter(r=>r&&r.k==='x').length+fr.filter((f,i)=>!c[i]&&f[0]===10).length,
+    s=fr.filter((f,i)=>f[0]<10&&f.length>1&&f[0]+f[1]===10).length,op=fr.filter((f,i)=>done(i,f)&&f[0]+(f[1]||0)<10).length,ft=fr.filter(f=>f.length);
+  let o=`<div class="three"><div><span>${tip(fin?'スコア':'いまの点',fin?'10フレームまでの合計です。':'このあとの投球が全部0本だったときの点です。ストライクやスペアに足す分がまだのときは、倒した本数だけ入っています。')}</span><b>${lo}</b></div><div><span>${tip('最高点','このあと全部ストライク（ピンが残っているときはスペア）だったときの点です。')}</span><b>${hi}</b></div><div><span>${tip('1投目の平均','各フレームの1投目に倒した本数の平均です。10フレーム目の2・3投目は入れていません。')}</span><b>${(ft.reduce((a,f)=>a+f[0],0)/ft.length).toFixed(1)}</b></div></div>`;
+  o+=`<div class="sub">ストライク <b>${x}</b> 回・スペア <b>${s}</b> 回・オープン <b>${op}</b> 回 <button type="button" class="i" data-tip="オープンは、2回投げてもピンが残ったフレームです。10フレーム目は、はじめの2投で数えています。" aria-label="説明">i</button></div>`;
+  const li=[];fr.forEach((f,i)=>{if(!f.length)return;const r=c[i],h=`<b>${i+1}フレーム</b>: `;
+    if(!r){li.push(h+(!done(i,f)?`${f.reduce((a,b)=>a+b,0)}本。まだ投げ終わっていません`:f[0]===10?'ストライク。次の2投が終わると点が決まります':f[0]+f[1]===10?'スペア。次の1投が終わると点が決まります':'前のフレームの点が決まると、合計が出ます'));return}
+    const nm=i===9?(f.length===3?'3投分をそのまま足す':'倒した本数を足す'):r.k==='x'?'ストライク 10＋次の2投':r.k==='s'?'スペア 10＋次の1投':'倒した本数を足す';
+    const ex=i===9||r.k==='o'?f.join('＋'):'10＋'+r.bo.join('＋');li.push(h+`${nm} → ${ex}＝<b>${r.v}点</b>（合計${r.sum}）`)});
+  o+=`<details id="dt" ${detOpen?'open':''}><summary style="cursor:pointer;font-weight:700;color:var(--accent);margin-top:8px">点の数え方をくわしく見る</summary><ul>${li.map(t=>`<li>${t}</li>`).join('')}</ul></details>`;
+  $('res').innerHTML=o;$('dt').addEventListener('toggle',e=>{detOpen=e.target.open});goal(fr);
+}
+let detOpen=false;
+function goal(fr){
+  const g=Math.min(300,Math.floor(parseFloat(S.gl)||0));if(!(g>0)){$('go').innerHTML='';return}
+  const lo=fill(fr,false),hi=fill(fr,true),k=cur(fr),left=k<0?0:10-k;
+  $('go').innerHTML=lo>=g?`<div class="st" style="color:#047857">🎉 ${g}点に${k<0?'とどきました！':'もうとどいています！'}</div>`:hi<g?`<div class="st">${g}点には、${k<0?`あと${g-lo}点でした。次のゲームで！`:`このゲームではとどきません（最高${hi}点）。`}</div>`:
+    `<div class="st">あと${g-lo}点。残り${left}フレームで、1フレームに平均 <span style="color:#1d4ed8;font-size:1.25rem">${(Math.ceil((g-lo)/left*10-1e-9)/10).toFixed(1)}点</span></div><div class="note">${(g-lo)/left<=9?'9点以下なので、スペアがなくても、ていねいに倒せばとどくペースです。':(g-lo)/left<=19?'10点以上なので、スペアやストライクが必要なペースです。':'20点以上なので、ストライクをつづける必要があります。'}</div>`;
+}
+function ranking(){return S.p.map((p,i)=>({n:name(p,i),s:fill(p.fr,false),h:Math.max(0,Math.floor(parseFloat(p.h)||0)),st:p.fr[0].length>0,k:cur(p.fr)})).map(r=>({...r,t:r.s+r.h})).sort((a,b)=>b.t-a.t)}
+function rank(){
+  if(S.p.length<2||!S.p.some(p=>p.fr[0].length)){$('rk').innerHTML='';return}
+  const R=ranking(),hs=R.some(r=>r.h);
+  $('rk').innerHTML=`<h2 class="sub">${tip('いまの順位','いまの点（とハンデ）の高い順です。まだ投げ終わっていない人がいると、変わることがあります。同じ点は同じ順位です。')}</h2><div class="tw"><table><tr><th>順位・名前</th>${hs?'<th>点</th><th>ハンデ</th>':''}<th>${hs?'合計':'点'}</th><th>進みぐあい</th></tr>${R.map(r=>{const n=R.findIndex(q=>q.t===r.t)+1;return `<tr class="${n===1&&r.t?'on':''}"><td style="white-space:normal;overflow-wrap:anywhere">${n}位 ${esc(r.n)}</td>${hs?`<td>${r.s}</td><td>${r.h}</td>`:''}<td><b>${r.t}</b></td><td>${r.k<0?'終わり':r.k+'/10'}</td></tr>`}).join('')}</table></div>`;
+}
+const avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
+function logs(){
+  const L=S.log;if(!L.length){$('lg').innerHTML='';return}
+  const ns=[...new Set(L.map(r=>r.n))];if(!ns.includes(who))who=L[L.length-1].n;
+  const M=L.map((r,i)=>({...r,i})).filter(r=>r.n===who),v=M.map(r=>r.s),T=v.slice(-15);
+  const W=320,H=130,mx=Math.max(...T,100),mn=Math.min(...T,60),X=i=>T.length<2?W/2:34+i*(W-54)/(T.length-1),Y=s=>H-20-(s-mn)/(mx-mn||1)*(H-42);
+  const last=M[M.length-1].d,day=M.filter(r=>r.d===last);
+  $('lg').innerHTML=`<h2 class="sub">${tip('これまでの記録','「記録して次へ」で残したスコアです。この端末の中だけに、新しい300ゲーム分まで保存します。')}</h2><div class="opts">${ns.length>1?`<div class="pl">${ns.map(n=>`<button type="button" data-w="${esc(n)}" class="${n===who?'on':''}">${esc(n)}</button>`).join('')}</div>`:''}
+  <div class="three"><div><span>${tip('平均','記録した全部のゲームの平均です。アベレージともいいます。')}</span><b>${avg(v).toFixed(1)}</b></div><div><span>${tip('自己ベスト','記録の中でいちばん高い点です。')}</span><b>${Math.max(...v)}</b></div><div><span>${tip('ゲーム数','記録したゲームの数です。')}</span><b>${v.length}</b></div></div>
+  ${day.length>1?`<div class="note">${last.slice(5).replace('-','/')} は ${day.length}ゲームで合計 <b>${day.reduce((a,r)=>a+r.s,0)}点</b>（平均 ${avg(day.map(r=>r.s)).toFixed(1)}）</div>`:''}
+  ${T.length>1?`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="スコアの折れ線グラフ"><path d="M28 ${Y(avg(v))}H${W-8}" stroke="#9ca3af" stroke-dasharray="4 4"/><polyline points="${T.map((s,i)=>X(i)+','+Y(s)).join(' ')}" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linejoin="round"/>${T.map((s,i)=>`<circle cx="${X(i)}" cy="${Y(s)}" r="4" fill="#2563eb"/>${T.length<9||i===T.length-1||s===Math.max(...T)?`<text x="${X(i)}" y="${Y(s)-9}" text-anchor="middle" font-size="12" font-weight="700" fill="#1f2328">${s}</text>`:''}`).join('')}<text x="4" y="${H-3}" font-size="11" fill="#6b7280">最近${T.length}ゲーム（点線は平均）</text></svg>`:''}
+  <details ${logOpen?'open':''} id="ld"><summary style="cursor:pointer;font-weight:700;color:var(--accent)">1つずつ見る・消す</summary><div class="tw"><table>${M.slice().reverse().map(r=>`<tr><td>${r.d.replace(/-/g,'/')}</td><td><b>${r.s}点</b></td><td><button type="button" class="del2" data-d="${r.i}">${ask==='d'+r.i?'もう一度押すと消えます':'消す'}</button></td></tr>`).join('')}</table></div></details></div>`;
+  $('ld').addEventListener('toggle',e=>{logOpen=e.target.open});
+}
+let logOpen=false;
+// ---- 操作 ----
+const snap=()=>{hist.push(JSON.stringify({p:S.p.map(p=>p.fr),c:S.c}));if(hist.length>60)hist.shift()};
+function put(v){
+  const P=S.p[S.c],fr=P.fr,i=ed!==null?ed:cur(fr);if(i<0)return;
+  const re=ed!==null||fr.slice(i+1).some(f=>f.length),f0=ed!==null?[]:fr[i];if(v>stand(i,f0))return;
+  snap();if(ed!==null){fr[i]=[];ed=null}
+  fr[i].push(v);
+  if(!re&&S.au&&S.p.length>1&&done(i,fr[i]))for(let k=1;k<S.p.length;k++){const j=(S.c+k)%S.p.length;if(cur(S.p[j].fr)>=0){S.c=j;break}}
+}
+function back(){
+  if(ed!==null){ed=null;return}
+  if(hist.length){const h=JSON.parse(hist.pop());if(h.p.length===S.p.length){S.p.forEach((p,i)=>p.fr=h.p[i]);S.c=h.c;return}hist=[]}
+  const fr=S.p[S.c].fr;for(let i=9;i>=0;i--)if(fr[i].length){fr[i].pop();return}
+}
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const msg=t=>{$('sm').textContent=t};
+document.querySelector('main').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||b.classList.contains('i')||b.closest('.memo,.share,.h1row,#related'))return;
+  const d=b.dataset,was=ask;ask='';
+  if(d.v!==undefined)put(+d.v);
+  else if(d.back!==undefined)back();
+  else if(d.f!==undefined){const i=+d.f,fr=S.p[S.c].fr;ed=ed===i||!done(i,fr[i])?null:i}
+  else if(d.p!==undefined){S.c=+d.p;ed=null}
+  else if(d.add!==undefined){S.p.push({n:'',h:'',fr:blank()});hist=[];ed=null;S.c=S.p.length-1}
+  else if(d.rm!==undefined){if(was!=='rm'&&S.p[S.c].fr[0].length)ask='rm';else{S.p.splice(S.c,1);S.c=Math.min(S.c,S.p.length-1);hist=[];ed=null}}
+  else if(d.w!==undefined)who=d.w;
+  else if(d.d!==undefined){if(was!=='d'+d.d)ask='d'+d.d;else S.log.splice(+d.d,1)}
+  else if(b.id==='sv'){
+    const F=S.p.map((p,i)=>({p,i})).filter(o=>cur(o.p.fr)<0),half=S.p.some(p=>p.fr[0].length&&cur(p.fr)>=0);
+    if(!F.length)msg('10フレームまで終わった人がまだいません。');
+    else if(half&&was!=='sv'){ask='sv';msg('途中の人がいます。途中の人の分は記録されずに消えます。よければ、もう一度押してください。')}
+    else{F.forEach(o=>S.log.push({d:today(),n:name(o.p,o.i),s:fill(o.p.fr,false)}));S.log=S.log.slice(-300);who=name(F[0].p,F[0].i);clear();msg(`${F.length}人分のスコアを記録しました。次のゲームをどうぞ！`)}}
+  else if(b.id==='nw'){if(!S.p.some(p=>p.fr[0].length)){msg('消すスコアはありません。');}else if(was!=='nw')ask='nw';else{clear();msg('スコア表を空にしました（記録には残していません）。')}}
+  else return;
+  save();draw();
+});
+function clear(){S.p.forEach(p=>p.fr=blank());S.c=0;hist=[];ed=null}
+$('nm').addEventListener('input',e=>{S.p[S.c].n=e.target.value;save();draw()});
+$('hd').addEventListener('input',e=>{S.p[S.c].h=e.target.value;save();draw()});
+$('gl').addEventListener('input',e=>{S.gl=e.target.value;save();goal(S.p[S.c].fr)});
+$('au').addEventListener('change',e=>{S.au=e.target.checked;save()});
+$('gl').value=S.gl;
+window.btTouched=()=>S.p.some(p=>p.fr[0].length);
+window.btShare=()=>{if(!window.btTouched())return'';const line=p=>p.fr.filter(f=>f.length).map((f,i)=>marks(f,i).join('')).join(' ');
+  return S.p.length>1?ranking().map((r,i,R)=>`${R.findIndex(q=>q.t===r.t)+1}位 ${r.n} ${r.t}点${r.h?`（ハンデ${r.h}こみ）`:''}${r.k<0?'':'（途中）'}`).join('\n'):`${cur(S.p[0].fr)<0?'スコア':'いまの点'} ${fill(S.p[0].fr,false)}点\n${line(S.p[0])}`};
+draw();
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
