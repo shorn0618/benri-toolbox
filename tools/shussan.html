@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>出産手当金・育休の給付金の計算｜産休・育休でいくらもらえる？いつから？（2026年8月から） | べんりツール箱</title>
+<meta name="description" content="出産手当金・出産育児一時金・育児休業給付金がいくらもらえるかを、質問に答えるだけでまとめて計算できる無料ツール。予定日と月給から、産休・育休の日づけ、1か月ごとの金額、パパ育休の上乗せ13％まで出ます。2026年8月からの上限額で計算。入力はブラウザ内だけで処理します。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.asking .share,.asking #out{display:none}
+.showing #ask{display:none}
+.dots{display:flex;gap:6px;margin:6px 0 8px}.dots i{flex:1;height:7px;border-radius:9px;background:#e5e7eb}.dots i.d{background:var(--accent)}
+.cnt{font-size:.85rem;color:var(--sub);margin:0 0 8px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 16px;margin:0 0 12px;min-width:0}
+.q h2{margin:0 0 4px;font-size:1.2rem;line-height:1.5}
+.hint{font-size:.84rem;color:var(--sub);margin:3px 0 0;line-height:1.6}
+.a{position:relative;display:flex;gap:10px;align-items:flex-start;border:2px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:10px;font-weight:700;line-height:1.5;cursor:pointer}
+.a small{display:block;font-weight:400;color:var(--sub);font-size:.82rem;line-height:1.55}
+.a input{flex:none;width:20px;height:20px;margin:2px 0 0;accent-color:var(--accent)}
+.a:has(input:checked){border-color:var(--accent);background:#eff6ff}
+.a:has(input:focus-visible){outline:3px solid #93c5fd}
+.fld{margin-top:14px}.lbl{display:flex;align-items:center;gap:6px;font-size:.9rem;font-weight:700;margin:0 0 4px}
+.fld input[type=date]{width:100%;max-width:16em;min-height:46px}
+.nv{display:grid;grid-template-columns:1fr 2fr;gap:10px;margin-top:18px}.nv.one{grid-template-columns:1fr}
+.nv button{padding:13px;font-weight:700;border-radius:12px;font-size:1rem}
+.err{color:#b45309;font-weight:700;font-size:.9rem;margin:10px 0 0}.err:empty{display:none}
+.res{background:var(--card);border:2px solid #a7f3d0;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res.late{border-color:#fcd34d}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.6rem;font-weight:800;color:#047857;line-height:1.4}.res.late .big{color:#b45309}
+.res .sub{margin:4px 0 0;font-size:.9rem;line-height:1.75;overflow-wrap:anywhere}
+.res button.ghost{margin-top:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 4px}.chips button{background:#fff;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:.84rem;text-align:left;line-height:1.45;min-height:44px}
+.chips button b{color:var(--accent)}
+h2.sub{display:flex;align-items:center;gap:6px;font-size:1.05rem;margin:1.5em 0 .5em}
+.flow{margin:0;padding:0;list-style:none;counter-reset:s}.flow li{counter-increment:s;position:relative;padding:0 0 14px 42px;line-height:1.65;font-size:.93rem}
+.flow li:before{content:counter(s);position:absolute;left:0;top:0;width:29px;height:29px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;text-align:center;line-height:29px;font-size:.9rem}
+.flow li:not(:last-child):after{content:"";position:absolute;left:13px;top:32px;bottom:3px;width:3px;background:#dbeafe}
+.flow b{display:block}
+.warn{background:#fffbeb;border:1px solid #fcd34d;border-radius:14px;padding:12px 14px;font-size:.92rem;line-height:1.7}
+.warn ul{margin:4px 0 0;padding-left:1.2em}.warn li{margin:.35em 0}
+.calm{background:#ecfdf5;border-color:#a7f3d0}
+.lk{padding-left:1.2em;font-size:.92rem;line-height:1.9}.lk a{overflow-wrap:anywhere}
+@media print{header,footer,.ad,.guide,#related,.share,.memo,.h1btns,.chips,.nv,#out button{display:none!important}}
+.fld input[type=number]{width:100%;min-width:0;min-height:46px}.tm{display:flex;align-items:center;gap:6px;max-width:19em}.tm span{white-space:nowrap;font-size:.92rem}
+.stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.stat{padding:9px 7px;min-width:0}.stat .n{font-size:1rem;overflow-wrap:anywhere}.stat .l{font-size:.78rem}
+.ok3{counter-reset:s}.flow li b.y{display:inline;color:#047857}
+.eq{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 14px;margin:0;list-style:none;font-size:.92rem;line-height:1.7}.eq li{padding:9px 0;border-top:1px solid var(--line)}.eq li:first-child{border-top:0}.eq b{white-space:nowrap}
+.two2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.two2>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:.82rem;color:var(--sub);line-height:1.55}.two2 b{display:block;font-size:1.15rem;color:#047857}
+.src{font-size:.8rem;color:var(--sub);margin:10px 0 0}
+.stats .stat .n{font-size:.95rem;white-space:nowrap;letter-spacing:-.02em}.stats .stat{padding-left:7px;padding-right:4px}.mo{columns:2;column-gap:14px;list-style:none;margin:0;padding:10px 14px;background:var(--card);border:1px solid var(--line);border-radius:14px;font-size:.84rem;line-height:1.5}.mo li{break-inside:avoid;padding:5px 0}.mo b{display:block;color:#047857;font-size:.95rem}
+</style>
+</head>
+<body class="asking">
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>出産・育児でもらえるお金</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">産休と育休でもらえるお金を、まとめて計算します。予定日と給料から、いつ・いくらもらえるかのめやすが出ます。入力した内容は送信されません。</p>
+
+<div id="ask">
+<div class="dots" id="dots" aria-hidden="true"></div>
+<p class="cnt" id="step" aria-live="polite"></p>
+
+<section class="q" data-q="who"><h2 tabindex="-1">どちらのお金を計算しますか？ <button type="button" class="i" data-tip="産む人は、出産手当金・出産育児一時金・育休の給付を計算します。パートナーは、育休の給付を計算します。両方の分を知りたいときは、1人ずつ計算してください。" aria-label="説明">i</button></h2>
+<label class="a"><input type="radio" name="who" value="m"><span>赤ちゃんを産む人（ママ）</span></label>
+<label class="a"><input type="radio" name="who" value="p"><span>パートナー（パパなど）<small>「産後パパ育休」もこちらです</small></span></label>
+</section>
+
+<section class="q" data-q="ins"><h2 tabindex="-1">入っている保険はどれですか？ <button type="button" class="i" data-tip="給料から「健康保険料」「雇用保険料」が引かれているかで確かめられます。出産手当金は健康保険、育休の給付は雇用保険から出ます。" aria-label="説明">i</button></h2>
+<p class="hint">給与明細で、引かれているものにチェックを入れてください。どちらもなければ、そのまま次へ進めます。</p>
+<div id="w-ken"><label class="a"><input type="checkbox" id="h-ken"><span>会社の健康保険に、自分が入っている<small>協会けんぽ・健康保険組合・共済組合。扶養や国民健康保険はふくみません</small></span></label>
+</div>
+<label class="a"><input type="checkbox" id="h-koyo"><span>雇用保険に入っている<small>会社員・パートなど。週20時間以上働く人は、入っていることが多いです</small></span></label>
+</section>
+
+<section class="q" data-q="day"><h2 tabindex="-1">赤ちゃんはいつ生まれますか？ <button type="button" class="i" data-tip="予定日から産休の日数を数えます。もう生まれた人は、生まれた日も入れてください。予定日より遅く生まれると、その分だけ産休の日数がふえます。" aria-label="説明">i</button></h2>
+<div class="fld"><div class="lbl"><label for="due">出産予定日</label> <button type="button" class="i" data-tip="母子健康手帳などに書いてある予定日です。" aria-label="説明">i</button></div><input type="date" id="due"></div>
+<div class="fld"><div class="lbl"><label for="birth">生まれた日（もう生まれた人だけ）</label> <button type="button" class="i" data-tip="空欄なら、予定日に生まれるとして計算します。" aria-label="説明">i</button></div><input type="date" id="birth"></div>
+<div class="fld"><p class="lbl">赤ちゃんの人数 <button type="button" class="i" data-tip="ふたご以上のときは、産む前の休みが42日から98日に長くなり、一時金は人数分になります。" aria-label="説明">i</button></p></div>
+<label class="a"><input type="radio" name="kids" value="1"><span>1人</span></label>
+<label class="a"><input type="radio" name="kids" value="2"><span>ふたご</span></label>
+<label class="a"><input type="radio" name="kids" value="3"><span>みつご</span></label>
+</section>
+
+<section class="q" data-q="pay"><h2 tabindex="-1">休む前の給料はいくらですか？ <button type="button" class="i" data-tip="税金や保険料が引かれる前の、1か月の平均です。残業代と交通費をふくみ、ボーナスはふくみません。" aria-label="説明">i</button></h2>
+<div class="fld"><div class="lbl"><label for="pay">1か月の平均の給料</label> <button type="button" class="i" data-tip="給与明細の「総支給額」です。くわしくは、出産手当金は12か月、育休の給付は6か月の平均で計算します。" aria-label="説明">i</button></div><div class="tm"><input id="pay" type="number" inputmode="numeric" min="0" step="1" placeholder="例: 240000"><span>円</span></div><p class="hint">引かれる<b>前</b>の金額です。残業代・交通費は入れて、<b>ボーナスは入れません</b>。</p></div>
+<div id="w-short"><label class="a"><input type="checkbox" id="short"><span>会社の健康保険に入って、まだ12か月たっていない<small>出産手当金に上限がつくことがあります</small></span></label>
+</div></section>
+
+<section class="q" data-q="iku"><h2 tabindex="-1">育休はいつまでとりますか？ <button type="button" class="i" data-tip="産む人の育休は、産休が終わった次の日（出産から57日後）に始まります。パートナーは、生まれる日か予定日からとれます。" aria-label="説明">i</button></h2>
+<div id="f-st"><div class="fld"><div class="lbl"><label for="st">育休のはじめの日</label> <button type="button" class="i" data-tip="空欄なら、生まれた日（まだなら予定日）から始めるとして計算します。" aria-label="説明">i</button></div><input type="date" id="st"><p class="hint">空欄なら、生まれる日からにします。</p></div>
+</div>
+<label class="a"><input type="radio" name="iku" value="date"><span>日にちを決めて入れる</span></label>
+<div id="f-en"><div class="fld"><div class="lbl"><label for="en">育休の終わりの日</label> <button type="button" class="i" data-tip="育休の最後の日です。" aria-label="説明">i</button></div><input type="date" id="en"></div>
+</div>
+<label class="a"><input type="radio" name="iku" value="y1"><span>子が1歳になるまで<small>いちばん多い形です</small></span></label>
+<label class="a"><input type="radio" name="iku" value="y15"><span>1歳6か月になるまで<small>保育所に入れないときなど</small></span></label>
+<label class="a"><input type="radio" name="iku" value="y2"><span>2歳になるまで<small>保育所に入れないときなど</small></span></label>
+<label class="a"><input type="radio" name="iku" value="no"><span>育休はとらない</span></label>
+</section>
+
+<section class="q" data-q="sp"><h2 tabindex="-1" id="sp-h">パパ（パートナー）も、育休をとりますか？ <button type="button" class="i" data-tip="両方の親が14日以上休むと、はじめの28日分に13％が上乗せされます（出生後休業支援給付金）。パートナーが自営業・無職・ひとり親などで育休をとれないときも、対象になります。" aria-label="説明">i</button></h2>
+<label class="a"><input type="radio" name="sp" value="y"><span><span id="sp-y" style="display:inline">y</span><small><span id="sp-s">s</span></small></span></label>
+<label class="a"><input type="radio" name="sp" value="n"><span>とらない・わからない</span></label>
+</section>
+
+<div class="nv" id="nv"><button type="button" class="ghost" id="back">もどる</button><button type="button" id="next">つぎへ</button></div>
+<p class="err" id="err" aria-live="polite"></p>
+</div>
+
+<div id="out">
+<h2 class="sub" id="out-h" tabindex="-1" style="margin-top:.4em">あなたの答え <button type="button" class="i" data-tip="押すと、その質問だけ直せます。直したあとは、すぐ結果にもどれます。" aria-label="説明">i</button></h2>
+<div class="chips" id="chips"></div>
+
+<div class="res" id="r-main"><div class="lb">もらえるお金の合計のめやす <button type="button" class="i" data-tip="出産手当金・育休の給付・出産育児一時金を合わせた金額です。どれも税金はかかりません。" aria-label="説明">i</button></div><div class="big" id="big"></div><div class="sub" id="big-s"></div></div>
+<div class="stats">
+<div class="stat"><div class="n" id="s-t"></div><div class="l">出産手当金 <button type="button" class="i" data-tip="産休の間、給料の代わりに健康保険から出るお金です。1日の金額は、給料のおよそ3分の2です。" aria-label="説明">i</button></div></div>
+<div class="stat"><div class="n" id="s-i"></div><div class="l">育休の給付 <button type="button" class="i" data-tip="育休の間、雇用保険から出るお金です。はじめの180日は給料の67％、そのあとは50％です。上乗せの13％もふくみます。" aria-label="説明">i</button></div></div>
+<div class="stat"><div class="n" id="s-k"></div><div class="l">一時金 <button type="button" class="i" data-tip="出産育児一時金です。赤ちゃん1人につき50万円で、健康保険や国民健康保険から出ます。" aria-label="説明">i</button></div></div>
+</div>
+<div id="r-warn"></div>
+
+<div id="w-fl"><h2 class="sub">いつもらえる？ <button type="button" class="i" data-tip="休む日づけの順番です。お金はあとから振り込まれます。育休の給付は、ふつう2か月ごとに、会社を通して申請します。" aria-label="説明">i</button></h2>
+<ol class="flow" id="flow"></ol></div>
+<div id="w-mo"><h2 class="sub">育休の給付（1か月ごと） <button type="button" class="i" data-tip="育休が始まった日から1か月ごとに、30日分として計算します。さいごの月は、休んだ日数分です。" aria-label="説明">i</button></h2>
+<ol class="mo" id="mo"></ol></div>
+<div id="w-eq"><h2 class="sub">計算のしかた <button type="button" class="i" data-tip="入れてもらった数字を、国の決まった式にあてはめています。1円未満のあつかいで、少しずれることがあります。" aria-label="説明">i</button></h2>
+<ul class="eq" id="eq"></ul></div>
+
+<h2 class="sub">公式のページ <button type="button" class="i" data-tip="このツールを作るときに確かめたページです。" aria-label="説明">i</button></h2>
+<ul class="lk"><li><a href="https://www.kyoukaikenpo.or.jp/benefit/childbirth/001/index.html" target="_blank" rel="noopener">出産手当金（協会けんぽ）</a></li><li><a href="https://www.kyoukaikenpo.or.jp/benefit/childbirth/002/" target="_blank" rel="noopener">出産育児一時金（協会けんぽ）</a></li><li><a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000135090_00001.html" target="_blank" rel="noopener">育児休業等給付について（厚生労働省）</a></li><li><a href="https://www.nenkin.go.jp/service/kokunen/menjo/ikujimenjo.html" target="_blank" rel="noopener">国民年金の育児免除（日本年金機構）</a></li></ul>
+<p class="src">育休の給付は、2026年8月〜2027年7月の上限額で計算しています（最終確認 2026年12月26日）。めやすなので、正しい金額は健康保険やハローワークが決めます。</p>
+<div class="nv one"><button type="button" class="ghost" id="again">質問にもどる</button></div>
+</div>
+
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>出産と育児でもらえるお金は3つ</h2>
+<p>1つ目は、出産の費用にあてる<mark class="t">出産育児一時金</mark>で、赤ちゃん1人につき<b>50万円</b>です。2つ目は、産休の間に健康保険から出る<mark class="t">出産手当金</mark>。3つ目は、育休の間に雇用保険から出る<mark class="t">育児休業給付金</mark>です。<mark class="k">一時金は、扶養の人や国民健康保険の人にも出ますが、あとの2つは会社などで保険に入っている人のしくみです。</mark></p>
+<h2>産休はいつからいつまで？</h2>
+<p>出産手当金の対象は、予定日の<b>42日前</b>（ふたご以上は98日前）から、出産のあと<b>56日</b>までです。予定日どおりなら、出産の日をふくめて<b>98日</b>になります。予定日より遅く生まれたときは、遅れた日の分もふえます。1日の金額は、<mark class="t">標準報酬月額</mark>の平均を30で割った額の3分の2です。</p>
+<h2>育休の給付はいくら？</h2>
+<p>休む前の6か月の給料を180で割った1日分に、はじめの180日は<b>67％</b>、181日目からは<b>50％</b>をかけます。月給24万円の人なら、30日で<b>160,800円</b>、181日目からは<b>120,000円</b>です。給料が高い人には上限があり、30日で<b>332,454円</b>（67％のとき）です。</p>
+<h2>パパも育休をとると増える？</h2>
+<p>両方の親が、生まれてすぐの時期に<b>14日以上</b>の育休をとると、はじめの28日分に<b>13％</b>が上乗せされます（<mark class="t">出生後休業支援給付金</mark>）。<mark class="k">67％と合わせて80％になり、税金や保険料がかからない分、手取りではほとんどへりません。</mark>パパは、生まれてから8週間のうちに休むことが条件です。</p>
+<h2>育休はいつまでのばせる？</h2>
+<p>給付は、ふつう子が1歳になる前までです。保育所に入れないなどの理由があれば、<b>1歳6か月</b>、さらに<b>2歳</b>までのばせます。申しこんだ記録などがいるので、早めに市区町村と会社に確かめておきましょう。</p>
+<p>このツールは、決まった式でめやすを出すものです。内容は<b>2026年12月</b>に、協会けんぽ・厚生労働省・日本年金機構のページをもとに確かめました。</p>
+</section>
+<div id="related"></div>
+</main>
+<footer>© べんりツール箱</footer>
+<dialog id="howto" class="help">
+<h2>使い方</h2>
+<ol><li>産む人か、パートナーかを選びます。</li><li>予定日・給料・育休の長さを入れます。</li><li>もらえる合計と、いつ・いくらかが出ます。答えはあとから直せます。</li></ol>
+<div class="tips">ママとパパの両方の分を知りたいときは、1人ずつ計算して足してください。</div>
+<button class="close">閉じる</button>
+</dialog>
+<script>
+// 出産・育児のお金の計算。数字の確認元は docs/hoken-map.md。LAW は毎年4月（avg）と8月（wmax・wmin）に確かめる。出産の新しいしくみは2028年6月まで
+const LAW={checked:'2026-12-26',avg:320000,ichi:500000,wmax:16540,wmin:3203}; // avg=加入12か月未満の平均額（2025年4月から）、ichi=出産育児一時金、w=育休の1日の給料の上限と下限（2026年8月〜2027年7月）
+// 標準報酬月額（健康保険 1〜50等級）。給料が HL[i] 円より少なければ HS[i]
+const HS=[58000,68000,78000,88000,98000,104000,110000,118000,126000,134000,142000,150000,160000,170000,180000,190000,200000,220000,240000,260000,280000,300000,320000,340000,360000,380000,410000,440000,470000,500000,530000,560000,590000,620000,650000,680000,710000,750000,790000,830000,880000,930000,980000,1030000,1090000,1150000,1210000,1270000,1330000,1390000];
+const HL=[63000,73000,83000,93000,101000,107000,114000,122000,130000,138000,146000,155000,165000,175000,185000,195000,210000,230000,250000,270000,290000,310000,330000,350000,370000,395000,425000,455000,485000,515000,545000,575000,605000,635000,665000,695000,730000,770000,810000,855000,905000,955000,1005000,1055000,1115000,1175000,1235000,1295000,1355000];
+const std=p=>{const i=HL.findIndex(x=>p<x);return HS[i<0?HS.length-1:i]};
+const D=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(Date.UTC(a,b-1,c))},S=d=>d.toISOString().slice(0,10);
+const addD=(s,n)=>{const d=D(s);d.setUTCDate(d.getUTCDate()+n);return S(d)};
+const addM=(s,n)=>{const d=D(s),y=d.getUTCFullYear(),m=d.getUTCMonth()+n,l=new Date(Date.UTC(y,m+1,0)).getUTCDate();return S(new Date(Date.UTC(y,m,Math.min(d.getUTCDate(),l))))};
+const diff=(a,b)=>Math.round((D(b)-D(a))/864e5);
+
+// 出産手当金の1日の金額: 平均÷30（10円未満を四捨五入）×2/3（1円未満を四捨五入）
+function teate(h,short){const b=short?Math.min(h,LAW.avg):h,d=Math.round(b/300)*10;return{b,d,y:Math.round(d*2/3)}}
+// 産休の期間。due=予定日、birth=生まれた日、k=赤ちゃんの人数。予定日の42日前（ふたご以上は98日前）から、産後56日まで
+function sankyu(due,birth,k){const f=addD(due,-(k>1?97:41)),from=f<birth?f:birth,to=addD(birth,56);return{from,to,days:diff(from,to)+1}}
+// 育休の給付。1か月ごとに30日分（さいごの月は休んだ日数）。180日目までは67%、そのあと50%
+function ikukyu(pay,from,to){
+  const w=Math.min(LAW.wmax,Math.max(LAW.wmin,Math.floor(pay/30))),u=[];let used=0;
+  for(let i=0;i<40;i++){const s=addM(from,i),e=addD(addM(from,i+1),-1);if(s>to)break;
+    const d=e<=to?30:Math.min(30,diff(s,to)+1),a=Math.max(0,Math.min(d,180-used)),b=d-a;used+=d;
+    u.push({s,e:e<=to?e:to,d,a,b,y:Math.floor(w*a*67/100)+Math.floor(w*b*50/100)})}
+  return{w,u,sum:u.reduce((x,y)=>x+y.y,0),high:pay/30>LAW.wmax,low:pay/30<LAW.wmin}}
+// 出生後休業支援給付金（13%・28日まで）。対象の期間に14日以上休んだとき
+function plus(w,from,to,due,birth,mama){const a=due<birth?due:birth,z=addD(due>birth?due:birth,mama?112:56),s=from>a?from:a,e=to<z?to:z,d=s>e?0:diff(s,e)+1;
+  return d<14?{d:0,y:0,few:d}:{d:Math.min(28,d),y:Math.floor(w*Math.min(28,d)*13/100)}}
+// 子が〇か月になる日の前日まで（誕生日の前々日）
+const until=(birth,m)=>addD(addM(birth,m),-2);
+
+const $=id=>document.getElementById(id),rv=n=>{const e=document.querySelector(`input[name=${n}]:checked`);return e?e.value:''};
+const yen=n=>Math.floor(n).toLocaleString('ja-JP')+'円',jd=s=>{const[y,m,d]=s.split('-');return `${+y}年${+m}月${+d}日`};
+const pv=id=>{const x=parseFloat($(id).value);return isFinite(x)&&x>0?x:0},on=id=>$(id).checked;
+const mama=()=>rv('who')==='m',emp=()=>on('h-ken')&&mama()||on('h-koyo');
+
+// ---- 質問の進み方 ----
+const Q=['who','ins','day','pay','iku','sp'],NM={who:'だれ',ins:'保険',day:'生まれる日',pay:'給料',iku:'育休',sp:'上乗せ13％'};
+const list=()=>Q.filter(q=>q==='pay'?emp():q==='iku'?on('h-koyo'):q==='sp'?on('h-koyo')&&rv('iku')!=='no':true);
+let cur='who',edit=false,last=null;
+const SK='benri-shussan-step',keep=v=>{try{if(localStorage.getItem('bt-memo-off')!=='1')localStorage.setItem(SK,v)}catch(e){}};
+const kids=()=>+rv('kids')||1,due=()=>$('due').value,birth=()=>$('birth').value||due();
+// 育休のはじまりと終わり。ママは産休が終わった次の日から
+function leave(){const b=birth();if(!b)return null;const f=mama()?addD(b,57):($('st').value||b),k=rv('iku');
+  return{f,t:k==='y1'?until(b,12):k==='y15'?until(b,18):k==='y2'?until(b,24):$('en').value}}
+function check(q){
+  if(q==='who'&&!rv(q))return'どちらかを選んでください。';
+  if(q==='day'){if(!due())return'出産予定日を入れてください。わからなければ、だいたいの日で大丈夫です。';if(due()<'2025-04-01'||due()>'2035-12-31')return'予定日を確かめてください。2025年4月からあとの出産を計算できます。';
+    if($('birth').value&&Math.abs(diff(due(),$('birth').value))>120)return'予定日と生まれた日が、はなれすぎているようです。'}
+  if(q==='pay'){if(!pv('pay'))return'給料を入れてください。0円では計算できません。';if(pv('pay')<10000)return'金額が小さすぎるようです。「24万円」なら 240000 と入れてください。'}
+  if(q==='iku'){const k=rv('iku');if(!k)return'どれか1つを選んでください。';if(k==='no')return'';const l=leave();
+    if(l&&!mama()&&l.f<(due()<birth()?due():birth()))return'育休のはじめの日は、生まれる日か予定日からあとにしてください。';
+    if(k==='date'){if(!l.t)return'育休の終わりの日を入れてください。';if(l.t<l.f)return'終わりの日が、はじめの日（'+jd(l.f)+'）より前になっています。';if(l.t>until(birth(),24))return'育休の給付は、子が2歳になる前まで（'+jd(until(birth(),24))+'）です。'}
+    else if(l&&l.f>l.t)return'育休のはじめの日を確かめてください。'}
+  if(q==='sp'&&!rv('sp'))return'どちらかを選んでください。';
+  return''}
+function sync(){const m=mama();$('w-ken').hidden=!m;$('f-st').hidden=m;$('f-en').hidden=rv('iku')!=='date';$('w-short').hidden=!(m&&on('h-ken'));
+  $('sp-h').firstChild.textContent=m?'パパ（パートナー）も、育休をとりますか？ ':'ママは、産休か育休をとりますか？ ';
+  $('sp-y').textContent=m?'14日以上とる。または、あてはまる事情がある':'とる。または、あてはまる事情がある';$('sp-s').textContent=m?'パートナーが自営業・無職・ひとり親などのときは、とらなくても対象です':'ママが自営業・専業主婦などのときも、対象です'}
+function show(focus){
+  const L=list();if(!L.includes(cur))cur='who';const i=L.indexOf(cur);
+  document.querySelectorAll('.q').forEach(s=>s.hidden=s.dataset.q!==cur);
+  $('dots').innerHTML=L.map((_,k)=>`<i class="${k<=i?'d':''}"></i>`).join('');$('step').textContent=`しつもん ${i+1}／${L.length}`;
+  $('back').hidden=!i&&!edit;$('nv').classList.toggle('one',!i&&!edit);
+  $('back').textContent=edit?'結果にもどる':'もどる';$('next').textContent=edit?'直して結果を見る':i===L.length-1?'結果を見る':'つぎへ';
+  $('err').textContent='';sync();
+  if(focus){document.querySelector(`.q[data-q=${cur}] h2`).focus({preventScroll:true});$('dots').scrollIntoView({block:'start'})}}
+function mode(res,focus){document.body.className=res?'showing':'asking';keep(res?'out':cur);
+  if(res){result();if(focus){$('out-h').focus({preventScroll:true});$('out-h').scrollIntoView({block:'start'})}}else show(focus)}
+const firstBad=()=>list().find(q=>check(q));
+function finish(){const bad=firstBad();if(bad){const m=check(bad);cur=bad;mode(false,true);$('err').textContent=m;return}edit=false;mode(true,true)}
+$('next').addEventListener('click',()=>{const e=check(cur);if(e){$('err').textContent=e;return}
+  const L=list(),i=L.indexOf(cur);
+  // 直した答えで質問がふえたら、つづけて聞く
+  if(edit){const m=L.slice(i+1).find(q=>check(q));if(m){cur=m;mode(false,true);return}}
+  if(edit||i===L.length-1)finish();else{cur=L[i+1];mode(false,true)}});
+$('back').addEventListener('click',()=>{if(edit){finish();return}const L=list(),i=L.indexOf(cur);if(i>0){cur=L[i-1];mode(false,true)}});
+$('chips').addEventListener('click',e=>{const b=e.target.closest('[data-e]');if(!b)return;edit=true;cur=b.dataset.e;mode(false,true)});
+$('again').addEventListener('click',()=>{edit=false;cur='who';mode(false,true)});
+// ---- 結果 ----
+function result(){
+  const m=mama(),k=kids(),b=birth(),p=pv('pay'),W=[],E=[],F=[],L=[],io=rv('iku'),IK={no:'とらない',y1:'1歳まで',y15:'1歳6か月まで',y2:'2歳まで',date:$('en').value?jd($('en').value)+'まで':''};
+  const C={who:m?'産む人':'パートナー',ins:[m&&on('h-ken')?'会社の健康保険':'',on('h-koyo')?'雇用保険':''].filter(Boolean).join('・')||'なし',day:jd(b)+(k>1?'・ふたご以上':''),pay:'月'+yen(p),iku:IK[io],sp:rv('sp')==='y'?'対象':'対象外'};
+  $('chips').innerHTML=list().map(q=>`<button type="button" data-e="${q}">${NM[q]}: <b>${C[q]}</b></button>`).join('');
+  let te=0,iku=0,ich=m?LAW.ichi*k:0,sk=null;
+  if(m)F.push([b>=today()?'赤ちゃんが生まれる':'赤ちゃんが生まれた',`${jd(b)}。出産育児一時金 <b class="y">${yen(ich)}</b>。ふつうは病院に直接払われて、出産費用から引かれます`,b]);
+  if(m&&on('h-ken')){const q=teate(std(p),on('short'));sk=sankyu(due(),b,k);te=q.y*sk.days;
+    F.push(['産休に入る',`${jd(sk.from)}から${jd(sk.to)}までの${sk.days}日分。出産手当金 <b class="y">${yen(te)}</b>`,sk.from]);
+    E.push(`<b>出産手当金</b>: 給料 ${yen(p)} → 標準報酬月額 ${yen(std(p))}`+(on('short')&&std(p)>LAW.avg?`（12か月未満なので ${yen(LAW.avg)} で計算）`:''));
+    E.push(`${yen(q.b)} ÷ 30日 ＝ ${yen(q.d)}、× 2/3 ＝ 1日 <b>${yen(q.y)}</b>`);E.push(`${yen(q.y)} × ${sk.days}日 ＝ <b>${yen(te)}</b>`);
+    W.push('出産手当金は、産休の間に給料が出ないときの金額です。休みに入る日を42日前より遅らせると、働いた日の分はへります。')}
+  let r=null,x={d:0,y:0};
+  if(on('h-koyo')&&io!=='no'){const l=leave();r=ikukyu(p,l.f,l.t);if(rv('sp')==='y')x=plus(r.w,l.f,l.t,due(),b,m);iku=r.sum+x.y;
+    const n=r.u.reduce((a,z)=>a+z.d,0),n1=r.u.reduce((a,z)=>a+z.a,0),n2=n-n1;
+    F.push(['育休に入る',`${jd(l.f)}から${jd(l.t)}まで。給付は合計 <b class="y">${yen(iku)}</b>`,l.f]);
+    if(n2)F.push(['181日目から少し下がる','給料の67％から、50％に変わります',r.u.find(z=>z.b).s]);
+    E.push(`<b>育休の給付</b>: 給料 ${yen(p)} ÷ 30日 ＝ 1日 <b>${yen(r.w)}</b>`+(r.high?'（上限の金額）':r.low?'（いちばん低い金額）':''));
+    E.push(`${yen(r.w)} × ${n1}日 × 67％`+(n2?` ＋ ${yen(r.w)} × ${n2}日 × 50％`:'')+` ＝ <b>${yen(r.sum)}</b>`);
+    if(x.y)E.push(`上乗せ（出生後休業支援給付金）: ${yen(r.w)} × ${x.d}日 × 13％ ＝ <b>${yen(x.y)}</b>`);
+    L.push(...r.u.map((z,i)=>`<li>${i+1}か月目（${+z.s.slice(5,7)}/${+z.s.slice(8)}〜${+z.e.slice(5,7)}/${+z.e.slice(8)}）<b>${yen(z.y)}</b></li>`));if(x.y)L.push(`<li>上乗せ（1回だけ）<b>${yen(x.y)}</b></li>`);
+    if(rv('sp')==='y'&&!x.y)W.push('上乗せの13％は、生まれてから8週間（産んだ人は16週間）のうちに<b>14日以上</b>休むともらえます。いまの日づけでは対象になりません。');
+    if(['y15','y2'].includes(io)||io==='date'&&l.t>until(b,12))W.push(m?'1歳をすぎて給付をもらえるのは、保育所に入れないなどの理由があるときだけです。早めに保育所の申しこみをしておくことが条件になります。':'1歳をすぎて給付をもらえるのは、保育所に入れないなどの理由があるとき（両親で育休をとるときは、1歳2か月までのばせることもあります）です。');
+    W.push('育休の給付には、休む前の2年間に、11日以上働いた月が<b>12か月以上</b>あることなどの条件があります。');
+    W.push('育休中に働いて給料が出ると、給付がへったり、なくなったりすることがあります。')}
+  if(m&&!on('h-ken'))W.push('出産手当金は、<b>自分が</b>会社の健康保険に入っている人だけのしくみです。国民健康保険や扶養の人には、ふつう出ません。');
+  if(m)W.push('一時金は1人50万円で計算しました。産科医療補償制度に入っていない病院での出産や、22週より前の出産は<b>48万8,000円</b>です。');
+  if(m&&(b>'2027-03-31'))W.push('出産のお金のしくみは、法律が変わって<b>2028年6月ごろまで</b>に新しくなります。始まる日はまだ決まっていないので、いまの決まりで計算しています。');
+  if(!m)W.push('出産育児一時金は、産む人の側で計算しています。産む人があなたの扶養に入っているときは、あなたの健康保険から同じ額が出ます。');
+  if(!on('h-koyo')&&!(m&&on('h-ken')))W.push('自営業・学生などで国民年金を払っている人は、産む前後の4か月（ふたご以上は6か月）と、2026年10月からは育児中の保険料も、届け出ると<b>払わなくてよく</b>なります。払ったことになるので、将来の年金はへりません。');
+  else W.push('産休・育休の間は、会社が届け出ると、健康保険と厚生年金の<b>保険料がかかりません</b>。');
+  const tot=te+iku+ich;last={tot,te,iku,ich};
+  $('r-main').classList.toggle('late',!tot);$('big').textContent=tot?yen(tot):'もらえるお金はなさそうです';
+  $('big-s').innerHTML=tot?[te?`出産手当金 ${yen(te)}`:'',iku?`育休の給付 ${yen(iku)}`:'',ich?`一時金 ${yen(ich)}`:''].filter(Boolean).join(' ＋ '):io==='no'&&on('h-koyo')?'育休をとると、給付が出ます。「育休」を押して変えてみてください。':'育休の給付をもらえるのは、雇用保険に入っている人です。';
+  $('s-t').textContent=yen(te);$('s-i').textContent=yen(iku);$('s-k').textContent=yen(ich);
+  F.sort((a,c)=>a[2]<c[2]?-1:1);$('w-fl').hidden=!F.length;$('flow').innerHTML=F.map(a=>`<li><b>${a[0]}</b>${a[1]}</li>`).join('');
+  $('w-eq').hidden=!E.length;$('eq').innerHTML=E.map(a=>`<li>${a}</li>`).join('');$('w-mo').hidden=!L.length;$('mo').innerHTML=L.join('');
+  $('r-warn').innerHTML=W.length?`<div class="warn"><b>気をつけること</b><ul>${W.map(a=>`<li>${a}</li>`).join('')}</ul></div>`:''}
+const today=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`};
+document.querySelector('main').addEventListener('change',e=>{if(!e.target.closest('#ask'))return;$('err').textContent='';sync();if(document.body.className==='showing'){if(firstBad()){cur=firstBad();mode(false)}else result()}else if(['who','iku'].includes(e.target.name)||/^h-/.test(e.target.id))show()});
+window.btShare=()=>{if(document.body.className!=='showing'||!last||!last.tot)return'';return `もらえるお金の合計: ${yen(last.tot)}\n`+(last.te?`出産手当金: ${yen(last.te)}\n`:'')+(last.iku?`育休の給付: ${yen(last.iku)}\n`:'')+(last.ich?`出産育児一時金: ${yen(last.ich)}\n`:'')+'\n※計算しためやすです'};
+document.querySelector('input[name=kids][value="1"]').checked=true;
+show();
+// 覚えておいた答えがもどったあと、前の続きから
+window.addEventListener('load',()=>{let k='';try{if(localStorage.getItem('bt-memo-off')!=='1')k=localStorage.getItem(SK)||''}catch(e){}
+  sync();const L=list();if(k==='out'&&!firstBad())mode(true);else if(L.includes(k)&&!L.slice(0,L.indexOf(k)).some(q=>check(q))){cur=k;show()}});
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
