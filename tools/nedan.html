@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ハンドメイドの値段の決め方・計算｜材料費・作る時間・手数料から赤字にならない価格 | べんりツール箱</title>
+<meta name="description" content="ハンドメイド作品をいくらで売るかを計算する無料ツール。材料費（1個分に自動で換算）・作る時間とほしい時給・販売手数料・送料・出店料から、赤字にならない値段と、時給も出る値段がわかる。考えている値段だと時給いくらか、月の目標に何個売ればいいかの計算も可能。入力はブラウザ内だけで処理します。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.note{font-size:.85rem;color:var(--sub)}
+.opts>div{min-width:0}
+.opts h3{font-size:.95rem;margin:4px 0 0;display:flex;align-items:center;gap:6px}
+.md{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0 12px}
+.md.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.md label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-align:center;min-height:46px;padding:6px 4px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:700;font-size:.9rem;line-height:1.35;cursor:pointer}
+.md small{font-weight:500;font-size:.72rem;color:var(--sub)}
+.md input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0}
+.md label:has(input:checked){background:var(--accent);color:#fff;border-color:var(--accent)}
+.md label:has(input:checked) small{color:#dbeafe}
+.md label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts .md{margin:0}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g2>div{min-width:0}
+.tm{display:flex;align-items:center;gap:6px}
+.opts .tm input{width:100%;min-width:0;font-size:16px}
+.opts select{width:100%;font-size:16px}
+.tm span{flex:none;font-size:.9rem;white-space:nowrap}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.quick button{padding:6px 11px;font-size:.84rem;min-height:36px;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.7rem;font-weight:800;color:#1d4ed8;line-height:1.35;overflow-wrap:anywhere}
+.res .big small{font-size:.95rem;font-weight:600;color:var(--sub)}
+.res .sub{margin:6px 0 0;font-size:.92rem;line-height:1.8}
+.res svg{display:block;width:100%;height:auto;margin:10px 0 2px}
+.res ol,.res ul{margin:8px 0 0;padding-left:1.4em;line-height:1.8;font-size:.95rem}
+.warn{color:#b45309;font-weight:700;line-height:1.6;margin:6px 0 0;font-size:.92rem}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+.tw table{width:100%;border-collapse:collapse;font-size:.9rem}
+.tw th,.tw td{border-bottom:1px solid var(--line);padding:8px;text-align:right;white-space:nowrap}
+.tw th:first-child,.tw td:first-child{text-align:left}
+.tw th{background:#f8fafc;color:var(--sub);font-size:.8rem}
+.tw tr:last-child td{border-bottom:0}
+.tw tr.on td{background:#eff6ff;font-weight:700}
+.mts{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.mt{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:grid;grid-template-columns:minmax(0,1fr);gap:7px}
+.mt .hd{display:flex;gap:6px;align-items:center}
+.mt .hd input{flex:1;min-width:0;font-size:16px}
+.mt .hd button{flex:none;padding:8px 11px;background:#fff;color:#64748b;border:1px solid var(--line)}
+.mt .q{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.mt .q label{display:block;font-size:.76rem;color:var(--sub);font-weight:700;min-width:0;line-height:1.5}
+.opts .mt .q input{width:100%;font-size:16px;padding:8px 6px}
+.mt .c{font-size:.88rem;text-align:right;font-weight:700}
+.tier{display:grid;gap:8px;margin:8px 0 0}
+.tier div{display:flex;justify-content:space-between;align-items:center;gap:8px;border-radius:10px;padding:9px 12px;background:#f8fafc;border:1px solid var(--line);line-height:1.4}
+.tier span{font-size:.88rem;font-weight:700;display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+.tier b{font-size:1.25rem;white-space:nowrap}
+.tier .m{background:#eff6ff;border:2px solid #2563eb}.tier .m b{font-size:1.65rem;color:#1d4ed8}
+.bar{display:flex;height:22px;border-radius:8px;overflow:hidden;margin:12px 0 4px;background:#f1f5f9}.bar i{display:block;height:100%}
+.leg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.82rem}.leg span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;background:var(--c)}
+.neg{color:#dc2626}
+.tw tr.pk{cursor:pointer}
+.g2,.mt .q{align-items:end}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>ハンドメイドの値段決め</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">材料費・作る時間・手数料・送料から、ハンドメイド作品の「赤字にならない値段」と「自分の時給も出る値段」を計算します。考えている値段だと時給いくらになるか、月の目標には何個売ればいいかの計算も可能。入力内容は送信されません。</p>
+<p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
+
+<div class="opts">
+  <h3>① 1個の材料費 <button type="button" class="i" data-tip="袋や巻きで買った材料は、「買った値段÷買った量×1個に使う量」で1個分に直します。10個入り500円のパーツを2個使うなら100円です。" aria-label="説明">i</button></h3>
+  <div class="mts" id="mts"></div>
+  <button type="button" class="ghost" id="add">＋ 材料をふやす</button>
+  <div><div class="lbl"><label for="pk">台紙・袋・箱など（1個分）</label> <button type="button" class="i" data-tip="台紙、OPP袋、緩衝材、ショップカードなど、1個売るたびに使うものの代金です。小さくても数が増えると効いてきます。" aria-label="説明">i</button></div><div class="tm"><input id="pk" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 40"><span>円</span></div></div>
+</div>
+
+<div class="opts">
+  <h3>② 作る時間と自分の時給 <button type="button" class="i" data-tip="自分が働いた分のお金です。ここを0にすると、材料費だけを取りもどす値段になり、作るほどつかれてしまいがちです。" aria-label="説明">i</button></h3>
+  <div class="g2">
+    <div><div class="lbl"><label for="mi">1個の時間</label> <button type="button" class="i" data-tip="1個を作るのにかかる時間です。写真をとる・出品する・包む時間も足すと、本当の時給に近くなります。まとめて作るときは、全部の時間÷個数です。" aria-label="説明">i</button></div><div class="tm"><input id="mi" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 40"><span>分</span></div></div>
+    <div><div class="lbl"><label for="wg">ほしい時給</label> <button type="button" class="i" data-tip="自分の作業に、1時間いくらほしいかです。参考に、2026年度の最低賃金の全国平均は1,177円です（自分で作って売る場合に、この金額を守る決まりはありません）。" aria-label="説明">i</button></div><div class="tm"><input id="wg" type="number" inputmode="numeric" min="0" placeholder="例: 1200"><span>円</span></div></div>
+  </div>
+</div>
+
+<div class="opts">
+  <h3>③ 売るときにかかるお金 <button type="button" class="i" data-tip="アプリやお店に引かれるお金と、送るためのお金です。" aria-label="説明">i</button></h3>
+  <div><div class="lbl"><label for="fr">販売手数料</label> <button type="button" class="i" data-tip="売れたときに引かれる割合です。変わることがあるので、使うアプリのヘルプで最新の%を確かめてください。お店に置いてもらう「委託販売」なら、お店の取り分の%を入れます。" aria-label="説明">i</button></div><div class="tm"><input id="fr" type="number" inputmode="decimal" min="0" max="95" step="any" placeholder="例: 10"><span>%</span></div></div>
+  <div><div class="lbl"><label for="sp">送料</label> <button type="button" class="i" data-tip="1個を送るのにかかる送料です。イベントや委託で手わたしするなら空欄のままで大丈夫です。" aria-label="説明">i</button></div><div class="tm"><input id="sp" type="number" inputmode="numeric" min="0" placeholder="例: 210"><span>円</span></div></div>
+  <div><div class="lbl">送料はだれが払う？ <button type="button" class="i" data-tip="「値段にふくめる」は送料こみ（送料無料）で売る形。「別でもらう」は、値段とは別に、買う人から送料をもらう形です。" aria-label="説明">i</button></div>
+    <div class="md"><label><input type="radio" name="sm" value="1" checked>値段にふくめる<small>送料こみ</small></label><label><input type="radio" name="sm" value="2">別でもらう<small>買う人が払う</small></label></div></div>
+  <div id="fsw" hidden><div class="lbl">送料にも手数料がかかる？ <button type="button" class="i" data-tip="アプリによっては、値段と送料を足した金額に手数料がかかります。使うアプリのヘルプで「手数料の対象」を確かめてください。" aria-label="説明">i</button></div>
+    <div class="md"><label><input type="radio" name="fs" value="1" checked>かかる</label><label><input type="radio" name="fs" value="0">かからない</label></div></div>
+  <div class="g2">
+    <div><div class="lbl"><label for="fx">まとめてかかるお金</label> <button type="button" class="i" data-tip="イベントの出店料や交通費、ネットショップの月額、道具代など、1個ごとではなくまとめてかかるお金です。" aria-label="説明">i</button></div><div class="tm"><input id="fx" type="number" inputmode="numeric" min="0" placeholder="例: 5000"><span>円</span></div></div>
+    <div><div class="lbl"><label for="fq">それで売る数</label> <button type="button" class="i" data-tip="左のお金で、全部で何個売るつもりかです。5,000円の出店料で50個なら、1個に100円ずつ乗せます。少なめに見ておくと安心です。" aria-label="説明">i</button></div><div class="tm"><input id="fq" type="number" inputmode="numeric" min="0" placeholder="例: 50"><span>個</span></div></div>
+  </div>
+</div>
+
+<div class="opts">
+  <h3>④ 値段のつけ方 <button type="button" class="i" data-tip="失敗した分や新しい道具のために利益を乗せたり、きりのいい値段にそろえたりします。" aria-label="説明">i</button></h3>
+  <div><div class="lbl"><label for="up">上乗せする利益</label> <button type="button" class="i" data-tip="材料費・時給などの合計に、何%足すかです。作りそこない、売れ残り、新しい材料を試すお金の備えになります。" aria-label="説明">i</button></div><div class="tm"><input id="up" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 10"><span>%</span></div></div>
+  <div><div class="lbl">値段の区切り <button type="button" class="i" data-tip="計算した値段を、この単位に切り上げます。" aria-label="説明">i</button></div>
+    <div class="md n3"><label><input type="radio" name="un" value="10" checked>10円</label><label><input type="radio" name="un" value="50">50円</label><label><input type="radio" name="un" value="100">100円</label></div></div>
+</div>
+
+<div class="res" id="res" aria-live="polite"></div>
+
+<div class="opts">
+  <h3>この値段で売ったら？ <button type="button" class="i" data-tip="考えている値段で売ったとき、手元にいくら残り、自分の時給がいくらになるかを確かめます。似た作品の値段を入れてみるのもおすすめです。" aria-label="説明">i</button></h3>
+  <div><div class="lbl"><label for="pr">考えている値段</label> <button type="button" class="i" data-tip="お客さんに見せる、作品の値段です。" aria-label="説明">i</button></div><div class="tm"><input id="pr" type="number" inputmode="numeric" min="0" placeholder="例: 1800"><span>円</span></div></div>
+  <div><div class="lbl"><label for="gl">1か月に稼ぎたい金額</label> <button type="button" class="i" data-tip="材料費や手数料を引いて、自分の手元に残したいお金です。何個売ればいいか、作る時間は何時間かを出します。" aria-label="説明">i</button></div><div class="tm"><input id="gl" type="number" inputmode="numeric" min="0" placeholder="例: 10000"><span>円</span></div></div>
+</div>
+<div class="res" id="res2" aria-live="polite"></div>
+
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>使い方</h2>
+<p>夜の机で、ピアスがひとつ完成。さて、いくらで売りましょう？　似た作品を見て「1,000円くらいかな」と決めたくなりますが、その前に1個の<mark class="t">原価</mark>を出してみてください。材料は袋で買うことが多いので、<mark class="k">買った値段÷買った量×1個に使う量</mark>で1個分に直します。台紙や袋、発送の箱も忘れずに。</p>
+<h2>「材料費の3倍」だけで決めない</h2>
+<p>値段は材料費の3倍、という目安を聞いたことがあるかもしれません。ただ、材料は安くても3時間かかる刺しゅうなら、3倍にしても時給は数十円ということもあります。このツールは、<mark class="t">作る時間</mark>にほしい時給をかけた金額も足して、「<b>赤字にならない値段</b>」と「<b>時給も出る値段</b>」を分けて表示します。前の値段より安く売ると、作るたびにお金が減ります。</p>
+<h2>手数料は「値段」にかかる</h2>
+<p><mark class="t">販売手数料</mark>は、原価ではなく売った値段に対して引かれます。そのため、<mark class="k">値段＝ほしい金額÷（1−手数料の割合）</mark>と、割り算でもどす必要があります。1,000円残したいときに手数料が10%なら、1,100円では10円足りず、1,111円が正解です。送料を別でもらう形でも、送料の分に手数料がかかるアプリがあるので、選べるようにしてあります。お店に置いてもらう<mark class="t">委託販売</mark>なら、お店の取り分を手数料の欄に入れてください。</p>
+<h2>高くなりすぎたら</h2>
+<p>出てきた値段が高いと感じたら、値下げより先に、作る時間を短くできないかを見直してみましょう。同じ形をまとめて作る、下ごしらえを一度に済ませる、材料を多めに買って単価を下げる、といった方法があります。それでも合わないなら、写真や説明で手間が伝わるようにして、値段に納得してもらう道もあります。続けて利益が出るようになったら、<mark class="t">確定申告</mark>が必要になることがあるので、材料のレシートは取っておいてください。入力した内容は、この端末の中だけに保存されます。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>材料の「買った値段・買った量・1個に使う量」を入れます。</li><li>作る時間とほしい時給、手数料と送料を入れます。</li><li>赤字にならない値段と、時給も出る値段が出ます。</li></ol>
+  <div class="tips">💡 「この値段で売ったら？」に考えている値段を入れると、自分の時給がいくらになるかがわかります。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+const $=id=>document.getElementById(id);
+const pos=v=>{v=parseFloat(v);return isFinite(v)&&v>0?v:0},num=id=>pos($(id).value);
+const rv=n=>document.querySelector('input[name='+n+']:checked').value;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const yen=n=>{n=Math.round(n);return (n<0?'−':'')+Math.abs(n).toLocaleString()+'円'};
+const f1=x=>(Math.round(x*10)/10).toLocaleString();
+// 材料の行（自分で保存する。「入力を消す」では common.js の EXTRA で消える）
+const K='benri-nedan-zai',MAX=20,off=()=>{try{return localStorage.getItem('bt-memo-off')==='1'}catch(e){return false}};
+const blank=()=>({n:'',p:'',q:'',u:''});let mts=[];
+try{if(!off())mts=(JSON.parse(localStorage.getItem(K))||[]).slice(0,MAX).map(m=>{const o=blank();for(const k in o)o[k]=String(m[k]||'').slice(0,k==='n'?30:12);return o})}catch(e){}
+if(!mts.length)mts=[blank()];
+const save=()=>{if(off())return;try{localStorage.setItem(K,JSON.stringify(mts))}catch(e){}};
+const mc=m=>pos(m.q)?pos(m.p)/pos(m.q)*pos(m.u):0;
+const mtxt=m=>pos(m.p)&&pos(m.u)&&!pos(m.q)?'<span class="neg">買った量を入れてください</span>':mc(m)?'1個分 '+f1(mc(m))+'円':'1個分 —';
+function rows(){$('mts').innerHTML=mts.map((m,i)=>`<div class="mt" data-i="${i}"><div class="hd"><input data-nosave data-k="n" type="text" maxlength="30" value="${esc(m.n)}" placeholder="材料の名前（例: ビーズ）" aria-label="材料の名前"><button type="button" class="del" aria-label="この材料を消す">✕</button></div>
+<div class="q"><label>買った値段（円）<input data-nosave data-k="p" type="number" inputmode="decimal" min="0" step="any" value="${esc(m.p)}" placeholder="例: 500"></label><label>買った量<input data-nosave data-k="q" type="number" inputmode="decimal" min="0" step="any" value="${esc(m.q)}" placeholder="例: 10"></label><label>1個に使う量<input data-nosave data-k="u" type="number" inputmode="decimal" min="0" step="any" value="${esc(m.u)}" placeholder="例: 2"></label></div><div class="c">${mtxt(m)}</div></div>`).join('');$('add').disabled=mts.length>=MAX}
+$('mts').addEventListener('input',e=>{const r=e.target.closest('.mt'),m=mts[r.dataset.i];m[e.target.dataset.k]=e.target.value;r.querySelector('.c').innerHTML=mtxt(m);save();calc()});
+$('mts').addEventListener('click',e=>{const b=e.target.closest('.del');if(!b)return;mts.splice(b.closest('.mt').dataset.i,1);if(!mts.length)mts=[blank()];save();rows();calc()});
+$('add').addEventListener('click',()=>{if(mts.length>=MAX)return;mts.push(blank());save();rows();$('mts').lastElementChild.querySelector('input').focus()});
+
+function get(){const inc=rv('sm')==='1',sp=num('sp'),fq=Math.floor(num('fq')),fx=num('fx');
+  return{mat:mts.reduce((s,m)=>s+mc(m),0),pk:num('pk'),sp,inc,fs:!inc&&rv('fs')==='1',r:num('fr')/100,mi:num('mi'),wg:num('wg'),fx,fq,fix:fq?fx/fq:0,up:num('up')/100,un:+rv('un')}}
+const fee=(d,p)=>Math.floor((p+(d.fs?d.sp:0))*d.r+1e-9); // 1円未満は切り捨て
+const cost=d=>d.mat+d.pk+d.fix;
+// 値段 p で売ったとき、材料費・送料・手数料などを引いて自分に残るお金
+const left=(d,p)=>p-fee(d,p)-(d.inc?d.sp:0)-cost(d);
+function price(d,want){if(d.r>=.955)return null;const t=want+cost(d)+(d.inc?d.sp:0)+(d.fs?d.sp*d.r:0);
+  let p=Math.max(0,Math.floor((t-2)/(1-d.r)));for(let i=0;i<200&&left(d,p)<want-1e-6;i++)p++;return Math.ceil(p/d.un-1e-9)*d.un}
+const wage=(d,x)=>d.mi?x/d.mi*60:null;
+let share='';
+function calc(){
+  const d=get();$('fsw').hidden=d.inc||!d.sp;
+  const w=d.mi*d.wg/60,base=cost(d)+(d.inc?d.sp:0);share='';
+  if(!base&&!w){$('res').innerHTML='<div class="sub" style="margin:0">材料費や作る時間を入れると、ここに値段が出ます。</div>';$('res2').hidden=true;return}
+  if(d.r>.95){$('res').innerHTML='<div class="sub" style="margin:0">手数料は95%までで計算できます。入れまちがいがないか確かめてください。</div>';$('res2').hidden=true;return}
+  const a=price(d,0),b=price(d,w),addv=(base+w)*d.up,c=price(d,w+addv),m=d.up?c:b,showB=w>0;
+  const tip=(t,x)=>`${t} <button type="button" class="i" data-tip="${x}" aria-label="説明">i</button>`;
+  let o='<div class="lb">1個の値段'+(d.inc&&d.sp?'（送料こみ）':d.sp?'（送料は別）':'')+'</div><div class="tier">';
+  o+=`<div${!showB&&!d.up?' class="m"':''}><span>${tip('赤字にならない値段','材料費・送料・手数料などを払うと、ちょうど残らない値段です。自分の作業代は入っていません。これより安いと、売るたびにお金が減ります。')}</span><b>${yen(a)}</b></div>`;
+  if(showB)o+=`<div${!d.up?' class="m"':''}><span>${tip('時給 '+d.wg.toLocaleString()+'円が出る値段','赤字にならない値段に、作る時間×ほしい時給を足した値段です。')}</span><b>${yen(b)}</b></div>`;
+  if(d.up)o+=`<div class="m"><span>${tip('利益を'+f1(d.up*100)+'%のせた値段','材料費・送料・時給などの合計に、上乗せの利益を足した値段です。')}</span><b>${yen(c)}</b></div>`;
+  const F=fee(d,m),L=left(d,m);
+  o+='</div>';
+  const P=[['材料費',d.mat,'#f59e0b'],['袋・箱',d.pk,'#a855f7'],['まとめてかかるお金',d.fix,'#64748b'],['送料',d.inc?d.sp:0,'#3b82f6'],['手数料',F,'#ef4444'],['自分に残る',L,'#10b981']].filter(x=>x[1]>.04);
+  o+=`<div class="bar" aria-hidden="true">${P.map(x=>`<i style="width:${x[1]/m*100}%;background:${x[2]}"></i>`).join('')}</div><div class="leg">${P.map(x=>`<span style="--c:${x[2]}">${x[0]} ${f1(x[1])}円</span>`).join('')}</div>`;
+  o+=`<div class="sub">${yen(m)}で売ると、手数料などを引いて <b>${f1(L)}円</b> が自分に残ります${d.mi?`（時給にすると ${yen(wage(d,L))}）`:''}。${d.mat?`材料費の約${f1(m/d.mat)}倍の値段です。`:''}</div>`;
+  if(d.fx&&!d.fq)o+='<p class="warn">「それで売る数」が空欄なので、まとめてかかるお金を1個分に分けられません。売る数を入れてください。</p>';
+  if(!d.mi&&d.wg)o+='<p class="warn">「1個の時間」を入れると、時給の分も値段に入ります。</p>';
+  if(d.mi&&!d.wg)o+='<p class="warn">「ほしい時給」が空欄なので、自分の作業代は0円で計算しています。</p>';
+  $('res').innerHTML=o;
+  // 考えている値段
+  const p=num('pr'),g=num('gl'),q=p||m,x=left(d,q);$('res2').hidden=false;
+  let t=`<div class="lb">${tip(yen(q)+' で売ったら'+(p?'':'（上の値段）'),'その値段で1個売れたときに、材料費・送料・手数料などを引いて自分に残るお金です。考えている値段が空欄のときは、上で出した値段で計算します。')}</div><div class="big${x<0?' neg':''}">1個で ${x<0?'−':''}${f1(Math.abs(x))}円<small>${x<0?'の赤字':'残る'}</small></div>`;
+  if(d.mi&&x>=0)t+=`<div class="sub">作る時間で割ると、時給 <b>${yen(wage(d,x))}</b>${d.wg?(wage(d,x)+.5>=d.wg?'。ほしい時給に届いています 👍':`。ほしい時給まで1個あたり ${f1(w-x)}円 足りません`):''}</div>`;
+  if(x<0)t+=`<p class="warn">この値段だと、売るほどお金が減ります。${yen(a)}以上にしましょう。</p>`;
+  if(g&&x>0){const n=Math.ceil(g/x-1e-9);t+=`<div class="sub">月に ${yen(g)} 残すには、<b>${n.toLocaleString()}個</b>${d.mi?`（作る時間は約 ${f1(n*d.mi/60)}時間）`:''}。</div>`;if(d.fix)t+='<div class="note">※「まとめてかかるお金」は、入れた数で割った1個分のまま計算しています。</div>'}
+  else if(g)t+='<div class="sub">残るお金がないので、目標の個数は出せません。</div>';
+  const st=q>=5000?500:q>=2000?200:q>=600?100:50,R=[...new Set([-3,-2,-1,1,2,3].map(i=>Math.round(q/st)*st+i*st).concat(q,a,b))].filter(v=>v>0).sort((u,v)=>u-v);
+  t+=`<div class="tw"><table><thead><tr><th>値段</th><th>1個で残る</th>${d.mi?'<th>時給</th>':''}</tr></thead><tbody>${R.map(v=>{const y=left(d,v);return `<tr class="pk${v===q?' on':''}" data-p="${v}"><td>${yen(v)}</td><td class="${y<0?'neg':''}">${yen(y)}</td>${d.mi?`<td>${y<0?'赤字':yen(wage(d,y))}</td>`:''}</tr>`}).join('')}</tbody></table></div><div class="note">行を押すと、その値段で計算します。</div>`;
+  $('res2').innerHTML=t;
+  share=`赤字にならない値段：${yen(a)}`+(showB?`\n時給${d.wg.toLocaleString()}円が出る値段：${yen(b)}`:'')+(d.up?`\n利益をのせた値段：${yen(c)}`:'')+(p?`\n${yen(p)}で売ると：1個で${yen(x)}${d.mi&&x>=0?'（時給 '+yen(wage(d,x))+'）':''}`:'');
+}
+const mainEl=document.querySelector('main');['input','change'].forEach(t=>mainEl.addEventListener(t,e=>{if(e.target.closest('.memo,.mts')||t==='change'&&e.target.type!=='radio')return;calc()}));
+$('res2').addEventListener('click',e=>{const r=e.target.closest('tr.pk');if(!r)return;$('pr').value=r.dataset.p;$('pr').dispatchEvent(new Event('input',{bubbles:true}))});
+window.btShare=()=>share;
+rows();calc();window.addEventListener('load',calc);
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
