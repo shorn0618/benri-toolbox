@@ -68,7 +68,7 @@
 | H12 ✅ | 点・直線・円の方程式 | tools/zukei-houteishiki.html | 数Ⅱ |
 | H13 ✅ | 高次方程式・複素数・整式のわり算 | tools/koujishiki.html | 数Ⅱ |
 | H14 ✅ | 二項定理・パスカルの三角形 | tools/nikou.html | 数Ⅱ |
-| H15 | 集合と命題 | tools/shuugou.html | 数Ⅰ・数A |
+| H15 ✅ | 集合と命題 | tools/shuugou.html | 数Ⅰ・数A |
 | H16 | 三角形の性質 | tools/sankakukei.html | 数A |
 | H17 | 進数変換 | tools/shinsuu.html | 数A・情報 |
 | H18 | 確率分布・正規分布 | tools/bunpu.html | 数B |
