@@ -71,7 +71,7 @@
 | H15 ✅ | 集合と命題 | tools/shuugou.html | 数Ⅰ・数A |
 | H16 ✅ | 三角形の性質 | tools/sankakukei.html | 数A |
 | H17 ✅ | 進数変換 | tools/shinsuu.html | 数A・情報 |
-| H18 | 確率分布・正規分布 | tools/bunpu.html | 数B |
+| H18 ✅ | 確率分布・正規分布 | tools/bunpu.html | 数B |
 | H19 | 標本調査・推定・検定 | tools/suitei.html | 中3・数Ⅰ・数B |
 | H20 | いろいろな関数の微分 | tools/bibun3.html | 数Ⅲ |
 | H21 | いろいろな関数の積分 | tools/sekibun3.html | 数Ⅲ |

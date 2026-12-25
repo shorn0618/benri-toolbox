@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>確率分布・正規分布の計算｜期待値・分散・標準偏差、二項分布、標準化を途中の式つきで（数B） | べんりツール箱</title>
+<meta name="description" content="数B「統計的な推測」の計算ツール。確率分布の期待値・分散・標準偏差、二項分布の確率、正規分布の確率と標準化を、グラフと途中の式つきで。正規分布表なしで、上位10%の点数や偏差値の割合も！">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lv{display:block;font-size:.82rem;margin:0 0 4px;padding-top:6px}
+.lv b{display:inline-block;background:#dbeafe;color:#1d4ed8;border-radius:6px;padding:1px 8px;margin-right:4px;font-size:.78rem}
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.opts>div{min-width:0}
+.seg2{display:flex;gap:6px;margin:0 0 12px}
+.seg2 label{flex:1;position:relative;display:flex;flex-direction:column;justify-content:center;text-align:center;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 3px;font-size:.88rem;font-weight:700;color:var(--sub);cursor:pointer;line-height:1.4}
+.seg2 small{font-weight:400;font-size:.68rem}
+.seg2 input{position:absolute;left:0;opacity:0;width:1px;height:1px}
+.seg2 label:has(input:checked){background:var(--accent);border-color:var(--accent);color:#fff}
+.seg2 label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts input[type=text]{width:100%;font-size:1.15rem;letter-spacing:.03em}
+.opts select{width:100%}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.85rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.75rem;font-weight:800;color:#1d4ed8;line-height:1.5;overflow-x:auto}
+.res .sub{margin:4px 0 0;font-size:.92rem;line-height:1.7}
+.stats{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+.stat .n{font-size:1.15rem;overflow-wrap:anywhere}
+.stat .n small{display:block;font-size:.8rem;font-weight:600;color:var(--sub)}
+#msg{font-weight:700;line-height:1.6;margin:4px 0 10px;color:#b45309}
+#msg:empty{display:none}
+.f{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.25;margin:0 2px;text-align:center}
+.f>i{align-self:stretch;font-style:normal;padding:0 4px}.f>i:first-child{border-bottom:1.8px solid currentColor}.f>i:last-child:has(.rt){padding-top:3px}
+.res .big .f{font-size:1.4rem}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;gap:8px}
+.steps li{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;counter-increment:s}
+.steps p{margin:0 0 4px;font-size:.88rem;color:var(--sub);line-height:1.6}
+.steps p::before{content:counter(s);display:inline-block;width:1.6em;height:1.6em;line-height:1.6em;border-radius:50%;background:#dbeafe;color:#1d4ed8;font-weight:800;text-align:center;font-size:.78rem;margin-right:7px}
+.ex{font-size:1.08rem;font-weight:600;line-height:2;overflow-x:auto}
+.warn2{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:10px 14px;margin:12px 0;font-size:.9rem;line-height:1.7}
+.ex .f,.read .f{margin:5px 2px}
+.quick button:not(.i){padding:6px 12px;font-size:.85rem;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.opts{gap:12px}
+.v{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:1.06em}
+.res .big{overflow-wrap:anywhere;font-size:1.6rem}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px}
+.box svg{display:block;width:100%;max-width:440px;margin:0 auto}.box text{font-size:10.5px;fill:#64748b}.box text.ax{font:italic 14px Georgia,serif;fill:#1f2328}.box text.p{font-size:12.5px;font-weight:700;fill:#dc2626;paint-order:stroke;stroke:#fff;stroke-width:4px}
+.cap{font-size:.92rem;color:var(--sub);margin:6px 4px 2px;line-height:1.9}
+.gtbl td,.gtbl th{text-align:center!important;padding:8px 6px}.gtbl .f{font-size:.86rem}
+.sepl{border-top:1px dashed var(--line);padding-top:10px}
+.rt{white-space:nowrap}.rt>i{font-style:normal;border-top:1.6px solid currentColor;padding:0 2px 0 1px}
+.rt.tall{display:inline-flex;align-items:stretch;vertical-align:middle}.rt.tall>b{display:flex;align-items:center;font-weight:inherit;transform:scaleY(1.9);margin-right:-1px}.rt.tall>i{padding-top:2px}.rt.tall .f{margin:2px 1px}
+.ex{overflow-wrap:anywhere}.box text.l{font-size:14px;font-weight:700;fill:#1f2328;paint-order:stroke;stroke:#fff;stroke-width:4px}.box text.red{fill:#dc2626}
+.stat .n small{display:block}
+.seg2.w{flex-wrap:wrap}.seg2.w label{flex:1 1 40%}.gtbl-w{overflow-x:auto}.gtbl td{white-space:nowrap}
+.ex,.res .big,.read{white-space:nowrap;overflow-wrap:normal}.res .big.lng{font-size:1.25rem}.res .big.lng .f{font-size:1.1rem}
+.read{font-size:.95rem;color:var(--sub);margin:0;overflow-x:auto;line-height:2.1}.read:empty{display:none}.three{display:grid;gap:12px}
+.box text.p{font-size:14px;paint-order:stroke;stroke:#fff;stroke-width:3.5px}
+.fg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.fg.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.fg .lbl{font-size:.84rem;gap:4px}.grp{border:1px solid var(--line);border-radius:12px;padding:8px 10px 10px}.grp h3{margin:0 0 6px;font-size:.92rem;color:#1d4ed8}.res .big{white-space:nowrap;font-size:1.3rem;line-height:1.9}.res .big .f{font-size:1.1rem}.stat .n{font-size:1.02rem;overflow-x:auto}.stat .n .f{font-size:.92rem}
+.ve{position:relative;display:inline-block;font-family:Georgia,"Times New Roman",serif;font-style:italic;line-height:1;padding-top:.38em}.ve::before{content:"";position:absolute;left:0;right:-1px;top:.2em;border-top:1.4px solid currentColor}.ve::after{content:"";position:absolute;right:-1px;top:.05em;width:.24em;height:.24em;border-top:1.4px solid currentColor;border-right:1.4px solid currentColor;transform:rotate(45deg)}
+.keys{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:8px}.keys button{padding:9px 0;font-size:1.05rem;font-weight:700;background:#fff;color:#1f2328;border:1px solid var(--line);border-radius:10px}
+.kd{margin:0 0 12px}.kd select{width:100%}.keys{margin:0 0 10px}
+.xy{display:grid;grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr) auto;gap:6px;align-items:center;font-size:1.15rem}
+.steps .ex{white-space:normal;line-height:2.2}.res .big{white-space:normal}
+.stats{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.stat .n{white-space:normal}
+.pt{width:100%;border-collapse:collapse;background:#fff;font-size:.95rem}.pt td,.pt th{border:1px solid var(--line);padding:6px 5px;text-align:center;white-space:nowrap}.pt th{background:#f3f6fb;font-weight:700}.tw{overflow-x:auto;margin:0 0 4px}
+.box text.v2{font-size:11px;fill:#1f2328}.box text.z{font-size:10px;fill:#dc2626}
+.nw{white-space:nowrap}
+.fg.g2>div{min-width:0}.fg input{width:100%}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>確率分布・正規分布の計算</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead"><span class="lv"><b>数B</b>統計的な推測（大学の統計にも）</span>期待値・分散・標準偏差、二項分布、正規分布の確率が、グラフと途中の式つきで出ます。正規分布表がなくても大丈夫！</p>
+
+<div class="lbl">すること <button type="button" class="i" data-tip="「確率分布」は表から期待値や分散を、「二項分布」は同じことを何回もくり返すときの確率を、「正規分布」は山の形のグラフの面積（確率）を出します。" aria-label="説明">i</button></div>
+<div class="seg2" role="radiogroup" aria-label="えらぶ"><label><input type="radio" name="mode" id="m1" value="1" checked>確率分布<small>期待値・分散</small></label><label><input type="radio" name="mode" id="m2" value="2">二項分布<small>B(n, p)</small></label><label><input type="radio" name="mode" id="m3" value="3">正規分布<small>N(m, σ²)</small></label></div>
+<p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
+
+<div class="opts" id="b1">
+<div><div class="lbl"><label for="xs">X の値</label> <button type="button" class="i" data-tip="確率変数 X がとる値を、「,」か空白で区切って入れます。例: 0, 1, 2, 3" aria-label="説明">i</button></div><input type="text" id="xs" autocomplete="off" placeholder="例: 0, 1, 2, 3"></div>
+<div><div class="lbl"><label for="ps">確率 P</label> <button type="button" class="i" data-tip="X の値と同じ順番で確率を入れます。わからない確率が1つだけなら x と書くと、合計が1になるように求めます。1, 3, 3, 1 のような回数（整数）でもかまいません。" aria-label="説明">i</button></div><input type="text" id="ps" autocomplete="off" autocapitalize="off" placeholder="例: 1/8, 3/8, 3/8, 1/8"></div>
+<div class="fg g2"><div><div class="lbl"><label for="ya">aX＋b の a</label> <button type="button" class="i" data-tip="Y＝aX＋b の期待値や分散も知りたいときだけ入れます。" aria-label="説明">i</button></div><input type="text" id="ya" autocomplete="off"></div><div><div class="lbl"><label for="yb">b</label> <button type="button" class="i" data-tip="Y＝aX＋b の b です。使わないときは空欄のままでかまいません。" aria-label="説明">i</button></div><input type="text" id="yb" autocomplete="off"></div></div>
+</div>
+<div class="opts" id="b2" hidden>
+<div class="fg g2"><div><div class="lbl"><label for="n">回数 n</label> <button type="button" class="i" data-tip="くり返す回数です。10万回まで入れられます。" aria-label="説明">i</button></div><input type="text" id="n" autocomplete="off" inputmode="numeric"></div><div><div class="lbl"><label for="p">1回の確率 p</label> <button type="button" class="i" data-tip="1回でそれが起こる確率です。1/6 や 0.3、30% のように入れます。" aria-label="説明">i</button></div><input type="text" id="p" autocomplete="off"></div></div>
+<div><div class="lbl"><label for="bk">求める確率</label> <button type="button" class="i" data-tip="起こる回数 X がどんな範囲になる確率かを選びます。" aria-label="説明">i</button></div><select id="bk"><option value="e">ちょうど a 回</option><option value="g">a 回以上</option><option value="l">a 回以下</option><option value="r">a 回以上 b 回以下</option></select></div>
+<div class="fg g2"><div><div class="lbl"><label for="ba">a</label> <button type="button" class="i" data-tip="起こる回数です。0以上の整数を入れます。" aria-label="説明">i</button></div><input type="text" id="ba" autocomplete="off" inputmode="numeric"></div><div id="wbb"><div class="lbl"><label for="bb">b</label> <button type="button" class="i" data-tip="範囲の大きいほうの回数です。" aria-label="説明">i</button></div><input type="text" id="bb" autocomplete="off" inputmode="numeric"></div></div>
+</div>
+<div class="opts" id="b3" hidden>
+<div class="fg g2"><div><div class="lbl"><label for="m">平均 m</label> <button type="button" class="i" data-tip="山のまん中の値です。N(50, 10²) なら 50 です。" aria-label="説明">i</button></div><input type="text" id="m" autocomplete="off"></div><div><div class="lbl"><label for="s">標準偏差 σ</label> <button type="button" class="i" data-tip="ばらつきの大きさです。N(50, 10²) なら 10 です。分散だけわかるときは、√100 のように入れてもかまいません。" aria-label="説明">i</button></div><input type="text" id="s" autocomplete="off"></div></div>
+<div><div class="lbl"><label for="nk">求めるもの</label> <button type="button" class="i" data-tip="上の4つは、範囲から確率（割合）を出します。下の2つは反対に、割合から境目の値を出します。" aria-label="説明">i</button></div><select id="nk"><option value="g">X が a 以上の確率</option><option value="l">X が a 以下の確率</option><option value="r">X が a 以上 b 以下の確率</option><option value="o">X が a 以下、または b 以上の確率</option><option value="t">上位 a ％に入る境目の値</option><option value="c">まん中の a ％が入る範囲</option></select></div>
+<div class="fg g2"><div><div class="lbl"><label for="na" id="lna">a</label> <button type="button" class="i" data-tip="範囲の境目の値です。割合から求めるときは、％の数字を入れます。" aria-label="説明">i</button></div><input type="text" id="na" autocomplete="off"></div><div id="wnb"><div class="lbl"><label for="nb">b</label> <button type="button" class="i" data-tip="範囲のもう1つの境目の値です。" aria-label="説明">i</button></div><input type="text" id="nb" autocomplete="off"></div></div>
+<div><div class="lbl"><label for="N">全体の人数</label> <button type="button" class="i" data-tip="入れると、その範囲におよそ何人（何個）いるかも出ます。いらないときは空欄のままでかまいません。" aria-label="説明">i</button></div><input type="text" id="N" autocomplete="off" inputmode="numeric"></div>
+</div>
+<div class="quick" id="exs" style="margin-top:10px"></div>
+<p id="msg" aria-live="polite"></p>
+<div class="res"><div class="lb"><span id="rl">答え</span> <button type="button" class="i" data-tip="いちばん大事な答えです。分数で書けるときは分数と小数の両方で出します。" aria-label="説明">i</button></div><div class="big" id="r">—</div><p class="sub" id="rs"></p></div>
+<div id="figb" hidden><h2 class="sub">グラフ <button type="button" class="i" data-tip="赤い部分が、求めた確率です。山全体の面積（棒を全部たしたもの）は1です。" aria-label="説明">i</button></h2><div class="box" id="fig"></div><p class="cap" id="cap"></p></div>
+<div class="stats" id="ot"></div>
+<h2 class="sub">途中の式 <button type="button" class="i" data-tip="答えが出るまでの順番です。自分のノートとくらべて、ちがう所をさがしてください。" aria-label="説明">i</button></h2>
+<ol class="steps" id="st"></ol>
+
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>使い方</h2>
+<p>「確率分布」は X の値と確率をならべて入れるだけ。「二項分布」は回数と1回の確率、「正規分布」は平均と標準偏差を入れて、求めたい範囲を選びます。偏差値60以上は上位何％か、上位10％に入るには何点必要か、といった計算も可能です。</p>
+<h2>期待値・分散・標準偏差</h2>
+<p><mark class="t">期待値</mark>（平均）は、<b>値×確率</b>を全部たしたものです。<mark class="t">分散</mark>は平均からのずれを2乗して平均したもので、<mark class="k">分散＝（X²の期待値）−（X の期待値）²</mark> と計算すると楽になります。<mark class="t">標準偏差</mark>は分散の√で、もとの値と同じ単位のばらつきです。Y＝aX＋b にすると、期待値は a 倍して b をたし、分散は a² 倍になります。b をたしてもばらつきは変わりません。</p>
+<h2>二項分布 B(n, p)</h2>
+<p>さいころを何回も投げるように、同じことを n 回くり返して、確率 p のことが起こる回数 X の分布です。期待値は <b>np</b>、分散は <b>np(1−p)</b> で、1つずつ計算しなくても出せます。n が大きいと山の形になり、<mark class="t">正規分布</mark>とほとんど同じになります。</p>
+<h2>正規分布と標準化</h2>
+<p>身長やテストの点のように、平均のまわりに多く集まる左右対称の山の形が正規分布です。どんな正規分布でも、<mark class="k">Z＝（X−平均）÷標準偏差</mark> と<mark class="t">標準化</mark>すれば、平均0・標準偏差1の<mark class="t">標準正規分布</mark>にそろいます。平均から標準偏差1つ分の中に約68％、2つ分の中に約95％が入ります。このツールは面積を直接計算し、正規分布表を使った答えもならべて出します。表は z を小数第2位までにするので、最後のけたが少しちがうことがあります。</p>
+<h2>まちがえやすい所</h2>
+<p>N(50, 100) の 100 は<b>分散</b>で、標準偏差は √100＝10 です。N(m, σ²) の2つめは分散なので、そのまま標準偏差の欄に入れないように気をつけてください。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>「確率分布・二項分布・正規分布」から選びます。</li><li>わかっている数を入れます。</li><li>答えとグラフ、途中の式が出ます。</li></ol>
+  <div class="tips">💡 「例」のボタンを押すと、よく出る問題が入ります。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+const $=id=>document.getElementById(id);
+const bad=m=>{throw{m}};
+//--CORE--
+// ---- 分数（BigInt）
+const gcd=(a,b)=>{if(a<0n)a=-a;if(b<0n)b=-b;while(b)[a,b]=[b,a%b];return a},Q=(n,d=1n)=>{n=BigInt(n);d=BigInt(d);if(d<0n){n=-n;d=-d}const g=gcd(n,d)||1n;return{n:n/g,d:d/g}},qa=(a,b)=>Q(a.n*b.d+b.n*a.d,a.d*b.d),qm=(a,b)=>Q(a.n*b.n,a.d*b.d);
+// ---- √をふくむ数 {√の中: 分数} の和
+const isq=n=>{if(n<2n)return n;let x=1n<<BigInt((n.toString(2).length+1)>>1);for(;;){const y=(x+n/x)>>1n;if(y>=x)return x;x=y}},rt=n=>{let o=1n;const w=isq(n);if(w*w===n)return[w,1n];for(let i=2n;i<5000n&&i*i<=n;i++)while(n%(i*i)===0n){n/=i*i;o*=i}return[o,n]};
+const R=(n,d)=>{const q=Q(n,d);return q.n?{1:q}:{}},O={},I=R(1),clean=x=>{for(const k in x)if(!x[k].n)delete x[k];return x},add=(a,b)=>{const r={...a};for(const k in b)r[k]=r[k]?qa(r[k],b[k]):b[k];return clean(r)},neg=a=>{const r={};for(const k in a)r[k]=Q(-a[k].n,a[k].d);return r},sub=(a,b)=>add(a,neg(b)),mul=(a,b)=>{let r={};for(const i in a)for(const j in b){const[o,m]=rt(BigInt(i)*BigInt(j));r=add(r,{[m]:qm(qm(a[i],b[j]),Q(o))})}return r},zero=a=>!Object.keys(a).length,isQ=a=>Object.keys(a).every(k=>k==='1'),q1=a=>a[1]||Q(0),num=a=>{let s=0;for(const k in a)s+=Number(a[k].n)/Number(a[k].d)*Math.sqrt(+k);return s},sg=a=>zero(a)?0:Math.sign(num(a)),eq=(a,b)=>zero(sub(a,b));
+const pf=n=>{for(let i=2n;i*i<=n;i++)if(n%i===0n)return i;return n},inv=a=>{if(zero(a))throw Error('0');if(isQ(a))return R(a[1].d,a[1].n);const k=Object.keys(a).find(z=>z!=='1'),p=pf(BigInt(k)),A={},B={};for(const i in a){const n=BigInt(i);if(n%p===0n)B[n/p]=a[i];else A[i]=a[i]}const cj=sub(A,mul(B,{[p]:Q(1)}));return mul(cj,inv(sub(mul(A,A),mul(mul(B,B),R(p)))))},div=(a,b)=>mul(a,inv(b)),root=q=>{const[o,m]=rt(q.n*q.d);return q.n?{[m]:Q(o,q.d)}:{}};
+// √(x)。きれいに書けないときは null
+const sqr=x=>{if(isQ(x))return q1(x).n<0n?null:root(q1(x));const K=Object.keys(x).filter(k=>k!=='1');if(K.length!==1||!x[1])return null;const p=x[1],q=x[K[0]],D=qa(qm(p,p),qm(qm(q,q),Q(-BigInt(K[0]))));if(D.n<0n)return null;const s=root(D);if(!isQ(s))return null;const h=Q(1,2),u=qm(qa(p,q1(s)),h),w=qm(qa(p,Q(-q1(s).n,q1(s).d)),h);if(u.n<0n||w.n<0n)return null;return q.n>0n?add(root(u),root(w)):sub(root(u),root(w))};
+let H=true;const plain=f=>{const o=H;H=false;try{return f()}finally{H=o}},fr=(a,b)=>H?`<span class="f"><i>${a}</i><i>${b}</i></span>`:`${/ /.test(a)?`(${a})`:a}/${b}`,rtx=n=>H?`<span class="rt">√<i>${n}</i></span>`:/[ ]/.test(n)?`√(${n})`:`√${n}`,ab=n=>n<0n?-n:n;
+const sh=a=>{const K=Object.keys(a).sort((x,y)=>x-y);if(!K.length)return'0';const L=K.reduce((l,k)=>l/gcd(l,a[k].d)*a[k].d,1n),N=K.map(k=>[a[k].n*L/a[k].d,k]);N.sort((x,y)=>(x[0]<0n)-(y[0]<0n)||x[1]-y[1]);const T=N.map(([n,k],i)=>(i?n<0n?' − ':' ＋ ':n<0n?'−':'')+(k==='1'?ab(n):(ab(n)===1n?'':ab(n))+rtx(k))).join('');if(L===1n)return T;return K.length===1&&N[0][0]<0n?'−'+fr(T.slice(1),L):fr(T,L)},sp=a=>/^−| /.test(plain(()=>sh(a)))?`(${sh(a)})`:sh(a),mi=x=>(''+x).replace('-','−'),dc=(x,k=3)=>mi(+x.toFixed(k)),near=a=>isQ(a)&&q1(a).d===1n?'':` ${isQ(a)&&1000n%q1(a).d===0n?'＝':'≒'} ${dc(num(a))}`,cf=(a,s)=>eq(a,I)?s:eq(a,neg(I))?'−'+s:(Object.keys(a).length>1?`(${sh(a)})`:sh(a))+s,lc=(p,q,x,y)=>{let s=zero(p)?'':cf(p,x);if(!zero(q))s+=s?(sg(q)<0&&Object.keys(q).length===1?' − '+cf(neg(q),y):' ＋ '+cf(q,y)):cf(q,y);return s||'0'};
+// 長さ: {e: きれいな数 or null, x: 小数, t: 表示}
+const len=q=>{const e=sqr(q);return{e,x:Math.sqrt(Math.max(0,num(q))),t:e?sh(e):rtx(sh(q)),q}},lt=l=>l.t+(l.e?near(l.e):` ≒ ${dc(l.x)}`);
+// ---- 数を読む（√・分数・かっこ）
+function rd(s,nm,K){const t=s.normalize('NFKC').toLowerCase().replace(/[−–—ー‐]/g,'-').replace(/[×*・]/g,'*').replace(/÷/g,'/').replace(/sqrt|ルート|るーと/g,'√').replace(/\s/g,'');if(!t)return K?[O,O]:O;let i=0;const er=()=>bad(`「${nm}」の「${(t.slice(i,i+6)||'おわり').replace(/</g,'＜').replace(/&/g,'＆')}」の所が読みとれませんでした。${K?'2・−1/2・k+1・2k':'3・−1/2・√3・2√3・(1+√5)/2'} のように入れてください。`);if(t.length>24)bad(`「${nm}」が長すぎます。`);
+  const pm=(a,b)=>{if(!zero(a[1])&&!zero(b[1]))bad('k² が出てくる成分には、まだ対応していません。');return[mul(a[0],b[0]),add(mul(a[1],b[0]),mul(a[0],b[1]))]},at=()=>{let m;if(t[i]==='('){i++;const r=ex();if(t[i]!==')')er();i++;return r}if(t[i]==='√'){i++;let r;if(t[i]==='('){i++;r=ex();if(t[i]!==')')er();i++}else if(m=t.slice(i).match(/^\d+/)){if(m[0].length>7)bad('√の中の数が大きすぎます。');i+=m[0].length;r=[R(m[0]),O]}else er();if(!zero(r[1])||!isQ(r[0])||sg(r[0])<0)bad('√の中は、0以上のふつうの数にしてください。');return[root(q1(r[0])),O]}if(m=t.slice(i).match(/^(\d*)\.(\d+)|^\d+/)){if(m[0].length>8)bad('数字が長すぎます。');i+=m[0].length;return[m[2]!==undefined?R(BigInt((m[1]||'0')+m[2]),10n**BigInt(m[2].length)):R(m[0]),O]}if(/[a-z]/.test(t[i]||'')){if(!K)bad(`「${nm}」は数だけを入れてください。文字を求めるときは「k を求める」を選びます。`);if(K.n&&K.n!==t[i])bad('文字は1種類だけにしてください。');K.n=t[i++];return[O,I]}er()},tm=()=>{let g=1;while(/[-+]/.test(t[i]||'')){if(t[i]==='-')g=-g;i++}let r=at();while(i<t.length&&!/[-+)]/.test(t[i])){if(t[i]==='/'){i++;const d=at();if(!zero(d[1]))bad('分母に文字は使えません。');if(zero(d[0]))bad('0でわることはできません。');const v=inv(d[0]);r=[mul(r[0],v),mul(r[1],v)]}else{if(t[i]==='*')i++;r=pm(r,at())}}return g<0?r.map(neg):r},ex=()=>{let r=tm();while(/[-+]/.test(t[i]||'')){const u=tm();r=[add(r[0],u[0]),add(r[1],u[1])]}return r};const r=ex();if(i<t.length)er();return K?r:r[0]}
+// ---- 正規分布。p0(z)＝P(0≦Z≦z)、up(z)＝P(Z≧z)
+const phi=z=>Math.exp(-z*z/2)/Math.sqrt(2*Math.PI),up=z=>{if(z<0)return 1-up(-z);if(z<3)return .5-p0(z);let f=z;for(let k=60;k;k--)f=z+k/f;return phi(z)/f},p0=z=>{if(z<0)return-p0(-z);if(z>=3)return .5-up(z);let t=z,s=z;for(let k=1;k<200&&t>1e-18;k++){t*=z*z/(2*k+1);s+=t}return phi(z)*s};
+const btw=(a,b)=>a>0?up(a)-up(b):b<0?up(-b)-up(-a):p0(b)-p0(a),inv0=q=>{let a=0,b=40;for(let i=0;i<200;i++){const m=(a+b)/2;if(up(m)>q)a=m;else b=m}return(a+b)/2};
+// ---- 見た目
+const SUP=n=>(''+n).replace(/-/g,'⁻').replace(/\d/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]),pr=x=>{if(x===0)return'0';if(x>=.00005)return x>.99995&&x<1?'0.9999以上':x.toFixed(4);const e=Math.floor(Math.log10(x)),m=(x/10**e).toFixed(2);return`${m}×10${SUP(e)}`},pc=x=>x>=.0001?`${+(x*100).toFixed(2)}%`:`0.01%未満`,f4=x=>x.toFixed(4),z2=x=>mi((Math.round(x*100+(x<0?-1e-9:1e-9))/100).toFixed(2).replace(/^-0\.00$/,'0.00')),VX='<i class="v">X</i>',VZ='<i class="v">Z</i>';
+const qn=(s,nm)=>{const q=rd(s.replace(/[%％]/g,'/100'),nm);if(!isQ(q))bad(`「${nm}」は、√をふくまない数にしてください。`);return q},int=(s,nm,mx)=>{const q=q1(qn(s,nm));if(q.d!==1n||q.n<0n)bad(`「${nm}」は、0以上の整数を入れてください。`);if(q.n>BigInt(mx))bad(`「${nm}」は ${mx.toLocaleString()} までにしてください。`);return Number(q.n)};
+const small=q=>(''+q1(q).n).length<9&&(''+q1(q).d).length<9,sq=x=>mul(x,x),qv=q=>small(q)?sh(q)+near(q):dc(num(q),6),qs=q=>small(q)?sh(q):dc(num(q),6),sd=q=>{const l=len(q);return small(q)&&l.t.replace(/<[^>]*>/g,'').length<14?l.t+near(l.e):'約'+dc(l.x,4)};
+// ---- 確率分布
+function dist1(xs,ps,ya,yb){const sp_=s=>s.normalize('NFKC').split(/[,、;\s]+/).filter(Boolean),Xs=sp_(xs),Ps=sp_(ps);if(!Xs.length||!Ps.length)bad('X の値と確率の両方を入れてください。');if(Xs.length!==Ps.length)bad(`X の値は ${Xs.length}こ、確率は ${Ps.length}こです。同じ数だけ入れてください。`);if(Xs.length>20)bad('20こまでにしてください。');
+  const X=Xs.map(s=>qn(s,'X の値')),un=Ps.findIndex(s=>/^[xX?a]$/.test(s)),S=[];if(Ps.filter(s=>/^[xX?a]$/.test(s)).length>1)bad('わからない確率は1つだけにしてください。');let P=Ps.map((s,i)=>i===un?O:qn(s,'確率 P'));if(P.some(p=>sg(p)<0))bad('確率にマイナスの数は使えません。');const T=P.reduce(add,O);
+  if(un>=0){const u=sub(I,T);if(sg(u)<0)bad(`わかっている確率の合計が ${sh(T)} で、1をこえています。`);P[un]=u;S.push(['確率の合計は、かならず1です。わからない確率はこれで求めます。',`x ＝ 1 − ${sp(T)} ＝ ${sh(u)}`])}
+  else if(!eq(T,I)){if(P.every(p=>zero(p)||q1(p).d===1n)&&num(T)>1){P=P.map(p=>div(p,T));S.push([`確率のところが整数なので、回数と考えて、合計 ${sh(T)} でわって確率にします。`,P.map((p,i)=>`P(${VX}＝${sh(X[i])}) ＝ ${sh(p)}`).join('、')])}else bad(`確率の合計が ${qv(T)} です。1になるように直してください（わからない確率は x と書けます）。`)}
+  const E=X.reduce((s,x,i)=>add(s,mul(x,P[i])),O),E2=X.reduce((s,x,i)=>add(s,mul(sq(x),P[i])),O),V=sub(E2,sq(E)),tm=f=>X.map((x,i)=>`<span class="nw">${f(x)}×${sp(P[i])}</span>`).join(' ＋ ');
+  S.unshift(['表にすると、こうなります。',`<div class="tw"><table class="pt"><tr><th>X</th>${X.map(x=>`<td>${sh(x)}</td>`).join('')}<th>計</th></tr><tr><th>P</th>${P.map(p=>`<td>${qs(p)}</td>`).join('')}<td>1</td></tr></table></div>`]);
+  S.push(['期待値は、値 × 確率 を全部たします。',`E(${VX}) ＝ ${tm(x=>sp(x))}<br>＝ ${qv(E)}`],['次に、X² の期待値を出します（値を2乗してから確率をかけます）。',`E(${VX}²) ＝ ${tm(x=>sp(x)+'²')}<br>＝ ${qv(E2)}`],['分散は「2乗の期待値 − 期待値の2乗」です。',`V(${VX}) ＝ ${qs(E2)} − ${/^\(/.test(plain(()=>sp(E)))||!small(E)||q1(E).d!==1n?`(${qs(E)})`:sp(E)}² ＝ ${qv(V)}`],['標準偏差は、分散の√です。',`σ(${VX}) ＝ ${sd(V)}`]);
+  const B=[['期待値 E(X)','平均の値です。何回もくり返すと、X の平均はこの値に近づきます。',qv(E)],['分散 V(X)','平均からのずれの2乗を平均したものです。大きいほど散らばっています。',qv(V)],['標準偏差 σ(X)','分散の√です。もとの値と同じ単位で、ばらつきの大きさを表します。',sd(V)]];
+  if(ya.trim()||yb.trim()){const a=ya.trim()?qn(ya,'a'):O,b=yb.trim()?qn(yb,'b'):O,EY=add(mul(a,E),b),VY=mul(sq(a),V);S.push([`Y ＝ aX＋b の期待値は、a 倍して b をたします。`,`E(Y) ＝ ${sp(a)}×${sp(E)} ＋ ${sp(b)} ＝ ${qv(EY)}`],['分散は a² 倍です。b をたしても、散らばりは変わりません。',`V(Y) ＝ ${sp(a)}²×${sp(V)} ＝ ${qv(VY)}<br>σ(Y) ＝ ${sd(VY)}`]);B.push(['Y の期待値','Y＝aX＋b の期待値です。',qv(EY)],['Y の分散','Y＝aX＋b の分散です。a の2乗をかけます。',qv(VY)],['Y の標準偏差','Y＝aX＋b の標準偏差です。',sd(VY)])}
+  return{lab:'期待値 E(X)',big:qv(E),sub:`分散は ${qv(V)}、標準偏差は ${sd(V)} です。`,S,B,fig:bars(X.map(num),P.map(num),null,{E:num(E)}),cap:'赤い三角は期待値（平均）の場所です。'}}
+// ---- 二項分布
+const pmf=(n,p)=>{const L=[0];if(n)for(let i=1;i<=n;i++)L[i]=L[i-1]+Math.log(i);return k=>p<=0?+(k===0):p>=1?+(k===n):Math.exp(L[n]-L[k]-L[n-k]+k*Math.log(p)+(n-k)*Math.log1p(-p))};
+function exact(n,q,lo,hi){const a=q.n,d=q.d,c=d-a;if(n>400||(''+d).length>7)return null;let C=1n,s=0n;for(let k=0;k<=hi;k++){if(k>=lo)s+=C*a**BigInt(k)*c**BigInt(n-k);C=C*BigInt(n-k)/BigInt(k+1)}const D=d**BigInt(n),g=gcd(s,D)||1n;return{n:s/g,d:D/g,x:Number(s*10n**30n/D)/1e30}}
+const nck=(n,k)=>{let c=1n;for(let i=0;i<k;i++)c=c*BigInt(n-i)/BigInt(i+1);return c},cmb=(n,k)=>H?`<sub>${n}</sub>C<sub>${k}</sub>`:`${n}C${k}`;
+function binom(ns,ps,k,as,bs){const n=int(ns,'回数 n',100000);if(!n)bad('回数 n を入れてください。');const pq=qn(ps,'確率 p');if(sg(pq)<0||num(pq)>1)bad('確率 p は、0から1までの数にしてください（30% のようにも入れられます）。');const a=int(as,'a',1000000),b=k==='r'?int(bs,'b',1000000):0;let lo,hi,w;if(k==='e')[lo,hi,w]=[a,a,`${VX} ＝ ${a}`];if(k==='g')[lo,hi,w]=[a,n,`${VX} ≧ ${a}`];if(k==='l')[lo,hi,w]=[0,a,`${VX} ≦ ${a}`];if(k==='r'){if(a>b)bad('a は b 以下にしてください。');[lo,hi,w]=[a,b,`${a} ≦ ${VX} ≦ ${b}`]}hi=Math.min(hi,n);
+  const p=num(pq),f=pmf(n,p),q=sub(I,pq),E=mul(R(n),pq),V=mul(E,q),s=Math.sqrt(num(V)),ex=lo>n?{n:0n,d:1n,x:0}:exact(n,q1(pq),lo,hi);let x=0;if(ex)x=ex.x;else if(lo<=n){for(let i=lo;i<=hi;i++)x+=f(i);x=Math.min(1,x)}
+  const S=[],pp=x=>q1(x).d===1n?sh(x):`(${sh(x)})`,one=i=>`${cmb(n,i)}×${pp(pq)}${SUP(i)}×${pp(q)}${SUP(n-i)}`,o1=i=>exact(n,q1(pq),i,i),sf=e=>e&&(''+e.d).length<11?(e.d===1n?''+e.n:fr(e.n,e.d)):null,fv=(e,y)=>{const t=sf(e);return t?`${t}${e.d===1n?'':' ≒ '+pr(y)}`:`約 ${pr(y)}`},cn=hi-lo+1,rest=n+1-cn;
+  S.push(['1回で起こる確率が p、起こらない確率が 1−p です。ちょうど k 回起こる確率の式は、こうなります。',`P(${VX}＝k) ＝ ${H?'<sub>n</sub>C<sub>k</sub>':'nCk'} p<sup>k</sup> (1−p)<sup>n−k</sup><br>p ＝ ${sh(pq)}、1−p ＝ ${sh(q)}`]);
+  if(lo>n)S.push([`${n}回しかくり返さないので、${lo}回以上は起こりません。`,'0']);else if(cn<=6){for(let i=lo;i<=hi;i++)S.push([`ちょうど ${i} 回の確率です。${n<=60&&n>1&&i>0&&i<n?`${plain(()=>cmb(n,i))} ＝ ${nck(n,i)} 通りあります。`:''}`,`${one(i)}<br>＝ ${fv(o1(i),f(i))}`]);if(cn>1)S.push(['全部たします。',`P(${w}) ＝ ${fv(ex,x)}`])}
+  else if(rest>0&&rest<=6){S.push(['数えるものが多いので、反対のほう（余事象）を計算して、1からひきます。',`反対は ${VX} ＝ ${Array.from({length:n+1},(_,i)=>i).filter(i=>i<lo||i>hi).join('、')}`]);for(let i=0;i<=n;i++)if(i<lo||i>hi)S.push([`ちょうど ${i} 回の確率です。`,`${one(i)}<br>＝ ${fv(o1(i),f(i))}`]);S.push(['1からひきます。',`P(${w}) ＝ 1 − ${pr(1-x)}<br>＝ ${fv(ex,x)}`])}
+  else S.push([`k を ${lo} から ${hi} まで変えて、${cn}こを全部たします（手では大変なので、下の正規分布を使う近似がよく出ます）。`,`P(${w}) ＝ ${fv(ex,x)}`]);
+  S.push(['二項分布の期待値と分散は、公式ですぐに出せます。',`E(${VX}) ＝ np ＝ ${n}×${sp(pq)} ＝ ${qv(E)}<br>V(${VX}) ＝ np(1−p) ＝ ${qs(E)}×${sp(q)} ＝ ${qv(V)}`]);
+  const B=[['期待値 np','起こる回数の平均です。',qv(E)],['分散 np(1−p)','起こる回数の散らばりです。',qv(V)],['標準偏差','分散の√です。起こる回数は、だいたい「期待値±標準偏差2つ分」の中に入ります。',sd(V)],['パーセントで','求めた確率を％で書いたものです。',pc(x)]];
+  if(s>0&&lo<=n){const m=num(E),L=lo<=0?-Infinity:lo,U=hi>=n?Infinity:hi,G=(c)=>btw(L===-Infinity?-40:(L-c-m)/s,U===Infinity?40:(U+c-m)/s),ok=m>=5&&n-m>=5;if(k!=='e')B.push(['正規分布で近似','n が大きいとき、平均 np・標準偏差 √(np(1−p)) の正規分布とみなす計算です。補正は、境目を0.5だけ広げて本当の値に近づけるやり方です。',`${pr(G(0))}<small>0.5の補正をすると ${pr(G(.5))}${ok?'':'（n が小さいので、ずれが大きめ）'}</small>`]);
+    if(k!=='e'&&ok)S.push(['n が大きいときは、正規分布で近似できます。平均と標準偏差で標準化します。',`${VZ} ＝ (${VX} − ${qs(E)}) ÷ ${dc(s,3)}<br>${[L!==-Infinity?`${lo} → ${z2((lo-m)/s)}`:'',U!==Infinity?`${hi} → ${z2((hi-m)/s)}`:''].filter(Boolean).join('、')}<br>確率は 約 ${pr(G(0))}`])}
+  const c=num(E),W=Math.max(4.5*s,3),a0=Math.max(0,Math.floor(Math.min(c-W,lo<=n&&Math.abs(lo-c)<8*s+5?lo-1:c))),b0=Math.min(n,Math.ceil(Math.max(c+W,lo<=n&&k!=='g'&&Math.abs(hi-c)<8*s+5?hi+1:c))),st=Math.max(1,Math.ceil((b0-a0+1)/160)),K=[];for(let i=a0;i<=b0;i+=st)K.push(i);
+  const hd=sf(ex);return{lab:`P(${plain(()=>w.replace(/<[^>]*>/g,''))})`,big:hd?`${hd}${ex.d===1n?'':` <span class="nw">≒ ${pr(x)}</span>`}`:`約 ${pr(x)}`,sub:`${n}回くり返して、1回の確率が ${sh(pq)} のとき。約 ${pc(x)} です。`,S,B,fig:bars(K,K.map(f),i=>i>=lo&&i<=hi,{E:c,int:1}),cap:`二項分布 B(${n}, ${plain(()=>sh(pq))}) のグラフです。赤が求めた範囲、三角は期待値の場所です。`}}
+// ---- 正規分布
+function normal(ms,ss,k,as,bs,Ns){const m=rd(ms,'平均 m'),s=rd(ss,'標準偏差 σ');if(sg(s)<=0)bad('標準偏差 σ は、0より大きい数を入れてください。');const M=num(m),D=num(s),N=Ns.trim()?int(Ns,'全体の人数',1e12):0,S=[],B=[],zf=x=>div(sub(x,m),s),ds=q=>{const v=num(q);return isQ(q)&&10000n%q1(q).d===0n?dc(v,4):dc(v,3)};
+  const nm=`N(${ds(m)}, ${/^[−\d.]+$/.test(ds(s))?ds(s):`(${ds(s)})`}²)`,std=zero(m)&&eq(s,I),pz=z=>`p(${z2(Math.abs(z)).replace('−','')})`,tv=z=>+f4(p0(Math.abs(Math.round(z*100+(z<0?-1e-9:1e-9))/100))),fin=(x,t)=>{B.push(['パーセントで','求めた確率を％で書いたものです。',pc(x)],['正規分布表で','z を小数第2位までにして、表（4けた）を使ったときの答えです。教科書や入試の答えはこちらに合わせてあることが多いです。',f4(t)]);if(N){B.push(['人数のめやす','全体の人数 × 確率 です。',`約 ${Math.round(N*x).toLocaleString()} 人`]);S.push(['全体の人数をかけます。',`${N.toLocaleString()} × ${pr(x)} ＝ 約 ${Math.round(N*x).toLocaleString()} 人`])}};
+  if(k==='t'||k==='c'){const t=qn(as.replace(/[%％]/g,''),'a（％）'),tt=num(t)/100;if(tt<=0||tt>=1)bad('a は、0より大きく100より小さい％にしてください。');const T=div(t,R(100));
+    if(k==='t'){const u=tt<=.5?inv0(tt):-inv0(1-tt),x=M+D*u,r=Math.abs(u)<1e-9?0:u;S.push([`上位 ${ds(t)}% は、右はしの面積が ${ds(T)} になる所です。`,`P(${VZ} ≧ u) ＝ ${ds(T)}`],[tt<=.5?'まん中から u までの面積は、0.5 からひいた残りです。':'半分より多いので、u はマイナスの側です。',tt<=.5?`p(u) ＝ 0.5 − ${ds(T)} ＝ ${dc(.5-tt,4)}`:`p(|u|) ＝ ${ds(T)} − 0.5 ＝ ${dc(tt-.5,4)}`],['この面積になる u をさがします（表なら、いちばん近い値を読みます）。',`u ≒ ${dc(r,4)}`],['標準化を元に戻します。X ＝ m ＋ uσ です。',`${ds(m)} ＋ ${r<0?`(${dc(r,4)})`:dc(r,4)} × ${ds(s)} ≒ ${dc(x,3)}`]);B.push(['z の値','平均から標準偏差いくつ分はなれているかです。',dc(r,4)],['表を使うと','u を小数第2位までにしたときの答えです。',`${dc(M+D*(Math.round(r*100)/100),3)}<small>u ＝ ${z2(r)}</small>`]);if(N)B.push(['その人数','全体の人数 × 割合 です。',`約 ${Math.round(N*tt).toLocaleString()} 人`]);return{lab:`上位 ${ds(t)}% の境目`,big:`約 ${dc(x,3)}`,sub:`${nm} で、${dc(x,3)} 以上なら上位 ${ds(t)}% に入ります。`,S,B,fig:curve(M,D,r,40)}}
+    const u=inv0((1-tt)/2),x=M-D*u,y=M+D*u;S.push([`まん中の ${ds(t)}% なので、片側はその半分です。`,`p(u) ＝ ${ds(T)} ÷ 2 ＝ ${dc(tt/2,5)}`],['この面積になる u をさがします。',`u ≒ ${dc(u,4)}`],['平均から左右に uσ だけはなれた所が、範囲のはしです。',`${ds(m)} ± ${dc(u,4)} × ${ds(s)}<br>≒ ${dc(x,3)} と ${dc(y,3)}`]);B.push(['z の値','平均から標準偏差いくつ分はなれているかです。',`±${dc(u,4)}`],['表を使うと','u を小数第2位までにしたときの範囲です。',`${dc(M-D*Math.round(u*100)/100,3)}〜${dc(M+D*Math.round(u*100)/100,3)}<small>u ＝ ${z2(u)}</small>`],['外にはみ出す割合','両はしを合わせた残りです。',pc(1-tt)]);return{lab:`まん中の ${ds(t)}% の範囲`,big:`約 ${dc(x,3)}〜${dc(y,3)}`,sub:`${nm} の、平均を中心にした範囲です。`,S,B,fig:curve(M,D,-u,u)}}
+  const a=rd(as,'a'),two=k==='r'||k==='o',b=two?rd(bs,'b'):O;if(two&&num(a)>num(b))bad('a は b 以下にしてください。');const za=num(zf(a)),zb=num(zf(b)),VA=z2(za),VB=z2(zb),sf=x=>std?'':`(${ds(x)} − ${sg(m)<0?`(${ds(m)})`:ds(m)}) ÷ ${ds(s)}`,w=k==='g'?`${VX} ≧ ${ds(a)}`:k==='l'?`${VX} ≦ ${ds(a)}`:k==='r'?`${ds(a)} ≦ ${VX} ≦ ${ds(b)}`:`${VX} ≦ ${ds(a)}、${ds(b)} ≦ ${VX}`,wz=k==='g'?`${VZ} ≧ ${VA}`:k==='l'?`${VZ} ≦ ${VA}`:k==='r'?`${VA} ≦ ${VZ} ≦ ${VB}`:`${VZ} ≦ ${VA}、${VB} ≦ ${VZ}`;
+  if(!std)S.push(['平均をひいて、標準偏差でわります（標準化）。平均0・標準偏差1の標準正規分布にそろいます。',`${VZ} ＝ (${VX} − ${sg(m)<0?`(${ds(m)})`:ds(m)}) ÷ ${ds(s)}<br>${ds(a)} → ${sf(a)} ${Math.abs(za*100-Math.round(za*100))<1e-7?'＝':'≒'} ${VA}${two?`<br>${ds(b)} → ${sf(b)} ${Math.abs(zb*100-Math.round(zb*100))<1e-7?'＝':'≒'} ${VB}`:''}`]);S.push([std?'平均0・標準偏差1なので、このまま標準正規分布です。':'Z の範囲に書きかえます。',`P(${w}) ＝ P(${wz})`]);
+  const pa=tv(za),pb=tv(zb);let x,t,e,g;const side=(z,p,r)=>{const neg=r?z<0:z>0;return neg?[`0.5 ＋ ${pz(z)}`,.5+p,`0.5 ＋ ${f4(p)}`]:[`0.5 − ${pz(z)}`,.5-p,`0.5 − ${f4(p)}`]};
+  if(k==='g'){x=up(za);[e,t,g]=side(za,pa,true)}else if(k==='l'){x=up(-za);[e,t,g]=side(za,pa,false)}else{const same=za*zb>0,h=same?Math.abs(pa-pb):pa+pb,e0=same?(za>0?`${pz(zb)} − ${pz(za)}`:`${pz(za)} − ${pz(zb)}`):`${pz(za)} ＋ ${pz(zb)}`,g0=same?(za>0?`${f4(pb)} − ${f4(pa)}`:`${f4(pa)} − ${f4(pb)}`):`${f4(pa)} ＋ ${f4(pb)}`;x=btw(za,zb);if(k==='r'){t=h;e=e0;g=g0}else{x=up(-za)+up(zb);t=1-h;e=`1 − (${e0})`;g=`1 − (${g0})`}}
+  S.push([`山は左右対称で、片側の面積は 0.5 です。p(z) を「0 から z までの面積」として、たし算とひき算で表します。`,`＝ ${e}`],['面積の値を入れます（このツールで計算した、正規分布表と同じ値です）。',`＝ ${g} ＝ ${f4(t)}`]);const dif=f4(t)!==f4(x)&&x>=.00005;if(dif)S.push(['表は小数第4位まで（z は第2位まで）なので、くわしく計算すると最後のけたが少し変わります。',`くわしい値: ${pr(x)}`]);fin(x,t);
+  B.push([two?'z の値（a と b）':'z の値','平均から標準偏差いくつ分はなれているかです。',two?`${dc(za,4)}<br>${dc(zb,4)}`:dc(za,4)]);if(k==='g'||k==='l')B.push(['反対側の確率','残りの確率です。両方をたすと1になります。',pr(1-x)]);
+  return{lab:`P(${w.replace(/<[^>]*>/g,'')})`,big:`約 ${pr(x)}`,sub:`${nm} で、約 ${pc(x)} です。${dif?`表を使うと ${f4(t)} になります。`:''}`,S,B,fig:k==='g'?curve(M,D,za,40):k==='l'?curve(M,D,-40,za):curve(M,D,za,zb,k==='o')}}
+// ---- グラフ
+const AX='stroke="#475569" stroke-width="1.3"',gx=(x)=>mi(+x.toPrecision(5));
+function bars(X,P,on,o){const mx=Math.max(...P)||1,x0=Math.min(...X),x1=Math.max(...X),n=X.length,gaps=X.slice().sort((a,b)=>a-b).map((x,i,a)=>i?x-a[i-1]:Infinity).filter(z=>z>0),u=Math.min(...gaps,Infinity),g=isFinite(u)?u:1,W=292,k=W/((x1-x0)+g),bw=Math.max(1.2,Math.min(38,k*g*(k*g>6?.74:.98))),px=x=>28+(x-x0+g/2)*k,H0=168,y=p=>H0-p/mx*138;let s='';const st=mx>.5?.2:mx>.2?.1:mx>.08?.04:mx>.04?.02:mx/3;for(let i=1;i*st<=mx*1.05;i++)s+=`<path d="M28 ${y(i*st)}H326" stroke="#e2e8f0"/><text x="25" y="${y(i*st)+3.5}" text-anchor="end">${st<.01?(i*st).toFixed(3):+(i*st).toFixed(2)}</text>`;
+  X.forEach((x,i)=>{s+=`<rect x="${(px(x)-bw/2).toFixed(2)}" y="${y(P[i]).toFixed(2)}" width="${bw.toFixed(2)}" height="${(H0-y(P[i])).toFixed(2)}" fill="${on&&on(x)?'#dc2626':'#60a5fa'}"/>`});s+=`<path d="M24 ${H0}H330" ${AX}/>`;let le=-99;const w=Math.max(...X.map(x=>gx(x).length))*6.5+5,S=X.map((x,i)=>[x,i]).sort((a,b)=>a[0]-b[0]),stp=o.int?[1,2,5,10,20,50,100,200,500,1000,2000,5000].find(z=>z*k>w)||1:0;S.forEach(([x])=>{if(stp?x%stp:px(x)-le<w)return;le=px(x);s+=`<text x="${px(x)}" y="${H0+13}" text-anchor="middle" class="v2">${gx(x)}</text>`});const e=px(o.E);s+=`<path d="M${e} ${H0+18}l5 9h-10z" fill="#dc2626"/>`;return`<svg viewBox="0 0 340 202" role="img" aria-label="確率のグラフ">${s}</svg>`}
+function curve(M,D,a,b,out){const R0=Math.max(3.4,Math.min(6,Math.max(Math.abs(a)>30?0:Math.abs(a),Math.abs(b)>30?0:Math.abs(b))+.6)),X=z=>170+z/R0*155,H0=150,Y=z=>H0-phi(z)/phi(0)*128,cl=z=>Math.max(-R0,Math.min(R0,z)),area=(p,q)=>{p=cl(p);q=cl(q);let d=`M${X(p)} ${H0}`;for(let i=0;i<=80;i++){const z=p+(q-p)*i/80;d+=`L${X(z).toFixed(1)} ${Y(z).toFixed(1)}`}return`<path d="${d}L${X(q)} ${H0}z" fill="#dc2626" fill-opacity=".32"/>`};let s=out?area(-40,a)+area(b,40):area(a,b),d='';for(let i=0;i<=160;i++){const z=-R0+2*R0*i/160;d+=`${i?'L':'M'}${X(z).toFixed(1)} ${Y(z).toFixed(1)}`}s+=`<path d="${d}" fill="none" stroke="#2563eb" stroke-width="2.4"/><path d="M10 ${H0}H330" ${AX}/>`;
+  const st=R0>4.5?2:1,lw=Math.max(gx(M-3*D).length,gx(M+3*D).length)*6.2>155/R0*st?2*st:st;for(let z=-6;z<=6;z++){if(Math.abs(z)>R0)continue;s+=`<path d="M${X(z)} ${H0-3}v6" ${AX}/>`;if(z%lw)continue;s+=`<text x="${X(z)}" y="${H0+15}" text-anchor="middle" class="v2">${gx(M+z*D)}</text><text x="${X(z)}" y="${H0+28}" text-anchor="middle">${mi(z)}</text>`}s+=`<path d="M170 ${H0}V${Y(0)}" stroke="#94a3b8" stroke-dasharray="4 4"/>`;[a,b].forEach(z=>{if(Math.abs(z)<=R0)s+=`<path d="M${X(z)} ${H0}V${Y(z)}" stroke="#dc2626" stroke-width="2"/>`});return`<svg viewBox="0 0 340 184" role="img" aria-label="正規分布のグラフ">${s}</svg>`}
+//--UI--
+let share='';const pick=n=>+document.querySelector(`input[name=${n}]:checked`).value,li=([a,b])=>`<li><p>${a}</p>${b?`<div class="ex">${b}</div>`:''}</li>`,box=([a,tip,x])=>`<div class="stat"><div class="l"><span>${a}</span> <button type="button" class="i" data-tip="${tip}" aria-label="説明">i</button></div><div class="n">${x}</div></div>`;
+const txt2=h=>{const d=document.createElement('div');d.innerHTML=h.replace(/<br>/g,'、');[...d.querySelectorAll('.f,.rt')].reverse().forEach(e=>{const w=x=>/ /.test(x)?`(${x})`:x;e.replaceWith(e.className==='rt'?'√'+w(e.lastElementChild.textContent):w(e.children[0].textContent)+'/'+w(e.children[1].textContent))});return d.textContent};
+const EX={1:[['コイン3枚の表の数',{xs:'0, 1, 2, 3',ps:'1/8, 3/8, 3/8, 1/8',ya:'',yb:''}],['さいころの目',{xs:'1, 2, 3, 4, 5, 6',ps:'1/6, 1/6, 1/6, 1/6, 1/6, 1/6',ya:'',yb:''}],['確率が1つわからない',{xs:'0, 1, 2',ps:'1/6, x, 1/3',ya:'',yb:''}],['Y＝3X＋2',{xs:'1, 2, 3',ps:'1/2, 1/3, 1/6',ya:'3',yb:'2'}]],2:[['さいころ5回で1の目が2回',{n:'5',p:'1/6',bk:'e',ba:'2',bb:''}],['10回で1回以上',{n:'10',p:'1/6',bk:'g',ba:'1',bb:''}],['コイン100回で60回以上',{n:'100',p:'1/2',bk:'g',ba:'60',bb:''}],['400回で30〜50回（10%）',{n:'400',p:'10%',bk:'r',ba:'30',bb:'50'}]],3:[['偏差値60以上',{m:'50',s:'10',nk:'g',na:'60',nb:'',N:''}],['N(0,1) で −1〜2',{m:'0',s:'1',nk:'r',na:'-1',nb:'2',N:''}],['身長 165〜175cm の人数',{m:'170',s:'5.5',nk:'r',na:'165',nb:'175',N:'1000'}],['上位10%の点数',{m:'62',s:'15',nk:'t',na:'10',nb:'',N:''}],['まん中の95%',{m:'50',s:'10',nk:'c',na:'95',nb:'',N:''}]]};
+const F={1:['xs','ps','ya','yb'],2:['n','p','ba','bb'],3:['m','s','na','nb','N']};
+function ui(){const m=pick('mode');for(const i of[1,2,3])$('b'+i).hidden=i!==m;$('wbb').hidden=$('bk').value!=='r';const k=$('nk').value;$('wnb').hidden=!/[ro]/.test(k);$('lna').textContent=/[tc]/.test(k)?'a（％）':'a';if($('exs').dataset.m!==''+m){$('exs').dataset.m=m;$('exs').innerHTML='<span class="lbl" style="margin:0">例 <button type="button" class="i" data-tip="押すと、よく出る問題が入ります。" aria-label="説明">i</button></span>'+EX[m].map((e,i)=>`<button type="button" data-e="${i}">${e[0]}</button>`).join('')}return m}
+function calc(){const m=ui();H=true;share='';['msg','ot','rs','cap'].forEach(j=>$(j).innerHTML='');$('figb').hidden=true;$('rl').textContent='答え';$('r').innerHTML='—';$('st').innerHTML='<li><p>数字を入れると、ここに途中の式が出ます。</p></li>';const v=i=>$(i).value;if(F[m].every(i=>!v(i).trim()))return;
+  try{const o=m===1?dist1(v('xs'),v('ps'),v('ya'),v('yb')):m===2?binom(v('n'),v('p'),v('bk'),v('ba'),v('bb')):normal(v('m'),v('s'),v('nk'),v('na'),v('nb'),v('N'));$('rl').textContent=o.lab;$('r').innerHTML=o.big;$('rs').innerHTML=o.sub;$('ot').innerHTML=o.B.map(box).join('');$('st').innerHTML=o.S.map(li).join('');$('fig').innerHTML=o.fig;$('cap').textContent=o.cap||'上の目もりは X の値、下の目もりは z（平均から標準偏差いくつ分か）です。';$('figb').hidden=false;
+    const tx=h=>txt2(h.replace(/<small>/g,'（').replace(/<\/small>/g,'）'));share=`${tx(o.sub)}\n${o.lab} ＝ ${tx(o.big)}\n${o.B.map(b=>b[0]+': '+tx(b[2])).join('\n')}`}catch(e){H=true;if(e.m===undefined)throw e;$('msg').innerHTML=e.m}}
+$('exs').addEventListener('click',e=>{const b=e.target.closest('button[data-e]');if(b)Object.entries(EX[pick('mode')][b.dataset.e][1]).forEach(([i,v])=>{$(i).value=v;['input','change'].forEach(t=>$(i).dispatchEvent(new Event(t,{bubbles:true})))})});
+['input','change'].forEach(t=>document.querySelector('main').addEventListener(t,e=>{if(e.target.closest('.opts,.seg2'))calc()}));
+window.btShare=()=>share;
+calc();window.addEventListener('load',calc);
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
