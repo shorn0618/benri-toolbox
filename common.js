@@ -98,6 +98,7 @@
     ['toukei.html','データの統計計算','数字を貼るだけで分散・標準偏差・四分位数・95%信頼区間、ヒストグラムと箱ひげ図。2つのデータの相関係数・回帰直線・散布図も','univ','とうけい 統計 統計学 分散 ぶんさん 標準偏差 ひょうじゅんへんさ 中央値 最頻値 四分位数 しぶんいすう 箱ひげ図 ヒストグラム 度数分布表 相関係数 そうかん 回帰直線 散布図 p値 信頼区間 標準誤差 卒論 レポート データ分析'],
     ['iro.html','色のコード変換・配色','カラーコードHEX⇔RGB⇔HSL⇔CMYKの変換、反対の色・似た色の配色、文字と背景のコントラスト比（読みやすさ）チェック','other','いろ 色 カラーコード からーこーど カラー hex rgb hsl hsv cmyk 16進数 配色 はいしょく 補色 反対色 類似色 コントラスト比 スライド パワポ デザイン ポスター'],
     ['sabun.html','文章の差分チェック','2つの文章をくらべて、足した所・消した所を色分け。レポートやESの直す前と後、AIが直した所の確認に。変わった所の一覧つき','moji univ','さぶん 差分 比較 ひかく くらべる 違い ちがい 文章 テキスト diff 添削 てんさく 修正 レポート ES エントリーシート 変更点 推敲 見直し 間違い探し'],
+    ['bunsu.html','分数の計算','分数のたし算・ひき算・かけ算・わり算を通分・約分の途中の式つきで。帯分数や小数まじり、小数や循環小数を分数に直す計算も','univ','ぶんすう 分数 分数の計算 足し算 引き算 かけ算 割り算 たしざん ひきざん 通分 約分 帯分数 たいぶんすう 仮分数 かぶんすう 小数 しょうすう 循環小数 逆数 途中式 算数 数学 宿題 SPI'],
     ['kanji.html','幹事ツール','飲み会・旅行・合宿の参加者と出欠をまとめて管理','other money','かんじ 幹事 出欠 しゅっけつ 参加者 名簿 旅行 合宿 飲み会 イベント 計画 精算 せいさん 集金 しゅうきん 立て替え'],
     ['ai.html','ツール箱AI（AIに相談）','やりたいことを書くと、AIが合うツールと計算のめやすを教えてくれる','other','えーあい ai チャット 相談 そうだん 質問 しつもん'],
   ];
@@ -235,6 +236,7 @@
   'fukushu.html':['#3b82f6',`<rect x="8" y="11" width="32" height="29" rx="4" fill="#fff"/><path d="M8 19h32" stroke="#3b82f6" stroke-width="2.5"/><path d="M16 8v6M32 8v6" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M30 29a6 6 0 11-2-4.5" stroke="#3b82f6" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M29 21v4h-4" stroke="#3b82f6" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`],
   'iryohi.html':['#10b981',`<rect x="8" y="10" width="32" height="28" rx="4" fill="#fff"/><path d="M24 15v14M17 22h14" stroke="#10b981" stroke-width="4" stroke-linecap="round"/><circle cx="36" cy="36" r="8" fill="#fde68a" stroke="#fff" stroke-width="2"/><path d="M33 33l3 3 3-3M36 36v4M33.5 38h5" stroke="#b45309" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`],
   'juminzei.html':['#10b981',`<path d="M8 20L24 9l16 11z" fill="#fff"/><rect x="11" y="21" width="26" height="3" fill="#fff"/><path d="M14 25v10M21 25v10M28 25v10" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/><rect x="9" y="36" width="24" height="4" rx="1.5" fill="#fff"/><circle cx="36" cy="35" r="8" fill="#fde68a" stroke="#fff" stroke-width="2"/><path d="M33 31.5l3 3.5 3-3.5M36 35v4.5M33.5 37.5h5" stroke="#b45309" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`],
+  'bunsu.html':['#3b82f6',`<text x="15" y="20" font-size="16" font-weight="800" fill="#fff" text-anchor="middle" font-family="Arial">1</text><path d="M8 24h14" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/><text x="15" y="40" font-size="16" font-weight="800" fill="#fff" text-anchor="middle" font-family="Arial">2</text><circle cx="33" cy="24" r="9.5" fill="#fff"/><path d="M33 24V14.5a9.5 9.5 0 010 19z" fill="#fde68a"/>`],
   'sabun.html':['#8b5cf6',`<rect x="7" y="9" width="15" height="30" rx="2.5" fill="#fff"/><rect x="26" y="9" width="15" height="30" rx="2.5" fill="#fff"/><path d="M10.5 16h8M10.5 32h8M29.5 16h8M29.5 32h8" stroke="#c4b5fd" stroke-width="2.6" stroke-linecap="round"/><path d="M10.5 24h8" stroke="#f87171" stroke-width="3.4" stroke-linecap="round"/><path d="M29.5 24h8" stroke="#34d399" stroke-width="3.4" stroke-linecap="round"/>`],
   'iro.html':['#64748b',`<path d="M24 8a16 16 0 100 32c3 0 4-2 3.2-4.4-.9-2.6.8-4.6 3.5-4.6H35a5 5 0 005-5C40 15.5 33 8 24 8z" fill="#fff"/><circle cx="16" cy="22" r="2.8" fill="#f87171"/><circle cx="21" cy="15.5" r="2.8" fill="#fbbf24"/><circle cx="29" cy="15.5" r="2.8" fill="#34d399"/><circle cx="34" cy="22" r="2.8" fill="#60a5fa"/>`],
   'toukei.html':['#3b82f6',`<path d="M8 39h32" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><rect x="9" y="29" width="5" height="8" rx="1" fill="#fff"/><rect x="15.5" y="21" width="5" height="16" rx="1" fill="#fff"/><rect x="22" y="15" width="5" height="22" rx="1" fill="#fff"/><rect x="28.5" y="22" width="5" height="15" rx="1" fill="#fff"/><rect x="35" y="30" width="5" height="7" rx="1" fill="#fff"/><path d="M7 32c9-1 10-22 17.5-22S33 31 42 32" stroke="#fde68a" stroke-width="2.6" fill="none" stroke-linecap="round"/>`],
@@ -393,6 +395,7 @@
         'toukei.html':[['統計 とうけい 分散 不偏分散 標準偏差 中央値 最頻値 四分位 箱ひげ ヒストグラム 度数分布 相関 相関係数 回帰 散布図 p値 有意 信頼区間 標準誤差 ばらつき データ分析 アンケートの集計 卒論のデータ',3,'数字を貼りつけると、分散・標準偏差・四分位数とヒストグラム、2つのデータの相関がわかります']],
         'iro.html':[['カラーコード 色のコード 色コード 配色 補色 反対の色 似た色 類似色 rgb hex cmyk hsl 16進数 コントラスト 文字が読みにくい 見えにくい色 スライドの色 パワポの色 合う色 色の組み合わせ',3,'色を選ぶとコードがわかり、合う色の組み合わせと文字の読みやすさもたしかめられます']],
         'sabun.html':[['差分 比較 違い ちがい くらべたい 文章をくらべる 変更点 変わった所 どこが変わった 直した所 添削 修正前 修正後 diff 見直し 推敲 aiが直した 間違い探し',3,'2つの文章を貼ると、足した所と消した所に色がつきます']],
+        'bunsu.html':[['分数の計算 分数の足し算 分数のたし算 分数の引き算 分数のかけ算 分数の割り算 分数のわり算 分数 帯分数 仮分数 小数を分数 分数を小数 循環小数 逆数 途中式',3,'分数の計算を、通分や約分の途中の式つきで出せます']],
         'juminzei.html':[['住民税 じゅうみんぜい 住民税いくら 住民税の計算 市民税 県民税 区民税 特別徴収 普通徴収 天引き 6月から 住民税が引かれる 新社会人 2年目 手取りが減る 住民税 非課税 住民税がかからない 110万 119万 均等割 所得割 森林環境税 住民税決定通知書 納付書',3,'前の年の年収から、住民税の1年の金額と毎月の天引きがわかります'],
           ['税金 手取り 給料 新社会人',1,'住民税の毎月の天引きと、2年目にいくら引かれるかがわかります']],
         'insatsu.html':[['いんさつ 印刷 プリント 印刷枚数 紙の枚数 両面印刷 両面 2in1 4in1 集約印刷 割り付け コピー代 印刷代 コンビニ印刷 白黒 カラー レジュメ 資料 論文 部数 何枚',3,'ページ数と部数から、紙の枚数と印刷の料金がわかります']],
@@ -430,6 +433,7 @@
       const yens=t=>[...t.matchAll(/(\d[\d,]*(?:\.\d+)?)\s*(万)?\s*円(引)?/g)].map(m=>({v:Math.round(N(m[1])*(m[2]?10000:1)),off:!!m[3]}));
       const one=(t,re)=>{const m=t.match(re);return m?N(m[1]):null};
       const FILL={
+        'bunsu.html':t=>{const x=t.replace(/(\d+)\s*分の\s*(\d+)/g,'$2/$1'),m=x.match(/(\d{1,12})\/(\d{1,12})\s*(\+|-|−|×|\*|x|÷|たす|足す|ひく|引く|かける|わる|割る)\s*(\d{1,12})\/(\d{1,12})/);if(!m)return[];const o=/\+|たす|足す/.test(m[3])?'+':/-|−|ひく|引く/.test(m[3])?'-':/÷|わる|割る/.test(m[3])?'/':'*';return [['n1',m[1],''],['d1',m[2],m[1]+'/'+m[2]],['o2',o,''],['n2',m[4],''],['d2',m[5],m[4]+'/'+m[5]]]},
         'rm.html':t=>{const r=[],w=one(t,/(\d+(?:\.\d+)?)\s*(?:kg|きろ)/),n=one(t,/(\d+)\s*(?:回|れっぷ)/);if(w&&w<=500)r.push(['w',w,w+'kg']);if(n&&n<=20)r.push(['r',n,n+'回']);return r},
         'warikan.html':t=>{const r=[],y=yens(t).find(x=>!x.off),p=one(t,/(\d+)\s*人/);
           if(y||p)r.push(['tab','t-collect','']);if(y)r.push(['total',y.v,y.v.toLocaleString()+'円']);if(p)r.push(['g0n',p,p+'人']);return r},
@@ -508,6 +512,7 @@
         let s=0,r='',best=0;
         (DICT[x.f]||[]).forEach(h=>{const hit=h.w.filter(w=>text.includes(w)).length;
           if(hit){s+=h.p+Math.min(hit-1,2)*0.5;if(h.p>best){best=h.p;r=h.r}}});
+        if(x.f==='bunsu.html'&&FILL[x.f](text).length){s+=4;r=r||'途中の式つきで、答えが出ます'} // 「1/2+1/3」のように式だけを入れたとき
         let m=0;words.forEach(w=>{if(x.hay.includes(w))m+=2});            // 「わりかん」のような短い言葉
         let k=0;x.toks.forEach(w=>{if(text.includes(w))k++});s+=m+Math.min(k,3)*0.5; // 文の中にツールの名前・よみがなが出てくる
         return {s:s>=1?s:0,r:r||x.desc}};
