@@ -310,14 +310,14 @@
   // 算数・数学を学年と単元から探すページ（tools/sansu-sugaku.html）で使う
   window.btTools={list:TOOLS,icon:f=>icon(f)};
   const icon=f=>{const d=ICONS[f];return d?`<svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="${d[0]}"/>${d[1]}</svg>`:''};
-  // 算数・数学のツールは数が多いので、トップでは「ツール箱」とならぶもう1つの枠（index.html#math）に分ける（オーナーの希望 2026-12-25）。
+  // 算数・数学のツールは数が多いので、「ツール箱 › 算数・数学 › 各ツール」の順に開く。ツール箱の一覧には入口カードを1枚だけ出し、押すと index.html#math に切りかわる（オーナーの希望 2026-12-25）。
   // ふだんの生活でも使うもの（KEEP）は、ツール箱の一覧にも残す。ツール箱の検索では全部のツールが出る
   const KEEP=['heikin.html','tani-henkan.html','percent.html','jikan-keisan.html','hajiki.html','hi.html','toukei.html'];
   const isMath=t=>/\b(sansu|math)\b/.test(t[3]||''),folded=t=>isMath(t)&&!KEEP.includes(t[0]),mathN=TOOLS.filter(isMath).length;
   // 算数・数学の分野。新しいツールはここにも足す（ないものは「そのほか」に自動で入る）
   const FIELD=[['数と計算','junjo hissan soroban drill bunsu yakusu gaisu heihoukon yuukou'],['割合・速さ・単位','percent hajiki tanniryo hi tani-henkan jikan-keisan'],['式と方程式','tenkai houteishiki futoushiki'],['図形','menseki tenkaizu kakudo souji enshukaku sanheihou sankakuhi vector'],['関数とグラフ','hirei ichijikansu nijikansu sankakukansu shisuu kansu-graph'],['微分・積分・数列','bibun sekibun suuretsu'],['確率・データ','junretsu kakuritsu toukei heikin graph-sansu']].map(x=>[x[0],x[1].split(' ')]);
   window.btTools.field=FIELD;
-  const hub=()=>`<a class="card has-ic hub" href="../index.html#math"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#3b82f6"/><path d="M24 8v32M8 24h32" stroke="#fff" stroke-opacity=".55" stroke-width="2.4" stroke-linecap="round"/><path d="M12 16h8M16 12v8M29 16h8M12.8 28.8l6.4 6.4M19.2 28.8l-6.4 6.4M29 32h8" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><circle cx="33" cy="27.4" r="2.1" fill="#fde68a"/><circle cx="33" cy="36.6" r="2.1" fill="#fde68a"/></svg><div class="ct"><b>算数・数学 <small>${mathN}ツール</small></b><span>小1〜高校の計算ツールはここから！分野や学年でえらべて、途中の式や図もつきます</span></div></a>`;
+  const hub=pre=>`<a class="card has-ic hub" href="${pre}#math"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#3b82f6"/><path d="M24 8v32M8 24h32" stroke="#fff" stroke-opacity=".55" stroke-width="2.4" stroke-linecap="round"/><path d="M12 16h8M16 12v8M29 16h8M12.8 28.8l6.4 6.4M19.2 28.8l-6.4 6.4M29 32h8" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><circle cx="33" cy="27.4" r="2.1" fill="#fde68a"/><circle cx="33" cy="36.6" r="2.1" fill="#fde68a"/></svg><div class="ct"><b>算数・数学 <small>${mathN}ツール</small></b><span>小1〜高校の計算ツールはここから！分野や学年でえらべて、途中の式や図もつきます</span></div></a>`;
   const card=(t,pre)=>`<a class="card has-ic" href="${pre}${t[0]}">${icon(t[0])}<div class="ct"><b>${t[1]}</b><span>${t[2]}</span></div></a>`;
   if(isTool){
     ls.set('bt-recent',[me].concat(ls.get('bt-recent').filter(f=>f!==me)).slice(0,6));
@@ -334,6 +334,10 @@
       row.appendChild(wrap);wrap.appendChild(fb);if(hb)wrap.appendChild(hb);
     }
   }
+  // 算数・数学のツールの上に「ツール箱 › 算数・数学 › ツール名」を出す
+  const mine=TOOLS.find(t=>t[0]===me),h1el=document.querySelector('main .h1row')||document.querySelector('main h1');
+  if(h1el&&(mine&&isMath(mine)||me==='sansu-sugaku.html')){const nv=document.createElement('nav');nv.className='bread';nv.setAttribute('aria-label','いまの場所');
+    nv.innerHTML=`<a href="../index.html">🧰 ツール箱</a><a href="../index.html#math">算数・数学</a><span>${mine?mine[1]:'学年からさがす'}</span>`;h1el.before(nv)}
   const home=document.getElementById('home-favs');
   if(home){
     const pick=k=>ls.get(k).filter(known).map(f=>TOOLS.find(t=>t[0]===f));
@@ -722,7 +726,9 @@
       const q=fd.querySelector('#find-q'),st=fd.querySelector('.find-st');
       const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
       let cat='';
-      // 上の2つの枠（ツール箱／算数・数学）。URL の #math で切りかえる
+      // ツール箱の一覧の先頭に「算数・数学」の入口カード。URL が #math のときは、その中（算数・数学のツールだけ）を見せる
+      all.insertAdjacentHTML('afterbegin',hub(''));const hb=all.firstElementChild;
+      const bc=document.createElement('nav');bc.className='bread';bc.setAttribute('aria-label','いまの場所');bc.innerHTML='<a href="#box">🧰 ツール箱</a><span>算数・数学</span>';document.querySelector('main h1').before(bc);
       const mcards=cards.filter(x=>isMath([,,,x.cs.join(' ')])),fkey=x=>{const i=FIELD.findIndex(g=>g[1].includes(x.f.slice(0,-5)));return i<0?'etc':'f'+i};
       const MCATS=[['','すべて','🧮'],['sansu','算数（小学校）','🔢'],['math','数学（中学・高校）','📐'],...FIELD.map((g,i)=>['f'+i,g[0],['➕','⚖️','✖️','📦','📈','∫','🎲'][i]||'📘']),['etc','そのほか','📘']];
       const FL=FIELD.flatMap(g=>g[1]),ford=x=>{const i=FL.indexOf(x.f.slice(0,-5));return i<0?999:i};
@@ -731,13 +737,12 @@
       const MEX=['2x+3=7','1/2+1/3','x^2+5x+6を因数分解','x^3-3x+1を微分','円すい 半径3 母線9 の展開図','5人から3人選ぶ','12と18の最大公約数'];
       let math=false;
       const setMode=()=>{math=location.hash==='#math';cat='';document.body.classList.toggle('m-math',math);
-        document.querySelectorAll('.boxes a').forEach(a=>{const on=a.classList.contains('bx-m')===math;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+        bc.hidden=!math;
         H1.textContent=math?'算数・数学のツール':h0;LD.textContent=math?'小学校の算数から高校の数学まで、計算ツールをここに集めました。「x^3-3x+1を微分」のように問題を入れると、合うツールがその式を入れた状態で開きます。途中の式や図つき！':l0;
         lbl.textContent=math?'🔍 問題や単元の名前で、ツールをさがす':'🔍 やりたいことで、ツールをさがす';fd.querySelector('#find-q').placeholder=math?'例: 2x+3=7、面積、確率':ph0;
         fd.querySelectorAll('button.ex').forEach((b,i)=>{b.textContent=(math?MEX:boxEx)[i]});
         fd.querySelector('.chips').innerHTML=math?MCATS.map(c=>[c,mcards.filter(x=>inCat(x,c[0])).length]).filter(c=>c[1]).map(([c,n])=>`<button type="button" data-c="${c[0]}">${c[2]} ${c[1]} <small>${n}</small></button>`).join(''):boxChips};
-      document.querySelectorAll('.bx-m small').forEach(e=>{e.textContent=mcards.length+'ツール'});document.querySelectorAll('.bx-t small').forEach(e=>{e.textContent=cards.filter(x=>!folded([x.f,,,x.cs.join(' ')])).length+'ツール'});
-      addEventListener('hashchange',()=>{q.value='';setMode();run()});
+      addEventListener('hashchange',()=>{q.value='';setMode();run();scrollTo(0,0)});
       const run=()=>{
         const text=norm(q.value),words=text.split(' ').filter(Boolean),on=!!(cat||words.length);
         let list=cards.map(x=>{const r=words.length?score(x,text,words):{s:1,r:''};return {x,s:r.s,r:r.r}});
@@ -758,6 +763,7 @@
         fd.querySelectorAll('.chips button').forEach(b=>{const s=b.dataset.c===cat;b.classList.toggle('on',s);b.setAttribute('aria-pressed',s)});
         gk.hidden=!(math||/算数|数学|単元|小学|中学|高校|[小中高][1-6]|数[1-3iabc]/.test(text));
         if(!gk.hidden){const m=text.match(/小[1-6]|中[1-3]/);gk.href='tools/sansu-sugaku.html'+(m?'#'+m[0]:'#gakunen');gk.innerHTML='<b>📚 学年と単元からさがす</b><span>小1〜高校まで、習う順にならべた一覧 →</span>'}
+        hb.hidden=math||!!words.length||!(cat===''||cat==='univ');
         home.hidden=on||math; // しぼりこみ中は、お気に入り・最近使ったを隠して結果を見やすく
         st.innerHTML=on?(words.length?`「${esc(q.value.trim().slice(0,30))}」に合いそうなツール <b>${n}</b> 件（合う順）`:`<b>${n}</b> 件のツール`)+(n?' <button type="button" class="find-reset">すべて表示</button>':''):`全 <b>${n}</b> ツール`;
         nores.hidden=n>0;
@@ -904,7 +910,7 @@
   // 関連ツール: <div id="related"></div>
   const rel=document.getElementById('related');
   if(rel){
-    rel.innerHTML='<h2>ほかの便利ツール</h2><div class="grid">'+hub()+TOOLS.filter(t=>t[0]!==me&&!folded(t))
+    rel.innerHTML='<h2>ほかの便利ツール</h2><div class="grid">'+hub('../index.html')+TOOLS.filter(t=>t[0]!==me&&!folded(t))
       .map(t=>card(t,'')).join('')+'</div>';
   }
 })();
