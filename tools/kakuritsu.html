@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>確率の計算｜さいころ・コイン・玉・くじ・反復試行・条件付き確率・期待値を途中の式つきで（中2・数A） | べんりツール箱</title>
+<meta name="description" content="さいころ、コイン、玉の取り出し、くじ、トランプの確率を、分数の答えと途中の式つきで計算する無料ツール。さいころ2個の36マスの表、「少なくとも1つ」の余事象、反復試行、条件付き確率、期待値にも対応。中学2年・数学Aの宿題や、SPIの対策に。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lv{display:block;font-size:.82rem;margin:0 0 4px;padding-top:6px}
+.lv b{display:inline-block;background:#dbeafe;color:#1d4ed8;border-radius:6px;padding:1px 8px;margin-right:4px;font-size:.78rem}
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.opts>div{min-width:0}
+.seg2{display:flex;gap:6px;margin:0 0 12px}
+.seg2 label{flex:1;position:relative;display:flex;flex-direction:column;justify-content:center;text-align:center;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 3px;font-size:.88rem;font-weight:700;color:var(--sub);cursor:pointer;line-height:1.4}
+.seg2 small{font-weight:400;font-size:.68rem}
+.seg2 input{position:absolute;left:0;opacity:0;width:1px;height:1px}
+.seg2 label:has(input:checked){background:var(--accent);border-color:var(--accent);color:#fff}
+.seg2 label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts input[type=text]{width:100%;font-size:1.15rem;letter-spacing:.03em}
+.opts select{width:100%}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.85rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.75rem;font-weight:800;color:#1d4ed8;line-height:1.5;overflow-x:auto}
+.res .sub{margin:4px 0 0;font-size:.92rem;line-height:1.7}
+.stats{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+.stat .n{font-size:1.15rem;overflow-wrap:anywhere}
+.stat .n small{display:block;font-size:.8rem;font-weight:600;color:var(--sub)}
+#msg{font-weight:700;line-height:1.6;margin:4px 0 10px;color:#b45309}
+#msg:empty{display:none}
+.f{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.25;margin:0 2px;text-align:center}
+.f>i{font-style:normal;padding:0 4px}.f>i:first-child{border-bottom:1.8px solid currentColor}.f>i:last-child:has(.rt){padding-top:3px}
+.res .big .f{font-size:1.4rem}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;gap:8px}
+.steps li{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;counter-increment:s}
+.steps p{margin:0 0 4px;font-size:.88rem;color:var(--sub);line-height:1.6}
+.steps p::before{content:counter(s);display:inline-block;width:1.6em;height:1.6em;line-height:1.6em;border-radius:50%;background:#dbeafe;color:#1d4ed8;font-weight:800;text-align:center;font-size:.78rem;margin-right:7px}
+.ex{font-size:1.08rem;font-weight:600;line-height:2;overflow-x:auto}
+.warn2{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:10px 14px;margin:12px 0;font-size:.9rem;line-height:1.7}
+.ex .f,.read .f{margin:5px 2px}
+.quick button:not(.i){padding:6px 12px;font-size:.85rem;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.seg2.g4{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}.seg2.g4 label{grid-column:span 3}.seg2.g4 label:nth-child(n+5){grid-column:span 4}
+.seg2.in{margin:0}.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.opts{gap:12px}.opts textarea{min-height:120px}
+.pc{white-space:nowrap}.pc sub{font-size:.66em;vertical-align:-.25em}
+.res .big{overflow-wrap:anywhere}.ex{overflow-wrap:anywhere}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;overflow-x:auto}
+.cap{font-size:.82rem;color:var(--sub);margin:8px 0 0;line-height:1.6}
+.t36,.t52{border-collapse:collapse;width:100%;max-width:420px;margin:0 auto;table-layout:fixed;text-align:center;font-size:.88rem}
+.t36 td,.t52 td{border:1px solid var(--line);padding:5px 0}.t36 th,.t52 th{color:var(--sub);padding:4px 0}.t52{font-size:.72rem;max-width:560px}.t52 th{font-size:1rem;color:#1f2328}.t52 th.rd{color:#dc2626}
+.box td.on{background:#2563eb;color:#fff;font-weight:700}.box td.bs{background:#dbeafe}
+.gtbl td,.gtbl th{text-align:center}
+.bars{display:grid;gap:3px;max-height:420px;overflow-y:auto}.bars div{display:grid;grid-template-columns:3em minmax(0,1fr) 4.2em;align-items:center;gap:6px;font-size:.84rem;color:var(--sub)}.bars i{display:block;height:14px;min-width:1px;background:#bfdbfe;border-radius:3px}.bars span,.bars b{text-align:right}.bars b{font-weight:600}.bars .on i{background:#2563eb}.bars .on{color:#1d4ed8;font-weight:700}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>確率の計算</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead"><span class="lv"><b>中2</b><b>数A</b>で習います</span>問題の種類を選んで数を入れると、確率が分数・小数・%で出ます。考え方と途中の式、表やグラフもつきます。</p>
+
+<div class="lbl">問題の種類 <button type="button" class="i" data-tip="同じ確率のことを何回もくり返すときは「くり返し」、「〇〇だとわかったとき」の問題は「条件つき」、もらえる金額や点数の平均は「期待値」を選んでください。" aria-label="説明">i</button></div>
+<div class="seg2 g4" role="radiogroup" aria-label="問題の種類"><label><input type="radio" name="mode" id="m1" value="1" checked>さいころ<small>中2・数A</small></label><label><input type="radio" name="mode" id="m2" value="2">コイン<small>中2・数A</small></label><label><input type="radio" name="mode" id="m3" value="3">玉・くじ<small>中2・数A</small></label><label><input type="radio" name="mode" id="m4" value="4">トランプ<small>中2・数A</small></label><label><input type="radio" name="mode" id="m5" value="5">くり返し<small>反復試行・数A</small></label><label><input type="radio" name="mode" id="m6" value="6">条件つき<small>数A</small></label><label><input type="radio" name="mode" id="m7" value="7">期待値<small>数A</small></label></div>
+<p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
+<div class="opts" id="b1"><div class="two"><div><div class="lbl"><label for="dn">さいころの数</label> <button type="button" class="i" data-tip="いっしょに投げる（または続けて投げる）さいころの数です。1〜6こ。大小2つも、1つを2回投げるのも、同じ計算です。" aria-label="説明">i</button></div><input type="text" id="dn" inputmode="numeric" autocomplete="off" placeholder="例: 2"></div><div id="dvb"><div class="lbl"><label for="dv">v の数</label> <button type="button" class="i" data-tip="下の条件の「v」に入る数です。「和が7」なら 7、「少なくとも1つは6の目」なら 6 を入れてください。" aria-label="説明">i</button></div><input type="text" id="dv" inputmode="numeric" autocomplete="off" placeholder="例: 7"></div></div>
+  <div><div class="lbl"><label for="dc">どんなとき？</label> <button type="button" class="i" data-tip="問題文に合う条件を選んでください。v は、上の「v の数」に入れた数です。" aria-label="説明">i</button></div><select id="dc"></select></div></div>
+<div class="opts" id="b2" hidden><div><div class="lbl"><label for="cn">コインの枚数</label> <button type="button" class="i" data-tip="投げるコインの枚数です。1枚を何回も投げるときは、その回数を入れます。60まで。" aria-label="説明">i</button></div><input type="text" id="cn" inputmode="numeric" autocomplete="off" placeholder="例: 3"></div>
+  <div class="two"><div><div class="lbl"><label for="ck">表の枚数</label> <button type="button" class="i" data-tip="表が何枚出るときの確率を知りたいかです。裏の枚数を知りたいときも、表と裏は同じ確率なので、そのまま使えます。" aria-label="説明">i</button></div><input type="text" id="ck" inputmode="numeric" autocomplete="off" placeholder="例: 2"></div><div><div class="lbl"><label for="cc">はんい</label> <button type="button" class="i" data-tip="「ちょうど2枚」「2枚以上」「2枚以下」から選びます。「少なくとも1枚は表」は、1枚と「以上」です。" aria-label="説明">i</button></div><select id="cc"><option value="eq">ちょうど</option><option value="ge">以上</option><option value="le">以下</option></select></div></div></div>
+<div class="opts" id="b3" hidden><div><div class="lbl"><label for="bl">入っている玉（くじ）</label> <button type="button" class="i" data-tip="赤3、白2 のように、「名前と数」を「、」で区切って入れてください。くじなら 当たり3、はずれ7 です。" aria-label="説明">i</button></div><input type="text" id="bl" autocomplete="off" placeholder="例: 赤3、白2"></div>
+  <div class="two"><div><div class="lbl"><label for="br">取り出す数</label> <button type="button" class="i" data-tip="全部で何こ取り出すか（何本引くか）です。30まで。" aria-label="説明">i</button></div><input type="text" id="br" inputmode="numeric" autocomplete="off" placeholder="例: 2"></div><div><div class="lbl"><label for="bc">どんなとき？</label> <button type="button" class="i" data-tip="「赤がちょうど2こ」「赤が1こ以上」のように1つの色で決まるときは、上の3つから選びます。" aria-label="説明">i</button></div><select id="bc"><option value="eq">ある色がちょうど〇こ</option><option value="ge">ある色が〇こ以上</option><option value="le">ある色が〇こ以下</option><option value="same">全部同じ色</option><option value="diff">全部ちがう色</option><option value="want">内わけを決める</option></select></div></div>
+  <div class="two" id="bib"><div><div class="lbl"><label for="bi">ある色の名前</label> <button type="button" class="i" data-tip="数を調べたい色の名前です。空欄のときは、最初に書いた色を調べます。" aria-label="説明">i</button></div><input type="text" id="bi" autocomplete="off" placeholder="例: 赤"></div><div><div class="lbl"><label for="bk">その色の数</label> <button type="button" class="i" data-tip="その色が何こ出るときの確率かです。" aria-label="説明">i</button></div><input type="text" id="bk" inputmode="numeric" autocomplete="off" placeholder="例: 2"></div></div>
+  <div id="bwb"><div class="lbl"><label for="bw">内わけ</label> <button type="button" class="i" data-tip="赤2、白1 のように入れてください。合計は、取り出す数と同じにします。" aria-label="説明">i</button></div><input type="text" id="bw" autocomplete="off" placeholder="例: 赤2、白1"></div>
+  <div><div class="lbl">取り出し方 <button type="button" class="i" data-tip="「もどさない」は、いちどに取り出すか、1つずつ取り出してもどさないときです。「もどす」は、色を見てから袋にもどして、また取り出すときです。" aria-label="説明">i</button></div><div class="seg2 in"><label><input type="radio" name="bb" id="bb1" value="1" checked>もどさない<small>いちどに取り出す</small></label><label><input type="radio" name="bb" id="bb2" value="2">もどす<small>1回ごとにもどす</small></label></div></div></div>
+<div class="opts" id="b4" hidden><p class="read" style="white-space:normal;line-height:1.6;margin:0">ジョーカーをのぞいた52枚から、1枚引きます。</p>
+  <div><div class="lbl"><label for="ta">カード ①</label> <button type="button" class="i" data-tip="確率を知りたいカードの種類です。" aria-label="説明">i</button></div><select id="ta"></select></div>
+  <div><div class="lbl"><label for="to">②との関係</label> <button type="button" class="i" data-tip="「または」はどちらかにあてはまれば OK、「かつ」は両方にあてはまるとき。「②だとわかったとき、①」は条件付き確率（数A）です。" aria-label="説明">i</button></div><select id="to"><option value="one">①だけ</option><option value="or">① または ②</option><option value="and">① かつ ②</option><option value="if">②だとわかったとき、①</option></select></div>
+  <div id="tbb"><div class="lbl"><label for="tb">カード ②</label> <button type="button" class="i" data-tip="①と組み合わせる、もう1つの種類です。" aria-label="説明">i</button></div><select id="tb"></select></div></div>
+<div class="opts" id="b5" hidden><div><div class="lbl"><label for="rp">1回で起こる確率</label> <button type="button" class="i" data-tip="さいころで6が出るなら 1/6、勝率60%なら 60%（0.6 でもOK）と入れます。毎回、同じ確率のときに使えます。" aria-label="説明">i</button></div><input type="text" id="rp" autocomplete="off" placeholder="例: 1/6"></div>
+  <div><div class="lbl"><label for="rn">くり返す回数</label> <button type="button" class="i" data-tip="同じことを何回くり返すかです。200まで。" aria-label="説明">i</button></div><input type="text" id="rn" inputmode="numeric" autocomplete="off" placeholder="例: 5"></div>
+  <div class="two"><div><div class="lbl"><label for="rk">起こる回数</label> <button type="button" class="i" data-tip="そのうち何回起こるときの確率かです。" aria-label="説明">i</button></div><input type="text" id="rk" inputmode="numeric" autocomplete="off" placeholder="例: 2"></div><div><div class="lbl"><label for="rc">はんい</label> <button type="button" class="i" data-tip="「少なくとも1回」は、1回と「以上」を選んでください。" aria-label="説明">i</button></div><select id="rc"><option value="eq">ちょうど</option><option value="ge">以上</option><option value="le">以下</option></select></div></div></div>
+<div class="opts" id="b6" hidden><p class="read" style="white-space:normal;line-height:1.6;margin:0">例: A＝病気にかかっている、B＝検査で陽性</p>
+  <div><div class="lbl"><label for="pa">A の確率</label> <button type="button" class="i" data-tip="もともと A が起こる（A である）確率です。1/100、0.01、1% のどれでもOK。" aria-label="説明">i</button></div><input type="text" id="pa" autocomplete="off" placeholder="例: 1%"></div>
+  <div><div class="lbl"><label for="px">A のとき、B になる確率</label> <button type="button" class="i" data-tip="A だったときに、B が起こる確率です。例: 病気の人が、検査で正しく陽性になる確率。" aria-label="説明">i</button></div><input type="text" id="px" autocomplete="off" placeholder="例: 99%"></div>
+  <div><div class="lbl"><label for="py">A でないとき、B になる確率</label> <button type="button" class="i" data-tip="A でなかったときに、B が起こってしまう確率です。例: 病気でない人が、まちがって陽性になる確率。" aria-label="説明">i</button></div><input type="text" id="py" autocomplete="off" placeholder="例: 5%"></div></div>
+<div class="opts" id="b7" hidden><div><div class="lbl"><label for="ev">値と、本数（または確率）</label> <button type="button" class="i" data-tip="1行に「値」と「本数か確率」を、間をあけて2つずつ入れてください。「500円 3本」「6 1/6」のどちらでもOKです。はずれも「0円 6本」のように入れます。" aria-label="説明">i</button></div><textarea id="ev" autocomplete="off" placeholder="例:&#10;1000円 1本&#10;500円 3本&#10;0円 6本"></textarea></div></div>
+<div class="quick" id="exs"></div>
+<p id="msg" aria-live="polite"></p>
+<div class="res"><div class="lb"><span id="rl">確率</span> <button type="button" class="i" data-tip="約分した分数の答えです。下に小数と%も出ます。分母がとても大きいときは、小数だけにします。" aria-label="説明">i</button></div><div class="big" id="ans">—</div><div class="sub" id="rs"></div></div>
+<div class="stats" id="ot"></div>
+<h2 class="sub">途中の式 <button type="button" class="i" data-tip="答えが出るまでの考え方です。「全部で何通りか」と「あてはまるのは何通りか」を分けて考えます。" aria-label="説明">i</button></h2>
+<ol class="steps" id="st"></ol>
+<div id="figb" hidden><h2 class="sub"><span id="figt"></span> <button type="button" class="i" data-tip="答えの理由が目で見てわかる図です。青い所が、あてはまる部分です。" aria-label="説明">i</button></h2><div class="box" id="fig"></div></div>
+
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>使い方</h2>
+<p>「さいころを2つ投げて、和が7になる確率」なら、「さいころ」を選び、数に<b>2</b>、条件に「目の和が v」、v に<b>7</b>を入れます。答えの<b>1/6</b>といっしょに、36マスの表であてはまる6か所が青くなります。どれを選ぶか迷ったら、「例」のボタンから近い問題をさがしてください。</p>
+<h2>確率の基本</h2>
+<p><mark class="t">確率</mark>は「あてはまる場合の数 ÷ 全部の場合の数」です。大事なのは、<mark class="k">どの場合も同じくらい起こりやすい</mark>ように数えること。コイン2枚の出方を「2枚とも表・1枚ずつ・2枚とも裏」の3通りと考えて1/3とするのは、まちがいです。「表と裏」と「裏と表」を分けて、4通りと数えます。</p>
+<h2>「少なくとも」は反対から</h2>
+<p>「少なくとも1つは6」のような問題は、反対の「1つも6が出ない」を1からひくと、ずっと楽になります。この反対のことを<mark class="t">余事象</mark>といいます。さいころ2つなら、1−25/36＝11/36です。1/6＋1/6＝1/3とすると、両方6の場合を2回数えてしまいます。</p>
+<h2>もどす？ もどさない？</h2>
+<p>玉を取り出す問題では、もどすかどうかで答えが変わります。もどさないときは、いちどに取り出しても、1つずつ順番に取り出しても、確率は同じです。くじ引きで、先に引いても後に引いても当たりやすさが変わらないのも、同じ理由です。</p>
+<h2>反復試行と条件付き確率（数A）</h2>
+<p>同じことを何回もくり返すのが<mark class="t">反復試行</mark>です。「5回中2回」なら、何回目に起こるかの選び方 ₅C₂ をかけるのを忘れないでください。<mark class="t">条件付き確率</mark>は、「Bだとわかった」あとで、全体をBだけにしぼって考えます。たとえば1%の人がかかる病気で、病気の人の99%が陽性、病気でない人の5%も陽性になる検査なら、<mark class="k">陽性でも本当に病気なのは約17%</mark>。病気でない人のほうがずっと多いからです。</p>
+<h2>期待値</h2>
+<p><mark class="t">期待値</mark>は、「値 × 確率」を全部たした、平均の見こみです。くじの期待値が250円で、1回300円かかるなら、たくさん引くほど平均で50円ずつ損をすることになります。ゲームのガチャのように「何回引けば当たるか」を知りたいときは、「ガチャ・くじの確率計算」も使ってみてください。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>問題の種類を選びます。</li><li>数や条件を入れます（例: さいころ2つ・和が7）。</li><li>確率と、途中の式・表が出ます。</li></ol>
+  <div class="tips">💡 「例」のボタンを押すと、よくある問題がそのまま入ります。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+const $=id=>document.getElementById(id);
+const bad=m=>{throw{m}};
+// ---- 分数（BigInt）
+const gcd=(a,b)=>{a=a<0n?-a:a;b=b<0n?-b:b;while(b)[a,b]=[b,a%b];return a},Q=(n,d=1n)=>{n=BigInt(n);d=BigInt(d);if(d<0n){n=-n;d=-d}const g=gcd(n,d)||1n;return{n:n/g,d:d/g}},add=(a,b)=>Q(a.n*b.d+b.n*a.d,a.d*b.d),sub=(a,b)=>Q(a.n*b.d-b.n*a.d,a.d*b.d),mul=(a,b)=>Q(a.n*b.n,a.d*b.d),div=(a,b)=>Q(a.n*b.d,a.d*b.n),qp=(a,n)=>({n:a.n**BigInt(n),d:a.d**BigInt(n)}),O=Q(0),I=Q(1);
+const B=BigInt,F=n=>{let x=1n;for(let i=2;i<=n;i++)x*=B(i);return x},C=(n,r)=>{if(r<0||r>n)return 0n;r=Math.min(r,n-r);let x=1n;for(let i=1;i<=r;i++)x=x*B(n-r+i)/B(i);return x};
+let H=true;const com=x=>String(x).replace(/\B(?=(\d{3})+(?!\d))/g,','),fr=(a,b)=>H?`<span class="f"><i>${a}</i><i>${b}</i></span>`:`${a}/${b}`,pc=(n,k,r)=>H?`<span class="pc"><sub>${n}</sub>${k}<sub>${r}</sub></span>`:`${n}${k}${r}`,pw=(a,b)=>b===1?a:H?`${a}<sup>${b}</sup>`:`${a}^${b}`;
+// 小数（有効数字4けたくらい）
+const ds=q=>{if(!q.n)return'0';const s=q.n<0n?'−':'',n=q.n<0n?-q.n:q.n;let k=0;while(n*10n**B(k)<q.d&&k<60)k++;k=Math.max(k+3,4);const t=10n**B(k),v=(n*t*2n+q.d)/(2n*q.d),z=v.toString().padStart(k+1,'0'),r=(z.slice(0,-k)+'.'+z.slice(-k)).replace(/\.?0+$/,'');return(v*q.d===n*t?'':'約')+s+r};
+const pct=q=>{const z=mul(q,Q(100));if(z.n<z.d)return ds(z)+'%';const v=(z.n*2000n+z.d)/(2n*z.d),t=(v/1000n)+'.'+(v%1000n).toString().padStart(3,'0');return(v*z.d===z.n*1000n?'':'約')+t.replace(/\.?0+$/,'')+'%'},big=q=>String(q.d).length>12,sq=q=>big(q)?ds(q):q.d===1n?com(q.n):fr(com(q.n),com(q.d)),pq=q=>q.d===1n?sq(q):H?`(${sq(q)})`:`(${sq(q)})`,red=(a,b)=>{const q=Q(a,b);return big({d:B(b)})?ds(q):q.d===B(b)?fr(com(a),com(b)):`${fr(com(a),com(b))} ＝ ${sq(q)}`};
+const RG={eq:'ちょうど',ge:'以上',le:'以下'},rng=(n,k,c)=>Array.from({length:n+1},(_,i)=>i).filter(i=>c==='eq'?i===k:c==='ge'?i>=k:i<=k);
+// ---- 1. さいころ
+const DC={sum:['目の和が v',(a,v)=>a.reduce((x,y)=>x+y,0)===v],sumge:['目の和が v 以上',(a,v)=>a.reduce((x,y)=>x+y,0)>=v],sumle:['目の和が v 以下',(a,v)=>a.reduce((x,y)=>x+y,0)<=v],summ:['目の和が v の倍数',(a,v)=>a.reduce((x,y)=>x+y,0)%v===0],prod:['目の積が v',(a,v)=>a.reduce((x,y)=>x*y,1)===v],prodm:['目の積が v の倍数',(a,v)=>a.reduce((x,y)=>x*y,1)%v===0],some:['少なくとも1つは v の目',(a,v)=>a.includes(v)],max:['いちばん大きい目が v',(a,v)=>Math.max(...a)===v],min:['いちばん小さい目が v',(a,v)=>Math.min(...a)===v],diff:['目の差が v（大きいほう−小さいほう）',(a,v)=>Math.max(...a)-Math.min(...a)===v],same:['全部同じ目（ぞろ目）',a=>new Set(a).size===1],all:['全部ちがう目',a=>new Set(a).size===a.length],odd:['目の積が偶数',a=>a.some(x=>x%2===0)],first:['1つ目の目が、2つ目より大きい',a=>a[0]>a[1]]},NOV=['same','all','odd','first'];
+const dall=n=>{let l=[[]];for(let i=0;i<n;i++)l=l.flatMap(a=>[1,2,3,4,5,6].map(x=>[...a,x]));return l};
+function dice({n,c,v}){if(n<1||n>6)bad('さいころの数は、1〜6こにしてください。');if(!NOV.includes(c)&&(c==='summ'||c==='prodm')&&v<1)bad('倍数の数 v は、1以上を入れてください。');if((c==='diff'||c==='first')&&n!==2)bad('この条件は、さいころ2つのときに使えます。');const T=dall(n),hit=T.filter(a=>DC[c][1](a,v)),t=T.length,k=hit.length,S=[];
+  S.push([`さいころ1つの出方は6通り。${n>1?`${n}つあるので、6を${n}回かけます。`:''}`,n>1?`${Array(n).fill(6).join('×')} ＝ ${com(t)}（通り）`:'6通り']);
+  if(c==='some'&&v>=1&&v<=6){S.push([`「少なくとも1つは ${v}」は、反対の「1つも ${v} が出ない」を1からひくと楽です（<mark class="t">余事象</mark>）。${v} 以外の目は5通りです。`,`${n>1?Array(n).fill(5).join('×')+' ＝ ':''}${com(5**n)}（通り）`]);S.push(['1からひきます。',`1 − ${fr(com(5**n),com(t))} ＝ ${red(k,t)}`])}
+  else if(c==='odd'){S.push(['積が奇数になるのは、全部が奇数のときだけです。反対の「積が奇数」を1からひきます（<mark class="t">余事象</mark>）。',`${n>1?Array(n).fill(3).join('×')+' ＝ ':''}${com(3**n)}（通り）`]);S.push(['1からひきます。',`1 − ${fr(com(3**n),com(t))} ＝ ${red(k,t)}`])}
+  else{if(c==='all')S.push(['1つ目は6通り、2つ目は残りの5通り…と、1つずつへっていきます。',`${Array.from({length:n},(_,i)=>6-i).join('×')} ＝ ${com(k)}（通り）`]);else S.push([`あてはまる出方を、もれなく書き出します。${n===2&&k&&c!=='same'?'(1, 2) と (2, 1) は、ちがう出方として数えます。':''}`,(k?hit.slice(0,36).map(a=>n>1?`(${a.join(', ')})`:a[0]).join('　')+(k>36?' …':''):'1つもありません')+`<br>${com(k)}通り`]);S.push([k?'あてはまる数 ÷ 全部の数 で、確率が出ます。':'あてはまる出方がないので、確率は0です。',k?red(k,t):'0'])}
+  return{q:Q(k,t),S,hit,t}}
+// ---- 2. コイン・5. くり返し（反復試行）
+function binom({n,k,c,p,coin}){if(n<1)bad(coin?'コインの枚数を入れてください。':'くり返す回数を入れてください。');const q=sub(I,p),pr=i=>mul(Q(C(n,i)),mul(qp(p,i),qp(q,n-i))),R=rng(n,k,c),S=[];if(p.n<0n||q.n<0n)bad('確率は、0から1（0%〜100%）の間で入れてください。');const w=coin?'表':'起こる';let z=O;
+  const D=Array.from({length:n+1},(_,i)=>pr(i));R.forEach(i=>z=add(z,D[i]));z=Q(z.n,z.d);
+  if(!R.length)return{q:O,S:[[`${n}回しかないので、${k}回${RG[c]}になることはありません。`,'0']],D,R};
+  if(coin)S.push([`コイン1枚の出方は、表と裏の2通り。${n}枚の出方は、全部で ${com(2n**B(n))}通りです。`,`${pw(2,n)} ＝ ${com(2n**B(n))}（通り）`]);else S.push([`1回で起こる確率は ${sq(p)}、起こらない確率は ${sq(q)} です。`,`1 − ${sq(p)} ＝ ${sq(q)}`]);
+  if(!coin&&k<=n){const j=R.length===1||c==='eq'?R[0]:Math.min(Math.max(k,0),n);S.push([`${n}回のうち、ちょうど${j}回起こる確率は、「どの回で起こるか」の選び方 ${pc(n,'C',j)}通りに、それぞれの確率をかけます（<mark class="t">反復試行</mark>）。`,`${pc(n,'C',j)}${j?` × ${pw(pq(p),j)}`:''}${n-j?` × ${pw(pq(q),n-j)}`:''} ＝ ${sq(D[j])}`])}
+  if(R.length===n+1)S.push(['どうなってもあてはまるので、確率は1です。','1']);
+  else if(R.length>1){if(R.length>n+1-R.length){const N=D.map((_,i)=>i).filter(i=>!R.includes(i));let u=O;N.forEach(i=>u=add(u,D[i]));S.push([`「${k}${coin?'枚':'回'}${RG[c]}」は種類が多いので、反対の「${N.length===1?N[0]+(coin?'枚':'回'):`${N[0]}〜${N[N.length-1]}${coin?'枚':'回'}`}」を1からひきます（<mark class="t">余事象</mark>）。`,coin?`1 − ${N.length>1?`(${N.map(i=>fr(com(C(n,i)),com(2n**B(n)))).slice(0,6).join('＋')}${N.length>6?'＋…':''})`:fr(com(C(n,N[0])),com(2n**B(n)))} ＝ ${sq(z)}`:`1 − ${N.length===1&&N[0]===0?`${pw(pq(q),n)} ＝ 1 − ${sq(u)}`:sq(u)} ＝ ${sq(z)}`])}
+    else S.push(['あてはまる回数ごとの確率を、全部たします。',R.slice(0,6).map(i=>coin?fr(com(C(n,i)),com(2n**B(n))):sq(D[i])).join(' ＋ ')+(R.length>6?' ＋ …':'')+` ＝ ${sq(z)}`])}
+  else if(coin)S.push([`表が ${R[0]}枚になるのは、${n}枚から表にする ${R[0]}枚をえらぶ数と同じです。`,`${pc(n,'C',R[0])} ＝ ${com(C(n,R[0]))}（通り）`],['あてはまる数 ÷ 全部の数 です。',red(C(n,R[0]),2n**B(n))]);
+  return{q:z,S,D,R}}
+// ---- 3. 玉・くじ。cs=[[色,数]…]
+function balls({cs,r,back,c,i,k,want}){const N=cs.reduce((s,x)=>s+x[1],0),S=[];if(!N)bad('玉の数を入れてください。');if(r<1)bad('取り出す数を入れてください。');if(!back&&r>N)bad(`全部で ${N}こしかないので、${r}こは取り出せません。`);const T=back?B(N)**B(r):C(N,r);
+  S.push([back?`1回ごとに元にもどすので、毎回 ${N}通りです。${r}回分をかけます。`:`${N}この中から ${r}こを取り出す組み合わせの数です。${r>1?'1つずつ順番に取り出しても、もどさなければ確率は同じです。':''}`,back?`${pw(N,r)} ＝ ${com(T)}（通り）`:`${pc(N,'C',r)} ＝ ${com(T)}（通り）`]);
+  const multi=ks=>back?ks.reduce((x,m,j)=>x*B(cs[j][1])**B(m)/F(m),F(r)):ks.reduce((x,m,j)=>x*C(cs[j][1],m),1n);let W=0n;
+  if(c==='want'){const ks=cs.map(([n])=>want.filter(w=>w[0]===n).reduce((s,w)=>s+w[1],0)),un=want.find(w=>!cs.some(x=>x[0]===w[0]));if(un)bad(`「${un[0]}」は、入っている玉の中にありません。`);const s=ks.reduce((a,b)=>a+b,0);if(s!==r)bad(`内わけの合計が ${s}こです。取り出す数の ${r}こと同じにしてください。`);W=multi(ks);
+    const use=ks.map((m,j)=>[m,j]).filter(x=>x[0]);S.push([back?`${use.map(([m,j])=>`${cs[j][0]}${m}こ`).join('、')} が出る順番の数に、それぞれの色の選び方をかけます。`:`${use.map(([m,j])=>`${cs[j][0]}から${m}こ`).join('、')}えらぶ数を、かけます。`,back?`${use.length>1?`${fr(r+'!',use.map(([m])=>m+'!').join('×'))} × `:''}${use.map(([m,j])=>pw(cs[j][1],m)).join('×')} ＝ ${com(W)}（通り）`:`${use.map(([m,j])=>pc(cs[j][1],'C',m)).join('×')} ＝ ${com(W)}（通り）`])}
+  else if(c==='same'){const l=cs.map(([n,m])=>back?B(m)**B(r):C(m,r));W=l.reduce((a,b)=>a+b,0n);S.push(['「全部が赤」「全部が白」のように、色ごとに数えてたします。',cs.map(([n,m],j)=>`${n}: ${back?pw(m,r):m<r?'足りないので 0':pc(m,'C',r)}${m<r&&!back?'':` ＝ ${com(l[j])}`}`).join('<br>')+`<br>合わせて ${com(W)}通り`])}
+  else if(c==='diff'){const e=Array(r+1).fill(0n);e[0]=1n;cs.forEach(([,m])=>{for(let j=r;j>0;j--)e[j]+=e[j-1]*B(m)});W=e[r]*(back?F(r):1n);if(r>cs.length)S.push([`色が ${cs.length}種類しかないので、${r}こ全部がちがう色にはなりません。`,'0通り']);else{const go=(a,j)=>a.length===r?[a]:j>=cs.length?[]:[...go([...a,j],j+1),...go(a,j+1)],g=cs.length<=8?go([],0):[];S.push([`ちがう色を1こずつえらぶ組み合わせを、全部たします。${back&&r>1?`色の出る順番が ${r}!＝${com(F(r))}通りあるので、それもかけます。`:''}`,(g.length?g.slice(0,6).map(a=>a.map(j=>cs[j][1]).join('×')).join(' ＋ ')+(g.length>6?' ＋ …':''):'')+(back&&r>1?`　→ ×${com(F(r))}`:'')+` ＝ ${com(W)}（通り）`])}}
+  else{const[n,m]=cs[i],o=N-m,ways=j=>back?C(r,j)*B(m)**B(j)*B(o)**B(r-j):C(m,j)*C(o,r-j),R=rng(r,k,c),non=Array.from({length:r+1},(_,j)=>j).filter(j=>!R.includes(j)),tx=j=>back?`${pc(r,'C',j)}${j?'×'+pw(m,j):''}${r-j?'×'+pw(o,r-j):''}`:`${pc(m,'C',j)}×${pc(o,'C',r-j)}`;W=R.reduce((s,j)=>s+ways(j),0n);
+    if(R.length>1&&non.length&&non.length<R.length){const U=T-W;S.push([`「${n}が${k}こ${RG[c]}」は種類が多いので、反対の「${non.map(j=>j+'こ').slice(0,4).join('・')}」を数えます（<mark class="t">余事象</mark>）。${n}は ${m}こ、それ以外は ${o}こです。`,non.slice(0,6).map(j=>`${n}${j}こ: ${tx(j)} ＝ ${com(ways(j))}`).join('<br>')]);S.push(['1からひきます。',`1 − ${fr(com(U),com(T))} ＝ ${red(W,T)}`]);return{q:Q(W,T),S,N}}
+    if(!R.length)S.push([`${r}こしか取り出さないので、${k}こ${RG[c]}にはなりません。`,'0通り']);else S.push([`${n}は ${m}こ、それ以外は ${o}こです。${n}の選び方と、それ以外の選び方をかけます。${back?'何回目に出るかの選び方もかけます。':''}`,R.slice(0,8).map(j=>`${n}${j}こ: ${tx(j)} ＝ ${com(ways(j))}`).join('<br>')+(R.length>8?'<br>…':'')+(R.length>1?`<br>合わせて ${com(W)}通り`:'')])}
+  S.push(W?['あてはまる数 ÷ 全部の数 です。',red(W,T)]:['あてはまる場合がないので、確率は0です。','0']);return{q:Q(W,T),S,N}}
+// ---- 4. トランプ（1枚）: カード=[マーク0〜3（♠♥♦♣）, 数1〜13]
+const CD={h:['ハート',c=>c[0]===1],s:['スペード',c=>c[0]===0],r:['赤いカード（ハートかダイヤ）',c=>c[0]===1||c[0]===2],b:['黒いカード（スペードかクラブ）',c=>c[0]===0||c[0]===3],f:['絵札（J・Q・K）',c=>c[1]>10],a:['エース（A）',c=>c[1]===1],e:['偶数の札（J=11、Q=12、K=13）',c=>c[1]%2===0],m3:['3の倍数の札',c=>c[1]%3===0],l5:['5以下の札（Aは1）',c=>c[1]<=5],g10:['10以上の札',c=>c[1]>=10]},DECK=[0,1,2,3].flatMap(s=>Array.from({length:13},(_,i)=>[s,i+1]));
+function cards({a,b,op}){const A=DECK.filter(CD[a][1]),S=[],nm=x=>CD[x][0].replace(/（.*/,'');S.push(['ジョーカーをのぞくと、トランプは全部で52枚です。','']);S.push([`「${nm(a)}」の枚数を数えます。`,`${A.length}枚`]);let hit=A;if(op!=='one'){const X=DECK.filter(CD[b][1]),Y=A.filter(CD[b][1]);S.push([`「${nm(b)}」の枚数を数えます。`,`${X.length}枚`]);S.push(['両方にあてはまるカードの枚数を数えます。',`${Y.length}枚`]);if(op==='or'){hit=DECK.filter(c=>CD[a][1](c)||CD[b][1](c));S.push([`「または」は、2つをたして、2回数えた分をひきます${Y.length?'':'（今回は重なりが0枚です）'}。`,`${A.length} ＋ ${X.length} − ${Y.length} ＝ ${hit.length}（枚）`])}else if(op==='and')hit=Y;else{if(!X.length)bad('');S.push([`「${nm(b)}」だとわかっているので、全体を52枚ではなく ${X.length}枚と考えます（<mark class="t">条件付き確率</mark>・数A）。`,red(Y.length,X.length)]);return{q:Q(Y.length,X.length),S,hit:Y,base:X}}}
+  S.push(['あてはまる枚数 ÷ 全部の枚数 です。',hit.length?red(hit.length,52):'0']);return{q:Q(hit.length,52),S,hit}}
+// ---- 6. 条件付き確率（原因の確率）
+function bayes({a,x,y}){[a,x,y].forEach(q=>{if(q.n<0n||q.n>q.d)bad('確率は、0から1（0%〜100%）の間で入れてください。')});const na=sub(I,a),u=mul(a,x),w=mul(na,y),t=add(u,w),S=[];S.push(['A が起こって、B も起こる確率です（<mark class="t">乗法定理</mark>）。',`${sq(a)} × ${sq(x)} ＝ ${sq(u)}`]);S.push(['A が起こらないで、B が起こる確率です。',`(1 − ${sq(a)}) × ${sq(y)} ＝ ${sq(w)}`]);S.push(['2つをたすと、B が起こる確率になります。',`${sq(u)} ＋ ${sq(w)} ＝ ${sq(t)}`]);if(!t.n){S.push(['B が起こることがないので、「B だったときに A」の確率は決められません。','']);return{q:null,t,u,w,S}}const q=div(u,t);S.push(['B だとわかったとき、それが A だった確率です。「A で B」を「B 全部」でわります。',`${sq(u)} ÷ ${sq(t)} ＝ ${sq(q)}`]);return{q,t,u,w,S}}
+// ---- 7. 期待値: [[値, 本数や確率]…]
+function expect(L){const T=L.reduce((s,x)=>add(s,x[1]),O),S=[];if(!T.n)bad('「本数・確率」の合計が0です。');const P=L.map(x=>div(x[1],T)),E=L.reduce((s,x,i)=>add(s,mul(x[0],P[i])),O),V=L.reduce((s,x,i)=>add(s,mul(mul(sub(x[0],E),sub(x[0],E)),P[i])),O);const one=T.n===T.d;if(!one)S.push(['本数の合計を出して、それぞれの確率にします。',`合計 ${sq(T)}　→　`+L.map((x,i)=>`${sq(x[0])}: ${red1(x[1],T)}`).join('、　')]);S.push(['「値 × 確率」を全部たしたものが<mark class="t">期待値</mark>です。',L.slice(0,8).map((x,i)=>`${sq(x[0])}×${sq(P[i])}`).join(' ＋ ')+(L.length>8?' ＋ …':'')]);S.push(['計算します。',sq(E)+(E.d===1n?'':` ＝ ${ds(E)}`)]);return{q:E,V,P,T,S}}
+const red1=(a,t)=>{const q=div(a,t);return a.d===1n&&t.d===1n&&!(q.n===a.n&&q.d===t.n)?`${fr(com(a.n),com(t.n))} ＝ ${sq(q)}`:sq(q)};
+//--UI--
+const nf=s=>s.normalize('NFKC').trim(),int=(id,max,nm)=>{const t=nf($(id).value).replace(/[こ個枚回,]/g,'');if(!t)return 0;if(!/^\d+$/.test(t))bad(`「${nm}」には、0以上の整数を入れてください。`);if(+t>max)bad(`「${nm}」は、${max}までにしてください。`);return+t};
+const rat=(s,nm)=>{const t=nf(s).replace(/[−ー‐]/g,'-').replace(/[,円点]/g,'');if(!t)return O;const m=t.match(/^(-?)(\d*\.?\d*)(?:\/(\d+))?(%?)$/);if(!m||!/\d/.test(m[2])||t.length>18)bad(`「${nm}」は、1/6・0.3・30% のように入れてください。`);const[a,b='']=m[2].split('.');if(m[3]&&!+m[3])bad('分母が0の分数はありません。');let q=Q(B((a||'0')+b),10n**B(b.length)*B(m[3]||1));if(m[4])q=div(q,Q(100));return m[1]?Q(-q.n,q.d):q};
+const pick=n=>+document.querySelector(`input[name=${n}]:checked`).value,esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const items=(t,nm)=>nf(t).replace(/(\d[こ個本枚]?)(?=[^\d\s、,こ個本枚])/g,'$1、').split(/[、,\s]+/).filter(Boolean).map(x=>{const m=x.match(/^(.*?)[:×]?(\d+)[こ個本枚]?$/);if(!m||!m[1])bad(`「${nm}」は、赤3、白2 のように「名前と数」を「、」で区切って入れてください。`);if(+m[2]>1000)bad('1つの色は、1000こまでにしてください。');return[m[1],+m[2]]});
+const EX={1:[['2つの和が7',{dn:2,dc:'sum',dv:7}],['2つの和が5の倍数',{dn:2,dc:'summ',dv:5}],['少なくとも1つは6',{dn:2,dc:'some',dv:6}],['ぞろ目',{dn:2,dc:'same',dv:''}],['3つとも目がちがう',{dn:3,dc:'all',dv:''}]],2:[['3枚で表が2枚',{cn:3,ck:2,cc:'eq'}],['4枚で少なくとも1枚表',{cn:4,ck:1,cc:'ge'}],['10枚で表が5枚',{cn:10,ck:5,cc:'eq'}]],3:[['赤3・白2から2こ、両方赤',{bl:'赤3、白2',br:2,bb:1,bc:'eq',bi:'赤',bk:2}],['少なくとも1こは赤',{bl:'赤3、白5',br:3,bb:1,bc:'ge',bi:'赤',bk:1}],['2こが同じ色',{bl:'赤4、白3、青2',br:2,bb:1,bc:'same'}],['くじを2本引いて1本当たり',{bl:'当たり3、はずれ7',br:2,bb:1,bc:'eq',bi:'当たり',bk:1}],['赤2こ・白1こ',{bl:'赤4、白3、青2',br:3,bb:1,bc:'want',bw:'赤2、白1'}]],4:[['ハートまたは絵札',{ta:'h',to:'or',tb:'f'}],['エース',{ta:'a',to:'one'}],['赤だったとき、絵札',{ta:'f',to:'if',tb:'r'}]],5:[['さいころ5回で6が2回',{rp:'1/6',rn:5,rk:2,rc:'eq'}],['勝率60%で5回中3勝以上',{rp:'60%',rn:5,rk:3,rc:'ge'}],['1%を100回、1回以上',{rp:'1%',rn:100,rk:1,rc:'ge'}]],6:[['検査で陽性だったとき',{pa:'1%',px:'99%',py:'5%'}],['2つの工場の不良品',{pa:'60%',px:'2%',py:'3%'}]],7:[['くじの賞金',{ev:'1000円 1\n500円 3\n0円 6'}],['さいころの目',{ev:'1 1\n2 1\n3 1\n4 1\n5 1\n6 1'}]]};
+let share='';
+const li=(t,e)=>`<li><p>${t}</p>${e?`<div class="ex">${e}</div>`:''}</li>`,box=(t,tip,v)=>`<div class="stat"><div class="l"><span>${t}</span> <button type="button" class="i" data-tip="${tip}" aria-label="説明">i</button></div><div class="n">${v}</div></div>`;
+const bars=(D,R,u)=>{const mx=Math.max(...D.map(q=>Number(q.n*1000000n/q.d)))||1;return'<div class="bars">'+D.map((q,i)=>{const w=Number(q.n*1000000n/q.d);return`<div class="${R.includes(i)?'on':''}"><span>${i}${u}</span><i style="width:${(w/mx*100).toFixed(1)}%"></i><b>${(w/10000).toFixed(w<1000?3:1)}%</b></div>`}).join('')+'</div>'};
+function ui(){const m=pick('mode');for(let i=1;i<8;i++)$('b'+i).hidden=i!==m;$('dvb').hidden=NOV.includes($('dc').value);const c=$('bc').value;$('bib').hidden=!RG[c];$('bwb').hidden=c!=='want';$('tbb').hidden=$('to').value==='one';if($('exs').dataset.k!=m){$('exs').dataset.k=m;$('exs').innerHTML='<span class="lbl" style="margin:0">例 <button type="button" class="i" data-tip="押すと、よくある問題の数が入ります。" aria-label="説明">i</button></span>'+EX[m].map((e,i)=>`<button type="button" data-e="${i}">${e[0]}</button>`).join('')}return m}
+function calc(){const m=ui();H=true;share='';$('msg').textContent='';$('ans').innerHTML='—';$('rs').innerHTML='';$('ot').innerHTML='';$('st').innerHTML='<li><p>数を入れると、ここに考え方が出ます。</p></li>';$('figb').hidden=true;$('rl').textContent='確率';if(m!==4&&![...$('b'+m).querySelectorAll('input[type=text],textarea')].some(x=>x.offsetParent&&x.value.trim()))return;
+  try{let f,ttl='確率',fig='',ft='',o=[];
+    if(m===1){const q={n:int('dn',6,'さいころの数'),c:$('dc').value,v:int('dv',50000,'v の数')};if(!q.n)bad('さいころの数を入れてください。');if($('dvb').hidden===false&&!$('dv').value.trim())$('msg').textContent='v の数が空欄なので、0として計算しています。';f=()=>dice(q);const R=f();ttl=`さいころ${q.n}つで、${DC[q.c][0].replace('v',q.v)}`;if(q.n===2){const h=new Set(R.hit.map(String)),op=/^prod/.test(q.c)||q.c==='odd'?(a,b)=>a*b:q.c==='diff'?(a,b)=>Math.abs(a-b):/^sum/.test(q.c)?(a,b)=>a+b:(a,b)=>`${a},${b}`;ft='36通りの表';fig='<table class="t36"><tr><th></th>'+[1,2,3,4,5,6].map(b=>`<th>${b}</th>`).join('')+'</tr>'+[1,2,3,4,5,6].map(a=>`<tr><th>${a}</th>`+[1,2,3,4,5,6].map(b=>`<td class="${h.has(a+','+b)?'on':''}">${op(a,b)}</td>`).join('')+'</tr>').join('')+`</table><p class="cap">たてが1つ目、横が2つ目の目。中の数は${/^prod/.test(q.c)||q.c==='odd'?'積':q.c==='diff'?'差':/^sum/.test(q.c)?'和':'出た目'}です。青い所があてはまる${R.hit.length}通り。</p>`}}
+    if(m===2){const q={n:int('cn',60,'コインの枚数'),k:int('ck',60,'表の枚数'),c:$('cc').value,p:Q(1,2),coin:1};f=()=>binom(q);const R=f();ttl=`コイン${q.n}枚で、表が${q.c==='eq'?'ちょうど':''}${q.k}枚${q.c==='eq'?'':RG[q.c]}`;ft='表の枚数ごとの確率';fig=bars(R.D,R.R,'枚')}
+    if(m===3){const cs=items($('bl').value,'入っている玉'),r=int('br',30,'取り出す数'),c=$('bc').value,bi=nf($('bi').value);if(new Set(cs.map(x=>x[0])).size<cs.length)bad('同じ色が2回書かれています。1つにまとめてください。');let i=0;if(RG[c]&&bi){i=cs.findIndex(x=>x[0]===bi);if(i<0)bad(`「${bi}」は、入っている玉の中にありません。`)}const E=cs.map(x=>[esc(x[0]),x[1]]),q={cs:E,r,back:pick('bb')===2,c,i,k:int('bk',30,'その色の数'),want:c==='want'?items($('bw').value,'内わけ').map(x=>[esc(x[0]),x[1]]):[]};f=()=>balls(q);f();ttl=`${r}こ取り出して、`+(RG[c]?`${cs[i]?cs[i][0]:''}が${c==='eq'?'ちょうど':''}${q.k}こ${c==='eq'?'':RG[c]}`:c==='same'?'全部同じ色':c==='diff'?'全部ちがう色':q.want.map(w=>w[0]+w[1]+'こ').join('、'))}
+    if(m===4){const q={a:$('ta').value,b:$('tb').value,op:$('to').value};f=()=>cards(q);const R=f(),h=new Set(R.hit.map(String)),bs=R.base&&new Set(R.base.map(String)),nm=x=>CD[x][0].replace(/（.*/,'');ttl=q.op==='one'?nm(q.a):q.op==='if'?`「${nm(q.b)}」だったとき、「${nm(q.a)}」`:`${nm(q.a)} ${q.op==='or'?'または':'かつ'} ${nm(q.b)}`;ft='52枚の表';fig='<table class="t52">'+[0,1,2,3].map(s=>`<tr><th class="${s===1||s===2?'rd':''}">${'♠♥♦♣'[s]}</th>`+Array.from({length:13},(_,i)=>`<td class="${h.has(s+','+(i+1))?'on':bs&&bs.has(s+','+(i+1))?'bs':''}">${'A,2,3,4,5,6,7,8,9,10,J,Q,K'.split(',')[i]}</td>`).join('')+'</tr>').join('')+`</table><p class="cap">青い所があてはまる${R.hit.length}枚${bs?'、うすい青も合わせた所が「全体」':''}です。</p>`}
+    if(m===5){const q={n:int('rn',200,'くり返す回数'),k:int('rk',200,'起こる回数'),c:$('rc').value,p:rat($('rp').value,'1回で起こる確率')};f=()=>binom(q);const R=f();ttl=`${q.n}回中、${q.c==='eq'?'ちょうど':''}${q.k}回${q.c==='eq'?'':RG[q.c]}起こる確率`;if(q.n<=30){ft='起こる回数ごとの確率';fig=bars(R.D,R.R,'回')}o.push(box('起こる回数の期待値','平均すると何回起こるかです。「回数 × 確率」で出ます。',ds(mul(Q(q.n),q.p))+'回'))}
+    if(m===6){const q={a:rat($('pa').value,'A の確率'),x:rat($('px').value,'A のとき B の確率'),y:rat($('py').value,'A でないとき B の確率')};f=()=>bayes(q);const R=f();ttl='B だったとき、A である確率';o.push(box('B が起こる確率','A でも A でなくても、とにかく B が起こる確率の合計です。',pct(R.t)));const n=x=>Math.round(Number(x.n*1000000000n/x.d)/1e5).toLocaleString();ft='1万回あったとすると';fig=`<table class="gtbl"><tr><th></th><th>B</th><th>B でない</th><th>合計</th></tr><tr><td>A</td><td class="on">${n(R.u)}</td><td>${n(sub(q.a,R.u))}</td><td>${n(q.a)}</td></tr><tr><td>A でない</td><td>${n(R.w)}</td><td>${n(sub(sub(I,q.a),R.w))}</td><td>${n(sub(I,q.a))}</td></tr><tr class="tot"><td>合計</td><td>${n(R.t)}</td><td>${n(sub(I,R.t))}</td><td>10,000</td></tr></table><p class="cap">B のたての列だけを見て、その中の青い所の割合が答えです。</p>`;if(!R.q){$('st').innerHTML=R.S.map(x=>li(...x)).join('');$('ot').innerHTML=o.join('');return void($('msg').textContent='B が起こる確率が0なので、答えが決まりません。')}}
+    if(m===7){const L=nf($('ev').value).split(/\n|;/).map(s=>s.trim()).filter(Boolean).map(s=>{const p=s.split(/[\s:、]+/).filter(Boolean);if(p.length!==2)bad('1行に「値 本数（または確率）」を、間をあけて2つずつ入れてください（例: 500円 3本）。');const w=rat(p[1].replace(/[本枚こ個回通り]+$/,''),'本数・確率');if(w.n<0n)bad('本数・確率は、0以上にしてください。');return[rat(p[0].replace(/[^\d.\/\-−%]+$/,''),'値'),w]});if(L.length>50)bad('50行までにしてください。');f=()=>expect(L);const R=f();$('rl').textContent=ttl='期待値';o.push(box('合計（本数・確率）','入れた本数か確率の合計です。確率で入れたときは、1（100%）になっているかをたしかめてください。',sq(R.T)));o.push(box('分散','期待値からの、ちらばりの大きさです（数Ⅰ・数B）。',sq(R.V)));o.push(box('標準偏差','分散の√です。もとの値と同じ単位で、ちらばりを表します。','約'+(+Math.sqrt(Number(R.V.n)/Number(R.V.d)).toPrecision(5))))}
+    const R=f(),q=R.q;$('rl').textContent=ttl;$('ans').innerHTML=m===7?(q.d===1n?sq(q):`${sq(q)}`):sq(q);$('rs').innerHTML=m===7?(q.d===1n?'':`小数で ${ds(q)}`):q.d===1n?(q.n?'かならず起こります（100%）':'起こりません（0%）'):`${big(q)?'':`小数で ${ds(q)}　／　`}${pct(q)}`;
+    if(m!==7&&m!==6&&q.n&&q.d!==1n){o.unshift(box('起こらない確率','1からひいた、反対の確率（余事象の確率）です。',sq(sub(I,q))));if(q.n*2n<=q.d)o.push(box('めやす','平均すると、だいたい何回に1回起こるかです。',`${ds(div(I,q)).replace(/(\.\d)\d+/,'$1').replace(/^約?/,'約')}回に1回`))}
+    $('ot').innerHTML=o.join('');$('st').innerHTML=R.S.map(x=>li(...x)).join('');if(fig){$('fig').innerHTML=fig;$('figt').textContent=ft;$('figb').hidden=false}
+    H=false;share=`${ttl}: ${sq(q)}${m!==7&&q.d!==1n?`（${pct(q)}）`:''}`;H=true}catch(x){H=true;if(x.m===undefined)throw x;$('msg').textContent=x.m}}
+$('exs').addEventListener('click',e=>{const b=e.target.closest('button[data-e]');if(!b)return;const v=EX[pick('mode')][b.dataset.e][1];for(const k in v){const x=k==='bb'?$('bb'+v[k]):$(k);if(k==='bb')x.checked=true;else x.value=v[k];x.dispatchEvent(new Event('input',{bubbles:true}))}calc()});
+['input','change'].forEach(t=>document.querySelector('main').addEventListener(t,e=>{if(e.target.closest('.opts,.seg2'))calc()}));
+window.btShare=()=>share;
+for(const[id,o]of[['dc',DC],['ta',CD],['tb',CD]])$(id).innerHTML=Object.keys(o).map(k=>`<option value="${k}">${o[k][0]}</option>`).join('');$('tb').value='f';
+calc();window.addEventListener('load',calc);
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
