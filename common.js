@@ -104,6 +104,7 @@
     ['sankakuhi.html','三角比と三角形の計算','sin・cos・tanの値と、三角形の辺・角・面積を正弦定理・余弦定理で。√のままの答えと図、途中の式つき。1つの値から残りの三角比も','univ math','さんかくひ 三角比 サイン コサイン タンジェント sin cos tan 正弦定理 せいげんていり 余弦定理 よげんていり ヘロンの公式 外接円 内接円 鋭角 鈍角 三角形の面積 直角三角形 数学 宿題 数1 数I 高1'],
     ['hissan.html','筆算（ひっ算）','たし算・ひき算・かけ算・わり算の筆算を、くり上がり・くり下がりつきで1つずつ。わり算のあまり・わり進み・がい数、小数もOK','univ sansu','ひっさん 筆算 ひっ算 足し算 たし算 引き算 ひき算 掛け算 かけ算 割り算 わり算 あまり くり上がり くり下がり 小数 わり進み がい数 九九 算数 宿題 小2 小3 小4 小5'],
     ['heihoukon.html','平方根（√）の計算','√72＝6√2 のように簡単にする、四則計算、かっこの展開、分母の有理化を途中の式つきで。大小くらべと、小数のめやすも','univ math','へいほうこん 平方根 ルート 根号 √ 有理化 ゆうりか 分母の有理化 二重根号 大小くらべ 整数部分 小数部分 近似値 数学 宿題 中3 数1 数I 高1'],
+    ['junretsu.html','順列・組み合わせの計算','「順番を気にする？」「くり返す？」に答えると何通りかがわかる。nPr・nCr・円順列、数字カードの整数、最短の道順、組分けも。樹形図と途中の式つき','univ sansu math','じゅんれつ 順列 組み合わせ くみあわせ 組合せ 場合の数 ばあいのかず 何通り なんとおり 並べ方 ならべ方 選び方 えらび方 樹形図 じゅけいず 階乗 円順列 重複順列 重複組合せ じゅず順列 同じものを含む順列 最短経路 道順 組分け 数字カード nPr nCr 数学 算数 宿題 SPI 小6 中2 数A 高1'],
     ['mochimono.html','持ち物チェックリスト','旅行・合宿・面接・試験の持ち物リストをひな形から。何泊かで下着の数も自動、タップでチェック、印刷や友だちにリンクで送る','other univ','もちもの 持ち物 持ちもの チェックリスト ちぇっくりすと 荷造り にづくり 荷物 忘れ物 わすれもの 旅行 海外旅行 合宿 修学旅行 面接 就活 試験 受験 ライブ フェス パッキング 準備'],
     ['kanji.html','幹事ツール','飲み会・旅行・合宿の参加者と出欠をまとめて管理','other money','かんじ 幹事 出欠 しゅっけつ 参加者 名簿 旅行 合宿 飲み会 イベント 計画 精算 せいさん 集金 しゅうきん 立て替え'],
     ['ai.html','ツール箱AI（AIに相談）','やりたいことを書くと、AIが合うツールと計算のめやすを教えてくれる','other','えーあい ai チャット 相談 そうだん 質問 しつもん'],
@@ -247,6 +248,7 @@
   'sankakuhi.html':['#3b82f6',`<path d="M7 37h33L31 11z" fill="#fff"/><path d="M15 37a8 8 0 00-2.600-6" stroke="#f59e0b" stroke-width="3" fill="none"/><path d="M31 11v26" stroke="#3b82f6" stroke-width="2.2" stroke-dasharray="4 3"/><path d="M31 32h5v5" stroke="#ef4444" stroke-width="2" fill="none"/>`],
   'hissan.html':['#3b82f6',`<rect x="9" y="6" width="30" height="36" rx="4" fill="#fff"/><path d="M22 12h11M22 20h11M13.5 20h5M16 17.500v5" stroke="#3b82f6" stroke-width="3" stroke-linecap="round"/><path d="M13 27h22" stroke="#1e3a8a" stroke-width="2.6"/><path d="M18 34h15" stroke="#f59e0b" stroke-width="3.4" stroke-linecap="round"/>`],
   'heihoukon.html':['#3b82f6',`<path d="M6 27l5-3 6 14 7-28h18" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><text x="32" y="37" font-size="22" font-weight="800" fill="#fde68a" text-anchor="middle" font-family="Arial">2</text>`],
+  'junretsu.html':['#3b82f6',`<path d="M13 24L27 12M13 24h14M13 24l14 12" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/><circle cx="11" cy="24" r="6" fill="#fff"/><circle cx="32" cy="11" r="5.5" fill="#fde68a"/><circle cx="32" cy="24" r="5.5" fill="#fff"/><circle cx="32" cy="37" r="5.5" fill="#fde68a"/>`],
   'mochimono.html':['#64748b',`<rect x="8" y="15" width="32" height="25" rx="4" fill="#fff"/><path d="M18 15v-4a2.5 2.5 0 012.5-2.5h7A2.5 2.5 0 0130 11v4" stroke="#fff" stroke-width="3" fill="none"/><path d="M16 27.5l5.5 5.5L32.5 22" stroke="#0d9488" stroke-width="3.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`],
   'bunsu.html':['#3b82f6',`<text x="15" y="20" font-size="16" font-weight="800" fill="#fff" text-anchor="middle" font-family="Arial">1</text><path d="M8 24h14" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/><text x="15" y="40" font-size="16" font-weight="800" fill="#fff" text-anchor="middle" font-family="Arial">2</text><circle cx="33" cy="24" r="9.5" fill="#fff"/><path d="M33 24V14.5a9.5 9.5 0 010 19z" fill="#fde68a"/>`],
   'sabun.html':['#8b5cf6',`<rect x="7" y="9" width="15" height="30" rx="2.5" fill="#fff"/><rect x="26" y="9" width="15" height="30" rx="2.5" fill="#fff"/><path d="M10.5 16h8M10.5 32h8M29.5 16h8M29.5 32h8" stroke="#c4b5fd" stroke-width="2.6" stroke-linecap="round"/><path d="M10.5 24h8" stroke="#f87171" stroke-width="3.4" stroke-linecap="round"/><path d="M29.5 24h8" stroke="#34d399" stroke-width="3.4" stroke-linecap="round"/>`],
@@ -419,6 +421,8 @@
           ['算数 宿題 あまり',1,'計算のとちゅうを、筆算で確かめられます']],
         'heihoukon.html':[['平方根 ルート 根号 √ 有理化 分母の有理化 二重根号 整数部分 小数部分',3,'√の式をそのまま入れると、答えと途中の式が出ます'],
           ['数学 宿題',1,'√の計算を、途中の式で確かめられます']],
+        'junretsu.html':[['順列 組み合わせ 組合せ 場合の数 何通り なんとおり 並べ方 ならべ方 並び方 選び方 えらび方 樹形図 階乗 円順列 重複順列 重複組合せ 最短経路 最短の道順 組分け 組に分ける 数字カード となり合う 隣り合う',3,'質問に答えるだけで、何通りあるかが途中の式つきでわかります'],
+          ['数学 算数 宿題 SPI',1,'場合の数の問題を、書き出しと式で確かめられます']],
         'mochimono.html':[['持ち物 もちもの 持ちもの 荷造り 荷作り 忘れ物 わすれもの 何を持って パッキング 旅行の準備 合宿の準備 面接の持ち物 試験の持ち物 チェックリスト 持っていく物',3,'ひな形を選ぶだけで、旅行・合宿・面接・試験の持ち物リストが作れます']],
         'juminzei.html':[['住民税 じゅうみんぜい 住民税いくら 住民税の計算 市民税 県民税 区民税 特別徴収 普通徴収 天引き 6月から 住民税が引かれる 新社会人 2年目 手取りが減る 住民税 非課税 住民税がかからない 110万 119万 均等割 所得割 森林環境税 住民税決定通知書 納付書',3,'前の年の年収から、住民税の1年の金額と毎月の天引きがわかります'],
           ['税金 手取り 給料 新社会人',1,'住民税の毎月の天引きと、2年目にいくら引かれるかがわかります']],
@@ -461,6 +465,7 @@
         'houteishiki.html':t=>{const m=t.replace(/\s*([-+*\/=()])\s*/g,'$1').replace(/([a-z])2(?!\d)/g,'$1^2').match(/[-+*\/^().\da-z]*[a-z][-+*\/^().\da-z]*=[-+*\/^().\da-z]+/);return m&&m[0].length<=30&&!/[a-z]{2}/.test(m[0])&&new Set(m[0].match(/[a-z]/g)).size===1?[['e1',m[0],m[0]]]:[]},
         'hissan.html':t=>{const m=t.match(/(\d+(?:\.\d+)?)\s*([-+−×*÷\/]|たす|ひく|かける|わる)\s*(\d+(?:\.\d+)?)/);if(!m)return [];const o='+たす'.includes(m[2])?'o1':'-−ひく'.includes(m[2])?'o2':'×*かける'.includes(m[2])?'o3':'o4';return [['tab',o,''],['a',m[1],m[1]],['b',m[3],m[3]]]},
         'heihoukon.html':t=>{const m=t.replace(/るーと|ルート/g,'√').replace(/\s*([-+−×÷\/()²])\s*/g,'$1').match(/[-+−×÷\/()²\d.]*√[-+−×÷\/()²√\d.]*/);const s=m?m[0].replace(/[-+−×÷\/]+$/,''):'';return /√\(*\d/.test(s)&&s.length<=30?[['e1',s,s]]:[]},
+        'junretsu.html':t=>{let m=t.match(/(\d{1,3})\s*([pc])\s*(\d{1,3})(?!\d)/);if(m)return[['tab','l2',''],['tab','m1',''],['tab',m[2]==='p'?'od1':'od2',''],['tab','rp1',''],['tab','sh1',''],['n',m[1],''],['r',m[3],m[1]+m[2].toUpperCase()+m[3]]];m=t.match(/(\d{1,3})\s*(人|個|こ|枚|つ|冊|本|種類)?\s*(?:の中)?から\s*(\d{1,3})\s*(?:人|個|こ|枚|つ|冊|本)/);if(m){const p=/並|なら|順番|順列/.test(t),d=/種類/.test(m[2]||'');return[...(d&&!p?[['tab','l2','']]:[]),['tab','m1',''],['tab',p?'od1':'od2',''],['tab',d?'rp2':'rp1',''],['tab','sh1',''],['n',m[1],m[1]+(m[2]||'')+'から'],['r',m[3],m[3]+'こ']]}m=t.match(/(\d{1,3})\s*(?:人|個|こ|枚|つ|冊|本)\s*(?:を|が|の|で)?.*(?:並|なら)/);return m&&!/から/.test(t)?[...(/円|丸/.test(t)?[['tab','l2','']]:[]),['tab','m1',''],['tab','od1',''],['tab','rp1',''],['tab',/円|丸/.test(t)?'sh2':'sh1',''],['n',m[1],''],['r',m[1],m[1]+'を並べる']]:[]},
         'rm.html':t=>{const r=[],w=one(t,/(\d+(?:\.\d+)?)\s*(?:kg|きろ)/),n=one(t,/(\d+)\s*(?:回|れっぷ)/);if(w&&w<=500)r.push(['w',w,w+'kg']);if(n&&n<=20)r.push(['r',n,n+'回']);return r},
         'warikan.html':t=>{const r=[],y=yens(t).find(x=>!x.off),p=one(t,/(\d+)\s*人/);
           if(y||p)r.push(['tab','t-collect','']);if(y)r.push(['total',y.v,y.v.toLocaleString()+'円']);if(p)r.push(['g0n',p,p+'人']);return r},
@@ -539,6 +544,7 @@
         let s=0,r='',best=0;
         (DICT[x.f]||[]).forEach(h=>{const hit=h.w.filter(w=>text.includes(w)).length;
           if(hit){s+=h.p+Math.min(hit-1,2)*0.5;if(h.p>best){best=h.p;r=h.r}}});
+        if(x.f==='junretsu.html'&&(/\d\s*[pc]\s*\d/.test(text)||/から.*(選|えら|並|なら)/.test(text))&&FILL[x.f](text).length){s+=4;r=r||'何通りあるかが、途中の式つきでわかります'}
         if((x.f==='bunsu.html'||x.f==='houteishiki.html')&&FILL[x.f](text).length){s+=4;r=r||'途中の式つきで、答えが出ます'} // 「1/2+1/3」「2x+3=7」のように式だけを入れたとき
         let m=0;words.forEach(w=>{if(x.hay.includes(w))m+=2});            // 「わりかん」のような短い言葉
         let k=0;x.toks.forEach(w=>{if(text.includes(w))k++});s+=m+Math.min(k,3)*0.5; // 文の中にツールの名前・よみがなが出てくる

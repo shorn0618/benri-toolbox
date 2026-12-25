@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>順列・組み合わせの計算｜nPr・nCr・円順列・重複順列を途中の式と樹形図つきで（小6・中2・数A） | べんりツール箱</title>
+<meta name="description" content="「順番を気にする？」「くり返す？」に答えるだけで、順列（nPr）・組み合わせ（nCr）・円順列・重複順列・重複組合せを計算する無料ツール。数字カードの整数づくり、となり合う並べ方、同じ文字をふくむ順列、最短の道順、組分けも、途中の式と全部の書き出しつき。小6の場合の数にも。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lv{display:block;font-size:.82rem;margin:0 0 4px;padding-top:6px}
+.lv b{display:inline-block;background:#dbeafe;color:#1d4ed8;border-radius:6px;padding:1px 8px;margin-right:4px;font-size:.78rem}
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.opts>div{min-width:0}
+.seg2{display:flex;gap:6px;margin:0 0 12px}
+.seg2 label{flex:1;position:relative;display:flex;flex-direction:column;justify-content:center;text-align:center;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 3px;font-size:.88rem;font-weight:700;color:var(--sub);cursor:pointer;line-height:1.4}
+.seg2 small{font-weight:400;font-size:.68rem}
+.seg2 input{position:absolute;left:0;opacity:0;width:1px;height:1px}
+.seg2 label:has(input:checked){background:var(--accent);border-color:var(--accent);color:#fff}
+.seg2 label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts input[type=text]{width:100%;font-size:1.15rem;letter-spacing:.03em}
+.opts select{width:100%}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.85rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.75rem;font-weight:800;color:#1d4ed8;line-height:1.5;overflow-x:auto}
+.res .sub{margin:4px 0 0;font-size:.92rem;line-height:1.7}
+.stats{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+.stat .n{font-size:1.15rem;overflow-wrap:anywhere}
+.stat .n small{display:block;font-size:.8rem;font-weight:600;color:var(--sub)}
+#msg{font-weight:700;line-height:1.6;margin:4px 0 10px;color:#b45309}
+#msg:empty{display:none}
+.f{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.25;margin:0 2px;text-align:center}
+.f>i{font-style:normal;padding:0 4px}.f>i:first-child{border-bottom:1.8px solid currentColor}.f>i:last-child:has(.rt){padding-top:3px}
+.res .big .f{font-size:1.4rem}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;gap:8px}
+.steps li{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;counter-increment:s}
+.steps p{margin:0 0 4px;font-size:.88rem;color:var(--sub);line-height:1.6}
+.steps p::before{content:counter(s);display:inline-block;width:1.6em;height:1.6em;line-height:1.6em;border-radius:50%;background:#dbeafe;color:#1d4ed8;font-weight:800;text-align:center;font-size:.78rem;margin-right:7px}
+.ex{font-size:1.08rem;font-weight:600;line-height:2;overflow-x:auto}
+.warn2{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:10px 14px;margin:12px 0;font-size:.9rem;line-height:1.7}
+.ex .f,.read .f{margin:5px 2px}
+.quick button:not(.i){padding:6px 12px;font-size:.85rem;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.seg2.g3{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}.seg2.g3 label{grid-column:span 2}.seg2.g3 label:nth-child(n+4){grid-column:span 3}
+.seg2.in{margin:0}.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.opts{gap:12px}
+.pc{white-space:nowrap}.pc sub{font-size:.66em;vertical-align:-.25em}
+.res .big{overflow-wrap:anywhere}.res .big.long{font-size:1.2rem}
+.full{overflow-wrap:anywhere;font-size:.84rem;color:var(--sub)}
+.gtbl td,.gtbl th{text-align:center;white-space:normal}.gtbl td:first-child{white-space:nowrap}.gtbl td.on{background:#dbeafe;font-weight:700;color:#1d4ed8}
+.gtbl td small{display:block;color:var(--sub);font-weight:400}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;max-height:440px;overflow:auto}
+.box svg{display:block;margin:0 auto;max-width:100%;height:auto}
+.box text{font-size:13px;font-weight:700;fill:#1f2328}
+.li{display:flex;flex-wrap:wrap;gap:5px;padding:6px 0;border-bottom:1px dashed var(--line)}.li:last-child{border:0}
+.li span{background:#eff6ff;border-radius:6px;padding:1px 8px;font-size:.92rem;letter-spacing:.04em}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>順列・組み合わせの計算</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead"><span class="lv"><b>小6</b><b>中2</b><b>数A</b>で習います</span>質問に答えて数を入れると、何通りあるかがわかります。途中の式つきで、数が少ないときは樹形図（じゅけいず）と全部の書き出しも出ます。</p>
+
+<div class="lbl">学年 <button type="button" class="i" data-tip="「小学校」を選ぶと、小6で習う言葉とやり方だけで説明します。「中学・高校」では、P や C、! の記号を使った式も出ます。" aria-label="説明">i</button></div>
+<div class="seg2" role="radiogroup" aria-label="学年を選ぶ"><label><input type="radio" name="lv" id="l1" value="1">小学校</label><label><input type="radio" name="lv" id="l2" value="2" checked>中学・高校</label></div>
+<div class="lbl">することを選ぶ <button type="button" class="i" data-tip="「えらぶ・並べる」が基本です。数字カードで整数を作る問題、「となり合う」などの条件がつく問題、同じ文字がまじる問題や最短の道順、組に分ける問題は、それぞれのボタンを選んでください。" aria-label="説明">i</button></div>
+<div class="seg2 g3" role="radiogroup" aria-label="することを選ぶ" id="ms"><label><input type="radio" name="mode" id="m1" value="1" checked>えらぶ・<br>並べる</label><label><input type="radio" name="mode" id="m2" value="2">数字カードで<br>整数を作る</label><label class="hi"><input type="radio" name="mode" id="m3" value="3">条件つきの<br>並べ方</label><label class="hi"><input type="radio" name="mode" id="m4" value="4">同じ物がまじる<br>・最短の道順</label><label class="hi"><input type="radio" name="mode" id="m5" value="5">組に<br>分ける</label></div>
+<p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
+
+<div class="opts" id="b1">
+  <div><div class="lbl">順番を気にする？ <button type="button" class="i" data-tip="AB と BA を「ちがうもの」と数えるなら「気にする」です。1列に並べる・委員長と副委員長を決める＝気にする。2人の係をえらぶ・チームの組み合わせ＝気にしない。" aria-label="説明">i</button></div><div class="seg2 in"><label><input type="radio" name="od" id="od1" value="1" checked>気にする<small>並べる・役を決める</small></label><label><input type="radio" name="od" id="od2" value="2">気にしない<small>えらぶだけ</small></label></div></div>
+  <div id="rpb"><div class="lbl">同じものを何回も使っていい？ <button type="button" class="i" data-tip="1人を1回しかえらべない＝1回だけ。暗証番号・コインの表と裏・じゃんけんの手のように、同じものがくり返し出てよい＝何回でも。" aria-label="説明">i</button></div><div class="seg2 in"><label><input type="radio" name="rp" id="rp1" value="1" checked>1回だけ</label><label><input type="radio" name="rp" id="rp2" value="2">何回でもいい</label></div></div>
+  <div id="shb"><div class="lbl">並べ方の形 <button type="button" class="i" data-tip="円＝丸いテーブルにすわるなど、回して同じになる並べ方は1通りと数えます。じゅず＝うらがえしても同じと見るもの（首かざり・ブレスレットなど）です。" aria-label="説明">i</button></div><div class="seg2 in"><label><input type="radio" name="sh" id="sh1" value="1" checked>1列</label><label><input type="radio" name="sh" id="sh2" value="2">円<small>円順列</small></label><label><input type="radio" name="sh" id="sh3" value="3">じゅず<small>うら返しOK</small></label></div></div>
+  <div class="two"><div><div class="lbl"><label for="n" id="nl">全部の数 n</label> <button type="button" class="i" data-tip="えらぶもとになる人や物が、何こ（何種類）あるかです。5人の中から3人なら 5。200まで。" aria-label="説明">i</button></div><input type="text" id="n" inputmode="numeric" autocomplete="off" placeholder="例: 5"></div>
+  <div><div class="lbl"><label for="r" id="rl2">えらぶ数 r</label> <button type="button" class="i" data-tip="その中から、いくつえらぶ（並べる）かです。全部を並べるときは、全部の数と同じ数を入れてください。くり返してよいときは、並べる回数です。200まで。" aria-label="説明">i</button></div><input type="text" id="r" inputmode="numeric" autocomplete="off" placeholder="例: 3"></div></div>
+  <div id="hmb"><div class="lbl"><label for="hm">1こも選ばない種類</label> <button type="button" class="i" data-tip="りんご・みかん・ももから5こ買うとき、「みかんは0こ」でもよいなら「あってもよい」、どれも1こは買うなら「どれも1こ以上」です。" aria-label="説明">i</button></div><select id="hm"><option value="0">あってもよい</option><option value="1">どれも1こ以上えらぶ</option></select></div>
+  <div><div class="lbl"><label for="nm">名前（入れなくてもOK）</label> <button type="button" class="i" data-tip="「赤、青、黄」のように「、」で区切って入れると、書き出しと樹形図がその名前になります。入れないときは A、B、C… で表します。答えの数は変わりません。" aria-label="説明">i</button></div><input type="text" id="nm" autocomplete="off" placeholder="例: 赤、青、黄"></div>
+</div>
+<div class="opts" id="b2" hidden>
+  <div><div class="lbl"><label for="dg">カードの数字</label> <button type="button" class="i" data-tip="使えるカードの数字を、続けて入れてください（01234 でも 0,1,2,3,4 でも同じです）。1けたの数字のカードだけです。" aria-label="説明">i</button></div><input type="text" id="dg" inputmode="text" autocomplete="off" placeholder="例: 0,1,2,3,4"></div>
+  <div><div class="lbl"><label for="dr">何けたの整数？</label> <button type="button" class="i" data-tip="作る整数のけた数です。2けた以上を入れてください。いちばん上の位には 0 を置けないことも、自動で考えます。" aria-label="説明">i</button></div><input type="text" id="dr" inputmode="numeric" autocomplete="off" placeholder="例: 3"></div>
+  <div><div class="lbl">同じカードの数字を何回も使っていい？ <button type="button" class="i" data-tip="カードが1まいずつなら「1回だけ」、「同じ数字をくり返し使ってよい」と書いてあれば「何回でもいい」です。" aria-label="説明">i</button></div><div class="seg2 in"><label><input type="radio" name="dp" id="dp1" value="1" checked>1回だけ</label><label><input type="radio" name="dp" id="dp2" value="2">何回でもいい</label></div></div>
+  <div><div class="lbl"><label for="dk">どんな整数？</label> <button type="button" class="i" data-tip="偶数は一の位が 0・2・4・6・8、奇数は 1・3・5・7・9、5の倍数は 0・5 です。3の倍数は、全部の位の数字をたした数が3でわりきれます。" aria-label="説明">i</button></div><select id="dk"><option value="all">全部</option><option value="even">偶数だけ</option><option value="odd">奇数だけ</option><option value="m5">5の倍数だけ</option><option value="m3">3の倍数だけ</option><option value="m4">4の倍数だけ</option></select></div>
+</div>
+<div class="opts" id="b3" hidden>
+  <div><div class="lbl"><label for="cd">どんな条件？</label> <button type="button" class="i" data-tip="全員を1列に並べるときの条件です。問題文の「となり合う」「両はし」「交互に」などの言葉に合うものを選んでください。" aria-label="説明">i</button></div><select id="cd"><option value="adj">決まった人が全員となり合う</option><option value="non">決まった人のどの2人もとなり合わない</option><option value="end">両はしに決まった人がくる</option><option value="end1">少なくとも一方のはしに決まった人がくる</option><option value="alt">2つのグループが交互に並ぶ</option><option value="ord">決まった人の左からの順番が決まっている</option></select></div>
+  <div class="two"><div><div class="lbl"><label for="cn">全員の人数</label> <button type="button" class="i" data-tip="1列に並ぶ、全部の人数です。男子3人と女子4人なら 7。100まで。" aria-label="説明">i</button></div><input type="text" id="cn" inputmode="numeric" autocomplete="off" placeholder="例: 7"></div>
+  <div><div class="lbl"><label for="ck" id="ckl">決まった人の数</label> <button type="button" class="i" data-tip="条件に出てくる人の数です。「女子4人がとなり合う」なら 4。「交互に並ぶ」では、片方のグループの人数を入れてください。" aria-label="説明">i</button></div><input type="text" id="ck" inputmode="numeric" autocomplete="off" placeholder="例: 3"></div></div>
+</div>
+<div class="opts" id="b4" hidden>
+  <div class="seg2 in" role="radiogroup" aria-label="問題の形"><label><input type="radio" name="wk" id="w1" value="1" checked>文字や物を並べる</label><label><input type="radio" name="wk" id="w2" value="2">最短の道順</label></div>
+  <div id="b41"><div class="lbl"><label for="wd">並べる文字</label> <button type="button" class="i" data-tip="BANANA や 1,1,2,2,3 のように、並べるものを全部入れてください。「赤、赤、青」のように「、」で区切ると、2文字以上の名前も使えます。60こまで。" aria-label="説明">i</button></div><input type="text" id="wd" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="例: BANANA"></div>
+  <div id="b42" hidden><div class="two"><div><div class="lbl"><label for="ra">右へ進む数</label> <button type="button" class="i" data-tip="スタートからゴールまで、右へ何区画（マス）進むかです。30まで。" aria-label="説明">i</button></div><input type="text" id="ra" inputmode="numeric" autocomplete="off" placeholder="例: 4"></div>
+  <div><div class="lbl"><label for="rb">上へ進む数</label> <button type="button" class="i" data-tip="スタートからゴールまで、上へ何区画（マス）進むかです。30まで。" aria-label="説明">i</button></div><input type="text" id="rb" inputmode="numeric" autocomplete="off" placeholder="例: 3"></div>
+  <div><div class="lbl"><label for="px">通る点 P：右へ</label> <button type="button" class="i" data-tip="「P を通る道順」のとき、スタートから P まで右へいくつ進むかです。とちゅうの点がない問題なら、空欄のままにしてください。" aria-label="説明">i</button></div><input type="text" id="px" inputmode="numeric" autocomplete="off" placeholder="なければ空欄"></div>
+  <div><div class="lbl"><label for="py">通る点 P：上へ</label> <button type="button" class="i" data-tip="「P を通る道順」のとき、スタートから P まで上へいくつ進むかです。とちゅうの点がない問題なら、空欄のままにしてください。" aria-label="説明">i</button></div><input type="text" id="py" inputmode="numeric" autocomplete="off" placeholder="なければ空欄"></div></div></div>
+</div>
+<div class="opts" id="b5" hidden>
+  <div><div class="lbl"><label for="gs">それぞれの組の人数</label> <button type="button" class="i" data-tip="9人を3人ずつ3組に分けるなら 3,3,3、7人を4人と3人に分けるなら 4,3 のように、「,」で区切って入れてください。12組・合わせて100人まで。" aria-label="説明">i</button></div><input type="text" id="gs" inputmode="text" autocomplete="off" placeholder="例: 3,3,3"></div>
+  <div><div class="lbl">組に区別はある？ <button type="button" class="i" data-tip="A組・B組・C組や「部屋1・部屋2」のように名前があれば「ある」。ただ3つの組に分けるだけなら「ない」です。人数の同じ組があるとき、答えが変わります。" aria-label="説明">i</button></div><div class="seg2 in"><label><input type="radio" name="gn" id="g1" value="1" checked>ない<small>ただ分けるだけ</small></label><label><input type="radio" name="gn" id="g2" value="2">ある<small>A組・B組など</small></label></div></div>
+</div>
+<div class="quick" id="exs"></div>
+<p id="msg" aria-live="polite"></p>
+<div class="res"><div class="lb"><span id="rl">答え</span> <button type="button" class="i" data-tip="全部で何通りあるかです。" aria-label="説明">i</button></div><div class="big" id="ans">—</div><div class="sub" id="rs"></div></div>
+<div id="cmpb" hidden><h2 class="sub">数え方でこんなに変わります <button type="button" class="i" data-tip="同じ数でも、「順番を気にするか」「くり返してよいか」で答えが変わります。青い所が、いま選んでいる数え方です。" aria-label="説明">i</button></h2><div class="gtbl-w"><table class="gtbl" id="cmp"></table></div></div>
+<h2 class="sub">途中の式 <button type="button" class="i" data-tip="答えが出るまでの考え方です。公式を覚えるより、「なぜその式になるか」を見るのがおすすめです。" aria-label="説明">i</button></h2>
+<ol class="steps" id="st"></ol>
+<div id="figb" hidden><h2 class="sub"><span id="figt">樹形図（じゅけいず）</span> <button type="button" class="i" data-tip="左から順に、えらび方を枝分かれでかいた図です。右はしの数が、全部で何通りかになります。最短の道順では、交差点の数字が、そこまでの行き方の数です。" aria-label="説明">i</button></h2><div class="box" id="fig"></div></div>
+<div id="lsb" hidden><h2 class="sub">全部の書き出し <button type="button" class="i" data-tip="もれや重なりがないように、決まった順番で全部を書き出したものです。500通りまで表示します。" aria-label="説明">i</button></h2><div class="box" id="ls"></div></div>
+
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>使い方</h2>
+<p>「5人から3人をえらんで並べる」なら、「順番を気にする」「1回だけ」を選び、全部の数に<b>5</b>、えらぶ数に<b>3</b>を入れます。答えは<b>60通り</b>です。3人をえらぶだけなら「気にしない」に変えると、<b>10通り</b>になります。小6の宿題のときは、上の「学年」で「小学校」を選んでください。習っていない記号を使わずに説明します。</p>
+<h2>順列と組み合わせのちがい</h2>
+<p>順番を気にして並べるのが<mark class="t">順列</mark>、順番を気にせずえらぶだけなのが<mark class="t">組み合わせ</mark>です。迷ったら、<mark class="k">AとBを入れかえたとき、別のものになるか</mark>を考えてください。「委員長A・副委員長B」は入れかえると別の結果なので順列、「そうじ当番のAとB」は入れかえても同じなので組み合わせです。</p>
+<p>組み合わせの数は、順列の数を「えらんだものどうしの並べ方」でわると出ます。3人をえらぶと、同じ3人が6通りの順番で数えられているので、60÷6＝10になります。</p>
+<h2>円順列・重複順列・重複組合せ（数A）</h2>
+<p><mark class="t">円順列</mark>は、丸いテーブルのように回すと同じになる並べ方です。1人の席を決めてしまえば、残りの人を並べるだけなので (n−1)! 通りです。<mark class="t">重複順列</mark>は、暗証番号のように同じものを何回使ってもよい並べ方で、nʳ 通り。<mark class="t">重複組合せ</mark>は、3種類のくだものから5こ買うような選び方で、○と仕切り「|」の並べ方に置きかえて数えます。</p>
+<h2>間違えやすい所</h2>
+<p>数字カードの問題では、<mark class="k">いちばん上の位に0を置けません</mark>。偶数を作るときは、一の位が0の場合と、0でない場合に分けて数えます。組に分ける問題では、人数が同じ組が2つ以上あり、組に名前がないとき、同じ分け方を何回も数えてしまうので、組の並べ方の数でわります。4人と3人のように人数がちがう組は、わる必要がありません。</p>
+<h2>もれなく数えるコツ</h2>
+<p>数が少ないときは、<mark class="t">樹形図</mark>をかくのがいちばん確実です。Aから始まるものを全部、次にBから始まるものを全部、と順番を決めて書きます。このツールの樹形図と書き出しも同じ順番なので、自分のノートとくらべてみてください。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>学年と、することを選びます。</li><li>質問に答えて、数を入れます（例: 5人から3人）。</li><li>何通りかと、途中の式・樹形図が出ます。</li></ol>
+  <div class="tips">💡 どれを選ぶか迷ったら「例」のボタンを押すと、よくある問題が入ります。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+const $=id=>document.getElementById(id);
+// ---- 計算（BigInt）
+const bad=m=>{throw{m}};
+const B=BigInt,F=n=>{let x=1n;for(let i=2;i<=n;i++)x*=B(i);return x},P=(n,r)=>{if(r>n)return 0n;let x=1n;for(let i=0;i<r;i++)x*=B(n-i);return x},C=(n,r)=>r>n||r<0?0n:P(n,r)/F(r);
+const com=x=>String(x).replace(/\B(?=(\d{3})+(?!\d))/g,',');
+let plain=false; // true のときは文字だけ（コピー用）
+const pc=(n,k,r)=>plain?`${n}${k}${r}`:`<span class="pc"><sub>${n}</sub>${k}<sub>${r}</sub></span>`,fr=(a,b)=>`<span class="f"><i>${a}</i><i>${b}</i></span>`,pw=(a,b)=>plain?`${a}^${b}`:`${a}<sup>${b}</sup>`;
+// 5×4×3 のようなかけ算（長いときは … で略す）
+const chain=a=>a.length>9?[...a.slice(0,3),'…',...a.slice(-2)].join('×'):a.join('×'),down=(n,r)=>chain(Array.from({length:r},(_,i)=>n-i))||'1',rep=(n,r)=>chain(Array(r).fill(n))||'1';
+const eq=(s,v)=>String(s)===String(v)?com(v):`${s}＝${com(v)}`;
+const NOTE0='0こをえらぶのは「何もえらばない」の1通りです。';
+// ---- 1. えらぶ・並べる
+function basic(o){const{n,r,od,rp,sh,hm,el}=o,S=[];let v,sym='',name;
+  const over=()=>{S.push([`${n}こしかないのに ${r}こはえらべないので、0通りです。`,'']);return 0n};
+  if(od===1&&rp===1&&(sh===1||r===0)){name=el?'ならべ方':n===r?'順列（全部を並べる）':'順列';sym=n===r?`${n}!`:pc(n,'P',r);
+    if(r>n)v=over();else if(!r){v=1n;S.push([NOTE0,el?'':`${n===r?'0!':pc(n,'P',0)}＝1`])}
+    else{v=P(n,r);S.push([`1番目は ${n}通り。`+(r>1?`2番目は、1番目に使ったものをのぞくので ${n-1}通り。`:'')+(r>2?`3番目は ${n-2}通り${r>3?'…と、1つずつへっていきます':'です'}。`:''),'']);
+      S.push([r>1?`1番目のどの1通りにも、2番目の決め方が ${n-1}通りずつあるので、かけ算します。`:'このまま答えです。',(el?'':sym+'＝')+eq(down(n,r),v)+(el?'（通り）':'')]);if(!el&&r<n&&r>1)S.push(['! を使うと、こう書けます（5! は 5×4×3×2×1 のこと）。',`${pc(n,'P',r)}＝${fr(n+'!',`(${n}−${r})!`)}＝${fr(n+'!',n-r+'!')}`])}}
+  else if(od===1&&rp===1){name=sh===2?'円順列':'じゅず順列';if(r>n)v=over();else{const c=P(n,r)/B(r);v=c;
+      if(n===r){sym=`(${n}−1)!`;S.push([`回すと同じになるので、1つの場所を決めて動かさないことにします。残りの ${n-1}こを、残りの席に並べます。`,`(${n}−1)!＝${n-1}!＝${eq(down(n-1,n-1),c)}`])}
+      else{sym=fr(pc(n,'P',r),r);if(plain)sym=`${pc(n,'P',r)}÷${r}`;S.push([`まず、${r}こを1列に並べます。`,`${pc(n,'P',r)}＝${eq(down(n,r),P(n,r))}`]);S.push([`円にすると、回して同じになるものが ${r}通りずつあるので、${r} でわります。`,`${com(P(n,r))}÷${r}＝${com(c)}`])}
+      if(sh===3){if(r>2){v=c/2n;sym=n===r?plain?`(${n}−1)!÷2`:fr(`(${n}−1)!`,2):plain?`${pc(n,'P',r)}÷${2*r}`:fr(pc(n,'P',r),`${r}×2`);S.push(['うらがえすと同じになるものが2通りずつあるので、2でわります。',`${com(c)}÷2＝${com(v)}`])}else S.push(['2こまでなら、うらがえしても回しても同じ形なので、2ではわりません。',''])}}}
+  else if(od===1){name=el?'ならべ方（何回でも使える）':'重複順列';sym=pw(n,r);v=B(n)**B(r);if(!r)S.push([NOTE0,el?'':`${pw(n,0)}＝1`]);else if(!n)S.push(['えらぶものが1つもないので、0通りです。','']);else{S.push([`同じものを何回も使えるので、1番目も2番目も、どの回も ${n}通りです。`,'']);S.push([`それを ${r}回くり返すので、${n} を ${r}回かけます。`,(el||r===1?'':sym+'＝')+eq(rep(n,r),v)+(el?'（通り）':'')])}}
+  else if(rp===1){name=el?'組み合わせ':'組み合わせ';sym=pc(n,'C',r);v=C(n,r);if(r>n)over();else if(!r)S.push([NOTE0,el?'':`${pc(n,'C',0)}＝1`]);else{const p=P(n,r),k=F(r);
+      S.push([`まず、順番を気にして並べると、${com(p)}通りです。`,(el?'':pc(n,'P',r)+'＝')+eq(down(n,r),p)]);
+      if(r>1){S.push([el?`でも、えらぶだけなら AB と BA は同じです。同じ ${r}こが、${com(k)}通りの順番で数えられています。`:`えらぶだけなら、順番がちがっても同じものです。同じ ${r}この組が、並べ方の数だけ何回も数えられています。`,(el?'':`${r}!＝`)+eq(down(r,r),k)]);S.push([`${com(k)}回ずつ数えているので、${com(k)} でわります。`,el?`${com(p)}÷${com(k)}＝${com(v)}（通り）`:`${pc(n,'C',r)}＝${fr(down(n,r),down(r,r))}＝${com(v)}`])}else S.push(['1こだけえらぶときは、順番がないので、このまま答えです。','']);
+      if(!el&&r>n-r&&r<n)S.push([`えらばない ${n-r}こを決めるのと同じなので、少ないほうで計算すると楽です。`,`${pc(n,'C',r)}＝${pc(n,'C',n-r)}＝${fr(down(n,n-r),down(n-r,n-r))}＝${com(v)}`])}}
+  else{name='重複組合せ';const q=r-(hm?n:0);sym=pc(n,'H',r);if(hm){sym=q<0?'—':pc(n,'H',q);
+      if(q<0){v=0n;S.push([`${n}種類を1こずつえらぶだけで ${n}こ必要なので、${r}こでは足りません。0通りです。`,''])}else S.push([`先に、${n}種類を1こずつえらんでおきます。残りは ${q}こです。`,`${r}−${n}＝${q}`])}
+    if(q>=0){if(!n){v=q?0n:1n;S.push([q?'えらぶものが1つもないので、0通りです。':NOTE0,''])}else{v=C(n+q-1,q);S.push([`えらぶ ${q}こを ○ で、種類の区切りを | で表します。${n}種類なら、仕切りは ${n-1}本です。`,n<=6&&q<=12?`例: ${Array.from({length:n},(_,i)=>'○'.repeat(Math.floor(q/n)+(i<q%n?1:0))).join('|')||'（なし）'}`:'']);S.push([`○と | を合わせた ${n+q-1}この場所から、○の場所を ${q}こえらぶのと同じです。`,`${pc(n,'H',q)}＝${pc(n+q-1,'C',q)}＝${eq(q&&v>1n?fr(down(n+q-1,Math.min(q,n-1)),down(Math.min(q,n-1),Math.min(q,n-1))):'1',v)}`])}}}
+  return{v,S,sym,name}}
+function basicList({n,r,od,rp,sh,hm}){const L=[],a=[],c=od===1&&rp===1&&sh>1&&r>0;if(od===2&&rp===2&&hm){const add=Array.from({length:n},(_,i)=>i);return basicList({n,r:r-n,od,rp,sh,hm:0}).map(x=>[...x,...add].sort((p,q)=>p-q))}
+  const go=()=>{if(a.length===r){if(!(c&&sh===3&&r>2&&a[1]>a[r-1]))L.push([...a]);return}const l=a[a.length-1];for(let i=0;i<n;i++){if(rp===1&&a.includes(i))continue;if(od===2&&a.length&&i<l)continue;if(c&&a.length&&i<a[0])continue;a.push(i);go();a.pop()}};go();return L}
+// ---- 2. 数字カードの整数。D=数字の列（同じ数字もあり）
+const JA={all:'整数',even:'偶数',odd:'奇数',m5:'5の倍数',m3:'3の倍数',m4:'4の倍数'},okd=(x,k)=>k==='all'||k==='even'&&x%2===0||k==='odd'&&x%2===1||k==='m5'&&x%5===0||k==='m3'&&x%3===0||k==='m4'&&x%4===0;
+function digList(D,r,rp,k,lim=1e9){const cnt={};D.forEach(d=>cnt[d]=(cnt[d]||0)+1);const U=Object.keys(cnt).map(Number).sort((a,b)=>a-b),L=[],a=[];const go=()=>{if(L.length>lim)return;if(a.length===r){if(okd(+a.slice(-2).join(''),k==='m3'?'all':k)&&(k!=='m3'||a.reduce((s,x)=>s+x,0)%3===0))L.push([...a]);return}for(const d of U){if(!a.length&&!d||!rp&&!cnt[d])continue;cnt[d]--;a.push(d);go();a.pop();cnt[d]++}};go();return L}
+function digits({D,r,rp,k}){const U=[...new Set(D)].sort((a,b)=>a-b),S=[],dup=!rp&&U.length<D.length,z=U.includes(0);let v=0n;
+  if(!rp&&r>D.length)return{v:0n,S:[[`カードが ${D.length}まいしかないので、${r}けたの整数は作れません。`,'']]};
+  if(dup){if(D.length>7)bad('同じ数字のカードがまじるときは、カードは7まいまでにしてください。');v=B(digList(D,r,rp,k).length);S.push(['同じ数字のカードがあるので、かけ算だけでは同じ整数を2回以上数えてしまいます。小さい順に、もれなく書き出して数えます。',`${com(v)}こ`]);return{v,S}}
+  if(z)S.push(['いちばん上の位に 0 は置けません（012 は3けたの整数ではないため）。','']);
+  const place=i=>['一','十','百','千','一万'][i]?['一','十','百','千','一万'][i]+'の位':`右から${i+1}番目の位`;
+  if(k==='m3'){S.push(['全部の位の数字をたした数が3でわりきれると、その整数は3の倍数です。','']);
+    if(rp){let c=[0n,0n,0n];const step=(c,ds)=>{const t=[0n,0n,0n];c.forEach((x,i)=>ds.forEach(d=>t[(i+d)%3]+=x));return t};U.forEach(d=>{if(d)c[d%3]++});const h=[c];for(let i=1;i<r;i++)h.push(c=step(c,U));v=c[0];const names=[0,1,2].map(m=>U.filter(d=>d%3===m));S.push(['数字を、3でわったあまりで分けます。',names.map((l,m)=>`あまり${m}: ${l.join('・')||'なし'}`).join('<br>')]);S.push(['上の位から1けたずつふやして、「たした数を3でわったあまり」が 0・1・2 になる整数が何こあるかを数えていきます。',h.slice(0,8).map((c,i)=>`${i+1}けた: あまり0が${com(c[0])}こ、1が${com(c[1])}こ、2が${com(c[2])}こ`).join('<br>')+(r>8?'<br>…（同じようにくり返す）':'')]);S.push([`${r}けたで、あまりが0のものが答えです。`,`${com(v)}こ`]);return{v,S}}
+    const sets=[];const go=(i,a)=>{if(a.length===r){if(a.reduce((s,x)=>s+x,0)%3===0)sets.push(a);return}for(let j=i;j<U.length;j++)go(j+1,[...a,U[j]])};go(0,[]);if(!sets.length){S.push([`たして3の倍数になる ${r}まいの組がないので、0こです。`,'']);return{v,S}}
+    const w=sets.filter(a=>a[0]===0),wo=sets.filter(a=>a[0]!==0),show=l=>l.slice(0,12).map(a=>`(${a.join(', ')})`).join('　')+(l.length>12?` … 全部で${l.length}組`:'');S.push([`たして3の倍数になる ${r}まいの組を、全部さがします。`,show(sets)]);
+    if(wo.length){const c=F(r);v+=B(wo.length)*c;S.push([`0 がない組は ${wo.length}組。どの順番に並べてもよいです。`,`${eq(down(r,r),c)}、　${com(c)}×${wo.length}＝${com(c*B(wo.length))}`])}
+    if(w.length){const c=B(r-1)*F(r-1);v+=B(w.length)*c;S.push([`0 がある組は ${w.length}組。いちばん上の位は、0 をのぞいた ${r-1}通りです。`,`${eq(chain([r-1,...Array.from({length:r-1},(_,i)=>r-1-i)]),c)}、　${com(c)}×${w.length}＝${com(c*B(w.length))}`])}
+    if(w.length&&wo.length)S.push(['合わせます。',`${com(v)}こ`]);return{v,S}}
+  // うしろの位を先に決める
+  let suf=[[]];if(k==='even'||k==='odd'||k==='m5'){suf=U.filter(d=>okd(d,k)).map(d=>[d]);S.push([`${JA[k]}になるかは、一の位で決まります。先に一の位を決めます。`,`一の位に置けるのは ${suf.map(s=>s[0]).join('・')||'なし'}`])}
+  if(k==='m4'){suf=U.flatMap(a=>U.filter(b=>(rp||a!==b)&&(a*10+b)%4===0).map(b=>[a,b]));S.push(['下2けたが4でわりきれると、その整数は4の倍数です。先に下2けたを決めます。',suf.map(s=>s.join('')).join('・')||'なし'])}
+  if(!suf.length){S.push(['置けるカードがないので、0こです。','']);return{v,S}}
+  const one=s=>{const used=rp?[]:s,A=U.filter(d=>!used.includes(d)),m=r-s.length;return m?Array.from({length:m},(_,i)=>i?rp?A.length:A.length-i:A.filter(d=>d).length):[s[0]?1:0]},g={};suf.forEach(s=>{const f=one(s),q=f.join();(g[q]=g[q]||{f,s:[]}).s.push(s)});
+  const G=Object.values(g),pr=f=>f.reduce((x,y)=>x*B(y),1n);
+  if(k==='all'){const f=G[0].f;v=pr(f);S.push([`上の位から順に決めます。${place(r-1)}は ${f[0]}通り${z?'（0 をのぞく）':''}、${place(r-2)}は ${f[1]}通り${z&&!rp?'（使ったカードをのぞき、0 は使えるようになる）':''}${r>2?`、${place(r-3)}は ${f[2]}通り`:''}${r>3?'…':''}です。`,'']);S.push(['かけ算します。',`${eq(chain(f),v)}（こ）`]);return{v,S}}
+  if(r===suf[0].length){const t=suf.filter(s=>s[0]);v=B(t.length);S.push(['十の位が 0 のものをのぞいた数が答えです。',`${v}こ`]);return{v,S}}
+  G.forEach(({f,s})=>{const c=pr(f);v+=c*B(s.length);S.push([`${k==='m4'?'下2けた':'一の位'}が ${s.map(x=>x.join('')).join('・')} のとき${z?s[0].includes(0)&&!rp?'（0 はもう使ったので、上の位は残りのどれでもよい）':'（いちばん上の位は 0 をのぞく）':''}。残りの位を、上から順に決めます。`,`${eq(chain(f),c)}${s.length>1?`、　${s.length}通りあるので ${com(c)}×${s.length}＝${com(c*B(s.length))}`:''}`])});
+  if(G.length>1)S.push(['合わせます。',`${G.map(({f,s})=>com(pr(f)*B(s.length))).join('＋')}＝${com(v)}（こ）`]);return{v,S}}
+// ---- 3. 条件つきの並べ方（n人、そのうち k人が決まった人）
+function cond({n,k,c}){const S=[],m=n-k;let v,f;
+  if(k>n)bad(`決まった人（${k}人）が、全員（${n}人）より多くなっています。`);
+  if(c!=='alt'&&k<(c.startsWith('end')?1:2))bad(`決まった人の数は、${c.startsWith('end')?1:2}人以上にしてください。`);
+  if(c==='adj'){v=F(m+1)*F(k);f=`${m+1}!×${k}!`;S.push([`となり合う ${k}人を、1つのかたまりと見ます。かたまり1つと残りの ${m}人で、${m+1}こを並べます。`,`${m+1}!＝${eq(down(m+1,m+1),F(m+1))}`]);S.push([`かたまりの中で、${k}人の並び方があります。`,`${k}!＝${eq(down(k,k),F(k))}`]);S.push(['かけ算します。',`${com(F(m+1))}×${com(F(k))}＝${com(v)}`])}
+  if(c==='non'){v=F(m)*P(m+1,k);f=`${m}!×${pc(m+1,'P',k)}`;S.push([`先に、残りの ${m}人を並べます。`,`${m}!＝${eq(down(m,m),F(m))}`]);S.push([`${m}人の間と両はしに、すき間が ${m+1}か所あります。${k}人は、別々のすき間に1人ずつ入ります。`,m<=5?`∨${'○∨'.repeat(m)}`:'']);if(k>m+1)S.push([`すき間が ${m+1}か所しかないので、${k}人は入れません。0通りです。`,'']);else{S.push(['すき間のえらび方と並び方です。',`${pc(m+1,'P',k)}＝${eq(down(m+1,k),P(m+1,k))}`]);S.push(['かけ算します。',`${com(F(m))}×${com(P(m+1,k))}＝${com(v)}`])}if(k===2)S.push(['たしかめ: 全部の並び方から「2人がとなり合う」をひいても、同じ答えです。',`${com(F(n))}−${com(F(n-1)*2n)}＝${com(v)}`])}
+  if(c==='end'){v=n<2?0n:P(k,2)*F(n-2);f=`${pc(k,'P',2)}×${Math.max(0,n-2)}!`;if(k<2)S.push(['両はしに置くには2人必要なので、0通りです。','']);else{S.push([`先に、左はしと右はしに来る人を、${k}人から決めます。`,`${pc(k,'P',2)}＝${eq(down(k,2),P(k,2))}`]);S.push([`残りの ${n-2}人は、間に自由に並びます。`,`${n-2}!＝${eq(down(n-2,n-2),F(n-2))}`]);S.push(['かけ算します。',`${com(P(k,2))}×${com(F(n-2))}＝${com(v)}`])}}
+  if(c==='end1'){const w=n<2?B(m):P(m,2)*F(n-2);v=F(n)-w;f=`${n}!−${pc(m,'P',2)}×${Math.max(0,n-2)}!`;if(n<2){f='1';S.push(['1人しかいないので、1通りです。',''])}else{S.push(['「少なくとも」は、反対の「どちらのはしにも来ない」を全体からひくと楽です（余事象の考え方）。','']);S.push([`全部の並び方です。`,`${n}!＝${com(F(n))}`]);S.push([`両はしとも残りの ${m}人が来る並び方です。`,`${pc(m,'P',2)}×${n-2}!＝${com(P(m,2))}×${com(F(n-2))}＝${com(w)}`]);S.push(['ひき算します。',`${com(F(n))}−${com(w)}＝${com(v)}`])}}
+  if(c==='alt'){const d=Math.abs(m-k);v=d>1?0n:F(k)*F(m)*(d?1n:2n);f=d?`${k}!×${m}!`:`2×${k}!×${m}!`;S.push([`${k}人のグループと、${m}人のグループが、かわりばんこに並びます。`,'']);if(d>1)S.push(['人数の差が2人以上あると、どこかで同じグループがとなり合うので、0通りです。','']);else{S.push([d?`人数が1人ちがうので、多いほうが両はしに来ます。始まり方は1通りです。`:n?'人数が同じなので、どちらのグループから始めてもよく、始まり方は2通りです。':'0人なので、並び方はありません。','']);S.push(['それぞれのグループの中の並び方をかけます。',`${d?'':'2×'}${com(F(k))}×${com(F(m))}＝${com(v)}`])}}
+  if(c==='ord'){v=F(n)/F(k);f=plain?`${n}!÷${k}!`:fr(n+'!',k+'!');S.push([`${k}人の順番は決まっているので、入れかえても数えるのは1通りだけです。まず、全員を自由に並べます。`,`${n}!＝${com(F(n))}`]);S.push([`その中に、${k}人の順番だけがちがうものが ${k}!＝${com(F(k))}通りずつあるので、わります。`,`${com(F(n))}÷${com(F(k))}＝${com(v)}`])}
+  return{v,S,sym:f}}
+function condList({n,k,c}){const L=[],a=[],sp=i=>i<k,ok=()=>{const q=a.map(sp),at=q.map((x,i)=>x?i:-1).filter(i=>i>=0);return c==='adj'?at[k-1]-at[0]===k-1:c==='non'?at.every((x,i)=>!i||x-at[i-1]>1):c==='end'?n>1&&q[0]&&q[n-1]:c==='end1'?q[0]||q[n-1]:c==='alt'?q.every((x,i)=>!i||x!==q[i-1]):at.every((x,i)=>!i||a[x]>a[at[i-1]])};const go=()=>{if(a.length===n){if(ok())L.push([...a]);return}for(let i=0;i<n;i++)if(!a.includes(i)){a.push(i);go();a.pop()}};go();return L}
+// ---- 4. 同じものをふくむ順列・最短の道順
+function multi(W){const cnt=new Map();W.forEach(w=>cnt.set(w,(cnt.get(w)||0)+1));const n=W.length,e=[...cnt],big=e.filter(x=>x[1]>1);const v=e.reduce((x,[,c])=>x/F(c),F(n));const S=[['まず、何が何こあるかを数えます。',e.slice(0,20).map(([w,c])=>`${w}…${c}こ`).join('、　')+`（合わせて ${n}こ）`]];let f=n+'!';
+  if(big.length){const b=big.map(x=>x[1]+'!').join('×');f=plain?`${n}!÷(${b})`:fr(n+'!',b);S.push([`全部ちがうものだと思って並べると、${n}! 通りです。`,`${n}!＝${com(F(n))}`]);S.push([`でも、同じものどうしは入れかえても見分けがつきません。${big.slice(0,6).map(([w,c])=>`${w} は ${c}!＝${com(F(c))}通り`).join('、')}ずつ重なっているので、わります。`,`${fr(n+'!',b)}＝${fr(com(F(n)),com(F(n)/v))}＝${com(v)}`]);const b1=e.reduce((a,x)=>x[1]>a[1]?x:a);if(e.length===2)S.push([`${n}この場所から、${b1[0]} の場所を ${b1[1]}こえらぶ、と考えても同じです。`,`${pc(n,'C',b1[1])}＝${com(v)}`])}else S.push(['同じものがないので、ふつうの順列です。',`${n}!＝${eq(down(n,n),v)}`]);return{v,S,sym:f}}
+function multiList(W){const cnt=new Map();[...W].sort().forEach(w=>cnt.set(w,(cnt.get(w)||0)+1));const L=[],a=[];const go=()=>{if(a.length===W.length){L.push([...a]);return}for(const[w,c]of cnt)if(c){cnt.set(w,c-1);a.push(w);go();a.pop();cnt.set(w,c)}};go();return L}
+function route({a,b,x,y}){const S=[],R=(p,q)=>C(p+q,p),ex=(p,q)=>`${pc(p+q,'C',p)}＝${com(R(p,q))}`;if(x>a||y>b)bad('通る点 P が、ゴールより先になっています。P までの数は、ゴールまでの数より小さくしてください。');
+  if(!a&&!b)bad('右へ進む数と、上へ進む数を入れてください。');
+  if(x||y){const v=R(x,y)*R(a-x,b-y);S.push([`スタートから P まで。「→」${x}こと「↑」${y}こを並べるのと同じです。`,ex(x,y)]);S.push([`P からゴールまで。残りは、「→」${a-x}こと「↑」${b-y}こです。`,ex(a-x,b-y)]);S.push(['前半のどの1通りにも、後半の行き方があるので、かけ算します。',`${com(R(x,y))}×${com(R(a-x,b-y))}＝${com(v)}`]);S.push(['P を通らない道順は、全体からひくと出ます。',`${com(R(a,b))}−${com(v)}＝${com(R(a,b)-v)}`]);return{v,S,sym:`${pc(x+y,'C',x)}×${pc(a-x+b-y,'C',a-x)}`}}
+  const v=R(a,b);S.push([`遠回りをしないので、「→」${a}こと「↑」${b}こを並べる順番の数と同じです。`,a+b<=14?'例: '+'→'.repeat(a)+'↑'.repeat(b):'']);S.push([`${a+b}この場所から、「→」の場所を ${a}こえらびます。`,ex(a,b)]);S.push(['同じものをふくむ順列で計算しても、同じ答えです。',`${fr(a+b+'!',`${a}!×${b}!`)}＝${com(v)}`]);return{v,S,sym:pc(a+b,'C',a)}}
+// ---- 5. 組に分ける
+function groups({g,nm}){const S=[],n=g.reduce((a,b)=>a+b,0);let left=n,v=1n;const cs=[];g.forEach((k,i)=>{const c=C(left,k);v*=c;cs.push([left,k,c]);if(i<8)S.push([`${nm?`組${i+1}`:`${i+1}つ目の組`}の ${k}人を、${i?'残りの ':''}${left}人からえらびます。`,`${pc(left,'C',k)}＝${com(c)}`]);left-=k});let sym=cs.map(c=>pc(c[0],'C',c[1])).join('×');
+  S.push(['かけ算します。',`${cs.map(c=>com(c[2])).join('×')}＝${com(v)}`]);const m=[...g.reduce((a,x)=>a.set(x,(a.get(x)||0)+1),new Map())].filter(x=>x[1]>1);
+  if(nm)S.push(['組に区別があるので、だれがどの組かがちがえば、別の分け方です。このまま答えです。','']);else if(m.length){const d=m.reduce((x,y)=>x*F(y[1]),1n),q=m.map(x=>x[1]+'!').join('×');S.push([`組に区別がないので、人数が同じ組どうしは入れかえても同じ分け方です。${m.map(x=>`${x[0]}人の組が${x[1]}つで ${x[1]}!＝${com(F(x[1]))}通り`).join('、')}ずつ重なっているので、わります。`,`${com(v)}÷${m.length>1?`(${q})`:com(d)}＝${com(v/d)}`]);v/=d;sym=plain?`${sym}÷${m.length>1?`(${q})`:q}`:fr(sym,q)}else S.push(['どの組も人数がちがうので、組に区別がなくても重なりません。わらずに、このまま答えです。','']);return{v,S,sym,n}}
+function groupList({g,nm}){const n=g.reduce((a,b)=>a+b,0),L=[],a=[];const go=(i,rest)=>{if(i===g.length){L.push(a.map(x=>[...x]));return}const pick=(s,c)=>{if(c.length===g[i]){if(!nm)for(let j=0;j<i;j++)if(g[j]===g[i]&&a[j][0]>c[0])return;a.push(c);go(i+1,rest.filter(x=>!c.includes(x)));a.pop();return}for(let j=s;j<rest.length;j++)pick(j+1,[...c,rest[j]])};pick(0,[])};go(0,Array.from({length:n},(_,i)=>i));return L}
+//--UI--
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const nf=s=>s.normalize('NFKC').trim(),int=(id,max,nm)=>{const t=nf($(id).value).replace(/,/g,'').replace(/[人こ個枚回けた桁]+$/,'');if(!t)return 0;if(!/^\d+$/.test(t))bad(`「${nm}」には、0以上の整数を入れてください。`);if(+t>max)bad(`「${nm}」は、${max}までにしてください。`);return+t};
+const pick=n=>+document.querySelector(`input[name=${n}]:checked`).value,ABC=i=>i<26?String.fromCharCode(65+i):'#'+(i+1),KANA=i=>'アイウエオカキクケコ'[i]||'#'+i;
+const EX={1:[['5人から3人を並べる',{od:1,rp:1,sh:1,n:5,r:3}],['5人から2人をえらぶ',{od:2,rp:1,n:5,r:2}],['4人が1列に並ぶ',{od:1,rp:1,sh:1,n:4,r:4}],['コインを3回投げる',{od:1,rp:2,n:2,r:3,nm:'表、裏'}],['6人が円いテーブルに',{od:1,rp:1,sh:2,n:6,r:6},1],['3種類の果物を5こ',{od:2,rp:2,n:3,r:5,hm:0},1]],
+2:[['0〜4で3けた',{dg:'0,1,2,3,4',dr:3,dp:1,dk:'all'}],['1〜4で3けたの偶数',{dg:'1,2,3,4',dr:3,dp:1,dk:'even'}],['0〜5で3けたの偶数',{dg:'0,1,2,3,4,5',dr:3,dp:1,dk:'even'}],['0〜5で3けたの3の倍数',{dg:'0,1,2,3,4,5',dr:3,dp:1,dk:'m3'},1]],
+3:[['男4人・女3人、女子がとなり合う',{cd:'adj',cn:7,ck:3}],['女子どうしがとなり合わない',{cd:'non',cn:7,ck:3}],['両はしが女子',{cd:'end',cn:7,ck:3}],['男女が交互',{cd:'alt',cn:6,ck:3}],['5人でAはBより左',{cd:'ord',cn:5,ck:2}]],
+4:[['BANANA',{wk:1,wd:'BANANA'}],['1,1,2,2,3',{wk:1,wd:'1,1,2,2,3'}],['右4・上3の道',{wk:2,ra:4,rb:3,px:'',py:''}],['P(2,1)を通る道',{wk:2,ra:4,rb:3,px:2,py:1}]],
+5:[['9人を3人ずつ3組',{gs:'3,3,3',gn:1}],['6人をA・B組に3人ずつ',{gs:'3,3',gn:2}],['7人を4人と3人',{gs:'4,3',gn:1}],['8人を2人・3人・3人',{gs:'2,3,3',gn:1}]]};
+const RB={od:'od',rp:'rp',sh:'sh',dp:'dp',wk:'w',gn:'g'};
+let share='';
+const li=(t,e)=>`<li><p>${t}</p>${e?`<div class="ex">${e}</div>`:''}</li>`;
+// 樹形図
+function tree(L,lab){const T={c:[]};L.forEach(s=>{let t=T;s.forEach(x=>{let q=t.c[t.c.length-1];if(!q||q.x!==x){q={x,c:[]};t.c.push(q)}t=q})});const d=L[0].length,rowH=22,long=Math.max(...L.flat().map(x=>[...String(lab(x))].length)),w=Math.min(5,Math.max(1,long))*13+44;let y=0,g='';const walk=(t,k)=>{t.y=t.c.length?(t.c.forEach(q=>walk(q,k+1)),(t.c[0].y+t.c[t.c.length-1].y)/2):(y+=rowH)-6;t.c.forEach(q=>{if(k>=0)g+=`<path d="M${k*w+w-28} ${t.y}L${(k+1)*w+6} ${q.y}" stroke="#93c5fd" stroke-width="1.5"/>`});if(k===0&&y>rowH)y+=6;if(k>=0){const s=[...String(lab(t.x))];g+=`<text x="${k*w+w/2-10}" y="${t.y+4.5}" text-anchor="middle">${esc(s.length>5?s.slice(0,4).join('')+'…':s.join(''))}</text>`}};walk(T,-1);const W=d*w,Hh=y+6;return`<svg viewBox="0 0 ${W} ${Hh}" width="${W}" height="${Hh}" role="img" aria-label="樹形図">${g}</svg>`}
+function grid({a,b,x,y}){const s=Math.min(52,300/Math.max(a,1)),h=Math.min(46,300/Math.max(b,1)),X=i=>26+i*s,Y=j=>22+(b-j)*h,p=x||y;let g='';for(let i=0;i<=a;i++)g+=`<path d="M${X(i)} ${Y(0)}V${Y(b)}" stroke="#cbd5e1" stroke-width="2"/>`;for(let j=0;j<=b;j++)g+=`<path d="M${X(0)} ${Y(j)}H${X(a)}" stroke="#cbd5e1" stroke-width="2"/>`;
+  for(let i=0;i<=a;i++)for(let j=0;j<=b;j++){let v=null;if(!p||i<=x&&j<=y)v=C(i+j,i);else if(i>=x&&j>=y)v=C(x+y,x)*C(i-x+j-y,i-x);if(v===null)continue;const e=i===a&&j===b,q=p&&i===x&&j===y,t=String(v),w=Math.max(18,t.length*8+6);g+=`<rect x="${X(i)-w/2}" y="${Y(j)-9}" width="${w}" height="18" rx="9" fill="${e?'#2563eb':q?'#f59e0b':'#fff'}" stroke="${e?'#2563eb':q?'#f59e0b':'#93c5fd'}"/><text x="${X(i)}" y="${Y(j)+4.5}" text-anchor="middle" style="font-size:12px;${e||q?'fill:#fff':''}">${t}</text>`}
+  const W=X(a)+30,Hh=Y(0)+30;return`<svg viewBox="0 0 ${W} ${Hh}" width="${W}" height="${Hh}" role="img" aria-label="道順の図">${g}<text x="${X(0)}" y="${Y(0)+25}" text-anchor="middle" style="font-size:11px;fill:#475569">スタート</text></svg>`}
+function listHtml(L,lab,sep,num){const t=s=>s.map(x=>esc(lab(x))).join(sep);const G=new Map();L.forEach(s=>{const k=s[0];G.has(k)||G.set(k,[]);G.get(k).push(s)});return[...G.values()].map(l=>`<div class="li">${l.map(s=>`<span>${t(s)}</span>`).join('')}</div>`).join('')}
+function ui(){const el=pick('lv')===1;document.querySelectorAll('.hi').forEach(x=>x.hidden=el);if(el&&pick('mode')>2)$('m1').checked=true;const m=pick('mode');for(let i=1;i<6;i++)$('b'+i).hidden=i!==m;
+  const od=pick('od'),rp=pick('rp');$('rpb').hidden=el&&od===2;$('shb').hidden=el||od===2||rp===2;$('hmb').hidden=el||od===1||rp===1;$('nl').textContent=rp===2&&!$('rpb').hidden?(el?'全部の種類':'種類の数 n'):el?'全部の数':'全部の数 n';$('rl2').textContent=od===1?rp===2?(el?'並べる回数':'並べる回数 r'):el?'並べる数':'並べる数 r':el?'えらぶ数':'えらぶ数 r';
+  if(el&&$('dk').value==='m4')$('dk').value='all';$('dk').querySelector('[value=m4]').hidden=el;$('ckl').textContent=$('cd').value==='alt'?'片方のグループの人数':'決まった人の数';$('b41').hidden=pick('wk')!==1;$('b42').hidden=pick('wk')!==2;
+  const k=m+'-'+el;if($('exs').dataset.k!==k){$('exs').dataset.k=k;$('exs').innerHTML='<span class="lbl" style="margin:0">例 <button type="button" class="i" data-tip="押すと、よくある問題の数が入ります。" aria-label="説明">i</button></span>'+EX[m].map((e,i)=>el&&e[2]?'':`<button type="button" data-e="${i}">${e[0]}</button>`).join('')}return{el,m,od,rp}}
+function calc(){const{el,m,od,rp:rp0}=ui();share='';plain=false;$('msg').textContent='';$('ans').textContent='—';$('ans').classList.remove('long');$('rs').innerHTML='';$('st').innerHTML='<li><p>数を入れると、ここに考え方が出ます。</p></li>';['cmpb','figb','lsb'].forEach(x=>$(x).hidden=true);$('rl').textContent='答え';
+  if(![...$('b'+m).querySelectorAll('input[type=text]')].some(x=>x.id!=='nm'&&x.offsetParent&&x.value.trim()))return;
+  try{let f,q,L=null,lab=x=>x,sep='',unit='通り',fig='',ttl='',names=[];const rp=el&&od===2?1:rp0;
+    if(m===1){const n=int('n',200,'全部の数'),r=int('r',200,od===1?'並べる数':'えらぶ数');q={n,r,od,rp,el,sh:el?1:pick('sh'),hm:+$('hm').value};if(q.sh>1&&od===1&&rp===1&&!r)bad('並べる数は、1以上にしてください。');names=nf($('nm').value).split(/[、,\s]+/).filter(Boolean);if(new Set(names).size<names.length)$('msg').textContent='同じ名前が2つ以上あります。別のものとして数えています（同じものとして数えるときは「同じ物がまじる」を選んでください）。';lab=i=>names[i]||ABC(i);f=()=>basic(q);const R=f();ttl=R.name;if(R.v&&R.v<=500n&&r&&r<=20&&n<=60)L=basicList(q);sep=L&&L.flat().some(x=>[...lab(x)].length>1)?'・':'';
+      if(L&&R.v<=60n&&r<=6&&r>1&&!(rp===2&&od===2&&q.hm))fig=tree(L,lab);
+      if(!el&&n&&r&&(od===2||rp===2||q.sh===1)){const v=[[P(n,r),B(n)**B(r)],[C(n,r),C(n+r-1,r)]],s=[[pc(n,'P',r),pw(n,r)],[pc(n,'C',r),pc(n,'H',r)]],cut=x=>{const t=com(x);return t.length>24?`約${String(x).length}けた`:t+'通り'};if(!(od===2&&rp===2&&q.hm)){$('cmp').innerHTML='<tr><th></th><th>1回だけ</th><th>何回でも</th></tr>'+v.map((w,i)=>`<tr><td>順番を${i?'気にしない':'気にする'}</td>${w.map((x,j)=>`<td class="${i+1===od&&j+1===rp?'on':''}"><small>${s[i][j]}</small>${cut(x)}</td>`).join('')}</tr>`).join('');$('cmpb').hidden=false}}}
+    if(m===2){const D=[...nf($('dg').value).replace(/[\s,、・.]/g,'')];if(D.some(c=>!/\d/.test(c)))bad('カードは、0〜9の数字だけを入れてください。');if(!D.length)bad('カードの数字を入れてください。');if(D.length>20)bad('カードは20まいまでにしてください。');const r=int('dr',20,'何けたの整数？');if(r<2)bad(r?'1けたなら、カードの数字がそのまま答えです。2けた以上を入れてください。':'何けたの整数を作るかを入れてください（2けた以上）。');q={D:D.map(Number),r,rp:pick('dp')===2,k:$('dk').value};unit='こ';ttl=`${r}けたの${JA[q.k]}`;f=()=>digits(q);const R=f();const tot=B(new Set(D).size)**B(r);if(R.v&&R.v<=500n&&(tot<=300000n||!q.rp&&D.length<=8))L=digList(q.D,r,q.rp,q.k);if(L&&R.v<=60n&&r<=6)fig=tree(L,lab)}
+    if(m===3){q={n:int('cn',100,'全員の人数'),k:int('ck',100,$('ckl').textContent),c:$('cd').value};if(!q.n)bad('全員の人数を入れてください。');f=()=>cond(q);const R=f();ttl='並べ方';if(R.v&&R.v<=500n&&q.n<=7)L=condList(q);lab=i=>i<q.k?ABC(i):KANA(i-q.k)}
+    if(m===4){if(pick('wk')===1){const t=nf($('wd').value);let W=/[、,\s]/.test(t)?t.split(/[、,\s]+/).filter(Boolean):[...t];if(W.length>60)bad('並べるものは、60こまでにしてください。');W=W.map(w=>w);q=W;f=()=>multi(W.map(esc));ttl='同じものをふくむ順列';const R=f();if(R.v<=500n&&W.length<=60)L=multiList(W);sep=W.some(w=>[...w].length>1)?'・':''}
+      else{q={a:int('ra',30,'右へ進む数'),b:int('rb',30,'上へ進む数'),x:int('px',30,'通る点 P：右へ'),y:int('py',30,'通る点 P：上へ')};f=()=>route(q);f();ttl=q.x||q.y?'P を通る最短の道順':'最短の道順';if(q.a<=8&&q.b<=8)fig=grid(q)}}
+    if(m===5){const g=nf($('gs').value).replace(/[人組]/g,' ').split(/[、,\s・+]+/).filter(Boolean);if(g.some(x=>!/^\d+$/.test(x)||+x<1))bad('組の人数は、1以上の整数を「,」で区切って入れてください（例: 3,3,3）。');if(g.length<2)bad('2つ以上の組の人数を、「,」で区切って入れてください（例: 3,3,3）。');if(g.length>12||g.reduce((a,b)=>a+ +b,0)>100)bad('12組まで、合わせて100人までにしてください。');q={g:g.map(Number),nm:pick('gn')===2};f=()=>groups(q);const R=f();ttl=`${R.n}人の分け方`;if(R.v<=300n&&R.n<=12){const G=groupList(q);$('ls').innerHTML=`<div class="li">${G.map(x=>`<span>${x.map(c=>c.map(ABC).join('')).join(' / ')}</span>`).join('')}</div>`;$('lsb').hidden=false}}
+    const R=f(),s=com(R.v),big=s.length>28,str=String(R.v);$('rl').textContent=ttl;$('ans').innerHTML=big?`約${+(str[0]+'.'+str.slice(1,4))}×10<sup>${str.length-1}</sup> ${unit}`:s+unit;$('ans').classList.toggle('long',s.length>18);
+    $('rs').innerHTML=(R.sym&&!el?`式: ${R.sym}`:'')+(big?`<div class="full">正確には ${s}（${str.length}けた）</div>`:'');$('st').innerHTML=R.S.map(x=>li(...x)).join('');
+    if(L&&L.length){$('ls').innerHTML=listHtml(L,lab,sep);$('lsb').hidden=false}
+    if(fig){$('fig').innerHTML=fig;$('figt').textContent=m===4?'交差点ごとの行き方の数':'樹形図（じゅけいず）';$('figb').hidden=false}
+    plain=true;const Z=f();plain=false;share=`${ttl}: ${big?'約'+(+(str[0]+'.'+str.slice(1,4)))+'×10^'+(str.length-1):s}${unit}${Z.sym&&!el?`（${Z.sym}）`:''}`;if(m===1)share=`${q.n}${rp===2?'種類':'こ'}から${q.r}こ、`+share;
+  }catch(e){plain=false;if(!e.m)throw e;$('msg').textContent=e.m;$('cmpb').hidden=true}}
+$('exs').addEventListener('click',e=>{const b=e.target.closest('button[data-e]');if(!b)return;const v=EX[pick('mode')][b.dataset.e][1];$('nm').value='';for(const k in v){const x=RB[k]?$(RB[k]+v[k]):$(k);if(RB[k])x.checked=true;else x.value=v[k];x.dispatchEvent(new Event('input',{bubbles:true}))}$('nm').dispatchEvent(new Event('input',{bubbles:true}));calc()});
+['input','change'].forEach(t=>document.querySelector('main').addEventListener(t,e=>{if(e.target.closest('.opts,.seg2'))calc()}));
+window.btShare=()=>share;
+try{if(/^小/.test(localStorage.getItem('bt-gakunen')||''))$('l1').checked=true}catch(e){}
+calc();window.addEventListener('load',calc);
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
