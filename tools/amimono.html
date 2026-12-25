@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>編み物の目数・段数の計算｜ゲージから作り目、増し目・減らし目の割りふり、毛糸は何玉 | べんりツール箱</title>
+<meta name="description" content="編み物のゲージ（10cmの目数・段数）から、作りたい幅と丈に必要な作り目と段数を計算する無料ツール。模様の倍数に合わせる、本とゲージがちがうときの換算、増し目・減らし目を均等に割りふる（8-1-5の書き方つき）、毛糸が何玉いるかの計算も可能。棒針・かぎ針どちらにも。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.note{font-size:.85rem;color:var(--sub)}
+.opts>div{min-width:0}
+.opts h3{font-size:.95rem;margin:4px 0 0;display:flex;align-items:center;gap:6px}
+.md{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0 12px}
+.md.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.md label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-align:center;min-height:46px;padding:6px 4px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:700;font-size:.9rem;line-height:1.35;cursor:pointer}
+.md small{font-weight:500;font-size:.72rem;color:var(--sub)}
+.md input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0}
+.md label:has(input:checked){background:var(--accent);color:#fff;border-color:var(--accent)}
+.md label:has(input:checked) small{color:#dbeafe}
+.md label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts .md{margin:0}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g2>div{min-width:0}
+.tm{display:flex;align-items:center;gap:6px}
+.opts .tm input{width:100%;min-width:0;font-size:16px}
+.opts select{width:100%;font-size:16px}
+.tm span{flex:none;font-size:.9rem;white-space:nowrap}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.quick button{padding:6px 11px;font-size:.84rem;min-height:36px;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.7rem;font-weight:800;color:#1d4ed8;line-height:1.35;overflow-wrap:anywhere}
+.res .big small{font-size:.95rem;font-weight:600;color:var(--sub)}
+.res .sub{margin:6px 0 0;font-size:.92rem;line-height:1.8}
+.res svg{display:block;width:100%;height:auto;margin:10px 0 2px}
+.res ol,.res ul{margin:8px 0 0;padding-left:1.4em;line-height:1.8;font-size:.95rem}
+.warn{color:#b45309;font-weight:700;line-height:1.6;margin:6px 0 0;font-size:.92rem}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+.tw table{width:100%;border-collapse:collapse;font-size:.9rem}
+.tw th,.tw td{border-bottom:1px solid var(--line);padding:8px;text-align:right;white-space:nowrap}
+.tw th:first-child,.tw td:first-child{text-align:left}
+.tw th{background:#f8fafc;color:var(--sub);font-size:.8rem}
+.tw tr:last-child td{border-bottom:0}
+.tw tr.on td{background:#eff6ff;font-weight:700}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>編み物の目数・段数の計算</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">試し編みのゲージから、作りたい大きさに必要な目数と段数を出します。本とゲージがちがうときの換算、増し目・減らし目の割りふり、毛糸が何玉いるかの計算も可能。棒針でも、かぎ針でも使えます。</p>
+
+<div class="md" role="radiogroup" aria-label="計算の種類">
+  <label><input type="radio" name="mode" id="m1" value="1" checked>目数・段数<small>大きさから出す</small></label>
+  <label><input type="radio" name="mode" id="m2" value="2">ゲージの換算<small>本とちがうとき</small></label>
+  <label><input type="radio" name="mode" id="m3" value="3">増し目・減らし目<small>均等に割りふる</small></label>
+  <label><input type="radio" name="mode" id="m4" value="4">毛糸の量<small>何玉いる？</small></label>
+</div>
+<p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
+
+<div class="opts pane" data-p="1">
+  <h3>試し編みのゲージ <button type="button" class="i" data-tip="ゲージは「10cmの中に何目・何段あるか」のことです。15cmくらいの四角を試しに編み、スチームで整えてから、まん中の10cmを数えます。" aria-label="説明">i</button></h3>
+  <div><div class="lbl"><label for="gw">何cmの中で数えた？</label> <button type="button" class="i" data-tip="ふつうは10cmです。小さい試し編みで5cmの中を数えたときは「5cm」を選んでください。長くはかるほど正確になります。" aria-label="説明">i</button></div>
+    <select id="gw"><option value="10">10cm（ふつう）</option><option value="5">5cm</option><option value="15">15cm</option><option value="20">20cm</option></select></div>
+  <div class="g2">
+    <div><div class="lbl"><label for="gs">目の数</label> <button type="button" class="i" data-tip="横に並んだ編み目の数です。半目まで数えて「22.5」のように入れると、大きい作品でもずれにくくなります。" aria-label="説明">i</button></div><div class="tm"><input id="gs" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 22"><span>目</span></div></div>
+    <div><div class="lbl"><label for="gr">段の数</label> <button type="button" class="i" data-tip="たてに重なった段の数です。" aria-label="説明">i</button></div><div class="tm"><input id="gr" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 28"><span>段</span></div></div>
+  </div>
+  <h3>作りたい大きさ <button type="button" class="i" data-tip="できあがりの大きさです。下のボタンを押すと、よくある大きさが入ります（あとから変えられます）。" aria-label="説明">i</button></h3>
+  <div class="g2">
+    <div><div class="lbl"><label for="w">幅（よこ）</label> <button type="button" class="i" data-tip="目が並ぶ方向の長さです。帽子など輪に編むものは、ひとまわりの長さを入れます。" aria-label="説明">i</button></div><div class="tm"><input id="w" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 20"><span>cm</span></div></div>
+    <div><div class="lbl"><label for="h">丈（たて）</label> <button type="button" class="i" data-tip="段が重なる方向の長さです。" aria-label="説明">i</button></div><div class="tm"><input id="h" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 150"><span>cm</span></div></div>
+  </div>
+  <div class="quick" id="sz"><button type="button" data-v="20,150">マフラー 20×150</button><button type="button" data-v="10,10">コースター 10×10</button><button type="button" data-v="100,70">ひざかけ 100×70</button><button type="button" data-v="50,20">帽子 ひとまわり50</button></div>
+  <h3>模様の決まり（なければ空欄） <button type="button" class="i" data-tip="編み図に「4の倍数＋2目」とあれば、4と2を入れます。模様がきれいに入る目数の中から、いちばん近いものを選びます。メリヤス編みなど決まりがなければ空欄で大丈夫です。" aria-label="説明">i</button></h3>
+  <div class="g2">
+    <div><div class="lbl"><label for="k">目の倍数</label> <button type="button" class="i" data-tip="1つの模様に使う目の数です。2目ゴム編みを往復で編むなら4です。" aria-label="説明">i</button></div><div class="tm"><input id="k" type="number" inputmode="numeric" min="0" placeholder="例: 4"><span>の倍数</span></div></div>
+    <div><div class="lbl"><label for="ka">足す目</label> <button type="button" class="i" data-tip="「〇の倍数＋△目」の△です。両はしの目や、とじ代の目も足したいときは、いっしょに入れます。" aria-label="説明">i</button></div><div class="tm"><span>＋</span><input id="ka" type="number" inputmode="numeric" min="0" placeholder="例: 2"><span>目</span></div></div>
+  </div>
+  <div><div class="lbl"><label for="kr">段の倍数</label> <button type="button" class="i" data-tip="1つの模様に使う段の数です。往復編みで表と裏をそろえて終わりたいときは2を入れると、かならず偶数の段になります。" aria-label="説明">i</button></div><div class="tm"><input id="kr" type="number" inputmode="numeric" min="0" placeholder="例: 2"><span>の倍数</span></div></div>
+</div>
+
+<div class="opts pane" data-p="2" hidden>
+  <h3>本や編み図のゲージ（10cm） <button type="button" class="i" data-tip="作り方のページに「ゲージ 10cm四方 20目26段」のように書いてあります。" aria-label="説明">i</button></h3>
+  <div class="g2"><div class="tm"><input id="ps" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 20" aria-label="本のゲージの目"><span>目</span></div><div class="tm"><input id="pr" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 26" aria-label="本のゲージの段"><span>段</span></div></div>
+  <h3>自分のゲージ（10cm） <button type="button" class="i" data-tip="自分の糸と針で試し編みをして、10cmの中を数えた数です。" aria-label="説明">i</button></h3>
+  <div class="g2"><div class="tm"><input id="ms" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 22" aria-label="自分のゲージの目"><span>目</span></div><div class="tm"><input id="mr" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 28" aria-label="自分のゲージの段"><span>段</span></div></div>
+  <h3>編み図の目数と段数 <button type="button" class="i" data-tip="編み図に書いてある、作り目の数や編む段数です。1か所ずつ入れて換算します。" aria-label="説明">i</button></h3>
+  <div class="g2"><div class="tm"><input id="pn" type="number" inputmode="numeric" min="0" placeholder="例: 90" aria-label="編み図の目数"><span>目</span></div><div class="tm"><input id="pm" type="number" inputmode="numeric" min="0" placeholder="例: 104" aria-label="編み図の段数"><span>段</span></div></div>
+</div>
+
+<div class="opts pane" data-p="3" hidden>
+  <div><div class="lbl">どこで目を変える？ <button type="button" class="i" data-tip="「1段の中で」は、ゴム編みから本体に移るときなど、1つの段の中にばらして増減するとき。「はしで少しずつ」は、そで下や首まわりのように、何段かごとにはしで増減するときです。" aria-label="説明">i</button></div>
+    <div class="md"><label><input type="radio" name="wh" id="wh1" value="1" checked>1段の中で<small>均等にばらす</small></label><label><input type="radio" name="wh" id="wh2" value="2">はしで少しずつ<small>〇段ごとに△目</small></label></div></div>
+  <div class="g2">
+    <div><div class="lbl"><label for="a">いまの目数</label> <button type="button" class="i" data-tip="増やす（減らす）前の、針にかかっている目の数です。" aria-label="説明">i</button></div><div class="tm"><input id="a" type="number" inputmode="numeric" min="0" placeholder="例: 80"><span>目</span></div></div>
+    <div><div class="lbl"><label for="b">変えたあとの目数</label> <button type="button" class="i" data-tip="増やした（減らした）あとに、ほしい目の数です。いまより多ければ増し目、少なければ減らし目として計算します。" aria-label="説明">i</button></div><div class="tm"><input id="b" type="number" inputmode="numeric" min="0" placeholder="例: 90"><span>目</span></div></div>
+  </div>
+  <div class="w1"><div class="lbl">編み方 <button type="button" class="i" data-tip="「平ら」は往復に編む形で、両はしにも目が残るように分けます。「輪」はぐるっと1周なので、はしがありません。" aria-label="説明">i</button></div>
+    <div class="md"><label><input type="radio" name="fl" value="1" checked>平ら（往復）</label><label><input type="radio" name="fl" value="0">輪</label></div></div>
+  <div class="w1 inc"><div class="lbl">増やし方 <button type="button" class="i" data-tip="「目と目の間」は、ねじり増し目やかけ目。「1目に2目」は、1つの目に2目編み入れる方法（かぎ針の増し目など）で、その1目も使います。" aria-label="説明">i</button></div>
+    <div class="md"><label><input type="radio" name="im" value="0" checked>目と目の間<small>ねじり増し目・かけ目</small></label><label><input type="radio" name="im" value="1">1目に2目<small>編み入れる</small></label></div></div>
+  <div class="w2" hidden><div class="lbl"><label for="rows">何段で変える？</label> <button type="button" class="i" data-tip="そで下なら、そで口のゴム編みの上から、わきまでの段数です。" aria-label="説明">i</button></div><div class="tm"><input id="rows" type="number" inputmode="numeric" min="0" placeholder="例: 90"><span>段</span></div></div>
+  <div class="w2" hidden><div class="lbl">はし <button type="button" class="i" data-tip="「両はし」は左右で同じ数ずつ変えます。「片方だけ」は前身ごろの首まわりなど、1つの側だけのときです。" aria-label="説明">i</button></div>
+    <div class="md"><label><input type="radio" name="sd" value="2" checked>両はし</label><label><input type="radio" name="sd" value="1">片方だけ</label></div></div>
+  <div class="w2" hidden><div class="lbl">増減する段 <button type="button" class="i" data-tip="往復編みでは、表を見て編む段だけで増減すると編みやすいので「2段ごとの倍数」がおすすめです。輪に編むときや、細かく分けたいときは「どの段でも」。" aria-label="説明">i</button></div>
+    <div class="md"><label><input type="radio" name="un" value="2" checked>2段ごとの倍数<small>往復編み向き</small></label><label><input type="radio" name="un" value="1">どの段でも<small>輪に編むとき</small></label></div></div>
+  <div class="w2" hidden><div class="lbl">終わりの平らな段 <button type="button" class="i" data-tip="最後の増減のあとに、目を変えずに編む段を残すかどうかです。そで下は、わきの前に残すのがふつうです。" aria-label="説明">i</button></div>
+    <div class="md"><label><input type="radio" name="fe" value="1" checked>残す</label><label><input type="radio" name="fe" value="0">残さない</label></div></div>
+</div>
+
+<div class="opts pane" data-p="4" hidden>
+  <div><div class="lbl">何から計算する？ <button type="button" class="i" data-tip="本に使う糸と玉数が書いてあるなら「本の糸から」。自分で大きさを決めて作るなら、試し編みの重さをはかる「試し編みから」を選びます。" aria-label="説明">i</button></div>
+    <div class="md"><label><input type="radio" name="yk" id="yk1" value="1" checked>本の糸から<small>別の糸で編む</small></label><label><input type="radio" name="yk" id="yk2" value="2">試し編みから<small>重さをはかる</small></label></div></div>
+  <div class="y1 g2">
+    <div><div class="lbl"><label for="yn">本の玉数</label> <button type="button" class="i" data-tip="作り方に書いてある、使う玉の数です。グラムだけなら、総グラム÷1玉のグラムを入れます。" aria-label="説明">i</button></div><div class="tm"><input id="yn" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 8"><span>玉</span></div></div>
+    <div><div class="lbl"><label for="ym">1玉の長さ</label> <button type="button" class="i" data-tip="本の糸1玉の長さです。糸のラベル（帯）や、本の「材料」に「40g玉巻（約80m）」のように書いてあります。" aria-label="説明">i</button></div><div class="tm"><input id="ym" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 80"><span>m</span></div></div>
+  </div>
+  <div class="y2" hidden><div class="lbl"><label for="tg">試し編みの重さ</label> <button type="button" class="i" data-tip="試し編みをキッチンスケールではかった重さです。1g単位のはかりだとずれが出やすいので、大きめに編むか、0.1g単位のはかりを使うと正確です。" aria-label="説明">i</button></div><div class="tm"><input id="tg" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 8"><span>g</span></div></div>
+  <div class="y2 g2" hidden>
+    <div><div class="lbl"><label for="tw">試し編みの幅</label> <button type="button" class="i" data-tip="はかった試し編み全体の、よこの長さです。" aria-label="説明">i</button></div><div class="tm"><input id="tw" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 15"><span>cm</span></div></div>
+    <div><div class="lbl"><label for="th">試し編みの丈</label> <button type="button" class="i" data-tip="はかった試し編み全体の、たての長さです。" aria-label="説明">i</button></div><div class="tm"><input id="th" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 15"><span>cm</span></div></div>
+    <div><div class="lbl"><label for="yw">作る幅</label> <button type="button" class="i" data-tip="作品のよこの長さです。セーターのように形がちがうものは、四角に見たてて、部分ごとに計算して足します。" aria-label="説明">i</button></div><div class="tm"><input id="yw" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 20"><span>cm</span></div></div>
+    <div><div class="lbl"><label for="yh">作る丈</label> <button type="button" class="i" data-tip="作品のたての長さです。" aria-label="説明">i</button></div><div class="tm"><input id="yh" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 150"><span>cm</span></div></div>
+    <div><div class="lbl"><label for="yc">作る枚数</label> <button type="button" class="i" data-tip="同じ大きさのものを何枚作るかです。1枚だけなら1と入れます。" aria-label="説明">i</button></div><div class="tm"><input id="yc" type="number" inputmode="numeric" min="0" placeholder="例: 1"><span>枚</span></div></div>
+    <div><div class="lbl"><label for="zg">使う糸の1玉</label> <button type="button" class="i" data-tip="使う糸の1玉の重さです。ラベルに「40g」のように書いてあります。" aria-label="説明">i</button></div><div class="tm"><input id="zg" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 40"><span>g</span></div></div>
+  </div>
+  <div class="y1"><div class="lbl"><label for="zm">使いたい糸の1玉の長さ</label> <button type="button" class="i" data-tip="自分が使う糸1玉の長さです。同じ40gでも、糸によって長さはちがいます。玉数は重さでなく長さでくらべるのがコツです。" aria-label="説明">i</button></div><div class="tm"><input id="zm" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 100"><span>m</span></div></div>
+</div>
+
+<div class="res" id="res" aria-live="polite"></div>
+
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>使い方</h2>
+<p>「かわいい毛糸を見つけたけれど、作り目は何目にしたらいい？」と手が止まったら、まず15cmくらいの四角を編んでみてください。スチームで整えて、まん中の10cmに並んだ目と段を数えたものが<mark class="t">ゲージ</mark>です。<mark class="k">目数＝ゲージの目÷10×作りたい幅、段数＝ゲージの段÷10×作りたい丈</mark>で求められます。「<b>目数・段数</b>」では、模様の<mark class="t">倍数</mark>（4の倍数＋2目など）に合う目数の中から、いちばん近いものを選び、できあがりが何cmになるかも出します。</p>
+<h2>本とゲージがちがうとき</h2>
+<p>編む手の強さは人それぞれなので、本と同じ糸でもゲージはずれます。10cmで2目ちがうだけでも、幅45cmの身ごろなら4〜5cmも大きさが変わります。まずは針の太さを変えて試すのが基本で、<mark class="k">目が多い（きつい）なら太い針、少ない（ゆるい）なら細い針</mark>にします。それでも合わないときや、わざと別の糸で編みたいときに「<b>ゲージの換算</b>」を使うと、編み図の目数・段数を自分のゲージに直せます。</p>
+<h2>増し目・減らし目を均等に</h2>
+<p>ゴム編みから本体に移る段などで、80目を90目にするように<mark class="t">増し目</mark>をばらすとき、「何目ごと？」を割り算で出すと、あまりが出て困ります。「<b>増し目・減らし目</b>」では、あまりも全体に散らして、編む順番のまま書き出します。そで下のように、はしで少しずつ変える形では、編み図でよく見る「<b>8-1-5</b>」（8段ごとに1目を5回）の書き方でも表示します。</p>
+<h2>毛糸を買う前に</h2>
+<p>別の糸で編むときの玉数は、<mark class="k">重さではなく長さ（m）でくらべます</mark>。同じ40g玉でも、ふわふわの糸と、ぎゅっとつまった糸では長さが2倍近くちがうことがあるからです。毛糸は染めた回ごとに<mark class="t">ロット</mark>の番号があり、あとから買い足すと色が少しちがうことも。はしの始末やほどき直しの分を考えて、1玉多めに、同じロットで買っておくと安心です。計算はめやすなので、大きい作品ほど、途中ではかりながら編み進めてください。入力した数字は、この端末の外には送りません。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>15cmくらいの試し編みをして、10cmの中の目と段を数えます。</li><li>作りたい幅と丈を入れます。模様の決まりがあれば倍数も入れます。</li><li>作り目の数と、編む段数が出ます。</li></ol>
+  <div class="tips">💡 上のボタンで、ゲージの換算・増し目と減らし目の割りふり・毛糸の玉数の計算に切りかえられます。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+const $=id=>document.getElementById(id),qa=s=>[...document.querySelectorAll(s)];
+const num=id=>{const v=parseFloat($(id).value);return isFinite(v)&&v>0?v:0},int=id=>Math.floor(num(id));
+const rv=n=>document.querySelector('input[name='+n+']:checked').value;
+const f1=(x,d=1)=>(Math.round((x+1e-9)*10**d)/10**d).toLocaleString('ja-JP',{maximumFractionDigits:d});
+let share='';
+// T を S 個に、かたよらないように分ける
+const even=(T,S)=>{const r=[];let p=0;for(let i=1;i<=S;i++){const q=i===S?T:Math.floor(i*T/S+.5);r.push(q-p);p=q}return r};
+// 目標 x にいちばん近い「k の倍数＋a」（1以上）
+function near(x,k,a){k=Math.max(1,k);let m=Math.max(0,Math.round((x-a)/k)),n=m*k+a;if(n<1)n=k+a;return n}
+const T='font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle"';
+const lb=(t,tip)=>`<div class="lb">${t} <button type="button" class="i" data-tip="${tip}" aria-label="説明">i</button></div>`;
+const wait=t=>{share='';return `<div class="sub" style="margin:0">${t}</div>`};
+
+function mode1(){
+  const g=+$('gw').value,s=num('gs')/g,r=num('gr')/g,w=num('w'),h=num('h'),k=int('k'),a=int('ka'),kr=int('kr');
+  if(!(s&&w)&&!(r&&h))return wait('ゲージの「目の数」と「幅」を入れると作り目の数、「段の数」と「丈」を入れると段数が出ます。');
+  const n=s&&w?near(w*s,k,a):0,m=r&&h?near(h*r,kr,0):0,W=n?n/s:0,H=m?m/r:0;
+  const big=[n?n.toLocaleString()+'<small>目</small>':'',m?m.toLocaleString()+'<small>段</small>':''].filter(Boolean).join(' × ');
+  let o=lb('編む目数と段数','作りたい大きさにいちばん近くなる目数と段数です。模様の倍数を入れたときは、模様がちょうど入る数にしています。')+`<div class="big">${big}</div>`;
+  o+=`<div class="sub">できあがり: ${[n?'幅 約<b>'+f1(W)+'cm</b>':'',m?'丈 約<b>'+f1(H)+'cm</b>':''].filter(Boolean).join('・')}`;
+  if(n)o+=`<br>目数の式: ${f1(s*10,2)}目 ÷ 10 × ${f1(w,2)}cm ＝ ${f1(w*s,2)}目`+(k>1||a?` → ${k>1?k+'の倍数':''}${a?(k>1?'＋':'足す目 ')+a+'目':''}に合わせて ${n}目`:` → ${n}目`);
+  if(m)o+=`<br>段数の式: ${f1(r*10,2)}段 ÷ 10 × ${f1(h,2)}cm ＝ ${f1(h*r,2)}段 → ${kr>1?kr+'の倍数に合わせて ':''}${m}段`;
+  if(n&&m)o+=`<br>全部で約 ${(n*m).toLocaleString()} 目を編みます。`;
+  o+='</div>';
+  if(n&&m){const sc=Math.min(210/W,130/H),x=Math.max(16,W*sc),y=Math.max(16,H*sc),X=(320-x)/2;
+    o+=`<svg viewBox="0 0 320 ${y+52}" role="img" aria-label="できあがりの形"><rect x="${X}" y="26" width="${x}" height="${y}" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text x="160" y="16" ${T}>幅 ${f1(W)}cm</text><text x="${X+x+8}" y="${26+y/2+4}" ${T.replace('middle','start')}>${f1(H)}cm</text><text x="${X-8}" y="${26+y/2+4}" ${T.replace('middle','end')}>${m}段</text><text x="160" y="${y+46}" ${T}>作り目 ${n}目</text></svg>`}
+  if(n&&Math.abs(W-w)>Math.max(1,w*.05))o+=`<p class="warn">模様の倍数に合わせると、作りたい幅と ${f1(Math.abs(W-w))}cm ずれます。下の表から選ぶか、「足す目」で調整してください。</p>`;
+  if(n){const st=Math.max(1,k),L=[];for(let i=-2;i<=2;i++)if(n+i*st>0&&n+i*st>=a)L.push(n+i*st);
+    o+=`<div class="tw"><table><thead><tr><th>目数</th><th>できあがりの幅</th><th>作りたい幅との差</th></tr></thead><tbody>${L.map(q=>{const d=Math.round((q/s-w)*10)/10;return `<tr${q===n?' class="on"':''}><td>${q}目</td><td>${f1(q/s)}cm</td><td>${d>0?'＋':d<0?'−':'±'}${f1(Math.abs(d))}cm</td></tr>`}).join('')}</tbody></table></div>`}
+  share=[n?'目数：'+n+'目（幅 約'+f1(W)+'cm）':'',m?'段数：'+m+'段（丈 約'+f1(H)+'cm）':'','ゲージ：10cmで'+[s?f1(s*10,2)+'目':'',r?f1(r*10,2)+'段':''].join('')].filter(Boolean).join('\n');
+  return o;
+}
+function mode2(){
+  const p=num('ps'),q=num('pr'),s=num('ms'),r=num('mr'),n=int('pn'),m=int('pm');
+  const A=p&&s,B=q&&r;if(!A&&!B)return wait('本のゲージと自分のゲージを入れてください。目だけ・段だけでも計算できます。');
+  let o='';const N=A&&n?Math.max(1,Math.round(n*s/p)):0,M=B&&m?Math.max(1,Math.round(m*r/q)):0;
+  if(N||M)o+=lb('自分のゲージだと','編み図の目数・段数を、同じ大きさになるように自分のゲージに直した数です。模様の倍数があるときは、近い倍数に合わせてください。')+`<div class="big">${[N?N+'<small>目</small>':'',M?M+'<small>段</small>':''].filter(Boolean).join(' × ')}</div><div class="sub">`+
+    (N?`目: ${n} × ${f1(s,2)} ÷ ${f1(p,2)} ＝ ${f1(n*s/p,2)} → ${N}目<br>`:'')+(M?`段: ${m} × ${f1(r,2)} ÷ ${f1(q,2)} ＝ ${f1(m*r/q,2)} → ${M}段`:'')+'</div>';
+  else o+=lb('ゲージのちがい','編み図の目数・段数も入れると、自分のゲージでの数に直します。')+'<div class="sub">編み図の目数・段数を入れると、自分の数に直します。</div>';
+  const R=[];
+  if(A)R.push(['幅',n?n/p*10:0,n?n/s*10:0,p/s]);if(B)R.push(['丈',m?m/q*10:0,m?m/r*10:0,q/r]);
+  o+='<ul>'+R.map(x=>{const pc=Math.round((x[3]-1)*1000)/10;return `<li>編み図の数のまま編むと、${x[0]}は${x[1]?'本では約'+f1(x[1])+'cmのところ、約<b>'+f1(x[2])+'cm</b>':''}${pc===0?(x[1]?'で同じ大きさ':'同じ大きさ')+'です。':`${x[1]?'（':''}${Math.abs(pc)}%${pc>0?'大きく':'小さく'}${x[1]?'なる）':'なります'}`}</li>`}).join('')+'</ul>';
+  if(A){const t=s>p?'目が多い＝きつめに編めています。<b>針を1〜2号太く</b>して、もう一度試すと近づきます。':s<p?'目が少ない＝ゆるめに編めています。<b>針を1〜2号細く</b>して、もう一度試すと近づきます。':'目の数は本とぴったりです。';o+=`<div class="sub">💡 ${t}</div>`}
+  share=N||M?`編み図 ${[N?n+'目':'',M?m+'段':''].join('')} → 自分のゲージで ${[N?N+'目':'',M?M+'段':''].join('')}`:'';
+  return o;
+}
+// 同じものが続くところをまとめる
+const runs=a=>{const r=[];a.forEach(v=>{const l=r[r.length-1];if(l&&l[0]===v)l[1]++;else r.push([v,1])});return r};
+// 1段の中の割りふり。ops[i]=そのあとに増減する前に編む目数、last=最後に編む目数（輪は0）
+function spread(a,b,flat,into){
+  const n=Math.abs(b-a),inc=b>a,use=inc?(into?1:0):2,plain=a-use*n;
+  if(plain<0)return null;const S=n+(flat?1:0);
+  if(inc&&!into&&plain<S)return null;
+  const e=even(plain,S);return{n,inc,use,ops:e.slice(0,n),last:flat?e[n]:0};
+}
+// はしの増減: M目を R段で。[段の間かく, 目, 回] と最後の平らな段
+function side(M,R,u,flat){
+  const U=Math.floor(R/u),av=U-(flat?1:0);if(av<1||!M)return null;const t=Math.min(M,av);
+  let iv,am;
+  if(M<=av){iv=even(U,t+(flat?1:0)).sort((x,y)=>y-x);if(flat)iv.pop();am=iv.map(()=>1)}
+  else{iv=Array(t).fill(1);am=even(M,t).sort((x,y)=>y-x)}
+  iv=iv.map(x=>x*u);const rs=[];iv.forEach((x,i)=>{const l=rs[rs.length-1];if(l&&l[0]===x&&l[1]===am[i])l[2]++;else rs.push([x,am[i],1])});
+  return{rs,flat:R-iv.reduce((x,y)=>x+y,0)};
+}
+function mode3(){
+  const a=int('a'),b=int('b'),one=rv('wh')==='1',inc=b>a,n=Math.abs(b-a),w=inc?'増し目':'減らし目';
+  qa('.w1').forEach(e=>e.hidden=!one);qa('.w2').forEach(e=>e.hidden=one);qa('.inc').forEach(e=>e.hidden=!one||(a>0&&b>0&&b<a));
+  if(!a||!b)return wait('「いまの目数」と「変えたあとの目数」を入れてください。');
+  if(!n)return wait('目数が同じなので、増やしたり減らしたりしなくて大丈夫です。');
+  if(a>5000||b>5000)return wait('目数は5,000目までで計算できます。');
+  if(one){
+    const flat=rv('fl')==='1',into=rv('im')==='1',x=spread(a,b,flat,into);
+    if(!x)return wait(`<b>1段で ${n}目${inc?'増やす':'減らす'}のは多すぎます。</b>${inc?'「1目に2目」に変えるか、':''}2段以上に分けてください（1段で${inc?`増やせるのは ${into?a*2:a+Math.max(0,flat?a-1:a)}目まで`:`減らせるのは ${Math.ceil(a/2)}目まで`}）。`);
+    const act=inc?(into?'1目に2目編み入れる':'増し目を1つ'):'2目を1目に減らす';
+    const pat=runs(x.ops),li=pat.map(p=>p[0]?`<b>${p[0]}目</b>編んで、${act}${p[1]>1?` <b>×${p[1]}回</b>`:''}`:`${act}${p[1]>1?` <b>×${p[1]}回</b>（続けて）`:''}`);
+    if(flat&&x.last)li.push(`残りの<b>${x.last}目</b>を編む`);
+    const got=x.ops.reduce((s,v)=>s+v,0)+x.last+(inc?(into?2:1):1)*n,av=x.ops.concat(flat?[x.last]:[]);
+    let o=lb('編む順番','上から順に編むと、増減がかたよらず全体に散らばります。あまりの目も自動で割りふっています。')+`<div class="big">${n}<small>目${inc?'増やす':'減らす'}（${a}目 → ${b}目）</small></div>`;
+    const lo=Math.min(...av),hi=Math.max(...av);
+    o+=`<div class="sub">${lo===hi?lo+'目':lo+'〜'+hi+'目'}編むごとに、${w}を1回。</div><ol>${li.join('</li><li>').replace(/^/,'<li>')}</li></ol>`;
+    let p=0;const X=v=>10+v/a*300;
+    const mk=x.ops.map(v=>{p+=v;const c=X(p+x.use/2);p+=x.use;return `<path d="M${c.toFixed(1)} 22l-${n>45?2:4} -9h${n>45?4:8}z" fill="${inc?'#16a34a':'#dc2626'}"/><path d="M${c.toFixed(1)} 24v18" stroke="${inc?'#16a34a':'#dc2626'}" stroke-width="${n>45?1:2}"/>`}).join('');
+    o+=`<svg viewBox="0 0 320 62" role="img" aria-label="${w}の位置"><rect x="10" y="24" width="300" height="18" rx="4" fill="#dbeafe"/>${mk}<text x="10" y="57" ${T.replace('middle','start')}>1目め</text><text x="310" y="57" ${T.replace('middle','end')}>${a}目め</text></svg>`;
+    o+=`<div class="sub">✓ 数え直し: 編み終わりは ${got}目${flat?'':'。輪なので、最後の'+w+'のあとは1目めにもどります'}。</div>`;
+    share=`${a}目→${b}目（${flat?'平ら':'輪'}・${w}${n}回）\n`+pat.map(p=>(p[0]?p[0]+'目編んで':'')+act+(p[1]>1?'×'+p[1]+'回':'')).join('\n')+(flat&&x.last?'\n残り'+x.last+'目を編む':'');
+    return o;
+  }
+  const R=int('rows'),sd=+rv('sd'),u=+rv('un'),fe=rv('fe')==='1',M=Math.floor(n/sd);
+  if(!R)return wait('「何段で変える？」を入れてください。');
+  if(R>5000)return wait('段数は5,000段までで計算できます。');
+  if(!M)return wait('1目だけなので、両はしで同じ数にはできません。「片方だけ」を選んでください。');
+  const x=side(M,R,u,fe);
+  if(!x)return wait('段数が少なすぎて割りふれません。段数を増やすか、「どの段でも」「残さない」を選んでください。');
+  const v=inc?'増やす':'減らす';let o=lb('はしの'+w,'「8-1-5」は、8段ごとに1目を5回くり返すという意味です。編み図では下から上に読みます。')+`<div class="big">${x.rs.map(r=>r.join('-')).join('、')}</div>`;
+  o+=`<ol>${x.rs.map(r=>`<li><b>${r[0]}段ごと</b>に<b>${r[1]}目</b>${v}のを<b>${r[2]}回</b></li>`).join('')}${x.flat?`<li>最後に<b>${x.flat}段</b>、そのまま編む</li>`:''}</ol>`;
+  const rows=[];let p=0;x.rs.forEach(r=>{for(let i=0;i<r[2];i++){p+=r[0];rows.push(p)}});
+  o+=`<div class="sub">${sd===2?`<b>左右のはしで、それぞれ ${M}目ずつ</b>`:`合わせて ${M}目`}${v}。${v}段: ${rows.slice(0,40).join('・')}${rows.length>40?'…':''}段目</div>`;
+  if(sd===2&&n%2)o+=`<p class="warn">ちがいが${n}目（奇数）なので、左右で同じ数にすると1目あまります。どこかの段で1目だけ${v}か、目数を1目ずらしてください。</p>`;
+  if(x.rs.some(r=>r[1]>1))o+=`<p class="warn">段数に対して目数が多いので、1回に2目以上${v}形になっています。</p>`;
+  const mx=Math.max(a,b),y=d=>150-d/R*120,wd=c=>c/mx*200;let c=a,pl=[[c,0]];p=0;
+  x.rs.forEach(r=>{for(let i=0;i<r[2];i++){p+=r[0];c+=(inc?1:-1)*r[1]*sd;pl.push([c,p])}});pl.push([c,R]);
+  const L=sd===2?q=>160-wd(q[0])/2:()=>60,Rr=sd===2?q=>160+wd(q[0])/2:q=>60+wd(q[0]),P=(f)=>pl.map(q=>f(q).toFixed(1)+','+y(q[1]).toFixed(1));
+  o+=`<svg viewBox="0 0 320 172" role="img" aria-label="形のめやす"><polygon points="${P(L).concat(P(Rr).reverse()).join(' ')}" fill="#dbeafe" stroke="#2563eb" stroke-width="2" stroke-linejoin="round"/><text x="${(L(pl[0])+Rr(pl[0]))/2}" y="167" ${T}>${a}目から</text><text x="${(L(pl[pl.length-1])+Rr(pl[pl.length-1]))/2}" y="20" ${T}>${c}目</text><text x="316" y="94" ${T.replace('middle','end')}>${R}段</text></svg><div class="sub">形はめやすです。間かくの大きいほうと小さいほうの順番は、入れかえてもかまいません。</div>`;
+  share=`${a}目→${c}目・${R}段（${sd===2?'両はし':'片方'}）\n`+x.rs.map(r=>r.join('-')+'（'+r[0]+'段ごとに'+r[1]+'目を'+r[2]+'回）').join('\n')+(x.flat?'\n最後に'+x.flat+'段そのまま':'');
+  return o;
+}
+const balls=x=>Math.ceil(Math.round(x*1e6)/1e6);
+function mode4(){
+  const one=rv('yk')==='1';qa('.y1').forEach(e=>e.hidden=!one);qa('.y2').forEach(e=>e.hidden=one);
+  let need,t,fm;
+  if(one){const n=num('yn'),m=num('ym'),z=num('zm');if(!n||!m||!z)return wait('本の玉数・1玉の長さと、使いたい糸の1玉の長さを入れてください。');
+    need=n*m/z;t=`使う長さは全部で約 <b>${f1(n*m,0)}m</b>`;fm=`${f1(n,2)}玉 × ${f1(m,2)}m ÷ ${f1(z,2)}m ＝ ${f1(need,2)}玉`}
+  else{const g=num('tg'),s=num('tw')*num('th'),S=num('yw')*num('yh')*int('yc'),z=num('zg');if(!g||!s||!S||!z)return wait('試し編みの重さと大きさ、作る大きさと枚数、1玉の重さを全部入れてください。');
+    const G=g/s*S;need=G/z;t=`使う重さは全部で約 <b>${f1(G,0)}g</b>`;fm=`${f1(g,2)}g ÷ ${f1(s,1)}cm² × ${f1(S,1)}cm² ＝ ${f1(G,1)}g、${f1(G,1)}g ÷ ${f1(z,2)}g ＝ ${f1(need,2)}玉`}
+  const p=balls(need),q=balls(need*1.1);
+  share=`毛糸：${q}玉（ゆとり10%をふくむ。計算では${f1(need,2)}玉）`;
+  return lb('買う玉数のめやす','計算した量に、試し編み・はしの始末・ほどき直しの分として10%足して、玉の数に切り上げた数です。')+`<div class="big">${q}<small>玉（ゆとり10%をふくむ）</small></div><div class="sub">${t}<br>式: ${fm}<br>ゆとりなしなら ${p}玉です。</div>`+
+    (one?'<p class="warn">糸の太さがちがうとゲージも変わります。編む前に試し編みをしてください。</p>':'')+'<div class="sub">💡 買うときは、ラベルのロット番号がそろっているか確かめましょう。</div>';
+}
+function calc(){const m=rv('mode');qa('.pane').forEach(p=>p.hidden=p.dataset.p!==m);$('res').innerHTML=[mode1,mode2,mode3,mode4][m-1]()}
+const mainEl=document.querySelector('main');['input','change'].forEach(t=>mainEl.addEventListener(t,e=>{if(!e.target.closest('.memo'))calc()}));
+$('sz').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.v.split(',');['w','h'].forEach((k,i)=>{$(k).value=v[i];$(k).dispatchEvent(new Event('input',{bubbles:true}))})});
+window.btShare=()=>share;
+calc();window.addEventListener('load',calc);
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
