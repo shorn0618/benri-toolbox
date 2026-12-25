@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ケーキ型のサイズ換算｜15cm→18cmは何倍？丸型・角型・パウンド型の分量計算と食パン型の粉の量 | べんりツール箱</title>
+<meta name="description" content="ケーキ型の大きさがレシピとちがうときに、材料を何倍にするか計算する無料ツール。5号から6号、丸型から角型・パウンド型・マフィン型・シフォン型への換算に対応し、材料をまとめて計算。卵は重さでも表示。食パン型の容積から粉の量を出すことも可能。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.note{font-size:.85rem;color:var(--sub)}
+.opts>div{min-width:0}
+.opts h3{font-size:.95rem;margin:4px 0 0;display:flex;align-items:center;gap:6px}
+.md{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0 12px}
+.md.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.md label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-align:center;min-height:46px;padding:6px 4px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:700;font-size:.9rem;line-height:1.35;cursor:pointer}
+.md small{font-weight:500;font-size:.72rem;color:var(--sub)}
+.md input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0}
+.md label:has(input:checked){background:var(--accent);color:#fff;border-color:var(--accent)}
+.md label:has(input:checked) small{color:#dbeafe}
+.md label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts .md{margin:0}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g2>div{min-width:0}
+.tm{display:flex;align-items:center;gap:6px}
+.opts .tm input{width:100%;min-width:0;font-size:16px}
+.opts select{width:100%;font-size:16px}
+.tm span{flex:none;font-size:.9rem;white-space:nowrap}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.quick button{padding:6px 11px;font-size:.84rem;min-height:36px;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.7rem;font-weight:800;color:#1d4ed8;line-height:1.35;overflow-wrap:anywhere}
+.res .big small{font-size:.95rem;font-weight:600;color:var(--sub)}
+.res .sub{margin:6px 0 0;font-size:.92rem;line-height:1.8}
+.res svg{display:block;width:100%;height:auto;margin:10px 0 2px}
+.res ol,.res ul{margin:8px 0 0;padding-left:1.4em;line-height:1.8;font-size:.95rem}
+.warn{color:#b45309;font-weight:700;line-height:1.6;margin:6px 0 0;font-size:.92rem}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+.tw table{width:100%;border-collapse:collapse;font-size:.9rem}
+.tw th,.tw td{border-bottom:1px solid var(--line);padding:8px;text-align:right;white-space:nowrap}
+.tw th:first-child,.tw td:first-child{text-align:left}
+.tw th{background:#f8fafc;color:var(--sub);font-size:.8rem}
+.tw tr:last-child td{border-bottom:0}
+.tw tr.on td{background:#eff6ff;font-weight:700}
+.md.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g2{align-items:end}
+@media(max-width:350px){.md label{font-size:.8rem}.md small{font-size:.66rem}}
+#rec{width:100%;font-size:16px;line-height:1.7;padding:10px;border:1px solid var(--line);border-radius:10px;min-height:150px}
+.ing td{white-space:normal;vertical-align:top}.ing small{color:var(--sub)}.dt summary{cursor:pointer;font-weight:700;color:#1d4ed8;padding:8px 0}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>ケーキ型・パン型の換算</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">レシピとちがう大きさの型で焼くとき、材料を何倍にするかを計算します。材料を貼りつければ、まとめて換算。食パン型に合う生地と粉の量の計算も可能。</p>
+<p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
+<div class="md "><label><input type="radio" name="mode" id="m1" value="1" checked><span>ケーキ・焼き菓子</span><small>型から型へ換算</small></label><label><input type="radio" name="mode" id="m2" value="2"><span>食パン</span><small>型に合う粉の量</small></label></div>
+<div id="b1">
+<div class="opts">
+  <h3>① レシピの型 <button type="button" class="i" data-tip="レシピに書いてある型の形と大きさです。" aria-label="説明">i</button></h3>
+  <div class="md n3"><label><input type="radio" name="ps" id="p1" value="1" checked><span>丸型</span><small>スポンジなど</small></label><label><input type="radio" name="ps" id="p2" value="2"><span>角型</span><small>ま四角</small></label><label><input type="radio" name="ps" id="p3" value="3"><span>長方形</span><small>パウンド型</small></label><label><input type="radio" name="ps" id="p4" value="4"><span>カップ</span><small>マフィン・紙</small></label><label><input type="radio" name="ps" id="p5" value="5"><span>シフォン</span><small>穴あき</small></label></div>
+  <div class="g2"><div id="d-pa"><div class="lbl"><label for="pa">直径</label> <button type="button" class="i" data-tip="型の内がわの直径です。5号のように号数で書いてあるときは、号数×3がcmになります（5号＝15cm）。" aria-label="説明">i</button></div><div class="tm"><input id="pa" type="number" inputmode="decimal" step="any" placeholder="例: 15"><span>cm</span></div></div><div id="d-pb"><div class="lbl"><label for="pb">たて</label> <button type="button" class="i" data-tip="型の内がわの短いほうの長さです。" aria-label="説明">i</button></div><div class="tm"><input id="pb" type="number" inputmode="decimal" step="any" placeholder="例: 8"><span>cm</span></div></div><div id="d-ph"><div class="lbl"><label for="ph">深さ（わかれば）</label> <button type="button" class="i" data-tip="型の内がわの深さです。両方の型に入れると、深さのちがいも計算に入ります。空欄なら、同じ厚みに焼くものとして計算します。" aria-label="説明">i</button></div><div class="tm"><input id="ph" type="number" inputmode="decimal" step="any" placeholder="例: 6"><span>cm</span></div></div><div id="d-pn"><div class="lbl"><label for="pn">個数</label> <button type="button" class="i" data-tip="その型を何個使うかです。空欄なら1個として計算します。" aria-label="説明">i</button></div><div class="tm"><input id="pn" type="number" inputmode="decimal" step="any" placeholder="例: 1"><span>個</span></div></div></div>
+  <div id="d-pq"><div class="quick" id="pq"><button type="button" data-v="12">4号</button><button type="button" data-v="15">5号</button><button type="button" data-v="18">6号</button><button type="button" data-v="21">7号</button><button type="button" data-v="24">8号</button></div></div>
+</div><div class="opts">
+  <h3>② 使う型 <button type="button" class="i" data-tip="あなたが焼く型の形と大きさです。" aria-label="説明">i</button></h3>
+  <div class="md n3"><label><input type="radio" name="qs" id="q1" value="1" checked><span>丸型</span><small>スポンジなど</small></label><label><input type="radio" name="qs" id="q2" value="2"><span>角型</span><small>ま四角</small></label><label><input type="radio" name="qs" id="q3" value="3"><span>長方形</span><small>パウンド型</small></label><label><input type="radio" name="qs" id="q4" value="4"><span>カップ</span><small>マフィン・紙</small></label><label><input type="radio" name="qs" id="q5" value="5"><span>シフォン</span><small>穴あき</small></label></div>
+  <div class="g2"><div id="d-qa"><div class="lbl"><label for="qa">直径</label> <button type="button" class="i" data-tip="型の内がわの直径です。5号のように号数で書いてあるときは、号数×3がcmになります（5号＝15cm）。" aria-label="説明">i</button></div><div class="tm"><input id="qa" type="number" inputmode="decimal" step="any" placeholder="例: 18"><span>cm</span></div></div><div id="d-qb"><div class="lbl"><label for="qb">たて</label> <button type="button" class="i" data-tip="型の内がわの短いほうの長さです。" aria-label="説明">i</button></div><div class="tm"><input id="qb" type="number" inputmode="decimal" step="any" placeholder="例: 8"><span>cm</span></div></div><div id="d-qh"><div class="lbl"><label for="qh">深さ（わかれば）</label> <button type="button" class="i" data-tip="型の内がわの深さです。両方の型に入れると、深さのちがいも計算に入ります。空欄なら、同じ厚みに焼くものとして計算します。" aria-label="説明">i</button></div><div class="tm"><input id="qh" type="number" inputmode="decimal" step="any" placeholder="例: 6"><span>cm</span></div></div><div id="d-qn"><div class="lbl"><label for="qn">個数</label> <button type="button" class="i" data-tip="その型を何個使うかです。空欄なら1個として計算します。" aria-label="説明">i</button></div><div class="tm"><input id="qn" type="number" inputmode="decimal" step="any" placeholder="例: 1"><span>個</span></div></div></div>
+  <div id="d-qq"><div class="quick" id="qq"><button type="button" data-v="12">4号</button><button type="button" data-v="15">5号</button><button type="button" data-v="18">6号</button><button type="button" data-v="21">7号</button><button type="button" data-v="24">8号</button></div></div>
+</div>
+<div class="opts">
+  <h3>③ 材料（1行に1つ） <button type="button" class="i" data-tip="レシピの材料を「薄力粉 60g」「卵 2個」「牛乳 大さじ1と1/2」のように1行ずつ入れます。レシピからコピーして貼ってもかまいません。「少々」「適量」は、そのままにします。" aria-label="説明">i</button></h3>
+  <textarea id="rec" rows="6" placeholder="例:&#10;卵 2個&#10;砂糖 60g&#10;薄力粉 60g&#10;牛乳 大さじ1と1/2"></textarea>
+  <div class="quick" id="exq"><button type="button">例を入れてみる</button></div>
+</div>
+</div>
+<div id="b2">
+<div class="opts">
+  <h3>① 食パン型の大きさ <button type="button" class="i" data-tip="型の内がわをはかって入れます。説明書やラベルに容積（mL）が書いてあれば、そちらのほうが正確です。" aria-label="説明">i</button></h3>
+  <div class="md "><label><input type="radio" name="vs" id="v1" value="1" checked><span>内がわの寸法</span></label><label><input type="radio" name="vs" id="v2" value="2"><span>容積（mL）</span></label></div>
+  <div id="vd">
+    <div class="note"><b>上のふち</b>（内がわ）</div><div class="g2"><div id="d-l1"><div class="lbl"><label for="l1">長さ</label> <button type="button" class="i" data-tip="型の口の、長いほうの内がわの長さです。" aria-label="説明">i</button></div><div class="tm"><input id="l1" type="number" inputmode="decimal" step="any" placeholder="例: 21.4"><span>cm</span></div></div><div id="d-w1"><div class="lbl"><label for="w1">はば</label> <button type="button" class="i" data-tip="型の口の、短いほうの内がわの長さです。" aria-label="説明">i</button></div><div class="tm"><input id="w1" type="number" inputmode="decimal" step="any" placeholder="例: 9.5"><span>cm</span></div></div></div><div class="note"><b>底</b>（内がわ。上と同じなら空欄でOK）</div><div class="g2"><div id="d-l2"><div class="lbl"><label for="l2">長さ</label> <button type="button" class="i" data-tip="底の、長いほうの内がわの長さです。型は底のほうが少しせまいことが多いです。空欄なら、上のふちと同じとして計算します。" aria-label="説明">i</button></div><div class="tm"><input id="l2" type="number" inputmode="decimal" step="any" placeholder="例: 20.4"><span>cm</span></div></div><div id="d-w2"><div class="lbl"><label for="w2">はば</label> <button type="button" class="i" data-tip="底の、短いほうの内がわの長さです。空欄なら、上のふちと同じとして計算します。" aria-label="説明">i</button></div><div class="tm"><input id="w2" type="number" inputmode="decimal" step="any" placeholder="例: 8.8"><span>cm</span></div></div></div><div id="d-hh"><div class="lbl"><label for="hh">深さ</label> <button type="button" class="i" data-tip="型の内がわの深さです。" aria-label="説明">i</button></div><div class="tm"><input id="hh" type="number" inputmode="decimal" step="any" placeholder="例: 9"><span>cm</span></div></div></div>
+  <div id="vm"><div id="d-ml"><div class="lbl"><label for="ml">容積</label> <button type="button" class="i" data-tip="型に入る水の量です。もれない型なら、水を入れて重さをはかると、1g＝1mLでわかります。" aria-label="説明">i</button></div><div class="tm"><input id="ml" type="number" inputmode="decimal" step="any" placeholder="例: 1700"><span>mL</span></div></div></div>
+  <div id="d-bn"><div class="lbl"><label for="bn">本数</label> <button type="button" class="i" data-tip="何本焼くかです。空欄なら1本として計算します。" aria-label="説明">i</button></div><div class="tm"><input id="bn" type="number" inputmode="decimal" step="any" placeholder="例: 1"><span>本</span></div></div>
+</div>
+<div class="opts">
+  <h3>② 焼き上がり <button type="button" class="i" data-tip="型の容積を生地の重さでわった数を「型生地比容積」といいます。小さいほど生地が多く、みっちり焼き上がります。" aria-label="説明">i</button></h3>
+  <div class="md n3"><label><input type="radio" name="br" id="r1" value="4" checked><span>角食</span><small>ふたをする 4.0</small></label><label><input type="radio" name="br" id="r2" value="3.6"><span>山食</span><small>ふたなし 3.6</small></label><label><input type="radio" name="br" id="r3" value="0"><span>自分で決める</span></label></div>
+  <div id="d-rr"><div class="lbl"><label for="rr">型生地比容積</label> <button type="button" class="i" data-tip="よく使われるのは3.3〜4.2くらいです。ふんわりさせたいなら大きく、ずっしりさせたいなら小さくします。" aria-label="説明">i</button></div><div class="tm"><input id="rr" type="number" inputmode="decimal" step="any" placeholder="例: 3.8"></div></div>
+</div>
+<div class="opts">
+  <h3>③ 配合（粉を100として） <button type="button" class="i" data-tip="粉の重さを100としたときの、ほかの材料の割合です。ベーカーズパーセントといいます。レシピがg表示なら、材料÷粉×100で出せます。" aria-label="説明">i</button></h3>
+  <div class="g2"><div id="d-i1"><div class="lbl"><label for="i1">水・牛乳</label> <button type="button" class="i" data-tip="粉100gに対する水や牛乳の量です。" aria-label="説明">i</button></div><div class="tm"><input id="i1" type="number" inputmode="decimal" step="any" placeholder="例: 68"><span>%</span></div></div><div id="d-i2"><div class="lbl"><label for="i2">砂糖</label> <button type="button" class="i" data-tip="粉100gに対する砂糖の量です。" aria-label="説明">i</button></div><div class="tm"><input id="i2" type="number" inputmode="decimal" step="any" placeholder="例: 6"><span>%</span></div></div><div id="d-i3"><div class="lbl"><label for="i3">塩</label> <button type="button" class="i" data-tip="粉100gに対する塩の量です。2%前後がよく使われます。" aria-label="説明">i</button></div><div class="tm"><input id="i3" type="number" inputmode="decimal" step="any" placeholder="例: 2"><span>%</span></div></div><div id="d-i4"><div class="lbl"><label for="i4">バター・油</label> <button type="button" class="i" data-tip="粉100gに対するバターや油の量です。" aria-label="説明">i</button></div><div class="tm"><input id="i4" type="number" inputmode="decimal" step="any" placeholder="例: 6"><span>%</span></div></div><div id="d-i5"><div class="lbl"><label for="i5">イースト</label> <button type="button" class="i" data-tip="粉100gに対するドライイーストの量です。1〜2%がよく使われます。" aria-label="説明">i</button></div><div class="tm"><input id="i5" type="number" inputmode="decimal" step="any" placeholder="例: 1.2"><span>%</span></div></div><div id="d-i6"><div class="lbl"><label for="i6">そのほか</label> <button type="button" class="i" data-tip="卵やスキムミルクなど、ほかの材料をまとめた割合です。" aria-label="説明">i</button></div><div class="tm"><input id="i6" type="number" inputmode="decimal" step="any" placeholder="例: 0"><span>%</span></div></div></div>
+  <div class="quick" id="bq"><button type="button" data-v="68,6,2,6,1.2,">例の配合を入れる</button><button type="button" data-v="70,2,2,2,1,">さっぱりめ</button></div>
+</div>
+</div>
+<div class="res" id="res" aria-live="polite"></div>
+<div id="out"></div>
+
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>使い方</h2>
+<p>誕生日の前の晩。作りたいレシピは15cmの型なのに、棚から出てきたのは18cmの型。そんなとき、材料を何倍にすればよいかがわかるツールです。レシピの型と使う型の形・大きさを入れると<mark class="t">倍率</mark>が出て、材料を貼りつけると、ぜんぶまとめて計算します。</p>
+<h2>直径が1.2倍なら、材料は1.44倍</h2>
+<p>15cmから18cmは、直径では1.2倍。でも型の広さはたてにも横にも広がるので、材料は1.2×1.2で<b>1.44倍</b>いります。<mark class="k">直径の倍率をそのままかけると、うすいケーキになってしまいます。</mark>型の<mark class="t">号数</mark>は1号＝約3cm（昔の長さの単位の1寸）なので、5号は15cm、6号は18cmです。</p>
+<h2>焼く時間は、倍率どおりにのばさない</h2>
+<p>材料が1.44倍でも、時間は1.44倍にしません。同じ厚みなら、火の通り方はあまり変わらないからです。温度はレシピのまま、いつもの時間から2分ずつのばし、まん中に竹串をさして生地がついてこなければ焼き上がりです。小さい型では早めに見はじめます。深さがちがって生地が厚くなるときは、時間も長めにかかります。</p>
+<h2>「卵2.9個」はどうする？</h2>
+<p>卵はといてから重さではかると、ちょうどの量にできます。Mサイズは、からをのぞいて1個<b>約50g</b>。このツールでは、卵のグラムもいっしょに出します。はかるのがめんどうなら、卵をきりのよい個数にして、ほかの材料をそれに合わせる方法もあります。</p>
+<h2>食パンは、型の容積から粉を決める</h2>
+<p>食パンは、型に対して生地が多すぎるとあふれ、少なすぎると角が出ません。型の容積を<mark class="t">型生地比容積</mark>でわると、入れる生地の重さがわかります。ふたをする角食で4前後、ふたをしない山食で3.6前後がよく使われるめやすです。粉の種類やこね方でもふくらみ方は変わるので、一度焼いてみて、次に少しずつ動かしてください。入力した内容が、この端末の外に送られることはありません。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>レシピの型と、使う型の形と大きさを入れます。</li><li>材料を1行に1つずつ入れると、作る量に変わります。</li><li>「結果をコピー」で、メモや家族に送れます。</li></ol>
+  <div class="tips">💡 丸型の号数は、4号＝12cm、5号＝15cm、6号＝18cmです。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+const $=id=>document.getElementById(id),qa=s=>[...document.querySelectorAll(s)];
+const num=id=>{const v=parseFloat($(id).value);return isFinite(v)&&v>0?v:0};
+const rv=n=>document.querySelector('input[name='+n+']:checked').value;
+const f=(x,d=0)=>(Math.round((x+1e-9)*10**d)/10**d).toLocaleString('ja-JP',{maximumFractionDigits:d});
+const g=x=>f(x,x<10?1:0);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const tip=(t,x)=>`${t} <button type="button" class="i" data-tip="${x}" aria-label="説明">i</button>`;
+let share='';
+const HOLE=.35; // シフォン型のまん中の筒の太さ（外の直径に対するめやす）
+const LB={1:['直径',''],2:['1辺',''],3:['横（長いほう）','たて（短いほう）'],4:['上の直径','底の直径'],5:['直径','筒の太さ']};
+function ui(p){const s=rv(p+'s');$('d-'+p+'b').hidden=s==='1'||s==='2';$('d-'+p+'q').hidden=s!=='1'&&s!=='5';
+  const L=(i,t)=>document.querySelector(`label[for=${p+i}]`).textContent=t;L('a',LB[s][0]);if(LB[s][1])L('b',LB[s][1]);
+  $(p+'a').placeholder={1:'例: '+(p==='p'?15:18),2:'例: 15',3:'例: 18',4:'例: 7',5:'例: 17'}[s];$(p+'b').placeholder={3:'例: 8',4:'例: 5',5:'わかれば'}[s]||''}
+function pan(p){const s=rv(p+'s'),a=num(p+'a'),b=num(p+'b'),h=num(p+'h'),n=num(p+'n')||1;if(!a||(s==='3'&&!b))return null;
+  if(s==='5'&&b>=a)return{e:'シフォン型の筒の太さは、直径より小さくしてください。'};
+  const c=b||(s==='4'?a:a*HOLE),P=Math.PI;
+  const S={1:P*a*a/4,2:a*a,3:a*b,4:P*(a*a+a*c+c*c)/12,5:P*(a*a-c*c)/4}[s];
+  const nm={1:`丸型 ${f(a,1)}cm`,2:`角型 ${f(a,1)}cm`,3:`${f(a,1)}×${f(b,1)}cmの型`,4:`直径${f(a,1)}cmのカップ`,5:`シフォン型 ${f(a,1)}cm`}[s]+(n!==1?` ${f(n,1)}個`:'');
+  return{s,a,b:c,h,n,S:S*n,V:S*n*h,nm}}
+function draw(A,B){const w=p=>p.a,H=p=>p.s==='3'?p.b:p.a,k=Math.min(140/Math.max(w(A),w(B)),120/Math.max(H(A),H(B))),M=Math.max(H(A),H(B))*k;
+  const one=(p,cx,c)=>{const y=M/2+6,r=p.a*k/2;return(p.s==='2'||p.s==='3'?`<rect x="${cx-r}" y="${y-H(p)*k/2}" width="${2*r}" height="${H(p)*k}" rx="4" fill="${c}" stroke="#b45309" stroke-width="2"/>`:`<circle cx="${cx}" cy="${y}" r="${r}" fill="${c}" stroke="#b45309" stroke-width="2"/>`+(p.s==='5'?`<circle cx="${cx}" cy="${y}" r="${p.b*k/2}" fill="#fff" stroke="#b45309" stroke-width="2"/>`:''))+(p.n!==1?`<text x="${cx}" y="${y+5}" text-anchor="middle" font-size="14" font-weight="800" fill="#7c2d12">×${f(p.n,1)}</text>`:'')+`<text x="${cx}" y="${M+26}" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">${p===A?'レシピの型':'使う型'}</text>`};
+  return`<svg viewBox="0 0 320 ${M+32}" role="img" aria-label="上から見た2つの型の大きさ">${one(A,80,'#fef3c7')}${one(B,240,'#fcd34d')}</svg>`}
+// ---- 材料の行 ----
+const NUM='(\\d+(?:\\.\\d+)?と\\d+\\/\\d+|\\d+\\/\\d+|\\d+(?:\\.\\d+)?)';
+const nrm=s=>String(s).replace(/(\d)\s*(?=[½¼¾⅓⅔])/g,'$1と').replace(/[½¼¾⅓⅔]/g,c=>({'½':'1/2','¼':'1/4','¾':'3/4','⅓':'1/3','⅔':'2/3'}[c])).normalize('NFKC').replace(/[⁄]/g,'/').replace(/(\d),(\d{3})/g,'$1$2').replace(/(\d)[ ]+(\d\/\d)/g,'$1と$2');
+const val=t=>{const m=t.match(/^(?:(\d+(?:\.\d+)?)と)?(\d+)\/(\d+)$/);return m?(+(m[1]||0))+(+m[3]?m[2]/m[3]:0):parseFloat(t)};
+const fr=x=>{const q=Math.round(x*4),w=q>>2,r=['','1/4','1/2','3/4'][q%4];return w&&r?w+'と'+r:w?''+w:r||'ほんの少し'};
+function line(raw,k){
+  const s=nrm(raw).trim();if(!s)return null;let m;const cut=i=>(/[^\s・●○◎■□★☆*]/.test(s.slice(0,i))?s.slice(0,i):s.slice(i+m[0].length)).replace(/[\s:…・.]+$/,'').replace(/^[\s・●○◎■□★☆*]+/,'')||'（材料）';
+  m=new RegExp('(大さじ|小さじ|大匙|小匙)\\s*'+NUM).exec(s);
+  if(m){const v=val(m[2])*k*(/大/.test(m[1])?3:1),q=Math.round(v*4)/4,b=Math.floor(q/3+1e-9),r=q-b*3;return{n:cut(m.index),o:m[0],w:q<.25?'ほんの少し':b?`大さじ${b}`+(r?`＋小さじ${fr(r)}`:''):`小さじ${fr(r)}`}}
+  m=new RegExp(NUM+'\\s*(kg|g|グラム|ml|cc|l|リットル|個分|個|こ|カップ|枚|本|袋|滴|片|粒|丁|パック|cm)','i').exec(s)||new RegExp('(カップ|)\\s+'+NUM+'\\s*$').exec(s)||new RegExp('(カップ)\\s*'+NUM).exec(s);
+  if(m){let q,u;if(m[1]===''||m[1]==='カップ'){q=val(m[2]);u=m[1]}else{q=val(m[1]);u=m[2]}
+    const v=q*k,n=cut(m.index),egg=/卵|たまご|玉子|タマゴ|エッグ/.test(n)&&/個|こ/.test(u),l=u.toLowerCase();let w,e=null;
+    if(egg){const p=/黄/.test(n)?18:/白/.test(n)?32:50;w=`${f(v,1)}個`;e={q,v,g:v*p,p}}
+    else if(/^(g|グラム|ml|cc)$/.test(l))w=g(v)+u;else if(/^(kg|l|リットル)$/.test(l))w=v<1?f(v*1000)+(l==='kg'?'g':'mL'):f(v,2)+u;
+    else if(u==='カップ'||l==='カップ')w=`${f(v*200)}mL（カップ${fr(v)}）`;else w=f(v,1)+u;
+    const p=/^[^\d]*(\d+(?:\.\d+)?)\s*(g|グラム|ml)/i.exec(s.slice(m.index+m[0].length)),two=p&&!/^(g|グラム|ml|cc)$/.test(l);if(two)w+=`（${g(p[1]*k)}${p[2]}）`;
+    return{n,o:m[0].trim()+(two?`（${p[1]}${p[2]}）`:''),w,e:two?null:e}}
+  return{n:s,o:'',w:'そのまま'}}
+function cake(put,ask){
+  ui('p');ui('q');const A=pan('p'),B=pan('q');
+  if(A&&A.e||B&&B.e)return put(`<p class="warn" style="margin:0">${(A&&A.e)||B.e}</p>`);
+  if(!A||!B)return ask('レシピの型と、使う型の大きさを入れると、材料を何倍にするかが出ます。');
+  const vol=A.h&&B.h,k=vol?B.V/A.V:B.S/A.S,th=vol?B.h/A.h:1;
+  let o=`<div class="lb">${tip('材料は','使う型の広さ（深さを両方入れたときは容積）を、レシピの型でわった数です。')}</div><div class="big">${f(k,2)}倍</div><div class="sub">${A.nm} → ${B.nm}</div>${draw(A,B)}<div class="note">${vol?`深さも入れて、容積でくらべています（${f(A.V)}mL → ${f(B.V)}mL）。`:`同じ厚みに焼くものとして、底の広さでくらべています（${f(A.S)}cm² → ${f(B.S)}cm²）。`}</div>`;
+  if(A.s==='4'!==(B.s==='4')&&!vol||(A.s==='3')!==(B.s==='3')&&!vol)o+='<p class="warn">深さのちがう型どうしです。両方の「深さ」も入れると、より正確になります。</p>';
+  if((A.s==='5'&&!num('pb'))||(B.s==='5'&&!num('qb')))o+='<div class="note">シフォン型の筒の太さは、直径の35%として計算しています。はかれたら入れてください。</div>';
+  const sz=(B.S/B.n)/(A.S/A.n);o+=`<div class="sub">⏱ ${th>1.15?'生地が厚くなるので、焼く時間は長めにかかります。温度はレシピのまま、まん中に竹串をさして確かめながらのばします。':th<.87||sz<.8?'小さい（うすい）ので早く焼けます。レシピの時間より早めに、竹串で確かめはじめてください。':sz>1.15?'温度はレシピのまま。レシピの時間から2分ずつのばし、竹串に生地がつかなくなれば焼き上がりです。':'焼く時間は、ほぼレシピのままで大丈夫です。'}</div>`;
+  if(k<.3||k>4)o+='<p class="warn">倍率がかなり大きく変わります。混ぜ方や焼き方も変わるので、近い大きさのレシピをさがすほうが安心です。</p>';
+  put(o);share=`🎂 ${A.nm} → ${B.nm}: 材料は${f(k,2)}倍`;
+  const L=$('rec').value.split(/\r?\n/).map(x=>line(x,k)).filter(Boolean);let t='';
+  if(L.length){t=`<h2>作る量</h2><div class="tw"><table class="ing"><tr><th>材料</th><th>レシピ</th><th>${f(k,2)}倍</th></tr>${L.map(x=>`<tr><td>${esc(x.n)}</td><td>${esc(x.o)}</td><td><b>${esc(x.w)}</b>${x.e?`<br><small>といて約${f(x.e.g)}g</small>`:''}</td></tr>`).join('')}</table></div>`;
+    share+='\n'+L.map(x=>`${x.n}${x.o?' '+x.w+(x.e?`（約${f(x.e.g)}g）`:''):''}`).join('\n');
+    const e=L.find(x=>x.e);if(e&&e.e.q>0){const E=e.e,c=Math.max(1,Math.round(E.v)),kk=c/E.q;if(Math.abs(c-E.v)>.05)t+=`<div class="opts"><div class="sub" style="margin:0;line-height:1.8">🥚 <b>${esc(e.n)}を${c}個ちょうどにするなら、</b>ほかの材料も <b>${f(kk,2)}倍</b>に。焼き上がりの厚みは、ねらいの約${f(kk/k*100)}%です。</div></div>`}}
+  if((A.s==='1')&&!vol)t+=`<details class="dt"><summary>${f(A.a,1)}cmの丸型から、ほかの丸型への倍率</summary><div class="tw"><table><tr><th>型</th><th>倍率</th></tr>${[12,15,18,21,24].map(d=>`<tr${B.s==='1'&&B.a===d?' class="on"':''}><td>${d/3}号（${d}cm）</td><td>${f(d*d/A.a/A.a/A.n,2)}倍</td></tr>`).join('')}</table></div></details>`;
+  $('out').innerHTML=t}
+function bread(put,ask){
+  const v2=rv('vs')==='2';$('vd').hidden=v2;$('vm').hidden=!v2;$('d-rr').hidden=rv('br')!=='0';
+  let V;if(v2){V=num('ml');if(!V)return ask('型の容積を入れると、生地と粉の量が出ます。1斤の型は1,700mLくらいのものが多いです。')}
+  else{const a=num('l1'),b=num('w1'),h=num('hh'),c=num('l2')||a,d=num('w2')||b;if(!a||!b||!h)return ask('型の内がわの長さ・はば・深さを入れると、生地と粉の量が出ます。');V=h/6*(a*b+c*d+(a+c)*(b+d))}
+  const r=+rv('br')||num('rr');if(!r)return ask('型生地比容積を入れてください。まよったら 3.8 くらいから始めます。');
+  const n=num('bn')||1,W=V/r*n,I=[['水・牛乳','i1'],['砂糖','i2'],['塩','i3'],['バター・油','i4'],['イースト','i5'],['そのほか','i6']].map(x=>[x[0],num(x[1])]),T=100+I.reduce((s,x)=>s+x[1],0),F=W/T*100;
+  let o=`<div class="lb">${tip('入れる生地の重さ','型の容積 ÷ 型生地比容積 で出しています。')}</div><div class="big">約${f(W)}g${n!==1?` <small>（1本 ${f(V/r)}g）</small>`:''}</div><div class="sub">型の容積 ${f(V)}mL ÷ ${f(r,2)}${n!==1?` × ${f(n,1)}本`:''}</div>`;
+  if(r<3||r>5)o+=`<p class="warn">${r<3?'生地がかなり多めです。型からあふれるかもしれません。':'生地がかなり少なめです。型の上までふくらまないかもしれません。'}よく使われるのは3.3〜4.2くらいです。</p>`;
+  if(T===100)o+='<div class="sub">③に配合を入れると、粉や水が何gかも出ます。「例の配合を入れる」でもためせます。</div>';
+  put(o);share=`🍞 型 ${f(V)}mL${n!==1?`×${f(n,1)}本`:''} → 生地 約${f(W)}g`;
+  if(T>100){const R=[['強力粉',100],...I.filter(x=>x[1])];$('out').innerHTML=`<h2>材料の量</h2><div class="tw"><table class="ing"><tr><th>材料</th><th>割合</th><th>重さ</th></tr>${R.map(x=>`<tr><td>${x[0]}</td><td>${f(x[1],1)}%</td><td><b>${g(F*x[1]/100)}g</b></td></tr>`).join('')}<tr class="on"><td>合計</td><td>${f(T,1)}%</td><td>${f(W)}g</td></tr></table></div><div class="note">こねるときに手や台に少し残るので、気になるなら1〜2%多めに作ってください。</div>`;share+='\n'+R.map(x=>`${x[0]} ${g(F*x[1]/100)}g`).join('\n')}}
+function calc(){const m=rv('mode');$('b1').hidden=m!=='1';$('b2').hidden=m!=='2';share='';$('out').innerHTML='';
+  const put=t=>$('res').innerHTML=t,ask=t=>put(`<div class="sub" style="margin:0">${t}</div>`);(m==='1'?cake:bread)(put,ask)}
+const fire=el=>el.dispatchEvent(new Event('input',{bubbles:true}));
+['p','q'].forEach(p=>$(p+'q').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$(p+'a').value=b.dataset.v;fire($(p+'a'))}));
+$('exq').onclick=e=>{if(!e.target.closest('button'))return;$('rec').value='卵 2個\n砂糖 60g\n薄力粉 60g\n無塩バター 20g\n牛乳 大さじ1\nバニラオイル 少々';fire($('rec'))};
+$('bq').onclick=e=>{const b=e.target.closest('button');if(!b)return;b.dataset.v.split(',').forEach((v,i)=>$('i'+(i+1)).value=v);fire($('i1'))};
+const mainEl=document.querySelector('main');['input','change'].forEach(t=>mainEl.addEventListener(t,e=>{if(!e.target.closest('.memo'))calc()}));
+window.btShare=()=>share;
+calc();window.addEventListener('load',calc);
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
