@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>文章の差分チェック｜2つの文章をくらべて違いを色分け（レポート・ESの比較に） | べんりツール箱</title>
+<meta name="description" content="2つの文章を貼りつけるだけで、増えた所・消えた所を色分けして表示する無料の文章比較ツール。レポートやES（エントリーシート）の直す前と後、AIや先生に直してもらった文章のちがいがひと目でわかります。変わった所の一覧、文字数の増減も。入力はブラウザ内だけで処理し、送信しません。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 3px}
+.opts>div{min-width:0}
+.tm{display:flex;align-items:center;gap:5px}
+.opts .tm input[type=number]{width:100%;min-width:0}
+.tm span{white-space:nowrap;font-size:.9rem}
+.tm select{width:auto}
+.quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.quick button{padding:5px 10px;font-size:.82rem;background:#fff;color:#6d28d9;border:1px solid #ddd6fe;border-radius:999px;font-weight:700}
+.hint{font-size:.8rem;color:var(--sub);margin:3px 0 0;line-height:1.5}
+.res{background:var(--card);border:2px solid #ddd6fe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.85rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.75rem;font-weight:800;color:#6d28d9;line-height:1.35}
+.res .big small{font-size:.9rem;font-weight:600;color:var(--sub)}
+.res .sub{margin:6px 0 0;font-size:.92rem;line-height:1.7}
+.stats{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+.stat .n{font-size:1.15rem}
+#msg{font-weight:700;line-height:1.6;margin:4px 0 10px;color:#b45309}
+#msg:empty{display:none}
+h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5em}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.tw table{width:100%;border-collapse:collapse;font-size:.86rem}
+.tw th,.tw td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:right;white-space:nowrap}
+.tw th{background:#f8fafc;color:var(--sub);font-weight:700;font-size:.76rem;white-space:normal}
+.tw th:first-child,.tw td:first-child{text-align:left}
+.tw tr:last-child td{border-bottom:0}
+.tw tr.click{cursor:pointer}
+.tw tr.me td{background:#f5f3ff;font-weight:700}
+.tips2{margin:10px 0 0;padding-left:1.2em;font-size:.9rem;line-height:1.7}
+.tips2:empty{display:none}
+textarea{min-height:140px}
+.seg2{display:flex;gap:6px;margin:14px 0 10px}
+.seg2 label{flex:1;position:relative;text-align:center;border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 4px;font-size:.88rem;font-weight:700;color:var(--sub);cursor:pointer}
+.seg2 input{position:absolute;left:0;opacity:0;width:1px;height:1px}
+.seg2 label:has(input:checked){background:var(--accent);border-color:var(--accent);color:#fff}
+.seg2 label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.btns{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 12px}
+.btns button.ghost{padding:7px 12px;font-size:.86rem}
+.chk{display:flex;align-items:center;gap:8px;font-size:.92rem}
+.opts .chk label{flex-wrap:nowrap}
+.out{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;line-height:2;font-size:1rem;white-space:pre-wrap;overflow-wrap:anywhere;min-height:3em}
+.out+.lbl{margin-top:12px}
+ins,del{border-radius:3px;padding:1px 1px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+ins{background:#bbf7d0;color:#14532d;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+del{background:#fecaca;color:#7f1d1d;text-decoration:line-through}
+.leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.85rem;margin:0 0 8px}
+.chg{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.chg li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:.92rem;line-height:1.8;overflow-wrap:anywhere;white-space:pre-wrap;cursor:pointer}
+.chg small{display:inline-block;color:var(--sub);font-weight:700;margin-right:8px}
+.chg .cx{color:var(--sub)}
+.flash{outline:3px solid #f59e0b;outline-offset:2px}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>文章の差分チェック</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">直す前と直した後の文章を貼ると、増えた所・消えた所に色をつけます。レポートやESの見直しに。文章はこの端末の中だけでくらべ、送信されません。</p>
+
+<p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」文字の文章として計算します。</p>
+<div class="lbl"><label for="a">直す前の文章</label> <button type="button" class="i" data-tip="もとの文章を貼りつけます。先生やAIに見せる前の文章、1つ前の下書きなどです。" aria-label="説明">i</button></div>
+<textarea id="a" placeholder="もとの文章を貼りつけ"></textarea>
+<div class="btns"><button type="button" class="ghost" id="swp">⇅ 前と後を入れかえる</button><button type="button" class="ghost" id="ex">例を入れる</button></div>
+<div class="lbl"><label for="b">直した後の文章</label> <button type="button" class="i" data-tip="直したあとの文章を貼りつけます。前の文章とくらべて、足した所と消した所に色がつきます。" aria-label="説明">i</button></div>
+<textarea id="b" placeholder="直した文章を貼りつけ"></textarea>
+<div class="opts" style="margin-top:12px">
+  <div><div class="lbl"><label for="unit">くらべる細かさ</label> <button type="button" class="i" data-tip="「単語ごと」は言葉のまとまりで色がつくので読みやすいです。「1文字ごと」は、1文字だけの打ちまちがいも細かく見つけられます。「文ごと」は、書きかえた文をまるごと見せます。" aria-label="説明">i</button></div><select id="unit"><option value="w" selected>単語ごと（おすすめ）</option><option value="c">1文字ごと</option><option value="s">文ごと</option></select></div>
+  <div class="chk"><label><input type="checkbox" id="ig-s"> 空白と改行のちがいは無視</label> <button type="button" class="i" data-tip="チェックすると、スペースや改行だけのちがいには色をつけません。PDFやメールから貼ったときに便利です。" aria-label="説明">i</button></div>
+  <div class="chk"><label><input type="checkbox" id="ig-w"> 全角と半角、大文字と小文字は同じと見る</label> <button type="button" class="i" data-tip="チェックすると、「ＡＢＣ」と「abc」、「１」と「1」のようなちがいには色をつけません。" aria-label="説明">i</button></div>
+</div>
+<div class="res"><div class="lb">くらべた結果 <button type="button" class="i" data-tip="続けて変わっている所を1か所と数えます。" aria-label="説明">i</button></div><div class="big" id="r">—</div><div class="sub" id="rs">2つの文章を貼ると、ここに結果が出ます。</div></div>
+<div class="stats">
+  <div class="stat"><div class="n" id="s-a">—</div><div class="l">前の文字数 <button type="button" class="i" data-tip="直す前の文章の文字数です。空白と改行は数えません。" aria-label="説明">i</button></div></div>
+  <div class="stat"><div class="n" id="s-b">—</div><div class="l">後の文字数 <button type="button" class="i" data-tip="直した後の文章の文字数と、前とくらべて何文字ふえたか・へったかです。空白と改行は数えません。" aria-label="説明">i</button></div></div>
+  <div class="stat"><div class="n" id="s-i">—</div><div class="l">足した文字 <button type="button" class="i" data-tip="新しく足した文字の数です（緑の所）。空白と改行は数えません。" aria-label="説明">i</button></div></div>
+  <div class="stat"><div class="n" id="s-d">—</div><div class="l">消した文字 <button type="button" class="i" data-tip="なくなった文字の数です（赤の所）。空白と改行は数えません。" aria-label="説明">i</button></div></div>
+</div>
+<div id="view" hidden>
+<div class="seg2" role="radiogroup" aria-label="見せ方"><label><input type="radio" name="vw" value="1" checked>1つにまとめて</label><label><input type="radio" name="vw" value="2">前と後を別々に</label></div>
+<div class="leg"><span><ins>緑の下線</ins>＝足した所</span><span><del>赤の取り消し線</del>＝消した所</span></div>
+<div id="v1"><div class="out" id="o1"></div></div>
+<div id="v2" hidden><div class="lbl">直す前 <button type="button" class="i" data-tip="消した所に赤い色がついています。" aria-label="説明">i</button></div><div class="out" id="oa"></div><div class="lbl">直した後 <button type="button" class="i" data-tip="足した所に緑の色がついています。" aria-label="説明">i</button></div><div class="out" id="ob"></div></div>
+<h2 class="sub">変わった所の一覧 <button type="button" class="i" data-tip="変わった所を、上から順に前後の言葉つきで並べています。押すと、上の文章のその場所へ動きます。" aria-label="説明">i</button></h2>
+<ol class="chg" id="chg"></ol>
+<div class="btns"><button type="button" class="ghost" id="more" hidden>残りも見る</button><button type="button" class="ghost" id="cpb">記号つきの文章をコピー</button><button type="button" class="i" data-tip="足した所を【＋…】、消した所を【−…】で囲んだ文章をコピーします。色がつけられないメールやメモに貼るときに使います。" aria-label="説明">i</button><span id="cpm" style="font-size:.85rem;color:#047857" aria-live="polite"></span></div>
+</div>
+
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>使い方</h2>
+<p>このツールは、2つの文章をくらべて<mark class="t">差分</mark>（ちがう所）に色をつけます。直す前と直した後の文章を貼るだけで、<b>緑の下線</b>が足した所、<b>赤の取り消し線</b>が消した所になります。レポートの下書きを直したとき、ES（エントリーシート）を先輩やキャリアセンターに見てもらったとき、「どこが変わったのか」を目で探さなくてすみます。</p>
+<p>AIに文章を直してもらったときの確認にも向いています。AIは、たのんでいない所まで言いかえたり、数字や名前を変えてしまったりすることがあります。<mark class="k">そのまま出す前に、変わった所を1つずつ見て、自分の言いたいことが変わっていないかをたしかめてください</mark>。「変わった所の一覧」を押すと、その場所へ動くので、上から順に見ていけます。</p>
+<p><mark class="t">くらべる細かさ</mark>は、ふだんは<b>単語ごと</b>が見やすいです。「てにをは」や1文字だけの打ちまちがいを探すときは<b>1文字ごと</b>、大きく書きかえた文章では<b>文ごと</b>が向いています。PDFからコピーした文章は改行の位置がずれやすいので、「空白と改行のちがいは無視」にチェックすると、本当に変わった所だけが残ります。</p>
+<p>文字数の増減も出るので、「400字以内」のような字数にも気をつけながら直せます（空白と改行は数えません）。くわしい字数や原稿用紙の枚数は「文字数カウント」を使ってください。入れた文章はこの端末の中だけでくらべ、<b>どこにも送りません</b>。共用のパソコンでは、使い終わったら「入力を消す」を押しておくと安心です。文の順番を入れかえた場合は、動かした所が「消した所」と「足した所」の2つに分かれて出ます。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>上に直す前、下に直した後の文章を貼ります。</li><li>足した所は緑、消した所は赤になります。</li><li>「変わった所の一覧」を押すと、その場所へ動きます。</li></ol>
+  <div class="tips">💡 色が細かく分かれて読みにくいときは、くらべる細かさを「文ごと」にしてみてください。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const cnt=s=>[...s.replace(/\s/g,'')].length;
+const sents=t=>t.match(/[^。！？!?\n]*[。！？!?]+[」』）)]*|[^。！？!?\n]*\n|[^。！？!?\n]+/g)||[];
+const seg=typeof Intl!=='undefined'&&Intl.Segmenter?new Intl.Segmenter('ja',{granularity:'word'}):null;
+const words=t=>seg?[...seg.segment(t)].map(x=>x.segment):t.match(/[a-zA-Z0-9０-９ａ-ｚＡ-Ｚ]+|[ァ-ヶー]+|\s|[\s\S]/gu)||[];
+let opt={};
+const key=s=>{if(opt.w)s=s.normalize('NFKC').toLowerCase();return opt.s?s.replace(/\s+/g,''):s};
+// 並び A・B の共通部分を探す（LCS）。[種類, 前の文字, 後の文字] の列を返す（=同じ, -消した, +足した）
+function lcs(A,B){const ka=A.map(key),kb=B.map(key),out=[];let s=0,ea=A.length,eb=B.length;const tail=[];
+  while(s<ea&&s<eb&&ka[s]===kb[s]){out.push(['=',A[s],B[s]]);s++}
+  while(ea>s&&eb>s&&ka[ea-1]===kb[eb-1]){ea--;eb--;tail.push(['=',A[ea],B[eb]])}
+  const n=ea-s,m=eb-s;
+  if(n&&m&&n*m<=9e6){const W=m+1,T=new Uint16Array((n+1)*W);
+    for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)T[i*W+j]=ka[s+i]===kb[s+j]?T[(i+1)*W+j+1]+1:Math.max(T[(i+1)*W+j],T[i*W+j+1]);
+    let i=0,j=0;while(i<n&&j<m){if(ka[s+i]===kb[s+j]){out.push(['=',A[s+i],B[s+j]]);i++;j++}else if(T[(i+1)*W+j]>=T[i*W+j+1])out.push(['-',A[s+i++],'']);else out.push(['+','',B[s+j++]])}
+    while(i<n)out.push(['-',A[s+i++],'']);while(j<m)out.push(['+','',B[s+j++]])}
+  else{for(let i=s;i<ea;i++)out.push(['-',A[i],'']);for(let j=s;j<eb;j++)out.push(['+','',B[j]])}
+  return out.concat(tail.reverse())}
+// 無視するとき、空白だけの部品は「同じ」にまとめる
+function pre(L){if(!opt.s)return L;const r=[];L.forEach(x=>{if(r.length&&!x.replace(/\s/g,''))r[r.length-1]+=x;else r.push(x)});return r}
+// 変わった所をまとめる: [{t:'=',a,b} | {t:'~',a,b}]
+function group(D){const G=[];D.forEach(([t,a,b])=>{const k=t==='='?'=':'~',l=G[G.length-1];if(l&&l.t===k){l.a+=a;l.b+=b}else G.push({t:k,a,b})});return G}
+function diff(a,b,u){const S=group(lcs(pre(sents(a)),pre(sents(b))));if(u==='s'){const o=[];S.forEach(g=>{if(g.t==='='||!g.a||!g.b){o.push(g);return}
+    // 文ごとのとき、続けて書きかえた文は1文ずつ組にする（いちばん似ている文どうし）
+    const y=sents(g.b).map(x=>({t:'~',a:'',b:x})),sim=(p,q)=>{const P=new Set(words(p)),Q=new Set(words(q));let c=0;P.forEach(w=>Q.has(w)&&c++);return c/Math.max(1,Math.min(P.size,Q.size))};let j=0;const r=[];
+    sents(g.a).forEach(x=>{let k=-1,m=.34;for(let i=j;i<y.length&&i<j+30;i++){const v=sim(x,y[i].b);if(v>m){m=v;k=i}}if(k<0)r.push({t:'~',a:x,b:''});else{r.push(...y.slice(j,k),{t:'~',a:x,b:y[k].b});j=k+1}});
+    o.push(...r,...y.slice(j))});return o}
+  const cut=u==='c'?t=>[...t]:words,out=[];
+  S.forEach(g=>{if(g.t==='='||!g.a||!g.b){out.push(g);return}let I=group(lcs(pre(cut(g.a)),pre(cut(g.b))));
+    // 単語ごとのとき、変わった所にはさまれた1文字だけの「同じ」は変わった所にまとめる（こま切れを防ぐ）
+    if(u==='w')I=I.map((x,i)=>x.t==='='&&i&&i<I.length-1&&[...x.a.trim()].length<=1&&!/[\n。、]/.test(x.a)?{t:'~',a:x.a,b:x.b}:x);
+    out.push(...I)});
+  const r=[];out.forEach(g=>{const l=r[r.length-1];if(l&&l.t===g.t){l.a+=g.a;l.b+=g.b}else r.push({...g})});
+  // 「。足した文」＋「。」を「。」＋「足した文。」にずらす（文の切れ目に合わせる）
+  r.forEach((g,i)=>{const p=r[i-1],q=r[i+1],s=g.a||g.b,c=s[0];if(g.t==='~'&&!(g.a&&g.b)&&p&&q&&p.t==='='&&q.t==='='&&/[。、\n]/.test(c)&&q.a[0]===c&&q.b[0]===c){p.a+=c;p.b+=c;q.a=q.a.slice(1);q.b=q.b.slice(1);if(g.a)g.a=s.slice(1)+c;else g.b=s.slice(1)+c}});
+  return r.filter(g=>g.a||g.b).map(g=>g.t==='~'&&key(g.a)===key(g.b)?{t:'=',a:g.a,b:g.b}:g)}
+const nl=s=>esc(s).replace(/\n/g,'↵\n');
+let G=[],full=false,sum='';
+function calc(){const a=$('a').value.replace(/\r/g,''),b=$('b').value.replace(/\r/g,'');opt={s:$('ig-s').checked,w:$('ig-w').checked};sum='';
+  if(!a&&!b){G=[];$('r').textContent='—';$('rs').textContent='2つの文章を貼ると、ここに結果が出ます。';['a','b','i','d'].forEach(k=>$('s-'+k).textContent='—');$('view').hidden=true;return}
+  G=diff(a,b,$('unit').value);const C=G.filter(g=>g.t==='~'),na=cnt(a),nb=cnt(b);let i=0,d=0;C.forEach(g=>{i+=cnt(g.b);d+=cnt(g.a)});
+  const df=nb-na;$('s-a').textContent=na.toLocaleString()+'字';$('s-b').innerHTML=nb.toLocaleString()+`字<small style="font-size:.8rem;color:var(--sub)">（${df>0?'＋':df<0?'−':'±'}${Math.abs(df).toLocaleString()}）</small>`;$('s-i').textContent=i.toLocaleString()+'字';$('s-d').textContent=d.toLocaleString()+'字';
+  const one=!a||!b;$('r').textContent=C.length?(one?'片方だけ入っています':`${C.length}か所ちがいます`):'同じ文章です';
+  $('rs').textContent=one?(a?'「直した後の文章」も貼ってください。':'「直す前の文章」も貼ってください。'):C.length?`前の文章の${na?Math.floor((1-d/na)*100):0}%がそのまま残っています。`:(a===b?'1文字もちがいません。':'無視するように選んだちがい（空白・全角半角など）だけがあります。');
+  $('view').hidden=one;if(one)return;
+  let n=0;const h=(f)=>{n=0;return G.map(g=>g.t==='='?esc(f==='a'?g.a:g.b):f==='1'?`<span data-n="${n++}">${g.a?`<del>${nl(g.a)}</del>`:''}${g.b?`<ins>${nl(g.b)}</ins>`:''}</span>`:f==='a'?`<span data-n="${n++}">${g.a?`<del>${nl(g.a)}</del>`:''}</span>`:`<span data-n="${n++}">${g.b?`<ins>${nl(g.b)}</ins>`:''}</span>`).join('')};
+  $('o1').innerHTML=h('1');$('oa').innerHTML=h('a');$('ob').innerHTML=h('b');list();
+  sum=C.length?`${C.length}か所ちがいます\n文字数：${na}字 → ${nb}字\n`+C.slice(0,15).map((g,k)=>`${k+1}. ${lab(g)}：${g.a?'「'+short(g.a)+'」':''}${g.a&&g.b?'→':''}${g.b?'「'+short(g.b)+'」':''}`).join('\n')+(C.length>15?`\nほか${C.length-15}か所`:''):'2つの文章は同じです'}
+const lab=g=>g.a&&g.b?'書きかえ':g.b?'追加':'削除',short=s=>{s=s.replace(/\n/g,'↵');const c=[...s];return c.length>60?c.slice(0,60).join('')+'…':s};
+function list(){const L=[];let n=0;G.forEach((g,i)=>{if(g.t!=='~')return;const p=G[i-1]?[...G[i-1].b.replace(/\n/g,' ')].slice(-8).join(''):'',q=G[i+1]?[...G[i+1].b.replace(/\n/g,' ')].slice(0,8).join(''):'';
+    L.push(`<li data-n="${n++}"><small>${n}. ${lab(g)}</small><span class="cx">${esc(p)}</span>${g.a?`<del>${esc(short(g.a))}</del>`:''}${g.b?`<ins>${esc(short(g.b))}</ins>`:''}<span class="cx">${esc(q)}</span></li>`)});
+  $('chg').innerHTML=L.length?(full?L:L.slice(0,20)).join(''):'<li style="cursor:default">変わった所はありません。</li>';$('more').hidden=full||L.length<=20;$('more').textContent=`残りの${L.length-20}か所も見る`}
+let tm=0;const later=()=>{full=false;clearTimeout(tm);tm=setTimeout(calc,$('a').value.length+$('b').value.length>4000?300:60)};
+['a','b'].forEach(k=>$(k).addEventListener('input',later));['unit','ig-s','ig-w'].forEach(k=>['input','change'].forEach(t=>$(k).addEventListener(t,later)));
+const vw=()=>{const s=document.querySelector('input[name=vw]:checked').value;$('v1').hidden=s!=='1';$('v2').hidden=s!=='2'};
+document.querySelectorAll('input[name=vw]').forEach(r=>['input','change'].forEach(t=>r.addEventListener(t,vw)));
+$('more').addEventListener('click',()=>{full=true;list()});
+$('chg').addEventListener('click',e=>{const l=e.target.closest('li[data-n]');if(!l)return;const box=$('v2').hidden?$('o1'):(G.filter(g=>g.t==='~')[l.dataset.n].b?$('ob'):$('oa')),t=box.querySelector(`span[data-n="${l.dataset.n}"]`);if(!t)return;t.scrollIntoView({behavior:'smooth',block:'center'});t.classList.add('flash');setTimeout(()=>t.classList.remove('flash'),1800)});
+const put=(k,v)=>{$(k).value=v;$(k).dispatchEvent(new Event('input',{bubbles:true}))};
+$('swp').addEventListener('click',()=>{const x=$('a').value;put('a',$('b').value);put('b',x)});
+$('ex').addEventListener('click',()=>{const B=$('ex');if(($('a').value||$('b').value)&&!B.dataset.ok){B.dataset.ok=1;B.textContent='今の文章が消えます。もう一度押すと入れます';setTimeout(()=>{delete B.dataset.ok;B.textContent='例を入れる'},3000);return}delete B.dataset.ok;B.textContent='例を入れる';
+  put('a','私はカフェのアルバイトで、新人の教育を担当しました。最初はうまく教えられず、ミスが多かったです。そこでメモを作りました。その結果、ミスがへりました。');put('b','私はカフェのアルバイトで、新人3人の教育を担当しました。最初はうまく教えられず、注文のミスが多く出ていました。そこで、写真つきの手順メモを作りました。その結果、ミスが半分にへりました。この経験を仕事でも生かしたいです。')});
+$('cpb').addEventListener('click',async()=>{const t=G.map(g=>g.t==='='?g.b:(g.a?`【−${g.a}】`:'')+(g.b?`【＋${g.b}】`:'')).join('');try{await navigator.clipboard.writeText(t);$('cpm').textContent='コピーしました'}catch(e){$('cpm').textContent='コピーできませんでした'}setTimeout(()=>$('cpm').textContent='',2500)});
+window.btShare=()=>sum;
+calc();window.addEventListener('load',()=>{vw();calc()});
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
