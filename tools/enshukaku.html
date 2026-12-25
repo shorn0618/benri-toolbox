@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>円周角の計算｜円の角度・内接四角形・接弦定理・方べきの定理を図と途中の式つきで（中3・数A） | べんりツール箱</title>
+<meta name="description" content="わかっている角度を入れるだけで、円周角と中心角、直径と90度、円に内接する四角形、接線と弦のつくる角を、図と理由つきで求める無料ツール。弧の長さの比、円周を等分した点の角、方べきの定理の長さの計算もできます。中学3年・高校数学Aの宿題や、高校入試の答え合わせに。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lv{display:block;font-size:.82rem;margin:0 0 4px;padding-top:6px}
+.lv b{display:inline-block;background:#dbeafe;color:#1d4ed8;border-radius:6px;padding:1px 8px;margin-right:4px;font-size:.78rem}
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.opts>div{min-width:0}
+.seg2{display:flex;gap:6px;margin:0 0 12px}
+.seg2 label{flex:1;position:relative;display:flex;flex-direction:column;justify-content:center;text-align:center;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 3px;font-size:.88rem;font-weight:700;color:var(--sub);cursor:pointer;line-height:1.4}
+.seg2 small{font-weight:400;font-size:.68rem}
+.seg2 input{position:absolute;left:0;opacity:0;width:1px;height:1px}
+.seg2 label:has(input:checked){background:var(--accent);border-color:var(--accent);color:#fff}
+.seg2 label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts input[type=text]{width:100%;font-size:1.15rem;letter-spacing:.03em}
+.opts select{width:100%}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.85rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.75rem;font-weight:800;color:#1d4ed8;line-height:1.5;overflow-x:auto}
+.res .sub{margin:4px 0 0;font-size:.92rem;line-height:1.7}
+.stats{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+.stat .n{font-size:1.15rem;overflow-wrap:anywhere}
+.stat .n small{display:block;font-size:.8rem;font-weight:600;color:var(--sub)}
+#msg{font-weight:700;line-height:1.6;margin:4px 0 10px;color:#b45309}
+#msg:empty{display:none}
+.f{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.25;margin:0 2px;text-align:center}
+.f>i{align-self:stretch;font-style:normal;padding:0 4px}.f>i:first-child{border-bottom:1.8px solid currentColor}.f>i:last-child:has(.rt){padding-top:3px}
+.res .big .f{font-size:1.4rem}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;gap:8px}
+.steps li{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;counter-increment:s}
+.steps p{margin:0 0 4px;font-size:.88rem;color:var(--sub);line-height:1.6}
+.steps p::before{content:counter(s);display:inline-block;width:1.6em;height:1.6em;line-height:1.6em;border-radius:50%;background:#dbeafe;color:#1d4ed8;font-weight:800;text-align:center;font-size:.78rem;margin-right:7px}
+.ex{font-size:1.08rem;font-weight:600;line-height:2;overflow-x:auto}
+.warn2{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:10px 14px;margin:12px 0;font-size:.9rem;line-height:1.7}
+.ex .f,.read .f{margin:5px 2px}
+.quick button:not(.i){padding:6px 12px;font-size:.85rem;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.opts{gap:12px}
+.v{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:1.06em}
+.res .big{overflow-wrap:anywhere;font-size:1.6rem}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px}
+.box svg{display:block;width:100%;max-width:440px;margin:0 auto}.box text{font-size:10.5px;fill:#64748b}.box text.ax{font:italic 14px Georgia,serif;fill:#1f2328}.box text.p{font-size:12.5px;font-weight:700;fill:#dc2626;paint-order:stroke;stroke:#fff;stroke-width:4px}
+.cap{font-size:.92rem;color:var(--sub);margin:6px 4px 2px;line-height:1.9}
+.gtbl td,.gtbl th{text-align:center!important;padding:8px 6px}.gtbl .f{font-size:.86rem}
+.sepl{border-top:1px dashed var(--line);padding-top:10px}
+.rt{white-space:nowrap}.rt>i{font-style:normal;border-top:1.6px solid currentColor;padding:0 2px 0 1px}
+.rt.tall{display:inline-flex;align-items:stretch;vertical-align:middle}.rt.tall>b{display:flex;align-items:center;font-weight:inherit;transform:scaleY(1.9);margin-right:-1px}.rt.tall>i{padding-top:2px}.rt.tall .f{margin:2px 1px}
+.ex{overflow-wrap:anywhere}.box text.l{font-size:14px;font-weight:700;fill:#1f2328;paint-order:stroke;stroke:#fff;stroke-width:4px}.box text.red{fill:#dc2626}
+.stat .n small{display:block}
+.seg2.w{flex-wrap:wrap}.seg2.w label{flex:1 1 40%}.gtbl-w{overflow-x:auto}.gtbl td{white-space:nowrap}
+.ex,.res .big,.read{white-space:nowrap;overflow-wrap:normal}.res .big.lng{font-size:1.25rem}.res .big.lng .f{font-size:1.1rem}
+.read{font-size:.95rem;color:var(--sub);margin:0;overflow-x:auto;line-height:2.1}.read:empty{display:none}.three{display:grid;gap:12px}
+.box text{font-size:14px;fill:#1f2328}.box text.b{font-size:14px;font-weight:700;fill:#1d4ed8}.box text.n{font-size:14px;font-weight:600;fill:#1f2328}.box text.r{font-size:15px;font-weight:700;fill:#dc2626}.box text.b,.box text.n,.box text.r{paint-order:stroke;stroke:#fff;stroke-width:3.5px}
+.fg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.fg.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.fg .lbl{font-size:.84rem;gap:4px}.grp{border:1px solid var(--line);border-radius:12px;padding:8px 10px 10px}.grp h3{margin:0 0 6px;font-size:.92rem;color:#1d4ed8}.res .big{white-space:normal;overflow-wrap:anywhere;font-size:1.4rem}.res .big .f{font-size:1.15rem}.stat .n .f{font-size:1rem}.opts .opts{padding:0;border:0;margin:0;box-shadow:none}
+.grp+.grp{margin-top:8px}.res .big.many{font-size:1.15rem;line-height:1.75;columns:2;column-gap:14px}
+.res .big small{font-size:.85rem;color:var(--mut,#57606a)}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>円の角度（円周角）の計算</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead"><span class="lv"><b>中3</b>で習います（接線と弦・方べきの定理は<b>高校・数A</b>）</span>わかっている角や長さを入れると、残りが図と理由つきで出ます。</p>
+
+<div class="lbl">すること <button type="button" class="i" data-tip="「円周角と中心角」は、円の中の角度のいちばん基本の問題です。「内接四角形」は、4つの頂点が円の上にある四角形です。「接線の角」は、円にぴったりふれる線がある問題、「方べきの定理」は、角度ではなく長さを求める問題です。" aria-label="説明">i</button></div>
+<div class="seg2 w" role="radiogroup" aria-label="えらぶ"><label><input type="radio" name="mode" id="m1" value="1" checked>円周角と中心角<small>中3の基本</small></label><label><input type="radio" name="mode" id="m2" value="2">内接四角形<small>向かい合う角</small></label><label><input type="radio" name="mode" id="m3" value="3">接線の角<small>接弦定理など</small></label><label><input type="radio" name="mode" id="m4" value="4">方べきの定理<small>長さを求める</small></label></div>
+<p class="note" style="margin:0 0 8px">※わからない所は空欄にします（0とはみなしません）。空欄の所を計算します。</p>
+<div class="opts"><div id="q1"><div id="f-t1"><div class="lbl"><label for="t1">図の形</label> <button type="button" class="i" data-tip="問題の図と同じ形をえらんでください。文字がちがうときは、下の図とくらべて、同じ場所の数を入れます。" aria-label="説明">i</button></div><select id="t1"><option value="a1">円周角と中心角（基本）</option><option value="a2">半径と弦の三角形（OA＝OB）</option><option value="a3">くさび形（中心 O が角の中にある）</option><option value="a4">AB が直径（中心角も）</option><option value="a7">AB が直径で、点が2つ</option><option value="a5">円周を等分した点（時計・正多角形）</option><option value="a6">弧の長さと円周角の比</option></select></div></div>
+<div id="q2" hidden><div id="f-t2"><div class="lbl"><label for="t2">図の形</label> <button type="button" class="i" data-tip="問題の図と同じ形をえらんでください。文字がちがうときは、下の図とくらべて、同じ場所の数を入れます。" aria-label="説明">i</button></div><select id="t2"><option value="b1">四角形と外角</option><option value="b2">対角線を引いた四角形</option><option value="b3">辺をのばして交わる図</option></select></div></div>
+<div id="q3" hidden><div id="f-t3"><div class="lbl"><label for="t3">図の形</label> <button type="button" class="i" data-tip="問題の図と同じ形をえらんでください。文字がちがうときは、下の図とくらべて、同じ場所の数を入れます。" aria-label="説明">i</button></div><select id="t3"><option value="c1">接線と、円の中の三角形</option><option value="c2">円の外から引いた2本の接線</option></select></div></div>
+<div id="q4" hidden><div id="f-t4"><div class="lbl"><label for="t4">図の形</label> <button type="button" class="i" data-tip="問題の図と同じ形をえらんでください。文字がちがうときは、下の図とくらべて、同じ場所の数を入れます。" aria-label="説明">i</button></div><select id="t4"><option value="d1">円の中で交わる</option><option value="d2">円の外で交わる</option><option value="d3">片方が接線</option></select></div></div>
+<div id="flds"></div></div>
+<div class="quick" id="exs" style="margin-top:8px"></div>
+<p id="msg" aria-live="polite"></p>
+<div id="figb" hidden><h2 class="sub">図 <button type="button" class="i" data-tip="問題の図と、文字の場所が同じかをたしかめるための図です。赤い数が求めた答え、「？」はまだわからない所です。" aria-label="説明">i</button></h2><div class="box" id="fig"></div><p class="cap" id="cap"></p></div>
+<div class="res"><div class="lb"><span id="rl">答え</span> <button type="button" class="i" data-tip="空欄だった所の角度や長さです。割り切れない数は、分数や√のまま出します。" aria-label="説明">i</button></div><div class="big" id="r">—</div></div>
+<div class="stats" id="ot"></div>
+<h2 class="sub">途中の式と理由 <button type="button" class="i" data-tip="どの角から、どんな理由で求められるかの順番です。証明や記述の答えを書くときの参考にもなります。" aria-label="説明">i</button></h2>
+<ol class="steps" id="st"></ol>
+
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>使い方</h2>
+<p>まず「すること」と<b>図の形</b>をえらび、わかっている数だけを入れます。わからない所は<b>空欄</b>のままでOK。問題の図と文字がちがっていても、図の中の場所が同じなら計算できます。向きがちがうときは、紙やスマホを回して見くらべてみてください。</p>
+<h2>円周角と中心角</h2>
+<p>円の上の1点から、弧の両はしを見た角を<mark class="t">円周角</mark>、中心から見た角を<mark class="t">中心角</mark>といいます。<mark class="k">円周角は、同じ弧の中心角の半分</mark>です。スタジアムの客席で、同じゴールをながめる場面を思いうかべてください。円の上の席なら、どこにすわってもゴールの見える角度は同じ。まん中に立つと、その2倍の広さに見えます。直径の中心角は180°なので、直径に対する円周角はいつも90°です。</p>
+<h2>まちがえやすい所</h2>
+<p>いちばん多いのは、ちがう弧の角をくらべてしまうミスです。角の2本の線を円までたどり、<mark class="k">その間にはさまれた弧</mark>を太くなぞると、どの角どうしが等しいか見えてきます。もう1つは、中心を通る半径の見落としです。半径はどれも同じ長さなので、2本の半径と弦があれば<mark class="t">二等辺三角形</mark>ができます。補助線にまよったら、中心と点を結んでみましょう。</p>
+<h2>円に内接する四角形</h2>
+<p>4つの頂点が全部円の上にある四角形では、向かい合う角の和が180°になります。∠Aが105°なら、∠Cは75°です。∠Cの<mark class="t">外角</mark>は180°から75°をひいて105°となり、∠Aと同じになります。逆に、向かい合う角の和が180°の四角形は、必ず円に内接します。</p>
+<h2>接線と弦のつくる角（接弦定理）</h2>
+<p>円にぴったり1点でふれる直線が<mark class="t">接線</mark>です。接線と弦の間の角は、その角の内側にある弧の円周角と等しくなります。どの角と等しいかまよったら、「はさんだ弧の、反対側にある三角形の角」とおぼえると見つけやすくなります。</p>
+<h2>方べきの定理</h2>
+<p>点Pを通る2本の直線が円と交わるとき、Pから2つの交点までの長さをかけた数は、どちらの直線でも同じになります。これが<mark class="t">方べきの定理</mark>です。円の外で交わるときに気をつけたいのは、かける長さ。PAとABではなく、<mark class="k">PAとPB（Pから遠い点までの全体）</mark>をかけます。PA＝4、AB＝5なら4×9＝36で、接線の長さPTは6です。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>「すること」と図の形をえらびます。</li><li>わかっている角や長さを入れます（わからない所は空欄）。</li><li>残りの答え・図・理由つきの式が出ます。</li></ol>
+  <div class="tips">💡 下の「例」を押すと、よくある問題が入ります。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+const $=id=>document.getElementById(id);
+const bad=m=>{throw{m}};
+// ---- 分数（BigInt）
+const gcd=(a,b)=>{if(a<0n)a=-a;if(b<0n)b=-b;while(b)[a,b]=[b,a%b];return a},Q=(n,d=1n)=>{n=BigInt(n);d=BigInt(d);if(d<0n){n=-n;d=-d}const g=gcd(n,d)||1n;return{n:n/g,d:d/g}},add=(a,b)=>Q(a.n*b.d+b.n*a.d,a.d*b.d),sub=(a,b)=>Q(a.n*b.d-b.n*a.d,a.d*b.d),mul=(a,b)=>Q(a.n*b.n,a.d*b.d),div=(a,b)=>Q(a.n*b.d,a.d*b.n),eq=(a,b)=>a.n===b.n&&a.d===b.d,num=a=>Number(a.n)/Number(a.d);
+let H=true;const fr=(a,b)=>H?`<span class="f"><i>${a}</i><i>${b}</i></span>`:/[^\d]/.test(a)?`(${a})/${b}`:`${a}/${b}`,plain=f=>{const o=H;H=false;try{return f()}finally{H=o}},near=x=>x>=1e6||x<.001?+x.toPrecision(5)+'':+x.toFixed(3)+'',ter=q=>10000n%q.d===0n,sh=q=>q.d===1n?''+q.n:ter(q)?''+num(q):fr(q.n,q.d),dv=q=>sh(q)+(ter(q)?'':`（≒ ${near(num(q))}）`),dg=q=>sh(q)+'°',dgv=q=>dg(q)+(ter(q)?'':`（≒ ${near(num(q))}°）`);
+function parse(s,nm){const t=s.normalize('NFKC').replace(/(cm|mm|m|度|°|\s|,)/g,'');if(!t)return null;const m=t.match(/^(\d*)(?:\.(\d{0,4}))?(?:\/(\d+))?$/);if(/√/.test(t))bad(`「${nm}」に √ は使えません。小数か分数で入れてください。`);if(!m||!(m[1]||m[2])||t.length>10)bad(`「${nm}」は、50・4.5・8/3 のように、0より大きい数で入れてください。`);if(m[3]&&!+m[3])bad('分母が0の分数はありません。');const b=m[2]||'',q=Q(BigInt((m[1]||'0')+b),10n**BigInt(b.length)*BigInt(m[3]||1));if(!q.n)bad(`「${nm}」は、0より大きい数を入れてください（わからない所は空欄にします）。`);return q}
+// ---- 角の図。v=角の名前, r=[全体, [[角,何倍]…], 理由]（全体 ＝ 角×倍 の和）
+const W={c:'<mark class="k">円周角は、同じ弧の中心角の半分</mark>です。',s:'同じ弧に対する円周角は、どこにとっても等しくなります。',i:'OA と OB はどちらも半径なので、△OAB は<mark class="t">二等辺三角形</mark>です。底角の ∠OAB と ∠OBA が等しくなります。',d:'<mark class="k">直径に対する円周角は 90°</mark>なので、∠APB ＝ 90° です。残りの2つの角の和も 90° になります。',o:'円に内接する四角形では、<mark class="k">向かい合う角の和が 180°</mark>です。',e:'円に内接する四角形の<mark class="t">外角</mark>は、その向かい側の内角（内対角）と等しくなります。',l:'一直線の角は 180° です。',t:'<mark class="t">接線と弦のつくる角</mark>は、その角の内側にある弧の円周角と等しくなります（接弦定理）。',tri:'三角形の内角の和は 180° です。',cr:'2本の対角線が交わる所は一直線なので、となりどうしの角の和が 180° です。',ex:'三角形の<mark class="t">外角</mark>は、となりにない2つの内角の和と等しくなります。'};
+const T4=(t,a,b,c)=>[180,[[a,1],[b,1],[c,1]],`△${t} の内角の和は 180° です。`];
+const CF={
+a1:{v:{O:['∠AOB','中心角。中心 O から、弧 AB の両はしを見た角です。180°より大きくてもOKです。'],P:['∠APB','円周角。円周の上の点 P から、弧 AB の両はしを見た角です。'],Q:['∠AQB','同じ弧 AB を見る、もう1つの円周角です。']},r:[['O',[['P',2]],W.c],['O',[['Q',2]],W.c],['P',[['Q',1]],W.s]],mx:{O:360}},
+a2:{v:{O:['∠AOB','中心角。中心 O から、弧 AB の両はしを見た角です。'],P:['∠APB','円周角。円周の上の点 P から、弧 AB の両はしを見た角です。'],M:['∠OAB','半径 OA と弦 AB の間の角です。∠OBA も同じ大きさです。']},r:[[180,[['O',1],['M',2]],W.i],['O',[['P',2]],W.c]]},
+a3:{v:{a:['∠OAP','半径 OA と AP の間の角です。∠PAO と書いてあることもあります。'],b:['∠OBP','半径 OB と BP の間の角です。∠PBO と書いてあることもあります。'],P:['∠APB','円周角。点 P の角の全体です。'],O:['∠AOB','中心角。P と反対側の弧 AB を見る角です。']},r:[['P',[['a',1],['b',1]],'O と P を線で結ぶと、OA ＝ OP ＝ OB（半径）なので、二等辺三角形が2つできます。底角が等しいので、∠OPA ＝ ∠OAP、∠OPB ＝ ∠OBP です。'],['O',[['P',2]],W.c]],mx:{O:360,a:90,b:90}},
+a4:{v:{A:['∠PAB','直径 AB の、A の側の角です。∠PAO と同じ角です。'],B:['∠PBA','直径 AB の、B の側の角です。∠PBO と同じ角です。'],x:['∠AOP','弧 AP の中心角です。'],y:['∠BOP','弧 PB の中心角です。']},r:[[90,[['A',1],['B',1]],W.d],['x',[['B',2]],W.c],['y',[['A',2]],W.c],[180,[['x',1],['y',1]],W.l]],mx:{A:90,B:90}},
+a7:{v:{A:['∠PAB','直径 AB の、A の側の角です。'],B:['∠PBA','直径 AB の、B の側の角です。'],x:['∠AQP','Q から弧 AP を見る円周角です。'],y:['∠BQP','Q から弧 PB を見る円周角です。']},r:[[90,[['A',1],['B',1]],W.d],['x',[['B',1]],W.s+'∠AQP と ∠ABP は、どちらも弧 AP の円周角です。'],['y',[['A',1]],W.s+'∠BQP と ∠BAP は、どちらも弧 PB の円周角です。'],[90,[['x',1],['y',1]],'∠AQB も直径に対する円周角なので 90° です。']],mx:{A:90,B:90,x:90,y:90}},
+b1:{v:{A:['∠A','頂点 A の内角（∠DAB）です。'],B:['∠B','頂点 B の内角（∠ABC）です。'],C:['∠C','頂点 C の内角（∠BCD）です。'],D:['∠D','頂点 D の内角（∠CDA）です。'],E:['∠DCE','C の外角です。辺 BC を C の先までのばした点が E です。']},r:[['E',[['A',1]],W.e],[180,[['A',1],['C',1]],W.o],[180,[['B',1],['D',1]],W.o],[180,[['C',1],['E',1]],W.l]]},
+b2:{v:{a:['∠BAC','A から弧 BC を見る円周角です。'],b:['∠CAD','A から弧 CD を見る円周角です。'],A:['∠BAD','頂点 A の角の全体です。'],c:['∠ABD','B から弧 DA を見る円周角です。'],d:['∠DBC','B から弧 CD を見る円周角です。'],B:['∠ABC','頂点 B の角の全体です。'],e:['∠ACB','C から弧 AB を見る円周角です。'],f:['∠ACD','C から弧 DA を見る円周角です。'],C:['∠BCD','頂点 C の角の全体です。'],g:['∠ADB','D から弧 AB を見る円周角です。'],h:['∠BDC','D から弧 BC を見る円周角です。'],D:['∠ADC','頂点 D の角の全体です。'],X:['∠AEB','対角線の交点 E の角です。向かい側の ∠CED も同じ大きさです。'],Y:['∠BEC','対角線の交点 E の角です。向かい側の ∠AED も同じ大きさです。']},
+ r:[['a',[['h',1]],W.s+'∠BAC と ∠BDC は、どちらも弧 BC の円周角です。'],['b',[['d',1]],W.s+'∠CAD と ∠DBC は、どちらも弧 CD の円周角です。'],['c',[['f',1]],W.s+'∠ABD と ∠ACD は、どちらも弧 DA の円周角です。'],['e',[['g',1]],W.s+'∠ACB と ∠ADB は、どちらも弧 AB の円周角です。'],['A',[['a',1],['b',1]],'となり合う2つの角をたします。'],['B',[['c',1],['d',1]],'となり合う2つの角をたします。'],['C',[['e',1],['f',1]],'となり合う2つの角をたします。'],['D',[['g',1],['h',1]],'となり合う2つの角をたします。'],[180,[['A',1],['C',1]],W.o],[180,[['B',1],['D',1]],W.o],[180,[['X',1],['Y',1]],W.cr],T4('ABE','a','c','X'),T4('BCE','d','e','Y'),T4('CDE','f','h','X'),T4('DAE','b','g','Y'),T4('ABC','a','B','e'),T4('ACD','b','D','f'),T4('ABD','c','A','g'),T4('BCD','d','C','h')]},
+b3:{v:{A:['∠A','頂点 A の内角です。'],B:['∠ABC','頂点 B の内角です。'],C:['∠BCD','頂点 C の内角です。'],D:['∠ADC','頂点 D の内角です。'],p:['∠P','AB と DC をのばして交わった点 P の角です。'],q:['∠Q','AD と BC をのばして交わった点 Q の角です。']},r:[[180,[['A',1],['C',1]],W.o],[180,[['B',1],['D',1]],W.o],[180,[['A',1],['D',1],['p',1]],'△APD の内角の和は 180° です。'],[180,[['A',1],['B',1],['q',1]],'△ABQ の内角の和は 180° です。'],[180,[['A',2],['p',1],['q',1]],'△APD と △ABQ の内角の和をたすと 360° です。∠B ＋ ∠D ＝ 180° なので、∠A × 2 ＋ ∠P ＋ ∠Q ＝ 180° になります。']]},
+c1:{v:{s:['∠SAB','接線 ST と弦 AB の間の角です。'],t:['∠TAC','接線 ST と弦 AC の間の角です。'],A:['∠BAC','三角形の A の角です。'],B:['∠ABC','三角形の B の角です。'],C:['∠ACB','三角形の C の角です。']},r:[['s',[['C',1]],W.t+'∠SAB の内側の弧 AB を見る円周角は ∠ACB です。'],['t',[['B',1]],W.t+'∠TAC の内側の弧 AC を見る円周角は ∠ABC です。'],[180,[['A',1],['B',1],['C',1]],W.tri],[180,[['s',1],['A',1],['t',1]],W.l]]},
+c2:{v:{P:['∠APB','2本の接線の間の角です。'],O:['∠AOB','中心角。中心 O と2つの接点を結んだ角です。'],M:['∠PAB','接線 PA と弦 AB の間の角です。∠PBA も同じ大きさです。'],C:['∠ACB','円周角。P と反対側の円周の上に C があります。']},r:[[180,[['P',1],['O',1]],'<mark class="k">半径と接線は垂直</mark>なので、∠OAP ＝ ∠OBP ＝ 90° です。四角形 AOBP の内角の和は 360° だから、残りの2つの和は 180° になります。'],[180,[['P',1],['M',2]],'円の外の点から引いた2本の接線の長さは等しく、PA ＝ PB です。△PAB は<mark class="t">二等辺三角形</mark>になります。'],['O',[['C',2]],W.c],['M',[['C',1]],W.t]],mx:{M:90,C:90}}};
+function solve(k,G){const c=CF[k],N=z=>c.v[z][0],S=[],F=[],mx=z=>(c.mx&&c.mx[z])||180;const chk=z=>{const x=G[z];if(x.n<=0n||num(x)>=mx(z))bad(F.some(f=>f[0]===z)?`この角度だと、${N(z)} が ${plain(()=>dg(x))} になってしまい、図がかけません。数をたしかめてください。`:`${N(z)} は、0°より大きく ${mx(z)}°より小さい角です。数をたしかめてください。`)};
+  Object.keys(G).forEach(chk);const val=t=>typeof t==='number'?Q(t):G[t],unk=r=>[...(typeof r[0]==='number'?[]:[r[0]]),...r[1].map(p=>p[0])].filter(z=>!G[z]),tm=([z,m])=>(m>1?`${m} × `:'')+dg(G[z]),set=(z,x)=>{G[z]=x;F.push([z,x]);chk(z)};
+  const step=()=>{for(const r of c.r){const u=unk(r);if(u.length!==1)continue;const z=u[0];if(z===r[0]){const x=r[1].reduce((a,[y,m])=>add(a,mul(G[y],Q(m))),Q(0)),one=r[1].length===1&&r[1][0][1]===1;S.push([r[2],`${N(z)} ＝ ${one?N(r[1][0][0]):r[1].map(tm).join(' ＋ ')} ＝ ${dgv(x)}`]);set(z,x)}else{const o=r[1].filter(p=>p[0]!==z),m=r[1].find(p=>p[0]===z)[1],y=o.reduce((a,[w,n])=>sub(a,mul(G[w],Q(n))),val(r[0])),x=div(y,Q(m)),T=typeof r[0]==='number'?r[0]+'°':dg(G[r[0]]),e=o.length?`${T} − ${o.map(tm).join(' − ')}`:T;S.push([r[2],`${N(z)} ＝ ${m>1?(o.length?`（${e}）`:e)+` ÷ ${m}`:o.length?e:N(r[0])} ＝ ${dgv(x)}`]);set(z,x)}return true}return false};
+  while(step());
+  // 1つずつでは出ない角は、連立方程式で
+  const U=Object.keys(c.v).filter(z=>!G[z]),R=c.r.map(r=>{const w=U.map(()=>Q(0));let b=typeof r[0]==='number'?Q(r[0]):Q(0);const ad=(z,m)=>{if(G[z])b=sub(b,mul(G[z],Q(m)));else{const i=U.indexOf(z);w[i]=add(w[i],Q(m))}};if(typeof r[0]!=='number')ad(r[0],-1);r[1].forEach(([z,m])=>ad(z,m));return[...w,b]});
+  let h=0;for(let i=0;i<U.length;i++){const p=R.findIndex((r,j)=>j>=h&&r[i].n);if(p<0)continue;[R[h],R[p]]=[R[p],R[h]];const d=R[h][i];R[h]=R[h].map(x=>div(x,d));R.forEach((r,j)=>{if(j!==h&&r[i].n){const m=r[i];R[j]=r.map((x,l)=>sub(x,mul(m,R[h][l])))}});h++}
+  if(R.some(r=>r[U.length].n&&r.slice(0,-1).every(x=>!x.n)))bad(`入れた角度のつじつまが合いません。${k[0]==='b'?'この角度だと、4つの点は同じ円の上にのりません。':'同じ図では、この組み合わせの角度にはなりません。'}数をたしかめてください。`);
+  const got=[];R.forEach(r=>{const i=r.slice(0,-1).findIndex(x=>x.n);if(i>=0&&r.slice(0,-1).filter(x=>x.n).length===1)got.push([U[i],r[U.length]])});if(got.length){S.push(['ここから先は1つずつでは決まらないので、わからない角を文字でおいて、「円周角が等しい」「三角形の内角の和は 180°」などの関係から<mark class="t">連立方程式</mark>をつくって解きます。',got.map(([z,x])=>`${N(z)} ＝ ${dgv(x)}`).join('<br>')]);got.forEach(([z,x])=>{G[z]=x;F.push([z,x])});got.forEach(([z])=>chk(z))}
+  return{S,F,U:Object.keys(c.v).filter(z=>!G[z])}}
+// ---- √ をふくむ数 a+b√n
+const isq=n=>{if(n<2n)return n;let x=BigInt(Math.floor(Math.sqrt(Number(n))));while(x*x>n)x--;while((x+1n)*(x+1n)<=n)x++;return x},root=q=>{let m=q.n*q.d,o=1n;const w=isq(m);if(w*w===m)return{b:Q(w,q.d),n:1n};for(let i=2n;i*i<=m&&i<4000n;i++)while(m%(i*i)===0n){m/=i*i;o*=i}return{b:Q(o,q.d),n:m}},sr=(a,b=Q(0),n=1n)=>n===1n?{a:add(a,b),b:Q(0),n:1n}:{a,b,n},sn=x=>num(x.a)+num(x.b)*Math.sqrt(Number(x.n)),rt=n=>H?`<span class="rt">√<i>${n}</i></span>`:'√'+n,ss=x=>{if(!x.b.n)return sh(x.a);const d=x.a.d*x.b.d/gcd(x.a.d,x.b.d),p=x.a.n*d/x.a.d,q=x.b.n*d/x.b.d,u=q<0n?-q:q,r=(u===1n?'':u)+rt(x.n),s=p?`${p<0n?'−'+-p:p} ${q<0n?'−':'＋'} ${r}`:(q<0n?'−':'')+r;return d===1n?s:fr(s,d)},sv=x=>ss(x)+(x.b.n?`（≒ ${near(sn(x))}）`:ter(x.a)?'':`（≒ ${near(sn(x))}）`);
+// ---- 方べきの定理。k: d1=円の中で交わる d2=円の外で交わる d3=接線
+const PW={d1:{v:{PA:['PA','交点 P から A までの長さです。'],PB:['PB','交点 P から B までの長さです。'],AB:['AB','弦 AB の全体の長さです（PA ＋ PB）。'],PC:['PC','交点 P から C までの長さです。'],PD:['PD','交点 P から D までの長さです。'],CD:['CD','弦 CD の全体の長さです（PC ＋ PD）。']}},
+d2:{v:{PA:['PA','P から、近いほうの交点 A までの長さです。'],PB:['PB','P から、遠いほうの交点 B までの全体の長さです。'],AB:['AB','円の中の部分（弦 AB）の長さです。'],PC:['PC','P から、近いほうの交点 C までの長さです。'],PD:['PD','P から、遠いほうの交点 D までの全体の長さです。'],CD:['CD','円の中の部分（弦 CD）の長さです。']}},
+d3:{v:{PA:['PA','P から、近いほうの交点 A までの長さです。'],PB:['PB','P から、遠いほうの交点 B までの全体の長さです。'],AB:['AB','円の中の部分（弦 AB）の長さです。'],PT:['PT','P から接点 T までの、接線の長さです。']}}};
+function power(k,G){const S=[],F=[],inn=k==='d1',set=(z,x)=>{G[z]=x.a?x:sr(x);F.push([z,G[z]])},R=z=>G[z]&&G[z].a,L=[['PA','PB','AB'],['PC','PD','CD']].slice(0,k==='d3'?1:2);
+  S.push([k==='d3'?'円の外の点 P から引いた接線と、円と2点で交わる直線では、<mark class="k">PA × PB ＝ PT²</mark> になります（<mark class="t">方べきの定理</mark>）。△PTA と △PBT が相似になるからです。':`P を通る2本の直線が、円と A・B、C・D で交わるとき、<mark class="k">PA × PB ＝ PC × PD</mark> になります（<mark class="t">方べきの定理</mark>）。△PAC と △PDB が相似になるからです。`,k==='d3'?'PA × PB ＝ PT²':'PA × PB ＝ PC × PD']);
+  const fill=([p,q,w])=>{const a=R(p),b=R(q),c=R(w);if(!inn&&a&&b&&sub(b,a).n<=0n)bad(`${q} は P から遠いほうの点までの長さなので、${p} より長くなります。数をたしかめてください。`);if(inn){if(c&&[a,b].some(x=>x&&sub(c,x).n<=0n))bad(`${w} は弦の全体の長さなので、${p}・${q} より長くなります。数をたしかめてください。`);if(a&&b){if(c){if(!eq(add(a,b),c))bad(`${p} と ${q} をたすと ${w} になるはずです。数をたしかめてください。`)}else{set(w,add(a,b));S.push([`${w} は、2つをたした全体の長さです。`,`${w} ＝ ${sh(a)} ＋ ${sh(b)} ＝ ${dv(R(w))}`])}}else if(c&&(a||b)){const[x,y,z]=a?[p,q,a]:[q,p,b];set(y,sub(c,z));S.push([`${y} は、全体の ${w} から ${x} をひいた長さです。`,`${y} ＝ ${sh(c)} − ${sh(z)} ＝ ${dv(R(y))}`])}}
+    else{if(b&&c&&sub(b,c).n<=0n)bad(`${q} は P から遠いほうの点までの長さなので、${w} より長くなります。数をたしかめてください。`);if(a&&b){if(c){if(!eq(add(a,c),b))bad(`${p} と ${w} をたすと ${q} になるはずです。数をたしかめてください。`)}else{set(w,sub(b,a));S.push([`${w} は、${q} から ${p} をひいた長さです。`,`${w} ＝ ${sh(b)} − ${sh(a)} ＝ ${dv(R(w))}`])}}else if(a&&c){set(q,add(a,c));S.push([`<mark class="k">かけるのは円の中の部分ではなく、P から遠いほうの点までの全体の長さ</mark>です。`,`${q} ＝ ${p} ＋ ${w} ＝ ${sh(a)} ＋ ${sh(c)} ＝ ${dv(R(q))}`])}else if(b&&c){set(p,sub(b,c));S.push([`${p} は、${q} から ${w} をひいた長さです。`,`${p} ＝ ${sh(b)} − ${sh(c)} ＝ ${dv(R(p))}`])}}};
+  L.forEach(fill);const K=L.map(([p,q])=>R(p)&&R(q)?mul(R(p),R(q)):null);if(k==='d3')K.push(R('PT')?mul(R('PT'),R('PT')):null);const lb=i=>i===1&&k==='d3'?'PT²':`${L[i][0]} × ${L[i][1]}`,ex=i=>i===1&&k==='d3'?`${sh(R('PT'))}²`:`${sh(R(L[i][0]))} × ${sh(R(L[i][1]))}`;
+  if(!K[0]&&!K[1])bad(k==='d3'?'「PT」か、「PA・PB・AB のうち2つ」を入れてください。':'まず、1本の直線の上の長さを2つ（たとえば PA と PB）入れてください。');
+  if(K[0]&&K[1]){if(!eq(K[0],K[1]))bad(k==='d3'?`PA × PB ＝ ${plain(()=>sh(K[0]))}、PT² ＝ ${plain(()=>sh(K[1]))} で、等しくなりません。この長さだと、PT は接線になりません。`:`PA × PB ＝ ${plain(()=>sh(K[0]))}、PC × PD ＝ ${plain(()=>sh(K[1]))} で、等しくなりません。この長さだと、4つの点は同じ円の上にのりません。`);S.push(['両方の積が等しいことをたしかめます。',`${lb(0)} ＝ ${ex(0)} ＝ ${dv(K[0])}<br>${lb(1)} ＝ ${ex(1)} ＝ ${dv(K[1])}`],[k==='d3'?'積が等しいので、つじつまが合っています。PT は円の接線になります（方べきの定理の逆）。':'積が等しいので、つじつまが合っています。このとき、4つの点 A・B・C・D は同じ円の上にあります（方べきの定理の逆）。','']);return{S,F,K:K[0]}}
+  const i=K[0]?0:1,k0=K[i],j=1-i;S.push(['わかっているほうの積（または2乗）を計算します。',`${lb(i)} ＝ ${ex(i)} ＝ ${dv(k0)}`]);let two=false;
+  if(j===1&&k==='d3'){const r=root(k0),x=sr(Q(0),r.b,r.n);set('PT',x);S.push(['<b>PT</b> は長さなので、正のほうの平方根です。',`PT² ＝ ${sh(k0)}<br>PT ＝ ${sv(x)}`])}
+  else{const[p,q,w]=L[j],a=R(p),b=R(q),c=R(w);if(a||b){const[x,y,z]=a?[p,q,a]:[q,p,b],v=div(k0,z);S.push([`<b>${y}</b> を求めます。`,`${sh(z)} × ${y} ＝ ${sh(k0)}<br>${y} ＝ ${sh(k0)} ÷ ${sh(z)} ＝ ${dv(v)}`]);set(y,v);fill(L[j])}
+    else if(c){if(inn){const D=sub(mul(c,c),mul(Q(4),k0));if(D.n<0n)bad(`${w} ＝ ${plain(()=>sh(c))} では短すぎて、${lb(j)} ＝ ${plain(()=>sh(k0))} になりません。数をたしかめてください。`);const r=root(D),h=Q(1,2),lo=sr(mul(c,h),mul(r.b,Q(-1,2)),r.n),hi=sr(mul(c,h),mul(r.b,h),r.n);S.push([`<b>${p}</b> を x とおくと、${q} ＝ ${sh(c)} − x です。二次方程式をつくって解きます。`,`x（${sh(c)} − x）＝ ${sh(k0)}<br>x² − ${sh(c)}x ＋ ${sh(k0)} ＝ 0<br>x ＝ ${D.n?`${ss(lo)}、${ss(hi)}`:ss(lo)}`]);set(p,lo);set(q,hi);if(D.n){two=true;S.push([`${p} と ${q} は、入れかわってもかまいません（どちらが長いかは、問題の図で決めます）。`,`${p} ＝ ${sv(lo)}、${q} ＝ ${sv(hi)}<br>または ${p} ＝ ${ss(hi)}、${q} ＝ ${ss(lo)}`])}}
+      else{const D=add(mul(c,c),mul(Q(4),k0)),r=root(D),h=Q(1,2),x=sr(mul(c,Q(-1,2)),mul(r.b,h),r.n),y=sr(mul(c,h),mul(r.b,h),r.n);S.push([`<b>${p}</b> を x とおくと、${q} ＝ x ＋ ${sh(c)} です。二次方程式をつくって解きます。長さなので、x は正の数だけです。`,`x（x ＋ ${sh(c)}）＝ ${sh(k0)}<br>x² ＋ ${sh(c)}x − ${sh(k0)} ＝ 0<br>x ＝ ${sv(x)}`]);set(p,x);set(q,y);S.push([`<b>${q}</b> は、${p} に ${w} をたした長さです。`,`${q} ＝ ${sv(y)}`])}}
+    else bad(`もう1本の直線の長さ（${p}・${q}・${w}）を、どれか1つ入れてください。`)}
+  return{S,F,K:k0,two}}
+//--UI--
+let share='';const pick=n=>+document.querySelector(`input[name=${n}]:checked`).value,li=([a,b])=>`<li><p>${a}</p>${b?`<div class="ex">${b}</div>`:''}</li>`,ib=t=>`<button type="button" class="i" data-tip="${t}" aria-label="説明">i</button>`,box=([a,tip,x])=>`<div class="stat"><div class="l"><span>${a}</span> ${ib(tip)}</div><div class="n">${x}</div></div>`;
+const ALL={...CF,...PW},EM='わからない所は、空欄のままにします。',
+fld=(id,l,tip,ph='？')=>`<div id="f-${id}"><div class="lbl"><label for="${id}">${l}</label> ${ib(tip)}</div><input type="text" inputmode="decimal" id="${id}" autocomplete="off" placeholder="${ph}"></div>`;
+const GR={b2:[['A の角',['a','b','A']],['B の角',['c','d','B']],['C の角',['e','f','C']],['D の角',['g','h','D']],['対角線の交点 E の角',['X','Y']]],d1:[['A と B を通る弦',['PA','PB','AB']],['C と D を通る弦',['PC','PD','CD']]],d2:[['A と B を通る直線',['PA','PB','AB']],['C と D を通る直線',['PC','PD','CD']]],d3:[['A と B を通る直線',['PA','PB','AB']],['接線',['PT']]]};
+$('flds').innerHTML=Object.entries(ALL).map(([k,c])=>`<div id="g-${k}" hidden>${(GR[k]||[['わかっている角（度）',Object.keys(c.v)]]).map(([n,L])=>`<div class="grp"><h3>${n}</h3><div class="fg">${L.map(z=>fld(k+z,c.v[z][0],c.v[z][1]+EM)).join('')}</div></div>`).join('')}</div>`).join('')+
+`<div id="g-a5" hidden><div class="grp"><h3>円周を等分した点</h3><div class="fg g2">${fld('a5n','何等分か','円周を同じ長さに分けた数です。正五角形の頂点なら5、時計の文字ばんなら12です。','例: 12')}${fld('a5k','弧は何こ分か','角の中にふくまれる弧（問題の角が見ている弧）が、等分した弧の何こ分かです。','例: 3')}</div></div></div>`+
+`<div id="g-a6" hidden><div class="grp"><h3>弧 AB と円周角 ∠APB</h3><div class="fg g2">${fld('a6x','弧 AB の長さ','長さそのものでも、比の数（2 : 3 の 2）でもOKです。'+EM)}${fld('a6p','∠APB（度）','弧 AB の円周角です。'+EM)}</div></div><div class="grp"><h3>弧 CD と円周角 ∠CQD</h3><div class="fg g2">${fld('a6y','弧 CD の長さ','弧 AB と同じ単位か、比の数で入れます。'+EM)}${fld('a6q','∠CQD（度）','弧 CD の円周角です。'+EM)}</div></div></div>`;
+const EX={1:[['円周角 50°','a1',{P:50}],['半径と弦の角','a2',{M:35}],['くさび形','a3',{a:25,b:35}],['直径と90°','a4',{A:32}],['直径と2つの点','a7',{A:28}],['時計の数字','a5',{n:12,k:3}],['弧の比 2:3','a6',{x:2,p:30,y:3}]],2:[['向かい合う角','b1',{A:105,B:70}],['対角線つき','b2',{a:40,e:35,b:55}],['のばして交わる','b3',{p:30,q:40}]],3:[['接線と三角形','c1',{s:50,t:70}],['2本の接線','c2',{P:40}]],4:[['円の中で交わる','d1',{PA:4,PB:6,PC:3}],['円の外で交わる','d2',{PA:4,AB:5,PC:3}],['接線','d3',{PA:4,AB:5}],['AB だけわかる','d3',{PT:6,AB:5}],['弦の全体がわかる','d1',{PA:3,PB:8,CD:10}]]};
+// ---- 図。円の中心を(0,0)、半径1、上を＋として場所を決めてから、画面に合わせる
+const R2=Math.PI/180,cp=t=>[Math.cos(t*R2),Math.sin(t*R2)],mid=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2],cross=(a,b,c,d)=>{const x=[b[0]-a[0],b[1]-a[1]],y=[d[0]-c[0],d[1]-c[1]],D=x[0]*y[1]-x[1]*y[0],t=((c[0]-a[0])*y[1]-(c[1]-a[1])*y[0])/D;return[a[0]+x[0]*t,a[1]+x[1]*t]};
+function render({p,seg=[],ang=[],arc=[],sq=[],dim=[],hide='',big=[],c=[0,0],r=1}){const P={O:c,...p},X=[c[0]-r,c[0]+r,...Object.values(P).map(z=>z[0])],Y=[c[1]-r,c[1]+r,...Object.values(P).map(z=>z[1])],x0=Math.min(...X),x1=Math.max(...X),y0=Math.min(...Y),y1=Math.max(...Y),u=Math.min(280/(x1-x0),(P.Q&&P.D?290:dim.length?200:224)/(y1-y0)),h=(y1-y0)*u+56,ox=170-(x0+x1)/2*u,oy=28+y1*u,m=z=>[ox+z[0]*u,oy-z[1]*u],f=z=>z.map(v=>v.toFixed(1)).join(' '),O=m(c),dir=(v,w)=>Math.atan2(-(w[1]-v[1]),w[0]-v[0])/R2;
+  let s=`<circle cx="${O[0]}" cy="${O[1]}" r="${r*u}" fill="#eff6ff" stroke="#334155" stroke-width="2"/>`,tx='';
+  const BX=[],bx=(q,t)=>{const w=t.length*8.2+(/約/.test(t)?6:0);return[q[0]-w/2,q[1]-9,q[0]+w/2,q[1]+9]},ov=b=>BX.reduce((n,c)=>n+Math.max(0,Math.min(b[2],c[2])-Math.max(b[0],c[0]))*Math.max(0,Math.min(b[3],c[3])-Math.max(b[1],c[1])),0),put=(q,t,c,a='middle')=>{tx+=`<text x="${q[0].toFixed(1)}" y="${(q[1]+5).toFixed(1)}" text-anchor="${a}" class="${c}">${t}</text>`};
+  arc.forEach(([a,d])=>{const A=m([c[0]+cp(a)[0]*r,c[1]+cp(a)[1]*r]),B=m([c[0]+cp(a+d)[0]*r,c[1]+cp(a+d)[1]*r]);s+=`<path d="M${f(A)}A${r*u} ${r*u} 0 ${d>180?1:0} 0 ${f(B)}" fill="none" stroke="#f59e0b" stroke-width="5"/>`});
+  seg.forEach(([a,b,t])=>s+=`<path d="M${f(m(P[a]))}L${f(m(P[b]))}" stroke="${t==='t'?'#2563eb':t==='d'?'#94a3b8':'#334155'}" stroke-width="${t==='t'?2.6:t==='d'?1.6:2}" ${t==='d'?'stroke-dasharray="5 4"':''}/>`);
+  sq.forEach(([v,a,b])=>{const V=m(P[v]),q=[a,b].map(z=>{const w=m(P[z]),l=Math.hypot(w[0]-V[0],w[1]-V[1]);return[(w[0]-V[0])/l*11,(w[1]-V[1])/l*11]});s+=`<path d="M${f([V[0]+q[0][0],V[1]+q[0][1]])}l${f(q[1])}L${f([V[0]+q[1][0],V[1]+q[1][1]])}" fill="none" stroke="#dc2626" stroke-width="1.6"/>`});
+  const nm=[];Object.entries(P).forEach(([k,z])=>{if(hide.includes(k))return;const q=m(z);let d=k==='O'?[0,-1]:[z[0]-c[0],-(z[1]-c[1])];if(big[k])d=big[k];const l=Math.hypot(...d)||1,e=[q[0]+d[0]/l*15,q[1]+d[1]/l*15];nm.push([e,k]);BX.push(bx(e,k))});
+  ang.forEach(([v,a,b,t,red,sw,k=0])=>{if(t==='')return;const V=m(P[v]);let s0=dir(V,m(P[a])),d=sw;if(sw===undefined){d=((dir(V,m(P[b]))-s0)%360+540)%360-180}const e=s0+d,q=20+k,A=[V[0]+q*Math.cos(s0*R2),V[1]-q*Math.sin(s0*R2)],B=[V[0]+q*Math.cos(e*R2),V[1]-q*Math.sin(e*R2)],M=(s0+d/2)*R2,w=k+Math.max(v==='O'?33:35,Math.min(66,15/Math.sin(Math.min(90,Math.abs(d)/2)*R2)));s+=`<path d="M${f(A)}A${q} ${q} 0 ${Math.abs(d)>180?1:0} ${d>0?0:1} ${f(B)}" fill="none" stroke="${red?'#dc2626':'#f59e0b'}" stroke-width="2"/>`;if(!t)return;let bq=null,bo=1e9;for(const e of[0,8,-7,14,20,26]){const z=[V[0]+(w+e)*Math.cos(M),V[1]-(w+e)*Math.sin(M)],o=ov(bx(z,t))+(e?1:0);if(o<bo-.5){bo=o;bq=z}}if(bo>30){skip=true;return}BX.push(bx(bq,t));put(bq,t,red?'r':'n')});
+  dim.forEach(([a,b,t,red,off,side])=>{const A=m(P[a]),B=m(P[b]),l=Math.hypot(B[0]-A[0],B[1]-A[1]),n=[(B[1]-A[1])/l*side,-(B[0]-A[0])/l*side],z=[(A[0]+B[0])/2,(A[1]+B[1])/2];if(off>20){const g=[A,B].map(e=>[e[0]+n[0]*off,e[1]+n[1]*off]);s+=`<path d="M${f(g[0])}L${f(g[1])}M${f([g[0][0]-n[0]*6,g[0][1]-n[1]*6])}L${f(g[0])}M${f([g[1][0]-n[0]*6,g[1][1]-n[1]*6])}L${f(g[1])}" stroke="#94a3b8" stroke-width="1.4" fill="none"/>`}const w=off+(off>20?13:0);put([z[0]+n[0]*w,z[1]+n[1]*w],t,red?'r':'n',Math.abs(n[0])>.5?(n[0]>0?'start':'end'):'middle')});
+  Object.entries(P).forEach(([k,z])=>{const q=m(z);if(hide.includes(k)&&k==='O')return;s+=`<circle cx="${q[0]}" cy="${q[1]}" r="3" fill="#1d4ed8"/>`;});
+  nm.forEach(([e,k])=>put(e,k,'b'));
+  return`<svg viewBox="0 0 340 ${h.toFixed(0)}" role="img" aria-label="円の図">${s}${tx}</svg>`}
+// 四角形の弧（円周角で数えた AB, BC, CD, DA）を、わかっている角に合わせる
+function arcs(k,G,x){const E={A:[0,1,1,0],B:[0,0,1,1],C:[1,0,0,1],D:[1,1,0,0],a:[0,1,0,0],h:[0,1,0,0],b:[0,0,1,0],d:[0,0,1,0],c:[0,0,0,1],f:[0,0,0,1],e:[1,0,0,0],g:[1,0,0,0],X:[1,0,1,0],Y:[0,1,0,1]};if(k==='b1')E.E=E.A;if(k==='b3'){E.p=E.A.map((v,i)=>-(v+E.D[i]));E.q=E.A.map((v,i)=>-(v+E.B[i]))}const C=[[[1,1,1,1],180],...Object.keys(G).filter(z=>E[z]).map(z=>[E[z],num(G[z])-(k==='b3'&&(z==='p'||z==='q')?180:0)])];for(let i=0;i<3000;i++)for(const[w,b]of C){const e=(b-w.reduce((s,v,j)=>s+v*x[j],0))/w.reduce((s,v)=>s+v*v,0);x=x.map((v,j)=>v+e*w[j])}return x}
+let rough=false,skip=false;const base=k=>{rough=true;return draw(k,{},[]).replace(/？/g,'')};
+function draw(k,G,F){const f=new Set(F.map(z=>z[0])),v=(z,d)=>G[z]?num(G[z].a||G[z]):d,L=z=>G[z]?plain(()=>dg(G[z])):'？',an=(z,V,a,b,sw,q)=>[V,a,b,L(z),f.has(z),sw,q];
+  if(k==='a1'){const o=v('O',v('P',v('Q',50))*2),A=270-o/2,g=360-o,far=L=>L.map(z=>g*z).sort((x,y)=>Math.abs(y-o/2)-Math.abs(x-o/2))[0];return render({p:{A:cp(A),B:cp(A+o),P:cp(90+far([.1,.27])),Q:cp(90-far([.14,.3]))},arc:[[A,o]],seg:[['O','A'],['O','B'],['P','A'],['P','B'],['Q','A','d'],['Q','B','d']],ang:[an('O','O','A','B',o),an('P','P','A','B'),an('Q','Q','A','B')]})}
+  if(k==='a2'){const o=v('O',100),A=270-o/2,g=360-o;return render({p:{A:cp(A),B:cp(A+o),P:cp(90+g*.1)},arc:[[A,o]],seg:[['O','A'],['O','B'],['P','A'],['P','B'],['A','B']],ang:[an('O','O','A','B',o),an('P','P','A','B'),an('M','A','O','B')]})}
+  if(k==='a3'){let s=v('P',v('O',120)/2),a=v('a',v('b')?s-v('b'):s/2),b=v('b',s-a);if(!(a>0&&b>0&&a<90&&b<90)){a=25;b=35}const A=90+180-2*a,B=90-180+2*b;return render({p:{A:cp(A),B:cp(B),P:cp(90)},arc:[[A,2*a+2*b]],seg:[['O','A'],['O','B'],['P','A'],['P','B'],['O','P','d']],ang:[an('O','O','A','B',2*a+2*b),['P','A','B',L('P'),f.has('P')],an('a','A','O','P'),an('b','B','O','P')],big:{O:[1,-.35]}})}
+  if(k==='a4'||k==='a7'){const t=2*v('A',35),q=Math.max(215,Math.min(325,t+180+(t>90?28:-28)));return k==='a4'?render({p:{A:cp(180),B:cp(0),P:cp(t)},seg:[['A','B'],['P','A'],['P','B'],['O','P','d']],sq:[['P','A','B']],ang:[an('A','A','P','B'),an('B','B','P','A'),an('x','O','A','P'),an('y','O','B','P',undefined,8)],big:{O:[0,1]}}):render({p:{A:cp(180),B:cp(0),P:cp(t),Q:cp(q)},seg:[['A','B'],['P','A'],['P','B'],['Q','A'],['Q','B'],['Q','P']],sq:[['P','A','B']],ang:[an('A','A','P','B'),an('B','B','P','A'),an('x','Q','A','P'),an('y','Q','B','P')],big:{O:[t>90?1:-1,1]}})}
+  if(k[0]==='b'){const x=arcs(k,G,k==='b3'?[60,35,25,60]:k==='b1'?[50,55,45,30]:[42,50,48,40]),ok=x.every(z=>z>3),w=ok?x:k==='b3'?[60,35,25,60]:[42,50,48,40],[a,b,c,d]=w;let B=270-b;let A=B-2*a,C=B+2*b,D=C+2*c;if(k==='b3'){const z=90-A;A+=z;B+=z;C+=z;D+=z;}const p={A:cp(A),B:cp(B),C:cp(C),D:cp(D)},sg=[['A','B'],['B','C'],['C','D'],['D','A']];
+    if(k==='b1'){p.E=[p.C[0]+.75,p.C[1]];return render({p,hide:'O',seg:[...sg,['C','E','d']],ang:[an('A','A','D','B'),an('B','B','A','C'),an('C','C','B','D'),an('D','D','C','A'),an('E','C','E','D',undefined,G.C&&num(G.C)<60?0:4)]})}
+    if(k==='b2'){const e=cross(p.A,p.C,p.B,p.D);p.E=e;const q=(z,V,s,t,o)=>G[z]?an(z,V,s,t,undefined,o):['A','B','C',''],full=(z,m,n,V,s,t)=>G[m]&&G[n]?['A','B','C','']:q(z,V,s,t,16);return render({p,hide:'O',seg:[...sg,['A','C'],['B','D']],ang:[q('a','A','B','C'),q('b','A','C','D'),q('c','B','A','D'),q('d','B','D','C'),q('e','C','B','A'),q('f','C','A','D'),q('g','D','A','B'),q('h','D','B','C'),full('A','a','b','A','B','D'),full('B','c','d','B','A','C'),full('C','e','f','C','B','D'),full('D','g','h','D','C','A'),q('X','E','A','B'),q('Y','E','B','C')],big:{E:[1,-.2]}})}
+    p.P=cross(p.A,p.B,p.D,p.C);p.Q=cross(p.A,p.D,p.B,p.C);if(!ok||a+b+b+c>178||b+c+c+d>178||Math.max(...[p.P,p.Q].map(z=>Math.hypot(...z)))>5)return base(k);return render({p,hide:'O',seg:[['A','P'],['D','P'],['A','Q'],['B','Q']],ang:[an('A','A','P','Q'),an('B','B','A','C'),an('C','C','B','D'),an('D','D','C','A'),an('p','P','A','D'),an('q','Q','A','B')],big:{C:[0,1]}})}
+  if(k==='c1'){let b=v('B',v('t')),c=v('C',v('s')),a=v('A');if(!b&&!c)[b,c]=a?[(180-a)/2,(180-a)/2]:[70,50];else if(!b)b=a?180-a-c:(180-c)/2;else if(!c)c=a?180-a-b:(180-b)/2;const A=cp(270);return render({p:{A,B:cp(270-2*c),C:cp(270+2*b),S:[-1.35,-1],T:[1.35,-1]},arc:[[270-2*c,2*c]],hide:'O',seg:[['S','T','t'],['A','B'],['B','C'],['C','A']],ang:[an('s','A','S','B'),an('t','A','T','C'),an('A','A','B','C',undefined,b+c>120?10:6),an('B','B','A','C'),an('C','C','A','B')],big:{A:[0,1],S:[-1,0],T:[1,0]}})}
+  if(k==='c2'){let q=v('P',180-v('O',2*v('C',v('M',65))));if(q<24)return base(k);const o=(180-q)/2;return render({p:{P:[-1/Math.sin(q/2*R2),0],A:cp(180-o),B:cp(180+o),C:cp(-14)},arc:[[180-o,2*o]],seg:[['P','A','t'],['P','B','t'],['O','A'],['O','B'],['A','B'],['C','A'],['C','B']],sq:[['A','O','P'],['B','O','P']],ang:[an('P','P','A','B'),an('O','O','A','B',2*o),an('M','A','P','B',undefined,4),an('C','C','A','B')],big:{O:[1,0]}})}
+  // 方べき
+  const g=z=>G[z]&&(G[z].a?sn(G[z]):num(G[z])),l=z=>G[z]?plain(()=>ss(G[z].a?G[z]:sr(G[z]))):'？',D=(a,b,z,o,s)=>[a,b,l(z),f.has(z),o,s];let q=k==='d3'?[g('PA'),g('PB'),g('PT'),1]:[g('PA'),g('PB'),g('PC'),g('PD')];const M=q.every(Boolean)?Math.max(...(k==='d3'?q.slice(0,3):q))/Math.min(...(k==='d3'?q.slice(0,3):q)):99;if(M>7||k!=='d1'&&q[1]/q[0]<1.15||k==='d2'&&q[3]/q[2]<1.15)q=k==='d1'?[4,6,3,8]:k==='d2'?[4,9,4.5,8]:[4,9,6,1];
+  const cir=(a,b,c)=>{const A=b[0]-a[0],B=b[1]-a[1],C=c[0]-a[0],E=c[1]-a[1],d=2*(A*E-B*C),s=A*A+B*B,t=C*C+E*E,x=(E*s-B*t)/d,y=(A*t-C*s)/d;return{c:[a[0]+x,a[1]+y],r:Math.hypot(x,y)}},at=(t,z)=>[cp(t)[0]*z,cp(t)[1]*z];
+  if(k==='d1'){const p={P:[0,0],A:at(200,q[0]),B:at(20,q[1]),C:at(118,q[2]),D:at(298,q[3])};return render({p,...cir(p.A,p.B,p.C),hide:'O',seg:[['A','B'],['C','D']],dim:[D('P','A','PA',13,-1),D('P','B','PB',13,1),D('P','C','PC',10,-1),D('P','D','PD',10,1)],big:{P:[-.8,1]}})}
+  const p={P:[0,0],A:at(k==='d3'?-6:-14,q[0]),B:at(k==='d3'?-6:-14,q[1])};if(k==='d2'){p.C=at(24,q[2]);p.D=at(24,q[3]);const z=cir(p.A,p.B,p.C);return render({p,...z,hide:'O',seg:[['P','B'],['P','D']],dim:[D('P','A','PA',13,-1),D('A','B','AB',13,-1),D('P','B','PB',34,-1),D('P','C','PC',13,1),D('C','D','CD',13,1),D('P','D','PD',34,1)],big:{P:[-1,0],A:[-.3,-1],C:[-.2,1],B:[1,.3],D:[1,-.3]}})}
+  p.T=at(38,q[2]);const z=cir(p.A,p.B,p.T);p.t=at(38,q[2]*1.35);return render({p,...z,hide:'Ot',seg:[['P','t','t'],['P','B']],dim:[D('P','T','PT',13,1),D('P','A','PA',13,-1),D('A','B','AB',13,-1),D('P','B','PB',34,-1)],big:{P:[-1,0],T:[-.4,-1],A:[-.3,-1],B:[1,.2]}})}
+const svg=(h,c)=>{if(!h)return;$('fig').innerHTML=h;$('cap').innerHTML=c;$('figb').hidden=false},res=(r,S,B,n=0)=>{$('r').innerHTML=r;$('r').classList.toggle('many',n>3);$('st').innerHTML=S.map(li).join('');$('ot').innerHTML=B.map(box).join('')};
+function ui(){const m=pick('mode'),t=$('t'+m).value;for(let i=1;i<5;i++)$('q'+i).hidden=i!==m;[...Object.keys(ALL),'a5','a6'].forEach(k=>$('g-'+k).hidden=k!==t);if($('exs').dataset.k!=m){$('exs').dataset.k=m;$('exs').innerHTML='<span class="lbl" style="margin:0">例 '+ib('押すと、よくある問題が入ります。')+'</span>'+EX[m].map((e,i)=>`<button type="button" data-e="${i}">${e[0]}</button>`).join('')}return t}
+const RED='赤い数が、求めた答えです。';
+function five(){const a=$('a5n').value,b=$('a5k').value;if(!a.trim()&&!b.trim())return;const n=parse(a,'何等分か'),k=parse(b,'弧は何こ分か');if(!n||!k)bad('「何等分か」と「弧は何こ分か」を、両方入れてください。');if(n.d!==1n||k.d!==1n||n.n<3n||n.n>360n)bad('何等分かは3〜360の整数、弧の数は1以上の整数で入れてください。');if(k.n>=n.n)bad('弧の数は、等分した数より小さくなります。数をたしかめてください。');const O=Q(360n*k.n,n.n),P=Q(180n*k.n,n.n),N=Number(n.n),K=Number(k.n),o=num(O),A=270-o/2,p={A:cp(A),B:cp(A+o)},S=[['円を1周する中心角は 360° なので、弧1つ分の中心角を出します。',`360° ÷ ${n.n} ＝ ${dgv(Q(360n,n.n))}`],[`弧 ${k.n} こ分の中心角です。`,`${dg(Q(360n,n.n))} × ${k.n} ＝ ${dgv(O)}`],[W.c,`${dg(O)} ÷ 2 ＝ ${dgv(P)}`]];
+  let h=render({p:{...p,P:cp(A+o+(N-K>1?Math.round((N-K)/2):.5)*360/N)},arc:[[A,o]],seg:[['O','A','d'],['O','B','d'],['P','A'],['P','B']],ang:[['O','A','B',plain(()=>ter(O)?dg(O):`約${near(o).slice(0,5)}°`),true,o],['P','A','B',plain(()=>ter(P)?dg(P):`約${near(o/2).slice(0,5)}°`),true]]});if(N<=36){const m=h.match(/<circle cx="([\d.]+)" cy="([\d.]+)" r="([\d.]+)"/).slice(1).map(Number);let d='';for(let i=0;i<N;i++){const z=cp(A+i*360/N);d+=`<circle cx="${(m[0]+z[0]*m[2]).toFixed(1)}" cy="${(m[1]-z[1]*m[2]).toFixed(1)}" r="4" fill="#1d4ed8"/>`}h=h.replace('<text',d+'<text')}
+  if(N-K===1)S.push(['等分した点の中には、この弧の外側の点がありません。点 P は、残りの弧の上のどこかにとります。','']);svg(h,'オレンジ色の太い線が、見ている弧です。'+RED);res(`円周角 ＝ ${dg(P)}<br>中心角 ＝ ${dg(O)}`,S,[['弧1つ分の円周角','180° を等分した数でわった角です。これの何こ分かで、どの円周角も出せます。',dg(Q(180n,n.n))],...(ter(P)?[]:[['小数で書くと','割り切れない角を、小数にしためやすです。',`円周角 ≒ ${near(num(P))}°<br>中心角 ≒ ${near(o)}°`]])]);share=plain(()=>`円周を${N}等分した弧${K}こ分の円周角 ＝ ${dg(P)}、中心角 ＝ ${dg(O)}`)}
+function six(){const N=['弧 AB','∠APB','弧 CD','∠CQD'],I=['a6x','a6p','a6y','a6q'],V=I.map((id,i)=>parse($(id).value,N[i])),fig=(F,p,q)=>{let ok=p&&q&&p+q<112&&p>4&&q>4;const[a,b]=ok?[p,q]:[30,45],A=208-a,C=332-b,t=(z,i)=>V[z]?plain(()=>i?dg(V[z]):sh(V[z])):'？';return render({p:{A:cp(A),B:cp(A+2*a),C:cp(C),D:cp(C+2*b),P:cp(68),Q:cp(112)},hide:'O',arc:[[A,2*a],[C,2*b]],seg:[['P','A'],['P','B'],['Q','C'],['Q','D']],ang:[['P','A','B',t(1,1),F===1],['Q','C','D',t(3,1),F===3]]})},c='オレンジ色の太い線が、弧 AB と弧 CD です。';if(!V.some(Boolean))return svg(fig(),c);const z=V.map((x,i)=>x?-1:i).filter(i=>i>=0);[1,3].forEach(i=>{if(V[i]&&num(V[i])>=180)bad(`${N[i]} は、180°より小さい角です。`)});svg(fig(),c);if(z.length>1)bad('4つのうち、3つを入れると残りの1つを計算できます。');
+  const S=[['1つの円では、<mark class="k">弧の長さと円周角の大きさは比例</mark>します。弧が2倍なら、円周角も2倍です。','弧 AB : 弧 CD ＝ ∠APB : ∠CQD']];if(!z.length){if(!eq(mul(V[0],V[3]),mul(V[1],V[2])))bad('弧の比と円周角の比がちがっています。数をたしかめてください。');return res('つじつまが合います',S,[])}const i=z[0],[a,b,d]=[[1,2,3],[0,3,2],[0,3,1],[1,2,0]][i],x=div(mul(V[a],V[b]),V[d]),an=i%2,U=j=>j%2?dg(V[j]):sh(V[j]);if(an&&num(x)>=180)bad('円周角が 180° 以上になってしまいます。数をたしかめてください。');V[i]=x;const y=v=>an?dgv(v):dv(v),s=v=>an?dg(v):sh(v);const w={0:`${N[0]} : ${U(2)} ＝ ${U(1)} : ${U(3)}`,1:`${U(0)} : ${U(2)} ＝ ${N[1]} : ${U(3)}`,2:`${U(0)} : ${N[2]} ＝ ${U(1)} : ${U(3)}`,3:`${U(0)} : ${U(2)} ＝ ${U(1)} : ${N[3]}`}[i];S.push(['外側どうしと内側どうしをかけた数が等しいことを使います。',`${w}<br>${N[i]} ＝ ${U(a)} × ${U(b)} ÷ ${U(d)} ＝ ${y(x)}`]);const p=num(V[1]),q=num(V[3]);if(p+q>=180)S.push(['2つの円周角の和が 180° 以上なので、弧 AB と弧 CD は重なっています。','']);svg(fig(i,p,q),c+RED);res(`${N[i]} ＝ ${s(x)}`,S,[['弧 AB の中心角','円周角の2倍です。',dg(mul(V[1],Q(2)))],['弧 CD の中心角','円周角の2倍です。',dg(mul(V[3],Q(2)))]]);share=plain(()=>`${N[i]} ＝ ${s(x)}`)}
+function calc(){const k=ui();H=true;share='';['msg','ot','cap'].forEach(z=>$(z).innerHTML='');$('figb').hidden=true;$('r').innerHTML='—';$('r').classList.remove('many');$('st').innerHTML=`<li><p>${k[0]==='d'?'長さ':'わかっている数'}を入れると、ここに途中の式が出ます。</p></li>`;
+  try{if(k==='a5')return five();if(k==='a6')return six();const c=ALL[k],pw=k[0]==='d',G={},N=z=>c.v[z][0];svg(draw(k,{},[]),'この図と同じ場所の数を入れてください。わからない所は空欄のままにします。');for(const z in c.v){const x=parse($(k+z).value,N(z));if(x)G[z]=pw?sr(x):x}if(!Object.keys(G).length)return;
+    if(pw){const{S,F,K,two}=power(k,G),rs=()=>F.map(([z,x])=>`${N(z)} ＝ ${ss(x)}`);svg(draw(k,G,F),RED+'角度は、見やすいようにかいています。');const B=[[k==='d3'?'PT²（方べきの値）':'方べきの値',k==='d3'?'PA × PB と PT² は、同じ数になります。':'PA × PB と PC × PD は、同じ数になります。',dv(K)]],sd=F.filter(z=>z[1].b.n||!ter(z[1].a));if(sd.length)B.push(['小数で書くと','√や分数の答えを、小数にしためやすです。',sd.map(([z,x])=>`${N(z)} ≒ ${near(sn(x))}`).join('<br>')]);res(rs().join('<br>')+(two?'<br><small>（2つは逆でもOK）</small>':'')||(k==='d3'?'PT は接線です':'4点は同じ円の上です'),S,B,F.length);share=plain(()=>rs().join('、'));return}
+    const{S,F,U}=solve(k,G),full=!U.length;rough=skip=false;const dr=draw(k,G,F);svg(dr,rough?'この角度だと図が細長くなりすぎるので、形だけのめやすの図です。':(F.length?RED:'')+(full?'角の大きさは、ほぼ実際どおりです。':'まだ決まらない角があるので、形はめやすです。')+(skip?'せまくて書けない角は、下の答えを見てください。':''));if(!F.length){if(U.length)bad('この数だけでは、ほかの角が決まりません。わかっている角を、もう1つ入れてください。');S.push(['求める角はありません。入れた角は、全部つじつまが合っています。',''])}else if(U.length)S.push([`${U.map(N).join('、')} は、これだけでは決まりません。わかっている角をもう1つ入れると求められます。`,'']);
+    const rs=()=>F.map(([z,x])=>`${N(z)} ＝ ${dg(x)}`),B=[];const O=G.O;if(O&&k!=='a3')B.push(['弧 AB の割合','弧 AB が、円周全体のどれだけかです。中心角 ÷ 360° で出します。',(q=>fr(q.n,q.d))(div(O,Q(360)))]);if(k==='a1'&&num(O)>180)B.push(['小さいほうの角','中心角の、反対側の角です。360° からひきます。',dg(sub(Q(360),O))]);if(k==='a4'||k==='a7')B.push(['∠APB','直径 AB に対する円周角なので、いつも 90° です。','90°']);if(k==='c2'){B.push(['∠OAP と ∠OBP','半径と接線は、いつも垂直です。','90°']);B.push(['∠OAB と ∠OBA','△OAB は二等辺三角形なので、90° から ∠PAB をひいた角になります。',dg(sub(Q(90),G.M))])}
+    res(rs().join('<br>')||'つじつまが合います',S,B,F.length);share=plain(()=>rs().join('、'))
+  }catch(e){H=true;if(e.m===undefined)throw e;$('msg').innerHTML=e.m}}
+$('exs').addEventListener('click',e=>{const b=e.target.closest('button[data-e]');if(!b)return;const m=pick('mode'),[,k,o]=EX[m][b.dataset.e],set=(id,v)=>{$(id).value=v;['input','change'].forEach(t=>$(id).dispatchEvent(new Event(t,{bubbles:true})))};set('t'+m,k);$('g-'+k).querySelectorAll('input').forEach(x=>set(x.id,o[x.id.slice(2)]??''));calc()});
+['input','change'].forEach(t=>document.querySelector('main').addEventListener(t,e=>{if(e.target.closest('.opts,.seg2'))calc()}));
+window.btShare=()=>share;
+calc();window.addEventListener('load',calc);
+</script>
+<script src="../common.js"></script>
+</body>
+</html>

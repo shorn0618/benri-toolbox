@@ -48,7 +48,7 @@
 | M5 ✅ | 三平方の定理 | tools/sanheihou.html | 中3 |
 | M6 ✅ | 二次関数・y=ax² | tools/nijikansu.html | 中3・数Ⅰ |
 | M7 ✅ | 相似と比 | tools/souji.html | 中3・数Ⅰ |
-| M8 | 円の角度（円周角） | tools/enshukaku.html | 中3・数A |
+| M8 ✅ | 円の角度（円周角） | tools/enshukaku.html | 中3・数A |
 | M9 | 有効数字・a×10ⁿ・近似値 | tools/yuukou.html | 中1・中3 |
 
 ### 数学（高校）25こ
