@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ゴルフのスコア計算とコンペの順位｜新ペリア・ペリアのハンデを自動で計算 | べんりツール箱</title>
+<meta name="description" content="ゴルフのスコアをホールごとに押すだけで合計とパーとの差を計算する無料ツール。新ペリア・ペリア方式の隠しホールを自動で選び、ハンデ・ネット・コンペの順位を表示。40人まで、ハンデの上限やダブルパーカットに対応。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.note{font-size:.85rem;color:var(--sub)}
+.opts>div{min-width:0}
+.opts h3{font-size:.95rem;margin:4px 0 0;display:flex;align-items:center;gap:6px}
+.md{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0 12px}
+.md.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.md label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-align:center;min-height:46px;padding:6px 4px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:700;font-size:.9rem;line-height:1.35;cursor:pointer}
+.md small{font-weight:500;font-size:.72rem;color:var(--sub)}
+.md input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0}
+.md label:has(input:checked){background:var(--accent);color:#fff;border-color:var(--accent)}
+.md label:has(input:checked) small{color:#dbeafe}
+.md label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts .md{margin:0}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g2>div{min-width:0}
+.tm{display:flex;align-items:center;gap:6px}
+.opts .tm input{width:100%;min-width:0;font-size:16px}
+.opts select{width:100%;font-size:16px}
+.tm span{flex:none;font-size:.9rem;white-space:nowrap}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.quick button{padding:6px 11px;font-size:.84rem;min-height:36px;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.7rem;font-weight:800;color:#1d4ed8;line-height:1.35;overflow-wrap:anywhere}
+.res .big small{font-size:.95rem;font-weight:600;color:var(--sub)}
+.res .sub{margin:6px 0 0;font-size:.92rem;line-height:1.8}
+.res svg{display:block;width:100%;height:auto;margin:10px 0 2px}
+.res ol,.res ul{margin:8px 0 0;padding-left:1.4em;line-height:1.8;font-size:.95rem}
+.warn{color:#b45309;font-weight:700;line-height:1.6;margin:6px 0 0;font-size:.92rem}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+.tw table{width:100%;border-collapse:collapse;font-size:.9rem}
+.tw th,.tw td{border-bottom:1px solid var(--line);padding:8px;text-align:right;white-space:nowrap}
+.tw th:first-child,.tw td:first-child{text-align:left}
+.tw th{background:#f8fafc;color:var(--sub);font-size:.8rem}
+.tw tr:last-child td{border-bottom:0}
+.tw tr.on td{background:#eff6ff;font-weight:700}
+.md.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g2{align-items:end}
+@media(max-width:350px){.md label{font-size:.8rem}.md small{font-size:.66rem}}
+.opts[id=set]{display:block}#set>summary,.res summary{cursor:pointer;font-weight:700;padding:4px 0}.in2{display:grid;gap:10px;margin-top:8px}.opts input[type=text],.opts .g2 input{width:100%;font-size:16px;min-width:0}main [hidden]{display:none!important}
+.ck{display:flex;align-items:center;gap:8px;font-weight:700;font-size:.92rem;min-height:36px}.ck input{width:20px;height:20px}
+.r9{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;margin-bottom:4px}.r9 button{padding:3px 0;min-height:44px;background:#fff;color:#111827;border:1px solid var(--line);border-radius:8px;font-weight:800;font-size:1rem;line-height:1.2}.r9 small{display:block;font-size:.68rem;color:var(--sub);font-weight:600}.r9 .on{background:#16a34a;color:#fff;border-color:#16a34a}.r9 .on small{color:#dcfce7}.r9 button:disabled{opacity:.6}
+#pl{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:6px;margin:12px 0}#pl button{background:var(--card);color:#111827;border:2px solid var(--line);border-radius:12px;padding:6px 2px;min-width:0;line-height:1.25}#pl span{display:block;font-size:.8rem;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#pl b{display:block;font-size:1.4rem}#pl small{font-size:.72rem;color:var(--sub)}#pl .on{border-color:#16a34a;background:#f0fdf4}
+.nv{display:grid;grid-template-columns:48px 1fr 48px;gap:8px;align-items:center;text-align:center}.nv b{display:block;font-size:1.2rem}.nv small{color:var(--sub);font-weight:700}.nv button{padding:0;min-height:44px}
+.kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.kp.p5{grid-template-columns:repeat(4,minmax(0,1fr))}.kp button{min-height:52px;padding:2px 0;background:#f1f5f9;color:#111827;border:1px solid var(--line);border-radius:10px;font-weight:800;font-size:1.2rem;line-height:1.15}.kp small{display:block;font-size:.66rem;font-weight:600;color:var(--sub);min-height:.8em}.kp .pa{border:2px solid #16a34a}.kp .on{background:#16a34a;color:#fff}.kp .on small{color:#dcfce7}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.sub2{background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;font-weight:700;font-size:.9rem;padding:8px 6px}.sub2:disabled{opacity:.45}
+.sc{width:100%;table-layout:fixed;border-collapse:collapse;margin:8px 0;font-size:.9rem;text-align:center}.sc th,.sc td{border:1px solid var(--line);padding:4px 0;overflow:hidden}.sc th{background:#f0fdf4;font-size:.78rem}.sc th:first-child,.sc td:first-child{width:12.5%;font-size:.7rem;font-weight:700}.sc th.now{background:#16a34a;color:#fff}.sc .pr td{color:var(--sub);font-size:.8rem}.sc [data-o]{cursor:pointer;font-weight:800}.sc span{display:inline-block;width:21px;line-height:19px;border:1.500px solid transparent}.sc .z{color:#cbd5e1}.sc .b{border-color:#dc2626;border-radius:50%;color:#dc2626}.sc .e{border:3px double #dc2626;border-radius:50%;color:#dc2626;line-height:16px}.sc .g{border-color:#64748b}.sc .d{border-color:#1d4ed8;background:#dbeafe}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:8px 0 4px}.kv div{background:#f1f5f9;border-radius:10px;padding:7px 4px;text-align:center}.kv span{display:block;font-size:.76rem;color:var(--sub);font-weight:700}.kv b{font-size:1.2rem}
+.lgl{list-style:none;padding:0!important}.lgl li{display:grid;grid-template-columns:1fr auto;gap:0 10px;align-items:center;border-top:1px solid var(--line);padding:6px 0;line-height:1.4!important}.lgl li b{text-align:right;font-size:1.15rem}.lgl li small{color:var(--sub)}.lgl button{padding:4px 12px;min-height:34px}.tw td.nm{text-align:left;white-space:normal;overflow-wrap:anywhere}.nm small{color:#15803d;font-weight:700}
+@media(max-width:350px){.sc span{width:18px}.sc{font-size:.82rem}.tw th,.tw td{padding:8px 4px}}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>ゴルフのスコア計算</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">打数を押すだけでスコアを計算。コンペの幹事さんには、新ペリアのハンデと順位の自動計算も可能。</p>
+<p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
+<div class="md n3"><label><input type="radio" name="mode" id="m1" value="1" checked><span>スコア</span><small>ホールごとに</small></label><label><input type="radio" name="mode" id="m2" value="2"><span>コンペの順位</span><small>新ペリアなど</small></label><label><input type="radio" name="mode" id="m3" value="3"><span>かんたん計算</span><small>ハンデだけ</small></label></div>
+<div id="b1">
+  <details class="opts" id="set"><summary>コースとメンバー</summary><div class="in2">
+    <div><div class="lbl"><label for="cs">コースの名前（あれば）</label> <button type="button" class="i" data-tip="ゴルフ場の名前です。記録を残すときに使います。" aria-label="説明">i</button></div><input id="cs" type="text" maxlength="24" autocomplete="off"></div>
+    <div class="lbl" style="margin:0">各ホールのパー <button type="button" class="i" data-tip="そのホールを何打で上がるのが基準かという数です。スコアカードを見て、数字を押すと 3→4→5→6 と変わります。はじめは全部4です。" aria-label="説明">i</button></div>
+    <div id="pr"></div><p class="note" id="ps" style="margin:0"></p>
+    <div class="lbl" style="margin:0">メンバー <button type="button" class="i" data-tip="40人まで入れられます。空欄のままなら「1人目」のように表示します。" aria-label="説明">i</button></div><div id="mb" class="g2"></div>
+    <div class="btns" style="margin:0"><button type="button" class="sub2" id="ad">＋人を足す</button><button type="button" class="sub2" id="rm">最後の人をへらす</button></div>
+    <label class="ck"><input type="checkbox" id="pt"> パットの数も記録する</label> 
+    <h3>打数を入れた後の進み方 <button type="button" class="i" data-tip="ラウンド中は「次の人」、後からカードを見てまとめて入れるときは「次のホール」が便利です。" aria-label="説明">i</button></h3>
+    <div class="md "><label><input type="radio" name="go" id="g1" value="p" checked><span>次の人へ</span><small>ラウンド中</small></label><label><input type="radio" name="go" id="g2" value="h"><span>次のホールへ</span><small>まとめて入力</small></label></div>
+  </div></details>
+  <div id="pl"></div>
+  <div class="opts" id="kb"></div>
+  <div class="res" id="cd" aria-live="polite"></div>
+  <div class="btns"><button type="button" class="sub2" id="sv">1人目のスコアを記録</button><button type="button" class="sub2" id="nw">新しいラウンド</button></div>
+  <div id="lg"></div>
+</div>
+<div id="b2">
+  <div class="opts">
+    <h3>ハンデの決め方 <button type="button" class="i" data-tip="コンペで、上手な人もはじめての人も同じように楽しめるように、スコアから引く数（ハンデ）の決め方です。" aria-label="説明">i</button></h3>
+    <div class="md "><label><input type="radio" name="hm" id="h1" value="12" checked><span>新ペリア</span><small>隠し12ホール</small></label><label><input type="radio" name="hm" id="h2" value="6"><span>ペリア</span><small>隠し6ホール</small></label><label><input type="radio" name="hm" id="h3" value="9"><span>新新ペリア</span><small>隠し9ホール</small></label><label><input type="radio" name="hm" id="h4" value="0"><span>自分のハンデ</span><small>なしなら空欄</small></label></div>
+    <div id="hd"><div class="lbl">隠しホール <button type="button" class="i" data-tip="ハンデの計算に使うホールです。みんなが終わるまで、どのホールかは秘密にします。自動で選ぶと、前半と後半が同じになるように、パーの合計も合わせて選びます。" aria-label="説明">i</button></div><div id="hh"></div><p class="note" id="hp" style="margin:4px 0"></p><div class="btns" style="margin:0"><button type="button" class="sub2" id="rd">自動で選ぶ</button><button type="button" class="sub2" id="sh"></button></div></div>
+    <div id="hu" class="g2"></div>
+    <div class="g2" id="ho"><div id="d-mx"><div class="lbl"><label for="mx">ハンデの上限</label> <button type="button" class="i" data-tip="ハンデが大きくなりすぎないようにする決まりです。36にするコンペが多いです。" aria-label="説明">i</button></div><select id="mx"><option value="0">なし</option><option value="36">36まで</option><option value="40">40まで</option><option value="50">50まで</option></select></div><div id="d-ct"><div class="lbl"><label for="ct">打数のカット</label> <button type="button" class="i" data-tip="1ホールでたくさんたたいたとき、ハンデの計算ではその打数を決まった数までにします。順位に使う合計のスコアはそのままです。" aria-label="説明">i</button></div><select id="ct"><option value="0">なし</option><option value="d">ダブルパー（パーの2倍）</option><option value="3">トリプルボギー（＋3）</option></select></div></div>
+    <div id="d-ti"><div class="lbl"><label for="ti">ネットが同じとき</label> <button type="button" class="i" data-tip="同じネットの人がいたときの決め方です。コンペによってちがうので、始める前に決めておきます。" aria-label="説明">i</button></div><select id="ti"><option value="h">ハンデが少ない人が上</option><option value="s">同じ順位にする</option></select></div>
+  </div>
+  <div class="res" id="rk" aria-live="polite"></div>
+</div>
+<div id="b3">
+  <div class="opts">
+    <div class="md n3"><label><input type="radio" name="qm" id="q1" value="12" checked><span>新ペリア</span><small>12ホール</small></label><label><input type="radio" name="qm" id="q2" value="6"><span>ペリア</span><small>6ホール</small></label><label><input type="radio" name="qm" id="q3" value="9"><span>新新ペリア</span><small>9ホール</small></label></div>
+    <div class="g2"><div id="d-qg"><div class="lbl"><label for="qg">18ホールの合計</label> <button type="button" class="i" data-tip="全部の打数の合計（グロス）です。" aria-label="説明">i</button></div><div class="tm"><input id="qg" type="number" inputmode="decimal" step="any" min="0" placeholder="例: 95"><span>打</span></div></div><div id="d-qh"><div class="lbl"><label for="qh">隠しホールの合計</label> <button type="button" class="i" data-tip="隠しホールだけの打数の合計です。" aria-label="説明">i</button></div><div class="tm"><input id="qh" type="number" inputmode="decimal" step="any" min="0" placeholder="例: 63"><span>打</span></div></div><div id="d-qp"><div class="lbl"><label for="qp">コースのパー</label> <button type="button" class="i" data-tip="18ホールのパーの合計です。空欄なら72で計算します。" aria-label="説明">i</button></div><div class="tm"><input id="qp" type="number" inputmode="decimal" step="any" min="0" placeholder="空欄は72"></div></div><div id="d-qx"><div class="lbl"><label for="qx">ハンデの上限</label> <button type="button" class="i" data-tip="36にするコンペが多いです。" aria-label="説明">i</button></div><select id="qx"><option value="0">なし</option><option value="36">36まで</option><option value="40">40まで</option><option value="50">50まで</option></select></div></div>
+  </div>
+  <div class="res" id="r3" aria-live="polite"></div>
+</div>
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>ゴルフのスコアとハンデの計算</h2>
+<p>ラウンド中のスコアをスマホでつけて、コンペの順位まで出せるツールです。打数を押すだけで、合計とパーとの差が出ます。幹事さんが大変な<mark class="t">新ペリア</mark>の計算も、自動でできます。</p>
+<h3>スコアの言葉</h3>
+<p><mark class="t">パー</mark>は、そのホールの基準の打数です。1打少なければ<mark class="t">バーディ</mark>、2打少なければイーグル、1打多ければ<mark class="t">ボギー</mark>、2打多ければダブルボギー（ダボ）といいます。18ホールのパーの合計は、<b>72</b>のコースがほとんどです。</p>
+<h3>グロス・ハンデ・ネット</h3>
+<p><mark class="t">グロス</mark>は実際に打った数の合計、<mark class="t">ハンデ</mark>はそこから引く数、<mark class="t">ネット</mark>は引いた後の数です。<mark class="k">コンペでは、ネットが少ない人が上の順位になります。</mark>かけっこで、足のおそい人のスタートを少し前にするのと同じ考え方です。</p>
+<h3>新ペリアの計算のしかた</h3>
+<ul><li>18ホールから、パーの合計が48になるように<b>12ホール</b>をこっそり選びます。</li><li>（隠しホールの打数の合計 × <b>1.5</b> − <b>72</b>）× <b>0.8</b> ＝ ハンデ</li><li>グロス − ハンデ ＝ ネット</li></ul>
+<p>たとえば、グロス95で隠しホールの合計が63なら、63 × 1.5 ＝ 94.5、94.5 − 72 ＝ 22.5、22.5 × 0.8 ＝ <b>18.0</b> がハンデ。ネットは 95 − 18 ＝ <b>77.0</b>です。<mark class="k">隠しホールでたくさんたたいた人ほどハンデがふえるので、運の楽しさもあります。</mark></p>
+<h3>始める前に決めておくこと</h3>
+<p>ハンデの上限（36が多い）、打数のカット、ネットが同じときの順位は、コンペによってちがいます。あとでもめないように、スタートの前にみんなに伝えておきましょう。ゴルフ場に集計をたのむときは、そちらの決まりが優先です。ここで出るハンデは、その日のコンペだけのもので、公式のハンディキャップではありません。</p>
+<p>入れた名前とスコアは、この端末の中だけに保存されます。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>「コースとメンバー」で、パーと名前を入れます。</li><li>ホールごとに打数を押します。</li><li>「コンペの順位」で隠しホールを選ぶと、ハンデと順位が出ます。</li></ol>
+  <div class="tips">💡 グロスと隠しホールの合計がわかっているときは「かんたん計算」がはやいです。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+
+const $=i=>document.getElementById(i),KEY='benri-golf-v1',rv=n=>document.querySelector(`input[name=${n}]:checked`).value,setR=(n,v)=>{const e=document.querySelector(`input[name=${n}][value="${v}"]`);if(e)e.checked=true};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),tip=(l,x)=>`${l} <button type="button" class="i" data-tip="${x}" aria-label="説明">i</button>`;
+const bk=()=>({n:'',h:'',s:Array(18).fill(0),t:Array(18).fill(null)});
+let S={mode:'1',cs:'',par:Array(18).fill(4),p:[bk()],c:0,o:0,pt:false,go:'p',hm:'12',hid:[],show:false,mx:'36',ct:'0',ti:'h',log:[],q:{m:'12',g:'',h:'',p:'',x:'36'}},ask='',ph=false;
+try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&Array.isArray(d.p)&&d.p.length)S=Object.assign(S,d)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}},sum=a=>a.reduce((x,y)=>x+(y||0),0),nm=i=>S.p[i].n.trim()||`${i+1}人目`,r1=x=>Math.round(x*10)/10+0,pm=x=>x>0?'+'+x:x===0?'±0':'−'+-x;
+const cnt=p=>p.s.filter(Boolean).length,dif=p=>p.s.reduce((a,v,i)=>a+(v?v-S.par[i]:0),0);
+const NM=(v,p)=>v===1?'ホールインワン':v-p<=-3?'アルバトロス':['イーグル','バーディ','パー','ボギー','ダブルボギー','トリプルボギー'][v-p+2]||`＋${v-p}`;
+const cell=(v,p)=>!v?'<span class="z">−</span>':`<span class="${v-p<=-2?'e':v-p===-1?'b':v===p?'':v-p===1?'g':'d'}">${v}</span>`;
+// ---- スコア ----
+function draw(){const P=S.p[S.c],par=S.par[S.o];
+  $('pr').innerHTML=[0,9].map(k=>`<div class="r9">${S.par.slice(k,k+9).map((v,i)=>`<button type="button" data-h="${k+i}" aria-label="${k+i+1}番ホール パー${v}"><small>${k+i+1}</small>${v}</button>`).join('')}</div>`).join('');
+  const pa=sum(S.par);$('ps').textContent=`パーの合計: ${pa}（前半${sum(S.par.slice(0,9))}・後半${sum(S.par.slice(9))}）${pa===72?'':'　※多くのコースは72です'}`;
+  if($('mb').children.length!==S.p.length)$('mb').innerHTML=S.p.map((p,i)=>`<div><div class="lbl"><label for="n${i}">${i+1}人目</label></div><input id="n${i}" data-n="${i}" type="text" maxlength="12" autocomplete="off" value="${esc(p.n)}"></div>`).join('');
+  $('rm').disabled=S.p.length<2;$('rm').textContent=ask==='rm'?'もう一度押すとスコアも消えます':'最後の人をへらす';$('ad').disabled=S.p.length>=40;
+  $('pl').innerHTML=S.p.map((p,i)=>`<button type="button" data-p="${i}" class="${i===S.c?'on':''}" aria-pressed="${i===S.c}"><span>${esc(nm(i))}</span><b>${cnt(p)?sum(p.s):'−'}</b><small>${cnt(p)?`${pm(dif(p))}・${cnt(p)}H`:'まだ'}</small></button>`).join('');
+  const v=P.s[S.o],all=S.p.every(p=>cnt(p)===18);
+  $('kb').innerHTML=`<div class="nv"><button type="button" class="sub2" data-m="-1" aria-label="前のホール">◀</button><div><b>${S.o+1}番ホール</b><small>パー${par}　${esc(nm(S.c))}${v?`: ${v}打（${NM(v,par)}）`:''}</small></div><button type="button" class="sub2" data-m="1" aria-label="次のホール">▶</button></div>`+
+    (ph?`<div class="lbl" style="margin:0">パットの数 ${tip('','グリーンの上でパターを使って打った回数です。')}</div><div class="kp p5">${[0,1,2,3,4,5].filter(k=>k<=v).map(k=>`<button type="button" data-t="${k}">${k}</button>`).join('')}<button type="button" data-t="x"><small>とばす</small></button></div>`:
+    `<div class="kp">${Array.from({length:12},(_,i)=>i+1).map(k=>`<button type="button" data-v="${k}" class="${k===v?'on':''} ${k===par?'pa':''}">${k}<small>${k===1?'':k-par>=4||k-par<-2?'':NM(k,par).replace('ダブルボギー','ダボ').replace('トリプルボギー','トリプル')}</small></button>`).join('')}</div><div class="btns" style="margin:0"><button type="button" class="sub2" data-u="1" ${v?'':'disabled'}>＋1打</button><button type="button" class="sub2" data-u="0" ${v?'':'disabled'}>このホールを消す</button></div>`);
+  const half=k=>{const s=P.s.slice(k,k+9),r=S.par.slice(k,k+9),t=P.t.slice(k,k+9);return`<table class="sc"><tr><th>${k?'IN':'OUT'}</th>${r.map((_,i)=>`<th class="${k+i===S.o?'now':''}">${k+i+1}</th>`).join('')}<th>計</th></tr><tr class="pr"><td>パー</td>${r.map(x=>`<td>${x}</td>`).join('')}<td>${sum(r)}</td></tr><tr><td>打</td>${s.map((x,i)=>`<td data-o="${k+i}">${cell(x,r[i])}</td>`).join('')}<td><b>${sum(s)||''}</b></td></tr>${S.pt?`<tr class="pr"><td>パット</td>${t.map(x=>`<td>${x===null?'':x}</td>`).join('')}<td>${t.some(x=>x!==null)?sum(t):''}</td></tr>`:''}</table>`};
+  const C={};P.s.forEach((x,i)=>{if(x){const d=x-S.par[i],k=x===1||d<=-2?'イーグル以上':d===-1?'バーディ':d===0?'パー':d===1?'ボギー':'ダボ以上';C[k]=(C[k]||0)+1}});const T=P.t.filter(x=>x!==null);
+  $('cd').innerHTML=`<div class="lb">${tip(`${esc(nm(S.c))}のスコアカード`,'○はバーディ、◎はイーグル以上、□はボギー、色つきの□はダブルボギー以上です。打数を押すと、そのホールを直せます。')}</div><div class="big">${cnt(P)?`${sum(P.s)} <small>打（${pm(dif(P))}）${cnt(P)<18?`・${cnt(P)}ホール`:''}</small>`:'<small>打数を押すと、ここに合計が出ます</small>'}</div>${half(0)}${half(9)}`+(cnt(P)?`<div class="sub">${['イーグル以上','バーディ','パー','ボギー','ダボ以上'].filter(k=>C[k]).map(k=>`${k} ${C[k]}`).join('・')}${T.length?`<br>パット 合計${sum(T)}・1ホール平均 ${(sum(T)/T.length).toFixed(1)}`:''}${cnt(P)<18&&cnt(P)>2?`<br>このペースなら、18ホールで約${Math.round(sum(S.par)+dif(P)/cnt(P)*18)}打`:''}</div>`:'')+(all&&S.p.length>1?'<p class="note">全員分がそろいました。「コンペの順位」で結果が見られます。</p>':'');
+  $('sv').disabled=cnt(S.p[0])<9;$('nw').textContent=ask==='nw'?'もう一度押すと打数が消えます':'新しいラウンド';$('nw').disabled=!S.p.some(cnt);
+  const L=S.log;$('lg').innerHTML=!L.length?'':`<div class="res"><div class="lb">${tip('これまでの記録','18ホールの記録だけで、平均とベストを計算します。')}</div>${(()=>{const f=L.filter(x=>x.k===18);return f.length?`<div class="kv"><div><span>平均</span><b>${(sum(f.map(x=>x.g))/f.length).toFixed(1)}</b></div><div><span>ベスト</span><b>${Math.min(...f.map(x=>x.g))}</b></div></div>`:''})()}<ul class="lgl">${L.map((x,i)=>`<li><span>${esc(x.d)}　${esc(x.c||'コース名なし')}</span><b>${x.g}</b><small>${pm(x.g-x.p)}${x.k<18?`・${x.k}H`:''}${x.t?`・${x.t}パット`:''}</small><button type="button" class="sub2" data-l="${i}">${ask==='l'+i?'本当に消す':'消す'}</button></li>`).join('')}</ul></div>`;
+  comp();quick();$('b1').hidden=S.mode!=='1';$('b2').hidden=S.mode!=='2';$('b3').hidden=S.mode!=='3'}
+function step(){ph=false;if(S.go==='h'){if(S.o<17)S.o++;else{const i=S.p.findIndex(p=>cnt(p)<18);if(i>=0){S.c=i;S.o=S.p[i].s.findIndex(v=>!v)}}}else{const i=S.p.findIndex(p=>!p.s[S.o]);if(i>=0)S.c=i;else if(S.o<17){S.o++;S.c=Math.max(0,S.p.findIndex(p=>!p.s[S.o]))}}}
+const go=()=>{ask='';save();draw()};
+$('kb').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.classList.contains('i'))return;const d=b.dataset,P=S.p[S.c];if(d.m){ph=false;S.o=(S.o+ +d.m+18)%18}else if(d.v){P.s[S.o]=+d.v;if(P.t[S.o]>+d.v)P.t[S.o]=null;if(S.pt)ph=true;else step()}else if(d.t!==undefined){P.t[S.o]=d.t==='x'?null:+d.t;step()}else if(d.u==='1')P.s[S.o]=Math.min(30,P.s[S.o]+1);else if(d.u==='0'){P.s[S.o]=0;P.t[S.o]=null}go()});
+$('pl').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.c=+b.dataset.p;ph=false;go()}});
+$('cd').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(b){S.o=+b.dataset.o;ph=false;go()}});
+$('pr').addEventListener('click',e=>{const b=e.target.closest('button');if(b){const i=+b.dataset.h;S.par[i]=S.par[i]>=6?3:S.par[i]+1;go()}});
+$('ad').addEventListener('click',()=>{S.p.push(bk());go()});
+$('rm').addEventListener('click',()=>{const l=S.p[S.p.length-1];if(cnt(l)&&ask!=='rm'){ask='rm';draw();return}S.p.pop();S.c=Math.min(S.c,S.p.length-1);go()});
+$('nw').addEventListener('click',()=>{if(ask!=='nw'){ask='nw';draw();return}S.p.forEach(p=>{p.s=Array(18).fill(0);p.t=Array(18).fill(null)});S.c=S.o=0;S.hid=[];S.show=false;ph=false;go()});
+$('sv').addEventListener('click',()=>{const p=S.p[0],d=new Date(),k=cnt(p);S.log.unshift({d:`${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}`,c:S.cs.trim(),g:sum(p.s),p:sum(p.s.map((v,i)=>v?S.par[i]:0)),k,t:sum(p.t)});S.log=S.log.slice(0,100);go()});
+$('lg').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;const k='l'+b.dataset.l;if(ask!==k){ask=k;draw();return}S.log.splice(+b.dataset.l,1);go()});
+// ---- コンペ ----
+const NH={12:'新ペリア',6:'ペリア',9:'新新ペリア',0:'自分のハンデ'};
+const pick=(from,n,want)=>{let best=null,bd=1e9;for(let k=0;k<400;k++){const a=from.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}const c=a.slice(0,n),d=Math.abs(sum(c.map(i=>S.par[i]))-want);if(d<bd){bd=d;best=c}if(!d)break}return best};
+const F=Array.from({length:9},(_,i)=>i),B=F.map(i=>i+9);
+function auto(){const n=+S.hm,P=sum(S.par),w=P*n/18;if(n===9){const k=Math.random()<.5?5:4,a=pick(F,k,Math.round(w*k/9));S.hid=a.concat(pick(B,9-k,w-sum(a.map(i=>S.par[i]))))}else{const a=pick(F,n/2,Math.round(w/2));S.hid=a.concat(pick(B,n/2,w-sum(a.map(i=>S.par[i]))))}S.hid.sort((a,b)=>a-b)}
+const cut=(v,p)=>S.ct==='d'?Math.min(v,p*2):S.ct==='3'?Math.min(v,p+3):v;
+function hc(p){const n=+S.hm;if(!n)return{h:r1(parseFloat(p.h)||0)};const N=sum(S.hid.map(i=>cut(p.s[i],S.par[i]))),k=18/n,raw=r1((N*k-sum(S.par))*.8),h=+S.mx?Math.min(raw,+S.mx):raw;return{h,raw,N,k}}
+function comp(){const n=+S.hm;$('hd').hidden=!n;$('ho').hidden=!n;$('hu').hidden=!!n;
+  if(!n&&$('hu').dataset.k!==String(S.p.length)){$('hu').dataset.k=S.p.length;$('hu').innerHTML=S.p.map((p,i)=>`<div><div class="lbl"><label for="hc${i}"></label></div><input id="hc${i}" data-hc="${i}" type="number" inputmode="decimal" step="any" placeholder="例: 20" value="${esc(p.h)}"></div>`).join('')}
+  if(!n)S.p.forEach((_,i)=>document.querySelector(`label[for=hc${i}]`).textContent=nm(i)+'のハンデ');
+  const see=S.show||!S.hid.length;$('hh').innerHTML=[0,9].map(k=>`<div class="r9">${F.map(i=>{const o=k+i,on=see&&S.hid.includes(o);return`<button type="button" data-x="${o}" class="${on?'on':''}" aria-pressed="${on}" ${see?'':'disabled'}><small>${see?'P'+S.par[o]:'?'}</small>${o+1}</button>`}).join('')}</div>`).join('');
+  const hp=sum(S.hid.map(i=>S.par[i]));$('hp').textContent=!S.hid.length?`ホールの番号を押して${n}個選ぶか、「自動で選ぶ」を押します。`:`${S.hid.length}/${n}ホール選びました。`+(see?`パーの合計は${hp}です。${S.hid.length===n&&hp!==sum(S.par)*n/18?`（ふつうは${r1(sum(S.par)*n/18)}になるように選びます）`:''}`:'中身はかくしています。');$('sh').textContent=S.show?'かくす':'見る・自分で選ぶ';$('sh').hidden=!S.hid.length;
+  const D=S.p.map((p,i)=>({p,i})),ok=D.filter(x=>cnt(x.p)===18),no=D.filter(x=>cnt(x.p)<18),E=$('rk');comp.txt='';
+  if(!ok.length)return E.innerHTML='<div class="sub" style="margin:0">「スコア」で18ホール分の打数を入れると、ここに順位が出ます。</div>';if(n&&S.hid.length!==n)return E.innerHTML=`<div class="sub" style="margin:0">隠しホールを${n}個選ぶと、順位が出ます。</div>`;
+  const R=ok.map(x=>{const h=hc(x.p),g=sum(x.p.s);return{...x,...h,g,net:r1(g-h.h)}}).sort((a,b)=>a.net-b.net||(S.ti==='h'?a.h-b.h:0)||a.i-b.i);R.forEach((x,k)=>{const q=R[k-1];x.r=q&&q.net===x.net&&(S.ti==='s'||q.h===x.h)?q.r:k+1});
+  const bg=Math.min(...R.map(x=>x.g)),bb=R.length>=4&&!no.length?R[R.length-2]:null,x=R[0];
+  E.innerHTML=`<div class="lb">${tip(`コンペの順位（${NH[n]}）`,'Gはグロス（全部の打数）、HCはハンデ、Nはネット（G−HC）です。ネットが少ない人が上です。')}</div><div class="tw"><table><tr><th>位</th><th style="text-align:left">名前</th><th>G</th><th>HC</th><th>N</th></tr>${R.map(x=>`<tr class="${x.r===1?'on':''}"><td>${x.r===1?'🏆':x.r}</td><td class="nm">${esc(nm(x.i))}${x.g===bg&&R.length>1?' <small>ベスグロ</small>':''}${x===bb?' <small>ブービー</small>':''}</td><td>${x.g}</td><td>${x.h.toFixed(1)}</td><td><b>${x.net.toFixed(1)}</b></td></tr>`).join('')}</table></div>${no.length?`<p class="warn">18ホールそろっていない人: ${no.map(x=>esc(nm(x.i))).join('、')}</p>`:''}`+
+   (n?`<details><summary>ハンデの計算のしかた（${esc(nm(x.i))}）</summary><ol>${S.show?`<li>隠しホール: ${S.hid.map(i=>i+1).join('・')}番</li>`:''}<li>隠し${n}ホールの打数の合計 ＝ ${x.N}${S.ct!=='0'?'（カットした後）':''}</li><li>18ホール分にする: ${x.N} × ${x.k} ＝ ${r1(x.N*x.k)}</li><li>パーを引く: ${r1(x.N*x.k)} − ${sum(S.par)} ＝ ${r1(x.N*x.k-sum(S.par))}</li><li>0.8をかける: ハンデ <b>${x.raw.toFixed(1)}</b>${x.raw>x.h?`　→ 上限の ${x.h}`:''}</li><li>ネット ＝ ${x.g} − ${x.h<0?`（−${-x.h}）`:x.h} ＝ <b>${x.net.toFixed(1)}</b></li></ol></details>`:'')+(R.some(x=>x.h<0)?'<p class="note">ハンデがマイナスの人は、その分がスコアに足されます。</p>':'');
+  comp.txt=`⛳ コンペの順位（${NH[n]}）${S.cs.trim()?' '+S.cs.trim():''}\n`+R.map(x=>`${x.r}位 ${nm(x.i)} G${x.g} HC${x.h.toFixed(1)} N${x.net.toFixed(1)}`).join('\n')}
+$('hh').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const o=+b.dataset.x,k=S.hid.indexOf(o);if(k>=0)S.hid.splice(k,1);else if(S.hid.length<+S.hm)S.hid.push(o);S.hid.sort((a,b)=>a-b);S.show=true;go()});
+$('rd').addEventListener('click',()=>{auto();S.show=false;go()});$('sh').addEventListener('click',()=>{S.show=!S.show;go()});
+// ---- かんたん計算 ----
+function quick(){const q=S.q,g=parseFloat(q.g)||0,h=parseFloat(q.h)||0,P=parseFloat(q.p)||72,n=+q.m,E=$('r3');quick.txt='';if(!g||!h)return E.innerHTML='<div class="sub" style="margin:0">合計と、隠しホールの合計を入れると、ハンデとネットが出ます。</div>';if(g<0||h<0||h>=g)return E.innerHTML='<p class="warn" style="margin:0">隠しホールの合計は、18ホールの合計より少なくなります。数字を確かめてください。</p>';
+  const k=18/n,raw=r1((h*k-P)*.8),x=+q.x?Math.min(raw,+q.x):raw,net=r1(g-x);E.innerHTML=`<div class="kv"><div><span>ハンデ</span><b>${x.toFixed(1)}</b></div><div><span>ネット</span><b>${net.toFixed(1)}</b></div></div><ol><li>${h} × ${k} ＝ ${r1(h*k)}</li><li>${r1(h*k)} − ${P} ＝ ${r1(h*k-P)}</li><li>${r1(h*k-P)} × 0.8 ＝ ハンデ <b>${raw.toFixed(1)}</b>${raw>x?` → 上限の${x}`:''}</li><li>${g} − ${x<0?`（−${-x}）`:x} ＝ ネット <b>${net.toFixed(1)}</b></li></ol>`;quick.txt=`⛳ ${NH[n]}: グロス${g}・ハンデ${x.toFixed(1)}・ネット${net.toFixed(1)}`}
+function put(){setR('mode',S.mode);$('cs').value=S.cs;$('pt').checked=S.pt;setR('go',S.go);setR('hm',S.hm);['mx','ct','ti'].forEach(k=>$(k).value=S[k]);setR('qm',S.q.m);[['qg','g'],['qh','h'],['qp','p'],['qx','x']].forEach(([i,k])=>$(i).value=S.q[k])}
+const mainEl=document.querySelector('main');['input','change'].forEach(t=>mainEl.addEventListener(t,e=>{const x=e.target;if(x.dataset.n!==undefined)S.p[x.dataset.n].n=x.value;else if(x.dataset.hc!==undefined)S.p[x.dataset.hc].h=x.value;else if(!x.closest('#b1,#b2,#b3')&&x.name!=='mode')return;
+  S.mode=rv('mode');S.cs=$('cs').value;S.pt=$('pt').checked;if(!S.pt)ph=false;S.go=rv('go');const m=rv('hm');if(m!==S.hm){S.hm=m;S.hid=[];S.show=false}['mx','ct','ti'].forEach(k=>S[k]=$(k).value);S.q={m:rv('qm'),g:$('qg').value,h:$('qh').value,p:$('qp').value,x:$('qx').value};
+  if(t==='change'&&x.type!=='radio'&&x.type!=='checkbox'&&x.tagName!=='SELECT'){save();return}go()}));
+window.btTouched=()=>S.p.some(cnt)||!!S.q.g;window.btShare=()=>S.mode==='2'?comp.txt:S.mode==='3'?quick.txt:S.p.some(cnt)?`⛳ ${S.cs.trim()||'ゴルフのスコア'}\n`+S.p.filter(cnt).map(p=>`${nm(S.p.indexOf(p))} ${sum(p.s)}（${pm(dif(p))}）${cnt(p)<18?` ${cnt(p)}H`:''}`).join('\n'):'';
+put();$('set').open=!S.p.some(cnt);draw();
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
