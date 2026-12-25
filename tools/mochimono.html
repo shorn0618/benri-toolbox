@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>持ち物チェックリスト作成｜旅行・合宿・就活・試験の持ち物リストをひな形から（印刷・共有OK） | べんりツール箱</title>
+<meta name="description" content="旅行・海外旅行・合宿・就活の面接・試験などのひな形から、持ち物チェックリストをすぐ作れる無料ツール。何泊かと「雨」「海」などを選ぶと必要な物が自動で入り、自分の物も追加できます。カバンに入れたらタップでチェック。印刷や、友だちにリンクで送ることもできます。リストはこの端末の中だけに保存します。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 3px}
+.opts>div{min-width:0}
+.tm{display:flex;align-items:center;gap:5px}
+.opts .tm input[type=number]{width:100%;min-width:0}
+.tm span{white-space:nowrap;font-size:.9rem}
+.tm select{width:auto}
+.quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.quick button{padding:5px 10px;font-size:.82rem;background:#fff;color:#0f766e;border:1px solid #99f6e4;border-radius:999px;font-weight:700}
+.hint{font-size:.8rem;color:var(--sub);margin:3px 0 0;line-height:1.5}
+.res{background:var(--card);border:2px solid #99f6e4;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.85rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.75rem;font-weight:800;color:#0f766e;line-height:1.35}
+.res .big small{font-size:.9rem;font-weight:600;color:var(--sub)}
+.res .sub{margin:6px 0 0;font-size:.92rem;line-height:1.7}
+.stats{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+.stat .n{font-size:1.15rem}
+#msg{font-weight:700;line-height:1.6;margin:4px 0 10px;color:#b45309}
+#msg:empty{display:none}
+h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5em}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.tw table{width:100%;border-collapse:collapse;font-size:.86rem}
+.tw th,.tw td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:right;white-space:nowrap}
+.tw th{background:#f8fafc;color:var(--sub);font-weight:700;font-size:.76rem;white-space:normal}
+.tw th:first-child,.tw td:first-child{text-align:left}
+.tw tr:last-child td{border-bottom:0}
+.tw tr.click{cursor:pointer}
+.tw tr.me td{background:#f0fdfa;font-weight:700}
+.tips2{margin:10px 0 0;padding-left:1.2em;font-size:.9rem;line-height:1.7}
+.tips2:empty{display:none}
+.lists{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px;margin:0 0 6px}
+.lists button{flex:none;background:#fff;color:var(--text);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:700;font-size:.9rem;max-width:15em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lists button.on{background:#0f766e;color:#fff;border-color:#0f766e}
+.lists button.new:not(.on){border-style:dashed;color:#0f766e}
+.tpl{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}
+.tpl label,.opt label{position:relative;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 4px;text-align:center;font-size:.86rem;font-weight:700;cursor:pointer;display:block}
+.tpl span{display:block;font-size:1.5rem;line-height:1.3}
+.tpl input,.opt input{position:absolute;left:0;opacity:0;width:1px;height:1px}
+.tpl label:has(input:checked),.opt label:has(input:checked){background:#ccfbf1;border-color:#0f766e;color:#115e59}
+.tpl label:has(input:focus-visible),.opt label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opt{display:flex;flex-wrap:wrap;gap:6px}
+.opt label{border-radius:999px;padding:7px 13px}
+.go{width:100%;padding:13px;font-weight:700;font-size:1.02rem;background:#0f766e}
+.top{background:var(--card);border:2px solid #99f6e4;border-radius:14px;padding:12px 14px;position:sticky;top:6px;z-index:5;margin:0 0 12px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.top h2{margin:0;font-size:1.08rem;overflow-wrap:anywhere}
+.top .p{display:flex;justify-content:space-between;gap:8px;font-size:.9rem;font-weight:700;margin:4px 0 5px}
+.pb{height:10px;border-radius:99px;background:#e5e7eb;overflow:hidden}.pb i{display:block;height:100%;background:#0d9488;border-radius:99px;transition:width .25s}
+.cat{margin:0 0 12px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.cat h3{display:flex;justify-content:space-between;margin:0;padding:8px 14px;font-size:.88rem;background:#f0fdfa;color:#115e59}
+.it{display:flex;align-items:center;gap:12px;padding:11px 14px;border-top:1px solid var(--line);cursor:pointer;font-size:1rem;line-height:1.5}
+.it input[type=checkbox]{width:24px;height:24px;flex:none;accent-color:#0d9488;margin:0}
+.it .tx{flex:1;min-width:0;overflow-wrap:anywhere}
+.it .tx small{display:block;color:var(--sub);font-size:.78rem}
+.it.on .tx{color:#9ca3af;text-decoration:line-through}
+.it .q{font-weight:700;color:#0f766e;white-space:nowrap}
+.it.ed{cursor:default;gap:6px;padding:8px 10px}
+.it.ed input[type=text]{flex:1;min-width:0;padding:7px 8px}
+.it.ed input[type=number]{width:3.6em;padding:7px 4px;text-align:center}
+.it.ed button{background:transparent;color:#b91c1c;padding:6px 8px;font-size:1.05rem}
+.addr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.addr input,.addr select{width:100%;min-width:0}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;align-items:center}
+.acts button{padding:8px 12px;font-size:.88rem}
+.danger{color:#b91c1c!important;border-color:#fca5a5!important}
+#say{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#1f2328;color:#fff;border-radius:12px;padding:10px 14px;font-size:.9rem;z-index:60;max-width:92vw;display:flex;gap:10px;align-items:center;width:max-content}
+#say button{background:#fff;color:#111827;padding:5px 10px;font-size:.84rem;flex:none}
+.done{text-align:center;font-weight:800;color:#0f766e;padding:10px}
+#imp{background:#fffbeb;border:2px solid #fcd34d;border-radius:14px;padding:12px 14px;margin:0 0 14px}
+#pr{display:none}
+@media print{body{background:#fff}header,footer,main>*:not(#pr),.tipbox,#say{display:none!important}main{padding:0;max-width:none}#pr{display:block;columns:2;column-gap:10mm;font-size:11pt;line-height:1.75}#pr h2{column-span:all;margin:0 0 4mm;font-size:15pt}#pr h3{margin:3mm 0 1mm;font-size:11pt;border-bottom:1px solid #999;break-after:avoid}#pr p{margin:0;break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>持ち物チェックリスト</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">ひな形を選ぶだけで、旅行・合宿・面接・試験の持ち物リストができます。カバンに入れたらタップでチェック。リストはこの端末の中だけに保存します（送信されません）。</p>
+
+<div id="imp" hidden></div>
+<div class="lists" id="ls" role="tablist" aria-label="リストを選ぶ"></div>
+
+<section id="mk">
+<p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します（何泊かが空欄なら日帰り）。</p>
+<div class="opts">
+  <div><div class="lbl">ひな形 <button type="button" class="i" data-tip="作りたいリストに近いものを選びます。あとから自由に足したり消したりできます。「空のリスト」は、自分で1から作るときに使います。" aria-label="説明">i</button></div><div class="tpl" id="tp" role="radiogroup" aria-label="ひな形"></div></div>
+  <div><div class="lbl"><label for="nm">リストの名前</label> <button type="button" class="i" data-tip="「夏合宿」「京都旅行」のように、あとで見てわかる名前をつけます。空欄なら、ひな形の名前になります。" aria-label="説明">i</button></div><input id="nm" type="text" maxlength="30" placeholder="例: 夏合宿" style="width:100%"></div>
+  <div id="nb"><div class="lbl"><label for="nt">何泊？</label> <button type="button" class="i" data-tip="泊まる数です。下着やくつ下の数を、泊数に合わせて入れます。日帰りなら0か空欄のままにします。" aria-label="説明">i</button></div><div class="tm" style="max-width:9em"><input id="nt" type="number" inputmode="numeric" min="0" max="60" step="1" placeholder="例: 2"><span>泊</span></div></div>
+  <div><div class="lbl">あてはまるもの <button type="button" class="i" data-tip="選んだものに合わせて、必要な物をリストに足します。いくつでも選べます。" aria-label="説明">i</button></div><div class="opt" id="op"></div></div>
+  <button type="button" class="go" id="mkb">この内容でリストを作る</button>
+</div>
+</section>
+
+<section id="vw" hidden>
+<div class="top"><h2 id="v-n"></h2><div class="p"><span id="v-c"></span><span id="v-l"></span></div><div class="pb"><i id="v-b"></i></div></div>
+<div id="v-i"></div>
+<div class="opts"><div class="lbl">持ち物を足す <button type="button" class="i" data-tip="リストにない物を足します。「、」や改行で区切ると、いくつかまとめて足せます。「タオル×2」のように書くと、数も入ります。" aria-label="説明">i</button></div>
+  <div class="addr"><input id="ad" type="text" placeholder="例: タオル×2、うちわ" aria-label="足す持ち物" enterkeyhint="done"><button type="button" id="adb">足す</button></div>
+  <div><label for="ac" style="font-size:.88rem">入れる場所</label> <select id="ac" style="max-width:100%"></select></div></div>
+<div class="acts"><button type="button" class="ghost" id="hid">入れた物をかくす</button><button type="button" class="ghost" id="edt">直す・消す</button><button type="button" class="ghost" id="unc">チェックを全部はずす</button><button type="button" class="i" data-tip="「直す・消す」で、名前や数を変えたり、いらない物を消したりできます。「チェックを全部はずす」は、帰りの荷作りや、次の旅行でもう一度使うときに便利です。" aria-label="説明">i</button></div>
+<div class="acts"><button type="button" id="lnk">リンクで送る</button><button type="button" class="ghost" id="cpt">文字でコピー</button><button type="button" class="ghost" id="prb">印刷・PDF</button><button type="button" class="i" data-tip="「リンクで送る」は、このリストの中身が入ったURLを作ります。友だちが開くと、同じリストを自分の端末に足せます。中身はURLの中に入っていて、このサイトには保存されません。チェックの状態は送りません。" aria-label="説明">i</button></div>
+<div class="acts"><button type="button" class="ghost" id="dup">このリストを複製</button><button type="button" class="ghost danger" id="del">このリストを消す</button><button type="button" class="i" data-tip="「複製」は、同じ中身の新しいリストを作ります。「消す」は、2回続けて押したときだけ消えます。" aria-label="説明">i</button></div>
+</section>
+<div id="say" hidden role="status"></div>
+<div id="pr" aria-hidden="true"></div>
+
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>使い方</h2>
+<p>このツールは、<mark class="t">ひな形</mark>を選ぶだけで持ち物チェックリストを作ります。国内旅行・海外旅行・合宿・面接・試験・ライブ・日帰りのおでかけから選び、<b>何泊</b>かと「雨」「海・プール」などを入れると、必要な物が自動で入ります。たとえば2泊の合宿なら、下着やくつ下は3枚（泊数＋1）です。カバンに入れたらタップして<mark class="t">チェック</mark>。あといくつ残っているかが、上のバーですぐわかります。</p>
+<p>忘れ物をへらすコツは、<mark class="k">前の日に一度チェックし、朝しか入れられない物（スマホの充電器・歯ブラシなど）だけを残しておく</mark>ことです。「入れた物をかくす」を押すと、残りだけが見えます。帰りは「チェックを全部はずす」を押して、もう一度同じリストで荷作りすると、宿への置き忘れにも気づけます。</p>
+<p>面接や試験では、<b>受験票・身分証明書・時計</b>など、会場や会社ごとに決まりがあります。<mark class="k">ひな形はよくある例なので、必ず自分の案内（受験票やメール）を見て、足りない物を足してください</mark>。海外旅行では、国によって必要な書類（ビザや電子渡航認証）やパスポートの残りの期間の条件がちがいます。<mark class="t">モバイルバッテリー</mark>は預ける荷物に入れられないので、手荷物に入れ、個数や容量の決まりを航空会社のページで確認しましょう。</p>
+<p>作ったリストは「リンクで送る」で友だちに送れます。リンクを開いた人は、同じリストを自分の端末に足して使えます。グループの合宿や旅行で、持ち物をそろえるときに便利です。紙で使いたいときは「印刷・PDF」を選んでください。リストは<b>この端末の中だけ</b>に保存されるので、ブラウザのデータを消すとなくなります。参加者の出欠や集金は「幹事ツール」、旅行のお金は「外貨の換算・旅行の予算」も使ってみてください。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>ひな形と何泊かを選んで、「リストを作る」を押します。</li><li>足りない物を足し、いらない物は「直す・消す」で消します。</li><li>カバンに入れたら、タップしてチェックします。</li></ol>
+  <div class="tips">💡 帰りの荷作りは「チェックを全部はずす」を押して、もう一度使えます。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const CAT=['大事な物','服','洗面・体','電気の物','書類・文具','あると便利','そのほか'],KEY='benri-mochimono-v1',MAXL=20,MAXI=200;
+// ひな形: [場所, 名前, 数, メモ]。数の 'd'＝泊数＋1、's'＝泊まるときだけ、'n'＝泊数（0なら入れない）
+const B=[[0,'スマートフォン'],[0,'さいふ・現金'],[0,'家のかぎ'],[0,'交通系ICカード・定期券']],
+STAY=[[1,'下着','d'],[1,'くつ下','d'],[1,'着がえ（上）','d'],[1,'着がえ（下）','s'],[1,'パジャマ・部屋着','s'],[2,'歯ブラシ・歯みがき粉','s'],[2,'洗顔・スキンケア','s'],[2,'シャンプー・ボディソープ','s','宿にあれば、いらない'],[2,'くし・整髪料','s'],[5,'ビニール袋（洗濯物入れ）','s']];
+const T={dom:['🧳','国内旅行',[...B,[0,'チケット・予約の確認メール'],[0,'身分証明書'],[0,'マイナ保険証か資格確認書','','旅先で病院に行くとき'],...STAY,[2,'ハンカチ・ティッシュ'],[2,'ばんそうこう'],[3,'充電器・ケーブル'],[3,'モバイルバッテリー','','飛行機では預けず手荷物に'],[5,'エコバッグ'],[5,'飲み物']]],
+over:['✈️','海外旅行',[[0,'パスポート','','残りの期間の条件を、行く国ごとに確認'],[0,'ビザ・電子渡航認証','','必要な国だけ。早めに申しこむ'],[0,'航空券（eチケットの控え）'],[0,'ホテルの予約の控え'],[0,'クレジットカード','','2枚あると安心'],[0,'現金（日本円・現地のお金）'],[0,'スマートフォン'],[0,'家のかぎ'],[0,'海外旅行保険の証書・連絡先'],...STAY,[2,'ハンカチ・ポケットティッシュ'],[2,'ばんそうこう・胃腸薬'],[3,'充電器・ケーブル'],[3,'モバイルバッテリー','','預けられないので手荷物に。決まりは航空会社で確認'],[3,'変換プラグ','','国によって形がちがう'],[3,'eSIM・SIM・Wi-Fiの準備'],[4,'パスポートのコピー','','本体と別の所に入れる'],[4,'ボールペン'],[5,'液体を入れる透明な袋','','国際線の手荷物は、100mlまでの容器に入れる'],[5,'エコバッグ']]],
+camp:['🏕','合宿',[...B,[0,'参加費・集金のお金'],[0,'マイナ保険証か資格確認書'],...STAY,[1,'運動できる服','','活動する場合'],[2,'タオル','d'],[2,'ハンカチ・ティッシュ'],[2,'ばんそうこう・常備薬'],[3,'充電器・ケーブル'],[3,'モバイルバッテリー'],[4,'しおり・日程表'],[4,'筆記用具'],[5,'飲み物・水筒'],[5,'トランプなどのゲーム'],[5,'おかし']]],
+job:['💼','面接・就活',[...B,[0,'会社の住所・電話番号のメモ','','遅れそうなときにすぐ連絡できるように'],[0,'学生証・身分証明書'],[1,'スーツ・シャツ・くつ','','しわと汚れを前の日に確認'],[1,'ベルト・ネクタイ（使う人）'],[1,'予備のストッキング・くつ下'],[2,'ハンカチ・ティッシュ'],[2,'手鏡・くし'],[2,'歯みがきセット・口臭ケア'],[3,'充電器・モバイルバッテリー'],[4,'履歴書・ESのコピー','','出した内容を、待ち時間に読み返す'],[4,'クリアファイル'],[4,'筆記用具（黒のボールペン）'],[4,'メモ帳・手帳'],[4,'会社の案内・求められた書類'],[5,'A4が入るカバン'],[5,'うで時計'],[5,'くつみがきシート'],[5,'飲み物']]],
+exam:['📝','試験・テスト',[[0,'受験票・学生証'],[0,'身分証明書','','必要な試験だけ'],[0,'さいふ・現金'],[0,'スマートフォン','','会場では電源を切る'],[0,'交通系ICカード・定期券'],[4,'えんぴつ・シャープペン','2'],[4,'消しゴム','2'],[4,'シャープペンのしん'],[4,'ボールペン'],[4,'うで時計','','計算や通信ができない物'],[4,'参考書・ノート・六法','','持ちこみできるか確認'],[4,'電卓・定規','','必要な試験だけ'],[2,'ハンカチ・ティッシュ'],[2,'目薬・常備薬'],[1,'はおる物','','会場の温度に合わせる'],[5,'飲み物'],[5,'軽い食べ物・昼ごはん'],[5,'会場の地図']]],
+live:['🎤','ライブ',[...B,[0,'チケット（電子チケットの画面）'],[0,'身分証明書','','本人確認があるとき'],...STAY,[1,'動きやすいくつ'],[2,'タオル'],[2,'汗ふきシート'],[2,'耳せん'],[3,'モバイルバッテリー・ケーブル'],[3,'ペンライト・予備の電池'],[5,'グッズを入れる袋'],[5,'飲み物'],[5,'小さいカバン']]],
+day:['🚃','おでかけ',[...B,[0,'チケット・予約の確認メール'],...STAY,[2,'ハンカチ・ティッシュ'],[2,'ばんそうこう'],[3,'モバイルバッテリー・ケーブル'],[5,'エコバッグ'],[5,'飲み物']]],
+non:['📄','空のリスト',[]]};
+const OP={rain:['☔ 雨',[[5,'折りたたみ傘'],[5,'レインコート'],[1,'ぬれてもいいくつ'],[2,'予備のタオル']]],hot:['☀️ 暑い',[[2,'日焼け止め'],[1,'ぼうし'],[2,'虫よけ・かゆみ止め'],[2,'汗ふきシート'],[5,'うちわ・せんす・小型の扇風機']]],cold:['❄️ 寒い',[[1,'コート・上着'],[1,'手ぶくろ・マフラー'],[1,'あたたかい下着'],[5,'カイロ']]],sea:['🏖 海・プール',[[1,'水着'],[1,'ビーチサンダル'],[2,'バスタオル'],[5,'ゴーグル・浮き輪'],[5,'防水のスマホケース'],[5,'ぬれた物を入れる袋']]],pc:['💻 パソコン',[[3,'ノートパソコン'],[3,'パソコンの充電器'],[3,'イヤホン']]],cos:['💄 メイク',[[2,'メイク道具'],[2,'メイク落とし'],[3,'ヘアアイロン']]],eye:['👓 コンタクト',[[2,'コンタクトレンズ・予備'],[2,'レンズの洗浄液・ケース'],[2,'めがね']]],med:['💊 薬',[[2,'いつも飲んでいる薬','','日数より少し多めに'],[4,'お薬手帳']]]};
+$('tp').innerHTML=Object.keys(T).map((k,i)=>`<label><input type="radio" name="tp" value="${k}"${i?'':' checked'}><span>${T[k][0]}</span>${T[k][1]}</label>`).join('');
+$('op').innerHTML=Object.keys(OP).map(k=>`<label><input type="checkbox" value="${k}">${OP[k][0]}</label>`).join('');
+$('ac').innerHTML=CAT.map((c,i)=>`<option value="${i}"${i===6?' selected':''}>${c}</option>`).join('');
+// 保存の形: {ls:[{id,n,i:[{c,t,q,m,d}]}],cur}
+const S={ls:[],cur:null};let hide=false,ed=false;
+const clean=l=>({id:String(l.id||nid()).slice(0,20),n:String(l.n||'持ち物リスト').slice(0,30),i:(Array.isArray(l.i)?l.i:[]).slice(0,MAXI).filter(x=>x&&x.t).map(x=>({c:CAT[+x.c]?+x.c:6,t:String(x.t).slice(0,60),q:Math.max(1,Math.min(999,Math.floor(+x.q)||1)),m:String(x.m||'').slice(0,60),d:x.d?1:0}))});
+function nid(){return Date.now().toString(36)+Math.floor(Math.random()*1e6).toString(36)}
+function load(){try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&Array.isArray(o.ls)){S.ls=o.ls.slice(0,MAXL).map(clean);S.cur=o.cur}}catch(e){}}
+let warned=false;function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){if(!warned){warned=true;say('この端末に保存できませんでした。ページを閉じるとリストが消えます')}}}
+const cur=()=>S.ls.find(l=>l.id===S.cur);
+let st=0;function say(t,undo){const b=$('say');b.innerHTML=`<span>${esc(t)}</span>`+(undo?'<button type="button">元に戻す</button>':'');b.hidden=false;if(undo)b.querySelector('button').onclick=()=>{b.hidden=true;undo()};clearTimeout(st);st=setTimeout(()=>b.hidden=true,undo?6000:2600)}
+function twice(b,t,fn){const o=b.textContent;b.addEventListener('click',()=>{if(!b.dataset.ok){b.dataset.ok=1;b.textContent=t;setTimeout(()=>{delete b.dataset.ok;b.textContent=o},3000);return}delete b.dataset.ok;b.textContent=o;fn()})}
+function draw(){const l=cur();$('ls').innerHTML=S.ls.map(x=>`<button type="button" data-id="${esc(x.id)}" class="${x===l?'on':''}">${esc(x.n)}</button>`).join('')+`<button type="button" class="new${l?'':' on'}" data-id="">＋ 新しいリスト</button>`;
+  $('mk').hidden=!!l;$('vw').hidden=!l;if(!l)return;
+  const n=l.i.length,d=l.i.filter(x=>x.d).length;$('v-n').textContent=l.n;$('v-c').textContent=`${d} / ${n}こ 入れた`;$('v-l').textContent=n?(d===n?'🎉 準備OK！':`あと${n-d}こ`):'';$('v-b').style.width=(n?d/n*100:0)+'%';
+  $('hid').textContent=hide?'入れた物も見る':'入れた物をかくす';$('edt').textContent=ed?'✓ 直すのを終わる':'直す・消す';
+  let h=ed?`<div class="opts"><div class="lbl"><label for="rn">リストの名前</label></div><input id="rn" type="text" maxlength="30" value="${esc(l.n)}"></div>`:'';
+  CAT.forEach((c,k)=>{const a=l.i.map((x,i)=>[x,i]).filter(([x])=>x.c===k),v=hide&&!ed?a.filter(([x])=>!x.d):a;if(!v.length)return;
+    h+=`<div class="cat"><h3><span>${c}</span><span>${a.filter(([x])=>x.d).length}/${a.length}</span></h3>`+v.map(([x,i])=>ed?`<div class="it ed"><input type="text" data-i="${i}" data-k="t" maxlength="60" value="${esc(x.t)}" aria-label="持ち物の名前"><span>×</span><input type="number" data-i="${i}" data-k="q" inputmode="numeric" min="1" max="999" value="${x.q}" aria-label="数"><button type="button" data-x="${i}" aria-label="${esc(x.t)}を消す">✕</button></div>`
+      :`<label class="it${x.d?' on':''}"><input type="checkbox" data-i="${i}"${x.d?' checked':''}><span class="tx">${esc(x.t)}${x.m?`<small>${esc(x.m)}</small>`:''}</span>${x.q>1?`<span class="q">×${x.q}</span>`:''}</label>`).join('')+'</div>'});
+  if(!n)h+='<p class="hint" style="margin:0 0 12px">まだ何も入っていません。下から持ち物を足してください。</p>';else if(hide&&!ed&&d===n)h+='<p class="done">🎉 全部入れました！</p>';
+  $('v-i').innerHTML=h;
+  $('pr').innerHTML=`<h2>${esc(l.n)}</h2>`+CAT.map((c,k)=>{const a=l.i.filter(x=>x.c===k);return a.length?`<h3>${c}</h3>`+a.map(x=>`<p>${x.d?'☑':'☐'} ${esc(x.t)}${x.q>1?' ×'+x.q:''}</p>`).join(''):''}).join('')}
+const go=()=>{save();draw()};
+function addList(l){if(S.ls.length>=MAXL){say(`リストは${MAXL}こまでです。使わないリストを消してください`);return false}S.ls.push(l);S.cur=l.id;hide=ed=false;go();scrollTo({top:0,behavior:'smooth'});return true}
+$('mkb').addEventListener('click',()=>{const k=document.querySelector('input[name=tp]:checked').value,t=T[k],v=Math.floor(+$('nt').value),N=v>0?Math.min(60,v):0,it=[];
+  const push=([c,x,q,m])=>{if(!N&&(q==='d'||q==='s')&&!(x==='タオル'))return;const e=it.find(y=>y.t===x);if(e)return;it.push({c,t:x,q:q==='d'?N+1:+q>0?+q:1,m:m||'',d:0})};
+  t[2].forEach(push);document.querySelectorAll('#op input:checked').forEach(o=>OP[o.value][1].forEach(push));
+  if(addList({id:nid(),n:$('nm').value.trim().slice(0,30)||(k==='non'?'持ち物リスト':t[1]),i:it})){$('nm').value='';say(it.length?`${it.length}この持ち物を入れました`:'空のリストを作りました')}});
+$('ls').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.cur=b.dataset.id||null;ed=false;hide=false;go()});
+$('v-i').addEventListener('change',e=>{const l=cur(),t=e.target;if(t.id==='rn'){l.n=t.value.trim().slice(0,30)||l.n;save();$('v-n').textContent=l.n;const b=$('ls').querySelector('.on');if(b)b.textContent=l.n;return}
+  const x=l.i[t.dataset.i];if(!x)return;if(t.type==='checkbox'){x.d=t.checked?1:0;save();const id=t.dataset.i;draw();const f=$('v-i').querySelector(`[data-i="${id}"]`);if(f)f.focus({preventScroll:true});if(x.d&&l.i.every(y=>y.d))say('🎉 全部入れました！');return}
+  if(t.dataset.k==='t')x.t=t.value.trim().slice(0,60)||x.t;else x.q=Math.max(1,Math.min(999,Math.floor(+t.value)||1));t.value=t.dataset.k==='t'?x.t:x.q;save()});
+$('v-i').addEventListener('click',e=>{const b=e.target.closest('button[data-x]');if(!b)return;const l=cur(),i=+b.dataset.x,x=l.i.splice(i,1)[0];go();say(`「${x.t}」を消しました`,()=>{l.i.splice(i,0,x);go()})});
+function add(){const l=cur(),v=$('ad').value;let n=0;v.split(/[、,，\n]+/).forEach(s=>{s=s.trim();if(!s)return;const m=s.match(/^(.+?)\s*[×xX✕＊*]\s*([0-9０-９]{1,3})$/),q=m?+m[2].normalize('NFKC'):1;if(l.i.length>=MAXI)return;l.i.push({c:+$('ac').value,t:(m?m[1]:s).slice(0,60),q:Math.max(1,q),m:'',d:0});n++});
+  if(!n){say(l.i.length>=MAXI?`1つのリストは${MAXI}こまでです`:'足す物の名前を入れてください');return}$('ad').value='';go();say(n+'こ足しました')}
+$('adb').addEventListener('click',add);$('ad').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();add()}});
+$('hid').addEventListener('click',()=>{hide=!hide;ed=false;draw()});$('edt').addEventListener('click',()=>{ed=!ed;draw()});
+$('unc').addEventListener('click',()=>{const l=cur(),o=l.i.map(x=>x.d);if(!o.some(Boolean))return say('チェックはついていません');l.i.forEach(x=>x.d=0);go();say('チェックを全部はずしました',()=>{l.i.forEach((x,i)=>x.d=o[i]||0);go()})});
+$('dup').addEventListener('click',()=>{const l=cur();if(addList({id:nid(),n:(l.n+'のコピー').slice(0,30),i:l.i.map(x=>({...x,d:0}))}))say('複製しました')});
+twice($('del'),'もう一度押すと消えます',()=>{const k=S.ls.findIndex(l=>l.id===S.cur),l=S.ls.splice(k,1)[0];S.cur=S.ls.length?S.ls[Math.max(0,k-1)].id:null;ed=false;go();say(`「${l.n}」を消しました`,()=>{S.ls.splice(k,0,l);S.cur=l.id;go()})});
+const copy=async t=>{try{await navigator.clipboard.writeText(t);return true}catch(e){try{const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;top:0;opacity:0';document.body.appendChild(a);a.select();const k=document.execCommand('copy');a.remove();return k}catch(x){return false}}};
+$('cpt').addEventListener('click',async()=>{const l=cur(),t=`【${l.n}】\n`+CAT.map((c,k)=>{const a=l.i.filter(x=>x.c===k);return a.length?`■${c}\n`+a.map(x=>`${x.d?'☑':'□'} ${x.t}${x.q>1?' ×'+x.q:''}`).join('\n'):''}).filter(Boolean).join('\n');say(await copy(t)?'コピーしました。LINEやメモに貼れます':'コピーできませんでした')});
+$('prb').addEventListener('click',()=>{draw();print()});
+// リンク: 中身を # のうしろに入れる（# のうしろはサーバーに送られない）
+const enc=o=>{const b=new TextEncoder().encode(JSON.stringify(o));let s='';b.forEach(x=>s+=String.fromCharCode(x));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const decd=s=>JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));
+$('lnk').addEventListener('click',async()=>{const l=cur();if(!l.i.length)return say('先に持ち物を足してください');const u=location.origin+location.pathname+'#l='+enc({n:l.n,i:l.i.map(x=>x.m?[x.c,x.t,x.q,x.m]:x.q>1?[x.c,x.t,x.q]:[x.c,x.t])});
+  if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title:l.n+'（持ち物リスト）',url:u});return}catch(e){if(e.name==='AbortError')return}}
+  say(await copy(u)?'リンクをコピーしました。友だちに送ってください':'リンクをコピーできませんでした')});
+function imp(){const m=location.hash.match(/^#l=([\w-]+)$/),b=$('imp');if(!m){b.hidden=true;return}let l;try{const o=decd(m[1]);l=clean({n:o.n,i:o.i.map(a=>({c:a[0],t:a[1],q:a[2],m:a[3]}))});if(!l.i.length)throw 0}catch(e){b.hidden=false;b.innerHTML='リンクが途中で切れているようです。送ってくれた人に、もう一度送ってもらってください。';return}
+  const end=()=>{history.replaceState(null,'',location.pathname+location.search);b.hidden=true};b.hidden=false;
+  b.innerHTML=`<b>「${esc(l.n)}」の持ち物リスト（${l.i.length}こ）がとどきました</b><p class="hint" style="margin:6px 0 10px">${esc(l.i.slice(0,8).map(x=>x.t).join('、'))}${l.i.length>8?' など':''}</p><button type="button">この端末に足す</button> <button type="button" class="ghost">やめる</button>`;
+  const[y,n]=b.querySelectorAll('button');y.onclick=()=>{if(addList({...l,id:nid()})){end();say('リストを足しました')}};n.onclick=end}
+addEventListener('hashchange',imp);addEventListener('storage',e=>{if(e.key===KEY){load();if(!cur())S.cur=null;draw()}});
+document.querySelectorAll('input[name=tp]').forEach(r=>r.addEventListener('change',()=>{$('nb').hidden=['job','exam','non'].includes(r.value);if($('nb').hidden)$('nt').value=''}));
+load();if(!cur())S.cur=null;draw();imp();
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
