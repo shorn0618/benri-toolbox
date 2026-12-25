@@ -3,16 +3,39 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>年齢計算（満年齢・数え年・干支・和暦・学年） | べんりツール箱</title>
-<meta name="description" content="生年月日から満年齢・数え年・干支・和暦をまとめて計算する無料ツール。早生まれも考えた小学校〜大学の入学・卒業年の一覧、次の誕生日まであと何日も表示。">
+<title>年齢計算（満年齢・数え年・厄年・還暦・学年・入学卒業年） | べんりツール箱</title>
+<meta name="description" content="生年月日から満年齢・数え年・干支・和暦・学年をまとめて計算する無料ツール。厄年の早見表、還暦や米寿などの長寿祝いの年、成人や生まれて1万日目の日、浪人・留年も入れられる入学・卒業年つき！">
 <link rel="stylesheet" href="../style.css">
-
+<style>
+.seg{display:flex;gap:6px;width:100%}
+.seg label{position:relative;flex:1 1 0;min-width:0;display:flex;justify-content:center;align-items:center;background:#fff;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px 6px;min-height:44px;font-weight:600;font-size:.92rem;text-align:center;cursor:pointer}
+.seg input{position:absolute;left:0;opacity:0;pointer-events:none}
+.seg label:has(input:checked){background:var(--accent);color:#fff;border-color:var(--accent)}
+.seg label:has(input:focus-visible){outline:3px solid #93c5fd}
+.qb{display:flex;flex-wrap:wrap;gap:6px;width:100%}
+.qb button{background:#fff;color:var(--text);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:.85rem;min-height:36px;font-weight:600}
+.ttl{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:.95rem;width:100%}
+.stat .n{font-size:1.35rem;line-height:1.35}
+.stat .n small{display:block;font-size:.78rem;font-weight:400;color:var(--sub)}
+.tb{width:100%;border-collapse:collapse;font-size:.92rem}
+.tb td{padding:7px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+.tb td:last-child{text-align:right;font-weight:700;white-space:nowrap}
+.tb td small{display:block;font-weight:400;color:var(--sub);font-size:.8rem}
+.tb tr.past td{color:var(--sub);font-weight:400}
+.tb tr.now td{background:#fef9c3}
+.bx{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 12px}
+.bx h2{font-size:1rem;margin:0 0 6px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.bx .sum{margin:0 0 8px;font-weight:700;color:#be185d}
+.bx .nt{margin:8px 0 0;font-size:.82rem;color:var(--sub);line-height:1.6}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:8px}
+.two label{font-size:.88rem}.two select{width:100%}
+</style>
 </head>
 <body>
 <header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
 <main>
 <div class="h1row"><h1>年齢・干支計算</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
-<p class="lead">生年月日を入れると、満年齢・数え年・干支・和暦、入学・卒業の年までまとめてわかります。入力は送信されません。</p>
+<p class="lead">生年月日を入れると、満年齢・干支・和暦から、学年、厄年、還暦などのお祝いの年までまとめてわかります。入力は送信されません。</p>
 <div class="opts">
   <label>生年月日 <button type="button" class="i" data-tip="年齢を知りたい人の生まれた日です。押すとカレンダーが出ます（年は上の数字を押すと早く選べます）。" aria-label="説明">i</button> <input type="date" id="b"></label>
   <label>いつの時点の年齢？ <button type="button" class="i" data-tip="最初は今日の日付です。「入社日に何歳？」のように、別の日の年齢を知りたいときに変えます。" aria-label="説明">i</button> <input type="date" id="t"></label>
@@ -22,16 +45,33 @@
   <div class="stat"><div class="n" id="kazoe">-</div><div class="l">数え年 <button type="button" class="i" data-tip="生まれた年を1歳とし、元日（1月1日）ごとに1つ増える数え方です。七五三や厄年で使われます。" aria-label="説明">i</button></div></div>
   <div class="stat"><div class="n" id="eto">-</div><div class="l">干支（えと） <button type="button" class="i" data-tip="生まれた年の十二支（ねずみ・うし…）と、十干と組み合わせた60年周期の呼び方です。1月1日で切り替えています。" aria-label="説明">i</button></div></div>
   <div class="stat"><div class="n" id="wareki">-</div><div class="l">生まれ年（和暦） <button type="button" class="i" data-tip="西暦を和暦（令和・平成・昭和など）に直したものです。履歴書などで使います。" aria-label="説明">i</button></div></div>
-  <div class="stat"><div class="n" id="days">-</div><div class="l">生まれてからの日数 <button type="button" class="i" data-tip="生まれた日から、えらんだ日までの日数です。" aria-label="説明">i</button></div></div>
+  <div class="stat"><div class="n" id="days">-</div><div class="l">生まれてからの日数 <button type="button" class="i" data-tip="生まれた日から、えらんだ日までの日数です。下の「1万日目」は、生まれた日を1日目として数えています。" aria-label="説明">i</button></div></div>
   <div class="stat"><div class="n" id="next">-</div><div class="l">次の誕生日まで <button type="button" class="i" data-tip="次の誕生日まであと何日かと、その日に何歳になるかです。" aria-label="説明">i</button></div></div>
+  <div class="stat"><div class="n" id="grade">-</div><div class="l">学年 <button type="button" class="i" data-tip="えらんだ日の学年です。4月1日に学年が上がるとして計算します。下の「浪人」「留年・休学」を選ぶと、大学の学年にも反映します。" aria-label="説明">i</button></div></div>
 </div>
-<h2 style="margin-top:1em">入学・卒業の年 <button type="button" class="i" data-tip="4月2日〜翌年4月1日生まれが同じ学年です（1月1日〜4月1日生まれは「早生まれ」）。浪人や留年をしない場合のめやすです。" aria-label="説明">i</button></h2>
-<div class="res" style="background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 14px"><table id="school" style="width:100%;border-collapse:collapse"></table></div>
+<div class="bx"><h2>入学・卒業の年 <button type="button" class="i" data-tip="4月2日〜翌年4月1日生まれが同じ学年です（1月1日〜4月1日生まれは「早生まれ」）。履歴書の学歴欄にそのまま使えます。" aria-label="説明">i</button></h2>
+  <div class="two">
+    <label>浪人 <button type="button" class="i" data-tip="高校を卒業してから大学に入るまでの年数です。大学の入学・卒業の年がその分だけ後ろにずれます。" aria-label="説明">i</button><select id="ro"><option value="0">なし</option><option value="1">1年</option><option value="2">2年</option><option value="3">3年</option></select></label>
+    <label>留年・休学 <button type="button" class="i" data-tip="大学を4年より長く通った（通う）年数です。大学の卒業の年だけが後ろにずれます。" aria-label="説明">i</button><select id="ry"><option value="0">なし</option><option value="1">1年</option><option value="2">2年</option><option value="3">3年</option></select></label>
+  </div>
+  <table class="tb" id="school"></table></div>
+<div class="bx"><h2>節目の日 <button type="button" class="i" data-tip="成人になる日や、生まれてから1万日目などの日です。すぎた日はうすい文字になります。" aria-label="説明">i</button></h2><table class="tb" id="fushi"></table></div>
+<div class="bx"><h2>厄年 <button type="button" class="i" data-tip="災いが多いとされる年齢です。数え年で見ます。本厄の前の年が前厄、次の年が後厄です。昔からの言い伝えで、寺や神社によって年齢や数え方がちがいます。" aria-label="説明">i</button></h2>
+  <div class="seg" id="yk"><label><input type="radio" name="yk" id="yk-m" value="m" checked>男性の厄年</label><label><input type="radio" name="yk" id="yk-f" value="f">女性の厄年</label></div>
+  <p class="sum" id="ysum" style="margin-top:10px"></p>
+  <table class="tb" id="yaku"></table>
+  <p class="nt">厄年は年のはじめ（元日）で切りかえています。節分（2月3日ごろ）で切りかえる寺や神社もあります。</p></div>
+<div class="bx"><h2>長寿のお祝い <button type="button" class="i" data-tip="還暦（60歳）から百寿（100歳）までの、お祝いの年です。いまは満年齢で祝う家が多く、昔ながらの数え年なら1年早くなります。" aria-label="説明">i</button></h2><p class="sum" id="csum"></p><table class="tb" id="choju"></table></div>
 <div class="ad">広告スペース</div>
 <section class="guide">
 <h2>使い方</h2>
 <p>生年月日を入れるだけで、<mark class="t">満年齢</mark>・<mark class="t">数え年</mark>・干支・和暦をまとめて表示します。最初は今日時点の年齢が出ますが、「いつの時点の年齢？」を変えると、入社日や試験日など、<mark class="k">好きな日の年齢を調べられます</mark>。履歴書を書くときの年齢や和暦の確認、年賀状の干支、七五三や厄年の数え年を調べるときに便利です。</p>
-<p>下の「入学・卒業の年」では、小学校から大学までの入学・卒業の年を一覧で出します。日本の学年は4月2日生まれから翌年4月1日生まれまでで区切られるので、1月1日〜4月1日生まれの「<mark class="t">早生まれ</mark>」の人は、<mark class="k">同じ年に生まれた人より1つ上の学年になります</mark>。このツールはその区切りも自動で計算します。</p>
+<p>下の「入学・卒業の年」では、小学校から大学までの入学・卒業の年を一覧で出します。日本の学年は4月2日生まれから翌年4月1日生まれまでで区切られるので、1月1日〜4月1日生まれの「<mark class="t">早生まれ</mark>」の人は、<mark class="k">同じ年に生まれた人より1つ上の学年になります</mark>。このツールはその区切りも自動で計算します。<b>浪人</b>や<b>留年・休学</b>の年数を選ぶと、大学の年と学年もずらして出します。</p>
+<h2>厄年と長寿のお祝い</h2>
+<p><mark class="t">厄年</mark>は数え年で、男性は<b>25・42・61歳</b>、女性は<b>19・33・37・61歳</b>とするのが一般的です。中でも男性の42歳と女性の33歳は<mark class="t">大厄</mark>と呼ばれます。前後の年は<mark class="t">前厄</mark>・<mark class="t">後厄</mark>です。<mark class="k">寺や神社によって年齢や数え方がちがう</mark>ので、お参りの前に行き先の案内も見てみてください。</p>
+<p><mark class="t">還暦</mark>は、生まれた年と同じ干支が60年でひとまわりする年です。還暦は満60歳（数え61歳）、古希や米寿などは、もとは数え年のお祝いですが、いまは満年齢で祝うことも増えています。家族の生年月日を入れれば、<mark class="k">次のお祝いが何年かすぐに分かります</mark>。</p>
+<h2>成人になる日</h2>
+<p>2022年4月1日から、成人は20歳ではなく<b>18歳</b>になりました。2002年4月2日〜2004年4月1日に生まれた人は、2022年4月1日に成人になっています。お酒やたばこは、いまも<mark class="k">20歳になってから</mark>です。</p>
 <h2>満年齢と数え年のちがい</h2>
 <p>満年齢は0歳から始まり誕生日ごとに1つ増えます。数え年は生まれたときを1歳とし、毎年お正月に1つ増えます。そのため<mark class="k">数え年は満年齢より1〜2歳多くなります</mark>。</p>
 </section>
@@ -39,7 +79,7 @@
 </main>
 <dialog id="howto" class="help">
   <h2>かんたん使い方</h2>
-  <ol><li>「生年月日」を入れます。</li><li>いつの時点の年齢か（最初は今日）を確認します。</li><li>年齢・干支・和暦と、入学・卒業の年が表示されます。</li></ol>
+  <ol><li>「生年月日」を入れます。</li><li>いつの時点の年齢か（最初は今日）を確認します。</li><li>年齢・干支・学年のほか、入学・卒業の年、厄年、長寿のお祝いが表示されます。</li></ol>
   <div class="tips">💡 履歴書の年齢・和暦や、年賀状の干支の確認にも使えます。</div>
   <button class="close">閉じる</button>
 </dialog>
@@ -55,28 +95,62 @@ function wareki(y,m,d){const v=y*10000+m*100+d;
   for(const [s,n,b] of E)if(v>=s){const k=y-b+1;return n+(k===1?'元':k)+'年'}return '-'}
 function calc(){
   const b=P($('b').value),t=P($('t').value);
-  const ids=['age','kazoe','eto','wareki','days','next'];
-  if(!b||!t){ids.forEach(i=>$(i).textContent='-');$('school').innerHTML='';return}
+  const ids=['age','kazoe','eto','wareki','days','next','grade'];
+  if(!b||!t){ids.forEach(i=>$(i).textContent='-');['school','fushi','yaku','choju'].forEach(i=>$(i).innerHTML='');
+    $('school').innerHTML='<tr><td colspan="2" style="text-align:left;font-weight:400;white-space:normal">生年月日を入れると表示します。</td></tr>';$('ysum').textContent=$('csum').textContent='';return}
   let age=t.y-b.y;if(t.m<b.m||(t.m===b.m&&t.d<b.d))age--;
-  $('age').textContent=age>=0?age+'歳':'-';
+  if(age>=0){let mo=(t.y-b.y)*12+t.m-b.m;
+    // その月に同じ日がないとき（31日生まれなど）は、月末で1か月とみなす
+    const at=k=>{const y=b.y+Math.floor((b.m-1+k)/12),m=(b.m-1+k)%12;return Date.UTC(y,m,Math.min(b.d,new Date(Date.UTC(y,m+1,0)).getUTCDate()))};
+    if(at(mo)>t.t)mo--;
+    if(Math.floor(mo/12)>age)mo=age*12+11; // 2/29生まれは平年では3/1に年をとる
+    $('age').innerHTML=`${age}歳<small>${age}歳${mo-age*12}か月${Math.round((t.t-at(mo))/DAY)}日</small>`}
+  else $('age').textContent='-';
   $('kazoe').textContent=t.y-b.y+1>0?(t.y-b.y+1)+'歳':'-';
   const i=((b.y-4)%60+60)%60;$('eto').textContent=`${ANI[i%12]}年（${KAN[i%10]}${SHI[i%12]}）`;
   $('wareki').textContent=wareki(b.y,b.m,b.d);
   const dd=Math.round((t.t-b.t)/DAY);$('days').textContent=dd>=0?dd.toLocaleString()+'日':'-';
   // 次の誕生日（2/29生まれは平年は3/1扱い）
-  let ny=t.y,nb;
+  let ny=Math.max(t.y,b.y+1),nb;
   for(;;){const leap=(ny%4===0&&ny%100!==0)||ny%400===0;
     nb=(b.m===2&&b.d===29&&!leap)?Date.UTC(ny,2,1):Date.UTC(ny,b.m-1,b.d);
     if(nb>t.t||(nb===t.t&&false))break;if(nb===t.t){break}ny++}
   const left=Math.round((nb-t.t)/DAY);
-  $('next').textContent=left===0?'今日！🎉':`あと${left}日（${ny-b.y}歳）`;
+  $('next').textContent=b.t>t.t?'-':left===0?'今日！🎉':`あと${left}日（${ny-b.y}歳）`;
   const early=b.m<4||(b.m===4&&b.d===1);const e=b.y+(early?6:7);
-  const rows=[['小学校 入学',e],['小学校 卒業',e+6],['中学校 入学',e+6],['中学校 卒業',e+9],['高校 入学',e+9],['高校 卒業',e+12],['大学 入学',e+12],['大学 卒業（4年制）',e+16]];
-  $('school').innerHTML=(early?'<tr><td colspan="2" style="color:var(--sub);font-size:.9rem;padding:6px 0">早生まれ（1/1〜4/1生まれ）として計算しています</td></tr>':'')+
-    rows.map(([n,y])=>`<tr><td style="padding:6px 0;border-bottom:1px solid var(--line)">${n}</td><td style="text-align:right;font-weight:700;border-bottom:1px solid var(--line)">${y}年${n.includes('入学')?'4月':'3月'}（${wareki(y,n.includes('入学')?4:3,n.includes('入学')?1:31)}）</td></tr>`).join('');
+  const ro=+$('ro').value,ry=+$('ry').value,u=e+12+ro,tn=t.y*10000+t.m*100+t.d;
+  const gy=(t.m>=4?t.y:t.y-1)-e; // 小1を0とした学年
+  let g='-';
+  if(b.t<=t.t){if(gy<0)g='小学校に入る前';else if(gy<6)g='小学'+(gy+1)+'年';else if(gy<9)g='中学'+(gy-5)+'年';else if(gy<12)g='高校'+(gy-8)+'年';
+    else if(gy<12+ro)g=`浪人${gy-11}年目`;else{const k=gy-11-ro;g=k<=4?`大学${k}年<small>大学へ進んだ場合</small>`:k<=4+ry?`大学4年<small>${k}年目（留年・休学ふくむ）</small>`:'大学を卒業した年より後'}}
+  $('grade').innerHTML=g;
+  const row=(n,v,c)=>`<tr${c?` class="${c}"`:''}><td>${n}</td><td>${v}</td></tr>`;
+  const rows=[['小学校 入学',e],['小学校 卒業',e+6],['中学校 入学',e+6],['中学校 卒業',e+9],['高校 入学',e+9],['高校 卒業',e+12],['大学 入学',u],['大学 卒業（4年制）',u+4+ry]];
+  $('school').innerHTML=(early?'<tr><td colspan="2" style="text-align:left;font-weight:400;white-space:normal;color:var(--sub);font-size:.85rem">早生まれ（1/1〜4/1生まれ）として計算しています</td></tr>':'')+
+    rows.map(([n,y])=>{const i=n.includes('入学');return row(n,`${y}年${i?4:3}月<small>${wareki(y,i?4:3,i?1:31)}</small>`,y*100+(i?4:3)<=Math.floor(tn/100)?'past':'')}).join('');
+  // 節目の日
+  const D=x=>{const q=new Date(x);return{y:q.getUTCFullYear(),m:q.getUTCMonth()+1,d:q.getUTCDate(),t:x,w:'日月火水木金土'[q.getUTCDay()]}};
+  const bd=k=>{const y=b.y+k,q=Date.UTC(y,b.m-1,b.d);return q}; // 2/29は平年なら3/1になる
+  const v=b.y*10000+b.m*100+b.d;
+  const ad=v>=20040402?bd(18):v>=20020402?Date.UTC(2022,3,1):bd(20);
+  const F=[['1,000日目',b.t+999*DAY],['成人になる日'+(ad===bd(18)?'（18歳）':ad===bd(20)?'（20歳）':'（法律が変わった日）'),ad],['20歳の誕生日',bd(20)],['1万日目',b.t+9999*DAY],['2万日目',b.t+19999*DAY],['65歳の誕生日',bd(65)],['3万日目',b.t+29999*DAY]]
+    .filter((x,i)=>!(i===2&&ad===bd(20))).sort((p,q)=>p[1]-q[1]);
+  $('fushi').innerHTML=F.map(([n,x])=>{const q=D(x),l=Math.round((x-t.t)/DAY);return row(n,`${q.y}年${q.m}月${q.d}日（${q.w}）<small>${l===0?'この日です！🎉':l>0?'あと'+l.toLocaleString()+'日':(-l).toLocaleString()+'日前'}</small>`,l<0?'past':l===0?'now':'')}).join('');
+  // 厄年（数え年＝年−生まれ年＋1）
+  const f=$('yk-f').checked,YK=f?[19,33,37,61]:[25,42,61],big=f?33:42,kz=t.y-b.y+1;
+  $('yaku').innerHTML=YK.map(k=>{const y=b.y+k-1;return row(`数え${k}歳${k===big?'（大厄）':''}`,`本厄 ${y}年<small>前厄 ${y-1}年・後厄 ${y+1}年</small>`,t.y>y+1?'past':Math.abs(t.y-y)<=1?'now':'')}).join('');
+  const hit=YK.map(k=>[k,kz-k]).filter(x=>Math.abs(x[1])<=1).map(x=>['前厄','本厄','後厄'][x[1]+1]+(x[1]===0&&x[0]===big?'（大厄）':'')+`（数え${kz}歳）`);
+  const nx=YK.find(k=>k-1>kz);
+  $('ysum').textContent=t.t<b.t?'':hit.length?`${t.y}年は${hit.join('・')}です。`:`${t.y}年は厄年ではありません。`+(nx?`次の前厄は${b.y+nx-2}年です。`:'');
+  // 長寿のお祝い（満年齢の年と、数え年の年）
+  const CJ=[['還暦',60],['古希',70],['喜寿',77],['傘寿',80],['米寿',88],['卒寿',90],['白寿',99],['百寿',100]];
+  $('choju').innerHTML=CJ.map(([n,k])=>{const y=b.y+k,o=k===60?y:y-1;
+    return row(`${n}<small>${k===60?'満60歳（数え61歳）':k+'歳'}</small>`,`${y}年<small>${k===60?'満でも数えでも同じ年':'数え年なら '+o+'年'}</small>`,t.y>y?'past':t.y===y||t.y===o?'now':'')}).join('');
+  const c=CJ.find(x=>b.y+x[1]>=t.y);
+  $('csum').textContent=t.t<b.t?'':c?(b.y+c[1]===t.y?`${t.y}年は${c[0]}（満${c[1]}歳になる年）です！🎉`:`次は${c[0]}。満${c[1]}歳になる${b.y+c[1]}年です（${b.y+c[1]-t.y}年後）。`):'百寿をこえています。すばらしいです！';
 }
 const n=new Date();$('t').value=`${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}-${String(n.getDate()).padStart(2,'0')}`;
-['b','t'].forEach(id=>$(id).addEventListener('input',calc));calc();
+['b','t','ro','ry','yk-m','yk-f'].forEach(id=>{$(id).addEventListener('input',calc);$(id).addEventListener('change',calc)});calc();
 
 </script>
 <script src="../common.js"></script>
