@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>がい数の計算（四捨五入・切り上げ・切り捨て）｜はんい・見積もり・億や兆の読み方（小3〜5） | べんりツール箱</title>
+<meta name="description" content="四捨五入・切り上げ・切り捨てで、「千の位まで」「上から2けた」のがい数にする無料ツール。どの位を見るかが色つきの表でわかります。もとの数のはんい（以上・未満）、見積もり、万・億・兆の大きな数の読み方にも対応。小学3〜5年の算数の宿題に。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lv{display:block;font-size:.82rem;margin:0 0 4px;padding-top:6px}
+.lv b{display:inline-block;background:#dbeafe;color:#1d4ed8;border-radius:6px;padding:1px 8px;margin-right:4px;font-size:.78rem}
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.opts>div{min-width:0}
+.seg2{display:flex;gap:6px;margin:0 0 12px}
+.seg2 label{flex:1;position:relative;display:flex;flex-direction:column;justify-content:center;text-align:center;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 3px;font-size:.88rem;font-weight:700;color:var(--sub);cursor:pointer;line-height:1.4}
+.seg2 small{font-weight:400;font-size:.68rem}
+.seg2 input{position:absolute;left:0;opacity:0;width:1px;height:1px}
+.seg2 label:has(input:checked){background:var(--accent);border-color:var(--accent);color:#fff}
+.seg2 label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts input[type=text]{width:100%;font-size:1.15rem;letter-spacing:.03em}
+.opts select{width:100%}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.85rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.75rem;font-weight:800;color:#1d4ed8;line-height:1.5;overflow-x:auto}
+.res .sub{margin:4px 0 0;font-size:.92rem;line-height:1.7}
+.stats{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+.stat .n{font-size:1.15rem;overflow-wrap:anywhere}
+.stat .n small{display:block;font-size:.8rem;font-weight:600;color:var(--sub)}
+#msg{font-weight:700;line-height:1.6;margin:4px 0 10px;color:#b45309}
+#msg:empty{display:none}
+.f{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.25;margin:0 2px;text-align:center}
+.f>i{font-style:normal;padding:0 4px}.f>i:first-child{border-bottom:1.8px solid currentColor}.f>i:last-child:has(.rt){padding-top:3px}
+.res .big .f{font-size:1.4rem}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;gap:8px}
+.steps li{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;counter-increment:s}
+.steps p{margin:0 0 4px;font-size:.88rem;color:var(--sub);line-height:1.6}
+.steps p::before{content:counter(s);display:inline-block;width:1.6em;height:1.6em;line-height:1.6em;border-radius:50%;background:#dbeafe;color:#1d4ed8;font-weight:800;text-align:center;font-size:.78rem;margin-right:7px}
+.ex{font-size:1.08rem;font-weight:600;line-height:2;overflow-x:auto}
+.warn2{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:10px 14px;margin:12px 0;font-size:.9rem;line-height:1.7}
+.ex .f,.read .f{margin:5px 2px}
+.quick button:not(.i){padding:6px 12px;font-size:.85rem;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.seg2.g2{display:grid;grid-template-columns:1fr 1fr}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.opts{gap:12px}
+.res .big{overflow-wrap:anywhere}.res .big.mid{font-size:1.4rem}.ex{overflow-wrap:anywhere}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;overflow-x:auto}
+.cap{font-size:.84rem;color:var(--sub);margin:8px 0 0;line-height:1.7}
+.pt{border-collapse:collapse;margin:0 auto;text-align:center}.pt th{font-size:.74rem;color:var(--sub);font-weight:600;padding:2px 0;min-width:23px}.pt th.gr{font-size:.82rem;color:#1d4ed8;border-bottom:1px solid #bfdbfe}.pt td{border:1px solid var(--line);padding:5px 6px;font-size:1.15rem;font-weight:700;background:#fff}.pt .bl{border-right:2px solid #93c5fd}
+.pt td.kp,.kc.kp{background:#dbeafe;color:#1d4ed8}.pt td.lk,.kc.lk{background:#fef08a}.pt td.cut,.kc.cut{background:#f1f5f9;color:#94a3b8}.kc{display:inline-block;padding:0 6px;border-radius:4px;font-weight:700}
+.box svg{display:block;width:100%;max-width:440px;margin:0 auto}.box svg text{font-size:14px;font-weight:700;fill:#1f2328}.box svg text.rd{fill:#dc2626}
+.br{color:#f59e0b;margin:0 2px}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>がい数・大きな数</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead"><span class="lv"><b>小3</b><b>小4</b><b>小5</b>で習います</span>数を入れると、四捨五入などでがい数にします。どの位を見ればいいかが、色のついた表でわかります。</p>
+
+<div class="lbl">すること <button type="button" class="i" data-tip="「もとの数のはんい」は、がい数にする前の数がどこからどこまでかを調べます。「見積もり」は、がい数にしてから計算します。「大きな数の読み方」では、億や兆の数の読み方がわかります。" aria-label="説明">i</button></div>
+<div class="seg2 g2" role="radiogroup" aria-label="することを選ぶ"><label><input type="radio" name="mode" id="m1" value="1" checked>がい数にする<small>四捨五入・切り上げ</small></label><label><input type="radio" name="mode" id="m2" value="2">もとの数のはんい<small>以上・未満</small></label><label><input type="radio" name="mode" id="m3" value="3">見積もり<small>だいたいの計算</small></label><label><input type="radio" name="mode" id="m4" value="4">大きな数の読み方<small>万・億・兆</small></label></div>
+<p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
+<div class="opts" id="b1"><div><div class="lbl"><label for="x">もとの数</label> <button type="button" class="i" data-tip="がい数にしたい数を入れてください。25830 のほか、3億5000万 や 2.968 も使えます。" aria-label="説明">i</button></div><input type="text" id="x" autocomplete="off" placeholder="例: 25830"></div></div>
+<div class="opts" id="b2" hidden><div><div class="lbl"><label for="y">がい数にした数</label> <button type="button" class="i" data-tip="「四捨五入して百の位までのがい数にすると 3500」なら、3500 を入れてください。もとの数がどこからどこまでかを調べます。" aria-label="説明">i</button></div><input type="text" id="y" autocomplete="off" placeholder="例: 3500"></div></div>
+<div class="opts" id="b3" hidden><div><div class="lbl"><label for="ns">計算する数（「、」で区切る）</label> <button type="button" class="i" data-tip="198、302、496 のように、「、」かスペースで区切って入れてください。ひき算とわり算は、前の数から後ろの数をひく（わる）順です。" aria-label="説明">i</button></div><input type="text" id="ns" autocomplete="off" placeholder="例: 198、302、496"></div>
+  <div><div class="lbl"><label for="op">計算</label> <button type="button" class="i" data-tip="たし算・ひき算・かけ算・わり算から選びます。" aria-label="説明">i</button></div><select id="op"><option value="+">たし算 ＋</option><option value="-">ひき算 −</option><option value="×">かけ算 ×</option><option value="÷">わり算 ÷</option></select></div></div>
+<div class="opts" id="b4" hidden><div><div class="lbl"><label for="z">調べる数</label> <button type="button" class="i" data-tip="308050020 のような数字でも、3億5000万 や 三億五千万 のような書き方でも大丈夫です。" aria-label="説明">i</button></div><input type="text" id="z" autocomplete="off" placeholder="例: 308050020"></div></div>
+<div class="opts" id="bs"><div><div class="lbl"><label for="hw">がい数にするやり方</label> <button type="button" class="i" data-tip="四捨五入は、すぐ下の位が 0〜4 なら切り捨て、5〜9 なら切り上げです。切り上げは多めに、切り捨ては少なめになります。" aria-label="説明">i</button></div><select id="hw"><option value="r">四捨五入（ししゃごにゅう）</option><option value="u">切り上げ</option><option value="d">切り捨て</option></select></div><div class="two"><div><div class="lbl"><label for="sp">どこまで？</label> <button type="button" class="i" data-tip="「千の位までのがい数」なら「〇の位まで」。「百の位で四捨五入」なら「〇の位で」。この2つは、1つずれるので気をつけてください。「上から2けた」もあります。" aria-label="説明">i</button></div><select id="sp"><option value="to">〇の位まで</option><option value="at">〇の位で</option><option value="k">上から〇けた</option></select></div><div id="pb"><div class="lbl"><label for="p">〇の位</label> <button type="button" class="i" data-tip="どの位かを選びます。" aria-label="説明">i</button></div><select id="p"></select></div><div id="ktb"><div class="lbl"><label for="kt">上から何けた</label> <button type="button" class="i" data-tip="左から何けた分を残すかです。上から2けたなら 2。" aria-label="説明">i</button></div><input type="text" id="kt" inputmode="numeric" autocomplete="off" placeholder="例: 2"></div></div></div>
+<div class="quick" id="exs"></div>
+<p id="msg" aria-live="polite"></p>
+<div class="res"><div class="lb"><span id="rl">がい数</span> <button type="button" class="i" data-tip="答えです。「約」は「だいたい」という意味です。" aria-label="説明">i</button></div><div class="big" id="r">—</div><div class="sub" id="rs"></div></div>
+<div id="figb" hidden><h2 class="sub"><span id="figt"></span> <button type="button" class="i" data-tip="数の位や、数のはんいを目で見てたしかめる図です。" aria-label="説明">i</button></h2><div class="box" id="fig"></div></div>
+<h2 class="sub">やり方 <button type="button" class="i" data-tip="答えが出るまでの順番です。自分のノートとくらべてみてください。" aria-label="説明">i</button></h2>
+<ol class="steps" id="st"></ol>
+<div class="stats" id="ot"></div>
+
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>使い方</h2>
+<p>「25830を四捨五入して、千の位までのがい数にしましょう」なら、もとの数に<b>25830</b>、やり方は「四捨五入」、どこまでは「〇の位まで」と「千の位」を選びます。答えは<b>約26000</b>です。表の黄色いマスが、四捨五入で見る数字です。</p>
+<h2>がい数と四捨五入</h2>
+<p>だいたいの数のことを<mark class="t">がい数</mark>といいます。町の人口を「約3万人」と言うようなときに使います。<mark class="t">四捨五入</mark>は、残したい位の<mark class="k">すぐ下の位だけ</mark>を見て、0〜4なら切り捨て、5〜9なら切り上げます。2449を百の位までにするとき、見るのは十の位の4だけ。一の位の9から順番に四捨五入していくのは、まちがいです。</p>
+<h2>「〇の位まで」と「〇の位で」</h2>
+<p>とてもまちがえやすい言葉です。<mark class="k">「千の位まで」は千の位を残す、「千の位で」は千の位を四捨五入する</mark>という意味です。「千の位で四捨五入」なら、残るのは1つ上の一万の位までになります。問題文の「まで」と「で」に、線を引いておくと安心です。</p>
+<h2>もとの数のはんい（以上・未満）</h2>
+<p>四捨五入して百の位までのがい数にすると3500になる数は、3450以上3550未満です。<mark class="t">以上</mark>はその数をふくみ、<mark class="t">未満</mark>はふくみません。3550は四捨五入すると3600になるので、入りません。人数のように整数だけなら、3450から3549までの100こです。</p>
+<h2>見積もりのコツ</h2>
+<p>買い物で「1000円で足りるかな」と思ったら、切り上げて多めに計算します。それで1000円以下なら、かならず足ります。反対に「1000円をこえるかな」のときは、切り捨てて少なめに計算します。かけ算やわり算では、上から1けたのがい数にすると、頭の中だけで計算できます。</p>
+<h2>大きな数の読み方</h2>
+<p>右から<b>4けたずつ</b>区切るのがコツです。308050020は、3｜0805｜0020と区切って「三億八百五万二十」。数字に付けるコンマは3けたずつなので、読むときの区切りとはちがいます。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>したいことを選びます。</li><li>数を入れて、「どこまで」を選びます。</li><li>答えと、やり方が出ます。</li></ol>
+  <div class="tips">💡 「例」のボタンを押すと、よくある問題が入ります。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+const $=id=>document.getElementById(id);
+const bad=m=>{throw{m}};
+// ---- 数: {n:整数, k:小数のけた数}。0以上だけ
+const T=k=>10n**BigInt(k),dig={'〇':0,'零':0,'一':1,'二':2,'三':3,'四':4,'五':5,'六':6,'七':7,'八':8,'九':9},UN={'万':4,'億':8,'兆':12,'京':16};
+function read(src,nm){let s=src.normalize('NFKC').replace(/[,\s円人こ個]/g,'').replace(/約/g,'');if(!s)return{n:0n,k:0};if(/^-|−/.test(s))bad('0より大きい数を入れてください。');
+  const q=x=>{const[a,b='']=x.split('.');return{n:BigInt((a||'0')+b),k:b.length}},add=(a,b)=>{const k=Math.max(a.k,b.k);return{n:a.n*T(k-a.k)+b.n*T(k-b.k),k}},mul=(a,e)=>e>=a.k?{n:a.n*T(e-a.k),k:0}:{n:a.n,k:a.k-e};
+  s=s.replace(/[〇零一二三四五六七八九]/g,c=>dig[c]);if(!/^[\d.十百千万億兆京]+$/.test(s))bad(`「${nm}」は、25830 や 3億5000万 のように入れてください。`);
+  let t={n:0n,k:0},last=99;for(const m of s.matchAll(/([\d.十百千]*)([万億兆京]?)/g)){if(!m[0])continue;const u=m[2]?UN[m[2]]:0;if(u>=last)bad(`「${nm}」の、万・億・兆の順番をたしかめてください。`);last=u;let g={n:0n,k:0},l2=9;for(const x of m[1].matchAll(/([\d.]*)([十百千]?)/g)){if(!x[0])continue;if(x[1]&&!/^(\d+\.?\d*|\.\d+)$/.test(x[1]))bad(`「${nm}」の小数点をたしかめてください。`);const e=x[2]?{'十':1,'百':2,'千':3}[x[2]]:0;if(e>=l2)bad(`「${nm}」の、十・百・千の順番をたしかめてください。`);l2=e;g=add(g,mul(x[1]?q(x[1]):{n:1n,k:0},e))}if(!m[1])bad(`「${nm}」の、${m[2]}の前の数が抜けています。`);t=add(t,mul(g,u))}
+  while(t.k&&t.n%10n===0n){t.n/=10n;t.k--}if(t.n>=T(16+t.k)*10n**4n)bad('9999京までの数にしてください。');if(t.k>6)bad('小数は、小数第六位までにしてください。');return t}
+const com=s=>s.replace(/^\d+/,a=>a.replace(/\B(?=(\d{3})+(?!\d))/g,','));
+// けたをそろえて文字に（f=必ず出す小数のけた）
+const raw=(x,f=0)=>{let{n,k}=x;while(k>f&&n%10n===0n){n/=10n;k--}if(k<f){n*=T(f-k);k=f}const s=n.toString().padStart(k+1,'0');return k?s.slice(0,-k)+'.'+s.slice(-k):s},show=(x,f)=>com(raw(x,f));
+const cmp=(a,b)=>{const k=Math.max(a.k,b.k),x=a.n*T(k-a.k),y=b.n*T(k-b.k);return x<y?-1:x>y?1:0};
+// 3500万、1億2000万 のような書き方（1万以上のとき）
+const man=x=>{if(x.k||x.n<10000n)return'';let n=x.n,r='';for(const[u,e]of[['京',16],['兆',12],['億',8],['万',4]]){const g=n/T(e);if(g){r+=g+u;n%=T(e)}}return r+(n?n:'')};
+const PL=e=>e<0?`小数第${['一','二','三','四','五','六'][-e-1]}位`:['一','十','百','千'][e%4]+['','万','億','兆','京'][Math.floor(e/4)]+'の位';
+const at=(x,e)=>{const i=e+x.k;return i<0?0:Number(x.n/T(i)%10n)},tpl=x=>x.n.toString().length-1-x.k;
+// 位 e まで残す。how: r=四捨五入 u=切り上げ d=切り捨て
+function rnd(x,e,how){const i=e+x.k;if(i<=0)return{v:x,same:true,rest:0n};const m=T(i),q=x.n/m,rest=x.n%m,up=how==='r'?rest*2n>=m:how==='u'?rest>0n:false;const n=(q+(up?1n:0n))*m;return{v:{n,k:x.k},up,rest,carry:up&&q%10n===9n}}
+const HOW={r:'四捨五入',u:'切り上げ',d:'切り捨て'};
+// どの位まで残すか。sp: to=〇の位まで / at=〇の位で / k=上から〇けた
+const place=(x,{sp,p,kt})=>sp==='to'?p:sp==='at'?p+1:x.n?tpl(x)-kt+1:0;
+// ---- 読み方
+const KA=['','いち','に','さん','よん','ご','ろく','なな','はち','きゅう'],KJ='〇一二三四五六七八九';
+function g4(g,u){let k='',j='';const d=[g/1000|0,g/100%10|0,g/10%10|0,g%10];if(d[0]){k+={1:u?'いっせん':'せん',3:'さんぜん',8:'はっせん'}[d[0]]||KA[d[0]]+'せん';j+=(d[0]>1||u?KJ[d[0]]:'')+'千'}if(d[1]){k+={1:'ひゃく',3:'さんびゃく',6:'ろっぴゃく',8:'はっぴゃく'}[d[1]]||KA[d[1]]+'ひゃく';j+=(d[1]>1?KJ[d[1]]:'')+'百'}if(d[2]){k+=(d[2]>1?KA[d[2]]:'')+'じゅう';j+=(d[2]>1?KJ[d[2]]:'')+'十'}if(d[3]){k+=KA[d[3]];j+=KJ[d[3]]}
+  if(u==='兆'||u==='京'){if(d[3]===1)k=k.replace(/いち$/,'いっ');else if(d[3]===8)k=k.replace(/はち$/,'はっ');else if(!d[3]&&d[2])k=k.replace(/じゅう$/,'じゅっ');else if(!d[3]&&!d[2]&&d[1]&&u==='京')k=k.replace(/く$/,'っ')}return[k,j]}
+function yomi(x){const[a,b='']=raw(x).split('.');let n=BigInt(a),K=[],J='';for(const[u,e,y]of[['京',16,'けい'],['兆',12,'ちょう'],['億',8,'おく'],['万',4,'まん'],['',0,'']]){const g=Number(n/T(e));n%=T(e);if(!g)continue;const[k,j]=g4(g,u);K.push(k+y);J+=j+u}if(!K.length){K=['れい'];J='〇'}if(b){K.push('てん');K.push([...b].map(c=>['れい','いち','に','さん','よん','ご','ろく','なな','はち','きゅう'][c]).join(' '));J+='・'+[...b].map(c=>KJ[c]).join('')}return{kana:K.join(' '),kan:J}}
+// ---- もとの数のはんい（R は 10^e の倍数）→ {lo,hi,li:下をふくむ,hi2:上をふくむ}
+function range(R,e,how){const k=Math.max(R.k,1-e,0),r=R.n*T(k-R.k),u=T(e+k);if(r%u)bad(`${show(R)} は、${PL(e)}までのがい数になっていません。${PL(e)}より下の位に、0でない数字があります。`);let lo,hi,li=true,hi2=false;if(how==='r'){lo=r-u/2n;hi=r+u/2n}else if(how==='d'){lo=r;hi=r+u}else{lo=r-u;hi=r;li=false;hi2=true}if(lo<0n){lo=0n;li=true}if(how==='u'&&!r){lo=hi=0n;li=hi2=true}return{lo:{n:lo,k},hi:{n:hi,k},li,hi2}}
+//--UI--
+const HV={r:'四捨五入し',u:'切り上げ',d:'切り捨て'},HL={r:'その下の位が 0〜4 なら切り捨て、5〜9 なら切り上げます。',u:'下の位に0でない数字が1つでもあれば、1ふやします。',d:'下の位の数字は、いくつでも全部0にします。'};
+let share='';const pick=n=>document.querySelector(`input[name=${n}]:checked`).value,int=(id,nm,max)=>{const t=$(id).value.normalize('NFKC').replace(/けた|桁/g,'').trim();if(!t)return 0;if(!/^\d+$/.test(t)||+t>max)bad(`「${nm}」は、1〜${max}の整数を入れてください。`);return+t};
+const li=(t,e)=>`<li><p>${t}</p>${e?`<div class="ex">${e}</div>`:''}</li>`,box=(t,tip,v)=>`<div class="stat"><div class="l"><span>${t}</span> <button type="button" class="i" data-tip="${tip}" aria-label="説明">i</button></div><div class="n">${v}</div></div>`;
+const EX={1:[['25830を千の位まで',{x:'25830',hw:'r',sp:'to',p:3}],['3472を上から2けた',{x:'3472',hw:'r',sp:'k',kt:'2'}],['996を十の位まで',{x:'996',hw:'r',sp:'to',p:1}],['百の位で切り上げ',{x:'14200',hw:'u',sp:'at',p:2}],['2.968を小数第一位まで',{x:'2.968',hw:'r',sp:'to',p:-1}]],2:[['百の位までで3500',{y:'3500',hw:'r',sp:'to',p:2}],['一万の位までで8万',{y:'8万',hw:'r',sp:'to',p:4}],['切り捨てて200',{y:'200',hw:'d',sp:'to',p:2}]],3:[['買い物の合計',{ns:'198、302、496',op:'+',hw:'r',sp:'to',p:2}],['1000円で足りる？',{ns:'198、302、396',op:'+',hw:'u',sp:'to',p:2}],['412×289',{ns:'412、289',op:'×',hw:'r',sp:'k',kt:'1'}],['7854÷38',{ns:'7854、38',op:'÷',hw:'r',sp:'k',kt:'1'}]],4:[['115兆1978億',{z:'115兆1978億'}],['308050020',{z:'308050020'}],['三億五千万',{z:'三億五千万'}]]};
+// 位の表。e より上=残す、look=見る位
+function tbl(x,e,look){const h=Math.max(tpl(x),e===undefined?0:Math.min(e,20),0),l=-x.k;let a='',b='',g='';const all=[];for(let i=h;i>=l;i--)all.push(i);const gr=[];all.forEach(i=>{const u=i<0?'小数':['','万','億','兆','京'][Math.floor(i/4)];if(gr.length&&gr[gr.length-1][0]===u)gr[gr.length-1][1]++;else gr.push([u,1])});g=gr.map(([u,c])=>`<th colspan="${c}" class="gr">${u||'　'}</th>`).join('');all.forEach(i=>{const c=i===0||i>0&&i%4===0?' bl':'';a+=`<th class="${c}">${i<0?['一','二','三','四','五','六'][-i-1]:['一','十','百','千'][i%4]}</th>`;b+=`<td class="${e===undefined?'':i===look?'lk':i>=e?'kp':'cut'}${c}">${at(x,i)}</td>`});return`<table class="pt"><tr>${g}</tr><tr>${a}</tr><tr>${b}</tr></table>`}
+function line(r,R,f){const a=Number(r.lo.n)/Number(T(r.lo.k)),b=Number(r.hi.n)/Number(T(r.hi.k)),c=Number(R.n)/Number(T(R.k)),w=b-a||1,X=v=>70+(v-a)/w*220,d=(x,y)=>`<circle cx="${x}" cy="50" r="6" fill="${y?'#2563eb':'#fff'}" stroke="#2563eb" stroke-width="2.4"/>`;return`<svg viewBox="0 0 360 96" role="img" aria-label="はんいの数直線"><path d="M14 50H346" stroke="#94a3b8" stroke-width="2"/><path d="M${X(a)} 50H${X(b)}" stroke="#60a5fa" stroke-width="7"/>${d(X(a),r.li)}${d(X(b),r.hi2)}<path d="M${X(c)} 34v12" stroke="#dc2626" stroke-width="2.4"/><text x="${X(c)}" y="26" text-anchor="middle" class="rd">${show(R,f)}</text><text x="${X(a)}" y="78" text-anchor="middle">${show(r.lo)}</text><text x="${X(b)}" y="78" text-anchor="middle">${show(r.hi)}</text></svg>`}
+function ui(){const m=+pick('mode');for(let i=1;i<5;i++)$('b'+i).hidden=i!==m;$('bs').hidden=m===4;const sp=$('sp');sp.querySelector('[value=k]').hidden=m===2;if(m===2&&sp.value==='k')sp.value='to';$('ktb').hidden=sp.value!=='k';$('pb').hidden=sp.value==='k';if($('exs').dataset.k!=m){$('exs').dataset.k=m;$('exs').innerHTML='<span class="lbl" style="margin:0">例 <button type="button" class="i" data-tip="押すと、よくある問題の数が入ります。" aria-label="説明">i</button></span>'+EX[m].map((e,i)=>`<button type="button" data-e="${i}">${e[0]}</button>`).join('')}return m}
+const spec=()=>{const s={sp:$('sp').value,p:+$('p').value,kt:1};if(s.sp==='k'){s.kt=int('kt','上から何けた',15);if(!s.kt)bad('上から何けたのがい数にするかを入れてください（例: 2）。')}return s},stx=s=>s.sp==='k'?`上から${s.kt}けたのがい数に`:s.sp==='to'?`${PL(s.p)}までのがい数に`:`${PL(s.p)}で`;
+function calc(){const m=ui();share='';$('msg').textContent='';$('r').innerHTML='—';$('rs').innerHTML='';$('ot').innerHTML='';$('fig').innerHTML='';$('figb').hidden=true;$('rl').textContent=['','がい数','もとの数のはんい','見積もり','数字で書くと'][m];$('st').innerHTML='<li><p>数を入れると、ここにやり方が出ます。</p></li>';const F=['','x','y','ns','z'][m];if(!$(F).value.trim())return;
+  try{[0,go1,go2,go3,go4][m]()}catch(e){if(e.m===undefined)throw e;$('msg').textContent=e.m}}
+const fig=(t,h)=>{$('figt').textContent=t;$('fig').innerHTML=h;$('figb').hidden=false};
+function how1(x,e,hw){const r=rnd(x,e,hw),f=Math.max(0,-e);if(r.same)return{r,f,tx:`${show(x)} には、${PL(e)}より下の数字がないので、そのままです。`};const d=at(x,e-1);return{r,f,tx:hw==='r'?`1つ下の${PL(e-1)}の数字は ${d}。${d<5?'0〜4 なので、切り捨てます。':'5〜9 なので、切り上げて、'+PL(e)+'を1ふやします。'}`:hw==='u'?(r.up?`${PL(e)}より下に、0でない数字があります。${PL(e)}を1ふやします。`:`${PL(e)}より下は全部0なので、そのままです。`):`${PL(e)}より下を、全部0にします。`}}
+function go1(){const x=read($('x').value,'もとの数'),hw=$('hw').value,s=spec(),e=place(x,s);if(e<-6)bad('けた数が大きすぎます。');const{r,f,tx}=how1(x,e,hw),R=show(r.v,f);$('r').innerHTML=(r.same||!r.rest?'':'約')+R;const w=man(r.v);$('rs').textContent=w?`${w} と書くこともできます`:'';fig('位の表',tbl(x,e,r.same?undefined:hw==='r'?e-1:undefined)+`<p class="cap"><span class="kc kp">青</span> 残す位　${hw==='r'&&!r.same?'<span class="kc lk">黄</span> 見る位　':''}<span class="kc cut">灰</span> 0にする位</p>`);
+  let h=li(s.sp==='k'?`上から${s.kt}けた目は、${PL(e)}です。${/^0\./.test(raw(x))?'（0.0… の、はじめの0は数えません）':''}`:s.sp==='at'?`「${PL(s.p)}で${HOW[hw]}」なので、1つ上の${PL(e)}まで残します。`:`${PL(e)}まで残します。`,'')+li(tx,'');if(!r.same&&r.rest){h+=li(`${PL(e)}より下を${e>0?'0にします':'とります'}。${r.carry?'9に1をたすとくり上がるので、上の位も1ふえます。':''}${f&&/0$/.test(R)?`さいごの0は、「${PL(e)}まで表した」しるしなので、消さずに残します。`:''}`,`${show(x)} → ${R}`)}$('st').innerHTML=h;
+  let o=['r','u','d'].filter(k=>k!==hw).map(k=>{const z=rnd(x,e,k);return box(HOW[k]+'だと',HL[k],show(z.v,f))}).join('');$('ot').innerHTML=o;share=`${show(x)} を${stx(s)}${HOW[hw]} → ${R}`}
+function go2(){const R=read($('y').value,'がい数にした数'),hw=$('hw').value,s=spec(),e=place(R,s),f=Math.max(0,-e),g=range(R,e,hw),lo=show(g.lo),hi=show(g.hi);$('r').innerHTML=cmp(g.lo,g.hi)===0?lo+' だけ':`${lo} ${g.li?'以上':'より大きく'}<br>${hi} ${g.hi2?'以下':'未満'}`;$('r').classList.add('mid');
+  const u={n:T(Math.max(e,0)),k:0},ustr=e>=0?com(String(u.n)):raw({n:1n,k:-e});let h=hw==='r'?li(`${PL(e)}までのがい数なので、もとの数は ${show(R,f)} の前後にあります。はばは、${ustr} の半分です。`,`${ustr} ÷ 2 ＝ ${show(half(e))}`)+li('いちばん小さい数は、半分だけひいた数です。この数は切り上げられるので、ふくみます（以上）。',R.n?`${show(R,f)} − ${show(half(e))} ＝ ${lo}`:'0より小さい数は考えないので、0から')+li('大きいほうは、半分だけたした数です。ちょうどこの数は、切り上げられて次の数になってしまうので、ふくみません（未満）。',`${show(R,f)} ＋ ${show(half(e))} ＝ ${hi}`):hw==='d'?li(`切り捨てなので、もとの数は ${show(R,f)} と同じか、それより大きい数です（以上）。`,`${lo} 以上`)+li(`${ustr} ふえると次の数になってしまうので、その手前までです（未満）。`,`${show(R,f)} ＋ ${ustr} ＝ ${hi}　→　${hi} 未満`):li(`切り上げなので、もとの数は ${show(R,f)} と同じか、それより小さい数です（以下）。`,`${hi} 以下`)+(R.n?li(`${ustr} へると、1つ前の数になってしまいます。その数は、ふくみません。`,`${show(R,f)} − ${ustr} ＝ ${lo}　→　${lo} より大きい`):'');$('st').innerHTML=h;
+  if(e>=1){const I=x=>x.n/T(x.k),a=g.li?I(g.lo):I(g.lo)+1n,b=g.hi2?I(g.hi):I(g.hi)-1n;$('ot').innerHTML=box('いちばん小さい整数','人数や個数のように、整数だけで考えたときの、いちばん小さい数です。',com(''+a))+box('いちばん大きい整数','整数だけで考えたときの、いちばん大きい数です。',com(''+b))+box('整数は何こ？','はんいの中にある整数の数です。',com(''+(b-a+1n))+'こ')}
+  if(cmp(g.lo,g.hi))fig('数直線で見ると',line(g,R,f)+'<p class="cap">●はその数をふくむ、○はふくまない、というしるしです。</p>');share=`${stx(s)}${HV[hw]}て ${show(R,f)} になる数: ${$('r').innerText.replace(/\n/g,'、')}`}
+const half=e=>e>=1?{n:5n*T(e-1),k:0}:{n:5n,k:1-e};
+function go3(){const a=$('ns').value.split(/[、\s]+|,(?!\d{3}(?!\d))/).filter(x=>x.trim()).map((x,i)=>read(x,`${i+1}つ目の数`)),op=$('op').value,hw=$('hw').value,s=spec();if(a.length<2)bad('計算する数を「、」で区切って、2つ以上入れてください。');if(a.length>20)bad('数は20こまでにしてください。');if(op==='÷'&&a.length>2)bad('わり算の見積もりは、数を2つにしてください。');
+  const es=a.map((x,i)=>place(x,op==='÷'&&s.sp==='k'&&i===0?{...s,kt:s.kt+1}:s)),b=a.map((x,i)=>rnd(x,es[i],hw).v),OP=op==='+'?'＋':op==='-'?'−':op,ev=l=>{const k=Math.max(...l.map(x=>x.k));if(op==='×')return l.reduce((p,x)=>({n:p.n*x.n,k:p.k+x.k}));const y=l.map(x=>x.n*T(k-x.k));if(op==='+')return{n:y.reduce((p,q)=>p+q),k};if(op==='-'){const z=y.reduce((p,q)=>p-q);if(z<0n)bad('ひき算の答えが0より小さくなります。大きい数を先に入れてください。');return{n:z,k}}if(!y[1])return null;const z=(y[0]*2000n/y[1]+1n)/2n;return{n:z,k:3,ab:y[0]*1000n%y[1]!==0n}},E=ev(b),X=ev(a);if(!E)bad(a[1].n?`わる数が、がい数にすると0になってしまいます。もっと下の位までのがい数にしてください。`:'0でわることはできません。');
+  const sh=x=>(x.ab?'約':'')+show(x);$('r').innerHTML='約'+show(E);const w=man(E);$('rs').textContent=w?`${w} と書くこともできます`:'';let h=li(op==='÷'&&s.sp==='k'?`わられる数は上から${s.kt+1}けた、わる数は上から${s.kt}けたのがい数にします（わり算の見積もりでよく使うやり方です）。`:`1つずつ、${stx(s)}${HV[hw]}ます。`,a.map((x,i)=>`${show(x)} → ${show(b[i])}`).join('<br>'))+li('がい数にした数で計算します。',`${b.map(x=>show(x)).join(' '+OP+' ')} ＝ ${sh(E)}`)+li('くらべてみると、きちんと計算した答えはこうなります。',`${a.map(x=>show(x)).join(' '+OP+' ')} ＝ ${sh(X)}`);if(op==='+'&&hw!=='r')h+=li(hw==='u'?'多めに見積もっているので、この金額だけお金があれば、かならず足ります。':'少なめに見積もっているので、合計はかならずこの数以上になります。','');$('st').innerHTML=h;
+  $('ot').innerHTML=box('本当の答え','がい数にしないで計算した答えです。',sh(X))+box('ちがい','見積もりと本当の答えの差です。小さいほど、よい見積もりです。',((c=>{const k=Math.max(E.k,X.k),d=E.n*T(k-E.k)-X.n*T(k-X.k);return show({n:d<0n?-d:d,k})+(d>0n?' 多め':d<0n?' 少なめ':'')})()));share=`${a.map(x=>show(x)).join(' '+OP+' ')} の見積もり（${stx(s)}${HOW[hw]}）: 約${show(E)}（本当は ${sh(X)}）`}
+function go4(){const x=read($('z').value,'調べる数'),y=yomi(x),w=man(x);$('r').innerHTML=show(x);$('r').classList.add('mid');$('rs').textContent=y.kana;fig('位の表',tbl(x)+'<p class="cap">右から4けたずつ、一・十・百・千がくり返されます。4けたごとに、万→億→兆と名前が変わります。</p>');const mv=d=>(z=>man(z)||show(z))(d>0?(x.k>=d?{n:x.n,k:x.k-d}:{n:x.n*T(d-x.k),k:0}):{n:x.n,k:x.k-d});
+  $('ot').innerHTML=(w?box('万・億・兆を使うと','4けたごとに区切って、万・億・兆を付けた書き方です。',w):'')+box('漢字で書くと','漢数字だけで書いた形です。',y.kan)+box('10倍すると','位が1つずつ上がって、右に0が1つふえます（小数は小数点が右へ動きます）。',mv(1))+box('100倍すると','位が2つずつ上がります。',mv(2))+box('10でわると','位が1つずつ下がります。1/10 にするのと同じです。',mv(-1));
+  const g=w.match(/\d+[京兆億万]?/g)||[];$('st').innerHTML=li('右から4けたずつ区切ります。',raw(x).split('.')[0].replace(/\B(?=(\d{4})+(?!\d))/g,'<b class="br">｜</b>')+(x.k?'.'+raw(x).split('.')[1]:''))+(g.length?li('区切ったまとまりに、右から「なし・万・億・兆・京」を付けて読みます。',g.join('　')):'')+li('左から順に読みます。',y.kana);share=`${show(x)}（${w||y.kan}）: ${y.kana}`}
+$('exs').addEventListener('click',e=>{const b=e.target.closest('button[data-e]');if(!b)return;const v=EX[pick('mode')][b.dataset.e][1];for(const k in v){$(k).value=v[k];$(k).dispatchEvent(new Event('input',{bubbles:true}))}calc()});
+['input','change'].forEach(t=>document.querySelector('main').addEventListener(t,e=>{if(e.target.closest('.opts,.seg2')){$('r').classList.remove('mid');calc()}}));
+window.btShare=()=>share;
+for(let i=12;i>=-3;i--)$('p').insertAdjacentHTML('beforeend',`<option value="${i}">${PL(i)}</option>`);$('p').value='2';
+calc();window.addEventListener('load',calc);
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
