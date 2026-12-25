@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>野球の成績計算｜打率・出塁率・長打率・OPS・防御率・WHIPの計算と、草野球の記録 | べんりツール箱</title>
+<meta name="description" content="打数と安打から打率・出塁率・長打率・OPSを、投球回と自責点から防御率・WHIPを計算する無料ツール。目標の打率まであと何本か、次の試合で打率がどう動くかも分かります。草野球や部活の試合ごとの記録とグラフつき。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.note{font-size:.85rem;color:var(--sub)}
+.opts>div{min-width:0}
+.opts h3{font-size:.95rem;margin:4px 0 0;display:flex;align-items:center;gap:6px}
+.md{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0 12px}
+.md.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.md label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-align:center;min-height:46px;padding:6px 4px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:700;font-size:.9rem;line-height:1.35;cursor:pointer}
+.md small{font-weight:500;font-size:.72rem;color:var(--sub)}
+.md input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0}
+.md label:has(input:checked){background:var(--accent);color:#fff;border-color:var(--accent)}
+.md label:has(input:checked) small{color:#dbeafe}
+.md label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts .md{margin:0}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g2>div{min-width:0}
+.tm{display:flex;align-items:center;gap:6px}
+.opts .tm input{width:100%;min-width:0;font-size:16px}
+.opts select{width:100%;font-size:16px}
+.tm span{flex:none;font-size:.9rem;white-space:nowrap}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.quick button{padding:6px 11px;font-size:.84rem;min-height:36px;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.7rem;font-weight:800;color:#1d4ed8;line-height:1.35;overflow-wrap:anywhere}
+.res .big small{font-size:.95rem;font-weight:600;color:var(--sub)}
+.res .sub{margin:6px 0 0;font-size:.92rem;line-height:1.8}
+.res svg{display:block;width:100%;height:auto;margin:10px 0 2px}
+.res ol,.res ul{margin:8px 0 0;padding-left:1.4em;line-height:1.8;font-size:.95rem}
+.warn{color:#b45309;font-weight:700;line-height:1.6;margin:6px 0 0;font-size:.92rem}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+.tw table{width:100%;border-collapse:collapse;font-size:.9rem}
+.tw th,.tw td{border-bottom:1px solid var(--line);padding:8px;text-align:right;white-space:nowrap}
+.tw th:first-child,.tw td:first-child{text-align:left}
+.tw th{background:#f8fafc;color:var(--sub);font-size:.8rem}
+.tw tr:last-child td{border-bottom:0}
+.tw tr.on td{background:#eff6ff;font-weight:700}
+.md.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g2{align-items:end}
+@media(max-width:350px){.md label{font-size:.8rem}.md small{font-size:.66rem}}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:8px 0 4px}.kv div{background:#f1f5f9;border-radius:10px;padding:7px 4px;text-align:center}.kv span{display:block;font-size:.78rem;color:var(--sub);font-weight:700}.kv b{font-size:1.15rem}.kv small{display:block;font-size:.7rem;color:var(--sub)}
+.opts select.us{width:auto;flex:none;padding-left:6px;padding-right:4px}.opts input[type=date]{width:100%;font-size:16px;min-width:0}
+.opts summary{cursor:pointer;font-weight:700;font-size:.92rem;padding:8px 0;color:#1d4ed8}.bt{display:flex;gap:8px}.bt button{flex:1;min-height:48px;font-weight:700}
+.sec{background:#fff!important;color:#1d4ed8!important;border:1px solid #bfdbfe!important}#cp{width:100%;min-height:44px;margin-top:8px}
+.up{color:#15803d;font-weight:700}.dn{color:#b91c1c}
+.lb2{display:flex;align-items:center;gap:6px;font-weight:700;margin:14px 0 6px;font-size:.95rem}.gm{display:flex;justify-content:space-between;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:6px 0;font-size:.9rem;line-height:1.65}.gm>div:first-child{min-width:0;overflow-wrap:anywhere}.gb{flex:none;display:flex;flex-direction:column;gap:6px}.gb button{padding:4px 10px;min-height:36px;font-size:.8rem;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:8px}.gb button+button{color:#b91c1c;border-color:#fecaca}
+@media(max-width:350px){#bx3>.g2:first-of-type{grid-template-columns:minmax(0,1fr)}.tw th,.tw td{padding:8px 5px}}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>野球の成績計算</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">打率・出塁率・OPS、防御率・WHIPを計算式つきで出します。次の試合で成績がどう動くか、目標まであと何本かが分かり、試合ごとの記録も可能。</p>
+<p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
+<div class="md n3"><label><input type="radio" name="mode" id="m1" value="1" checked><span>打者</span><small>打率・OPS</small></label><label><input type="radio" name="mode" id="m2" value="2"><span>投手</span><small>防御率・WHIP</small></label><label><input type="radio" name="mode" id="m3" value="3"><span>試合の記録</span><small>毎試合たす</small></label></div>
+<div class="opts" id="bx1">
+  <h3>① 打撃の成績 <button type="button" class="i" data-tip="シーズンの合計でも、1試合分でもかまいません。入れた分だけで計算します。" aria-label="説明">i</button></h3>
+  <div class="g2"><div id="d-ab"><div class="lbl"><label for="ab">打数</label> <button type="button" class="i" data-tip="打席のうち、四球・死球・犠打（送りバント）・犠飛をのぞいた数です。打率の分母になります。" aria-label="説明">i</button></div><div class="tm"><input id="ab" type="number" inputmode="numeric" min="0" step="1" placeholder="例: 4"></div></div><div id="d-h"><div class="lbl"><label for="h">安打（全部）</label> <button type="button" class="i" data-tip="ヒットの合計です。二塁打・三塁打・本塁打もふくめた数を入れます。" aria-label="説明">i</button></div><div class="tm"><input id="h" type="number" inputmode="numeric" min="0" step="1" placeholder="例: 2"></div></div><div id="d-b2"><div class="lbl"><label for="b2">うち二塁打</label> <button type="button" class="i" data-tip="安打のうち、二塁打の数です。" aria-label="説明">i</button></div><div class="tm"><input id="b2" type="number" inputmode="numeric" min="0" step="1" placeholder="例: 1"></div></div><div id="d-b3"><div class="lbl"><label for="b3">うち三塁打</label> <button type="button" class="i" data-tip="安打のうち、三塁打の数です。" aria-label="説明">i</button></div><div class="tm"><input id="b3" type="number" inputmode="numeric" min="0" step="1" placeholder="例: 0"></div></div><div id="d-hr"><div class="lbl"><label for="hr">うち本塁打</label> <button type="button" class="i" data-tip="安打のうち、ホームランの数です。" aria-label="説明">i</button></div><div class="tm"><input id="hr" type="number" inputmode="numeric" min="0" step="1" placeholder="例: 0"></div></div><div id="d-bb"><div class="lbl"><label for="bb">四球・死球</label> <button type="button" class="i" data-tip="フォアボールとデッドボールの合計です。出塁率に入ります。" aria-label="説明">i</button></div><div class="tm"><input id="bb" type="number" inputmode="numeric" min="0" step="1" placeholder="例: 1"></div></div><div id="d-k"><div class="lbl"><label for="k">三振</label> <button type="button" class="i" data-tip="三振の数です。打数にふくまれます。" aria-label="説明">i</button></div><div class="tm"><input id="k" type="number" inputmode="numeric" min="0" step="1" placeholder="例: 1"></div></div><div id="d-sf"><div class="lbl"><label for="sf">犠飛</label> <button type="button" class="i" data-tip="犠牲フライの数です。打数には入りませんが、出塁率の分母には入ります。" aria-label="説明">i</button></div><div class="tm"><input id="sf" type="number" inputmode="numeric" min="0" step="1" placeholder="例: 0"></div></div><div id="d-sh"><div class="lbl"><label for="sh">犠打</label> <button type="button" class="i" data-tip="送りバントの数です。打率にも出塁率にも関係しませんが、打席の数には入ります。" aria-label="説明">i</button></div><div class="tm"><input id="sh" type="number" inputmode="numeric" min="0" step="1" placeholder="例: 0"></div></div></div>
+  <h3>② 目標（あれば） <button type="button" class="i" data-tip="目標の打率まで、あと何本打てばよいかを計算します。" aria-label="説明">i</button></h3>
+  <div class="g2"><div id="d-tg"><div class="lbl"><label for="tg">目標の打率</label> <button type="button" class="i" data-tip="3割なら「0.3」か「300」と入れます。" aria-label="説明">i</button></div><div class="tm"><input id="tg" type="number" inputmode="decimal" step="any" min="0" placeholder="例: 0.3"></div></div><div id="d-na"><div class="lbl"><label for="na">のこりの打数</label> <button type="button" class="i" data-tip="これからの打数の見込みです。空欄なら「続けて何本打てば届くか」だけを出します。" aria-label="説明">i</button></div><div class="tm"><input id="na" type="number" inputmode="numeric" min="0" step="1" placeholder="例: 20"><span>打数</span></div></div></div>
+</div>
+<div class="opts" id="bx2">
+  <h3>① 投球の成績 <button type="button" class="i" data-tip="シーズンの合計でも、1試合分でもかまいません。" aria-label="説明">i</button></h3>
+  <div class="g2"><div id="d-ip"><div class="lbl"><label for="ip">投球回</label> <button type="button" class="i" data-tip="投げた回の数です。1アウトだけ取った回は 1/3、2アウトなら 2/3 です。5回と2アウトなら「5」と「2/3」を選びます。" aria-label="説明">i</button></div><div class="tm"><input id="ip" type="number" inputmode="numeric" min="0" step="1" placeholder="例: 5"><select id="io" class="us" aria-label="回のはしたの数"><option value="0">0/3</option><option value="1">1/3</option><option value="2">2/3</option></select></div></div><div id="d-er"><div class="lbl"><label for="er">自責点</label> <button type="button" class="i" data-tip="エラーやパスボールがからまない、投手の責任とされる失点です。失点の全部ではありません。" aria-label="説明">i</button></div><div class="tm"><input id="er" type="number" inputmode="numeric" min="0" step="1" placeholder="例: 2"></div></div><div id="d-ph"><div class="lbl"><label for="ph">被安打</label> <button type="button" class="i" data-tip="打たれたヒットの数です。" aria-label="説明">i</button></div><div class="tm"><input id="ph" type="number" inputmode="numeric" min="0" step="1" placeholder="例: 4"></div></div><div id="d-pb"><div class="lbl"><label for="pb">与四球</label> <button type="button" class="i" data-tip="出したフォアボールの数です。WHIPには、デッドボールは入れません。" aria-label="説明">i</button></div><div class="tm"><input id="pb" type="number" inputmode="numeric" min="0" step="1" placeholder="例: 1"></div></div><div id="d-pk"><div class="lbl"><label for="pk">奪三振</label> <button type="button" class="i" data-tip="取った三振の数です。" aria-label="説明">i</button></div><div class="tm"><input id="pk" type="number" inputmode="numeric" min="0" step="1" placeholder="例: 6"></div></div></div>
+  <div class="lbl">防御率の計算 <button type="button" class="i" data-tip="プロ野球や高校野球の硬式は9回で計算します。7回制の草野球・中学野球・ソフトボールでは、7回で計算することもあります。チームや大会の決まりに合わせてください。" aria-label="説明">i</button></div>
+  <div class="md "><label><input type="radio" name="inn" id="i9" value="9" checked><span>9回で計算</span><small>ふつう</small></label><label><input type="radio" name="inn" id="i7" value="7"><span>7回で計算</span><small>7回制の試合</small></label></div>
+  <div id="d-te"><div class="lbl"><label for="te">目標の防御率（あれば）</label> <button type="button" class="i" data-tip="あと何回を自責点0でおさえれば、この防御率になるかを計算します。" aria-label="説明">i</button></div><div class="tm"><input id="te" type="number" inputmode="decimal" step="any" min="0" placeholder="例: 2.5"></div></div>
+</div>
+<div class="opts" id="bx3">
+  <h3>試合を記録する <button type="button" class="i" data-tip="1試合ずつ足していくと、合計の成績と、打率の動きが出ます。この端末の中だけに保存します。" aria-label="説明">i</button></h3>
+  <div class="g2"><div id="d-gd"><div class="lbl"><label for="gd">試合の日</label> <button type="button" class="i" data-tip="空欄なら、今日の日付で記録します。" aria-label="説明">i</button></div><input id="gd" type="date"></div><div id="d-gm"><div class="lbl"><label for="gm">相手・メモ</label> <button type="button" class="i" data-tip="対戦した相手や、ひとことメモです。なくてもかまいません。" aria-label="説明">i</button></div><div class="tm"><input id="gm" type="text" maxlength="30" autocomplete="off" placeholder="例: 〇〇クラブ"></div></div></div>
+  <div class="g2"><div id="d-gab"><div class="lbl"><label for="gab">打数</label> <button type="button" class="i" data-tip="打席のうち、四球・死球・犠打（送りバント）・犠飛をのぞいた数です。打率の分母になります。" aria-label="説明">i</button></div><div class="tm"><input id="gab" type="number" inputmode="numeric" min="0" step="1" placeholder="例: 4"></div></div><div id="d-gh"><div class="lbl"><label for="gh">安打（全部）</label> <button type="button" class="i" data-tip="ヒットの合計です。二塁打・三塁打・本塁打もふくめた数を入れます。" aria-label="説明">i</button></div><div class="tm"><input id="gh" type="number" inputmode="numeric" min="0" step="1" placeholder="例: 2"></div></div><div id="d-gb2"><div class="lbl"><label for="gb2">うち二塁打</label> <button type="button" class="i" data-tip="安打のうち、二塁打の数です。" aria-label="説明">i</button></div><div class="tm"><input id="gb2" type="number" inputmode="numeric" min="0" step="1" placeholder="例: 1"></div></div><div id="d-gb3"><div class="lbl"><label for="gb3">うち三塁打</label> <button type="button" class="i" data-tip="安打のうち、三塁打の数です。" aria-label="説明">i</button></div><div class="tm"><input id="gb3" type="number" inputmode="numeric" min="0" step="1" placeholder="例: 0"></div></div><div id="d-ghr"><div class="lbl"><label for="ghr">うち本塁打</label> <button type="button" class="i" data-tip="安打のうち、ホームランの数です。" aria-label="説明">i</button></div><div class="tm"><input id="ghr" type="number" inputmode="numeric" min="0" step="1" placeholder="例: 0"></div></div><div id="d-gbb"><div class="lbl"><label for="gbb">四球・死球</label> <button type="button" class="i" data-tip="フォアボールとデッドボールの合計です。出塁率に入ります。" aria-label="説明">i</button></div><div class="tm"><input id="gbb" type="number" inputmode="numeric" min="0" step="1" placeholder="例: 1"></div></div><div id="d-gk"><div class="lbl"><label for="gk">三振</label> <button type="button" class="i" data-tip="三振の数です。打数にふくまれます。" aria-label="説明">i</button></div><div class="tm"><input id="gk" type="number" inputmode="numeric" min="0" step="1" placeholder="例: 1"></div></div><div id="d-gsf"><div class="lbl"><label for="gsf">犠飛</label> <button type="button" class="i" data-tip="犠牲フライの数です。打数には入りませんが、出塁率の分母には入ります。" aria-label="説明">i</button></div><div class="tm"><input id="gsf" type="number" inputmode="numeric" min="0" step="1" placeholder="例: 0"></div></div><div id="d-grbi"><div class="lbl"><label for="grbi">打点</label> <button type="button" class="i" data-tip="自分のヒットなどで、味方が得点した数です。" aria-label="説明">i</button></div><div class="tm"><input id="grbi" type="number" inputmode="numeric" min="0" step="1" placeholder="例: 1"></div></div><div id="d-gsb"><div class="lbl"><label for="gsb">盗塁</label> <button type="button" class="i" data-tip="成功した盗塁の数です。" aria-label="説明">i</button></div><div class="tm"><input id="gsb" type="number" inputmode="numeric" min="0" step="1" placeholder="例: 0"></div></div></div>
+  <details id="gp"><summary>投げた試合は、ここにも入れる</summary><div class="g2"><div id="d-gip"><div class="lbl"><label for="gip">投球回</label> <button type="button" class="i" data-tip="投げた回の数です。1アウトだけ取った回は 1/3、2アウトなら 2/3 です。5回と2アウトなら「5」と「2/3」を選びます。" aria-label="説明">i</button></div><div class="tm"><input id="gip" type="number" inputmode="numeric" min="0" step="1" placeholder="例: 5"><select id="gio" class="us" aria-label="回のはしたの数"><option value="0">0/3</option><option value="1">1/3</option><option value="2">2/3</option></select></div></div><div id="d-ger"><div class="lbl"><label for="ger">自責点</label> <button type="button" class="i" data-tip="エラーやパスボールがからまない、投手の責任とされる失点です。失点の全部ではありません。" aria-label="説明">i</button></div><div class="tm"><input id="ger" type="number" inputmode="numeric" min="0" step="1" placeholder="例: 2"></div></div><div id="d-gph"><div class="lbl"><label for="gph">被安打</label> <button type="button" class="i" data-tip="打たれたヒットの数です。" aria-label="説明">i</button></div><div class="tm"><input id="gph" type="number" inputmode="numeric" min="0" step="1" placeholder="例: 4"></div></div><div id="d-gpb"><div class="lbl"><label for="gpb">与四球</label> <button type="button" class="i" data-tip="出したフォアボールの数です。WHIPには、デッドボールは入れません。" aria-label="説明">i</button></div><div class="tm"><input id="gpb" type="number" inputmode="numeric" min="0" step="1" placeholder="例: 1"></div></div><div id="d-gpk"><div class="lbl"><label for="gpk">奪三振</label> <button type="button" class="i" data-tip="取った三振の数です。" aria-label="説明">i</button></div><div class="tm"><input id="gpk" type="number" inputmode="numeric" min="0" step="1" placeholder="例: 6"></div></div></div></details>
+  <div class="bt"><button type="button" id="add">この試合を記録する</button><button type="button" id="cancel" class="sec" hidden>やめる</button></div>
+  <p class="note" id="msg" role="status" style="margin:0"></p>
+</div>
+<div class="res" id="res" aria-live="polite"></div>
+<div id="out"></div>
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>野球の成績の見かた</h2>
+<p>打率だけでは分からない打者の力や、投手の安定感を、数字で見られるツールです。草野球や部活の成績をまとめたいとき、プロ野球の選手の成績を自分で計算してみたいときに使えます。</p>
+<h3>打者の数字</h3>
+<p><mark class="t">打率</mark>は「安打 ÷ 打数」です。<mark class="k">打数は打席の数ではありません。四球・死球・犠打・犠飛は、打数に入りません。</mark>たとえば4回打席に立って、ヒット1本・四球1つなら「3打数1安打」で、打率は<b>.333</b>です。</p>
+<p><mark class="t">出塁率</mark>は、四球や死球も入れて、どれだけ塁に出たかを表します。<mark class="t">長打率</mark>は「塁打 ÷ 打数」で、「長打を打つ確率」ではありません。1打数あたりに、いくつの塁をかせいだかの平均です。この2つをたした<mark class="t">OPS</mark>は、打率よりも得点とのつながりが強いといわれ、プロでもよく使われます。だいたい<b>.700</b>台がふつう、<b>.800</b>をこえるとよい打者、<b>1.000</b>をこえるととても強い打者という見かたが多いです。</p>
+<h3>投手の数字</h3>
+<p><mark class="t">防御率</mark>は「自責点 × 9 ÷ 投球回」です。9回を1人で投げきったら、何点取られるかを表します。5回と2アウトは「5.2」ではなく、<b>5と3分の2</b>回として計算します。<mark class="k">そのまま5.2で割ると答えがずれるので、このツールでは1/3・2/3を選べるようにしています。</mark>7回制の試合では、9のかわりに7をかけることもあります。</p>
+<p><mark class="t">WHIP</mark>は、1回に何人の走者をヒットと四球で出したかです。<b>1.00</b>に近いほど、走者を出さない投手だと分かります。</p>
+<h3>試合の記録</h3>
+<p>「試合の記録」では、1試合ごとの数字を足していくと、合計の成績と打率の動きのグラフが出ます。合計の打率は、試合ごとの打率を平均するのではなく、安打の合計を打数の合計で割って出します。記録はこの端末の中だけに残るので、ブラウザのデータを消すと一緒に消えます。大事な記録は「表にしてコピー」で、メモや表計算にも残しておきましょう。</p>
+<p>率は小数第4位を、防御率は小数第3位を四捨五入しています（打率・出塁率・長打率・防御率の式と端数は、日本野球機構の「記録の計算方法」で確認しました。2026年12月）。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>「打者」「投手」「試合の記録」から選びます。</li><li>数字を入れると、すぐに成績と計算のしかたが出ます。</li><li>草野球や部活なら「試合の記録」で、1試合ずつ足していきます。</li></ol>
+  <div class="tips">💡 安打の欄には、二塁打やホームランもふくめた合計を入れます。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+
+const $=i=>document.getElementById(i),rv=n=>document.querySelector(`input[name=${n}]:checked`).value,num=i=>Math.max(0,parseFloat($(i).value)||0),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const tip=(l,x)=>`${l} <button type="button" class="i" data-tip="${x}" aria-label="説明">i</button>`,big=(l,t,x)=>`<div class="lb">${tip(l,x)}</div><div class="big">${t}</div>`;
+// 率は小数第4位を四捨五入（.333 の形）。防御率は小数第3位を四捨五入
+const f3=x=>{const r=(Math.round(x*1000+1e-7)/1000).toFixed(3);return r[0]==='0'?r.slice(1):r},f2=x=>(Math.round(x*100+1e-7)/100).toFixed(2),R=(a,b)=>b>0?f3(a/b):'—';
+const wari=x=>{const n=Math.round(x*1000+1e-7),a=Math.floor(n/100),b=Math.floor(n/10)%10,c=n%10;return n===1000?'10割':(a?a+'割':'')+(b?b+'分':'')+(c?c+'厘':'')||'0割'};
+const kv=a=>`<div class="kv">${a.map(([l,t,s])=>`<div><span>${l}</span><b>${t}</b>${s?`<small>${s}</small>`:''}</div>`).join('')}</div>`,steps=a=>`<div class="lb" style="margin-top:12px">${tip('計算のしかた','野球の成績は、この式で計算します。')}</div><ol class="st">${a.map(x=>`<li>${x}</li>`).join('')}</ol>`;
+const ipT=o=>`${Math.floor(o/3)}${o%3?`回と${o%3}/3`:'回'}`;
+let share='';const BK=['ab','h','b2','b3','hr','bb','k','sf'],PK=['er','ph','pb','pk'];
+function errB(o){return BK.some(k=>o[k]%1)?'数は整数で入れてください。':o.h>o.ab?'安打の数が、打数より多くなっています。':o.b2+o.b3+o.hr>o.h?'二塁打・三塁打・本塁打の合計が、安打（全部）より多くなっています。安打には、長打もふくめた合計を入れます。':o.h+o.k>o.ab?'安打と三振の合計が、打数より多くなっています。':''}
+const tb=o=>o.h+o.b2+o.b3*2+o.hr*3;
+function batKV(o){const a=o.ab?o.h/o.ab:0,ob=o.ab+o.bb+o.sf,e=ob?(o.h+o.bb)/ob:0,s=o.ab?tb(o)/o.ab:0,bi=o.ab-o.k-o.hr+o.sf;return[['出塁率',ob?f3(e):'—','塁に出た割合'],['長打率',o.ab?f3(s):'—','1打数でかせいだ塁'],['OPS',o.ab?f3(e+s):'—','出塁率＋長打率'],['BABIP',bi>0?f3((o.h-o.hr)/bi):'—','前に飛んだ球のヒット率'],['三振の割合',o.pa?(o.k/o.pa*100).toFixed(1)+'%':'—','三振 ÷ 打席'],['IsoP（長打力）',o.ab?f3(s-a):'—','長打率 − 打率']]}
+function bat(put,ask,bad){
+  const o=Object.fromEntries(BK.map(k=>[k,num(k)]));o.sh=num('sh');if(o.sh%1)return bad('数は整数で入れてください。');o.pa=o.ab+o.bb+o.sf+o.sh;const e=errB(o);if(e)return bad(e);if(!o.pa)return ask('打数と安打を入れると、打率が出ます。二塁打や四球も入れると、出塁率・長打率・OPSも出ます。');
+  const a=o.ab?o.h/o.ab:0,ob=o.ab+o.bb+o.sf;
+  let h=(o.ab?big('打率',`${f3(a)} <small>${wari(a)}</small>`,'安打 ÷ 打数 です。3割（.300）をこえると、よい打者といわれます。'):'<p class="note">打数が0なので、打率と長打率は出せません。</p>')+`<div class="sub" style="margin:0">${o.pa}打席 ${o.ab}打数 ${o.h}安打・塁打 ${tb(o)}</div>`+kv(batKV(o));
+  const st=[];if(o.ab)st.push(`打率 ＝ 安打 ÷ 打数 ＝ ${o.h} ÷ ${o.ab} ＝ <b>${f3(a)}</b>`);if(ob)st.push(`出塁率 ＝（安打＋四死球）÷（打数＋四死球＋犠飛）＝ ${o.h+o.bb} ÷ ${ob} ＝ <b>${R(o.h+o.bb,ob)}</b>`);
+  if(o.ab)st.push(`塁打 ＝ 単打×1＋二塁打×2＋三塁打×3＋本塁打×4 ＝ ${o.h-o.b2-o.b3-o.hr}＋${o.b2*2}＋${o.b3*3}＋${o.hr*4} ＝ ${tb(o)}`,`長打率 ＝ 塁打 ÷ 打数 ＝ ${tb(o)} ÷ ${o.ab} ＝ <b>${R(tb(o),o.ab)}</b>`,`OPS ＝ 出塁率 ＋ 長打率 ＝ <b>${f3((ob?(o.h+o.bb)/ob:0)+tb(o)/o.ab)}</b>（丸める前の数をたすので、最後のけたが1ちがうことがあります）`);
+  let ex='';if(o.ab){ex=`<div class="lb" style="margin-top:12px">${tip('次の試合で打率はこう動く','次の試合の打数と安打の数で、打率がいくつになるかの表です。打数が少ないうちは大きく動きます。')}</div><div class="tw" style="margin:6px 0"><table><tr><th>安打</th><th>3打数</th><th>4打数</th><th>5打数</th></tr>${[0,1,2,3,4].map(k=>`<tr><td>${k}本</td>${[3,4,5].map(n=>`<td>${k<=n?`<span class="${(o.h+k)/(o.ab+n)>=a?'up':'dn'}">${f3((o.h+k)/(o.ab+n))}</span>`:'—'}</td>`).join('')}</tr>`).join('')}</table></div>`;
+    let t=num('tg');if(t>1&&t<=1000)t=t/1000;else if(t>1000)return bad('目標の打率は「0.3」か「300」のように入れてください。');const n=num('na');if(n%1)return bad('のこりの打数は、整数で入れてください。');
+    if(t){let g='';const T=Math.round(t*1e6)/1e6;if(a>=T-1e-9)g=`いまの打率は、もう目標の ${f3(T)} に届いています。`+(n?'':` ヒットなしが${Math.max(0,Math.floor(o.h/T-o.ab+1e-9))}打数続くまでは、${f3(T)} を下回りません。`);else if(T>=1)g='打率10割は、1度でもアウトになると届きません。';else g=`続けて <b>${Math.ceil((T*o.ab-o.h)/(1-T)-1e-9)}本</b> 打てば、目標の ${f3(T)} に届きます。`;
+      if(n){const x=Math.max(0,Math.ceil(T*(o.ab+n)-o.h-1e-9));g+=(g?'<br>':'')+(x>n?`のこり${n}打数を全部ヒットにしても ${f3((o.h+n)/(o.ab+n))} なので、${f3(T)} には届きません。`:x?`のこり${n}打数なら、あと <b>${x}本</b>（${n}打数${x}安打＝${f3(x/n)}）で、最後は ${f3((o.h+x)/(o.ab+n))} です。`:`のこり${n}打数が全部アウトでも、最後は ${f3(o.h/(o.ab+n))} です。`)}
+      ex=`<div class="lb" style="margin-top:12px">${tip('目標まで','目標の打率に届くために必要な安打の数です。')}</div><div class="sub" style="margin:2px 0">${g}</div>`+ex}}
+  put(h+ex+steps(st));share=`⚾ ${o.ab}打数${o.h}安打 打率${o.ab?f3(a):'—'}・出塁率${R(o.h+o.bb,ob)}・OPS ${o.ab?f3((o.h+o.bb)/ob+tb(o)/o.ab):'—'}`}
+const pitKV=(o,I)=>[['WHIP',f2((o.ph+o.pb)*3/o.o),'1回に出す走者'],['奪三振率',f2(o.pk*I*3/o.o),`${I}回あたりの三振`],['与四球率',f2(o.pb*I*3/o.o),`${I}回あたりの四球`],['K/BB',o.pb?f2(o.pk/o.pb):'—','三振 ÷ 四球']];
+function errP(o){return[o.ip,...PK.map(k=>o[k])].some(x=>x%1)?'数は整数で入れてください。回のはしたは、1/3・2/3から選びます。':o.pk>o.o&&o.o&&o.pk>o.o*1.5?'奪三振が、取ったアウトの数よりかなり多くなっています。投球回を確かめてください。':''}
+function pit(put,ask,bad){
+  const o={ip:num('ip'),...Object.fromEntries(PK.map(k=>[k,num(k)]))};o.o=o.ip*3+ +$('io').value;const I=+rv('inn'),e=errP(o);if(e)return bad(e);if(!o.o)return PK.some(k=>o[k])?bad('投球回が0だと、防御率は計算できません。1アウトでも取っていれば 1/3 を選びます。'):ask('投球回と自責点を入れると、防御率が出ます。');
+  const era=o.er*I*3/o.o;let ex='';const t=num('te');
+  if(t){const nd=o.er*I*3/t-o.o;ex=`<div class="lb" style="margin-top:12px">${tip('目標まで','これから自責点0でおさえ続けたときに、目標の防御率になるまでの回数です。')}</div><div class="sub" style="margin:2px 0">${nd<=1e-9?`もう目標の ${f2(t)} 以下です。`:`あと <b>${ipT(Math.ceil(nd-1e-9))}</b> を自責点0でおさえると、防御率 ${f2(t)} に届きます。`}</div>`}
+  ex+=`<div class="lb" style="margin-top:12px">${tip('次の登板で防御率はこう動く','次の試合で投げた回と自責点で、防御率がいくつになるかの表です。')}</div><div class="tw" style="margin:6px 0"><table><tr><th>自責点</th><th>1回</th><th>3回</th><th>5回</th><th>7回</th></tr>${[0,1,2,3].map(k=>`<tr><td>${k}点</td>${[1,3,5,7].map(n=>{const v=(o.er+k)*I*3/(o.o+n*3);return`<td><span class="${v<=era?'up':'dn'}">${f2(v)}</span></td>`}).join('')}</tr>`).join('')}</table></div>`;
+  const q=o.o%3?`${Math.floor(o.o/3)}と${o.o%3}/3`:''+o.o/3;
+  put(big('防御率',f2(era),`${I}回を投げたら、自責点が何点になるかを表す数です。小さいほどよい成績です。`)+`<div class="sub" style="margin:0">${ipT(o.o)}・自責点 ${o.er}</div>`+kv(pitKV(o,I))+ex+steps([`防御率 ＝ 自責点 × ${I} ÷ 投球回 ＝ ${o.er} × ${I} ÷ ${q} ＝ <b>${f2(era)}</b>`,`WHIP ＝（被安打＋与四球）÷ 投球回 ＝（${o.ph}＋${o.pb}）÷ ${q} ＝ <b>${f2((o.ph+o.pb)*3/o.o)}</b>`].concat(o.o%3?[`${q}回は、アウトの数で考えると ${o.o}。${o.er} × ${I} × 3 ÷ ${o.o} と計算しても同じです。`]:[])));share=`⚾ ${ipT(o.o)} 自責点${o.er} 防御率${f2(era)}・WHIP ${f2((o.ph+o.pb)*3/o.o)}`}
+// ---- 試合の記録 ----
+const KEY='benri-yakyu-v1';let G=[],ed=-1,del=-1,dt=0;try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&Array.isArray(d.g))G=d.g}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({g:G}));return true}catch(e){return false}},GK=[...BK,'rbi','sb',...PK],md=d=>{const p=d.split('-');return`${+p[0]===new Date().getFullYear()?'':p[0]+'/'}${+p[1]}/${+p[2]}`};
+const today=()=>{const d=new Date();return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const clearF=()=>{['gm','gip',...GK.map(k=>'g'+k)].forEach(k=>$(k).value='');$('gio').value='0';ed=-1;$('add').textContent='この試合を記録する';$('cancel').hidden=true};
+const sum=a=>{const s=Object.fromEntries([...GK,'o'].map(k=>[k,a.reduce((p,g)=>p+(g[k]||0),0)]));s.pa=s.ab+s.bb+s.sf;return s};
+function rec(put,ask){
+  $('out').innerHTML='';if(!G.length)return ask('1試合ずつ記録すると、合計の打率やOPS、打率の動きのグラフが出ます。');
+  const s=sum(G),I=+rv('inn'),a=s.ab?s.h/s.ab:0;let h=`<div class="sub" style="margin:0 0 4px"><b>${G.length}試合</b> の合計</div>`;
+  if(s.pa)h+=big('打率',s.ab?`${f3(a)} <small>${wari(a)}</small>`:'—','記録した試合の、安打の合計 ÷ 打数の合計 です。1試合ごとの打率の平均ではありません。')+`<div class="sub" style="margin:0">${s.ab}打数 ${s.h}安打 ${s.hr}本塁打 ${s.rbi}打点 ${s.sb}盗塁</div>`+kv(batKV(s));
+  if(s.o)h+=big('防御率',f2(s.er*I*3/s.o),'「投手」のページで選んだ、9回か7回で計算しています。')+`<div class="sub" style="margin:0">${ipT(s.o)}・自責点 ${s.er}（${I}回で計算）</div>`+kv(pitKV(s,I));
+  // 打率の動き
+  let x=0,y=0;const P=[];G.forEach(g=>{x+=g.h;y+=g.ab;if(y)P.push([md(g.d),x/y,g.ab?g.h/g.ab:null])});
+  if(P.length>1){const mx=Math.min(1,Math.max(.4,Math.ceil(Math.max(...P.map(p=>p[1]))*10)/10)),X=i=>36+i*294/(P.length-1),Y=v=>130-v/mx*112;h+=`<div class="lb" style="margin-top:12px">${tip('打率の動き','その試合までの合計の打率です。点線は3割です。')}</div><svg viewBox="0 0 340 152" role="img" aria-label="打率の動きのグラフ">${[0,mx/2,mx].map(v=>`<path d="M36 ${Y(v)}H330" stroke="#e2e8f0"/><text x="31" y="${Y(v)+4}" font-size="10.500" text-anchor="end" fill="#64748b">${f3(v)}</text>`).join('')}<path d="M36 ${Y(.3)}H330" stroke="#f97316" stroke-dasharray="4 4"/><path d="M${P.map((p,i)=>`${X(i).toFixed(1)} ${Y(p[1]).toFixed(1)}`).join('L')}" fill="none" stroke="#2563eb" stroke-width="2.500" stroke-linejoin="round"/>${P.length<=25?P.map((p,i)=>`<circle cx="${X(i)}" cy="${Y(p[1])}" r="3.200" fill="#2563eb"/>`).join(''):''}<text x="36" y="147" font-size="10.500" fill="#64748b">${P[0][0]}</text><text x="330" y="147" font-size="10.500" text-anchor="end" fill="#64748b">${P[P.length-1][0]}</text></svg>`}
+  const L=G.map((g,i)=>({g,i})).slice(-5),l=sum(L.map(x=>x.g));if(G.length>5&&l.ab)h+=`<div class="sub">最近5試合の打率: <b>${f3(l.h/l.ab)}</b>（${l.ab}打数${l.h}安打）</div>`;
+  put(h);share=`⚾ ${G.length}試合 ${s.ab?`打率${f3(a)}（${s.ab}打数${s.h}安打）`:''}${s.o?` 防御率${f2(s.er*I*3/s.o)}`:''}`;
+  $('out').innerHTML=`<div class="lb2">${tip('試合の一覧','新しい試合が上です。「直す」で、上の入力欄にもどして直せます。')}</div>`+G.map((g,i)=>({g,i})).reverse().map(({g,i})=>`<div class="gm"><div><b>${md(g.d)}</b> ${esc(g.m||'')}<br>${g.ab+g.bb+g.sf?`${g.ab}打数${g.h}安打${[['b2','二塁打'],['b3','三塁打'],['hr','本塁打'],['bb','四死球'],['k','三振'],['sf','犠飛'],['rbi','打点'],['sb','盗塁']].filter(z=>g[z[0]]).map(z=>`・${z[1]}${g[z[0]]}`).join('')}`:''}${g.o?`${g.ab+g.bb+g.sf?'<br>':''}投球 ${ipT(g.o)}・自責点${g.er}・奪三振${g.pk}`:''}</div><div class="gb"><button type="button" data-e="${i}">直す</button><button type="button" data-d="${i}">${del===i?'本当に消す':'消す'}</button></div></div>`).join('')+'<button type="button" id="cp" class="sec">表にしてコピー（表計算に貼れます）</button>'}
+$('add').addEventListener('click',()=>{const say=t=>{$('msg').textContent=t},o=Object.fromEntries(GK.map(k=>[k,num('g'+k)]));o.ip=num('gip');o.o=o.ip*3+ +$('gio').value;const e=errB(o)||errP(o)||([o.rbi,o.sb].some(x=>x%1)?'数は整数で入れてください。':'');if(e)return say(e);
+  if(!o.o&&PK.some(k=>o[k]))return say('投球回も入れてください。1アウトなら 1/3 を選びます。');if(!o.ab&&!o.bb&&!o.sf&&!o.o)return say('打数か投球回を入れてください。');
+  delete o.ip;const g={d:$('gd').value||today(),m:$('gm').value.trim().slice(0,30),...o},w=ed>=0;if(w)G[ed]=g;else G.push(g);G.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0);const ok=save();clearF();del=-1;say(!ok?'この端末に保存できませんでした。画面を閉じると消えます。':w?'直しました。':'記録しました。');calc()});
+$('cancel').addEventListener('click',()=>{clearF();$('gd').value='';$('msg').textContent=''});
+$('out').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.e){const i=+b.dataset.e,g=G[i];clearF();ed=i;$('gd').value=g.d;$('gm').value=g.m||'';GK.forEach(k=>$('g'+k).value=g[k]||'');$('gip').value=Math.floor((g.o||0)/3)||'';$('gio').value=(g.o||0)%3;$('gp').open=!!g.o;$('add').textContent='直して保存する';$('cancel').hidden=false;$('msg').textContent=`${md(g.d)}の試合を直しています。`;$('bx3').scrollIntoView({block:'start'})}
+  else if(b.dataset.d){const i=+b.dataset.d;clearTimeout(dt);if(del!==i){del=i;calc();dt=setTimeout(()=>{del=-1;calc()},4000)}else{G.splice(i,1);del=-1;clearF();save();$('msg').textContent='消しました。';calc()}}
+  else if(b.id==='cp'){const t=[['日付','相手・メモ','打数','安打','二塁打','三塁打','本塁打','四死球','三振','犠飛','打点','盗塁','アウト数(投球)','自責点','被安打','与四球','奪三振'],...G.map(g=>[g.d,g.m,...BK.map(k=>g[k]||0),g.rbi||0,g.sb||0,g.o||0,...PK.map(k=>g[k]||0)])].map(r=>r.map(x=>String(x).replace(/[\t\n]/g,' ').replace(/^[=+@-]/,"'$&")).join('\t')).join('\n');let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){const x=document.createElement('textarea');x.value=t;document.body.append(x);x.select();try{ok=document.execCommand('copy')}catch(e){}x.remove()}b.textContent=ok?'コピーしました':'コピーできませんでした'}});
+function calc(){const m=rv('mode');[1,2,3].forEach(k=>$('bx'+k).hidden=m!==''+k);share='';$('out').innerHTML='';const put=t=>$('res').innerHTML=t,ask=t=>put(`<div class="sub" style="margin:0">${t}</div>`),bad=t=>put(`<p class="warn" style="margin:0">${t}</p>`);({1:bat,2:pit,3:rec})[m](put,ask,bad)}
+const mainEl=document.querySelector('main');['input','change'].forEach(t=>mainEl.addEventListener(t,e=>{if(e.target.closest('#bx3')||e.target.closest('.memo'))return;calc()}));
+window.btShare=()=>share;window.btTouched=()=>!!share;
+calc();window.addEventListener('load',calc);
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
