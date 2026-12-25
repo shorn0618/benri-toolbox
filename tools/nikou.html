@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>二項定理・パスカルの三角形｜(a+b)ⁿの展開と係数の計算（数Ⅱ） | べんりツール箱</title>
+<meta name="description" content="二項定理の計算ツール。(2x−3)⁵ などの展開、x³ の係数や定数項、(a+b+c)ⁿ の多項定理、パスカルの三角形を、一般項と途中の式つきで。数Ⅱの予習・復習に。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lv{display:block;font-size:.82rem;margin:0 0 4px;padding-top:6px}
+.lv b{display:inline-block;background:#dbeafe;color:#1d4ed8;border-radius:6px;padding:1px 8px;margin-right:4px;font-size:.78rem}
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.opts>div{min-width:0}
+.seg2{display:flex;gap:6px;margin:0 0 12px}
+.seg2 label{flex:1;position:relative;display:flex;flex-direction:column;justify-content:center;text-align:center;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 3px;font-size:.88rem;font-weight:700;color:var(--sub);cursor:pointer;line-height:1.4}
+.seg2 small{font-weight:400;font-size:.68rem}
+.seg2 input{position:absolute;left:0;opacity:0;width:1px;height:1px}
+.seg2 label:has(input:checked){background:var(--accent);border-color:var(--accent);color:#fff}
+.seg2 label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts input[type=text]{width:100%;font-size:1.15rem;letter-spacing:.03em}
+.opts select{width:100%}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.85rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.75rem;font-weight:800;color:#1d4ed8;line-height:1.5;overflow-x:auto}
+.res .sub{margin:4px 0 0;font-size:.92rem;line-height:1.7}
+.stats{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+.stat .n{font-size:1.15rem;overflow-wrap:anywhere}
+.stat .n small{display:block;font-size:.8rem;font-weight:600;color:var(--sub)}
+#msg{font-weight:700;line-height:1.6;margin:4px 0 10px;color:#b45309}
+#msg:empty{display:none}
+.f{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.25;margin:0 2px;text-align:center}
+.f>i{align-self:stretch;font-style:normal;padding:0 4px}.f>i:first-child{border-bottom:1.8px solid currentColor}.f>i:last-child:has(.rt){padding-top:3px}
+.res .big .f{font-size:1.4rem}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;gap:8px}
+.steps li{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;counter-increment:s}
+.steps p{margin:0 0 4px;font-size:.88rem;color:var(--sub);line-height:1.6}
+.steps p::before{content:counter(s);display:inline-block;width:1.6em;height:1.6em;line-height:1.6em;border-radius:50%;background:#dbeafe;color:#1d4ed8;font-weight:800;text-align:center;font-size:.78rem;margin-right:7px}
+.ex{font-size:1.08rem;font-weight:600;line-height:2;overflow-x:auto}
+.warn2{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:10px 14px;margin:12px 0;font-size:.9rem;line-height:1.7}
+.ex .f,.read .f{margin:5px 2px}
+.quick button:not(.i){padding:6px 12px;font-size:.85rem;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.opts{gap:12px}
+.v{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:1.06em}
+.res .big{overflow-wrap:anywhere;font-size:1.6rem}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px}
+.box svg{display:block;width:100%;max-width:440px;margin:0 auto}.box text{font-size:10.5px;fill:#64748b}.box text.ax{font:italic 14px Georgia,serif;fill:#1f2328}.box text.p{font-size:12.5px;font-weight:700;fill:#dc2626;paint-order:stroke;stroke:#fff;stroke-width:4px}
+.cap{font-size:.92rem;color:var(--sub);margin:6px 4px 2px;line-height:1.9}
+.gtbl td,.gtbl th{text-align:center!important;padding:8px 6px}.gtbl .f{font-size:.86rem}
+.sepl{border-top:1px dashed var(--line);padding-top:10px}
+.rt{white-space:nowrap}.rt>i{font-style:normal;border-top:1.6px solid currentColor;padding:0 2px 0 1px}
+.rt.tall{display:inline-flex;align-items:stretch;vertical-align:middle}.rt.tall>b{display:flex;align-items:center;font-weight:inherit;transform:scaleY(1.9);margin-right:-1px}.rt.tall>i{padding-top:2px}.rt.tall .f{margin:2px 1px}
+.ex{overflow-wrap:anywhere}.box text.l{font-size:14px;font-weight:700;fill:#1f2328;paint-order:stroke;stroke:#fff;stroke-width:4px}.box text.red{fill:#dc2626}
+.stat .n small{display:block}
+.seg2.w{flex-wrap:wrap}.seg2.w label{flex:1 1 40%}.gtbl-w{overflow-x:auto}.gtbl td{white-space:nowrap}
+.ex,.res .big,.read{white-space:nowrap;overflow-wrap:normal}.res .big.lng{font-size:1.25rem}.res .big.lng .f{font-size:1.1rem}
+.read{font-size:.95rem;color:var(--sub);margin:0;overflow-x:auto;line-height:2.1}.read:empty{display:none}.three{display:grid;gap:12px}
+.box text.p{font-size:14px;paint-order:stroke;stroke:#fff;stroke-width:3.5px}
+.fg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.fg.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.fg .lbl{font-size:.84rem;gap:4px}.grp{border:1px solid var(--line);border-radius:12px;padding:8px 10px 10px}.grp h3{margin:0 0 6px;font-size:.92rem;color:#1d4ed8}.res .big{white-space:nowrap;font-size:1.3rem;line-height:1.9}.res .big .f{font-size:1.1rem}.stat .n{font-size:1.02rem;overflow-x:auto}.stat .n .f{font-size:.92rem}
+.ve{position:relative;display:inline-block;font-family:Georgia,"Times New Roman",serif;font-style:italic;line-height:1;padding-top:.38em}.ve::before{content:"";position:absolute;left:0;right:-1px;top:.2em;border-top:1.4px solid currentColor}.ve::after{content:"";position:absolute;right:-1px;top:.05em;width:.24em;height:.24em;border-top:1.4px solid currentColor;border-right:1.4px solid currentColor;transform:rotate(45deg)}
+.keys{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:8px}.keys button{padding:9px 0;font-size:1.05rem;font-weight:700;background:#fff;color:#1f2328;border:1px solid var(--line);border-radius:10px}
+.keys{margin:0 0 10px}
+.ex sup,.big sup,.stat sup,.steps sup{font-size:.68em;line-height:0}
+.cb{white-space:nowrap}.cb sub{font-size:.68em;line-height:0}
+.steps .ex{min-width:0;white-space:normal}.nw{white-space:nowrap}.res .big{white-space:normal}
+.pw{overflow-x:auto;-webkit-overflow-scrolling:touch;background:#fff;border:1px solid var(--line,#e2e5ea);border-radius:12px;padding:12px 8px;margin:0 0 12px}
+.pt{width:max-content;min-width:100%}.pt>div{display:flex;justify-content:center}.pt span{flex:none;width:var(--w,40px);height:30px;line-height:30px;text-align:center;font-variant-numeric:tabular-nums;border-radius:8px}
+.pt .on span{background:#dbeafe;color:#1d4ed8;font-weight:700}.pt .up{background:#fef3c7;font-weight:700}.pt .pk{background:#2563eb!important;color:#fff!important}
+.pt span{cursor:pointer}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>二項定理・パスカルの三角形</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead"><span class="lv"><b>数Ⅱ</b>で習います</span>(a＋b)ⁿ の展開と、ほしい項の係数を計算します。パスカルの三角形も！</p>
+
+<div class="lbl">すること <button type="button" class="i" data-tip="「展開」は全部の項を出します。「係数」は、x³ の係数や定数項だけを求めます。「三角形」はパスカルの三角形を表示します。" aria-label="説明">i</button></div>
+<div class="seg2 " role="radiogroup" aria-label="えらぶ"><label><input type="radio" name="mode" id="m1" value="1" checked>展開<small>全部の項</small></label><label><input type="radio" name="mode" id="m2" value="2">係数<small>ほしい項だけ</small></label><label><input type="radio" name="mode" id="m3" value="3">三角形<small>パスカル</small></label></div>
+<p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
+<div class="opts"><div id="b1"><div><div class="lbl"><label for="e">かっこの中の式</label> <button type="button" class="i" data-tip="n乗する前の式を入れます。2x-3、x+1/x、a+b+c のように、2〜4つの項の式が使えます。(2x-3)^5 とまとめて入れると、右の数字も自動で入ります。" aria-label="説明">i</button></div><input type="text" id="e" autocomplete="off" autocapitalize="off" placeholder="例: 2x-3"></div></div>
+<div><div class="lbl"><label for="n">何乗（n）</label> <button type="button" class="i" data-tip="かっこの右上の小さい数字です。0から20まで入れられます（項が3つ以上なら12まで）。" aria-label="説明">i</button></div><input type="number" id="n" inputmode="numeric" min="0" max="20" placeholder="例: 5"></div>
+<div id="b2" hidden><div><div class="lbl"><label for="t">ほしい項</label> <button type="button" class="i" data-tip="係数を知りたい項の文字の部分です。x^3、x^2y^3 のように入れます。定数項（文字のない項）なら 0 か空欄にします。" aria-label="説明">i</button></div><input type="text" id="t" autocomplete="off" autocapitalize="off" placeholder="例: x^3（空欄は定数項）"></div></div></div>
+<div class="keys" id="keys"><button type="button" data-k="x">x</button><button type="button" data-k="y">y</button><button type="button" data-k="a">a</button><button type="button" data-k="b">b</button><button type="button" data-k="c">c</button><button type="button" data-k="^">xⁿ</button><button type="button" data-k="/">／</button><button type="button" data-k="(">(</button><button type="button" data-k=")">)</button><button type="button" data-k="-">−</button><button type="button" data-k="+">＋</button><button type="button" data-k="BS">⌫</button></div>
+<div class="quick" id="exs"></div>
+<p id="msg" aria-live="polite"></p>
+<div class="res"><div class="lb"><span id="rl">答え</span> <button type="button" class="i" data-tip="計算した答えです。展開では、いちばん上の文字の次数が高い順にならべています。" aria-label="説明">i</button></div><div class="big" id="r" style="overflow-wrap:anywhere">—</div></div>
+<div class="stats" id="ot"></div>
+<div id="tri" hidden><h2 class="sub">パスカルの三角形 <button type="button" class="i" data-tip="数字を押すと、上の2つの数のたし算と、何番目の nCr かが出ます。青い段が、入れた n の段です。" aria-label="説明">i</button></h2><div class="pw"><div class="pt" id="pt"></div></div><p class="note" id="pn" aria-live="polite"></p></div>
+<h2 class="sub">途中の式 <button type="button" class="i" data-tip="答えが出るまでの順番です。自分のノートとくらべて、ちがう所をさがしてください。" aria-label="説明">i</button></h2>
+<ol class="steps" id="st"></ol>
+
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>使い方</h2>
+<p>かっこの中の式と、何乗するかを入れます。(2x−3)⁵ なら、式に <b>2x-3</b>、n に <b>5</b> です。「展開」なら全部の項、「係数」なら知りたい項だけが、途中の式つきで出ます。</p>
+<h2>二項定理とは</h2>
+<p><mark class="t">二項定理</mark>は、(a＋b)ⁿ を、かっこを1つずつ開かずに展開する方法です。どの項も <b>nCr × a の (n−r)乗 × b の r乗</b> の形になります。これを<mark class="t">一般項</mark>、nCr を<mark class="t">二項係数</mark>といいます。</p>
+<p>nCr が出てくるのは、n こあるかっこのうち、どの r こから b を選ぶかを数えているからです。5こから2こ選ぶ方法は10通りなので、(a＋b)⁵ の a³b² の係数は10になります。</p>
+<h2>係数だけを求めるコツ</h2>
+<p>全部を展開する必要はありません。一般項の文字の指数を、ほしい項の指数と「＝」で結んで r を求めます。まちがえやすいのは符号と数字で、<mark class="k">2x や −3 は、数字ごと何乗かする</mark>こと。(2x)³ は 2x³ ではなく 8x³ です。</p>
+<h2>パスカルの三角形</h2>
+<p>両はしを1にして、となり合う2つの数をたすと、次の段の数になります。これが<mark class="t">パスカルの三角形</mark>で、上から n 段目（いちばん上を0段目とします）に、(a＋b)ⁿ の係数がならびます。<mark class="k">1つの段の数を全部たすと、2ⁿ になります</mark>。a と b に1を入れると、(1＋1)ⁿ になるからです。</p>
+<h2>項が3つ以上のとき（多項定理）</h2>
+<p>(a＋b＋c)ⁿ の a<sup>p</sup>b<sup>q</sup>c<sup>r</sup> の形の項は、係数が <b>n!/(p!q!r!)</b> です。p＋q＋r＝n になる組み合わせだけを考えます。これは「同じものをふくむ順列」と同じ数え方で、<mark class="t">多項定理</mark>と呼びます。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>「展開」「係数」「三角形」から選びます。</li><li>かっこの中の式と、何乗かを入れます。</li><li>答えと、途中の式が出ます。</li></ol>
+  <div class="tips">💡 「例」のボタンを押すと、よく出る問題が入ります。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+const $=id=>document.getElementById(id);
+const bad=m=>{throw{m}};
+//--CORE--
+const gcd=(a,b)=>{a=a<0n?-a:a;b=b<0n?-b:b;while(b)[a,b]=[b,a%b];return a};
+// 分数 {n,d}
+const Q=(n,d=1n)=>{if(d<0n){n=-n;d=-d}const g=gcd(n,d)||1n;return{n:n/g,d:d/g}},mu=(a,b)=>Q(a.n*b.n,a.d*b.d),ad=(a,b)=>Q(a.n*b.d+b.n*a.d,a.d*b.d),qp=(a,k)=>Q(a.n**BigInt(k),a.d**BigInt(k));
+const fact=n=>{let r=1n;for(let i=2n;i<=BigInt(n);i++)r*=i;return r},C=(n,r)=>fact(n)/fact(r)/fact(n-r);
+let H=true;const plain=f=>{H=false;try{return f()}finally{H=true}},UP='⁰¹²³⁴⁵⁶⁷⁸⁹',up=n=>H?`<sup>${(''+n).replace('-','−')}</sup>`:/^\d+$/.test(''+n)?[...''+n].map(c=>UP[c]).join(''):`^(${n})`,fr=(a,b)=>H?`<span class="f"><i>${a}</i><i>${b}</i></span>`:`${/ |.[)]/.test(a)?`(${a})`:a}/${/\w\W*[a-z]/.test(b)?`(${b})`:b}`;
+const cm=n=>n>=10000n?(''+n).replace(/\B(?=(\d{3})+$)/g,','):''+n,vr=v=>H?`<i class="v">${v}</i>`:v;
+// 単項式 {c:分数, v:{x:指数}}。負の指数は分母に
+const vs=(v,neg)=>Object.keys(v).sort().filter(k=>neg?v[k]<0:v[k]>0).map(k=>vr(k)+(Math.abs(v[k])>1?up(Math.abs(v[k])):'')).join('');
+function mono(m,abs){const s=!abs&&m.c.n<0n?'−':'',n=m.c.n<0n?-m.c.n:m.c.n,d=m.c.d,p=vs(m.v),q=vs(m.v,true);if(!q){if(d===1n)return s+(n===1n&&p?'':cm(n))+p;return s+fr(p&&!H?(n===1n?'':cm(n))+p:cm(n),cm(d))+(H?p:'')}return s+fr((n===1n&&p?'':cm(n))+p,(d===1n?'':cm(d))+q)}
+const kv=v=>Object.keys(v).sort().filter(k=>v[k]).map(k=>k+v[k]).join(','),mm=(a,b)=>{const v={...a.v};for(const k in b.v)v[k]=(v[k]||0)+b.v[k];return{c:mu(a.c,b.c),v}},mp=(m,k)=>({c:qp(m.c,k),v:Object.fromEntries(Object.entries(m.v).map(([a,b])=>[a,b*k]))}),collect=L=>{const M=new Map();L.forEach(m=>{const k=kv(m.v),o=M.get(k);if(o)o.c=ad(o.c,m.c);else M.set(k,{c:m.c,v:{...m.v}})});return[...M.values()].filter(m=>m.c.n)};
+const ord=L=>{const ks=[...new Set(L.flatMap(m=>Object.keys(m.v)))].sort();return L.sort((a,b)=>{for(const k of ks){const d=(b.v[k]||0)-(a.v[k]||0);if(d)return d}return 0})},sumS=L=>L.map((m,i)=>{const o=i?m.c.n<0n?'− ':'＋ ':m.c.n<0n?'−':'',t=o+mono(m,true);return(i?' ':'')+(H?`<span class="nw">${t}</span>`:t)}).join('')||'0';
+const nz=s=>s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g,c=>'^'+[...c].map(z=>UP.indexOf(z)).join('')).normalize('NFKC').toLowerCase().replace(/[−–—ー‐]/g,'-').replace(/[×・]/g,'*').replace(/÷/g,'/').replace(/\s/g,'');
+// 1つの項: 3x^2/y, 2/3x, 1/x^2
+function term(t,nm){let s=t,m,c=Q(1n),v={},div=false,any=false,sg=1n;while(/^[-+]/.test(s)){if(s[0]==='-')sg=-sg;s=s.slice(1)}if(!s)bad(`「${nm}」の + や - のあとに、項がありません。`);let depth=false;while(s){if(s[0]==='/'){if(div&&!depth)bad(`「${nm}」の / は、1つの項に1回だけ使えます。`);div=true;s=s.slice(1);if(s[0]==='('){depth=true;s=s.slice(1)}if(!s)bad(`「${nm}」の / のあとに、数か文字を入れてください。`);any=false;continue}if(s[0]==='*'){s=s.slice(1);if(!s)bad(`「${nm}」の × のあとに、数か文字を入れてください。`);continue}if(s[0]===')'&&depth){depth=false;s=s.slice(1);div=false;continue}
+  if(m=s.match(/^(\d+)(?:\.(\d+))?/)){if(m[0].length>7)bad('数字が大きすぎます。');let q=m[2]?Q(BigInt(m[1]+m[2]),10n**BigInt(m[2].length)):Q(BigInt(m[1]));s=s.slice(m[0].length);const e=s.match(/^\^(\d{1,2})/);if(e){q=qp(q,Math.min(+e[1],9));if(+e[1]>9)bad('数字の指数は9までにしてください。');s=s.slice(e[0].length)}if(div){if(!q.n)bad('0でわることはできません。');q=Q(q.d,q.n)}c=mu(c,q);if(div&&!depth&&/^[a-z]/.test(s)){/* 1/2x は 1/2・x と読む */div=false;}any=true}
+  else if(m=s.match(/^([a-z])(?:\^\(?(-?\d{1,2})\)?)?/)){const k=(m[2]===undefined?1:+m[2])*(div?-1:1);v[m[1]]=(v[m[1]]||0)+k;s=s.slice(m[0].length)}else bad(`「${nm}」の「${s.slice(0,6).replace(/</g,'＜').replace(/&/g,'＆')}」の所が読みとれませんでした。2x-3 や x+1/x のように入れてください。`)}
+  return{c:Q(c.n*sg,c.d),v}}
+function split(s,nm){const p=[];let q='',d=0;for(let i=0;i<s.length;i++){const c=s[i];if(c==='(')d++;if(c===')')d--;if(/[-+]/.test(c)&&!d&&q&&!/[-+*\/^]$/.test(q)){p.push(q);q=''}q+=c}p.push(q);return p.map(x=>term(x,nm))}
+// 式と n。(2x-3)^5 の形も
+function base(s,n){let t=nz(s),m=t.match(/^\((.*)\)\^\(?(\d{1,3})\)?$/);if(m){t=m[1];n=+m[2]}else if(m=t.match(/^\(([^()]*)\)$/))t=m[1];if(t.length>50)bad('式が長すぎます。');const L=collect(split(t,'かっこの中の式'));return{L,n}}
+const target=s=>{const t=nz(s);if(!t||/^(0|1|定数項?)$/.test(t))return{};const m=term(t.replace(/の係数.*$/,''),'ほしい項');return m.v};
+const pr=(m,k)=>{const s=mono(m),b=/^[a-z]$/.test(plain(()=>mono(m)))||/^\d+$/.test(plain(()=>mono(m)))?s:`(${s})`;return k===0?'':b+(k===1?'':up(k))},CB=(n,r)=>H?`<span class="cb"><sub>${n}</sub>C<sub>${r}</sub></span>`:`${n}C${r}`;
+function combos(n,k){if(k===1)return[[n]];const r=[];for(let i=n;i>=0;i--)combos(n-i,k-1).forEach(c=>r.push([i,...c]));return r}
+const coefOf=(n,c)=>c.reduce((r,k)=>r/fact(k),fact(n)),expand=(L,n)=>L.length?ord(collect(combos(n,L.length).map(c=>c.reduce((m,k,i)=>mm(m,mp(L[i],k)),{c:Q(coefOf(n,c)),v:{}})))):n?[]:[{c:Q(1n),v:{}}];
+const find=(L,n,T)=>{const w=kv(T);return combos(n,L.length).filter(c=>kv(c.reduce((m,k,i)=>mm(m,mp(L[i],k)),{c:Q(1n),v:{}}).v)===w)};
+//--UI--
+let share='',pick0=null;const pick=n=>+document.querySelector(`input[name=${n}]:checked`).value,li=([a,b])=>`<li><p>${a}</p>${b?`<div class="ex">${b}</div>`:''}</li>`,box=([a,tip,x])=>`<div class="stat"><div class="l"><span>${a}</span> <button type="button" class="i" data-tip="${tip}" aria-label="説明">i</button></div><div class="n">${x}</div></div>`;
+const EX={1:[['(a+b)⁵','a+b',5],['(2x−3)⁴','2x-3',4],['(x+1/x)⁶','x+1/x',6],['(3x−2y)³','3x-2y',3],['(a+b+c)³','a+b+c',3]],2:[['(2x−3)⁵ の x³','2x-3',5,'x^3'],['(x²+2/x)⁶ の定数項','x^2+2/x',6,'0'],['(x−2y)⁷ の x⁴y³','x-2y',7,'x^4y^3'],['(x+y+z)⁶ の x³y²z','x+y+z',6,'x^3y^2z'],['(1+x+x²)⁵ の x⁴','1+x+x^2',5,'x^4']],3:[['5段目','',5],['8段目','',8],['12段目','',12]]};
+function tri(n){const N=Math.max(n,5),av=(document.querySelector('main').clientWidth-52)/(N+1),g=(''+C(N,N>>1)).length,w=N>12?g*8+7:Math.min(44,av);$('pt').style.setProperty('--w',w+'px');$('pt').style.fontSize=N>12?'12.5px':Math.min(14.4,(w-4)/g/.64)+'px';let h='';for(let i=0;i<=N;i++){h+=`<div${i===n?' class="on"':''}>`;for(let j=0;j<=i;j++){const p=pick0,k=p&&p[0]===i&&p[1]===j?'pk':p&&p[0]-1===i&&(j===p[1]||j===p[1]-1)?'up':'';h+=`<span data-c="${i},${j}"${k?` class="${k}"`:''}>${C(i,j)}</span>`}h+='</div>'}$('pt').innerHTML=h;if(!pick0){const q=$('pt').parentNode;q.scrollLeft=(q.scrollWidth-q.clientWidth)/2}$('pn').innerHTML=pick0?`${pick0[0]}段目の${pick0[1]}番目（左はしが0番目）: ${CB(...pick0)} ＝ ${cm(C(...pick0))}${pick0[1]>0&&pick0[1]<pick0[0]?`。上の2つをたして ${C(pick0[0]-1,pick0[1]-1)} ＋ ${C(pick0[0]-1,pick0[1])} ＝ ${C(...pick0)}`:'。はしの数は、いつも1です'}`:'数字を押すと、どの2つをたした数かがわかります。'}
+function calc(){const m=pick('mode');H=true;$('b1').hidden=$('keys').hidden=m===3;$('b2').hidden=m!==2;$('tri').hidden=m!==3;if($('exs').dataset.k!==''+m){$('exs').dataset.k=''+m;$('exs').innerHTML='<span class="lbl" style="margin:0">例 <button type="button" class="i" data-tip="押すと、よく出る問題が入ります。" aria-label="説明">i</button></span>'+EX[m].map((e,i)=>`<button type="button" data-e="${i}">${e[0]}</button>`).join('')}
+  share='';$('msg').innerHTML='';$('ot').innerHTML='';$('r').innerHTML='—';$('rl').textContent=['展開した式','係数','係数のならび'][m-1];$('st').innerHTML='<li><p>式を入れると、ここに途中の式が出ます。</p></li>';
+  try{let n=+$('n').value||0;const cn=(n,x)=>{if(!Number.isInteger(n)||n<0)bad('n は0以上の整数にしてください。');if(n>x)bad(`n は${x}までにしてください。`);return n};
+    if(m===3){cn(n,20);if(pick0&&pick0[0]>Math.max(n,5))pick0=null;tri(n);const R=[...Array(n+1)].map((_,r)=>C(n,r));if(!$('n').value)return;$('r').innerHTML=R.map(cm).join('、<wbr>');$('ot').innerHTML=[['全部たした数','(1＋1)ⁿ と同じなので、2のn乗です。',`2${up(n)} ＝ ${cm(2n**BigInt(n))}`],['いちばん大きい数','三角形のまん中の数です。',`${CB(n,n>>1)} ＝ ${cm(C(n,n>>1))}`]].map(box).join('');$('st').innerHTML=[['1つ上の段の、となり合う数をたします。両はしは1です。',n?`${n-1}段目: ${R.slice(0,-1).map((_,r)=>C(n-1,r)).join('、<wbr>')}<br>${n}段目: ${R.join('、<wbr>')}`:'0段目: 1'],['この段の数が、展開したときの係数になります。',`(a＋b)${up(n)} ＝ ${sumS(R.map((c,r)=>({c:Q(c),v:{a:n-r,b:r}})))}`]].map(li).join('');share=`パスカルの三角形 ${n}段目: ${R.join('、')}`;return}
+    if(!$('e').value.trim())return;const b=base($('e').value,n),L=b.L;n=b.n;const k=L.length;cn(n,k>2?12:20);if(k>4)bad('項は4つまでにしてください。');if(m===1&&k>2&&combos(n,k).length>120)bad('項の数が多くなりすぎます。n を小さくするか、「係数」でほしい項だけを求めてください。');
+    const E=`(${sumS(L)||0})${up(n)}`,S=[];if(!k){$('r').innerHTML=n?'0':'1';$('st').innerHTML=li(['かっこの中が0です。','']);share='0';return}
+    const nm=['p','q','r','s'],gen=k===2?`${CB(n,'r')}${`(${mono(L[0])})`}${up(n+'−r')}(${mono(L[1])})${up('r')}`:`${fr('n!'.replace('n',n),nm.slice(0,k).map(z=>z+'!').join(''))}${L.map((t,i)=>`(${mono(t)})${up(nm[i])}`).join('')}`,row=(c)=>{const t=c.reduce((a,q,i)=>mm(a,mp(L[i],q)),{c:Q(coefOf(n,c)),v:{}});return[`${k===2?CB(n,c[1]):fr(n+'!',c.map(q=>q+'!').join(''))}${c.map((q,i)=>pr(L[i],q)).join(H&&k>1?'·':'')}`.replace(/·+(?=·|$)/g,'').replace(/(<\/span>)·/,'$1'),t]};
+    if(k===1){const t=mp(L[0],n);if(m===1){$('r').innerHTML=mono(t);S.push(['項が1つなので、そのまま何乗かします。',`${E} ＝ ${mono(t)}`]);share=plain(()=>`(${sumS(L)})${up(n)} = ${mono(t)}`)}else bad('「係数」では、項が2つ以上の式を入れてください。')}
+    else if(m===1){const X=expand(L,n);S.push([k===2?'二項定理の一般項を書きます（r は 0 から '+n+' まで）。':`多項定理の一般項を書きます（${nm.slice(0,k).join('＋')}＝${n}）。`,gen]);const cs=combos(n,k),show=cs.slice(0,21).map(c=>{const[a,t]=row(c);return`${k===2?`r＝${c[1]}: `:''}${a} ＝ ${mono(t)}`});S.push(['1つずつ計算します。数字も符号も、何乗かするのを忘れずに。',show.join('<br>')+(cs.length>21?`<br>…（全部で${cs.length}こ）`:'')]);S.push(['全部たします'+(X.length<cs.length?'（同じ文字の項はまとめます）':'')+'。',`<div style="white-space:normal">${sumS(X)}</div>`]);$('r').innerHTML=sumS(X);const one=X.reduce((s,t)=>ad(s,t.c),Q(0n));$('ot').innerHTML=[['項の数','展開して、まとめたあとの項の数です。',X.length+'こ'],['係数の和','文字に全部1を入れた値と同じです。検算に使えます。',mono({c:one,v:{}})]].map(box).join('');share=plain(()=>`(${sumS(L)})${up(n)} = ${sumS(X)}`)}
+    else{const T=target($('t').value),F=find(L,n,T),tn=kv(T)?mono({c:Q(1n),v:T}):'定数項',ks=[...new Set([...L.flatMap(t=>Object.keys(t.v)),...Object.keys(T)])].filter(z=>L.some(t=>t.v[z])||T[z]).sort(),lin=z=>{if(k===2){const a=L[0].v[z]||0,c=(L[1].v[z]||0)-a,A=a*n;return`${A||!c?A:''}${c?(c<0?'−':A?'＋':'')+(Math.abs(c)===1?'':Math.abs(c))+'r':''}`}let s='';L.forEach((t,i)=>{const e=t.v[z]||0;if(e)s+=(e<0?'−':s?'＋':'')+(Math.abs(e)===1?'':Math.abs(e))+nm[i]});return s||'0'};
+      S.push([k===2?'一般項を書きます。':`多項定理の一般項を書きます（${nm.slice(0,k).join('＋')}＝${n}）。`,gen]);S.push([`文字の指数が、${kv(T)?`ほしい項 ${tn} `:'定数項（指数0）'}と同じになる${k===2?' r ':'組'}をさがします。`,(ks.length?ks.map(z=>`${vr(z)} の指数: ${lin(z)} ＝ ${T[z]||0}`).join('<br>'):'文字がありません')+'<br>→ '+(F.length?F.slice(0,20).map(c=>k===2?`r ＝ ${c[1]}`:`(${nm.slice(0,k).join('、')}) ＝ (${c.join('、')})`).join('<br>→ '):`あてはまる${k===2?'0以上'+n+'以下の整数 r':'組'}はありません`)]);
+      let s=Q(0n);F.forEach(c=>s=ad(s,row(c)[1].c));if(F.length){S.push(['一般項に入れて計算します。',F.slice(0,20).map(c=>{const[a,t]=row(c);return`${a}<br>　＝ ${mono(t)}`}).join('<br>')]);if(F.length>1)S.push(['同じ文字の項なので、係数をたします。',`${F.map((c,i)=>{const q=row(c)[1].c;return(i?q.n<0n?' − ':' ＋ ':q.n<0n?'−':'')+mono({c:q,v:{}},true)}).join('')} ＝ ${mono({c:s,v:{}})}`])}else S.push(['あてはまる項がないので、係数は0です。','']);
+      const a=mono({c:s,v:{}});$('rl').innerHTML=kv(T)?`${tn} の係数`:'定数項';$('r').innerHTML=a;$('ot').innerHTML=kv(T)&&s.n?box(['項の形で書くと','係数に文字をつけた形です。',mono({c:s,v:T})]):'';share=plain(()=>`(${sumS(L)})${up(n)} の ${kv(T)?mono({c:Q(1n),v:T})+' の係数':'定数項'} = ${mono({c:s,v:{}})}`)}
+    $('st').innerHTML=S.map(li).join('')}catch(e){H=true;if(e.m===undefined)throw e;$('msg').innerHTML=e.m}}
+$('e').addEventListener('change',()=>{const m=nz($('e').value).match(/^\((.*)\)\^\(?(\d{1,2})\)?$/);if(m&&$('n').value!==m[2]){$('e').value=m[1];$('n').value=m[2];$('n').dispatchEvent(new Event('input',{bubbles:true}))}else if(m)$('e').value=m[1]});
+$('pt').addEventListener('click',e=>{const s=e.target.closest('span[data-c]');if(s){pick0=s.dataset.c.split(',').map(Number);tri(+$('n').value||0)}});
+$('exs').addEventListener('click',e=>{const b=e.target.closest('button[data-e]');if(!b)return;const m=pick('mode'),x=EX[m][b.dataset.e];[['e',x[1]],['n',x[2]],['t',x[3]]].forEach(([k,v])=>{if(v===undefined||m===3&&k==='e')return;$(k).value=v;$(k).dispatchEvent(new Event('input',{bubbles:true}))})});
+let last='e';document.querySelector('main').addEventListener('focusin',e=>{if(e.target.matches('.opts input[type=text]'))last=e.target.id});
+$('keys').addEventListener('pointerdown',e=>{if(e.target.closest('button'))e.preventDefault()});
+$('keys').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;let x=$(last);if(x.closest('[hidden]'))x=$('e');const k=b.dataset.k,on=document.activeElement===x;let a=on?x.selectionStart:x.value.length,z=on?x.selectionEnd:a;if(k==='BS'){if(a===z&&a)a--;x.value=x.value.slice(0,a)+x.value.slice(z)}else{x.value=x.value.slice(0,a)+k+x.value.slice(z);a+=k.length}if(on)x.setSelectionRange(a,a);x.dispatchEvent(new Event('input',{bubbles:true}))});
+['input','change'].forEach(t=>document.querySelector('main').addEventListener(t,e=>{if(e.target.closest('.opts,.seg2'))calc()}));
+window.btShare=()=>share;
+calc();window.addEventListener('load',calc);
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
