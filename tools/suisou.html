@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>水槽の水量計算｜何リットル・何kg？砂利の量・水かえ・カルキ抜き・ヒーターのワット数 | べんりツール箱</title>
+<meta name="description" content="水槽の大きさから、水量（リットル）と全体の重さを計算する無料ツール。砂利・ソイルの必要量、ヒーターのワット数のめやす、水かえで抜く量とバケツの杯数、カルキ抜きの量、足す水の温度あわせ、魚の薬や塩の量の計算も可能。金魚・メダカ・熱帯魚に。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.note{font-size:.85rem;color:var(--sub)}
+.opts>div{min-width:0}
+.opts h3{font-size:.95rem;margin:4px 0 0;display:flex;align-items:center;gap:6px}
+.md{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0 12px}
+.md.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.md label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-align:center;min-height:46px;padding:6px 4px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:700;font-size:.9rem;line-height:1.35;cursor:pointer}
+.md small{font-weight:500;font-size:.72rem;color:var(--sub)}
+.md input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0}
+.md label:has(input:checked){background:var(--accent);color:#fff;border-color:var(--accent)}
+.md label:has(input:checked) small{color:#dbeafe}
+.md label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts .md{margin:0}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g2>div{min-width:0}
+.tm{display:flex;align-items:center;gap:6px}
+.opts .tm input{width:100%;min-width:0;font-size:16px}
+.opts select{width:100%;font-size:16px}
+.tm span{flex:none;font-size:.9rem;white-space:nowrap}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.quick button{padding:6px 11px;font-size:.84rem;min-height:36px;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.7rem;font-weight:800;color:#1d4ed8;line-height:1.35;overflow-wrap:anywhere}
+.res .big small{font-size:.95rem;font-weight:600;color:var(--sub)}
+.res .sub{margin:6px 0 0;font-size:.92rem;line-height:1.8}
+.res svg{display:block;width:100%;height:auto;margin:10px 0 2px}
+.res ol,.res ul{margin:8px 0 0;padding-left:1.4em;line-height:1.8;font-size:.95rem}
+.warn{color:#b45309;font-weight:700;line-height:1.6;margin:6px 0 0;font-size:.92rem}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+.tw table{width:100%;border-collapse:collapse;font-size:.9rem}
+.tw th,.tw td{border-bottom:1px solid var(--line);padding:8px;text-align:right;white-space:nowrap}
+.tw th:first-child,.tw td:first-child{text-align:left}
+.tw th{background:#f8fafc;color:var(--sub);font-size:.8rem}
+.tw tr:last-child td{border-bottom:0}
+.tw tr.on td{background:#eff6ff;font-weight:700}
+.md.n5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.g2{align-items:end}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:end}.g3>div{min-width:0}
+.g3 .lbl{font-size:.8rem}.opts .g3 .tm{gap:3px}.opts .g3 .tm span{font-size:.8rem}
+.opts .g3 .tm input{padding:8px 6px;-moz-appearance:textfield;appearance:textfield}.g3 input::-webkit-inner-spin-button{display:none}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0 0}
+.two div{border-radius:10px;padding:8px 4px;text-align:center;font-size:.84rem;font-weight:700;line-height:1.4;background:#e0f2fe;color:#075985}
+.two b{display:block;font-size:1.45rem;white-space:nowrap}.two b small{font-size:.6em}
+.two .w{background:#fef3c7;color:#92400e}
+.res svg{max-width:420px;margin:8px auto}
+@media(max-width:350px){.md label{font-size:.8rem}.md small{font-size:.66rem}}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>水槽の水量と手入れの計算</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">水槽の大きさから、水が何リットル入って、全部で何kgになるかを計算します。砂利の量、ヒーターのめやす、水かえの量とカルキ抜き、魚の薬や塩の量の計算も可能。</p>
+<p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
+<div class="md n3"><label><input type="radio" name="mode" id="m1" value="1" checked><span>水量・砂利</span><small>重さも</small></label><label><input type="radio" name="mode" id="m2" value="2"><span>水かえ</span><small>温度あわせも</small></label><label><input type="radio" name="mode" id="m3" value="3"><span>薬・塩</span><small>使う量</small></label></div>
+
+<div class="opts pn p1">
+  <h3>① 水槽の大きさ <button type="button" class="i" data-tip="外側の大きさで大丈夫です。ガラスの厚さを入れると、その分を引いて計算します。" aria-label="説明">i</button></h3>
+  <div class="md "><label><input type="radio" name="sh" id="h1" value="1" checked><span>四角い水槽</span></label><label><input type="radio" name="sh" id="h2" value="2"><span>丸い水槽</span><small>円柱として計算</small></label></div>
+  <div class="quick" id="pq"><button type="button" data-v="31,18,24">30cm</button><button type="button" data-v="30,30,30">30キューブ</button><button type="button" data-v="45,30,30">45cm</button><button type="button" data-v="60,30,36">60cm</button><button type="button" data-v="90,45,45">90cm</button><button type="button" data-v="120,45,45">120cm</button></div>
+  <div class="g3">
+    <div id="d-a"><div class="lbl"><label for="a">はば</label> <button type="button" class="i" data-tip="正面から見た横の長さです。丸い水槽では直径を入れます。" aria-label="説明">i</button></div><div class="tm"><input id="a" type="number" inputmode="decimal" min="0" step="any" placeholder="60"><span>cm</span></div></div>
+    <div id="d-b"><div class="lbl"><label for="b">奥行き</label> <button type="button" class="i" data-tip="手前から奥までの長さです。" aria-label="説明">i</button></div><div class="tm"><input id="b" type="number" inputmode="decimal" min="0" step="any" placeholder="30"><span>cm</span></div></div>
+    <div id="d-h"><div class="lbl"><label for="h">高さ</label> <button type="button" class="i" data-tip="底から上のふちまでの高さです。" aria-label="説明">i</button></div><div class="tm"><input id="h" type="number" inputmode="decimal" min="0" step="any" placeholder="36"><span>cm</span></div></div>
+  </div>
+  <div class="g2">
+    <div id="d-gl"><div class="lbl"><label for="gl">ガラスの厚さ</label> <button type="button" class="i" data-tip="60cmの水槽で5mmくらいが多めです。わからなければ空欄で大丈夫です。" aria-label="説明">i</button></div><div class="tm"><input id="gl" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 5"><span>mm</span></div></div>
+    <div id="d-ga"><div class="lbl"><label for="ga">上のふちから水面まで</label> <button type="button" class="i" data-tip="水を入れない、上のすき間です。魚の飛び出しや水はねを防ぐため、3cmくらいあけることが多めです。" aria-label="説明">i</button></div><div class="tm"><input id="ga" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 3"><span>cm</span></div></div>
+  </div>
+</div>
+<div class="opts pn p1">
+  <h3>② 底にしく砂と、中に入れる物</h3>
+  <div><div class="lbl"><label for="sd">砂の種類</label> <button type="button" class="i" data-tip="種類で重さが変わります。1Lあたりの重さは、砂利1.6kg・細かい砂1.8kg・ソイル0.9kg・サンゴ砂1.4kgをめやすにしています。" aria-label="説明">i</button></div>
+    <select id="sd"><option value="1.6">砂利（大磯砂など）</option><option value="1.8">細かい砂</option><option value="0.9">ソイル（土を固めたもの）</option><option value="1.4">サンゴ砂</option></select></div>
+  <div class="g2">
+    <div id="d-st"><div class="lbl"><label for="st">砂の厚さ</label> <button type="button" class="i" data-tip="平らにしいたときの厚さです。魚だけなら3〜5cm、水草を植えるなら5〜7cmくらいがよく使われます。奥を高くするなら、手前と奥の平均を入れます。" aria-label="説明">i</button></div><div class="tm"><input id="st" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 5"><span>cm</span></div></div>
+    <div id="d-ot"><div class="lbl"><label for="ot">石・流木など</label> <button type="button" class="i" data-tip="水槽に入れる石や流木、器具の体積です。その分だけ水が減ります。水を入れたバケツに沈めて、ふえた量でもわかります。" aria-label="説明">i</button></div><div class="tm"><input id="ot" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 2"><span>L</span></div></div>
+  </div>
+  <div id="d-tw"><div class="lbl"><label for="tw">水槽と台の重さ</label> <button type="button" class="i" data-tip="空の水槽、フタ、台などの重さです。床や台にかかる重さの合計に足します。" aria-label="説明">i</button></div><div class="tm"><input id="tw" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 15"><span>kg</span></div></div>
+</div>
+
+<div class="opts pn p2" hidden>
+  <h3>① 水かえの量 <button type="button" class="i" data-tip="水槽の水を一度に全部かえると、水の質が急に変わって魚が弱ることがあります。1〜2週間に1回、2〜3割くらいがよく使われるめやすです。" aria-label="説明">i</button></h3>
+  <div id="d-wv"><div class="lbl"><label for="wv">水槽の水量</label> <button type="button" class="i" data-tip="実際に入っている水の量です。わからないときは「水量・砂利」で計算してから、下のボタンを押すと入ります。" aria-label="説明">i</button></div><div class="tm"><input id="wv" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 50"><span>L</span></div></div>
+  <div class="quick"><button type="button" id="cp">「水量・砂利」の答えを入れる</button></div>
+  <div><div class="lbl">かえる割合 <button type="button" class="i" data-tip="水槽の水のうち、何割を新しくするかです。" aria-label="説明">i</button></div><div class="md n5"><label><input type="radio" name="pc" id="p1" value="10"><span>10%</span></label><label><input type="radio" name="pc" id="p2" value="20"><span>20%</span></label><label><input type="radio" name="pc" id="p3" value="25" checked><span>1/4</span></label><label><input type="radio" name="pc" id="p4" value="33.3333"><span>1/3</span></label><label><input type="radio" name="pc" id="p5" value="50"><span>半分</span></label></div></div>
+  <div class="g2">
+    <div id="d-bk"><div class="lbl"><label for="bk">バケツの大きさ</label> <button type="button" class="i" data-tip="1杯でくめる水の量です。ふちまでではなく、実際に運ぶ量を入れます。" aria-label="説明">i</button></div><div class="tm"><input id="bk" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 8"><span>L</span></div></div>
+    <div id="d-ev"><div class="lbl"><label for="ev">へっている水</label> <button type="button" class="i" data-tip="蒸発などで、いつもの水面より減っている分です。新しく入れる水に足します。" aria-label="説明">i</button></div><div class="tm"><input id="ev" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 1"><span>L</span></div></div>
+  </div>
+</div>
+<div class="opts pn p2" hidden>
+  <h3>② カルキ抜き <button type="button" class="i" data-tip="水道水には消毒用の塩素（カルキ）が入っていて、そのままでは魚のえらを傷めます。使う量は商品ごとにちがうので、ボトルの説明にある数字を入れてください。" aria-label="説明">i</button></h3>
+  <div class="g2">
+    <div id="d-kl"><div class="lbl"><label for="kl">水</label> <button type="button" class="i" data-tip="説明書に「水10Lに2mL」とあれば、10と入れます。" aria-label="説明">i</button></div><div class="tm"><input id="kl" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 10"><span>Lに</span></div></div>
+    <div id="d-km"><div class="lbl"><label for="km">使う量</label> <button type="button" class="i" data-tip="説明書に「水10Lに2mL」とあれば、2と入れます。" aria-label="説明">i</button></div><div class="tm"><input id="km" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 2"><span>mL</span></div></div>
+  </div>
+  <h3>③ 水の温度あわせ <button type="button" class="i" data-tip="水温が急に変わると魚が弱ります。お湯と水道水をまぜて、水槽と同じ温度の水を作る量を出します。" aria-label="説明">i</button></h3>
+  <div class="g3">
+    <div id="d-tt"><div class="lbl"><label for="tt">水槽</label> <button type="button" class="i" data-tip="水槽の水温です。" aria-label="説明">i</button></div><div class="tm"><input id="tt" type="number" inputmode="decimal" min="0" step="any" placeholder="25"><span>℃</span></div></div>
+    <div id="d-tc"><div class="lbl"><label for="tc">水道水</label> <button type="button" class="i" data-tip="蛇口から出る水の温度です。" aria-label="説明">i</button></div><div class="tm"><input id="tc" type="number" inputmode="decimal" min="0" step="any" placeholder="10"><span>℃</span></div></div>
+    <div id="d-th"><div class="lbl"><label for="th">お湯</label> <button type="button" class="i" data-tip="まぜるお湯の温度です。給湯器なら40℃くらいが安全です。" aria-label="説明">i</button></div><div class="tm"><input id="th" type="number" inputmode="decimal" min="0" step="any" placeholder="40"><span>℃</span></div></div>
+  </div>
+</div>
+
+<div class="opts pn p3" hidden>
+  <h3>薬・水質調整剤・塩 <button type="button" class="i" data-tip="薬の量は、かならず商品の説明書の数字を使ってください。多すぎると魚が弱り、少なすぎると効きません。" aria-label="説明">i</button></h3>
+  <div id="d-mv"><div class="lbl"><label for="mv">水の量</label> <button type="button" class="i" data-tip="薬や塩を入れる水の量です。別の容器で治療するときは、その容器の水の量にします。" aria-label="説明">i</button></div><div class="tm"><input id="mv" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 10"><span>L</span></div></div>
+  <div class="quick"><button type="button" id="cp2">「水量・砂利」の答えを入れる</button></div>
+  <div class="g2">
+    <div id="d-dl"><div class="lbl"><label for="dl">薬の説明: 水</label> <button type="button" class="i" data-tip="「水40Lに10mL」とあれば、40と入れます。" aria-label="説明">i</button></div><div class="tm"><input id="dl" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 40"><span>Lに</span></div></div>
+    <div id="d-dm"><div class="lbl"><label for="dm">薬の説明: 量</label> <button type="button" class="i" data-tip="「水40Lに10mL」とあれば、10と入れます。mLでもgでも滴でも同じ計算です。" aria-label="説明">i</button></div><div class="tm"><input id="dm" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 10"><span>mL・g・滴</span></div></div>
+  </div>
+  <div id="d-sl"><div class="lbl"><label for="sl">塩の濃さ</label> <button type="button" class="i" data-tip="金魚などの塩水浴では0.5%（水1Lに塩5g）がよく使われます。塩に弱い魚や水草もあるので、飼っている種類で確かめてから使ってください。" aria-label="説明">i</button></div><div class="tm"><input id="sl" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 0.5"><span>%</span></div></div>
+</div>
+
+<div class="res" id="res" aria-live="polite"></div>
+
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>使い方</h2>
+<p>ゆらゆら泳ぐ金魚を見ながら、「この水槽、いったい何リットルなんだろう」と思ったことはありませんか。水量がわかると、ヒーター選びも、カルキ抜きの量も、薬の量も決めやすくなります。はば・奥行き・高さを入れると、<mark class="t">水量</mark>と重さが出ます。よくある大きさはボタンで入ります。</p>
+<h2>水槽は、思っているより重い</h2>
+<p>水は1Lで1kg。60cmの水槽でも、砂や水槽まで合わせると<mark class="k">70kg前後、大人1人分</mark>の重さになります。本棚やカラーボックスの上はたわむことがあるため、水槽用の台を選びましょう。90cm以上を2階に置くときは、床の強さを大家さんや建てた会社に確かめると安心です。</p>
+<h2>底砂の量</h2>
+<p>必要な量は「はば×奥行き×厚さ」。お店では<b>L</b>で売る商品と<b>kg</b>で売る商品があるので、両方を表示しています。<mark class="t">ソイル</mark>は土を固めた軽い底砂、大磯砂などの砂利はその2倍近い重さです。</p>
+<h2>水かえと温度</h2>
+<p><mark class="t">水かえ</mark>は、一度にたくさんより、少しずつ続けるほうが魚の負担が軽くなります。めやすは1〜2週間に1回、2〜3割。<mark class="k">足す水はカルキを抜き、水槽と同じ温度にそろえて</mark>から、ゆっくり入れてください。ヒーターは、水から出たまま電気が入ると火事ややけどの原因になります。水をぬく前にコンセントを抜き、少し冷めるのを待ってから始めましょう。</p>
+<h2>数字はめやすです</h2>
+<p>ヒーターのワット数は、市販の商品に書かれている適合水量を参考にしたものです。部屋の寒さやフタの有無でも変わるので、買う前に箱の「適合水量」を見てください。魚の具合が悪いときは、薬の説明書や、くわしいお店・魚をみられる動物病院に相談するのが確実です。入力した内容がこの端末の外に送られることはありません。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>水槽の大きさをボタンか数字で入れます。</li><li>砂の種類と厚さを入れると、水量・砂の量・重さ・ヒーターのめやすが出ます。</li><li>「水かえ」に切りかえると、抜く量とバケツの杯数がわかります。</li></ol>
+  <div class="tips">💡 計算した水量は、「水かえ」と「薬・塩」にボタン1つで入れられます。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+const $=id=>document.getElementById(id),qa=s=>[...document.querySelectorAll(s)];
+const num=id=>{const v=parseFloat($(id).value);return isFinite(v)&&v>0?v:0};
+const rv=n=>document.querySelector('input[name='+n+']:checked').value;
+const f=(x,d=1)=>(Math.round((x+1e-9)*10**d)/10**d).toLocaleString('ja-JP',{maximumFractionDigits:d});
+const a1=x=>f(x,x<10?2:1);
+const tip=(t,x)=>`${t} <button type="button" class="i" data-tip="${x}" aria-label="説明">i</button>`;
+const PORE=.4; // 砂のすき間に入る水の割合（めやす）
+const HT=[[7,30],[15,50],[26,80],[48,120],[66,160],[110,220],[150,300],[250,500]]; // [水量Lまで, W] 市販品の適合水量から
+let share='';
+function tank(){ // 水量など。入力が足りないときは null
+  const c=rv('sh')==='2',t=num('gl')/10,a=num('a'),b=c?a:num('b'),h=num('h');if(!a||!b||!h)return null;
+  const A=a-t*2,B=b-t*2,H=h-t,ga=num('ga'),st=num('st'),ot=num('ot');if(A<=0||B<=0||H<=0)return {e:'ガラスの厚さが大きすぎます。mm（ミリ）で入れてください。'};
+  if(ga+st>=H)return {e:'砂の厚さとすき間を合わせると、水槽の高さをこえています。'};
+  const S=(c?Math.PI/4:1)*A*B/1000,full=S*H,sand=S*st,w=S*(H-ga-st)+sand*PORE-ot;
+  if(w<=0)return {e:'石や流木の体積が、水の量より大きくなっています。L（リットル）で入れてください。'};
+  return {c,A,B,H,h,a,b,ga,st,ot,S,full,sand,w,kg:sand*$('sd').value};
+}
+function pic(T){ // 正面の図
+  const W=300,k=Math.min(210/T.a,150/T.h),w=T.a*k,h=T.h*k,x=(W-w)/2-12,y=16,hs=T.st*k,wy=y+T.ga*k,bt=y+h;
+  const fish=(fx,fy,s,c)=>`<g transform="translate(${fx} ${fy}) scale(${s})"><path d="M-9 0c5-7 14-7 19 0-5 7-14 7-19 0zM-8 0l-7-5v10z" fill="${c}"/><circle cx="5" cy="-1.500" r="1.300" fill="#fff"/></g>`,mid=(wy+bt-hs)/2;
+  return `<svg viewBox="0 0 ${W} ${y+h+30}" role="img" aria-label="水槽の図"><rect x="${x}" y="${wy}" width="${w}" height="${bt-wy}" fill="#bae6fd"/>${hs?`<rect x="${x}" y="${bt-hs}" width="${w}" height="${hs}" fill="#c8a97e"/>`:''}${bt-hs-wy>30&&w>60?fish(x+w*.35,mid-6,1.1,'#f97316')+fish(x+w*.66,mid+8,.85,'#ef4444'):''}<path d="M${x} ${y}V${bt}H${x+w}V${y}" fill="none" stroke="#475569" stroke-width="3"/><g font-size="13" fill="#334155" font-weight="700"><text x="${x+w/2}" y="${bt+20}" text-anchor="middle">${f(T.a)}cm</text><text x="${x+w+8}" y="${y+h/2+4}">${f(T.h)}cm</text>${hs>13?`<text x="${x+w/2}" y="${bt-hs/2+4.5}" text-anchor="middle" fill="#5b3a12">砂 ${f(T.st)}cm</text>`:''}</g></svg>`;
+}
+function m1(){
+  const T=tank();if(!T)return '<div class="sub" style="margin:0">水槽の大きさを入れるか、上のボタンを押すと、ここに水量が出ます。</div>';if(T.e)return `<p class="warn" style="margin:0">${T.e}</p>`;
+  const tw=num('tw'),all=T.w+T.kg+tw+T.ot*2,ht=HT.find(x=>T.w<=x[0]);
+  share=`🐟 水量 約${f(T.w)}L（ふちまで ${f(T.full)}L）\n全体の重さ 約${f(all,0)}kg${T.sand?`\n底砂 ${f(T.sand)}L（約${f(T.kg)}kg）`:''}`;
+  return `<div class="lb">${tip('実際に入る水の量','上のすき間と、砂・石の分を引いた量です。砂のつぶの間にも水が入るので、砂の体積の約4割は水として数えています。')}</div><div class="big">約 ${f(T.w)}<small>L（ふちまで入れると ${f(T.full)}L）</small></div>${pic(T)}
+  <div class="two"><div class="w">全体の重さ<b>${f(all,0)}<small>kg</small></b></div><div>底砂<b>${T.sand?f(T.sand)+'<small>L</small> '+f(T.kg)+'<small>kg</small>':'0<small>L</small>'}</b></div></div>
+  <div class="note" style="margin-top:6px">重さ ＝ 水 ${f(T.w)}${T.kg?` ＋ 砂 ${f(T.kg)}`:''}${T.ot?` ＋ 石など 約${f(T.ot*2)}（1Lを2kgとして）`:''}${tw?` ＋ 水槽と台 ${f(tw)}`:''}（kg）${tw?'':'。水槽そのものの重さは入っていません'}。</div>
+  <div class="sub">${tip('ヒーターのめやす','市販のヒーターに書かれている適合水量を参考にしました。寒い部屋では1つ上のものを、2本に分けると1本が故障しても安心です。買う前に箱の適合水量を確かめてください。')}: ${ht?`<b>${ht[1]}W</b> くらい`:'<b>500W以上</b>（2本以上に分けるのがおすすめ）'}</div>
+  <div class="sub">水面を1cm下げると、約 ${a1(T.S)}L へります。</div>${all>=100?'<p class="warn">100kgをこえます。水槽用の台を使い、置く場所の床の強さも確かめてください。</p>':''}`;
+}
+function m2(){
+  const v=num('wv');if(!v)return '<div class="sub" style="margin:0">水槽の水量を入れると、抜く量とバケツの杯数が出ます。</div>';
+  const p=+rv('pc')/100,o=v*p,ev=num('ev'),i=o+ev,bk=num('bk'),kl=num('kl'),km=num('km'),tt=num('tt'),tc=num('tc'),th=num('th'),T=tank();
+
+  let s=`<div class="two"><div>抜く水<b>${f(o)}<small>L</small></b>${bk?`バケツ 約${f(o/bk)}杯`:''}</div><div>入れる水<b>${f(i)}<small>L</small></b>${bk?`バケツ 約${f(i/bk)}杯`:''}</div></div>`;
+  share=`🐟 水かえ（${f(v)}L の ${f(p*100,0)}%）: 抜く ${f(o)}L・入れる ${f(i)}L`;
+  if(T&&!T.e&&Math.abs(T.w-v)<v*.1)s+=`<div class="sub">水面が 約${f(o/T.S)}cm 下がるまで抜きます。</div>`;
+  if(p>=.5)s+='<p class="warn">半分は多めです。急に水が変わると魚が弱ることがあるので、ふだんは2〜3割にして、回数で調整するのがおすすめです。</p>';
+  if(kl&&km){const k=i*km/kl;s+=`<div class="sub">カルキ抜き: <b>${a1(k)}mL</b>${bk?`（バケツ1杯に ${a1(bk*km/kl)}mL）`:''}<br><span class="note">水槽に直接入れるタイプの使い方は、説明書を見てください。</span></div>`;share+=`\nカルキ抜き ${a1(k)}mL`}
+  if(tt&&(tc||th)){const lo=Math.min(tc,th),hi=Math.max(tc,th);
+    if(Math.abs(tc-tt)<=1)s+='<div class="sub">水道水は水槽とほとんど同じ温度なので、そのまま使えます。</div>';
+    else if(!th)s+='<div class="note">まぜるお湯の温度も入れると、量が出ます。</div>';
+    else if(tt<lo||tt>hi||lo===hi)s+=`<p class="warn">${f(tc)}℃と${f(th)}℃をまぜても ${f(tt)}℃ にはなりません。${tt<lo?'くんでしばらく置き、室温まで冷ましてから使ってください。':'もう少し熱いお湯を使ってください。'}</p>`;
+    else{const H=i*(tt-tc)/(th-tc);s+=`<div class="sub">${f(tt)}℃の水 ${f(i)}L の作り方: お湯 <b>${f(H)}L</b> ＋ 水道水 <b>${f(i-H)}L</b>${bk?`<br><span class="note">バケツ1杯なら、お湯 ${f(bk*H/i)}L ＋ 水 ${f(bk*(1-H/i))}L。</span>`:''}<br><span class="note">最後に水温計で確かめてから入れてください。</span></div>`;share+=`\nお湯 ${f(H)}L＋水 ${f(i-H)}L で ${f(tt)}℃`}}
+  s+=`<div class="tw"><table><tr><th>くり返すと</th><th>入れかわった水</th></tr>${[1,2,4,8].map(n=>`<tr><td>${n}回</td><td>約${f((1-(1-p)**n)*100,0)}%</td></tr>`).join('')}</table></div><div class="note">新しい水と古い水がまざるので、4回で全部が新しくなるわけではありません。</div>`;
+  return s;
+}
+function m3(){
+  const v=num('mv'),dl=num('dl'),dm=num('dm'),sl=num('sl');if(!v)return '<div class="sub" style="margin:0">水の量を入れてください。</div>';
+  if(!(dl&&dm)&&!sl)return '<div class="sub" style="margin:0">薬の説明書の数字か、塩の濃さを入れると、使う量が出ます。</div>';
+  let s='';share=`🐟 水 ${f(v)}L に`;
+  if(dl&&dm){s+=`<div class="lb">${tip('薬・調整剤の量','説明書の割合を、入れた水の量に合わせた量です。単位は説明書と同じです。')}</div><div class="big">${f(v*dm/dl,2)}<small> mL・g・滴（説明書と同じ単位）</small></div><div class="note">${f(v)}L ÷ ${f(dl)}L × ${f(dm,2)}</div>`;share+=` 薬 ${f(v*dm/dl,2)}`}
+  if(sl){const g=v*sl*10;s+=`<div class="lb" style="margin-top:8px">${tip('塩の量','水1Lを1000gとして、濃さ（%）をかけた量です。食卓塩より、何も足していない塩がよく使われます。')}</div><div class="big">${f(g,0)}<small>g</small></div><div class="note">水1Lに ${f(sl*10)}g。</div>`;share+=` 塩 ${f(g,0)}g`;
+    s+=sl>1?'<p class="warn">1%をこえる濃さは、魚の負担が大きくなります。数字を確かめてください。</p>':'<div class="sub">一度に入れず、何回かに分けてゆっくり溶かします。水かえのときは、抜いた水の分の塩だけ足します。</div>'}
+  return s;
+}
+function calc(){
+  const m=rv('mode'),c=rv('sh')==='2';share='';qa('.pn').forEach(e=>e.hidden=!e.classList.contains('p'+m));
+  $('d-b').style.visibility=c?'hidden':'';document.querySelector('label[for=a]').textContent=c?'直径':'はば';$('pq').hidden=c;
+  $('res').innerHTML=m==='1'?m1():m==='2'?m2():m3();
+}
+const mainEl=document.querySelector('main');['input','change'].forEach(t=>mainEl.addEventListener(t,e=>{if(!e.target.closest('.memo'))calc()}));
+const set=(id,v)=>{$(id).value=v;$(id).dispatchEvent(new Event('input',{bubbles:true}))};
+$('pq').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;b.dataset.v.split(',').forEach((v,i)=>set('abh'[i],v))});
+[['cp','wv'],['cp2','mv']].forEach(([b,t])=>$(b).onclick=()=>{const T=tank();if(T&&!T.e)set(t,Math.round(T.w*10)/10);else{$('m1').checked=true;$('m1').dispatchEvent(new Event('change',{bubbles:true}))}});
+window.btShare=()=>share;
+calc();window.addEventListener('load',calc);
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
