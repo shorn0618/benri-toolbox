@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>画像のサイズ変更・圧縮｜写真を〇MB以下に軽く、証明写真の比率で切り抜き | べんりツール箱</title>
+<meta name="description" content="写真や画像を「2MB以下」「横600px」などに合わせて小さくする無料ツール。証明写真（縦4×横3）や正方形の切り抜き、回転、JPEG・PNG・WebPへの変換、位置情報の削除も！アプリ不要で、画像はスマホの中だけで処理して、どこにも送りません。Webエントリーの写真やメールの添付に。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.opts>div{min-width:0}
+.opts select{width:100%}
+.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:2px dashed #93c5fd;background:#eff6ff;border-radius:14px;padding:22px 12px;text-align:center;cursor:pointer;font-weight:700;color:#1d4ed8;margin:0 0 6px;position:relative}
+.drop small{font-weight:400;color:var(--sub);font-size:.82rem;line-height:1.5}
+.drop input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.drop.ov{background:#dbeafe;border-color:#2563eb}
+.drop:focus-within{outline:2px solid #111827;outline-offset:2px}
+.safe{font-size:.86rem;color:#047857;margin:0 0 12px;font-weight:700}
+.ths{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px}
+.ths button{flex:none;padding:0;background:#fff;border:2px solid var(--line);border-radius:10px;width:64px;height:64px;overflow:hidden;position:relative}
+.ths button.on{border-color:var(--accent)}
+.ths canvas{width:100%;height:100%;object-fit:cover;display:block}
+.stage{background:#e5e7eb;border-radius:12px;padding:8px;text-align:center}
+.stage canvas{display:block;margin:0 auto;max-width:100%;border-radius:4px;background-color:#fff;background-image:conic-gradient(#e5e7eb 25%,#fff 0 50%,#e5e7eb 0 75%,#fff 0);background-size:16px 16px}
+.stage canvas.mv{cursor:grab;touch-action:none}
+.stage canvas.mv:active{cursor:grabbing}
+.tl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:8px 0 14px;font-size:.88rem;color:var(--sub)}
+.tl button:not(.i){padding:8px 12px;font-size:.86rem;min-height:40px}
+.tl label{display:flex;align-items:center;gap:6px;flex:1 1 12em}
+.tl input[type=range]{flex:1;min-width:0}
+.rt{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px}
+.rt label{position:relative;display:block!important;text-align:center;border:1px solid var(--line);border-radius:10px;padding:8px 2px;font-size:.88rem!important;font-weight:700;color:var(--sub);cursor:pointer;line-height:1.35;background:#fff}
+.rt small{display:block;font-weight:400;font-size:.7rem}
+.rt input{position:absolute;left:0;opacity:0;width:1px;height:1px}
+.rt label:has(input:checked){background:#eef2ff;color:var(--accent);border-color:var(--accent)}
+.rt label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.nu{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.opts .nu input[type=number]{width:6.2em;font-weight:700;text-align:right}
+.opts .nu select{width:auto}
+.quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.quick button{padding:6px 11px;font-size:.84rem;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#msg{font-weight:700;color:#b45309;line-height:1.6;margin:4px 0 10px}#msg:empty{display:none}
+.out{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px;margin:0 0 10px}
+.out .hd{display:flex;gap:12px;align-items:center}
+.out img{width:76px;height:76px;object-fit:contain;border-radius:8px;background:#f1f5f9;flex:none}
+.out .tx{min-width:0;flex:1;font-size:.88rem;line-height:1.6;overflow-wrap:anywhere}
+.out .sz{font-size:1.25rem;font-weight:800;color:#1d4ed8;line-height:1.35}
+.out .sz small{font-size:.8rem;color:var(--sub);font-weight:600}
+.out .nt{margin:8px 0 0;font-size:.86rem;line-height:1.65}
+.out .nt.w{color:#b45309;font-weight:700}
+.out .bt{display:flex;gap:8px;margin-top:10px}
+.out .bt>*{flex:1;min-height:46px;font-weight:700;display:flex;align-items:center;justify-content:center;text-decoration:none;border-radius:8px;font-size:.95rem;text-align:center}
+.out a.dl{background:var(--accent);color:#fff}
+.all{display:flex;gap:8px;margin:0 0 12px}.all button{flex:1;min-height:46px;font-weight:700}
+.hint{font-size:.84rem;color:var(--sub);line-height:1.6;margin:4px 0 0}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>画像のサイズ変更・圧縮</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">写真を「2MB以下」「横600px」などに合わせて小さくします。証明写真の比率での切り抜き、JPEGやPNGへの変換、位置情報の削除も！</p>
+
+<label class="drop" id="drop"><span style="font-size:1.8rem;line-height:1">🖼️</span><span>写真・画像をえらぶ</span><small>20枚まで。パソコンでは、ここに入れる（ドラッグ）か、貼りつけ（Ctrl＋V）もOK</small><input type="file" id="file" accept="image/*" multiple aria-label="写真・画像をえらぶ"></label>
+<p class="safe">🔒 画像は、この端末の中だけで処理します。どこにも送りません。</p>
+<p id="msg" aria-live="polite"></p>
+
+<div id="ed" hidden>
+<div class="ths" id="ths" hidden></div>
+<div class="stage"><canvas id="cv" tabindex="0" aria-label="切り抜く範囲。矢印キーでも動かせます"></canvas></div>
+<div class="tl"><button type="button" class="ghost" id="rot">↻ 90°回す</button><button type="button" class="i" data-tip="写真を右に90度ずつ回します。横向きになってしまった写真を直せます。" aria-label="説明">i</button>
+<label id="zmw">大きさ <input type="range" id="zm" min="1" max="5" step="0.01" value="1" data-nosave aria-label="切り抜きの大きさ"></label><button type="button" class="i" id="zmi" data-tip="切り抜くとき、写真を大きくします。指2本で広げてもOKです。写真を指で動かすと、位置を変えられます。" aria-label="説明">i</button></div>
+</div>
+
+<p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します（0は「変えない」「制限なし」の意味です）。</p>
+<div class="opts">
+  <div><div class="lbl">切り抜き（縦と横の比率） <button type="button" class="i" data-tip="えらんだ比率の形に切り抜きます。履歴書の証明写真は、縦4cm×横3cmが一般的です。提出先に決まりがあるときは、それに合わせてください。「自由」では、数字で比率を決められます。" aria-label="説明">i</button></div>
+    <div class="rt" id="rt" role="radiogroup" aria-label="切り抜きの比率"></div>
+    <div class="nu" id="frw" hidden style="margin-top:8px"><span>横</span><input id="fx" type="number" inputmode="decimal" min="0" step="any" placeholder="例 5" aria-label="比率の横"><span>: 縦</span><input id="fy" type="number" inputmode="decimal" min="0" step="any" placeholder="例 7" aria-label="比率の縦"><button type="button" class="i" data-tip="横と縦の比率を数字で入れます。「横560×縦420」のように、ピクセルの数をそのまま入れてもOKです。" aria-label="説明">i</button></div></div>
+  <div><div class="lbl"><label for="md">大きさ（ピクセル）</label> <button type="button" class="i" data-tip="ピクセル（px）は、画像を作っている点の数です。「横600px」と決まっているときは「横の長さで決める」、メールやSNS用に小さくしたいだけなら「長いほうの辺で決める」がおすすめです。もう片方の長さは、比率に合わせて自動で決まります。" aria-label="説明">i</button></div>
+    <select id="md"><option value="n">変えない</option><option value="w">横の長さで決める</option><option value="h">縦の長さで決める</option><option value="l">長いほうの辺で決める</option></select>
+    <div class="nu" id="pxw" hidden style="margin-top:8px"><input id="px" type="number" inputmode="numeric" min="0" step="1" placeholder="例 600" aria-label="ピクセル数"><span>px</span><button type="button" class="i" data-tip="仕上がりの長さです。スマホの写真は、長い辺が4000pxくらいあります。画面で見るだけなら1280〜1920pxあれば十分きれいです。" aria-label="説明">i</button></div>
+    <div class="quick" id="pq" hidden></div></div>
+  <div><div class="lbl"><label for="lim">ファイルの大きさの上限</label> <button type="button" class="i" data-tip="「2MB以下」と決まっているときに入れます。上限におさまる中で、いちばんきれいな画質をさがします。空けておくと制限なしです。ここでは、上限ちょうどで断られないように、1MB＝1000KB（1,000,000バイト）で計算します。" aria-label="説明">i</button></div>
+    <div class="nu"><input id="lim" type="number" inputmode="decimal" min="0" step="any" placeholder="なし"><select id="lu" aria-label="上限の単位"><option>MB</option><option>KB</option></select><span>以下</span></div>
+    <div class="quick" id="lq"><button type="button" data-v="5 MB">5MB</button><button type="button" data-v="3 MB">3MB</button><button type="button" data-v="2 MB">2MB</button><button type="button" data-v="1 MB">1MB</button><button type="button" data-v="500 KB">500KB</button></div></div>
+  <div class="two"><div><div class="lbl"><label for="fm">形式</label> <button type="button" class="i" data-tip="写真はJPEG（.jpg）がおすすめで、ほとんどのサイトで使えます。PNGは画質が落ちず、背景が透明な画像やイラスト・スクショ向きですが、写真では大きくなります。WebPは軽いですが、使えないサイトもあります。" aria-label="説明">i</button></div><select id="fm"><option value="jpeg">JPEG（写真）</option><option value="png">PNG（透明OK）</option><option value="webp">WebP（軽い）</option></select></div>
+  <div><div class="lbl"><label for="ql">画質</label> <button type="button" class="i" data-tip="JPEGとWebPの画質です。「ふつう」でも、見た目の差はほとんどわかりません。上限を入れたときは、ここから必要なだけ自動で下げます。PNGには関係ありません。" aria-label="説明">i</button></div><select id="ql"><option value="0.92">きれい</option><option value="0.82" selected>ふつう</option><option value="0.6">軽さ優先</option></select></div></div>
+</div>
+
+<h2 class="sub">できあがり <button type="button" class="i" data-tip="変えたあとの画像です。「保存」でこの端末に入ります。iPhoneでは「共有」から「画像を保存」をえらぶと、写真アプリに入れられます。" aria-label="説明">i</button></h2>
+<div class="all" id="al" hidden><button type="button" id="dla">全部を保存</button><button type="button" class="ghost" id="sha" hidden>全部を共有</button></div>
+<div id="os"><p class="hint">画像をえらぶと、ここに出ます。</p></div>
+
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>使い方</h2>
+<p>「ファイルが大きすぎます」と出て、写真を送れなかったことはありませんか？このツールに写真を入れて、上限を<b>2MB</b>のように決めると、<mark class="k">その大きさにおさまる中で、いちばんきれいな画質</mark>を自動でさがします。Webエントリーの証明写真、学校やバイト先に出す書類の写真、メールの添付などに使えます。20枚までまとめて小さくすることもできます。</p>
+<p>画像の大きさには、2つの意味があります。1つは<mark class="t">ピクセル</mark>（px）で、縦と横に点がいくつ並んでいるか。もう1つは<mark class="t">ファイルの大きさ</mark>（MB・KB）で、送ったり保存したりするときの重さです。<mark class="k">ピクセルを半分にすると、点の数は4分の1になり、ファイルもぐっと軽くなります</mark>。提出先に「横600×縦800px」「3MB以下」のような決まりがあるときは、両方に合わせてください。</p>
+<h2>証明写真を作るとき</h2>
+<p>「証明写真」をえらぶと、<b>縦4：横3</b>の形に切り抜きます。写真を指で動かし、頭の上に少しすき間をあけて、顔が真ん中にくるように合わせましょう。背景の色や服装、いつ撮った写真かなどの決まりは提出先によってちがうので、募集要項を確かめてください。小さい写真を無理に大きくすると、ぼやけてしまいます。できるだけ、もとの大きい写真から作るのがコツです。</p>
+<h2>形式のえらび方と、位置情報</h2>
+<p>写真は<mark class="t">JPEG</mark>、イラストやスクショ、背景が透明な画像は<mark class="t">PNG</mark>が向いています。iPhoneの<mark class="t">HEIC</mark>形式の写真も、iPhoneで開けばJPEGに変えられます（パソコンのブラウザでは開けないことがあります）。また、スマホの写真には、撮った場所や日時、機種の名前が入っていることがあります。このツールで作り直した画像には、<mark class="k">位置情報などの記録は入りません</mark>。ネットに写真をのせる前の対策にもなります。ただし、写真に写っている看板や景色から場所がわかることはあるので、気をつけてください。</p>
+<p>画像はこのページの中だけで処理していて、サーバーには送りません。もとの写真も変わらず、そのまま残ります。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>写真をえらびます（20枚まで）。</li><li>「2MB以下」などの上限や、切り抜きの形をえらびます。</li><li>できあがりを確かめて「保存」か「共有」を押します。</li></ol>
+  <div class="tips">💡 上限だけ決まっているなら、「ファイルの大きさの上限」だけ入れればOKです。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+const $=id=>document.getElementById(id);
+const RT=[['n','そのまま','切り抜かない',0],['id','証明写真','縦4：横3',3/4],['pp','パスポート形','縦45：横35',35/45],['sq','正方形','1：1',1],['43','横長','4：3',4/3],['169','ワイド','16：9',16/9],['f','自由','数字で決める',-1]];
+$('rt').innerHTML=RT.map((r,i)=>`<label><input type="radio" name="ra" id="ra${i}" value="${r[0]}"${i?'':' checked'}>${r[1]}<small>${r[2]}</small></label>`).join('');
+const MAXPX=16e6,NF=n=>Math.round(n).toLocaleString('ja-JP'),SZ=b=>b>=1e6?(b/1e6).toFixed(b>=1e7?1:2)+'MB':b>=1e3?NF(b/1e3)+'KB':b+'B';
+let IT=[],sel=0,run=0,ld=0;
+// 写真に入っている記録（EXIF）を読む。場所の値そのものは表示しない
+async function exif(f){const r={};try{const d=new DataView(await f.slice(0,262144).arrayBuffer());if(d.getUint16(0)!==0xFFD8)return r;let p=2;while(p+4<d.byteLength){const m=d.getUint16(p),l=d.getUint16(p+2);if((m&0xFF00)!==0xFF00||m===0xFFDA)break;
+  if(m===0xFFE1&&d.getUint32(p+4)===0x45786966){const t=p+10,le=d.getUint16(t)===0x4949,u2=o=>d.getUint16(o,le),u4=o=>d.getUint32(o,le),dir=(o,cb)=>{const n=u2(t+o);for(let i=0;i<n;i++){const e=t+o+2+i*12;cb(u2(e),e)}};
+    dir(u4(t+4),(tag,e)=>{if(tag===0x0110||tag===0x010F)r.cam=1;if(tag===0x8769)dir(u4(e+8),g=>{if(g===0x9003)r.date=1});if(tag===0x8825)dir(u4(e+8),g=>{if(g===2||g===4)r.gps=1})});return r}
+  p+=2+l}}catch(e){}return r}
+const say=t=>$('msg').textContent=t;
+async function add(fs){fs=[...fs].filter(f=>f.type.startsWith('image/')||/\.(heic|heif|jpe?g|png|webp|gif|bmp|avif)$/i.test(f.name));if(!fs.length)return say('画像のファイルをえらんでください。');
+  const my=++ld,L=[],ng=[],over=fs.length>20;say('読みこんでいます…');
+  for(const f of fs.slice(0,20)){const u=URL.createObjectURL(f),im=new Image();im.src=u;const ok=await new Promise(r=>{im.onload=()=>r(im.naturalWidth>0);im.onerror=()=>r(false)});if(my!==ld)return;
+    if(!ok){URL.revokeObjectURL(u);ng.push(f);continue}L.push({f,u,im,w:im.naturalWidth,h:im.naturalHeight,r:0,z:1,cx:.5,cy:.5,ex:await exif(f)});if(my!==ld)return}
+  // 全部読めてから入れかえる（読みこみ中に設定を変えても、とちゅうの分だけで作らないように）
+  run++;IT.forEach(x=>{URL.revokeObjectURL(x.u);if(x.ou)URL.revokeObjectURL(x.ou)});IT=L;sel=0;if(!L.length)$('os').innerHTML='<p class="hint">画像をえらぶと、ここに出ます。</p>';$('al').hidden=true;
+  const m=[];if(ng.length)m.push(`${ng.map(f=>f.name).slice(0,3).join('、')} は、このブラウザでは開けませんでした。${ng.some(f=>/hei[cf]/i.test(f.name+f.type))?'iPhoneのHEIC形式は、iPhoneのSafariで開くか、写真アプリでJPEGに書き出してから使ってください。':'ファイルがこわれているか、対応していない形式です。'}`);if(over)m.push('一度に使えるのは20枚までなので、最初の20枚だけ読みこみました。');say(m.join(' '));
+  $('ed').hidden=!IT.length;thumbs();ui();go()}
+const orient=x=>x.r%2?[x.h,x.w]:[x.w,x.h];
+function ratio(){const v=(document.querySelector('input[name=ra]:checked')||{}).value||'n',r=RT.find(x=>x[0]===v)[3];if(r>=0)return r;const a=parseFloat($('fx').value)||0,b=parseFloat($('fy').value)||0;return a>0&&b>0?Math.min(20,Math.max(.05,a/b)):0}
+// 切り抜く四角（回したあとの写真の中の位置）
+function crop(x){const[W,H]=orient(x),r=ratio();if(!r)return{x:0,y:0,w:W,h:H};let w=W,h=W/r;if(h>H){h=H;w=H*r}w/=x.z;h/=x.z;const hx=w/2/W,hy=h/2/H;x.cx=Math.min(1-hx,Math.max(hx,x.cx));x.cy=Math.min(1-hy,Math.max(hy,x.cy));return{x:x.cx*W-w/2,y:x.cy*H-h/2,w,h}}
+function paint(c,x,k,w,h,bg){const g=c.getContext('2d');c.width=w;c.height=h;if(bg){g.fillStyle='#fff';g.fillRect(0,0,w,h)}g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.scale(w/k.w,h/k.h);g.translate(-k.x,-k.y);
+  if(x.r===1){g.translate(x.h,0);g.rotate(Math.PI/2)}else if(x.r===2){g.translate(x.w,x.h);g.rotate(Math.PI)}else if(x.r===3){g.translate(0,x.w);g.rotate(-Math.PI/2)}g.drawImage(x.im,0,0,x.w,x.h);g.setTransform(1,0,0,1,0,0);return g}
+let VS=1;
+function view(){const x=IT[sel];if(!x)return;const k=crop(x),r=ratio(),bw=Math.max(120,$('cv').parentNode.clientWidth-16),bh=360;let w=bw,h=bw*k.h/k.w;if(h>bh){h=bh;w=bh*k.w/k.h}const d=Math.min(2,devicePixelRatio||1),c=$('cv');const g=paint(c,x,k,Math.max(1,Math.round(w*d)),Math.max(1,Math.round(h*d)));c.style.width=w+'px';c.style.height=h+'px';VS=k.w/w;c.classList.toggle('mv',!!r);
+  if(r){g.lineWidth=d;for(const[s,o]of[['rgba(0,0,0,.35)',d],['rgba(255,255,255,.75)',0]]){g.strokeStyle=s;g.beginPath();for(const t of[1/3,2/3]){g.moveTo(c.width*t+o,0);g.lineTo(c.width*t+o,c.height);g.moveTo(0,c.height*t+o);g.lineTo(c.width,c.height*t+o)}g.stroke()}}}
+function thumbs(){const b=$('ths');b.hidden=IT.length<2;b.innerHTML='';if(IT.length>1)IT.forEach((x,i)=>{const e=document.createElement('button');e.type='button';e.className=i===sel?'on':'';e.setAttribute('aria-label',`${i+1}枚目を見る`);const c=document.createElement('canvas'),m=Math.min(x.w,x.h);paint(c,x,x.r%2?{x:(x.h-m)/2,y:(x.w-m)/2,w:m,h:m}:{x:(x.w-m)/2,y:(x.h-m)/2,w:m,h:m},128,128);e.append(c);e.onclick=()=>{sel=i;thumbs();ui()};b.append(e)})}
+function ui(){const v=(document.querySelector('input[name=ra]:checked')||{}).value,m=$('md').value;$('frw').hidden=v!=='f';$('pxw').hidden=$('pq').hidden=m==='n';$('ql').disabled=$('fm').value==='png';
+  $('pq').innerHTML=(m==='l'?[1920,1280,1024,800]:m==='h'?[1200,800,640,472]:[1200,800,600,354]).map(n=>`<button type="button" data-p="${n}">${n}px</button>`).join('');
+  $('zmw').hidden=$('zmi').hidden=!ratio();if(IT[sel])$('zm').value=IT[sel].z;view()}
+const blob=(c,t,q)=>new Promise(r=>c.toBlob(r,'image/'+t,q));
+// 1枚を作る。上限があれば、画質→（大きさを決めていなければ）縦横の順に下げる
+async function make(x,o){const k=crop(x),N=[];let w=k.w,h=k.h;const fix=o.md!=='n'&&o.px>0;if(fix){const s=o.md==='w'?o.px/k.w:o.md==='h'?o.px/k.h:o.px/Math.max(k.w,k.h);w=k.w*s;h=k.h*s;if(s>1.001)N.push(['w','もとの写真より大きくしたので、ぼやけて見えることがあります。'])}
+  if(w*h>MAXPX){const s=Math.sqrt(MAXPX/w/h);w*=s;h*=s;N.push(['w',`大きすぎるとスマホで処理できないので、${NF(w)}×${NF(h)}pxまで小さくしました。`])}
+  let W=Math.max(1,Math.round(w)),H=Math.max(1,Math.round(h));const c=document.createElement('canvas'),dr=()=>paint(c,x,k,W,H,o.fm==='jpeg');dr();let q=o.fm==='png'?undefined:o.q,b=await blob(c,o.fm,q);if(!b)throw 0;if(b.type!=='image/'+o.fm){o={...o,fm:b.type.slice(6)};N.push(['w','このブラウザはWebPで保存できないので、PNGにしました。軽くしたいときはJPEGをえらんでください。'])}
+  if(o.lim&&b.size>o.lim){const best=async lo0=>{if(o.fm==='png')return null;let lo=lo0,hi=o.q,r=await blob(c,o.fm,lo);if(r.size>o.lim)return null;let bq=lo;for(let i=0;i<6;i++){const m=(lo+hi)/2,t=await blob(c,o.fm,m);if(t.size<=o.lim){lo=bq=m;r=t}else hi=m}q=bq;return r};
+    let r=await best(fix?.1:.5);if(!r&&!fix)for(let i=0;i<14&&!r&&W*H>64;i++){const t=await blob(c,o.fm,.5),s=Math.min(.92,Math.max(.25,Math.sqrt(o.lim/t.size)*.97));W=Math.max(1,Math.round(W*s));H=Math.max(1,Math.round(H*s));dr();if(o.fm==='png'){const u=await blob(c,'png');if(u.size<=o.lim)r=u}else r=await best(.5)}
+    if(r){b=r;if(!fix&&(W<Math.round(w)||H<Math.round(h)))N.push(['',`${SZ(o.lim)}以下にするため、縦横も小さくしました（${NF(w)}×${NF(h)} → ${NF(W)}×${NF(H)}px）。`]);if(fix&&q<.35)N.push(['w','上限が小さいので、画質がかなり落ちています。'])}
+    else{if(o.fm!=='png')b=await blob(c,o.fm,.1);N.push(['w',`この大きさのままでは ${SZ(o.lim)} 以下にできませんでした。${o.fm==='png'?'形式をJPEGにするか、':''}ピクセルを小さくしてみてください。`])}}
+  c.width=c.height=1;return{b,W,H,N,fm:o.fm}}
+const EXT={jpeg:'jpg',png:'png',webp:'webp'};
+function card(x,i){const o=x.out,d=document.createElement('div');d.className='out';if(!o){d.innerHTML=`<p class="hint">${x.err?'この画像は処理できませんでした。大きすぎるか、メモリがたりないのかもしれません。':'作っています…'}</p>`;return d}
+  const df=o.b.size/x.f.size-1,wh=[x.ex.gps&&'位置情報',x.ex.date&&'撮った日時',x.ex.cam&&'機種の名前'].filter(Boolean);
+  d.innerHTML=`<div class="hd"><img alt="できあがった画像"><div class="tx"><div class="sz">${SZ(o.b.size)} <small>もと ${SZ(x.f.size)}${df<-.005?`・${Math.round(-df*100)}%軽く`:''}</small></div><div>${NF(o.W)} × ${NF(o.H)} px <span style="color:var(--sub)">（もと ${NF(x.w)} × ${NF(x.h)}）</span></div><div class="nmx" style="color:var(--sub);font-size:.8rem"></div></div></div>`+o.N.map(n=>`<p class="nt ${n[0]}">${n[1]}</p>`).join('')+(df>.005?'<p class="nt">もとのファイルより大きくなりました。画質を「ふつう」か「軽さ優先」にすると小さくなります。</p>':'')+(wh.length?`<p class="nt">🧹 もとの写真に入っていた <b>${wh.join('・')}</b> は、消してあります。</p>`:'')+`<div class="bt"><a class="dl">⬇ 保存</a></div>`;
+  d.querySelector('img').src=x.ou;d.querySelector('.nmx').textContent=x.nm;const a=d.querySelector('.dl');a.href=x.ou;a.download=x.nm;const F=new File([o.b],x.nm,{type:o.b.type});x.file=F;
+  if(navigator.canShare&&navigator.canShare({files:[F]})){const s=document.createElement('button');s.type='button';s.className='ghost';s.textContent='共有・写真に保存';s.onclick=()=>share([F]);d.querySelector('.bt').append(s)}return d}
+const share=async f=>{try{await navigator.share({files:f})}catch(e){if(e.name!=='AbortError')say('共有できませんでした。「保存」を使ってください。')}};
+let tm=0;const go=()=>{clearTimeout(tm);if(!IT.length)return;const my=++run;tm=setTimeout(()=>build(my),220)};
+async function build(my){const o={md:$('md').value,px:Math.min(12000,Math.max(0,Math.floor(parseFloat($('px').value)||0))),lim:Math.max(0,parseFloat($('lim').value)||0)*($('lu').value==='MB'?1e6:1e3),fm:$('fm').value,q:+$('ql').value},L=IT,os=$('os');os.innerHTML='';$('al').hidden=true;
+  L.forEach((x,i)=>{x.out=x.err=x.file=null;x.el=card(x,i);os.append(x.el)});
+  for(let i=0;i<L.length;i++){const x=L[i];let r=null;try{r=await make(x,o)}catch(e){x.err=1}if(my!==run)return;if(x.ou)URL.revokeObjectURL(x.ou);x.ou=null;if(r){x.out=r;x.ou=URL.createObjectURL(r.b);x.nm=(x.f.name.replace(/\.[^.]*$/,'')||'image').slice(0,60)+`_${r.W}x${r.H}.`+EXT[r.fm]}const n=card(x,i);x.el.replaceWith(n);x.el=n;await new Promise(r=>setTimeout(r))}
+  const F=L.map(x=>x.file).filter(Boolean);$('al').hidden=F.length<2;$('dla').textContent=`${F.length}枚を全部保存`;$('sha').hidden=!(navigator.canShare&&F.length&&navigator.canShare({files:F}))}
+$('dla').onclick=async()=>{for(const x of IT.filter(x=>x.file)){x.el.querySelector('.dl').click();await new Promise(r=>setTimeout(r,350))}};$('sha').onclick=()=>share(IT.map(x=>x.file).filter(Boolean));
+$('file').addEventListener('change',e=>{if(e.target.files.length)add(e.target.files);e.target.value=''});
+const dp=$('drop');['dragenter','dragover'].forEach(t=>addEventListener(t,e=>{if([...(e.dataTransfer?.types||[])].includes('Files')){e.preventDefault();dp.classList.add('ov')}}));addEventListener('dragleave',e=>{if(!e.relatedTarget)dp.classList.remove('ov')});addEventListener('drop',e=>{dp.classList.remove('ov');if(e.dataTransfer?.files.length){e.preventDefault();add(e.dataTransfer.files)}});
+addEventListener('paste',e=>{const f=[...(e.clipboardData?.files||[])];if(f.length){e.preventDefault();add(f)}});
+// 切り抜きの位置: 1本指（マウス）で動かし、2本指で大きさ
+const PT=new Map(),cv=$('cv');let pd=0;const zoom=z=>{const x=IT[sel];x.z=Math.min(5,Math.max(1,z));$('zm').value=x.z;view()},move=(dx,dy)=>{const x=IT[sel],[W,H]=orient(x);x.cx-=dx*VS/W;x.cy-=dy*VS/H;view()};
+cv.addEventListener('pointerdown',e=>{if(!ratio())return;cv.setPointerCapture(e.pointerId);PT.set(e.pointerId,[e.clientX,e.clientY]);pd=0});
+cv.addEventListener('pointermove',e=>{const p=PT.get(e.pointerId);if(!p)return;const n=[e.clientX,e.clientY];if(PT.size===1)move(n[0]-p[0],n[1]-p[1]);PT.set(e.pointerId,n);if(PT.size===2){const[a,b]=[...PT.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pd)zoom(IT[sel].z*d/pd);pd=d}});
+['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,e=>{if(PT.delete(e.pointerId)){pd=0;if(!PT.size)go()}}));
+cv.addEventListener('keydown',e=>{const d={ArrowLeft:[8,0],ArrowRight:[-8,0],ArrowUp:[0,8],ArrowDown:[0,-8]}[e.key];if(d&&ratio()&&IT[sel]){e.preventDefault();move(...d);go()}});
+$('zm').addEventListener('input',e=>{if(IT[sel]){zoom(+e.target.value);go()}});
+$('rot').onclick=()=>{const x=IT[sel];x.r=(x.r+1)%4;[x.cx,x.cy]=[1-x.cy,x.cx];thumbs();view();go()};
+const ch=()=>{ui();go()};['md','lu','fm','ql'].forEach(i=>$(i).addEventListener('change',ch));$('rt').addEventListener('change',ch);['px','lim','fx','fy'].forEach(i=>$(i).addEventListener('input',()=>{view();if(i[0]==='f')$('zmw').hidden=$('zmi').hidden=!ratio();go()}));
+const put=(i,v)=>{$(i).value=v;['input','change'].forEach(t=>$(i).dispatchEvent(new Event(t,{bubbles:true})))};
+$('pq').addEventListener('click',e=>{const b=e.target.closest('button');if(b)put('px',b.dataset.p)});$('lq').addEventListener('click',e=>{const b=e.target.closest('button');if(b){const[a,u]=b.dataset.v.split(' ');put('lu',u);put('lim',a)}});
+addEventListener('resize',view);ui();
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
