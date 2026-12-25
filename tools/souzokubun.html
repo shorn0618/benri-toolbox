@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>法定相続分と遺留分の計算｜だれが何分の何？代襲相続・相続放棄も家系図つき | べんりツール箱</title>
+<meta name="description" content="家族の状況を選ぶだけで、法定相続分と遺留分が「だれが何分の何か」でわかる無料ツール。配偶者・子・父母・きょうだいの順位、孫やおい・めいの代襲相続、相続放棄、父母の一方だけが同じきょうだいにも対応。家系図と、民法900条・901条・1042条の理由つき。毎回変わる練習問題もあります。入力はブラウザ内だけで処理します。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lbl{display:flex;align-items:center;gap:6px;font-size:.9rem;font-weight:700;margin:0 0 4px}
+.opts>div{min-width:0}
+.sg{display:grid;gap:6px}
+.sg.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sg.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.sg label{position:relative;display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:6px 4px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:700;font-size:.88rem;line-height:1.3;cursor:pointer}
+.sg input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none}
+.sg label:has(input:checked){background:#059669;color:#fff;border-color:#059669}
+.sg label:has(input:focus-visible){outline:3px solid #6ee7b7}
+.md{margin:0 0 12px}
+.cnt{display:flex;align-items:center;gap:6px}
+.cnt button{width:44px;height:44px;padding:0;font-size:1.3rem;font-weight:700;background:#ecfdf5;color:#047857;border:1px solid #a7f3d0}
+.cnt button:disabled{opacity:.35}
+.opts .cnt input{width:3em;height:44px;text-align:center;font-weight:700;font-size:1.1rem;padding:4px}
+.ps{display:grid;gap:6px;margin-top:6px}
+.ps:empty{display:none}
+.p1{border:1px solid var(--line);border-radius:10px;padding:8px;background:#fff;min-width:0}
+.p1 .hd{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:6px;align-items:center;font-size:.9rem;font-weight:700}
+.p1 select{width:100%;min-width:0;min-height:42px}
+.p1 .sb{margin-top:8px;padding-left:10px;border-left:3px solid #a7f3d0}
+.p1 .hf{margin-top:6px}
+.p1 .sb .lbl{font-size:.82rem}
+.off{font-size:.85rem;color:var(--sub);background:#f1f5f9;border-radius:8px;padding:8px 10px;line-height:1.6;margin:0}
+.tm{display:flex;align-items:center;gap:6px}
+.opts .tm input{width:9em}
+.ex{display:flex;flex-wrap:wrap;gap:6px}
+.ex button{font-size:.85rem;padding:8px 10px}
+.pane{background:var(--card);border:2px solid #a7f3d0;border-radius:14px;padding:12px 14px;margin:12px 0;min-width:0}
+.pane>h2{display:flex;align-items:center;gap:6px;font-size:1rem;margin:0 0 8px}
+.tree{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tree svg{display:block;margin:0 auto}
+.leg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.78rem;color:var(--sub);margin:8px 0 0}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-2px;border:1px solid #94a3b8}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;font-weight:700;margin:0 2px;font-variant-numeric:tabular-nums}
+.fr b:first-child{border-bottom:1.6px solid currentColor;padding:0 3px 1px}
+.fr b:last-child{padding:1px 3px 0}
+.nw{white-space:nowrap}
+.tb{width:100%;border-collapse:collapse;font-size:.92rem}
+.tb th{font-size:.78rem;color:var(--sub);text-align:center;padding:4px;border-bottom:1px solid var(--line)}
+.tb th:first-child,.tb td:first-child{text-align:left}
+.tb td{padding:8px 4px;border-bottom:1px solid var(--line);text-align:center}
+.tb td small{display:block;font-size:.76rem;color:var(--sub)}
+.tb .hi{color:#047857;font-size:1.1rem}
+.tb .no{color:#94a3b8}
+.stp{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.stp li{border-left:4px solid #6ee7b7;padding:2px 0 2px 10px;font-size:.92rem;line-height:1.8}
+.stp .h{font-weight:700;display:block}
+.stp .art{display:inline-block;font-size:.74rem;font-weight:700;background:#ecfdf5;color:#047857;border-radius:99px;padding:0 8px;margin-left:4px;white-space:nowrap}
+.nt{font-size:.85rem;color:var(--sub);line-height:1.7;margin:8px 0 0}
+.nt.w{color:#92400e;background:#fffbeb;border-radius:8px;padding:8px 10px}
+.qt{font-size:.98rem;line-height:1.9;margin:0 0 10px;padding-left:1.2em}
+.an{display:grid;gap:6px}
+.an label{display:grid;grid-template-columns:minmax(0,1fr) 7em 2em;gap:8px;align-items:center;font-weight:700;font-size:.92rem}
+.an input{width:100%;min-width:0;text-align:center;min-height:42px}
+.an .o{color:#059669}.an .x{color:#dc2626}
+.bt{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.bt button{min-height:44px}
+#qr{font-weight:700;margin:10px 0 0}
+#qr:empty{display:none}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>法定相続分と遺留分の計算</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">家族の状況を選ぶと、だれが何分の何を相続するかを、家系図と民法の理由つきで出します。孫やおい・めいの代襲相続、相続放棄にも対応。入力内容は送信されません。</p>
+
+<div class="sg c2 md"><label><input type="radio" name="mode" id="m1" value="1" checked>🧮 計算する</label><label><input type="radio" name="mode" id="m2" value="2">✏️ 練習問題</label></div>
+
+<div id="w1">
+<p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」（いない）として計算します。</p>
+<div class="opts">
+  <div><div class="lbl">例をためす <button type="button" class="i" data-tip="押すと、よくある家族の形が入ります。いま入れてある内容は上書きされます。" aria-label="説明">i</button></div>
+    <div class="ex" id="ex"></div></div>
+  <div><div class="lbl">配偶者（夫・妻） <button type="button" class="i" data-tip="亡くなった人の、婚姻届を出している夫か妻です。離婚した相手や、届けを出していない内縁の相手は相続人になりません。" aria-label="説明">i</button></div>
+    <div class="sg c3"><label><input type="radio" name="sp" value="0" checked data-nosave>いない</label><label><input type="radio" name="sp" value="1" data-nosave>いる</label><label><input type="radio" name="sp" value="2" data-nosave>いるが<br>相続放棄</label></div></div>
+  <div><div class="lbl">子ども <button type="button" class="i" data-tip="亡くなった人の子ども全員の数です。先に亡くなった子も数に入れます。養子、前の夫・妻との子、結婚していない相手との子（認知した子）も同じ割合です。配偶者の連れ子は、養子縁組をしていなければ数えません。" aria-label="説明">i</button></div>
+    <div id="c-ch"></div></div>
+  <div><div class="lbl">父母・祖父母 <button type="button" class="i" data-tip="子どもの代に相続人がひとりもいないときだけ、父母が相続人になります。父母がだれも相続人にならないときは、祖父母に回ります。" aria-label="説明">i</button></div>
+    <div id="c-pa"></div></div>
+  <div><div class="lbl">きょうだい <button type="button" class="i" data-tip="子どもの代にも、父母・祖父母にも相続人がいないときだけ、きょうだいが相続人になります。先に亡くなったきょうだいも数に入れます。" aria-label="説明">i</button></div>
+    <div id="c-si"></div></div>
+  <div><div class="lbl"><label for="yen">遺産の額（なくてもOK）</label> <button type="button" class="i" data-tip="入れると、それぞれの割合をかけた金額のめやすを出します。相続税は計算しません。生前にもらった分や借金のあつかいで、実際の金額は変わります。" aria-label="説明">i</button></div>
+    <div class="tm"><input id="yen" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 3000"><span>万円</span></div></div>
+</div>
+</div>
+
+<div id="w2" hidden>
+<div class="opts">
+  <div><div class="lbl">むずかしさ <button type="button" class="i" data-tip="「きほん」は順位と割合だけ、「代襲・放棄」は孫や相続放棄が入る問題、「きょうだい」はおい・めいや、父母の一方だけが同じきょうだいが入る問題です。" aria-label="説明">i</button></div>
+    <div class="sg c3"><label><input type="radio" name="lv" value="1" checked>きほん</label><label><input type="radio" name="lv" value="2">代襲・放棄</label><label><input type="radio" name="lv" value="3">きょうだい</label></div></div>
+</div>
+<div class="pane"><h2>問題 <button type="button" class="i" data-tip="それぞれの法定相続分を「1/4」のように入れて、答え合わせを押します。相続しない人は0か空欄にします。約分していなくても正解になります。" aria-label="説明">i</button></h2>
+  <ul class="qt" id="qt"></ul><p style="margin:0 0 8px;font-weight:700">それぞれの法定相続分は？</p>
+  <div class="an" id="an"></div>
+  <div class="bt"><button type="button" id="chk">答え合わせ</button><button type="button" class="ghost" id="nx">次の問題</button></div>
+  <p id="qr" aria-live="polite"></p></div>
+</div>
+
+<div class="pane"><h2>家系図 <button type="button" class="i" data-tip="緑が相続人で、中の分数が法定相続分です。灰色は先に亡くなった人や相続放棄をした人、白は順位があとなので相続しない人です。図が大きいときは横に動かせます。" aria-label="説明">i</button></h2>
+  <div class="tree" id="tree"></div>
+  <p class="nt" id="sw" style="text-align:center;margin:2px 0 0" hidden>← 横に動かせます →</p>
+  <div class="leg"><span><i style="background:#d1fae5"></i>相続人</span><span><i style="background:#e2e8f0"></i>死亡・放棄など</span><span><i style="background:#fff"></i>順位があと</span></div></div>
+<div id="out">
+<div class="pane"><h2>だれが何分の何？ <button type="button" class="i" data-tip="法定相続分は、民法で決まっている分け方のめやすです。遺留分は、遺言があっても最低限もらえると決められている割合で、きょうだいとおい・めいにはありません。" aria-label="説明">i</button></h2><div id="tbl"></div></div>
+<div class="pane"><h2>こうなる理由 <button type="button" class="i" data-tip="相続人の決め方から計算までを、民法の条文の番号つきで順番に説明します。" aria-label="説明">i</button></h2><ol class="stp" id="stp"></ol></div>
+</div>
+
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>このツールでできること</h2>
+<p>亡くなった人（<mark class="t">被相続人</mark>）の家族を選ぶと、だれが<mark class="t">相続人</mark>になって、遺産の何分の何をもらうのかがわかるツールです。民法で決まっている割合を<mark class="t">法定相続分</mark>といいます。家系図に割合を書きこんで、「なぜこの割合になるのか」を条文の番号つきで説明するので、民法の勉強にも、家族の話し合いの前の確認にも使えます。<b>練習問題</b>にすると、家族の形が毎回変わる問題で力だめしができます。</p>
+<h2>相続する順番と割合</h2>
+<p><mark class="k">配偶者はいつも相続人になり、ほかの家族は「子 → 父母や祖父母 → きょうだい」の順番で、上の順位の人がいるときは下の順位の人は相続しません</mark>。配偶者といっしょに相続するときの割合は、子なら配偶者が<b>2分の1</b>、父母なら<b>3分の2</b>、きょうだいなら<b>4分の3</b>です。残りを、同じ順位の人で等しく分けます。ただし、父母の一方だけが同じきょうだい（<mark class="t">半血兄弟姉妹</mark>）は、両方が同じきょうだいの半分になります。</p>
+<h2>孫やおい・めいが相続するとき</h2>
+<p>子が先に亡くなっていると、その子ども（孫）が代わりに相続します。これが<mark class="t">代襲相続</mark>です。リレーのバトンのように、親がもらうはずだった分を孫が受けとり、孫が2人なら半分ずつ分けます。孫も先に亡くなっていれば、ひ孫へ続きます。きょうだいの場合は、おい・めいまでで止まります。<mark class="k">相続放棄をした人の子どもには、代襲相続は起きません</mark>。放棄をすると、はじめから相続人でなかったものとしてあつかわれるからです。</p>
+<h2>遺留分とは</h2>
+<p>「全部を1人にゆずる」という遺言があっても、配偶者・子・父母などには最低限もらえる割合があります。これが<mark class="t">遺留分</mark>です。全体で遺産の<b>2分の1</b>（父母や祖父母だけが相続人のときは<b>3分の1</b>）で、それに法定相続分をかけて1人ずつの割合を出します。<mark class="k">きょうだいと、おい・めいには遺留分がありません</mark>。足りない分をお金で請求できるのは、相続が始まったことと、遺留分を侵害する贈与や遺贈があったことを知ってから<b>1年</b>、相続が始まってから<b>10年</b>までです。</p>
+<h2>使うときの注意</h2>
+<p>法定相続分は、必ずこのとおりに分けなければならない割合ではありません。遺言があればそれが先になり、相続人全員で話し合って決めることもできます。このツールには、生前にもらった分（特別受益）や介護などの貢献（寄与分）、孫を養子にしている場合、特別養子、相続の手続き中に次の人が亡くなった場合は入っていません。実際の相続で迷ったら、弁護士や司法書士、法テラスなどに相談してください。家や土地の名義を変えるときは「相続した家と土地の名義変更ガイド」も使えます。</p>
+</section>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>配偶者がいるか、子どもが何人いるかを選びます。先に亡くなった子も数に入れて、「先に亡くなった」にします。</li><li>子どもの代に相続人がいないときは、父母、きょうだいの順に入れます。</li><li>家系図・割合の表・理由が出ます。遺産の額を入れると、金額のめやすも出ます。</li></ol>
+  <div class="tips">💡 上の「練習問題」を押すと、自分で割合を答えて答え合わせができます。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<div id="related"></div>
+</main>
+<footer>© べんりツール箱</footer>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='benri-souzokubun-v1';
+// 分数
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const F=(n,d)=>{const g=gcd(n,d)||1;return{n:n/g,d:d/g}};
+const mul=(a,b)=>F(a.n*b.n,a.d*b.d),add=(a,b)=>F(a.n*b.d+b.n*a.d,a.d*b.d);
+const ft=f=>f.d===1?String(f.n):f.n+'/'+f.d;
+const fh=f=>f.d===1?`<b>${f.n}</b>`:`<span class="fr"><b>${f.n}</b><b>${f.d}</b></span>`;
+// 人: s = a 生きている / d 先に死亡 / r 相続放棄 / x 欠格・廃除 / n いない、k = その子ども、h = 半血
+const P=(s='a',k=[],h=0)=>({s,k,h});
+const blank=()=>({sp:0,ch:[],pa:['n','n'],ad:0,ap:['n','n'],gp:['n','n','n','n'],si:[]});
+const PA=['父','母'],AP=['養父','養母'],GP=['父方の祖父','父方の祖母','母方の祖父','母方の祖母'];
+const dead=p=>p.s==='d'||p.s==='x';
+// 相続する人につながる「株」か
+const stem=p=>p.s==='a'||(dead(p)&&p.k.some(stem));
+const kidName=(lv,no)=>['子','孫','ひ孫'][lv]+no;
+const sName=no=>'きょうだい'+no,nName=no=>'おい・めい'+no;
+
+function calc(S){
+  const R={rank:0,heirs:[],steps:[],who:new Map()};
+  const st=(h,art,t)=>R.steps.push({h,art,t});
+  const put=(key,name,f,how)=>{const o={name,f,how};R.heirs.push(o);R.who.set(key,o)};
+  const pas=[...S.pa.map((s,i)=>({s,name:PA[i],key:'pa'+i})),...(S.ad?S.ap.map((s,i)=>({s,name:AP[i],key:'ap'+i})):[])];
+  const kids=S.ch.filter(stem),par=pas.filter(p=>p.s==='a');
+  const gps=S.gp.map((s,i)=>({s,name:GP[i],key:'gp'+i})).filter(p=>p.s==='a');
+  const sibs=S.si.filter(stem);
+  R.need2=!kids.length;R.needG=R.need2&&!par.length;R.need3=R.needG&&!gps.length;
+  R.rank=kids.length?1:par.length||gps.length?2:sibs.length?3:0;
+  const sp=S.sp===1,ren=[];
+  // ① 配偶者
+  st('配偶者',sp?'890条':S.sp===2?'939条':'890条',sp?'配偶者は、いつも相続人になります。':S.sp===2?'配偶者は相続放棄をしたので、はじめから相続人でなかったものとしてあつかいます。':'配偶者はいません（いれば、いつも相続人になります）。');
+  // ② 順位
+  let t='';
+  const gone=[];
+  S.ch.forEach((p,i)=>{if(p.s==='r')ren.push(kidName(0,i+1));if(dead(p)&&!stem(p))gone.push(kidName(0,i+1))});
+  if(R.rank===1){t='子（またはその代わりの孫・ひ孫）がいるので、第1順位の<b>子</b>が相続人です。父母やきょうだいは相続しません。'}
+  else{
+    t=S.ch.length?'子の代に相続する人がいないので、次の順位に回ります。':'子がいないので、次の順位に回ります。';
+    if(par.length)t+='第2順位の<b>父母</b>が相続人です。きょうだいは相続しません。';
+    else if(gps.length)t+='父母に相続する人がいないので、同じ第2順位の<b>祖父母</b>が相続人です。きょうだいは相続しません。';
+    else if(sibs.length)t+='父母・祖父母にも相続する人がいないので、第3順位の<b>きょうだい</b>が相続人です。';
+    else t+=(S.si.length?'父母・祖父母・きょうだいにも相続する人がいません。':'父母・祖父母・きょうだいもいません。')+(sp?'<b>配偶者だけ</b>が相続人です。':'');
+  }
+  if(ren.length)t+=`<br>${ren.join('・')}は相続放棄をしたので数えません。その子どもへの代襲相続もありません（939条・887条2項）。`;
+  if(gone.length)t+=`<br>${gone.join('・')}は亡くなっている（または欠格・廃除）うえに、代わりに相続する子もいないので数えません。`;
+  if(R.rank===2&&par.length&&par.length<pas.length&&S.gp.some(s=>s==='a'))t+='<br>父母の代は代襲相続がなく、1人でも父母が相続するなら祖父母には回りません。';
+  st('だれの順番か','887条・889条',t);
+  // ③ 分け方
+  const one=F(1,1);let a=one,b=one;
+  if(sp&&R.rank){a=[0,F(1,2),F(2,3),F(3,4)][R.rank];b=F(a.d-a.n,a.d);
+    const g=['','子','父母・祖父母','きょうだい'][R.rank];
+    st('配偶者との分け方',`900条${R.rank}号`,`配偶者と${g}が相続するときは、配偶者が${fh(a)}、${g}が全員で${fh(b)}です。`);
+  }else if(R.rank)st('全体の分け方','900条4号',`配偶者は相続しないので、${['','子','父母・祖父母','きょうだい'][R.rank]}だけで全部を分けます。`);
+  else if(sp)st('全体の分け方','890条','ほかに相続人がいないので、配偶者が全部を相続します。');
+  if(sp)put('sp','配偶者',a,R.rank?'':'全部');
+  // ④ 1人ずつ
+  const dai=[];
+  const down=(p,f,key,name,how,lv,nm,ff)=>{
+    if(p.s==='a'){put(key,name,f,how);return}
+    const g=p.k.filter(stem),n=g.length,q=F(f.n,f.d*n);
+    dai.push(`${name}は${p.s==='d'?'先に亡くなっている':'欠格・廃除で相続できない'}ので、その分${fh(f)}を${nm(lv+1)}${n}人で分けます。${n>1?`${fh(f)} ÷ ${n} ＝ ${fh(q)}ずつです。`:`${nm(lv+1)}が${fh(q)}をそのまま受けとります。`}`);
+    p.k.forEach((c,i)=>{if(stem(c))down(c,q,key+'-'+i,ff(lv+1,name,i+1),`${name}の分 ${ft(f)}${n>1?' ÷ '+n:''}`,lv+1,nm,ff)});
+  };
+  let line='';
+  if(R.rank===1){
+    const n=kids.length,q=F(b.n,b.d*n);
+    line=`数えるのは${n}人分です。${n>1?`${fh(b)} ÷ ${n} ＝ ${fh(q)}ずつ、等しく分けます。`:`${fh(b)}をそのまま受けとります。`}`;
+    S.ch.forEach((p,i)=>{if(stem(p))down(p,q,'ch'+i,kidName(0,i+1),n>1?`${ft(b)} ÷ ${n}`:'',0,l=>['子','孫','ひ孫'][l],(l,nm,j)=>['','孫','ひ孫'][l]+nm.replace(/^\D+/,'')+'-'+j)});
+  }else if(R.rank===2){
+    const L=par.length?par:gps,n=L.length,q=F(b.n,b.d*n);
+    line=n>1?`${L.map(p=>p.name).join('・')}の${n}人で等しく分けます。${fh(b)} ÷ ${n} ＝ ${fh(q)}ずつです。`:`${L[0].name}が${fh(b)}をそのまま受けとります。`;
+    L.forEach(p=>put(p.key,p.name,q,n>1?`${ft(b)} ÷ ${n}`:''));
+  }else if(R.rank===3){
+    const mix=sibs.some(p=>p.h)&&sibs.some(p=>!p.h),w=p=>mix&&!p.h?2:1,W=sibs.reduce((s,p)=>s+w(p),0),n=sibs.length;
+    line=mix?`父母の一方だけが同じきょうだいは、両方が同じきょうだいの半分です。両方が同じ人を2、一方だけの人を1として数えると、合計は${W}になります。両方が同じ人は${fh(b)} × ${fh(F(2,W))} ＝ ${fh(mul(b,F(2,W)))}、一方だけの人は${fh(b)} × ${fh(F(1,W))} ＝ ${fh(mul(b,F(1,W)))}です。`
+      :n>1?`${n}人分を等しく分けます。${fh(b)} ÷ ${n} ＝ ${fh(F(b.n,b.d*n))}ずつです。`:`${fh(b)}をそのまま受けとります。`;
+    S.si.forEach((p,i)=>{if(!stem(p))return;const f=mul(b,F(w(p),W));
+      down(p,f,'si'+i,sName(i+1),mix?`${ft(b)} × ${w(p)}/${W}`:n>1?`${ft(b)} ÷ ${n}`:'',0,l=>l?'おい・めい':'きょうだい',(l,nm,j)=>nName((i+1)+'-'+j))});
+  }
+  if(R.rank)st('1人ずつの割合',R.rank===3&&line.includes('半分です')?'900条4号ただし書':'900条4号',line);
+  if(dai.length)st('代襲相続',R.rank===3?'889条2項・901条2項':(R.heirs.some(o=>o.name.startsWith('ひ孫'))?'887条2項・3項・901条1項':'887条2項・901条1項'),dai.join('<br>')+(R.rank===3?'<br>きょうだいの代襲相続は、おい・めいまでです。':''));
+  if(R.rank===3&&S.si.some(p=>p.s==='r'))st('相続放棄','939条','相続放棄をしたきょうだいは数えません。その子ども（おい・めい）への代襲相続もありません。');
+  // 遺留分
+  const asc=R.rank===2&&!sp,T=asc?F(1,3):F(1,2);
+  R.heirs.forEach((o,i)=>{const s=sp&&i===0;o.ir=R.rank===3?(s?F(1,2):null):mul(T,o.f)});
+  if(R.heirs.length){
+    let u;
+    if(R.rank===3)u=sp?`きょうだいとおい・めいには遺留分がないので、全体の遺留分${fh(F(1,2))}を配偶者だけが持ちます。`:'きょうだいとおい・めいには遺留分がありません。';
+    else u=`${asc?'父母や祖父母だけが相続人なので、':''}全体の遺留分は${fh(T)}です。`+(R.heirs.length>1?'これに、それぞれの法定相続分をかけます。'+(()=>{const o=R.heirs[0];return`たとえば${o.name}は ${fh(T)} × ${fh(o.f)} ＝ ${fh(o.ir)}です。`})():`相続人は1人なので、そのまま${fh(T)}です。`);
+    st('遺留分',asc?'1042条1項1号':'1042条1項',u);
+    if(R.rank===3&&sp)R.warn='配偶者ときょうだいのときの配偶者の遺留分は、1/2とする説明が一般的なので、このツールも1/2にしています。条文（1042条2項）の文字どおりに法定相続分をかけると3/8とも読めるため、授業や教科書の説明も確かめてください。';
+  }else if(!sp)R.none=true;
+  return R;
+}
+
+// ---- 家系図 ----
+const NW=68,NH=48,GX=6,LV=88;
+function tree(S,R,hide){
+  const N=[],L=[];let maxY=0;
+  const small={d:'先に死亡',r:'相続放棄',x:'欠格・廃除',n:'死亡・不在'};
+  const node=(cx,y,name,s,key)=>{maxY=Math.max(maxY,y);N.push({cx,y,name,s,key})};
+  const wid=p=>Math.max(NW,p.k.reduce((a,c)=>a+wid(c)+GX,-GX));
+  // p を左はし x から置く。中心を返す
+  const place=(p,x,y,key,name,nm)=>{
+    const w=wid(p),cx=x+w/2;node(cx,y,name,p.s,key);
+    if(p.k.length){const kw=p.k.reduce((a,c)=>a+wid(c)+GX,-GX);let q=x+(w-kw)/2;const cs=[];
+      p.k.forEach((c,i)=>{cs.push(place(c,q,y+LV,key+'-'+i,nm(name,i+1),nm));q+=wid(c)+GX});bus(cx,y+NH,cs,y+LV)}
+    return cx;
+  };
+  const bus=(cx,y0,cs,y1)=>{const m=y1-16;L.push(`M${cx} ${y0}V${m}`);const a=Math.min(cx,...cs),b=Math.max(cx,...cs);L.push(`M${a} ${m}H${b}`);cs.forEach(c=>L.push(`M${c} ${m}V${y1}`))};
+  const showP=S.si.length||[...S.pa,...(S.ad?S.ap:[])].some(s=>s!=='n')||S.gp.some(s=>s!=='n');
+  const showG=S.gp.some(s=>s!=='n');
+  const yG=0,yP=showG?LV:0,y0=yP+(showP?LV:0);
+  let x=0;const row=[];
+  S.si.forEach((p,i)=>{row.push(place(p,x,y0,'si'+i,'きょうだい'+(i+1),(nm,j)=>'おいめい'+nm.replace(/^\D+/,'')+'-'+j));x+=wid(p)+GX});
+  const sp=S.sp>0,bw=sp?NW*2+24:NW,kw=S.ch.reduce((a,c)=>a+wid(c)+GX,-GX),B=Math.max(bw,kw);
+  const bx=x+(B-bw)/2,dx=bx+NW/2;row.push(dx);
+  node(dx,y0,'亡くなった人','D','D');
+  let hang=dx,hy=y0+NH;
+  if(sp){const sx=dx+NW+24;node(sx,y0,'配偶者',S.sp===2?'r':'a','sp');const my=y0+NH/2;L.push(`M${dx+NW/2} ${my-2.5}H${sx-NW/2}M${dx+NW/2} ${my+2.5}H${sx-NW/2}`);hang=(dx+sx)/2;hy=my+2.5}
+  if(S.ch.length){let q=x+(B-kw)/2;const cs=S.ch.map((c,i)=>{const r=place(c,q,y0+LV,'ch'+i,'子'+(i+1),(nm,j)=>(/^子/.test(nm)?'孫':'ひ孫')+nm.replace(/^\D+/,'')+'-'+j);q+=wid(c)+GX;return r});bus(hang,hy,cs,y0+LV)}
+  if(showP){
+    const mid=(row[0]+row[row.length-1])/2,pt=showG?NW*2+GX*2:NW+20,f=mid-pt/2,m=mid+pt/2;
+    node(f,yP,'父',S.pa[0],'pa0');node(m,yP,'母',S.pa[1],'pa1');
+    const my=yP+NH/2;L.push(`M${f+NW/2} ${my-2.5}H${m-NW/2}M${f+NW/2} ${my+2.5}H${m-NW/2}`);bus(mid,my+2.5,row,y0);
+    if(showG)[f,m].forEach((c,j)=>{const a=c-(NW+GX)/2,b=c+(NW+GX)/2;node(a,yG,['父方祖父','母方祖父'][j],S.gp[j*2],'gp'+j*2);node(b,yG,['父方祖母','母方祖母'][j],S.gp[j*2+1],'gp'+(j*2+1));
+      const g=yG+NH/2;L.push(`M${a+NW/2} ${g}H${b-NW/2}M${c} ${g}V${yP}`)});
+    if(S.ad){const o=m+(showG?NW+GX*2:NW)+GX*2+(showG?0:4);node(o,yP,'養父',S.ap[0],'ap0');node(o+NW+GX,yP,'養母',S.ap[1],'ap1');
+      const c=o+(NW+GX)/2,yy=y0-28;L.push(`M${o+NW/2} ${my}H${o+NW+GX-NW/2}M${c} ${my}V${yy}H${dx+10}V${y0}`)}
+  }
+  const mn=Math.min(...N.map(n=>n.cx))-NW/2-4,mx=Math.max(...N.map(n=>n.cx))+NW/2+4,H=maxY+NH+8,W=mx-mn;
+  const body=N.map(n=>{
+    const o=R.who.get(n.key),me=n.key==='D';
+    const half=/^si\d+$/.test(n.key)&&S.si[+n.key.slice(2)].h;
+    let fill='#fff',col='#475569',sub='順位があと',bd='#cbd5e1',big=0;
+    if(me){fill='#1e3a5f';col='#fff';sub='';bd='#1e3a5f'}
+    else if(small[n.s]){fill='#e2e8f0';col='#64748b';sub=small[n.s]}
+    else if(hide){sub='？';big=1}
+    else if(o){fill='#d1fae5';col='#065f46';bd='#10b981';sub=ft(o.f);big=1}
+    else if(n.key.startsWith('sp'))sub='';
+    else if(/-/.test(n.key))sub='相続しない';
+    const nm=n.name,fs=nm.length>6?10:nm.length>5?10.5:12,x=n.cx-NW/2;
+    return `<rect x="${x}" y="${n.y}" width="${NW}" height="${NH}" rx="9" fill="${fill}" stroke="${bd}" stroke-width="1.5"${small[n.s]&&!me?' stroke-dasharray="4 3"':''}/>`+
+      `<text x="${n.cx}" y="${n.y+(sub?19:29)}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="${col}">${nm}</text>`+
+      (sub?`<text x="${n.cx}" y="${n.y+(big?39:37)}" text-anchor="middle" font-size="${big?17:11}" font-weight="${big?800:500}" fill="${col}">${sub}</text>`:'')+
+      (half?`<rect x="${x-2}" y="${n.y-7}" width="28" height="14" rx="7" fill="#f59e0b"/><text x="${x+12}" y="${n.y+3.5}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">半血</text>`:'');
+  }).join('');
+  const box=$('tree'),room=box.clientWidth||300,z=Math.min(1.15,Math.max(.76,room/W));
+  box.innerHTML=`<svg width="${W*z}" height="${H*z}" viewBox="${mn} -4 ${W} ${H}" role="img" aria-label="家系図"><path d="${L.join('')}" fill="none" stroke="#94a3b8" stroke-width="1.5"/>${body}</svg>`;
+  $('sw').hidden=W*z<=room+1;
+  if(W*z>room)box.scrollLeft=(dx-mn)*z-room/2;
+}
+
+// ---- 結果 ----
+const man=v=>{const y=Math.round(v*10000);const a=Math.floor(y/1e8),b=Math.floor(y%1e8/1e4),c=y%1e4;
+  return (a?a.toLocaleString()+'億':'')+(b?b.toLocaleString()+'万':'')+(c?c.toLocaleString():'')+(y?'':'0')+'円'};
+function show(S,yen){
+  const R=calc(S);tree(S,R,false);
+  const some=S.sp||S.ch.length||S.si.length||[...S.pa,...S.gp,...(S.ad?S.ap:[])].some(s=>s!=='n');
+  if(!some){$('tbl').innerHTML='<p class="nt" style="margin:0">上で家族を選ぶと、ここに割合が出ます。</p>';$('stp').innerHTML='<li>家族を選ぶと、理由を順番に説明します。</li>';window.btShare=()=>'';return R}
+  if(!R.heirs.length){
+    $('tbl').innerHTML='<p style="margin:0;font-weight:700">相続人がいません。</p><p class="nt">この場合は、家庭裁判所が選ぶ清算人が財産を整理します（952条）。いっしょに暮らしていた人や世話をしていた人が、申し立てて財産を受けとれることがあり（958条の2）、それでも残った財産は国のものになります（959条）。</p>';
+  }else{
+    const D=R.heirs.reduce((d,o)=>d*o.f.d/gcd(d,o.f.d),1),same=R.heirs.length>1&&new Set(R.heirs.map(o=>o.f.d)).size>1;
+    $('tbl').innerHTML=`<table class="tb"><tr><th>相続人</th><th>法定相続分</th><th>遺留分</th></tr>`+R.heirs.map(o=>
+      `<tr><td><b>${o.name}</b>${o.how?`<small>${o.how}</small>`:''}</td><td><span class="hi">${fh(o.f)}</span><small>${yen>0?man(yen*o.f.n/o.f.d):(o.f.n*1000%o.f.d?'約':'')+(+(o.f.n/o.f.d*100).toFixed(1))+'%'}</small></td><td>${o.ir?fh(o.ir)+(yen>0?`<small>${man(yen*o.ir.n/o.ir.d)}</small>`:''):'<span class="no">なし</span>'}</td></tr>`).join('')+'</table>'+
+      (same?`<p class="nt">分母をそろえると、${R.heirs.map(o=>`${o.name} ${o.f.n*D/o.f.d}/${D}`).join('、')}（合計 ${D}/${D}）です。</p>`:'')+
+      (yen>0?'<p class="nt">金額は、遺産の額に割合をかけただけのめやすです（円未満は四捨五入）。</p>':'')+(R.warn?`<p class="nt w">${R.warn}</p>`:'');
+  }
+  $('stp').innerHTML=R.steps.map((s,i)=>`<li><span class="h">${'①②③④⑤⑥⑦⑧'[i]} ${s.h}<span class="art">民法${s.art}</span></span>${s.t.replace(/(<span class="fr">.*?<\/span>)(ずつ、|、|です。|ずつです。|を|が)/g,'<span class="nw">$1$2</span>')}</li>`).join('');
+  window.btShare=()=>R.heirs.length?R.heirs.map(o=>`${o.name}：${ft(o.f)}${yen>0?`（${man(yen*o.f.n/o.f.d)}）`:''}　遺留分 ${o.ir?ft(o.ir):'なし'}`).join('\n'):'相続人がいません';
+  return R;
+}
+
+// ---- 入力 ----
+let S=blank();
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&Array.isArray(o.ch)&&Array.isArray(o.si))S=Object.assign(blank(),o)}catch(e){}
+const keep=()=>{try{if(localStorage.getItem('bt-memo-off')!=='1')localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const mode=()=>$('m2').checked?2:1;
+const MAX=10;
+function counter(list,max,label,fn){
+  const d=document.createElement('div');d.className='cnt';
+  d.innerHTML=`<button type="button" aria-label="${label}をへらす">−</button><input type="number" readonly data-nosave aria-label="${label}の人数" value="${list.length||''}" placeholder="0"><button type="button" aria-label="${label}をふやす">＋</button><span>人</span>`;
+  const [m,p]=d.querySelectorAll('button');m.disabled=!list.length;p.disabled=list.length>=max;
+  m.onclick=()=>{list.pop();fn()};p.onclick=()=>{list.push(P());fn()};
+  return d;
+}
+const sel=(opts,v,label,fn)=>{const s=document.createElement('select');s.setAttribute('data-nosave','');s.setAttribute('aria-label',label);
+  s.innerHTML=opts.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('');s.value=v;s.onchange=()=>fn(s.value);return s};
+const tip=t=>`<button type="button" class="i" data-tip="${t}" aria-label="説明">i</button>`;
+const O={ch:[['a','相続する'],['d','先に亡くなった'],['r','相続放棄した'],['x','欠格・廃除']],si:[['a','相続する'],['d','先に亡くなった'],['r','相続放棄した'],['x','欠格']],
+  ni:[['a','相続する'],['d','先に亡くなった'],['r','相続放棄した'],['x','欠格']],pa:[['n','いない・先に死亡'],['a','生きている'],['r','相続放棄した'],['x','欠格・廃除']]};
+// 子・きょうだいの1人分（kind: ch / si、lv: 0が本人の子・きょうだい）
+function person(p,name,kind,lv,no){
+  const d=document.createElement('div');d.className='p1';
+  const h=document.createElement('div');h.className='hd';h.innerHTML=`<span>${name}</span>`;
+  h.append(sel(kind==='si'&&lv?O.ni:O[kind],p.s,name+'の状況',v=>{p.s=v;if(!dead(p))p.k=[];draw()}));d.append(h);
+  if(kind==='si'&&!lv){const w=document.createElement('div');w.className='hf';w.append(sel([[0,'父母の両方が同じ'],[1,'父母の一方だけ同じ（半血）']],p.h?1:0,name+'の父母',v=>{p.h=+v;draw()}));d.append(w)}
+  const deep=kind==='ch'?2:1;
+  if(dead(p)&&lv<deep){
+    const nm=kind==='si'?'おい・めい':['孫','ひ孫'][lv],b=document.createElement('div');b.className='sb';
+    b.innerHTML=`<div class="lbl">${name}の子ども（${nm}） ${tip(kind==='si'?'先に亡くなったきょうだいの子どもの数です。代わりに相続します。おい・めいも亡くなっているときは、その子どもまでは続きません。':'代わりに相続する人です（代襲相続）。養子になった人の子は、養子縁組のあとに生まれた子だけを数えます。')}</div>`;
+    b.append(counter(p.k,MAX,nm,draw));
+    const l=document.createElement('div');l.className='ps';p.k.forEach((c,i)=>l.append(person(c,nm+no+'-'+(i+1),kind,lv+1,no+'-'+(i+1))));b.append(l);d.append(b);
+  }
+  return d;
+}
+const off=t=>{const p=document.createElement('p');p.className='off';p.textContent=t;return p};
+function one(arr,i,name){const d=document.createElement('div');d.className='p1';const h=document.createElement('div');h.className='hd';h.innerHTML=`<span>${name}</span>`;
+  h.append(sel(O.pa,arr[i],name+'の状況',v=>{arr[i]=v;draw()}));d.append(h);return d}
+function draw(){
+  document.querySelectorAll('input[name=sp]').forEach(r=>r.checked=+r.value===S.sp);
+  const R=calc(S);
+  const c=$('c-ch');c.replaceChildren(counter(S.ch,MAX,'子ども',draw));
+  const l=document.createElement('div');l.className='ps';S.ch.forEach((p,i)=>l.append(person(p,'子'+(i+1),'ch',0,String(i+1))));c.append(l);
+  const a=$('c-pa');a.replaceChildren();
+  if(!R.need2)a.append(off('子どもの代に相続人がいるので、入れなくて大丈夫です。'));
+  else{
+    const g=document.createElement('div');g.className='ps';g.style.marginTop=0;g.append(one(S.pa,0,'父'),one(S.pa,1,'母'));
+    const w=document.createElement('label');w.innerHTML=`<input type="checkbox" data-nosave${S.ad?' checked':''}> 養父母もいる ${tip('亡くなった人が普通養子になっていたときは、実の父母と養父母の両方が、同じ割合で相続人になります。')}`;
+    w.querySelector('input').onchange=e=>{S.ad=e.target.checked?1:0;draw()};g.append(w);
+    if(S.ad)g.append(one(S.ap,0,'養父'),one(S.ap,1,'養母'));
+    if(R.needG)GP.forEach((n,i)=>g.append(one(S.gp,i,n)));
+    a.append(g);
+  }
+  const s=$('c-si');s.replaceChildren();
+  if(!R.need3)s.append(off(R.need2?'父母・祖父母が相続するので、入れなくて大丈夫です。':'子どもの代に相続人がいるので、入れなくて大丈夫です。'));
+  else{s.append(counter(S.si,MAX,'きょうだい',draw));const q=document.createElement('div');q.className='ps';S.si.forEach((p,i)=>q.append(person(p,'きょうだい'+(i+1),'si',0,String(i+1))));s.append(q)}
+  keep();out();
+}
+const out=()=>{if(mode()===1){$('out').hidden=false;show(S,Math.max(0,+$('yen').value||0))}};
+document.querySelectorAll('input[name=sp]').forEach(r=>r.addEventListener('change',()=>{S.sp=+r.value;draw()}));
+$('yen').addEventListener('input',out);
+const EX=[['配偶者と子2人',()=>({sp:1,ch:[P(),P()]})],['孫が代わりに相続',()=>({sp:1,ch:[P(),P('d',[P(),P()])]})],['子が全員放棄',()=>({sp:1,ch:[P('r')],pa:['a','a']})],
+  ['配偶者と父母',()=>({sp:1,pa:['a','a']})],['おい・めいがいる',()=>({sp:1,si:[P(),P('d',[P(),P()])]})],['半血のきょうだい',()=>({si:[P(),P('a',[],1)]})]];
+EX.forEach(([t,f])=>{const b=document.createElement('button');b.type='button';b.className='ghost';b.textContent=t;b.onclick=()=>{S=Object.assign(blank(),f());draw()};$('ex').append(b)});
+
+// ---- 練習問題 ----
+let Q=null,QP=[],done=false;
+const rnd=n=>Math.floor(Math.random()*n),pick=a=>a[rnd(a.length)];
+function make(lv){
+  const s=blank();s.sp=rnd(4)?1:0;
+  const rep=(n,f)=>Array.from({length:n},f);
+  if(lv===1){
+    const k=rnd(3);if(k===0)s.ch=rep(1+rnd(4),()=>P());else if(k===1)s.pa=pick([['a','a'],['a','n'],['n','a']]);else s.si=rep(1+rnd(3),()=>P());
+    if(k===0&&rnd(2))s.pa=['a','a'];
+  }else if(lv===2){
+    const n=2+rnd(2);s.ch=rep(n,()=>P());const i=rnd(n);
+    if(rnd(3)===0){s.ch.forEach(p=>p.s='r');s.pa=pick([['a','a'],['n','a']])}
+    else{s.ch[i]=P('d',rep(1+rnd(3),()=>P()));if(rnd(2))s.ch[(i+1)%n]=P('r');else if(rnd(3)===0&&s.ch[i].k.length>1)s.ch[i].k[0]=P('d',rep(1+rnd(2),()=>P()))}
+  }else{
+    const n=2+rnd(2);s.si=rep(n,()=>P());const m=rnd(3);
+    if(m!==1)s.si[n-1].h=1;
+    if(m)s.si[0]=P('d',rep(1+rnd(3),()=>P()),s.si[0].h);
+    if(n>2&&rnd(3)===0)s.si[1].s='r';
+  }
+  return s;
+}
+// 答える人（亡くなっていない人）の一覧と、問題文
+function people(s){
+  const A=[],T=[];
+  T.push(s.sp?'配偶者がいる。':'配偶者はいない。');if(s.sp)A.push(['sp','配偶者']);
+  const w={r:'相続放棄をした',d:'先に亡くなった'};
+  const walk=(p,key,name,kn)=>{if(p.s!=='d')A.push([key,name]);
+    if(p.s!=='a')T.push(`${name}は${w[p.s]}。`+(p.s==='d'?`${name}の子ども（${kn(name,0)}）は${p.k.length}人。`:''));
+    p.k.forEach((c,i)=>walk(c,key+'-'+i,kn(name,i+1),kn))};
+  if(s.ch.length){T.push(`子は${s.ch.length}人。`);s.ch.forEach((p,i)=>walk(p,'ch'+i,'子'+(i+1),(n,j)=>{const g=/^子/.test(n)?'孫':'ひ孫';return j?g+n.replace(/^\D+/,'')+'-'+j:g}))}else T.push('子はいない。');
+  const v=s.pa.map((x,i)=>x==='a'?i:-1).filter(i=>i>=0);
+  v.forEach(i=>A.push(['pa'+i,PA[i]]));T.push(v.length===2?'父と母は生きている。':v.length?`${PA[v[0]]}は生きている。${PA[1-v[0]]}は先に亡くなった。`:'父母・祖父母はいない。');
+  if(s.si.length){T.push(`きょうだいは${s.si.length}人。`);s.si.forEach((p,i)=>{if(p.h)T.push(`きょうだい${i+1}は、父母の一方だけが同じ（半血）。`);walk(p,'si'+i,'きょうだい'+(i+1),(n,j)=>j?'おい・めい'+n.replace(/^\D+/,'')+'-'+j:'おい・めい')})}
+  return{A,T};
+}
+function next(){
+  Q=make(+document.querySelector('input[name=lv]:checked').value);done=false;
+  const r=people(Q);QP=r.A;$('qt').innerHTML=r.T.map(t=>`<li>${t}</li>`).join('');
+  $('an').innerHTML=QP.map(([k,n],i)=>`<label><span>${n}</span><input type="text" data-nosave data-i="${i}" autocomplete="off" placeholder="例: 1/4"><span></span></label>`).join('');
+  $('qr').textContent='';ask();
+}
+const ask=()=>{$('out').hidden=!done;if(done)show(Q,0);else{tree(Q,calc(Q),true);window.btShare=()=>''}};
+const read=t=>{t=t.normalize('NFKC').replace(/\s/g,'');let m;if(t==='')return F(0,1);if(m=t.match(/^(\d+)分の(\d+)$/))return+m[1]?F(+m[2],+m[1]):null;
+  if(m=t.match(/^(\d+)(?:[\/／⁄](\d+))?$/))return m[2]===undefined?F(+m[1],1):+m[2]?F(+m[1],+m[2]):null;return null};
+$('chk').onclick=()=>{
+  if(!Q)return;const R=calc(Q);let ok=0;
+  $('an').querySelectorAll('input').forEach((e,i)=>{const o=R.who.get(QP[i][0]),f=o?o.f:F(0,1),a=read(e.value),g=!!a&&a.n*f.d===f.n*a.d;if(g)ok++;
+    const m=e.nextElementSibling;m.textContent=g?'◯':'✕';m.className=g?'o':'x'});
+  $('qr').textContent=ok===QP.length?'🎉 全部正解です！ 下に理由もあります。':`${QP.length}人中${ok}人が正解です。答えと理由は下に出ています。`;
+  done=true;ask();
+};
+$('nx').onclick=next;
+document.querySelectorAll('input[name=lv]').forEach(r=>r.addEventListener('change',()=>{if(mode()===2)next()}));
+const sw=()=>{const m=mode();$('w1').hidden=m!==1;$('w2').hidden=m!==2;if(m===1)draw();else if(!Q)next();else ask()};
+['m1','m2'].forEach(i=>$(i).addEventListener('change',sw));
+let rw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==rw){rw=innerWidth;mode()===1?out():ask()}});
+draw();
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
