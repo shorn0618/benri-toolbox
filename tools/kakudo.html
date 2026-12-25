@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>角度と多角形の計算｜三角形の角・内角の和・外角・対角線の数・時計の角度（小4・小5・中2） | べんりツール箱</title>
+<meta name="description" content="三角形や四角形のわからない角、多角形の内角の和・外角・対角線の数、正多角形の1つの角、平行線の同位角と錯角、時計の針が作る角度を、図と途中の式つきで求める無料ツール。小学4年・5年の算数「角の大きさ」「図形の角」と、中学2年の数学の宿題の答え合わせに。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lv{display:block;font-size:.82rem;margin:0 0 4px;padding-top:6px}
+.lv b{display:inline-block;background:#dbeafe;color:#1d4ed8;border-radius:6px;padding:1px 8px;margin-right:4px;font-size:.78rem}
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.opts>div{min-width:0}
+.seg2{display:flex;gap:6px;margin:0 0 12px}
+.seg2 label{flex:1;position:relative;display:flex;flex-direction:column;justify-content:center;text-align:center;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 3px;font-size:.88rem;font-weight:700;color:var(--sub);cursor:pointer;line-height:1.4}
+.seg2 small{font-weight:400;font-size:.68rem}
+.seg2 input{position:absolute;left:0;opacity:0;width:1px;height:1px}
+.seg2 label:has(input:checked){background:var(--accent);border-color:var(--accent);color:#fff}
+.seg2 label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts input[type=text]{width:100%;font-size:1.15rem;letter-spacing:.03em}
+.opts select{width:100%}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.85rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.75rem;font-weight:800;color:#1d4ed8;line-height:1.5;overflow-x:auto}
+.res .sub{margin:4px 0 0;font-size:.92rem;line-height:1.7}
+.stats{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+.stat .n{font-size:1.15rem;overflow-wrap:anywhere}
+.stat .n small{display:block;font-size:.8rem;font-weight:600;color:var(--sub)}
+#msg{font-weight:700;line-height:1.6;margin:4px 0 10px;color:#b45309}
+#msg:empty{display:none}
+.f{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.25;margin:0 2px;text-align:center}
+.f>i{align-self:stretch;font-style:normal;padding:0 4px}.f>i:first-child{border-bottom:1.8px solid currentColor}.f>i:last-child:has(.rt){padding-top:3px}
+.res .big .f{font-size:1.4rem}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;gap:8px}
+.steps li{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;counter-increment:s}
+.steps p{margin:0 0 4px;font-size:.88rem;color:var(--sub);line-height:1.6}
+.steps p::before{content:counter(s);display:inline-block;width:1.6em;height:1.6em;line-height:1.6em;border-radius:50%;background:#dbeafe;color:#1d4ed8;font-weight:800;text-align:center;font-size:.78rem;margin-right:7px}
+.ex{font-size:1.08rem;font-weight:600;line-height:2;overflow-x:auto}
+.warn2{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:10px 14px;margin:12px 0;font-size:.9rem;line-height:1.7}
+.ex .f,.read .f{margin:5px 2px}
+.quick button:not(.i){padding:6px 12px;font-size:.85rem;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.opts{gap:12px}
+.v{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:1.06em}
+.res .big{overflow-wrap:anywhere;font-size:1.6rem}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px}
+.box svg{display:block;width:100%;max-width:440px;margin:0 auto}.box text{font-size:10.5px;fill:#64748b}.box text.ax{font:italic 14px Georgia,serif;fill:#1f2328}.box text.p{font-size:12.5px;font-weight:700;fill:#dc2626;paint-order:stroke;stroke:#fff;stroke-width:4px}
+.cap{font-size:.92rem;color:var(--sub);margin:6px 4px 2px;line-height:1.9}
+.gtbl td,.gtbl th{text-align:center!important;padding:8px 6px}.gtbl .f{font-size:.86rem}
+.sepl{border-top:1px dashed var(--line);padding-top:10px}
+.rt{white-space:nowrap}.rt>i{font-style:normal;border-top:1.6px solid currentColor;padding:0 2px 0 1px}
+.rt.tall{display:inline-flex;align-items:stretch;vertical-align:middle}.rt.tall>b{display:flex;align-items:center;font-weight:inherit;transform:scaleY(1.9);margin-right:-1px}.rt.tall>i{padding-top:2px}.rt.tall .f{margin:2px 1px}
+.ex{overflow-wrap:anywhere}.box text.l{font-size:14px;font-weight:700;fill:#1f2328;paint-order:stroke;stroke:#fff;stroke-width:4px}.box text.red{fill:#dc2626}
+.stat .n small{display:block}
+.seg2.w{flex-wrap:wrap}.seg2.w label{flex:1 1 40%}.gtbl-w{overflow-x:auto}
+.box text.g{fill:#1f2328}.box text.s{font-size:12px;font-weight:700;fill:#475569;paint-order:stroke;stroke:#fff;stroke-width:3px}.box text.c{font-size:13px;font-weight:700;fill:#64748b}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>角度と多角形の計算</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead"><span class="lv"><b>小4・小5</b><b>中2</b>で習います</span>わからない角の大きさを、図と途中の式つきで出します。</p>
+
+<div class="lbl">学年 <button type="button" class="i" data-tip="「小学校」は、角をたしたりひいたりして求めます。「中学」にすると、内角・外角・同位角・錯角という言葉を使った問題も選べます。" aria-label="説明">i</button></div>
+<div class="seg2" role="radiogroup" aria-label="えらぶ"><label><input type="radio" name="lv" id="lv1" value="1" checked>小学校<small>小4・小5</small></label><label><input type="radio" name="lv" id="lv2" value="2">中学<small>中2・外角や錯角も</small></label></div>
+<div class="lbl">すること <button type="button" class="i" data-tip="「わからない角」は三角形・四角形・一直線など、「多角形」は五角形や正六角形など、「平行線」は平行な2本の直線にできる角、「時計」は長い針と短い針の間の角です。" aria-label="説明">i</button></div>
+<div class="seg2 w" role="radiogroup" aria-label="えらぶ"><label><input type="radio" name="mode" id="m1" value="1" checked>わからない角<small>三角形・四角形など</small></label><label><input type="radio" name="mode" id="m2" value="2">多角形<small>角の和・対角線</small></label><label><input type="radio" name="mode" id="m3" value="3">平行線と角<small>同じ大きさの角</small></label><label><input type="radio" name="mode" id="m4" value="4">時計の角<small>長い針と短い針</small></label></div>
+<p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
+<div class="opts" id="b1"><div id="f-sh"><div class="lbl"><label for="sh">図の形</label> <button type="button" class="i" data-tip="どんな図の角を求めるかを選びます。形を変えると、下の入力らんも変わります。" aria-label="説明">i</button></div><select id="sh"></select></div><div class="two"><div id="f-a0"><div class="lbl"><label for="a0" id="l-a0">1つ目の角</label> <button type="button" class="i" data-tip="" aria-label="説明">i</button></div><input type="text" id="a0" inputmode="decimal" autocomplete="off" placeholder=""></div><div id="f-a1"><div class="lbl"><label for="a1" id="l-a1">2つ目の角</label> <button type="button" class="i" data-tip="" aria-label="説明">i</button></div><input type="text" id="a1" inputmode="decimal" autocomplete="off" placeholder=""></div></div><div id="f-a2"><div class="lbl"><label for="a2" id="l-a2">3つ目の角</label> <button type="button" class="i" data-tip="" aria-label="説明">i</button></div><input type="text" id="a2" inputmode="decimal" autocomplete="off" placeholder=""></div></div>
+<div class="opts" id="b2" hidden><div id="f-pk"><div class="lbl"><label for="pk">わかっていること</label> <button type="button" class="i" data-tip="問題に出ている数の種類を選びます。角の数がわからないときも、ほかの数から逆に求められます。" aria-label="説明">i</button></div><select id="pk"></select></div><div id="f-n"><div class="lbl"><label for="n" id="l-n">角の数</label> <button type="button" class="i" data-tip="何角形かを数で入れます。六角形なら 6 です。" aria-label="説明">i</button></div><input type="text" id="n" inputmode="decimal" autocomplete="off" placeholder="例: 6"></div></div>
+<div class="opts" id="b3" hidden><div id="f-lk"><div class="lbl"><label for="lk">図の形</label> <button type="button" class="i" data-tip="「1本の直線」は、平行な2本に、ななめの直線が1本交わる図です。「折れ線」は、平行線の間で線が折れ曲がった図です。" aria-label="説明">i</button></div><select id="lk"></select></div><div class="two"><div id="f-la"><div class="lbl"><label for="la" id="l-la">角ア</label> <button type="button" class="i" data-tip="" aria-label="説明">i</button></div><input type="text" id="la" inputmode="decimal" autocomplete="off" placeholder="例: 65"></div><div id="f-lb"><div class="lbl"><label for="lb" id="l-lb">角イ</label> <button type="button" class="i" data-tip="" aria-label="説明">i</button></div><input type="text" id="lb" inputmode="decimal" autocomplete="off" placeholder="例: 40"></div></div></div>
+<div class="opts" id="b4" hidden><div><div class="lbl">求めるもの <button type="button" class="i" data-tip="時刻から針の間の角を出すか、角の大きさから時刻を出すかを選びます。" aria-label="説明">i</button></div><div class="seg2" role="radiogroup" aria-label="えらぶ"><label><input type="radio" name="ck" id="c1" value="1" checked>時刻 → 角<small>3時30分の角は？</small></label><label><input type="radio" name="ck" id="c2" value="2">角 → 時刻<small>針が重なるのは？</small></label></div></div><div class="two"><div id="f-hh"><div class="lbl"><label for="hh" id="l-hh">時</label> <button type="button" class="i" data-tip="0〜23の数です。13時は、時計では1時と同じ所をさします。" aria-label="説明">i</button></div><input type="text" id="hh" inputmode="decimal" autocomplete="off" placeholder="例: 3" ></div><div id="f-mm"><div class="lbl"><label for="mm" id="l-mm">分</label> <button type="button" class="i" data-tip="0〜59の数です。ちょうどの時刻なら、空欄でかまいません。" aria-label="説明">i</button></div><input type="text" id="mm" inputmode="decimal" autocomplete="off" placeholder="例: 30"></div></div><div id="f-ct"><div class="lbl"><label for="ct" id="l-ct">針の間の角</label> <button type="button" class="i" data-tip="針が重なる時刻なら 0（空欄）、直角なら 90、一直線なら 180 と入れます。" aria-label="説明">i</button></div><input type="text" id="ct" inputmode="decimal" autocomplete="off" placeholder="例: 90"></div></div>
+<div class="quick" id="exs" style="margin-top:8px"></div>
+<p id="msg" aria-live="polite"></p>
+<div class="res"><div class="lb"><span id="rl">答え</span> <button type="button" class="i" data-tip="いちばん知りたい角や数の答えです。割り切れない数は、分数で出します。" aria-label="説明">i</button></div><div class="big" id="r">—</div><div class="sub" id="rs"></div></div>
+<div class="stats" id="ot"></div>
+<div id="figb" hidden><h2 class="sub">図 <button type="button" class="i" data-tip="黒い数字がわかっている角、赤い数字が求めた角です。" aria-label="説明">i</button></h2><div class="box" id="fig"></div><p class="cap" id="cap"></p></div>
+<h2 class="sub">途中の式 <button type="button" class="i" data-tip="答えが出るまでの順番です。自分のノートとくらべて、ちがう所をさがしてください。" aria-label="説明">i</button></h2>
+<ol class="steps" id="st"></ol>
+
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>使い方</h2>
+<p>まず<b>学年</b>と<b>すること</b>を選び、問題でわかっている数を入れます。答えといっしょに、入れた角度どおりの図と、途中の式が出ます。黒い数字がわかっている角、赤い数字が求めた角です。</p>
+<h2>三角形と四角形の角</h2>
+<p>紙に三角形をかいて3つの角を切りとり、角の先を合わせてならべてみてください。どんな三角形でも、ぴったり一直線になります。つまり<mark class="k">三角形の3つの角をたすと、いつも180°</mark>です。四角形は、ななめに1本線をひくと三角形が2つできるので、4つの角をたすと360°になります。わからない角は、この180°や360°からひき算で出せます。</p>
+<h2>多角形の角の和と対角線</h2>
+<p>五角形は三角形3つ、六角形は三角形4つに分けられます。三角形の数は、角の数より2つ少ない数です。だから<mark class="t">内角</mark>の和は「180°×（角の数−2）」。<mark class="t">正多角形</mark>はどの角も同じ大きさなので、和を角の数でわれば1つ分が出ます。<mark class="t">対角線</mark>は、となりの頂点と自分にはひけないので、1つの頂点から「角の数−3」本。両はしから2回数えているぶん、最後に2でわるのを忘れないでください。</p>
+<h2>外角の和は、いつも360°</h2>
+<p>中学では、辺をのばしたときに外側にできる<mark class="t">外角</mark>も使います。多角形のまわりを1周歩くと、曲がった角度の合計はちょうど1回転です。だから<mark class="k">外角の和は、何角形でも360°</mark>。「1つの内角が150°の正多角形は？」という問題は、外角が30°なので360÷30＝12、正十二角形とすぐにわかります。</p>
+<h2>平行線の同位角と錯角</h2>
+<p>平行な2本の直線に1本の直線が交わると、同じ位置にある<mark class="t">同位角</mark>と、内側でななめ向かいにある<mark class="t">錯角</mark>は、それぞれ同じ大きさになります。同じになるのは、2本が平行なときだけです。折れ線の問題は、折れた点を通る平行な線を1本ひくと、錯角が2つできて解けます。</p>
+<h2>時計の針の角</h2>
+<p>長い針は60分で1周するので、1分に6°進みます。短い針は12時間で1周するので、1時間に30°、1分に0.5°です。まちがえやすいのは短い針。<mark class="k">3時30分の短い針は「3」ではなく、3と4のまん中</mark>にあるので、答えは90°ではなく75°になります。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>学年と、することを選びます。</li><li>わかっている角度や、角の数を入れます。</li><li>答えと、図と、途中の式が出ます。</li></ol>
+  <div class="tips">💡 「例」のボタンを押すと、よくある問題が入ります。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+const $=id=>document.getElementById(id);
+const bad=m=>{throw{m}};
+// ---- 分数（BigInt）
+const ab=x=>x<0n?-x:x,gcd=(a,b)=>{a=ab(a);b=ab(b);while(b)[a,b]=[b,a%b];return a},Q=(n,d=1n)=>{n=BigInt(n);d=BigInt(d);if(d<0n){n=-n;d=-d}const g=gcd(n,d)||1n;return{n:n/g,d:d/g}},add=(a,b)=>Q(a.n*b.d+b.n*a.d,a.d*b.d),sub=(a,b)=>Q(a.n*b.d-b.n*a.d,a.d*b.d),mul=(a,b)=>Q(a.n*b.n,a.d*b.d),div=(a,b)=>Q(a.n*b.d,a.d*b.n),O=Q(0),eq=(a,b)=>a.n===b.n&&a.d===b.d,lt=(a,b)=>a.n*b.d<b.n*a.d,num=a=>Number(a.n)/Number(a.d),isI=a=>a.d===1n,sum=L=>L.reduce(add,O);
+let H=true;const fr=(a,b)=>H?`<span class="f"><i>${a}</i><i>${b}</i></span>`:`${a}/${b}`;
+function dec(q){let k=0;while(k<5&&10n**BigInt(k)%q.d)k++;if(10n**BigInt(k)%q.d)return null;const s=String(ab(q.n)*10n**BigInt(k)/q.d).padStart(k+1,'0');return(q.n<0n?'−':'')+(k?s.slice(0,-k)+'.'+s.slice(-k):s)}
+// 数。割り切れないときは帯分数
+const sh=q=>dec(q)||(q.n<0n?'−':'')+(ab(q.n)>q.d?ab(q.n)/q.d+(H?'':'と'):'')+fr(ab(q.n)%q.d,q.d),dg=q=>sh(q)+'°',ap=q=>dec(q)?'':'約'+num(q).toFixed(1)+'°';
+function rat(s,nm){const t=s.normalize('NFKC').replace(/[−–—ー‐]/g,'-').replace(/[°度\s]/g,'');if(!t)return O;const m=t.match(/^(\d*\.?\d*)(?:\/(\d+))?$/);if(!m||!/\d/.test(m[1])||t.length>9||m[2]&&!+m[2])bad(`「${nm}」は、60 や 72.5 のような、0以上の数で入れてください。`);const[a,b='']=m[1].split('.');return Q(BigInt((a||'0')+b),10n**BigInt(b.length)*BigInt(m[2]||1))}
+// ---- 1. わからない角。lv: 使える学年（1=小学校から 2=中学）
+const F180=Q(180),F360=Q(360),pos=(q,n)=>q.n>0n?q:bad(`「${n}」に、0より大きい角度を入れてください。`),les=(q,m,n)=>lt(q,m)?q:bad(`「${n}」は、${sh(m)}°より小さい角度にしてください。`),mi=L=>L.filter(q=>q.n).map(q=>` − ${sh(q)}`).join('');
+const SHP={tri:{n:'三角形（2つの角 → のこりの角）',i:['1つ目の角','2つ目の角'],e:['50','60'],f([a,b],w){pos(a,'1つ目の角');pos(b,'2つ目の角');const x=sub(F180,add(a,b));if(x.n<=0n)bad('2つの角をたすと180°以上になるので、三角形になりません。');return{a:[['のこりの角',x]],S:[[`三角形の3つの${w}をたすと、いつも<b>180°</b>です。`,`180 − ${sh(a)} − ${sh(b)} ＝ ${sh(x)}`]],T:[a,b,x]}}},
+iso1:{n:'二等辺三角形（てっぺんの角 → 下の角）',i:['てっぺんの角'],e:['40'],f([a],w){les(pos(a,'てっぺんの角'),F180,'てっぺんの角');const r=sub(F180,a),x=div(r,Q(2));return{a:[['下の角（2つとも同じ）',x]],S:[['二等辺三角形は、下の2つの角が同じ大きさです。','' ],['まず、下の2つ分の角を合わせた大きさを出します。',`180 − ${sh(a)} ＝ ${sh(r)}`],['2つとも同じなので、2でわります。',`${sh(r)} ÷ 2 ＝ ${sh(x)}`]],T:[x,x,a],K:[0,0,1],iso:1}}},
+iso2:{n:'二等辺三角形（下の角 → てっぺんの角）',i:['下の角'],e:['70'],f([a]){les(pos(a,'下の角'),Q(90),'下の角');const x=sub(F180,mul(a,Q(2)));return{a:[['てっぺんの角',x]],S:[['二等辺三角形は、下の2つの角が同じ大きさです。だから、もう1つの下の角も同じです。',`${sh(a)} × 2 ＝ ${sh(mul(a,Q(2)))}`],['三角形の3つの角をたすと180°なので、ひき算します。',`180 − ${sh(mul(a,Q(2)))} ＝ ${sh(x)}`]],T:[a,a,x],K:[1,1,0],iso:1}}},
+rt:{n:'直角三角形（1つの角 → のこりの角）',i:['直角でない角'],e:['35'],f([a]){les(pos(a,'直角でない角'),Q(90),'直角でない角');const x=sub(Q(90),a);return{a:[['のこりの角',x]],S:[['3つの角をたすと180°で、1つは直角（90°）です。',`180 − 90 − ${sh(a)} ＝ ${sh(x)}`]],T:[Q(90),a,x],K:[1,1,0]}}},
+ext:{n:'三角形の外角（2つの内角 → 外角）',lv:2,i:['はなれた内角 1つ目','はなれた内角 2つ目'],e:['50','70'],f([a,b]){pos(a,'1つ目');pos(b,'2つ目');const x=add(a,b),y=sub(F180,x);if(y.n<=0n)bad('2つの内角をたすと180°以上になるので、三角形になりません。');return{a:[['外角',x],['となりの内角',y]],S:[['三角形の<mark class="t">外角</mark>は、それととなり合わない2つの内角の和と同じです。',`${sh(a)} ＋ ${sh(b)} ＝ ${sh(x)}`],['たしかめ: のこりの内角を出して、180°からひいても同じになります。',`180 − ${sh(a)} − ${sh(b)} ＝ ${sh(y)}<br>180 − ${sh(y)} ＝ ${sh(x)}`]],T:[a,y,b],K:[1,0,1],ext:x}}},
+ext2:{n:'三角形の外角（外角と1つの内角 → 内角）',lv:2,i:['外角','はなれた内角'],e:['120','50'],f([e,a]){les(pos(e,'外角'),F180,'外角');pos(a,'はなれた内角');const x=sub(e,a),y=sub(F180,e);if(x.n<=0n)bad('はなれた内角は、外角より小さくなります。数をたしかめてください。');return{a:[['もう1つの内角',x],['外角のとなりの内角',y]],S:[['三角形の<mark class="t">外角</mark>は、となり合わない2つの内角の和と同じです。だから、ひき算でもう1つが出ます。',`${sh(e)} − ${sh(a)} ＝ ${sh(x)}`]],T:[a,y,x],K:[1,0,0],ext:e,ek:1}}},
+quad:{n:'四角形（3つの角 → のこりの角）',i:['1つ目の角','2つ目の角','3つ目の角'],e:['80','110','95'],f(L,w){L.forEach((q,i)=>les(pos(q,this.i[i]),F360,this.i[i]));const x=sub(F360,sum(L));if(x.n<=0n)bad('3つの角をたすと360°以上になるので、四角形になりません。');return{a:[['のこりの角',x]],S:[[`四角形は、1本の対角線で2つの三角形に分けられます。だから4つの${w}をたすと、180 × 2 で<b>360°</b>です。`,`360${mi(L)} ＝ ${sh(x)}`]],R:[...L,x],K:[1,1,1,0]}}},
+para:{n:'平行四辺形・ひし形（1つの角 → ほかの角）',i:['1つの角'],e:['70'],f([a]){les(pos(a,'1つの角'),F180,'1つの角');const x=sub(F180,a);return{a:[['となりの角',x],['向かいの角',a]],S:[['向かい合う角は、同じ大きさです。',`向かいの角 ＝ ${sh(a)}`],['となり合う角をたすと、180°になります。',`180 − ${sh(a)} ＝ ${sh(x)}`]],R:[a,x,a,x],K:[1,0,0,0],para:1}}},
+line:{n:'一直線の角（180°からひく）',i:['わかっている角','もう1つ（あれば）'],e:['50','30'],f([a,b]){pos(a,'わかっている角');const x=sub(F180,add(a,b));if(x.n<=0n)bad('たすと180°以上になるので、一直線の上にならびません。');return{a:[['のこりの角',x]],S:[['一直線の角（半回転の角）は、<b>180°</b>です。わかっている角をひきます。',`180${mi([a,b])} ＝ ${sh(x)}`]],P:[a,b,x].filter(q=>q.n),K:b.n?[1,1,0]:[1,0],full:180}}},
+round:{n:'1回りの角（360°からひく）',i:['わかっている角','もう1つ（あれば）','もう1つ（あれば）'],e:['120','90','75'],f(L){pos(L[0],'わかっている角');const x=sub(F360,sum(L));if(x.n<=0n)bad('たすと360°以上になるので、のこりの角がありません。');return{a:[['のこりの角',x]],S:[['ぐるっと1回りした角は、<b>360°</b>です。わかっている角をひきます。',`360${mi(L)} ＝ ${sh(x)}`]],P:[...L.filter(q=>q.n),x],K:[...L.filter(q=>q.n).map(()=>1),0],full:360}}},
+cross:{n:'2本の直線が交わる角',i:['1つの角'],e:['55'],f([a],w){les(pos(a,'1つの角'),F180,'1つの角');const x=sub(F180,a);return{a:[['向かいの角',a],['となりの角',x]],S:[[`向かい合った角${w==='角'?'':'（<mark class="t">対頂角</mark>）'}は、同じ大きさです。`,`向かいの角 ＝ ${sh(a)}`],['となりの角とは、合わせて一直線（180°）になります。',`180 − ${sh(a)} ＝ ${sh(x)}`]],X:[a,x]}}}};
+// ---- 2. 多角形
+const NMS=['','','','三','四','五','六','七','八','九','十','十一','十二','十三','十四','十五','十六','十七','十八','十九','二十'],pn=n=>(NMS[n]||n)+'角形';
+function poly(k,q,lv){const S=[];let n;const it=(z,m)=>{if(!isI(z)||z.n<3n)bad(m);if(z.n>1000n)bad('角の数は、1000までにしてください。');return Number(z.n)},w=lv===1?'角':'内角';if(k==='n'){n=it(q,'「角の数」は、3以上の整数で入れてください。')}
+  else if(k==='s'){const z=add(div(q,F180),Q(2));n=it(z,'この大きさになる多角形はありません。角の大きさの和は、180の倍数（180、360、540…）です。');S.push(['三角形がいくつ分かを出します。',`${sh(q)} ÷ 180 ＝ ${n-2}`],['三角形の数は、角の数より2つ少ないので、2をたします。',`${n-2} ＋ 2 ＝ ${n}`])}
+  else if(k==='i'){les(pos(q,'1つの'+w),F180,'1つの'+w);const e=sub(F180,q),z=div(F360,e);n=it(z,'1つの角がこの大きさになる正多角形はありません。');S.push([lv===1?'まわりの1つ分の角（一直線からのこりの角）を出します。':'1つの<mark class="t">外角</mark>を出します。内角と外角を合わせると180°です。',`180 − ${sh(q)} ＝ ${sh(e)}`],[lv===1?'その角をぜんぶ合わせると、ちょうど1回り（360°）になります。':'外角の和は、何角形でもいつも<b>360°</b>です。',`360 ÷ ${sh(e)} ＝ ${n}`])}
+  else if(k==='e'){pos(q,'1つの外角');const z=div(F360,q);n=it(z,'1つの外角がこの大きさになる正多角形はありません。');S.push(['<mark class="t">外角</mark>の和は、何角形でもいつも<b>360°</b>です。',`360 ÷ ${sh(q)} ＝ ${n}`])}
+  else{if(!isI(q)||q.n<2n)bad('「対角線の数」は、2以上の整数で入れてください。');for(n=3;n*(n-3)/2<Number(q.n)&&n<1001;)n++;if(n*(n-3)/2!==Number(q.n))bad(`対角線がちょうど ${q.n}本の多角形はありません。`);S.push([`対角線の数は「角の数 ×（角の数 − 3）÷ 2」です。これが ${q.n} になる角の数をさがします。`,`${n} × ${n-3} ÷ 2 ＝ ${q.n}`])}
+  const s=Q(180*(n-2)),i=div(s,Q(n)),e=div(F360,Q(n)),d=n*(n-3)/2;S.push([`1つの頂点から対角線をひくと、${pn(n)}は ${n} − 2 ＝ ${n-2}こ の三角形に分かれます。`,`${w}の和: 180 × ${n-2} ＝ ${sh(s)}`],[`正${pn(n)}なら、${n}この角がぜんぶ同じ大きさなので、${n}でわります。`,`${sh(s)} ÷ ${n} ＝ ${sh(i)}`]);if(n>3)S.push([`対角線は、1つの頂点から ${n} − 3 ＝ ${n-3}本 ひけます。両はしから2回数えているので、2でわります。`,`${n} × ${n-3} ÷ 2 ＝ ${d}`]);return{n,s,i,e,d,S}}
+// ---- 4. 時計の針
+const M12=(h,m)=>[mul(Q(1,2),Q(h%12*60+m)),Q(m*6)];
+function clock(h,m){const[a,b]=M12(h,m),d=lt(a,b)?sub(b,a):sub(a,b),x=lt(F180,d)?sub(F360,d):d;return{a,b,d,x}}
+// h時台で、針の角が t 度になる時刻（分）
+function when(h,t){const r=[];for(const z of new Set([t,-t,360-t,t-360])){const m=div(Q(30*(h%12)+z),Q(11,2));if(m.n>=0n&&lt(m,Q(60))&&!r.some(y=>eq(y,m)))r.push(m)}return r.sort((a,b)=>num(a)-num(b))}
+//--UI--
+let share='';const pick=n=>+document.querySelector(`input[name=${n}]:checked`).value,li=([t,e])=>`<li><p>${t}</p>${e?`<div class="ex">${e}</div>`:''}</li>`,box=([t,tip,x])=>`<div class="stat"><div class="l"><span>${t}</span> <button type="button" class="i" data-tip="${tip}" aria-label="説明">i</button></div><div class="n">${x}</div></div>`,plain=f=>{H=false;try{return f()}finally{H=true}},g=(id,nm)=>rat($(id).value,nm);
+// ---- 図の部品（角は度。左回り）
+const D=Math.PI/180,VB=[340,250],svg=(s,c='')=>{$('fig').innerHTML=`<svg viewBox="0 0 ${VB.join(' ')}" role="img" aria-label="図">${s}</svg>`;$('cap').textContent=c;$('figb').hidden=false},ln=(a,b,c='#2563eb',w=2.6,d='')=>`<path d="M${a}L${b}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round"${d?` stroke-dasharray="${d}"`:''}/>`,pt=(p,t,r)=>[p[0]+r*Math.cos(t*D),p[1]-r*Math.sin(t*D)],tl=(p,t,c='g',a='middle')=>`<text class="l ${c}" x="${p[0]}" y="${p[1]+5}" text-anchor="${a}">${t}</text>`,dir=(p,q)=>(Math.atan2(p[1]-q[1],q[0]-p[0])/D+360)%360,RED='#dc2626',GR='#475569';
+// t から w 度だけ左に回る角の印。90°は直角の記号
+function arc(p,t,w,red,r=20){const c=red?RED:GR;if(Math.abs(w-90)<1e-9&&r<30){const a=pt(p,t,11),b=pt(p,t+90,11);return`<path d="M${a}L${pt(a,t+90,11)}L${b}" stroke="${c}" stroke-width="1.6" fill="none"/>`}let d='M'+pt(p,t,r);for(let k=1;k<=24;k++)d+='L'+pt(p,t+w*k/24,r).map(x=>x.toFixed(1));return`<path d="${d}" stroke="${c}" stroke-width="${red?2.4:1.6}" fill="none"/>`}
+const td=q=>plain(()=>dec(q)?dg(q):'約'+num(q).toFixed(1)+'°'),lbl=(p,t,q,red,r)=>{const z=pt(p,t,r),c=Math.cos(t*D);return tl(z,td(q),red?'red':'g',c>.4?'start':c<-.4?'end':'middle')};
+function fit(P,w=200,h=165){const xs=P.map(p=>p[0]),ys=P.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),s=Math.min(w/(x1-x0||1),h/(y1-y0||1));return P.map(p=>[VB[0]/2+(p[0]-(x0+x1)/2)*s,VB[1]/2-(p[1]-(y0+y1)/2)*s])}
+// 頂点（左回り）と角から図にする。K[i]=1 はわかっている角
+function drawP(P,A,K,o={}){let s=`<path d="M${P.join('L')}Z" fill="#eff6ff" stroke="#2563eb" stroke-width="2.6" stroke-linejoin="round"/>`,n=P.length,T='';P.forEach((p,i)=>{const t=dir(p,P[(i+1)%n]),w=num(A[i]);if(o.ext!==undefined&&i===1){const e=num(o.ext);s+=ln(p,[p[0]+62,p[1]],GR,1.8,'5 4')+arc(p,0,e,!o.ek,26);T+=lbl(p,Math.min(e/2,70),o.ext,!o.ek,34)}s+=arc(p,t,w,!K[i]);T+=lbl(p,o.ext!==undefined&&i===1?250:t+w/2+180,A[i],!K[i],o.ext!==undefined&&i===1?16:12)});return s+T}
+function tri(r){const[a,b]=r.T.map(num),y=Math.sin(a*D)*Math.sin(b*D)/Math.sin((a+b)*D),x=y/Math.tan(a*D);let P=fit([[0,0],[1,0],[x,y]],r.ext?170:200);if(r.ext)P=P.map(p=>[p[0]-20,p[1]]);let s=drawP(P,r.T,r.K||[1,1,0],{ext:r.ext,ek:r.ek});if(r.iso)[[0,2],[1,2]].forEach(([i,j])=>{const m=[(P[i][0]+P[j][0])/2,(P[i][1]+P[j][1])/2],t=dir(P[i],P[j])+90;s+=ln(pt(m,t,6),pt(m,t,-6),GR,2)});return s}
+function quad(r){const A=r.R.map(num),d=[0];for(let i=1;i<4;i++)d[i]=d[i-1]+180-A[i];const c=d.map(t=>[Math.cos(t*D),Math.sin(t*D)]);let best=null;for(let k=1;k<=60;k++){const s1=r.para?.62:k*.06,X=-(c[0][0]+s1*c[1][0]),Y=-(c[0][1]+s1*c[1][1]),w=c[2][0]*c[3][1]-c[2][1]*c[3][0];let s2,s3;if(Math.abs(w)<1e-9){if(!r.para)continue}if(r.para){s2=1;s3=s1}else{s2=(X*c[3][1]-Y*c[3][0])/w;s3=(c[2][0]*Y-c[2][1]*X)/w}const L=[1,s1,s2,s3],q=Math.min(...L)/Math.max(...L);if(q>0&&(!best||q>best.q))best={q,L}}if(!best||best.q<.04)return'';const P=[[0,0]];for(let i=0;i<3;i++)P.push([P[i][0]+best.L[i]*c[i][0],P[i][1]+best.L[i]*c[i][1]]);return drawP(fit(P),r.R,r.K)}
+function fan(r){const o=[170,r.full===180?190:125],R=105;let s=r.full===180?ln([40,190],[300,190]):'',T='',t=0;r.P.forEach((q,i)=>{const w=num(q),rr=r.full===180?28+i*7:22+i*6;if(!(r.full===180&&i===0))s+=ln(o,pt(o,t,R));s+=arc(o,t,w,!r.K[i],rr);const z=pt(o,t+w/2,w<25?R+16:62);T+=tl(z,td(q),r.K[i]?'g':'red');t+=w});return s+`<circle cx="${o[0]}" cy="${o[1]}" r="3.5" fill="#1f2328"/>`+T}
+const CLP='図の角は、見やすいように大きさを少し変えてかいています。',cl=(x,a,b)=>Math.max(a,Math.min(b,x));
+function cross(r){const a=num(r.X[0]),d=cl(a,28,152),o=[170,125];let s=ln([30,125],[310,125])+ln(pt(o,d,115),pt(o,d+180,115));[[0,d,r.X[0],1],[d,180-d,r.X[1],0],[180,d,r.X[0],0],[180+d,180-d,r.X[1],0]].forEach(([t,w,q,k],i)=>{s+=arc(o,t,w,!k,i%2?17:24)+tl(pt(o,t+w/2,50),td(q),k?'g':'red')});svg(s,d===a?'':CLP)}
+// ---- 平行線
+function par1(a){const v=num(a),d=cl(v,35,145),b=sub(F180,a),A=[170+52/Math.tan(d*D),73],B=[170-52/Math.tan(d*D),177];let s=ln([20,73],[320,73])+ln([20,177],[320,177])+ln(pt(A,d,58/Math.sin(d*D)),pt(B,d+180,58/Math.sin(d*D)),GR,2.4)+tl([12,60],'ℓ','s','start')+tl([12,164],'m','s','start');[A,B].forEach((p,j)=>[[0,d,a],[d,180-d,b],[180,d,a],[180+d,180-d,b]].forEach(([t,w,q],i)=>{const k=!j&&i===2;s+=arc(p,t,w,!k,i%2?15:21)+tl(pt(p,t+w/2,w<60?46:38),(k?'ア ':'')+td(q),k?'g':'red')}));svg(s,d===v?'':CLP)}
+function par2(a,b,x,ask){const u=num(a),w=num(b),p=cl(u,24,78),q=cl(w,24,78),P=[262,125],y1=40,y2=210,A=[P[0]-85/Math.tan(p*D),y1],B=[P[0]-85/Math.tan(q*D),y2];svg(ln([20,y1],[320,y1])+ln([20,y2],[320,y2])+ln([70,125],[325,125],'#f59e0b',1.8,'6 4')+ln(A,P,GR,2.4)+ln(P,B,GR,2.4)+arc(A,360-p,p,0,24)+arc(B,0,q,ask===2,24)+arc(P,180-p,p+q,ask===1,26)+lbl(A,-p/2,a,0,32)+lbl(B,q/2,b,ask===2,32)+tl([P[0]-36,p>q?118:132],td(x),ask===1?'red':'g','end')+tl([12,27],'ℓ','s','start')+tl([12,226],'m','s','start'),'オレンジの点線は、折れた点を通る平行な線です。'+(p===u&&q===w?'':CLP))}
+// ---- 時計
+function face(h,m,x,red){const o=[170,125],R=112,mv=num(m),H1=90-((h%12)*30+mv/2),M1=90-mv*6;let s=`<circle cx="170" cy="125" r="${R}" fill="#fff" stroke="#2563eb" stroke-width="3"/>`;for(let i=0;i<60;i++)s+=ln(pt(o,i*6,R-3),pt(o,i*6,i%5?R-7:R-11),i%5?'#94a3b8':'#475569',i%5?1:2);for(let i=1;i<=12;i++)s+=tl(pt(o,90-i*30,R-23),i,'c');const w=num(x);if(w>0){const t=((M1-H1)%360+360)%360<=180?H1:M1;let a=t;s+=`<path d="M${o}L${pt(o,a,34)}`;for(let k=1;k<=24;k++)s+='L'+pt(o,a+w*k/24,34).map(z=>z.toFixed(1));s+=`Z" fill="${red?'#fecaca':'#e2e8f0'}"/>`;var z=pt(o,a+w/2,w<40?-28:54)}s+=ln(o,pt(o,H1,58),'#1f2328',6)+ln(o,pt(o,M1,84),'#1f2328',3)+'<circle cx="170" cy="125" r="5" fill="#1f2328"/>';if(w>0)s+=tl(z,td(x),red?'red':'g');return s}
+const tm=(h,m)=>`${h}時${m.n?dec(m)?sh(m)+'分':sh(m)+'分':'ちょうど'}`;
+// ---- 選ぶものを学年で変える
+const PK=[['n','角の数',1],['s','角の大きさの和',1],['i','正多角形の1つの角',1],['e','正多角形の1つの外角',2],['d','対角線の数',1]],PI={n:['角の数','何角形かを数で入れます。六角形なら 6 です。','例: 6'],s:['角の大きさの和（°）','角をぜんぶたした大きさです。五角形なら 540 です。','例: 1080'],i:['1つの角（°）','正多角形の、内側の1つの角の大きさです。正六角形なら 120 です。','例: 150'],e:['1つの外角（°）','辺をのばしたときに、外側にできる1つの角の大きさです。','例: 45'],d:['対角線の数（本）','となり合わない頂点どうしをむすぶ線の数です。','例: 20']},LK=[['p1','1本の直線が交わる図',1],['p2','折れ線（折れた角を求める）',2],['p3','折れ線（はしの角を求める）',2]];
+const opt=(id,L,k)=>{if($(id).dataset.k==k)return;const v=$(id).value;$(id).dataset.k=k;$(id).innerHTML=L.map(([a,b])=>`<option value="${a}">${b}</option>`).join('');if(L.some(x=>x[0]===v))$(id).value=v},fld=(id,L)=>{$('f-'+id).hidden=!L;if(L){$('l-'+id).textContent=L[0];$('f-'+id).querySelector('.i').dataset.tip=L[1];$(id).placeholder=L[2]}};
+const EX={11:[['三角形 50°と60°',{sh:'tri',a0:'50',a1:'60'}],['二等辺三角形 てっぺん40°',{sh:'iso1',a0:'40'}],['四角形 80°・110°・95°',{sh:'quad',a0:'80',a1:'110',a2:'95'}],['平行四辺形 70°',{sh:'para',a0:'70'}],['一直線 50°と30°',{sh:'line',a0:'50',a1:'30'}],['1回り 120°と90°',{sh:'round',a0:'120',a1:'90',a2:''}],['交わる直線 55°',{sh:'cross',a0:'55'}]],21:[['外角 50°と70°から',{sh:'ext',a0:'50',a1:'70'}],['外角120°から内角',{sh:'ext2',a0:'120',a1:'50'}],['対頂角 55°',{sh:'cross',a0:'55'}],['二等辺三角形 下の角70°',{sh:'iso2',a0:'70'}],['直角三角形 35°',{sh:'rt',a0:'35'}]],12:[['六角形',{pk:'n',n:'6'}],['角の和が540°',{pk:'s',n:'540'}],['1つの角が135°の正多角形',{pk:'i',n:'135'}],['対角線が9本',{pk:'d',n:'9'}]],22:[['十二角形',{pk:'n',n:'12'}],['内角の和が1080°',{pk:'s',n:'1080'}],['1つの内角が150°',{pk:'i',n:'150'}],['1つの外角が45°',{pk:'e',n:'45'}],['対角線が20本',{pk:'d',n:'20'}]],13:[['65°',{lk:'p1',la:'65'}],['110°',{lk:'p1',la:'110'}]],23:[['同位角・錯角 65°',{lk:'p1',la:'65'}],['折れ線 35°と40°',{lk:'p2',la:'35',lb:'40'}],['折れた角100°・はし60°',{lk:'p3',la:'100',lb:'60'}]],14:[['3時30分',{c1:1,hh:'3',mm:'30'}],['8時ちょうど',{c1:1,hh:'8',mm:''}],['10時12分',{c1:1,hh:'10',mm:'12'}],['3時台で重なる',{c2:1,hh:'3',ct:''}],['4時台で直角',{c2:1,hh:'4',ct:'90'}],['7時台で一直線',{c2:1,hh:'7',ct:'180'}]]};EX[24]=EX[14];
+function ui(){const m=pick('mode'),lv=pick('lv'),w=lv===1?'角':'内角';for(let i=1;i<5;i++)$('b'+i).hidden=i!==m;opt('sh',Object.entries(SHP).filter(([k,x])=>(x.lv||1)<=lv).map(([k,x])=>[k,x.n]),lv);opt('pk',PK.filter(x=>x[2]<=lv).map(([a,b])=>[a,lv===2?b.replace('角の大きさの和','内角の和').replace('1つの角','1つの内角'):b]),lv);opt('lk',LK.filter(x=>x[2]<=lv),lv);
+const s=SHP[$('sh').value];[0,1,2].forEach(i=>fld('a'+i,s.i[i]&&[s.i[i]+'（°）',/あれば/.test(s.i[i])?'ほかにもわかっている角があるときに入れます。なければ空欄でかまいません。':`図の中で大きさがわかっている「${s.i[i]}」を、度（°）の数で入れます。°は書かなくてもOKです。`,s.e[i]?'例: '+s.e[i]:'']));const p=PI[$('pk').value];fld('n',lv===2?[p[0].replace('角の大きさの和','内角の和').replace('1つの角','1つの内角'),p[1],p[2]]:p);const l=$('lk').value;fld('la',l==='p1'?['角ア（°）','図の黒い数字の角です。直線ℓの左下にできる角の大きさを入れます。','例: 65']:l==='p2'?['ℓ側のはしの角（°）','直線ℓと折れ線が作る角です。90°より小さいほうを入れます。','例: 35']:['折れた角（°）','平行線の間で、線が折れ曲がった所の角です。','例: 100']);fld('lb',l==='p1'?null:l==='p2'?['m側のはしの角（°）','直線mと折れ線が作る角です。90°より小さいほうを入れます。','例: 40']:['ℓ側のはしの角（°）','直線ℓと折れ線が作る角です。90°より小さいほうを入れます。','例: 60']);const c=pick('ck');$('f-mm').hidden=c===2;$('f-ct').hidden=c===1;$('l-hh').textContent=c===1?'時':'何時台？';
+const k=''+lv+m;if($('exs').dataset.k!==k){$('exs').dataset.k=k;$('exs').innerHTML='<span class="lbl" style="margin:0">例 <button type="button" class="i" data-tip="押すと、よくある問題が入ります。" aria-label="説明">i</button></span>'+EX[k].map((e,i)=>`<button type="button" data-e="${i}">${e[0]}</button>`).join('')}return m}
+function calc(){const m=ui();H=true;share='';['msg','rs','ot'].forEach(k=>$(k).innerHTML='');$('figb').hidden=true;$('r').innerHTML='—';$('rl').textContent='答え';$('st').innerHTML='<li><p>わかっている数を入れると、ここに途中の式が出ます。</p></li>';if(![...$('b'+m).querySelectorAll('input[type=text]')].some(x=>x.value.trim()&&!x.closest('[hidden]')))return;
+  try{[0,go1,go2,go3,go4][m]()}catch(e){H=true;if(e.m===undefined)throw e;$('msg').textContent=e.m}}
+const put=(l,r,S)=>{$('rl').textContent=l;$('r').innerHTML=r;$('st').innerHTML=S.map(li).join('')},more=q=>dec(q)?'':`<small>${ap(q)}</small>`;
+function go1(){const k=$('sh').value,s=SHP[k],r=s.f(s.i.map((n,i)=>g('a'+i,n)),pick('lv')===1?'角':'内角'),[l,x]=r.a[0];put(l,dg(x)+(ap(x)?`（${ap(x)}）`:''),r.S);$('ot').innerHTML=r.a.slice(1).map(([t,q])=>box([t,'いっしょにわかる角の大きさです。',dg(q)+more(q)])).join('');
+  if(k==='tri'){const L=r.T.map(num),z=Math.max(...L),e=new Set(r.T.map(q=>q.n+'/'+q.d)).size;const N=e===1?'正三角形':z===90?e===2?'直角二等辺三角形':'直角三角形':e===2?'二等辺三角形':pick('lv')===1?'':z>90?'鈍角三角形':'鋭角三角形';if(N)$('rs').textContent=`この三角形は、${N}です。`}
+  if(r.T)svg(tri(r));else if(r.R){const q=quad(r);if(q)svg(q)}else if(r.P)svg(fan(r));else cross(r);share=plain(()=>`${s.n.replace(/（.*/,'')}（${s.i.map((n,i)=>[n,g('a'+i,n)]).filter(z=>z[1].n).map(([n,q])=>n+' '+dg(q)).join('、')}）→ ${r.a.map(([t,q])=>t+' '+dg(q)).join('、')}`)}
+function go2(){const lv=pick('lv'),k=$('pk').value,w=lv===1?'角':'内角',r=poly(k,g('n',$('l-n').textContent),lv),n=r.n,sm=lv===1?'角の大きさの和':'内角の和';const B=[[sm,'角をぜんぶたした大きさです。',dg(r.s)],[`正${pn(n)}の1つの${w}`,'どの角も同じ大きさのときの、1つ分です。',dg(r.i)+more(r.i)]];if(lv===2)B.push([`正${pn(n)}の1つの外角`,'辺をのばしたときに外側にできる角です。外角の和は、いつも360°です。',dg(r.e)+more(r.e)]);B.push(['対角線の数','となり合わない頂点どうしをむすぶ線の数です。',r.d+'本'],['分けられる三角形の数','1つの頂点から対角線をひいたときにできる、三角形の数です。',(n-2)+'こ']);
+  if(k==='n'){put(pn(n)+'の'+sm,dg(r.s),r.S);B.shift()}else put('何角形？',(k==='i'||k==='e'?'正':'')+pn(n),r.S);$('ot').innerHTML=B.map(box).join('');
+  if(n<=30){const R=95,o=[170,130],P=[...Array(n)].map((_,i)=>pt(o,90+(n%2?0:180/n)+i*360/n,R));let s=`<path d="M${P.join('L')}Z" fill="#eff6ff" stroke="#2563eb" stroke-width="2.6" stroke-linejoin="round"/>`;for(let i=2;i<n-1;i++)s+=ln(P[0],P[i],'#f59e0b',1.6,'5 4');if(n<=12)for(let i=1;i<n-1;i++){const x=(P[0][0]+P[i][0]*1.5+P[i+1][0]*1.5)/4,y=(P[0][1]+P[i][1]*1.5+P[i+1][1]*1.5)/4;s+=tl([x,y],i,'s')}svg(s+`<circle cx="${P[0][0]}" cy="${P[0][1]}" r="4.5" fill="#dc2626"/>`,n===3?'三角形は、1つだけです。対角線はひけません。':`赤い点から対角線をひくと、${n-2}この三角形に分かれます。（図は正${pn(n)}）`)}
+  share=plain(()=>`${pn(n)}: ${sm} ${dg(r.s)}、正${pn(n)}の1つの${w} ${dg(r.i)}${lv===2?`、1つの外角 ${dg(r.e)}`:''}、対角線 ${r.d}本`)}
+function go3(){const k=$('lk').value,lv=pick('lv'),a=g('la',$('l-la').textContent);if(k==='p1'){les(pos(a,'角ア'),F180,'角ア');const b=sub(F180,a);put(lv===1?'アと同じ大きさの角':'同位角と錯角',dg(a),lv===1?[['平行な直線は、ほかの直線と同じ角度で交わります。だから、2つの交わる所に同じ角ができます。',`アと同じ角 ＝ ${sh(a)}`],['向かい合った角も、同じ大きさです。',''],['となりの角とは、合わせて一直線（180°）になります。',`180 − ${sh(a)} ＝ ${sh(b)}`]]:[['ℓとmが平行なので、同じ位置にある<mark class="t">同位角</mark>は等しくなります。',`直線mの左下の角 ＝ ${sh(a)}`],['内側でななめ向かいにある<mark class="t">錯角</mark>も等しくなります。',`直線mの右上の角 ＝ ${sh(a)}`],['向かい合った<mark class="t">対頂角</mark>も等しくなります。',`直線ℓの右上の角 ＝ ${sh(a)}`],['のこりの角は、一直線の180°からひきます。',`180 − ${sh(a)} ＝ ${sh(b)}`]]);$('ot').innerHTML=box(['となりの角','アと合わせて一直線（180°）になる角です。',dg(b)])+(lv===2?box(['同側内角','2本の平行線の内側で、同じ側にある角です。アとたすと180°になります。',dg(b)]):'');par1(a);share=plain(()=>`平行線と角: ${dg(a)} の同じ大きさの角は ${dg(a)}、となりの角は ${dg(b)}`);return}
+  const b=g('lb',$('l-lb').textContent),N=Q(90);let p,q,x;if(k==='p2'){les(pos(a,'ℓ側のはしの角'),N,'ℓ側のはしの角');les(pos(b,'m側のはしの角'),N,'m側のはしの角');[p,q,x]=[a,b,add(a,b)];put('折れた角',dg(x),[['折れた点を通って、ℓとmに平行な線（オレンジの点線）をひきます。',''],['平行線の<mark class="t">錯角</mark>は等しいので、折れた角は、上と下の2つに分かれます。',`上の部分 ＝ ${sh(p)}<br>下の部分 ＝ ${sh(q)}`],['2つをたします。',`${sh(p)} ＋ ${sh(q)} ＝ ${sh(x)}`]])}
+  else{les(pos(a,'折れた角'),F180,'折れた角');les(pos(b,'ℓ側のはしの角'),N,'ℓ側のはしの角');[p,x]=[b,a];q=sub(a,b);if(q.n<=0n)bad('折れた角は、はしの角より大きくなります。数をたしかめてください。');if(!lt(q,N))bad('m側の角が90°以上になります。このツールの図は、はしの角がどちらも90°より小さいときだけです。');put('m側のはしの角',dg(q),[['折れた点を通って、ℓとmに平行な線（オレンジの点線）をひきます。',''],['平行線の<mark class="t">錯角</mark>は等しいので、折れた角の上の部分は、ℓ側の角と同じです。',`上の部分 ＝ ${sh(p)}`],['のこりの下の部分が、m側の角と等しくなります。',`${sh(x)} − ${sh(p)} ＝ ${sh(q)}`]])}par2(p,q,x,k==='p2'?1:2);share=plain(()=>`平行線の間の折れ線: はしの角 ${dg(p)} と ${dg(q)}、折れた角 ${dg(x)}`)}
+function go4(){const h0=g('hh','時');if(!isI(h0)||h0.n>23n)bad('「時」は、0〜23の整数で入れてください。');const h=Number(h0.n),H2=h%12;if(pick('ck')===1){const m0=g('mm','分');if(!isI(m0)||m0.n>59n)bad('「分」は、0〜59の整数で入れてください。');const m=Number(m0.n),c=clock(h,m),big=lt(F180,c.d),S=[['長い針は60分で360°進むので、1分に<b>6°</b>です。「12」からの角度を出します。',`6 × ${m} ＝ ${sh(c.b)}`],['短い針は1時間に30°、1分に<b>0.5°</b>進みます。「12」からの角度を出します。',`30 × ${H2} ＋ 0.5 × ${m} ＝ ${sh(c.a)}`],['大きいほうから小さいほうをひきます。',`${sh(lt(c.a,c.b)?c.b:c.a)} − ${sh(lt(c.a,c.b)?c.a:c.b)} ＝ ${sh(c.d)}`]];if(big)S.push(['180°より大きいので、反対側の小さいほうの角にします。',`360 − ${sh(c.d)} ＝ ${sh(c.x)}`]);put(`${h}時${m?m+'分':''}の針の間の角（小さいほう）`,dg(c.x),S);$('ot').innerHTML=[['大きいほうの角','反対側から見た角です。小さいほうとたすと360°になります。',dg(sub(F360,c.x))],['長い針','「12」から右回りに進んだ角度です。',dg(c.b)],['短い針','「12」から右回りに進んだ角度です。時の数だけでなく、分の分も少し進みます。',dg(c.a)]].map(box).join('');svg(face(h,m0,c.x,1));share=plain(()=>`${h}時${m?m+'分':''}の長い針と短い針の間の角: ${dg(c.x)}（大きいほうは ${dg(sub(F360,c.x))}）`);return}
+  const t=g('ct','針の間の角');if(!isI(t)||t.n>180n)bad('「針の間の角」は、0〜180の整数で入れてください。');const T=Number(t.n),R=when(h,T),nm=T===0?'針が重なる':T===90?'針が直角になる':T===180?'針が一直線になる':`針の間が${T}°になる`,S=[['長い針は1分に6°、短い針は1分に0.5°進みます。だから、1分に<b>5.5°</b>ずつ差がかわります。','6 − 0.5 ＝ 5.5'],[`${h}時ちょうどのとき、長い針は短い針より、右回りに見て何度うしろにいるかを出します。`,`30 × ${H2} ＝ ${30*H2}`]];
+  R.forEach(m=>{const go=mul(m,Q(11,2)),z=Number(go.n)-30*H2;S.push([z===0?'長い針が、短い針に追いつくまでの時間を出します。':z<0?`長い針が、短い針の${-z}°うしろまで近づくまでの時間を出します。`:`長い針が、短い針を追いこして${z}°前に出るまでの時間を出します。`,(z?`${30*H2} ${z<0?'−':'＋'} ${Math.abs(z)} ＝ ${sh(go)}<br>`:'')+`${sh(go)} ÷ 5.5 ＝ ${sh(m)}${dec(m)?'':`（約${num(m).toFixed(1)}分）`}`])});const no=!R.length;if(no)S.push([`その角度になるには60分以上かかるので、${h}時台のうちには起こりません。`,'']);put(`${h}時台で${nm}時刻`,no?'ありません':R.map(m=>tm(h,m)).join('<br>'),S);$('rs').textContent=no?`${h}時台には、その角度になる時刻がありません。`:R.some(m=>!dec(m))?R.map(m=>`${h}時${Number(m.n/m.d)}分${Math.round((num(m)%1)*60)}秒ごろ`).join('、').replace(/分60秒/g,'分59秒'):'';if(!no)svg(face(h,R[0],t,0),R.length>1?'図は、1つ目の時刻です。':'');share=plain(()=>`${h}時台で${nm}時刻: ${no?'なし':R.map(m=>tm(h,m)+(dec(m)?'':`（約${num(m).toFixed(1)}分）`)).join('、')}`)}
+$('exs').addEventListener('click',e=>{const b=e.target.closest('button[data-e]');if(!b)return;const x=EX[$('exs').dataset.k][b.dataset.e][1];for(const k in x){if(x[k]===1)$(k).checked=true;else $(k).value=x[k];$(k).dispatchEvent(new Event('input',{bubbles:true}));$(k).dispatchEvent(new Event('change',{bubbles:true}))}calc()});
+['input','change'].forEach(t=>document.querySelector('main').addEventListener(t,e=>{if(e.target.closest('.opts,.seg2'))calc()}));
+window.btShare=()=>share;
+ui();calc();window.addEventListener('load',calc);
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
