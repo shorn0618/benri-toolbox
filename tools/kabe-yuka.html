@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ペンキ・壁紙・床材の必要量の計算｜部屋の大きさから何缶・何m・何枚 | べんりツール箱</title>
+<meta name="description" content="部屋のたて・よこ・天井の高さから、壁に塗るペンキは何リットルで何缶か、壁紙（クロス）は何mか、クッションフロアやフロアタイルは何m・何枚かを計算する無料ツール。窓とドアの引き算、重ね塗り、柄合わせ、予備の分、費用の計算も可能。DIYの買い出し前に。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.note{font-size:.85rem;color:var(--sub)}
+.opts>div{min-width:0}
+.opts h3{font-size:.95rem;margin:4px 0 0;display:flex;align-items:center;gap:6px}
+.md{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0 12px}
+.md.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.md label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-align:center;min-height:46px;padding:6px 4px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:700;font-size:.9rem;line-height:1.35;cursor:pointer}
+.md small{font-weight:500;font-size:.72rem;color:var(--sub)}
+.md input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0}
+.md label:has(input:checked){background:var(--accent);color:#fff;border-color:var(--accent)}
+.md label:has(input:checked) small{color:#dbeafe}
+.md label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts .md{margin:0}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g2>div{min-width:0}
+.tm{display:flex;align-items:center;gap:6px}
+.opts .tm input{width:100%;min-width:0;font-size:16px}
+.opts select{width:100%;font-size:16px}
+.tm span{flex:none;font-size:.9rem;white-space:nowrap}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.quick button{padding:6px 11px;font-size:.84rem;min-height:36px;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.7rem;font-weight:800;color:#1d4ed8;line-height:1.35;overflow-wrap:anywhere}
+.res .big small{font-size:.95rem;font-weight:600;color:var(--sub)}
+.res .sub{margin:6px 0 0;font-size:.92rem;line-height:1.8}
+.res svg{display:block;width:100%;height:auto;margin:10px 0 2px}
+.res ol,.res ul{margin:8px 0 0;padding-left:1.4em;line-height:1.8;font-size:.95rem}
+.warn{color:#b45309;font-weight:700;line-height:1.6;margin:6px 0 0;font-size:.92rem}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+.tw table{width:100%;border-collapse:collapse;font-size:.9rem}
+.tw th,.tw td{border-bottom:1px solid var(--line);padding:8px;text-align:right;white-space:nowrap}
+.tw th:first-child,.tw td:first-child{text-align:left}
+.tw th{background:#f8fafc;color:var(--sub);font-size:.8rem}
+.tw tr:last-child td{border-bottom:0}
+.tw tr.on td{background:#eff6ff;font-weight:700}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:end}.g3>div{min-width:0}
+.g2{align-items:end}
+.g3 .lbl{font-size:.8rem;gap:4px}
+.opts .g3 .tm{gap:3px}.opts .g3 .tm span{font-size:.8rem}
+.opts .g3 .tm input{padding:8px 5px;-moz-appearance:textfield;appearance:textfield}
+.g3 input::-webkit-inner-spin-button{display:none}
+.ck{display:flex;align-items:center;gap:7px;font-size:.92rem}
+@media(max-width:360px){#d-op .g2{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>ペンキ・壁紙・床材の必要量</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">部屋の大きさから、ペンキは何缶、壁紙は何m、床材は何枚いるかを計算します。窓とドアの引き算、重ね塗り、柄合わせ、費用の計算も可能。</p>
+<p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
+
+<div class="md n3" role="radiogroup" aria-label="使う物">
+  <label><input type="radio" name="mode" id="m1" value="1" checked>ペンキ<small>壁・天井</small></label>
+  <label><input type="radio" name="mode" id="m2" value="2">壁紙<small>壁・天井</small></label>
+  <label><input type="radio" name="mode" id="m3" value="3">床材<small>シート・タイル</small></label>
+</div>
+
+<div class="opts">
+  <h3>① 部屋の大きさ <button type="button" class="i" data-tip="メジャーで、壁から壁までをはかります。単位はm（メートル）です。261cmなら2.61と入れます。L字の部屋は、四角2つに分けて計算し、足してください。" aria-label="説明">i</button></h3>
+  <div id="d-wh"><div class="md"><label><input type="radio" name="wh" value="a" checked>部屋ぜんぶ</label><label><input type="radio" name="wh" value="o">壁1面だけ</label></div></div>
+  <div class="quick" id="rq"><button type="button" data-v="2.61,2.61">4.5畳</button><button type="button" data-v="2.61,3.52">6畳</button><button type="button" data-v="3.52,3.52">8畳</button></div>
+  <div class="g3">
+    <div><div class="lbl"><label for="a" id="l-a">たて</label> <button type="button" class="i" data-tip="部屋の1つの辺の長さです。「壁1面だけ」のときは、その壁の横幅を入れます。上の「6畳」などのボタンは、江戸間とよばれる大きさのめやすです。" aria-label="説明">i</button></div><div class="tm"><input id="a" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 2.6"><span>m</span></div></div>
+    <div id="d-b"><div class="lbl"><label for="b">よこ</label> <button type="button" class="i" data-tip="たてと直角の辺の長さです。" aria-label="説明">i</button></div><div class="tm"><input id="b" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 3.5"><span>m</span></div></div>
+    <div id="d-h"><div class="lbl"><label for="h">高さ</label> <button type="button" class="i" data-tip="床から天井までの高さです。いまの家は2.4mくらいが多めです。" aria-label="説明">i</button></div><div class="tm"><input id="h" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 2.4"><span>m</span></div></div>
+  </div>
+  <div class="ck" id="d-ce"><label><input type="checkbox" id="ce"> 天井もいっしょに</label><button type="button" class="i" data-tip="たて×よこの広さを天井の分として足します。" aria-label="説明">i</button></div>
+  <div id="d-op"><div class="lbl">塗らない所（窓・ドア） <button type="button" class="i" data-tip="窓やドアの分だけ、塗る広さをへらします。大きさは、ドア0.8×2m＝1.6㎡、腰の高さの窓1.65×1.1m＝約1.8㎡、床までの窓1.65×2m＝3.3㎡で計算します。ちがう大きさなら「ほか」に㎡で入れてください。" aria-label="説明">i</button></div>
+    <div class="g2">
+      <div class="tm"><span>ドア</span><input id="o1" type="number" inputmode="numeric" min="0" placeholder="例: 1" aria-label="ドアの数"><span>枚</span></div>
+      <div class="tm"><span>窓</span><input id="o2" type="number" inputmode="numeric" min="0" placeholder="例: 1" aria-label="腰の高さの窓の数"><span>つ</span></div>
+      <div class="tm"><span>床までの窓</span><input id="o3" type="number" inputmode="numeric" min="0" aria-label="床までの窓の数"></div>
+      <div class="tm"><span>ほか</span><input id="o4" type="number" inputmode="decimal" min="0" step="any" aria-label="ほかに塗らない広さ"><span>㎡</span></div>
+    </div></div>
+</div>
+
+<div class="opts" id="p1">
+  <h3>② ペンキ <button type="button" class="i" data-tip="缶の裏に「塗り面積」が書いてあります。買う物が決まっていれば、その数字に合わせてください。" aria-label="説明">i</button></h3>
+  <div><div class="lbl">塗る回数 <button type="button" class="i" data-tip="うすく2回塗ると、むらになりにくくなります。こい色の壁を白くするときなどは、3回いることもあります。" aria-label="説明">i</button></div>
+    <div class="md n3"><label><input type="radio" name="ct" value="1">1回</label><label><input type="radio" name="ct" value="2" checked>2回</label><label><input type="radio" name="ct" value="3">3回</label></div></div>
+  <div><div class="lbl"><label for="cv">1Lで塗れる広さ（1回塗り）</label> <button type="button" class="i" data-tip="室内の壁用の水性ペンキは、1Lで7〜9㎡くらいの物が多めです。缶に「1.6Lで11〜14㎡」とあれば、11÷1.6＝約7です。2回塗りの広さが書いてある缶は、その2倍にしてください。" aria-label="説明">i</button></div>
+    <select id="cv"><option value="4">4㎡（ざらざらの壁・コンクリート）</option><option value="5">5㎡</option><option value="6">6㎡</option><option value="7" selected>7㎡（室内の壁のめやす）</option><option value="8">8㎡</option><option value="9">9㎡</option><option value="10">10㎡</option><option value="12">12㎡</option></select></div>
+  <div class="g2">
+    <div><div class="lbl"><label for="cn">1缶の量</label> <button type="button" class="i" data-tip="買う予定の缶の大きさです。入れると、何缶いるかを出します。" aria-label="説明">i</button></div><div class="tm"><input id="cn" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 1.6"><span>L</span></div></div>
+    <div><div class="lbl"><label for="cp">1缶の値段</label> <button type="button" class="i" data-tip="入れると、ペンキ代の合計が出ます。" aria-label="説明">i</button></div><div class="tm"><input id="cp" type="number" inputmode="numeric" min="0" placeholder="例: 2500"><span>円</span></div></div>
+  </div>
+  <div class="quick" id="cq"><button type="button" data-v="0.7">0.7L</button><button type="button" data-v="1.6">1.6L</button><button type="button" data-v="5">5L</button><button type="button" data-v="10">10L</button></div>
+</div>
+
+<div class="opts" id="p2" hidden>
+  <h3>② 壁紙 <button type="button" class="i" data-tip="壁紙は、天井から床までの長さに切った物を横にならべて貼ります。だから、広さではなく「何枚ならぶか」で計算します。" aria-label="説明">i</button></h3>
+  <div><div class="lbl"><label for="ww">壁紙の幅</label> <button type="button" class="i" data-tip="国産の壁紙は約92cmが多く、つなぎ目を少し重ねて切るので、90cmとして数えます。輸入壁紙は53cmくらいが多めです。" aria-label="説明">i</button></div>
+    <select id="ww"><option value="0.9">約92cm（重ねる分を引いて90cm）</option><option value="0.53">53cm（輸入壁紙に多い）</option><option value="0.52">52cm</option><option value="0.5">50cm</option><option value="0.45">45cm（シール式に多い）</option></select></div>
+  <div class="g2">
+    <div><div class="lbl"><label for="wr">柄のくり返し</label> <button type="button" class="i" data-tip="同じ柄が何cmごとに出てくるかです。「リピート」と書いてあります。となりと柄を合わせるため、1枚の長さが長くなります。無地なら空欄です。" aria-label="説明">i</button></div><div class="tm"><input id="wr" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 32"><span>cm</span></div></div>
+    <div><div class="lbl"><label for="wl">1巻きの長さ</label> <button type="button" class="i" data-tip="10m巻きなど、巻いた物を買うときに入れます。1巻きから取れる枚数で、何巻きいるかを出します。1m単位で買うなら空欄にします。" aria-label="説明">i</button></div><div class="tm"><input id="wl" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 10"><span>m</span></div></div>
+  </div>
+  <div><div class="lbl"><label for="wp">値段（1巻き、または1m）</label> <button type="button" class="i" data-tip="「1巻きの長さ」を入れたときは1巻きの値段、空欄のときは1mの値段を入れます。" aria-label="説明">i</button></div><div class="tm"><input id="wp" type="number" inputmode="numeric" min="0" placeholder="例: 500"><span>円</span></div></div>
+</div>
+
+<div class="opts" id="p3" hidden>
+  <h3>② 床材 <button type="button" class="i" data-tip="クッションフロアやカーペットなど、長いシートで売っている物は「シート」、1枚ずつならべる物は「タイル・板」です。" aria-label="説明">i</button></h3>
+  <div class="md"><label><input type="radio" name="ft" id="ft1" value="s" checked>シート<small>クッションフロアなど</small></label><label><input type="radio" name="ft" id="ft2" value="t">タイル・板<small>1枚ずつならべる</small></label></div>
+  <div class="g2 fs">
+    <div><div class="lbl"><label for="fw">シートの幅</label> <button type="button" class="i" data-tip="クッションフロアは182cmが多めです。91cmの物もあります。" aria-label="説明">i</button></div><div class="tm"><input id="fw" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 182"><span>cm</span></div></div>
+    <div><div class="lbl"><label for="fr">柄のくり返し</label> <button type="button" class="i" data-tip="シートを2枚以上ならべるとき、柄を合わせるために1枚ごとに足す長さです。商品の「リピート」の、たての長さを入れます。気にしないなら空欄です。" aria-label="説明">i</button></div><div class="tm"><input id="fr" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 90"><span>cm</span></div></div>
+  </div>
+  <div class="fs"><div class="lbl"><label for="fp">1mの値段</label> <button type="button" class="i" data-tip="シートを1m切ってもらうときの値段です。10cm単位の値段なら10倍にします。" aria-label="説明">i</button></div><div class="tm"><input id="fp" type="number" inputmode="numeric" min="0" placeholder="例: 1200"><span>円</span></div></div>
+  <div class="ftl" hidden><div class="lbl">1枚の大きさ <button type="button" class="i" data-tip="タイルや板1枚の、たてとよこです。商品の説明にあります。" aria-label="説明">i</button></div>
+    <div class="g2"><div class="tm"><input id="ta" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 50" aria-label="1枚のたて"><span>×</span></div><div class="tm"><input id="tb" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 50" aria-label="1枚のよこ"><span>cm</span></div></div>
+    <div class="quick" id="tq" style="margin-top:8px"><button type="button" data-v="50,50">50×50</button><button type="button" data-v="45.7,45.7">45.7×45.7</button><button type="button" data-v="91.4,15.2">91.4×15.2</button></div></div>
+  <div class="ftl" hidden><div class="lbl">予備の分 <button type="button" class="i" data-tip="はしで切って使えなくなる分と、失敗したときの分です。まっすぐならべるなら5〜10%、板をずらしてならべたり、ななめに貼るなら多めにします。" aria-label="説明">i</button></div>
+    <div class="md n3"><label><input type="radio" name="lo" value="5">5%</label><label><input type="radio" name="lo" value="10" checked>10%</label><label><input type="radio" name="lo" value="15">15%</label></div></div>
+  <div class="g2 ftl" hidden>
+    <div><div class="lbl"><label for="tn">1箱の枚数</label> <button type="button" class="i" data-tip="箱で売っているときに入れます。1枚ずつ買えるなら空欄にします。" aria-label="説明">i</button></div><div class="tm"><input id="tn" type="number" inputmode="numeric" min="0" placeholder="例: 10"><span>枚</span></div></div>
+    <div><div class="lbl"><label for="tp">値段</label> <button type="button" class="i" data-tip="「1箱の枚数」を入れたときは1箱の値段、空欄のときは1枚の値段を入れます。" aria-label="説明">i</button></div><div class="tm"><input id="tp" type="number" inputmode="numeric" min="0" placeholder="例: 5000"><span>円</span></div></div>
+  </div>
+</div>
+<div class="res" id="res"></div>
+
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>使い方</h2>
+<p>最後の壁を塗っている途中で、ペンキが底をつく。買い足しに行く間に、塗りかけの境目がかわいて筋になる…。部屋のDIYでは、買う前の計算がいちばんの近道です。メジャーで部屋の<b>たて・よこ・高さ</b>をはかり、使う物をえらぶと、買う量と費用が出ます。</p>
+<h2>ペンキは「広さ×回数」</h2>
+<p>壁の広さは、部屋のまわりの長さ×高さです。そこから窓とドアの分を引き、塗る回数をかけて、1Lで塗れる広さで割ります。<mark class="k">缶に書いてある塗り面積が「1回塗り」か「2回塗り」かを、かならず確かめてください</mark>。取りちがえると、量が2倍ちがってしまいます。下地用の<mark class="t">シーラー</mark>を先に塗るときは、別に用意します。</p>
+<h2>壁紙は「何枚ならぶか」</h2>
+<p>壁紙は、天井から床までの長さに切ってならべます。1枚の長さは、高さに切り落とす分の10cmを足した長さ。柄のある壁紙は、<mark class="t">リピート</mark>（柄のくり返し）の長さで切り上げます。窓やドアの上下にも貼るので、このツールでは引かずに計算しています。そのぶん、少し余ることがあります。</p>
+<h2>床材は「向き」で変わる</h2>
+<p>同じ広さの部屋でも、<mark class="t">クッションフロア</mark>をどちら向きに敷くかで、買う長さが変わります。このツールは2つの向きをくらべて、短くすむほうを出します。1枚の長さには、壁ぎわで切る分として20cmを足しています。タイルや板は、広さに予備の分を足して枚数を出します。</p>
+<h2>買う前にもう一度</h2>
+<p>後から買い足すと、作られた時期のちがいで色がわずかに変わることがあります。<mark class="k">同じ日に、少し多めに買う</mark>と安心です。借りている部屋では、塗ったり貼ったりする前に、大家さんや管理会社に確かめましょう。計算はめやすで、入力した内容がこの端末の外に送られることはありません。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>ペンキ・壁紙・床材から、使う物をえらびます。</li><li>部屋のたて・よこ・高さをm（メートル）で入れます。</li><li>商品の大きさと値段を入れると、何缶・何m・何枚と、費用が出ます。</li></ol>
+  <div class="tips">💡 1面だけ色を変えたいときは「壁1面だけ」をえらびます。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+const $=id=>document.getElementById(id),qa=s=>[...document.querySelectorAll(s)];
+const num=id=>{const v=parseFloat($(id).value);return isFinite(v)&&v>0?v:0};
+const rv=n=>document.querySelector('input[name='+n+']:checked').value;
+const f=(x,d=1)=>(Math.round((x+1e-9)*10**d)/10**d).toLocaleString('ja-JP',{maximumFractionDigits:d});
+const up=x=>Math.ceil(x-1e-6),up1=x=>Math.ceil(x*10-1e-6)/10; // 切り上げ（1の位・0.1の位）
+const tip=(t,x)=>`${t} <button type="button" class="i" data-tip="${x}" aria-label="説明">i</button>`;
+const yen=(q,p,u)=>p?`<div class="sub">費用のめやす: ${f(p,0)}円 × ${f(q)}${u} ＝ <b>${f(q*p,0)}円</b></div>`:'';
+let share='';
+// 壁の図（wall=[幅…]、st=1枚の幅。0なら線なし）
+function walls(ws,h,st){
+  const T=ws.reduce((x,y)=>x+y,0),g=8,s=(320-g*(ws.length-1))/T,H=Math.min(120,h*s),k=ws.length>1;let x=0,o='';
+  ws.forEach((w,i)=>{const W=w*s;o+=`<rect x="${x+.75}" y="20" width="${W-1.5}" height="${H}" fill="${st?'#eff6ff':'#dbeafe'}" stroke="#2563eb" stroke-width="1.5"/>`;
+    if(st)for(let j=1;j<up(w/st);j++)o+=`<path d="M${x+j*st*s} 20V${20+H}" stroke="#60a5fa" stroke-dasharray="4 3"/>`;
+    o+=`<text x="${x+W/2}" y="14" font-size="11" text-anchor="middle" fill="#475569">${f(w,2)}m${st?'・'+up(w/st)+'枚':''}</text>`;x+=W+g});
+  return `<svg viewBox="0 0 320 ${H+(k?36:24)}" role="img" aria-label="壁の図">${o}${k?`<text x="160" y="${H+33}" font-size="11" text-anchor="middle" fill="#6b7280">4つの壁を広げた図（高さ${f(h,2)}m）</text>`:''}</svg>`;
+}
+// 床を上から見た図（len の向きに n 枚のシートをならべる）
+function floor(len,wid,w,n){
+  const s=Math.min(280/len,150/wid),L=len*s,W=wid*s,x0=(320-L)/2;let o='';
+  for(let i=0;i<n;i++){const y=i*w*s,hh=Math.min(w*s,W-y);o+=`<rect x="${x0}" y="${8+y}" width="${L}" height="${hh}" fill="${i%2?'#fde68a':'#fef3c7'}" stroke="#d97706"/><text x="160" y="${8+y+hh/2+4}" font-size="12" text-anchor="middle" fill="#92400e">${i+1}枚目</text>`}
+  return `<svg viewBox="0 0 320 ${W+30}" role="img" aria-label="シートのならべ方">${o}<text x="160" y="${W+25}" font-size="11" text-anchor="middle" fill="#6b7280">上から見た部屋（左右 ${f(len,2)}m・上下 ${f(wid,2)}m）</text></svg>`;
+}
+function calc(){
+  const m=rv('mode'),fl=m==='3',one=!fl&&rv('wh')==='o',tl=rv('ft')==='t';
+  $('d-wh').hidden=fl;$('d-h').hidden=fl;$('d-b').hidden=one;$('rq').hidden=one;$('d-ce').hidden=fl||one;$('d-op').hidden=m!=='1';
+  $('l-a').textContent=one?'壁の幅':'たて';[1,2,3].forEach(i=>$('p'+i).hidden=m!==String(i));
+  qa('.fs').forEach(e=>e.hidden=tl);qa('.ftl').forEach(e=>e.hidden=!tl);
+  const a=num('a'),b=num('b'),h=num('h'),ce=$('ce').checked&&!one&&!fl;share='';
+  const put=t=>$('res').innerHTML=t,need=t=>put(`<div class="sub" style="margin:0">${t}を入れると、ここに必要な量が出ます。</div>`);
+  const big=[['a',a],['b',one?0:b],['h',fl?0:h]].some(r=>r[1]>30)?'<p class="warn">部屋の大きさが30mをこえています。単位はm（メートル）です。cmで入れていないか確かめてください。</p>':'';
+  if(big)return put(big);
+  if(fl)return a&&b?floorCalc(a,b,tl,put,need):need('部屋のたてとよこ');
+  if(!a||!h||!one&&!b)return need(one?'壁の幅と高さ':'部屋のたて・よこ・高さ');
+  const ws=one?[a]:[a,b,a,b],per=ws.reduce((x,y)=>x+y,0);
+  if(m==='1'){
+    const W=per*h,C=ce?a*b:0,op=Math.floor(num('o1'))*1.6+Math.floor(num('o2'))*1.815+Math.floor(num('o3'))*3.3+num('o4'),A=W+C-op,ct=+rv('ct'),cv=+$('cv').value;
+    if(A<=0)return put('<p class="warn">窓やドアの広さが、壁の広さ以上になっています。数を確かめてください。</p>');
+    const L=A*ct/cv,cn=num('cn');
+    let o=`<div class="lb">${tip('必要なペンキ','塗る広さ×塗る回数÷1Lで塗れる広さです。ローラーに残る分もあるので、ぎりぎりのときは少し多めに買ってください。')}</div><div class="big">約 ${f(up1(L))}L<small>（${ct}回塗り）</small></div>`;
+    if(cn){const k=up(L/cn),r=k*cn-L;o+=`<div class="sub">${f(cn,2)}L入りなら <b>${k}缶</b>（約${f(r)}Lあまります）</div>${r<L*.05?'<p class="warn">あまりがほとんどありません。もう少し多く用意すると安心です。</p>':''}${yen(k,num('cp'),'缶')}`;share+=`${f(cn,2)}L入り ${k}缶\n`}
+    o+=`<div class="sub">塗る広さ: <b>${f(A)}㎡</b><br>壁 ${f(per,2)}m × 高さ ${f(h,2)}m ＝ ${f(W)}㎡${C?`<br>天井 ${f(a,2)} × ${f(b,2)} ＝ ＋${f(C)}㎡`:''}${op?`<br>窓・ドアなど −${f(op)}㎡`:''}<br>${f(A)}㎡ × ${ct}回 ÷ ${cv}㎡ ＝ ${f(L,2)}L</div>`+walls(ws,h,0);
+    share=`ペンキ 約${f(up1(L))}L（${f(A)}㎡・${ct}回塗り）\n`+share;return put(o)}
+  const w=+$('ww').value,r=num('wr')/100,cut=x=>r?up((x+.1)/r)*r:x+.1,n=ws.reduce((s,x)=>s+up(x/w),0),c1=cut(h);
+  const cl=ce?Math.max(a,b):0,cn=ce?up(Math.min(a,b)/w):0,c2=ce?cut(cl):0,M=n*c1+cn*c2,wl=num('wl'),wp=num('wp');
+  let o='';
+  if(wl){
+    const k1=Math.floor(wl/c1+1e-6),k2=ce?Math.floor(wl/c2+1e-6):1;if(!k1||!k2)return put(`<p class="warn">1巻き ${f(wl)}m から、1枚（${f(k1?c2:c1,2)}m）が取れません。もっと長い巻きをえらんでください。</p>`);
+    // 壁の分を取ったあとの残りは使わない前提（安全側）
+    const R=up(n/k1)+(ce?up(cn/k2):0);o=`<div class="lb">${tip('必要な壁紙','1巻きから何枚取れるかを数えて、巻きの数にしています。')}</div><div class="big">${R}巻き<small>（${f(wl)}m巻き）</small></div><div class="sub">1巻きから ${f(c1,2)}m が ${k1}枚取れます${ce?`（天井用は ${k2}枚）`:''}。</div>${yen(R,wp,'巻き')}`;share=`壁紙 ${R}巻き（${f(wl)}m巻き）\n`}
+  else{const B=up(M);o=`<div class="lb">${tip('必要な壁紙','1枚の長さ×枚数を、1m単位に切り上げた長さです。')}</div><div class="big">約 ${B}m</div>${yen(B,wp,'m')}`;share=`壁紙 約${B}m\n`}
+  o+=`<div class="sub">壁: 1枚 <b>${f(c1,2)}m</b> × <b>${n}枚</b> ＝ ${f(n*c1)}m<br>1枚の長さ: 高さ ${f(h,2)}m ＋ 切り落とす分 0.1m${r?` → 柄 ${f(r*100)}cm の ${up((h+.1)/r)}回分に切り上げ`:''}${ce?`<br>天井: 1枚 ${f(c2,2)}m × ${cn}枚 ＝ ${f(cn*c2)}m`:''}</div>`+walls(ws,h,w)+'<div class="note">窓やドアの分は引いていません。大きな窓があると、その分あまります。</div>';
+  share+=`1枚 ${f(c1,2)}m × ${n}枚${ce?`、天井 ${f(c2,2)}m × ${cn}枚`:''}`;put(o);
+}
+function floorCalc(a,b,tl,put,need){
+  const A=a*b;
+  if(!tl){
+    const w=num('fw')/100,r=num('fr')/100;if(!w)return need('シートの幅');
+    const way=(len,wid)=>{const n=up(wid/w),one=up1(len+.2+(n>1?r:0));return {len,wid,n,one,t:n*one}},p=[way(a,b),way(b,a)].sort((x,y)=>x.t-y.t||x.n-y.n),q=p[0];
+    share=`床のシート ${f(q.t)}m（幅${f(w*100)}cm）\n${f(q.one)}m × ${q.n}枚`;
+    return put(`<div class="lb">${tip('必要な長さ','1枚の長さ×枚数です。2つの向きをくらべて、短くすむほうを出しています。')}</div><div class="big">${f(q.t)}m<small>（幅${f(w*100)}cm）</small></div><div class="sub">${f(q.len,2)}mの向きに、<b>${f(q.one)}m × ${q.n}枚</b><br>1枚の長さ: ${f(q.len,2)}m ＋ 切り落とす分 0.2m${q.n>1&&r?` ＋ 柄合わせ ${f(r,2)}m`:''}（10cm単位で切り上げ）</div>${yen(q.t,num('fp'),'m')}${floor(q.len,q.wid,w,q.n)}${Math.abs(p[1].t-q.t)>.05?`<div class="sub">もう1つの向きだと ${f(p[1].one)}m × ${p[1].n}枚 ＝ ${f(p[1].t)}m</div>`:''}${q.n*w-q.wid<.05?'<p class="warn">シートの幅の余りがほとんどありません。壁が少しでも曲がっていると足りなくなるので、よくはかってください。</p>':''}<div class="note">広さは ${f(A)}㎡です。</div>`)}
+  const x=num('ta')/100,y=num('tb')/100;if(!x||!y)return need('タイルや板の1枚の大きさ');
+  const lo=+rv('lo'),n=up(A*(1+lo/100)/(x*y)),tn=Math.floor(num('tn')),k=tn?up(n/tn):n,gr=Math.min(up(a/x)*up(b/y),up(a/y)*up(b/x));
+  share=`床材 ${n}枚${tn?`（${tn}枚入り ${k}箱）`:''}・${f(A)}㎡`;
+  put(`<div class="lb">${tip('必要な枚数','床の広さに予備の分を足し、1枚の広さで割って切り上げた数です。')}</div><div class="big">${n.toLocaleString()}枚${tn?`<small>（${tn}枚入り ${k}箱）</small>`:''}</div>${yen(k,num('tp'),tn?'箱':'枚')}<div class="sub">床の広さ: ${f(a,2)} × ${f(b,2)} ＝ <b>${f(A)}㎡</b><br>1枚の広さ: ${f(x*y,3)}㎡（予備なしなら ${up(A/(x*y))}枚分）</div>${Math.abs(x-y)<1e-9?`<div class="sub">切れはしを1つも使い回さずにならべると、${gr}枚です。${gr>n?`あと${gr-n}枚あると、はしをきれいにそろえやすくなります。`:''}</div>`:''}`);
+}
+[['rq',['a','b']],['cq',['cn']],['tq',['ta','tb']]].forEach(([q,ids])=>$(q).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.v.split(',');ids.forEach((k,i)=>{$(k).value=v[i];$(k).dispatchEvent(new Event('input',{bubbles:true}))})}));
+const mainEl=document.querySelector('main');['input','change'].forEach(t=>mainEl.addEventListener(t,e=>{if(!e.target.closest('.memo'))calc()}));
+window.btShare=()=>share.trim();
+calc();window.addEventListener('load',calc);
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
