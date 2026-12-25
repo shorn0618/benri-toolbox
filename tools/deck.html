@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>カードゲームの確率計算｜デッキに何枚入れると最初の手札に来る？（超幾何分布・マリガン・コンボ） | べんりツール箱</title>
+<meta name="description" content="デッキの枚数と入れた枚数から、最初の手札や数ターン後に引ける確率を計算する無料ツール。何枚入れるとよいか、2〜3種類のコンボがそろう確率、引きなおし（マリガン）込みの確率も可能。40枚・50枚・60枚デッキやトランプに。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.note{font-size:.85rem;color:var(--sub)}
+.opts>div{min-width:0}
+.opts h3{font-size:.95rem;margin:4px 0 0;display:flex;align-items:center;gap:6px}
+.md{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0 12px}
+.md.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.md label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-align:center;min-height:46px;padding:6px 4px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:700;font-size:.9rem;line-height:1.35;cursor:pointer}
+.md small{font-weight:500;font-size:.72rem;color:var(--sub)}
+.md input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0}
+.md label:has(input:checked){background:var(--accent);color:#fff;border-color:var(--accent)}
+.md label:has(input:checked) small{color:#dbeafe}
+.md label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts .md{margin:0}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g2>div{min-width:0}
+.tm{display:flex;align-items:center;gap:6px}
+.opts .tm input{width:100%;min-width:0;font-size:16px}
+.opts select{width:100%;font-size:16px}
+.tm span{flex:none;font-size:.9rem;white-space:nowrap}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.quick button{padding:6px 11px;font-size:.84rem;min-height:36px;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.7rem;font-weight:800;color:#1d4ed8;line-height:1.35;overflow-wrap:anywhere}
+.res .big small{font-size:.95rem;font-weight:600;color:var(--sub)}
+.res .sub{margin:6px 0 0;font-size:.92rem;line-height:1.8}
+.res svg{display:block;width:100%;height:auto;margin:10px 0 2px}
+.res ol,.res ul{margin:8px 0 0;padding-left:1.4em;line-height:1.8;font-size:.95rem}
+.warn{color:#b45309;font-weight:700;line-height:1.6;margin:6px 0 0;font-size:.92rem}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+.tw table{width:100%;border-collapse:collapse;font-size:.9rem}
+.tw th,.tw td{border-bottom:1px solid var(--line);padding:8px;text-align:right;white-space:nowrap}
+.tw th:first-child,.tw td:first-child{text-align:left}
+.tw th{background:#f8fafc;color:var(--sub);font-size:.8rem}
+.tw tr:last-child td{border-bottom:0}
+.tw tr.on td{background:#eff6ff;font-weight:700}
+.md.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g2{align-items:end}
+@media(max-width:350px){.md label{font-size:.8rem}.md small{font-size:.66rem}}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:8px 0 4px}.kv div{background:#f1f5f9;border-radius:10px;padding:7px 4px;text-align:center;display:flex;flex-direction:column;justify-content:center}.kv span{display:block;font-size:.78rem;color:var(--sub);font-weight:700;line-height:1.4}.kv b{font-size:1.15rem}
+.br{display:grid;gap:5px;margin:6px 0}.br div{display:grid;grid-template-columns:2.6em minmax(0,1fr) 5.2em;gap:8px;align-items:center;font-size:.9rem}.br i{display:block;height:14px;background:#f1f5f9;border-radius:4px;overflow:hidden}.br u{display:block;height:100%;background:#60a5fa}.br b{text-align:right}.st{overflow-wrap:anywhere}sub{font-size:.7em}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>カードゲームの引く確率</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">デッキに入れた枚数から、ほしいカードを引ける確率を出します。何枚入れるとよいかの表つき。2〜3種類がそろう確率、引きなおし込みの計算も可能。</p>
+<p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
+<div class="md "><label><input type="radio" name="mode" id="m1" value="1" checked><span>1種類</span><small>〇枚以上引く</small></label><label><input type="radio" name="mode" id="m2" value="2"><span>組み合わせ</span><small>2〜3種類そろえる</small></label></div>
+<div class="opts">
+  <h3>① デッキ <button type="button" class="i" data-tip="ゲームのルールに合わせて、山札全体の枚数を入れます。" aria-label="説明">i</button></h3>
+  <div id="d-n"><div class="lbl"><label for="n">デッキの枚数</label> <button type="button" class="i" data-tip="シャッフルする山札の、全部の枚数です。" aria-label="説明">i</button></div><div class="tm"><input id="n" type="number" inputmode="numeric" min="0" step="1" placeholder="例: 60"><span>枚</span></div></div>
+  <div class="quick" id="nq"><button type="button" data-v="40">40枚</button><button type="button" data-v="50">50枚</button><button type="button" data-v="52">トランプ 52枚</button><button type="button" data-v="60">60枚</button></div>
+  <div id="x1" class="g2"><div id="d-k"><div class="lbl"><label for="k">入れている枚数</label> <button type="button" class="i" data-tip="引きたいカードを、デッキに何枚入れているかです。同じ役目のカードは、まとめて数えられます。" aria-label="説明">i</button></div><div class="tm"><input id="k" type="number" inputmode="numeric" min="0" step="1" placeholder="例: 4"><span>枚</span></div></div><div id="d-m"><div class="lbl"><label for="m">ほしい枚数</label> <button type="button" class="i" data-tip="何枚以上引ければよいかです。空欄なら、1枚以上として計算します。" aria-label="説明">i</button></div><div class="tm"><input id="m" type="number" inputmode="numeric" min="0" step="1" placeholder="1"><span>枚以上</span></div></div></div>
+  <div id="x2"><p class="note" style="margin:0 0 6px">それぞれ1枚以上そろう確率を出します。</p><div class="g2"><div id="d-ka"><div class="lbl"><label for="ka">カードAの枚数</label> <button type="button" class="i" data-tip="1種類目のカードを、デッキに何枚入れているかです。" aria-label="説明">i</button></div><div class="tm"><input id="ka" type="number" inputmode="numeric" min="0" step="1" placeholder="例: 4"><span>枚</span></div></div><div id="d-kb"><div class="lbl"><label for="kb">カードBの枚数</label> <button type="button" class="i" data-tip="2種類目のカードの枚数です。カードAと重ならないように数えます。" aria-label="説明">i</button></div><div class="tm"><input id="kb" type="number" inputmode="numeric" min="0" step="1" placeholder="例: 4"><span>枚</span></div></div><div id="d-kc"><div class="lbl"><label for="kc">カードCの枚数</label> <button type="button" class="i" data-tip="3種類目があれば入れます。2種類だけなら空欄のままにします。" aria-label="説明">i</button></div><div class="tm"><input id="kc" type="number" inputmode="numeric" min="0" step="1" placeholder="なければ空欄"><span>枚</span></div></div></div></div>
+  <h3>② 引く枚数 <button type="button" class="i" data-tip="最初の手札と、そのあとに引く枚数です。" aria-label="説明">i</button></h3>
+  <div class="g2"><div id="d-h"><div class="lbl"><label for="h">最初の手札</label> <button type="button" class="i" data-tip="ゲームの最初に配る枚数です。" aria-label="説明">i</button></div><div class="tm"><input id="h" type="number" inputmode="numeric" min="0" step="1" placeholder="例: 7"><span>枚</span></div></div><div id="d-d"><div class="lbl"><label for="d">そのあと引く枚数</label> <button type="button" class="i" data-tip="毎ターンのドローや、カードの効果で引く枚数の合計です。" aria-label="説明">i</button></div><div class="tm"><input id="d" type="number" inputmode="numeric" min="0" step="1" placeholder="例: 3"><span>枚</span></div></div><div id="d-r"><div class="lbl"><label for="r">引きなおせる回数</label> <button type="button" class="i" data-tip="最初の手札にほしいカードがなかったとき、全部もどして切りなおし、同じ枚数を引きなおせる回数です。" aria-label="説明">i</button></div><div class="tm"><input id="r" type="number" inputmode="numeric" min="0" step="1" placeholder="例: 1"><span>回</span></div></div><div id="d-t"><div class="lbl"><label for="t">目標の確率（あれば）</label> <button type="button" class="i" data-tip="「80%以上で引きたい」のように入れると、何枚入れるとよいかが出ます。1種類のときだけ使います。" aria-label="説明">i</button></div><div class="tm"><input id="t" type="number" inputmode="numeric" min="0" step="1" placeholder="例: 80"><span>%</span></div></div></div>
+</div>
+<div class="res" id="res" aria-live="polite"></div>
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>デッキの確率の考え方</h2>
+<p>「このカード、4枚入れておけば最初の手札に来るかな？」という感覚を、数字で確かめるツールです。トレーディングカードゲームのデッキ作りや、トランプの確率の勉強に使えます。</p>
+<h3>ガチャの確率とはちがう</h3>
+<p>ガチャは、何回引いても1回ごとの確率が同じです。いっぽうカードは、引いた分だけ山札がへるので、1枚引くたびに確率が変わります。数学ではこの分け方を<mark class="t">超幾何分布</mark>といい、高校の「引いたくじをもどさない」確率と同じ考え方です。<mark class="k">コツは、「1枚以上引ける確率」を直接出さずに、「1枚も引けない確率」を出して1からひくことです。</mark></p>
+<h3>枚数のめやす</h3>
+<p><b>60枚</b>のデッキに<b>4枚</b>入れたカードが、最初の手札<b>7枚</b>に1枚以上ある確率は<b>39.9%</b>です。4枚入れても、半分より少ないことが分かります。かならず最初に使いたいカードは、同じ役目のカードや、山札から探してくるカードも合わせて枚数を数えると、実際の感覚に近くなります。</p>
+<h3>2種類そろえる</h3>
+<p>「AとBがそろったら強い」という<mark class="t">コンボ</mark>は、思ったよりそろいません。「組み合わせ」で、両方が1枚以上ある確率を調べられます。カードを1枚ふやしたときに何%上がるかを見ると、どちらをふやすとよいかも分かります。</p>
+<h3>引きなおし</h3>
+<p><mark class="t">引きなおし</mark>（マリガン）は、最初の手札にほしいカードがないとき、全部もどして切りなおし、同じ枚数を引く、というルールで計算しています。<mark class="k">引きなおすと手札がへるルールや、一部だけ交換するルールでは、確率が変わります。</mark></p>
+<p>山札から別の場所へ、見ないで置くカード（サイドやシールドなど）があっても、どこに行くかは運しだいなので、手札に来る確率はこの計算と同じです。ただし、そのカードが山札に残っているかどうかを確かめたあとは、残りの山札の枚数で計算しなおしてください。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>デッキの枚数と、引きたいカードを入れている枚数を入れます。</li><li>最初の手札と、そのあと引く枚数を入れます。</li><li>確率と、入れる枚数をかえたときの表が出ます。</li></ol>
+  <div class="tips">💡 同じ役目のカードは、合わせて1種類として数えると実際の感覚に近くなります。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+
+const $=i=>document.getElementById(i),rv=n=>document.querySelector(`input[name=${n}]:checked`).value,num=i=>parseFloat($(i).value)||0;
+const tip=(l,x)=>`${l} <button type="button" class="i" data-tip="${x}" aria-label="説明">i</button>`,big=(l,t,x)=>`<div class="lb">${tip(l,x)}</div><div class="big">${t}</div>`;
+const LF=[0];for(let i=1;i<=1000;i++)LF[i]=LF[i-1]+Math.log(i);
+const C=(a,b)=>b<0||b>a?-Infinity:LF[a]-LF[b]-LF[a-b],pmf=(N,K,n,x)=>Math.exp(C(K,x)+C(N-K,n-x)-C(N,n)); // もどさずに引く（超幾何分布）
+const atl=(N,K,n,m)=>{let s=0;for(let x=0;x<m;x++)s+=pmf(N,K,n,x);return Math.max(0,Math.min(1,1-s))};
+const all=(N,ks,n)=>{let s=0;for(let b=0;b<1<<ks.length;b++){let k=0,c=0;ks.forEach((x,i)=>{if(b>>i&1){k+=x;c++}});s+=(c%2?-1:1)*pmf(N,k,n,0)}return Math.max(0,Math.min(1,s))}; // 全種類1枚以上（ふくむ・ふくまないの足し引き）
+const pc=p=>p<=1e-12?'0%':p>=1-1e-12?'100%':p<.0005?'0.1%未満':p>=.9995?'99.9%以上':(Math.round(p*1000)/10).toFixed(1)+'%';
+const kai=p=>p<=1e-12?'引けません':p>=.9995?'ほぼ必ず':p>=.5?`10回に約${(p*10).toFixed(p*10%1<.05||p*10%1>.95?0:1)}回`:`約${(1/p).toFixed(1/p<10?1:0).replace('.0','')}回に1回`;
+let share='';
+function calc(){
+  const two=rv('mode')==='2';$('x1').hidden=two;$('x2').hidden=!two;$('d-t').hidden=two;share='';
+  const put=t=>$('res').innerHTML=t,ask=t=>put(`<div class="sub" style="margin:0">${t}</div>`),bad=t=>put(`<p class="warn" style="margin:0">${t}</p>`);
+  const N=num('n'),H=num('h'),D=num('d'),r=num('r'),m=num('m')||1,ks=two?['ka','kb','kc'].map(num).filter(x=>x):[num('k')],T=num('t')/100;
+  if([N,H,D,r,m,...ks].some(x=>x<0||x%1))return bad('枚数と回数は、0以上の整数で入れてください。');if(N>1000)return bad('デッキは1000枚までで計算できます。');
+  if(!N||!(H+D)||(two?ks.length<2:!ks[0]))return ask(`デッキの枚数・${two?'カードAとBの枚数':'入れている枚数'}・最初の手札を入れると、引ける確率が出ます。`);
+  const S=ks.reduce((a,b)=>a+b,0),n=H+D;if(S>N)return bad('引きたいカードの枚数が、デッキの枚数より多くなっています。');if(n>N)return bad('引く枚数が、デッキの枚数より多くなっています。');if(r>20)return bad('引きなおしは20回までで計算できます。');if(r&&!H)return bad('引きなおしは、最初の手札を引きなおす計算です。最初の手札の枚数を入れてください。');
+  // 引きなおしは「最初の手札で失敗したら全部もどす」。最後の手札だけ、続きのドローがつく
+  const f=(k,q)=>two?all(N,k,q):atl(N,k[0],q,m),P=(k,d=D)=>1-(1-f(k,H))**r*(1-f(k,H+d)),p0=1-(1-f(ks,H))**(r+1),p=P(ks),word=two?`${ks.length}種類が1枚ずつ以上そろう`:`${m}枚以上引ける`;
+  let h=big(`${word}確率`,`${pc(p)} <small>${kai(p)}</small>`,'最初の手札と、そのあと引く枚数、引きなおしを全部ふくめた確率です。')+`<div class="kv"><div><span>最初の手札（${H}枚）${r?'<br>引きなおし込み':''}で</span><b>${pc(p0)}</b></div><div><span>引けない確率</span><b>${pc(1-p)}</b></div></div>`;
+  if(!two&&m>ks[0])return bad(`${ks[0]}枚しか入れていないので、${m}枚は引けません。`);
+  // ドローごとの動き
+  const mx=Math.min(N-H,Math.max(10,D)),pts=[...Array(mx+1).keys()].map(d=>P(ks,d)),X=d=>38+d*292/Math.max(1,mx),Y=v=>132-v*116;
+  if(mx>0)h+=`<div class="lb" style="margin-top:12px">${tip('引くほど、どれだけ上がる？','横は最初の手札のあとに引いた枚数、縦はそれまでに引けている確率です。オレンジの点が、いま入れている枚数です。')}</div><svg viewBox="0 0 340 162" role="img" aria-label="引く枚数と確率のグラフ">${[0,.25,.5,.75,1].map(v=>`<path d="M38 ${Y(v)}H330" stroke="#e2e8f0"/><text x="33" y="${Y(v)+4}" font-size="10.500" text-anchor="end" fill="#64748b">${v*100}%</text>`).join('')}<path d="M${pts.map((v,d)=>`${X(d).toFixed(1)} ${Y(v).toFixed(1)}`).join('L')}" fill="none" stroke="#2563eb" stroke-width="2.500"/>${mx<=20?pts.map((v,d)=>`<circle cx="${X(d)}" cy="${Y(v)}" r="3" fill="#2563eb"/>`).join(''):''}<circle cx="${X(D)}" cy="${Y(p)}" r="5.500" fill="#f97316" stroke="#fff" stroke-width="1.500"/>${[0,Math.round(mx/2),mx].map(d=>`<text x="${X(d)}" y="148" font-size="10.500" text-anchor="${d===mx?'end':'middle'}" fill="#64748b">＋${d}枚</text>`).join('')}</svg>`;
+  if(!two){
+    const K=ks[0];if(T>0){if(T>1)return bad('目標の確率は、100%までで入れてください。');let q=m;while(q<=N&&P([q])<T-1e-12)q++;h+=`<div class="sub">${pc(T)==='100%'?'100%':w1(T*100)+'%'}以上にするには、<b>${q}枚以上</b> 入れます（${q}枚で ${pc(P([q]))}）。${q<K?`いまの${K}枚なら、${K-q}枚へらしても目標に届きます。`:q>K?`いまより、あと${q-K}枚です。`:'いまの枚数がちょうどです。'}</div>`}
+    const a=Math.max(m,K-3),b=Math.min(N,Math.max(a+7,K+4));h+=`<div class="lb" style="margin-top:12px">${tip('入れる枚数をかえると','デッキに入れる枚数ごとの確率です。青い行が、いまの枚数です。')}</div><div class="tw" style="margin:6px 0"><table><tr><th>入れる枚数</th><th>最初の手札</th><th>＋${D}枚引く</th></tr>${[...Array(b-a+1).keys()].map(i=>a+i).map(k=>`<tr${k===K?' class="on"':''}><td>${k}枚</td><td>${pc(1-(1-f([k],H))**(r+1))}</td><td>${pc(P([k]))}</td></tr>`).join('')}</table></div>`;
+    const xs=[...Array(Math.min(K,n)+1).keys()].map(x=>[x,pmf(N,K,n,x)]).filter(x=>x[1]>=.0005||x[0]<=1).slice(0,9);
+    h+=`<div class="lb" style="margin-top:12px">${tip('何枚引く？','引きなおしをしないで、全部で'+n+'枚引いたときの、引ける枚数ごとの確率です。')}</div><div class="br">${xs.map(([x,v])=>`<div><span>${x}枚</span><i><u style="width:${(v*100).toFixed(1)}%"></u></i><b>${pc(v)}</b></div>`).join('')}</div><div class="sub">平均すると ${w1(n*K/N)}枚 引きます。</div>`}
+  const st=[],fr=(k,q)=>{const a=[...Array(q).keys()].map(i=>`${N-k-i}/${N-i}`);return q>5?a.slice(0,3).join(' × ')+` × … × ${a[q-1]}`:a.join(' × ')};
+  if(!two&&m===1&&n>N-ks[0])st.push(`ほかのカードは ${N-ks[0]}枚 しかないので、${n}枚引けば、かならず1枚以上引ける: <b>100%</b>`);
+  else if(!two&&m===1)st.push(`先に「${n}枚引いて、1枚も引けない確率」を出す: ${fr(ks[0],n)} ＝ ${pc(pmf(N,ks[0],n,0))}`,`1 からひくと、1枚以上引ける確率: <b>${pc(f(ks,n))}</b>`);
+  else if(!two)st.push(`${n}枚引いて x枚 引ける確率 ＝ <sub>${ks[0]}</sub>C<sub>x</sub> × <sub>${N-ks[0]}</sub>C<sub>${n}−x</sub> ÷ <sub>${N}</sub>C<sub>${n}</sub>`,`0枚から${m-1}枚までの確率をたすと ${pc(1-f(ks,n))}。1 からひいて <b>${pc(f(ks,n))}</b>`);
+  else{const L=['A','B','C'],z=k=>pmf(N,k,n,0);st.push(`${n}枚引いて1枚も引けない確率: ${ks.map((k,i)=>`${L[i]} ${pc(z(k))}`).join('、')}`);if(ks.length===2)st.push(`AもBも1枚もない確率: ${pc(z(S))}`,`両方そろう確率 ＝ 1 −（Aがない）−（Bがない）＋（どちらもない）＝ <b>${pc(f(ks,n))}</b>。どちらもない場合を2回ひいてしまうので、1回たしてもどす`);else st.push('「ない」確率を全部ひいて、2種類ともない分をたし、3種類ともない分をひく（重なりの調整）',`3種類そろう確率: <b>${pc(f(ks,n))}</b>`)}
+  if(r)st.push(`引きなおしを入れる: 最初の手札で引けない確率は ${pc(1-f(ks,H))}。これが${r}回続いて、最後の手札でも引けないときだけ失敗なので、合わせて <b>${pc(p)}</b>`);
+  h+=`<div class="lb" style="margin-top:12px">${tip('計算のしかた','引いたカードを山札にもどさないので、1枚引くたびに分母がへっていきます。')}</div><ol class="st">${st.map(x=>`<li>${x}</li>`).join('')}</ol>`;
+  put(h);share=`🃏 ${N}枚デッキに${two?ks.map((k,i)=>'ABC'[i]+k+'枚').join('・'):ks[0]+'枚'}、${H}枚＋${D}枚引いて${word}確率 ${pc(p)}`}
+const w1=x=>String(Math.round(x*100)/100);
+$('nq').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('n').value=b.dataset.v;$('n').dispatchEvent(new Event('input',{bubbles:true}))});
+const mainEl=document.querySelector('main');['input','change'].forEach(t=>mainEl.addEventListener(t,e=>{if(!e.target.closest('.memo'))calc()}));
+window.btShare=()=>share;
+calc();window.addEventListener('load',calc);
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
