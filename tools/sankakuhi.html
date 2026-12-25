@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>三角比と三角形の計算｜sin・cos・tan、正弦定理・余弦定理、面積を途中の式つきで（数学Ⅰ） | べんりツール箱</title>
+<meta name="description" content="角度からsin・cos・tanを出す、1つの値から残りの三角比を出す、三角形の辺と角を正弦定理・余弦定理で解く無料ツール。30度・45度・60度・120度などは√のままの答えで、図と途中の式つき。三角形の面積（ヘロンの公式も）、外接円・内接円の半径も。数学Ⅰの宿題の答え合わせに。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lv{display:block;font-size:.82rem;margin:0 0 4px;padding-top:6px}
+.lv b{display:inline-block;background:#dbeafe;color:#1d4ed8;border-radius:6px;padding:1px 8px;margin-right:4px;font-size:.78rem}
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.opts>div{min-width:0}
+.seg2{display:flex;gap:6px;margin:0 0 12px}
+.seg2 label{flex:1;position:relative;display:flex;flex-direction:column;justify-content:center;text-align:center;border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 6px;font-size:.92rem;font-weight:700;color:var(--sub);cursor:pointer;line-height:1.4}
+.seg2 small{font-weight:400}
+.seg2 input{position:absolute;left:0;opacity:0;width:1px;height:1px}
+.seg2 label:has(input:checked){background:var(--accent);border-color:var(--accent);color:#fff}
+.seg2 label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts input[type=text]{width:100%;font-size:1.15rem;letter-spacing:.03em}
+.opts select{width:100%}
+.pad{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}
+.pad button{background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;padding:0;min-height:42px;font-weight:700;font-size:1.05rem}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.read{font-size:.88rem;color:var(--sub);margin:4px 0 0;line-height:2;overflow-x:auto;white-space:nowrap}
+.read:empty{display:none}
+.read b{color:var(--text);font-size:1rem;margin-left:4px}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.85rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.75rem;font-weight:800;color:#1d4ed8;line-height:1.5;overflow-x:auto}
+.res .sub{margin:4px 0 0;font-size:.92rem;line-height:1.7}
+.stats{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+.stat .n{font-size:1.15rem;overflow-wrap:anywhere}
+.stat .n small{display:block;font-size:.8rem;font-weight:600;color:var(--sub)}
+#msg{font-weight:700;line-height:1.6;margin:4px 0 10px;color:#b45309}
+#msg:empty{display:none}
+.f{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.25;margin:0 2px;text-align:center}
+.f i{font-style:normal;padding:0 4px}.f i:first-child{border-bottom:1.8px solid currentColor}
+.res .big .f{font-size:1.4rem}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;gap:8px}
+.steps li{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;counter-increment:s}
+.steps p{margin:0 0 4px;font-size:.88rem;color:var(--sub);line-height:1.6}
+.steps p::before{content:counter(s);display:inline-block;width:1.6em;height:1.6em;line-height:1.6em;border-radius:50%;background:#dbeafe;color:#1d4ed8;font-weight:800;text-align:center;font-size:.78rem;margin-right:7px}
+.ex{font-size:1.08rem;font-weight:600;line-height:2;overflow-x:auto}
+.warn2{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:10px 14px;margin:12px 0;font-size:.9rem;line-height:1.7}
+.ex .f,.read .f{margin:5px 2px}
+.rt{white-space:nowrap}.rt i,.f i .rt i{font-style:normal;border-bottom:0!important;border-top:1.6px solid currentColor;padding:0 2px 0 1px}
+.ex .two{display:block}
+.quick button:not(.i){padding:6px 12px;font-size:.85rem;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.fig{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px}
+.fig svg{display:block;width:100%;max-width:380px;margin:0 auto;height:auto}
+.fig text{font-size:11px;fill:#475569;paint-order:stroke;stroke:#fff;stroke-width:3px}
+.fig text.p{font-size:12.5px;font-weight:700;fill:#dc2626}
+.x{font-style:italic;font-family:Georgia,"Times New Roman",serif}
+.ins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.opts .ins input[type=text]{font-size:1.02rem;padding:9px 6px}
+.ins .lbl{gap:4px;font-size:.84rem}
+.pad.p5{grid-template-columns:repeat(6,minmax(0,1fr))}
+.fig text{font-size:13px;font-weight:700;fill:#1f2328;stroke-width:4px}
+.fig text.v{fill:#1d4ed8}.fig text.q{fill:#dc2626}.fig text.s{font-size:11px;font-weight:600;fill:#64748b}
+.stat .n small{display:block;font-size:.8rem;font-weight:600;color:var(--sub)}
+.res .big small{font-size:.92rem;font-weight:600;color:var(--sub);white-space:nowrap}
+.stat .n .f{font-size:.84em}.f i{white-space:nowrap}.stat{min-width:0}.stat .n{overflow-x:auto}
+.case{font-size:1.02rem;margin:1.3em 0 .4em;color:#1d4ed8}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.tw table{width:100%;border-collapse:collapse;font-size:.95rem}
+.tw th,.tw td{border-bottom:1px solid var(--line);padding:5px 8px;text-align:center;white-space:nowrap}
+.tw th{background:#f8fafc;color:var(--sub);font-size:.84rem}
+.tw tr:last-child td{border-bottom:0}
+.tw tbody tr{cursor:pointer}.tw tr.me td{background:#eff6ff;font-weight:700}
+.seg2 label{padding:9px 3px;font-size:.86rem}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>三角比と三角形の計算</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead"><span class="lv"><b>数Ⅰ</b>で習います</span>sin・cos・tanの値と、三角形のわからない辺・角・面積を、図と途中の式つきで出します。答えは√のままの形と、小数の両方です。</p>
+
+<div class="seg2" role="radiogroup" aria-label="計算の種類"><label><input type="radio" name="mode" id="m1" value="1" checked>三角形を解く<small>辺・角・面積</small></label><label><input type="radio" name="mode" id="m2" value="2">角度から<small>sin・cos・tan</small></label><label><input type="radio" name="mode" id="m3" value="3">1つの値から<small>残りの三角比</small></label></div>
+<p class="note" id="nt" style="margin:0 0 8px"></p>
+<div class="opts">
+  <div id="b1" class="ins">
+    <div><div class="lbl"><label for="a">辺 a</label> <button type="button" class="i" data-tip="角Aの向かい側の辺（BC）の長さです。√も使えます（例: 2√3、1+√3）。わからないときは空欄にします。" aria-label="説明">i</button></div><input type="text" id="a" autocomplete="off"></div>
+    <div><div class="lbl"><label for="b">辺 b</label> <button type="button" class="i" data-tip="角Bの向かい側の辺（CA）の長さです。わからないときは空欄にします。" aria-label="説明">i</button></div><input type="text" id="b" autocomplete="off"></div>
+    <div><div class="lbl"><label for="c">辺 c</label> <button type="button" class="i" data-tip="角Cの向かい側の辺（AB）の長さです。わからないときは空欄にします。" aria-label="説明">i</button></div><input type="text" id="c" autocomplete="off"></div>
+    <div><div class="lbl"><label for="A">角 A（°）</label> <button type="button" class="i" data-tip="頂点Aの角度です。0度より大きく180度より小さい数を入れます。わからないときは空欄にします。" aria-label="説明">i</button></div><input type="text" id="A" inputmode="decimal" autocomplete="off"></div>
+    <div><div class="lbl"><label for="B">角 B（°）</label> <button type="button" class="i" data-tip="頂点Bの角度です。わからないときは空欄にします。" aria-label="説明">i</button></div><input type="text" id="B" inputmode="decimal" autocomplete="off"></div>
+    <div><div class="lbl"><label for="C">角 C（°）</label> <button type="button" class="i" data-tip="頂点Cの角度です。直角三角形なら、ここに90を入れて、cを斜辺にすると使いやすいです。" aria-label="説明">i</button></div><input type="text" id="C" inputmode="decimal" autocomplete="off"></div>
+  </div>
+  <div id="b2" hidden><div class="lbl"><label for="th">角度 θ（度）</label> <button type="button" class="i" data-tip="0度から180度までの角度です。30・45・60・120・135・150度などは√のまま、ほかの角度は小数第4位までの、およその数で出します。" aria-label="説明">i</button></div><input type="text" id="th" inputmode="decimal" autocomplete="off" placeholder="例: 120"></div>
+  <div id="b3" hidden style="display:grid;gap:10px"><div class="ins" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+    <div><div class="lbl"><label for="kd">わかっている値</label> <button type="button" class="i" data-tip="sinθ・cosθ・tanθ のうち、問題に書いてあるものを選びます。" aria-label="説明">i</button></div><select id="kd"><option value="sin">sinθ</option><option value="cos">cosθ</option><option value="tan">tanθ</option></select></div>
+    <div><div class="lbl"><label for="vl">その値</label> <button type="button" class="i" data-tip="分数は「3/5」、√は「√5/3」のように入れます。マイナスは「-1/3」です。" aria-label="説明">i</button></div><input type="text" id="vl" autocomplete="off" placeholder="例: 3/5"></div></div>
+    <div><div class="lbl"><label for="rg">θの範囲</label> <button type="button" class="i" data-tip="問題文の「θは鋭角」「90°＜θ＜180°」などの条件です。sinθだけがわかっているときは、この条件で答えの数が変わります。" aria-label="説明">i</button></div><select id="rg"><option value="all">0°〜180°（条件なし）</option><option value="acute">鋭角（0°〜90°）</option><option value="obtuse">鈍角（90°〜180°）</option></select></div></div>
+  <div id="pb"><div class="lbl">記号のボタン <button type="button" class="i" data-tip="スマホで出しにくい記号を、カーソルの場所に入れます。2√3 は「2」「√」「3」の順です。" aria-label="説明">i</button></div><div class="pad p5" id="pad"><button type="button" data-t="√">√</button><button type="button" data-t="/">/</button><button type="button" data-t="+">＋</button><button type="button" data-t="-">−</button><button type="button" data-t=".">.</button><button type="button" data-t="" aria-label="1文字消す">⌫</button></div></div>
+  <div class="quick" id="exs"></div>
+</div>
+<p id="msg" aria-live="polite"></p>
+<div id="out"></div>
+
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>使い方</h2>
+<p><mark class="t">三角比</mark>（sin・cos・tan）と、三角形の計算をするツールです。「三角形を解く」では、辺と角のうち<b>わかっている3つ</b>を入れると、残りの辺と角、面積、外接円と内接円の半径まで出ます。長さには「2√3」や「1+√3」のような√も使えます。</p>
+<h2>正弦定理と余弦定理の使い分け</h2>
+<p><mark class="t">余弦定理</mark>は「3つの辺」か「2つの辺とその間の角」がわかっているとき、<mark class="t">正弦定理</mark>は「向かいあう辺と角の組」がわかっているときに使います。<mark class="k">まず図をかいて、向かいあう辺と角の組があるかどうかを見る</mark>と、どちらを使うかがすぐに決まります。正弦定理の答えは<mark class="t">外接円</mark>の半径Rともつながっていて、a÷sinA＝2Rです。</p>
+<h2>答えが2つあるとき</h2>
+<p>2つの辺と、その間ではない角がわかっているときは、三角形が<b>2通り</b>できることがあります。sinB＝1/2になる角は、30度だけでなく150度もあるからです。<mark class="k">sinから角を出すときは「180度からひいた角」も必ずたしかめましょう</mark>。このツールでは、できる三角形を全部ならべて出します。</p>
+<h2>鈍角の三角比</h2>
+<p>90度より大きい角（<mark class="t">鈍角</mark>）では、sinはプラスのまま、cosとtanがマイナスになります。sin120°＝sin60°、cos120°＝−cos60°のように、180度からひいた角で考えると覚えることが少なくてすみます。1つの値から残りを出すときは、<b>sin²θ＋cos²θ＝1</b>と<b>tanθ＝sinθ÷cosθ</b>を使います。</p>
+<p>木や建物の高さを出す問題は、直角三角形で考えます。たとえば木から10mはなれて見上げた角が30度なら、角Aに30、角Cに90、辺bに10を入れると、辺aが高さになります。目の高さをたすのを忘れないようにしてください。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>「三角形を解く」「角度から」「1つの値から」のどれかを選びます。</li><li>わかっている数を入れます。</li><li>答えと図、途中の式が出ます。</li></ol>
+  <div class="tips">💡 三角形は、わかっている3つだけを入れてください（辺が1つ以上必要です）。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+const $=id=>document.getElementById(id);
+const ab=x=>x<0n?-x:x,gcd=(a,b)=>{a=ab(a);b=ab(b);while(b)[a,b]=[b,a%b];return a},lcm=(a,b)=>a/gcd(a,b)*b;
+const Q=(n,d=1n)=>{n=BigInt(n);d=BigInt(d);if(d<0n){n=-n;d=-d}const g=gcd(n,d)||1n;return{n:n/g,d:d/g}};
+const qa=(a,b)=>Q(a.n*b.d+b.n*a.d,a.d*b.d),qm=(a,b)=>Q(a.n*b.n,a.d*b.d),qv=(a,b)=>Q(a.n*b.d,a.d*b.n),qf=q=>Number(q.n)/Number(q.d);
+const isq=n=>{if(n<2n)return n;let x=BigInt(Math.floor(Math.sqrt(Number(n))));while(x*x>n)x--;while((x+1n)*(x+1n)<=n)x++;return x};
+const BIG=10n**24n;
+const surd=n=>{const s=isq(n);if(s*s===n)return[s,1n];let m=1n,k=n;for(let p=2n;p*p<=k&&p<4000n;p++)while(k%(p*p)===0n){k/=p*p;m*=p}const t=isq(k);return t*t===k?[m*t,1n]:[m,k]};
+// ---- √をふくむ数: {k: 分数} の和（k は√の中の整数）
+const sc=s=>{for(const k in s)if(!s[k].n)delete s[k];return s},R=q=>sc({1:q}),sa=(a,b)=>{const r={...a};for(const k in b)r[k]=r[k]?qa(r[k],b[k]):b[k];return sc(r)};
+const sm=(a,b)=>{const r={};for(const i in a)for(const j in b){const x=BigInt(i),y=BigInt(j),g=gcd(x,y),k=String(x/g*(y/g)),q=qm(qm(a[i],b[j]),Q(g));r[k]=r[k]?qa(r[k],q):q}return sc(r)};
+const sf=s=>Object.keys(s).reduce((t,k)=>t+qf(s[k])*Math.sqrt(Number(k)),0),isR=s=>Object.keys(s).every(k=>k==='1'),rq=s=>s[1]||Q(0);
+const pf=n=>{for(let p=2n;p*p<=n&&p<4000n;p++)if(n%p===0n)return p;return n};
+function inv(s){let u=R(Q(1)),t=s;for(let i=0;i<8&&!isR(t);i++){const k=Object.keys(t).find(k=>k!=='1'),p=pf(BigInt(k)),c={};for(const j in t)c[j]=BigInt(j)%p===0n?Q(-t[j].n,t[j].d):t[j];u=sm(u,c);t=sm(t,c)}return isR(t)&&rq(t).n?sm(u,R(qv(Q(1),rq(t)))):null}
+const rs=q=>{if(q.n<0n)return null;const[m,k]=surd(q.n*q.d);return sc({[k]:Q(m,q.d)})};
+function ssq(s){const K=Object.keys(s);if(!K.length)return{};if(isR(s))return rs(rq(s));if(K.length===2&&s[1]){const k=K.find(x=>x!=='1'),p=s[1],q=s[k],D=qa(qm(p,p),qm(qm(q,q),Q(-BigInt(k))));if(D.n<0n)return null;const d=rs(D);if(!isR(d))return null;const h=Q(1,2),u=rs(qm(qa(p,rq(d)),h)),w=qm(qa(p,Q(-rq(d).n,rq(d).d)),h),v=w.n<0n?null:rs(w);if(!u||!v)return null;const r=sa(u,q.n<0n?sm(v,R(Q(-1))):v);return sf(r)<0?sm(r,R(Q(-1))):r}return null}
+// ---- 値 {s:正確な形 または null, f:小数}
+const W=(s,f)=>{if(s&&Object.values(s).some(q=>ab(q.n)>BIG||q.d>BIG))s=null;return{s,f:s?sf(s):f}},wr=(n,d=1)=>W(R(Q(n,d)));
+const wa=(a,b)=>W(a.s&&b.s&&sa(a.s,b.s),a.f+b.f),wm=(...x)=>x.reduce((a,b)=>W(a.s&&b.s&&sm(a.s,b.s),a.f*b.f)),wn=a=>wm(a,wr(-1)),ws=(a,b)=>wa(a,wn(b)),wi=a=>W(a.s&&inv(a.s),1/a.f),wv=(a,b)=>wm(a,wi(b)),wq=a=>W(a.s&&ssq(a.s),Math.sqrt(Math.max(0,a.f)));
+// ---- 表示
+const fr=(a,b)=>`<span class="f"><i>${a}</i><i>${b}</i></span>`,rt=n=>`<span class="rt">√<i>${n}</i></span>`;
+const near=(x,p)=>{if(Math.abs(x)<1e-12)return'0';const a=Math.abs(x),k=p??(a>=100?2:a>=1?3:4);const s=a.toFixed(k).replace(/\.?0+$/,'');return(x<0?'−':'')+s};
+const decs=q=>{let d=q.d,a=0,b=0;while(d%2n===0n){d/=2n;a++}while(d%5n===0n){d/=5n;b++}return d===1n?Math.max(a,b):-1};
+let DE=false;
+function xs(s){const K=Object.keys(s).sort((a,b)=>+a-+b);if(K.length>1&&s[K[0]].n<0n)K.sort((a,b)=>(s[a].n<0n)-(s[b].n<0n)||+a-+b);if(!K.length)return'0';if(DE&&isR(s)&&decs(s[1])>=0&&decs(s[1])<5)return near(sf(s),6);const D=K.reduce((m,k)=>lcm(m,s[k].d),1n);const t=K.map((k,i)=>{const n=s[k].n*(D/s[k].d),a=ab(n);return(n<0n?(i?' − ':'−'):i?' ＋ ':'')+(k==='1'?a:(a===1n?'':a)+rt(k))}).join('');
+  if(D===1n)return t;const n=K.length===1&&s[K[0]].n<0n;return(n?'−':'')+fr(n?t.slice(1):t,D)}
+const X=v=>v.s?xs(v.s):'約'+near(v.f),sum=v=>v.s&&Object.keys(v.s).length>1&&!Object.values(v.s).some(q=>q.d>1n),Xp=v=>v.f<0||sum(v)?`(${X(v)})`:X(v),sqr=v=>v.s&&isR(v.s)&&rq(v.s).d===1n&&v.f>=0?X(v)+'²':`(${X(v)})²`;
+const tm=v=>v.s&&isR(v.s)&&decs(rq(v.s))>=0&&decs(rq(v.s))<5;
+const ap=v=>tm(v)&&rq(v.s).d!==1n&&!DE?near(v.f,5):v.s&&!(isR(v.s)&&(rq(v.s).d===1n||DE&&decs(rq(v.s))>=0))?'約'+near(v.f):'';
+const I=c=>`<span class="x">${c}</span>`;
+// ---- 角 {d:度(分数) または null, f:度の小数, sin, cos}
+const TB={0:['0','1'],15:['√6/4-√2/4','√6/4+√2/4'],30:['1/2','√3/2'],45:['√2/2','√2/2'],60:['√3/2','1/2'],75:['√6/4+√2/4','√6/4-√2/4'],90:['1','0']};
+const ERR=m=>{throw{m}};
+function parse(t,nm){const s=t.normalize('NFKC').replace(/[−‐―–ー]/g,'-').replace(/[×✕*・]/g,'*').replace(/÷|⁄/g,'/').replace(/[°度\s,]/g,''),T=s.match(/\d+(?:\.\d+)?|\.\d+|./g)||[];let i=0;const bad=()=>ERR(`「${nm}」の数が読めません。5 や 2.5、3/5、2√3、1+√3 のように入れてください。`);if(s.length>40)bad();
+  const num=t=>{const[a,b='']=t.split('.');if(t.length>10)bad();return R(Q(BigInt((a||'0')+b),10n**BigInt(b.length)))};
+  const E=()=>{let a=M();while(T[i]==='+'||T[i]==='-'){const o=T[i++],b=M();a=sa(a,o==='-'?sm(b,R(Q(-1))):b)}return a},M=()=>{let a=U();for(;;){if(T[i]==='*'){i++;a=sm(a,U())}else if(T[i]==='/'){i++;const b=inv(U());if(!b)bad();a=sm(a,b)}else if(T[i]==='√'||T[i]==='(')a=sm(a,P());else return a}},U=()=>T[i]==='-'?(i++,sm(U(),R(Q(-1)))):T[i]==='+'?(i++,U()):P(),
+  P=()=>{const t=T[i++];if(t==='('){const e=E();if(T[i++]!==')')bad();return e}if(t==='√'){const e=P(),r=ssq(e);if(!r)bad();return r}if(t&&/^[\d.]*\d$/.test(t))return num(t);bad()};
+  const e=E();if(i<T.length)bad();return W(e)}
+const LIT={};const lit=t=>LIT[t]||(LIT[t]=parse(t,''));
+function ang(d){const f=qf(d);let k=f,s=1;if(f>90){k=180-f;s=-1}const t=d.d===1n?TB[k]:null,r=f*Math.PI/180;return{d,f,sin:t?lit(t[0]):W(null,Math.sin(r)),cos:t?(s<0?wn(lit(t[1])):lit(t[1])):W(null,Math.cos(r))}}
+const eqv=(a,b)=>a.s&&b.s&&!Object.keys(sa(a.s,sm(b.s,R(Q(-1))))).length;
+function byCos(c){for(const k in TB)for(const z of[+k,180-k]){const g=ang(Q(z));if(eqv(g.cos,c))return g}const f=Math.acos(Math.max(-1,Math.min(1,c.f)))*180/Math.PI;return{d:null,f,cos:c,sin:wq(ws(wr(1),wm(c,c)))}}
+function bySin(s,ob){for(const k in TB){const g=ang(Q(+k));if(eqv(g.sin,s))return ob?ang(Q(180-k)):g}const a=Math.asin(Math.min(1,s.f))*180/Math.PI,c=wq(ws(wr(1),wm(s,s)));return{d:null,f:ob?180-a:a,sin:s,cos:ob?wn(c):c}}
+const AD=g=>g.d?near(qf(g.d),4)+'°':'約'+near(g.f,2)+'°';
+const rest=(p,q)=>{if(p.d&&q.d)return ang(qa(Q(180),qa(Q(-p.d.n,p.d.d),Q(-q.d.n,q.d.d))));const c=ws(wm(p.sin,q.sin),wm(p.cos,q.cos)),g=byCos(c);return g.s?g:{...g}};
+// ---- 三角形
+let ST=[];const step=(t,...e)=>ST.push([t,e.filter(Boolean).join('<br>')]);
+const OP={a:'A',b:'B',c:'C'},L='abc',oth=x=>[...L].filter(y=>y!==x);
+const eqX=v=>v.s?`＝ ${X(v)}${ap(v)?`（${ap(v)}）`:''}`:`≒ ${near(v.f)}`;
+function cosSide(T,x){const[y,z]=oth(x),G=T[OP[x]],q=ws(wa(wm(T[y],T[y]),wm(T[z],T[z])),wm(wr(2),T[y],T[z],G.cos));T[x]=wq(q);step(`2つの辺とその間の角がわかっているので、余弦定理で ${I(x)} を出します。`,`${I(x)}² ＝ ${I(y)}² ＋ ${I(z)}² − 2${I(y)}${I(z)} cos${OP[x]}`,`＝ ${sqr(T[y])} ＋ ${sqr(T[z])} − 2 × ${Xp(T[y])} × ${Xp(T[z])} × ${G.cos.s?Xp(G.cos):`cos${AD(G)}`}`,`${eqX(q)}`,`${I(x)} ＞ 0 なので ${I(x)} ＝ ${q.s&&isR(q.s)&&T[x].s?`${rt(X(q))}${X(T[x])===rt(X(q))?'':' ＝ '+X(T[x])}`:q.s?`${rt(X(q))} ${T[x].s?'＝ '+X(T[x]):'≒ '+near(T[x].f)}`:X(T[x])}`)}
+function cosAng(T,x,first){const[y,z]=oth(x),n=ws(wa(wm(T[y],T[y]),wm(T[z],T[z])),wm(T[x],T[x])),c=wv(n,wm(wr(2),T[y],T[z]));T[OP[x]]=byCos(c);step(`${first?'余弦定理を、角を出す形にして使います。':'同じように、余弦定理で '+`角${OP[x]} を出します。`}`,`cos${OP[x]} ＝ ${fr(`${I(y)}² ＋ ${I(z)}² − ${I(x)}²`,`2${I(y)}${I(z)}`)}`,`＝ ${fr(`${sqr(T[y])} ＋ ${sqr(T[z])} − ${sqr(T[x])}`,`2 × ${Xp(T[y])} × ${Xp(T[z])}`)} ${eqX(c)}`,`${OP[x]} ＝ ${AD(T[OP[x]])}`)}
+function third(T,x){const[y,z]=oth(x);T[OP[x]]=rest(T[OP[y]],T[OP[z]]);step('三角形の3つの角をたすと180°なので、残りの角を出します。',`${OP[x]} ＝ 180° − ${AD(T[OP[y]])} − ${AD(T[OP[z]])} ＝ ${AD(T[OP[x]])}`)}
+function sinSide(T,x,k){const A=T[OP[x]],B=T[OP[k]];T[x]=wv(wm(T[k],A.sin),B.sin);step(`正弦定理で ${I(x)} を出します。`,`${fr(I(x),`sin${OP[x]}`)} ＝ ${fr(I(k),`sin${OP[k]}`)}`,`${I(x)} ＝ ${fr(`${I(k)} sin${OP[x]}`,`sin${OP[k]}`)} ＝ ${Xp(T[k])} × ${A.sin.s?Xp(A.sin):`sin${AD(A)}`} ÷ ${B.sin.s?Xp(B.sin):`sin${AD(B)}`} ${eqX(T[x])}`)}
+function solve(){const T={},S=[],G=[];for(const x of L){const t=$(x).value;if(t.trim()){const v=parse(t,'辺 '+x);if(!(v.f>0))ERR(`辺 ${x} には、0より大きい数を入れてください。`);T[x]=v;S.push(x)}}
+  for(const x of'ABC'){const t=$(x).value;if(t.trim()){const v=parse(t,'角 '+x);if(!v.s||!isR(v.s)||!(v.f>0&&v.f<180))ERR(`角 ${x} には、0より大きく180より小さい数を入れてください。`);T[x]=ang(rq(v.s));G.push(x)}}
+  const n=S.length+G.length;if(!n)return null;if(n<3)ERR(`あと${3-n}つ入れてください。辺と角のうち、わかっている3つが必要です。`);if(n>3)ERR('入れすぎです。わかっている3つだけにして、残りは空欄にしてください。');if(!S.length)ERR('角だけでは、三角形の大きさが決まりません。辺を1つ以上入れてください。');
+  DE=[...L].some(x=>/\./.test($(x).value));const giv=[...S,...G];step('わかっていることを整理します。',[...S.map(x=>`${I(x)} ＝ ${X(T[x])}`),...G.map(x=>`${x} ＝ ${AD(T[x])}`)].join('、'));
+  if(S.length===3){const o=[...L].sort((p,q)=>T[q].f-T[p].f);if(T[o[0]].f>=T[o[1]].f+T[o[2]].f-1e-12)ERR(`三角形になりません。いちばん長い辺（${o[0]}）が、残りの2つの辺の合計より短くないといけません。`);cosAng(T,'a',1);cosAng(T,'b');third(T,'c');if(!T.C.d||!T.C.sin.s){const[y,z]=['a','b'],c=wv(ws(wa(wm(T.a,T.a),wm(T.b,T.b)),wm(T.c,T.c)),wm(wr(2),T.a,T.b)),g=byCos(c);T.C=g}return[fin(T,giv,'sss')]}
+  if(G.length===2){const x=[...L].find(y=>!G.includes(OP[y]));if(T[G[0]].f+T[G[1]].f>=180-1e-12)ERR('2つの角の合計が180°以上なので、三角形になりません。');third(T,x);const k=S[0];oth(k).forEach(y=>sinSide(T,y,k));return[fin(T,giv)]}
+  const g=G[0].toLowerCase();if(!S.includes(g)){cosSide(T,g);const o=oth(g).sort((p,q)=>T[p].f-T[q].f);cosAng(T,o[0]);third(T,o[1]);const u=o[1],[y,z]=oth(u);T[OP[u]]=byCos(wv(ws(wa(wm(T[y],T[y]),wm(T[z],T[z])),wm(T[u],T[u])),wm(wr(2),T[y],T[z])));return[fin(T,giv)]}
+  // 2辺と、その間ではない角
+  const p=g,q=S.find(y=>y!==p),r=[...L].find(y=>!S.includes(y)),P=OP[p],Qn=OP[q],Rn=OP[r],s=wv(wm(T[q],T[P].sin),T[p]);step(`向かいあう辺と角の組（${I(p)} と ${P}）があるので、正弦定理で sin${Qn} を出します。`,`${fr(I(q),`sin${Qn}`)} ＝ ${fr(I(p),`sin${P}`)}`,`sin${Qn} ＝ ${fr(`${I(q)} sin${P}`,I(p))} ＝ ${Xp(T[q])} × ${T[P].sin.s?Xp(T[P].sin):`sin${AD(T[P])}`} ÷ ${Xp(T[p])} ${eqX(s)}`);
+  if(s.f>1+1e-12)ERR(`sin${Qn} が1より大きくなるので、この条件に合う三角形はありません。`);const one=Math.abs(s.f-1)<1e-12,c=[bySin(one?wr(1):s,false)];if(!one)c.push(bySin(s,true));
+  const ok=c.map(z=>T[P].f+z.f<180-1e-9);step(one?`sin${Qn} ＝ 1 になる角は、90° だけです。`:`sin がこの値になる角は、2つあります（180°からひいた角も考えます）。`,c.map((z,i)=>`${Qn} ＝ ${AD(z)}${ok[i]?'':`（${P} とたすと180°以上になるので、合いません）`}`).join('<br>'));const base=ST,res=[];
+  const good=c.filter((z,i)=>ok[i]);if(!good.length)ERR('この条件に合う三角形はありません。');for(const z of good){ST=base.slice();const t={...T,[Qn]:z};const zz=rest(t[P],z);t[Rn]=zz;step(`${good.length>1?`${Qn} ＝ ${AD(z)} のとき、`:''}残りの角を出します。`,`${Rn} ＝ 180° − ${AD(t[P])} − ${AD(z)} ＝ ${AD(zz)}`);t[r]=wa(wm(t[q],t[P].cos),wm(t[p],z.cos));step(`残りの辺 ${I(r)} は、${Rn} から向かいの辺に垂線を下ろして、2つに分けて出します。`,`${I(r)} ＝ ${I(q)} cos${P} ＋ ${I(p)} cos${Qn}`,`＝ ${Xp(t[q])} × ${t[P].cos.s?Xp(t[P].cos):`cos${AD(t[P])}`} ＋ ${Xp(t[p])} × ${z.cos.s?Xp(z.cos):`cos${AD(z)}`} ${eqX(t[r])}`);if(!zz.d||!zz.sin.s)t[Rn]=byCos(ws(wm(t[P].sin,z.sin),wm(t[P].cos,z.cos)));res.push(fin(t,giv))}return res}
+function fin(T,giv,how){const x=[...L].find(y=>giv.includes(OP[y])&&T[OP[y]].sin.s)||[...L].find(y=>T[OP[y]].d&&T[OP[y]].sin.s)||[...L].find(y=>T[OP[y]].sin.s)||[...L].find(y=>giv.includes(OP[y]))||'a',[y,z]=oth(x),G=T[OP[x]],S=wm(wr(1,2),T[y],T[z],G.sin);T.S=S;
+  if(!(G.d&&G.sin.s)&&G.cos.s&&G.sin.s)step(`sin${OP[x]} を、sin² ＋ cos² ＝ 1 から出します。`,`sin${OP[x]} ＝ √(1 − cos²${OP[x]}) ＝ ${X(G.sin)}`);
+  step('面積は、2つの辺とその間の角から出せます。',`S ＝ ${fr(1,2)}${I(y)}${I(z)} sin${OP[x]} ＝ ${fr(1,2)} × ${Xp(T[y])} × ${Xp(T[z])} × ${G.sin.s?Xp(G.sin):`sin${AD(G)}`} ${eqX(S)}`);
+  if(how==='sss'&&[T.a,T.b,T.c].every(v=>v.s&&isR(v.s))){const s=wm(wr(1,2),wa(wa(T.a,T.b),T.c)),k=[ws(s,T.a),ws(s,T.b),ws(s,T.c)],m=wm(s,...k);step('別の解き方: 3つの辺がわかっていれば、ヘロンの公式でも面積が出せます。',`${I('s')} ＝ (${I('a')} ＋ ${I('b')} ＋ ${I('c')}) ÷ 2 ＝ ${X(s)}`,`S ＝ √(${I('s')}(${I('s')} − ${I('a')})(${I('s')} − ${I('b')})(${I('s')} − ${I('c')})) ＝ ${rt([s,...k].map(Xp).join(' × '))} ${eqX(wq(m))}`)}
+  T.R=wv(T[x],wm(wr(2),G.sin));T.r=wv(wm(wr(2),S),wa(wa(T.a,T.b),T.c));step('外接円の半径 R は正弦定理、内接円の半径 r は面積から出します。',`2R ＝ ${fr(I(x),`sin${OP[x]}`)} より、R ${eqX(T.R)}`,`S ＝ ${fr(1,2)}r(${I('a')} ＋ ${I('b')} ＋ ${I('c')}) より、r ${eqX(T.r)}`);const m=Math.max(T.A.f,T.B.f,T.C.f);T.kind=Math.abs(m-90)<1e-9?'直角三角形':m>90?'鈍角三角形':'鋭角三角形';const e=(p,q)=>Math.abs(T[p].f-T[q].f)<1e-9;if(e('a','b')&&e('b','c'))T.kind='正三角形';else if(e('a','b')||e('b','c')||e('a','c'))T.kind=T.kind==='直角三角形'?'直角二等辺三角形':'二等辺三角形';T.giv=giv;T.st=ST;return T}
+const tip=(t,d)=>`${t} <button type="button" class="i" data-tip="${d}" aria-label="説明">i</button>`;
+const stat=(v,l,d)=>`<div class="stat"><div class="n">${v}</div><div class="l">${tip(l,d)}</div></div>`,vv=v=>X(v)+(ap(v)?`<small>${ap(v)}</small>`:'');
+const steps=s=>`<h2 class="sub">${tip('途中の式','答えが出るまでの計算を、順番に書いたものです。自分のノートとくらべてください。')}</h2><ol class="steps">${s.map(a=>`<li><p>${a[0]}</p><div class="ex">${a[1]}</div></li>`).join('')}</ol>`;
+function tri(T){const a=T.a.f,b=T.b.f,c=T.c.f,Ax=0,Ay=0,Bx=c,Cx=b*Math.cos(T.A.f*Math.PI/180),Cy=b*Math.sin(T.A.f*Math.PI/180),x0=Math.min(0,Cx),x1=Math.max(c,Cx),k=Math.min(180/(x1-x0),135/Cy),W0=300,H=205,ox=(W0-(x1-x0)*k)/2-x0*k,oy=172,P=(x,y)=>[ox+x*k,oy-y*k],pA=P(0,0),pB=P(Bx,0),pC=P(Cx,Cy),g=[(pA[0]+pB[0]+pC[0])/3,(pA[1]+pB[1]+pC[1])/3];
+  const out=(p,d)=>{const v=[p[0]-g[0],p[1]-g[1]],l=Math.hypot(...v)||1;return[p[0]+v[0]/l*d,p[1]+v[1]/l*d+4]},mid=(p,q,d)=>{let n=[-(q[1]-p[1]),q[0]-p[0]];const l=Math.hypot(...n)||1,m=[(p[0]+q[0])/2,(p[1]+q[1])/2];n=n.map(v=>v/l);if((m[0]-g[0])*n[0]+(m[1]-g[1])*n[1]<0)n=n.map(v=>-v);return[m[0]+n[0]*d,m[1]+n[1]*d+4,n[0]]};
+  const t=(p,s,cl,an)=>`<text x="${p[0].toFixed(1)}" y="${p[1].toFixed(1)}" text-anchor="${an||'middle'}" class="${cl}">${s}</text>`,sv=(x,p,q)=>{const m=mid(p,q,12);return t(m,`${x}＝${(t=>t.length>5?near(T[x].f):t)(tx(X(T[x])).replace('約',''))}`,T.giv.includes(x)?'':'q',m[2]>.35?'start':m[2]<-.35?'end':'middle')},va=(n,p)=>t(out(p,13),`${n}`,T.giv.includes(n)?'':'q');
+  const arc=(p,q,r)=>{const a1=Math.atan2(q[1]-p[1],q[0]-p[0]),a2=Math.atan2(r[1]-p[1],r[0]-p[0]);let d=a2-a1;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;const R0=Math.min(16,Math.hypot(q[0]-p[0],q[1]-p[1])*.35,Math.hypot(r[0]-p[0],r[1]-p[1])*.35);return`<path d="M${p[0]+R0*Math.cos(a1)} ${p[1]+R0*Math.sin(a1)}A${R0} ${R0} 0 0 ${d>0?1:0} ${p[0]+R0*Math.cos(a2)} ${p[1]+R0*Math.sin(a2)}" fill="none" stroke="#f59e0b" stroke-width="2"/>`};
+  return`<div class="fig"><svg viewBox="0 ${pC[1]-26} ${W0} ${H-pC[1]+26}" role="img" aria-label="三角形ABCの図"><path d="M${pA}L${pB}L${pC}z" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.2" stroke-linejoin="round"/>${arc(pA,pB,pC)}${arc(pB,pA,pC)}${arc(pC,pA,pB)}${t([pA[0]-11,pA[1]+5],'A',T.giv.includes('A')?'':'q')}${t([pB[0]+11,pB[1]+5],'B',T.giv.includes('B')?'':'q')}${va('C',pC)}${sv('c',pA,pB)}${sv('a',pB,pC)}${sv('b',pA,pC)}</svg></div>`}
+function tx(h){const d=document.createElement('div');d.innerHTML=h;let f;while(f=[...d.querySelectorAll('.f')].find(e=>!e.querySelector('.f'))){const[a,b]=[...f.children].map(e=>e.textContent);f.replaceWith((/[＋−]/.test(a)?`(${a})`:a)+'/'+b)}return d.textContent}
+let share='';
+const S1=v=>v.replace(/ <small>.*?<\/small>/g,'');
+function viewTri(r){const mk=T=>{const o=[...L,'A','B','C'].filter(k=>!T.giv.includes(k));return o.map(k=>`${L.includes(k)?I(k):k} ＝ ${L.includes(k)?X(T[k])+(ap(T[k])?` <small>${ap(T[k])}</small>`:''):AD(T[k])}`)};
+  share='わかっていること：'+r[0].giv.map(k=>`${k}＝${L.includes(k)?tx(X(r[0][k])):AD(r[0][k])}`).join('、')+'\n'+r.map((T,i)=>(r.length>1?`【${i+1}つ目】`:'')+mk(T).map(h=>tx(S1(h))).join('、')+`\n面積：${tx(X(T.S))}${ap(T.S)?`（${ap(T.S)}）`:''}`).join('\n');
+  return(r.length>1?'<p class="note" style="margin:8px 0">この条件に合う三角形は <b>2つ</b> あります。</p>':'')+r.map((T,i)=>(r.length>1?`<h2 class="case">${i+1}つ目の三角形</h2>`:'')+tri(T)+`<div class="res"><div class="lb">${tip('答え','赤い文字の辺と角が、計算で出した所です。ちょうどの値にならないときは「約」をつけています。')}</div><div class="big" style="font-size:1.35rem">${mk(T).join('<br>')}</div></div><div class="stats">${stat(vv(T.S),'面積 S','三角形の広さです。長さがcmなら、面積はcm²です。')}${stat(T.kind,'三角形の種類','いちばん大きい角が90°より小さければ鋭角三角形、90°なら直角三角形、大きければ鈍角三角形です。')}${stat(vv(T.R),'外接円の半径 R','3つの頂点を全部通る円の半径です。正弦定理の a÷sinA ＝ 2R で出せます。')}${stat(vv(T.r),'内接円の半径 r','三角形の内側にぴったり入る円の半径です。r ＝ 2S÷(a＋b＋c) で出せます。')}</div>${steps(T.st)}`).join('')}
+// ---- 角度から・値から
+function circle(gs){const cx=150,cy=140,r=105;return`<div class="fig"><svg viewBox="0 0 300 172" role="img" aria-label="単位円の図"><path d="M20 ${cy}H284M${cx} 164V14" stroke="#94a3b8" stroke-width="1.3"/><path d="M${cx-r} ${cy}A${r} ${r} 0 0 1 ${cx+r} ${cy}" fill="none" stroke="#1d4ed8" stroke-width="2"/><text x="${cx+r}" y="${cy+16}" class="s" text-anchor="middle">1</text><text x="${cx-r}" y="${cy+16}" class="s" text-anchor="middle">−1</text><text x="${cx-7}" y="${cy-r-4}" class="s" text-anchor="end">1</text>${gs.map(g=>{const t=g.f*Math.PI/180,x=cx+r*Math.cos(t),y=cy-r*Math.sin(t),L0=g.f>90;return`<path d="M${cx} ${cy}L${x} ${y}" stroke="#1d4ed8" stroke-width="2.4"/><path d="M${x} ${y}V${cy}" stroke="#dc2626" stroke-width="2.4"/><path d="M${cx} ${cy}H${x}" stroke="#059669" stroke-width="3"/><circle cx="${x}" cy="${y}" r="4" fill="#dc2626"/><path d="M${cx+20} ${cy}A20 20 0 0 0 ${cx+20*Math.cos(t)} ${cy-20*Math.sin(t)}" fill="none" stroke="#f59e0b" stroke-width="2"/>${g.f>8&&g.f<172?`<text x="${x+(L0?-7:7)}" y="${(y+cy)/2+4}" class="q" text-anchor="${L0?'end':'start'}">sin</text>`:''}${Math.abs(g.f-90)>12?`<text x="${(x+cx)/2}" y="${cy+16}" text-anchor="middle" style="fill:#059669">cos</text>`:''}`}).join('')}</svg></div>`}
+const tanOf=g=>Math.abs(g.f-90)<1e-9?null:wv(g.sin,g.cos),V4=(v,k)=>v===null?'なし':v.s?vv(v):`約${near(v.f,4)}`,V5=v=>v===null?'なし（決まらない）':v.s?tx(X(v))+(ap(v)?`（${ap(v)}）`:''):'約'+near(v.f,4);
+const three=(g,k)=>`<div class="stats">${stat(V4(g.sin),'sinθ','単位円（半径1の円）の上の点のy座標です。直角三角形なら、高さ÷斜辺です。')}${stat(V4(g.cos),'cosθ','単位円の上の点のx座標です。直角三角形なら、底辺÷斜辺です。鈍角ではマイナスになります。')}${stat(V4(tanOf(g)),'tanθ','sinθ÷cosθ で、線のかたむきを表します。90°のときは、0でわることになるので値がありません。')}${k?stat(AD(g),'角度 θ','三角比の値から逆算した角度です。ちょうどの角にならないときは、およその数です。'):''}</div>`;
+function table(f){return`<h2 class="sub">${tip('よく出る角の三角比','テストによく出る角の一覧です。行を押すと、その角で計算します。')}</h2><div class="tw"><table><thead><tr><th>θ</th><th>sinθ</th><th>cosθ</th><th>tanθ</th></tr></thead><tbody>${[0,30,45,60,90,120,135,150,180].map(k=>{const g=ang(Q(k)),t=tanOf(g);return`<tr data-k="${k}"${f===k?' class="me"':''}><td>${k}°</td><td>${X(g.sin)}</td><td>${X(g.cos)}</td><td>${t?X(t):'なし'}</td></tr>`}).join('')}</tbody></table></div>`}
+function viewAng(){const t=$('th').value;if(!t.trim()){share='';return'<p class="note">角度を入れると、ここに答えが出ます。空欄は 0° のときと同じです。</p>'+three(ang(Q(0)))+table(0)}const v=parse(t,'角度');if(!v.s||!isR(v.s)||v.f<0||v.f>180)ERR('角度は、0から180までの数で入れてください。');const g=ang(rq(v.s)),f=g.f,sp=!!g.sin.s,h=180-f;ST=[];
+  if(f>90&&f<180)step('90°より大きい角は、180°からひいた角に直して考えます。',`180° − ${AD(g)} ＝ ${near(h,4)}°`,`sin${AD(g)} ＝ sin${near(h,4)}°、cos${AD(g)} ＝ −cos${near(h,4)}°、tan${AD(g)} ＝ −tan${near(h,4)}°`);
+  const b=f>90?h:f;if(sp){if(b===30||b===60)step('30°・60°・90° の直角三角形は、辺の比が 1：2：√3 です。',`sin${b}° ＝ ${X(ang(Q(b)).sin)}、cos${b}° ＝ ${X(ang(Q(b)).cos)}、tan${b}° ＝ ${X(tanOf(ang(Q(b))))}`);else if(b===45)step('45°・45°・90° の直角三角形は、辺の比が 1：1：√2 です。',`sin45° ＝ ${fr(1,rt(2))} ＝ ${X(g.sin)}、cos45° ＝ ${X(ang(Q(45)).cos)}、tan45° ＝ 1`);else if(b%30===15)step(`${b}° は、数学Ⅱの加法定理で √ の形にできます。`,b===15?'sin15° ＝ sin(45° − 30°)、cos15° ＝ cos(45° − 30°)':'sin75° ＝ sin(45° ＋ 30°)、cos75° ＝ cos(45° ＋ 30°)');else step('単位円の上の点の座標から、そのまま読みとれます。',`点の座標は (${X(g.cos)}, ${X(g.sin)})`)}
+  else step('ちょうどの値にならない角なので、三角比の表と同じように、小数で表します。',`sin${AD(g)} ≒ ${near(g.sin.f,4)}、cos${AD(g)} ≒ ${near(g.cos.f,4)}`);
+  const tn=tanOf(g);step('tan は、sin ÷ cos です。',tn?`tan${AD(g)} ＝ ${g.sin.s?`${Xp(g.sin)} ÷ ${Xp(g.cos)} ＝ ${X(tn)}`:`${near(g.sin.f,4)} ÷ ${g.cos.f<0?`(${near(g.cos.f,4)})`:near(g.cos.f,4)} ≒ ${near(tn.f,4)}`}`:'cos90° ＝ 0 で、0でわることはできないので、tan90° はありません。');
+  if(f<=90)step('90°からひいた角では、sin と cos が入れかわります。',`sin(90° − ${AD(g)}) ＝ cos${AD(g)}、cos(90° − ${AD(g)}) ＝ sin${AD(g)}`);share=`θ＝${AD(g)}\nsinθ＝${V5(g.sin)}\ncosθ＝${V5(g.cos)}\ntanθ＝${V5(tn)}`;return circle([g])+three(g)+steps(ST)+table(f)}
+function viewVal(){const t=$('vl').value,k=$('kd').value,rg=$('rg').value;const v=t.trim()?parse(t,'その値'):wr(0),f=v.f;if(!t.trim()&&k!=='x'){share='';return'<p class="note">値を入れると、ここに答えが出ます。</p>'}
+  if(k==='sin'&&(f<0||f>1+1e-12))ERR('0°〜180° では、sinθ は 0 から 1 までの値になります。');if(k==='cos'&&Math.abs(f)>1+1e-12)ERR('cosθ は、−1 から 1 までの値になります。');
+  if(rg==='acute'&&k!=='sin'&&f<0||rg==='obtuse'&&k!=='sin'&&f>0)ERR(`${rg==='acute'?'鋭角では、'+k+'θ はプラス':'鈍角では、'+k+'θ はマイナス'}になります。値か、θの範囲を見なおしてください。`);
+  let gs=[];ST=[];const xx=wm(v,v),o=ws(wr(1),xx),rtx=q=>q.s?rt(X(q)):`√${near(q.f)}`,edge=(k==='sin'&&f>1-1e-12)||(k==='cos'&&f===0)||(rg!=='all'&&k==='sin'&&f===0);
+  if(k==='tan'){const p=wa(wr(1),xx),c2=wi(p),c=wq(c2),cc=f<0?wn(c):c,s=wm(v,cc);step('tan と cos の関係の式を使います。',`1 ＋ tan²θ ＝ ${fr(1,'cos²θ')}`,`${fr(1,'cos²θ')} ＝ 1 ＋ ${sqr(v)} ${eqX(p)} なので、cos²θ ${eqX(c2)}`);if(f===0){gs=rg==='all'?[ang(Q(0)),ang(Q(180))]:[ang(Q(rg==='acute'?0:180))];step('tanθ ＝ 0 になるのは、0° と 180° です。',gs.map(g=>`θ ＝ ${AD(g)}、cosθ ＝ ${X(g.cos)}`).join('<br>'))}
+    else{step(`tanθ が${f<0?'マイナスなので、θは鈍角です。cosθ はマイナス':'プラスなので、θは鋭角です。cosθ はプラス'}になります。`,`cosθ ＝ ${f<0?'−':''}${rtx(c2)} ＝ ${X(cc)}`);step('sin は、tan × cos で出します。',`sinθ ＝ ${Xp(v)} × ${Xp(cc)} ＝ ${X(s)}`);const g=byCos(cc);g.sin=g.d?g.sin:s;gs=[g]}}
+  else{const oN=k==='sin'?'cos':'sin',r=wq(o);step(`sin²θ ＋ cos²θ ＝ 1 を使います。`,`${oN}²θ ＝ 1 − ${k}²θ ＝ 1 − ${sqr(v)} ${eqX(o)}`);
+    if(k==='cos'){gs=[byCos(v)];if(!gs[0].d)gs[0].sin=r;step('0°〜180° では、sinθ は0以上なので、プラスのほうです。',`sinθ ＝ ${rtx(o)} ＝ ${X(r)}`)}
+    else if(Math.abs(o.f)<1e-12){gs=[ang(Q(90))];step('cosθ ＝ 0 になるのは、θ ＝ 90° のときです。','cosθ ＝ 0');if(rg!=='all')$('msg').textContent='sinθ ＝ 1 になるのは90°だけです（90°は鋭角でも鈍角でもありません）。'}
+    else{gs=(rg==='all'?[0,1]:rg==='acute'?[0]:[1]).map(b=>bySin(v,!!b));step(rg==='all'?'θが鋭角なら cosθ はプラス、鈍角ならマイナスなので、答えは2つあります。':rg==='acute'?'θは鋭角なので、cosθ はプラスです。':'θは鈍角なので、cosθ はマイナスです。',`cosθ ＝ ${rg==='all'?'±':rg==='acute'?'':'−'}${rtx(o)}${gs.map(g=>` ＝ ${X(g.cos)}`).join(' または ').replace(/または  ＝/,'または')}`)}
+    step('tan は、sin ÷ cos です。',gs.map(g=>{const q=tanOf(g);return q?`tanθ ＝ ${Xp(g.sin)} ÷ ${Xp(g.cos)} ＝ ${X(q)}`:'cosθ ＝ 0 なので、tanθ はありません。'}).join('<br>'))}
+  share=`${k}θ＝${tx(X(v))} のとき\n`+gs.map((g,i)=>(gs.length>1?`【${i+1}つ目】`:'')+['sin','cos','tan'].filter(q=>q!==k).map(q=>`${q}θ＝${V5(q==='tan'?tanOf(g):g[q])}`).join('、')+`、θ＝${AD(g)}`).join('\n');
+  return(gs.length>1?'<p class="note" style="margin:8px 0">答えは <b>2つ</b> あります（問題に「θは鋭角」などの条件があれば、θの範囲を選んでください）。</p>':'')+circle(gs)+gs.map((g,i)=>(gs.length>1?`<h2 class="case">${i+1}つ目: θが${g.f<90?'鋭角':'鈍角'}のとき</h2>`:'')+three(g,1)).join('')+steps(ST)}
+// ---- 画面
+const EX={1:[['3辺（7, 5, 3）',{a:7,b:5,c:3}],['2辺とその間の角',{b:3,c:5,A:60}],['1辺と2つの角',{a:'2√2',A:45,B:60}],['答えが2つ',{a:'√2',b:2,A:30}],['木の高さ',{b:10,A:30,C:90}]],2:[['60°',{th:60}],['120°',{th:120}],['75°',{th:75}],['35°',{th:35}]],3:[['sin＝3/5',{kd:'sin',vl:'3/5',rg:'all'}],['cos＝−1/3',{kd:'cos',vl:'-1/3',rg:'all'}],['tan＝−2',{kd:'tan',vl:'-2',rg:'all'}],['鈍角で sin＝√5/3',{kd:'sin',vl:'√5/3',rg:'obtuse'}]]};
+const mode=()=>$('m3').checked?3:$('m2').checked?2:1;
+function calc(){const m=mode();$('b1').hidden=m!==1;$('b2').hidden=m!==2;$('b3').style.display=m===3?'grid':'none';$('b3').hidden=m!==3;$('pb').hidden=m===2;$('nt').textContent=m===1?'※わかっている3つだけを入れてください。空欄は「わからない所」として、計算で出します。':'※入力しなかった項目は「0」として計算します。';
+  if($('exs').dataset.k!==String(m)){$('exs').dataset.k=m;$('exs').innerHTML='<span class="lbl" style="margin:0">'+tip('例','押すと、見本の数字が入ります（今の入力は消えます）。')+'</span>'+EX[m].map((e,i)=>`<button type="button" data-e="${i}">${e[0]}</button>`).join('')}
+  $('msg').textContent='';ST=[];DE=false;share='';try{const h=m===1?(()=>{const r=solve();return r?viewTri(r):'<p class="note">わかっている辺と角を3つ入れると、ここに図と答えが出ます。</p>'})():m===2?viewAng():viewVal();$('out').innerHTML=h}catch(e){if(!e||!e.m)throw e;$('msg').textContent=e.m;$('out').innerHTML='';share=''}}
+const put=(id,v)=>{const el=$(id);el.value=v;el.dispatchEvent(new Event(el.tagName==='SELECT'?'change':'input',{bubbles:true}))};
+let foc='a';['a','b','c','vl'].forEach(k=>$(k).addEventListener('focus',()=>foc=k));
+$('pad').addEventListener('mousedown',e=>e.preventDefault());
+$('pad').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const id=mode()===3?'vl':foc==='vl'?'a':foc,el=$(id);let a=el.selectionStart??el.value.length,z=el.selectionEnd??a;if(document.activeElement!==el)a=z=el.value.length;if(b.dataset.t)el.setRangeText(b.dataset.t,a,z,'end');else if(a!==z)el.setRangeText('',a,z,'end');else if(a)el.setRangeText('',a-1,a,'end');el.dispatchEvent(new Event('input',{bubbles:true}))});
+$('exs').addEventListener('click',e=>{const b=e.target.closest('button[data-e]');if(!b)return;const x=EX[mode()][b.dataset.e][1];if(mode()===1)[...'abcABC'].forEach(k=>put(k,x[k]??''));else for(const k in x)put(k,x[k])});
+$('out').addEventListener('click',e=>{const r=e.target.closest('tr[data-k]');if(r)put('th',r.dataset.k)});
+['input','change'].forEach(t=>document.querySelector('main').addEventListener(t,e=>{if(e.target.closest('.opts,.seg2')&&(t==='input'||/^(radio|select-one)$/.test(e.target.type)))calc()}));
+window.btShare=()=>share;
+calc();window.addEventListener('load',calc);
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
