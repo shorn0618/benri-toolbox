@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>麻雀の点数計算｜翻と符・役から何点？符計算・早見表・練習問題つき | べんりツール箱</title>
+<meta name="description" content="麻雀の点数を、翻と符（または役）から計算する無料ツール。親と子、ロンとツモ、本場と供託つきで、だれが何点払うかがわかります。面子・雀頭・待ちを選ぶだけの符計算、点数の早見表、手牌を見て符を数える練習問題も可能。切り上げ満貫に対応。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.note{font-size:.85rem;color:var(--sub)}
+.opts>div{min-width:0}
+.opts h3{font-size:.95rem;margin:4px 0 0;display:flex;align-items:center;gap:6px}
+.md{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0 12px}
+.md.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.md label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-align:center;min-height:46px;padding:6px 4px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:700;font-size:.9rem;line-height:1.35;cursor:pointer}
+.md small{font-weight:500;font-size:.72rem;color:var(--sub)}
+.md input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0}
+.md label:has(input:checked){background:var(--accent);color:#fff;border-color:var(--accent)}
+.md label:has(input:checked) small{color:#dbeafe}
+.md label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts .md{margin:0}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g2>div{min-width:0}
+.tm{display:flex;align-items:center;gap:6px}
+.opts .tm input{width:100%;min-width:0;font-size:16px}
+.opts select{width:100%;font-size:16px}
+.tm span{flex:none;font-size:.9rem;white-space:nowrap}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.quick button{padding:6px 11px;font-size:.84rem;min-height:36px;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.7rem;font-weight:800;color:#1d4ed8;line-height:1.35;overflow-wrap:anywhere}
+.res .big small{font-size:.95rem;font-weight:600;color:var(--sub)}
+.res .sub{margin:6px 0 0;font-size:.92rem;line-height:1.8}
+.res svg{display:block;width:100%;height:auto;margin:10px 0 2px}
+.res ol,.res ul{margin:8px 0 0;padding-left:1.4em;line-height:1.8;font-size:.95rem}
+.warn{color:#b45309;font-weight:700;line-height:1.6;margin:6px 0 0;font-size:.92rem}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+.tw table{width:100%;border-collapse:collapse;font-size:.9rem}
+.tw th,.tw td{border-bottom:1px solid var(--line);padding:8px;text-align:right;white-space:nowrap}
+.tw th:first-child,.tw td:first-child{text-align:left}
+.tw th{background:#f8fafc;color:var(--sub);font-size:.8rem}
+.tw tr:last-child td{border-bottom:0}
+.tw tr.on td{background:#eff6ff;font-weight:700}
+.md.n4{grid-template-columns:repeat(4,minmax(0,1fr))}.md.n5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.ck{position:relative}
+.opts .ck{display:inline-flex;flex-wrap:nowrap;align-items:center;gap:5px;font-size:.88rem;min-height:36px;cursor:pointer;white-space:nowrap}
+.ck input{flex:none}.opts .ck.wr{white-space:normal}
+.mel{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;align-items:center;border-bottom:1px dashed var(--line);padding:4px 0 6px}
+.mel>b{font-size:.88rem;white-space:nowrap}.mel .ck{grid-column:auto}.mel .ck[hidden]{visibility:hidden}
+.yk{display:flex;flex-wrap:wrap;gap:6px}
+.opts .yk label{position:relative;display:inline-flex;gap:4px;border:1px solid var(--line);border-radius:999px;padding:6px 11px;font-size:.84rem;font-weight:700;min-height:36px;cursor:pointer}
+.yk label small{color:var(--sub);font-weight:500}
+.yk input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0}
+.yk label:has(input:checked){background:#eef2ff;border-color:var(--accent);color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.yk label:has(input:disabled){opacity:.38;cursor:default}
+.yk label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+details>summary{cursor:pointer;font-weight:700;color:#1d4ed8;padding:6px 0;font-size:.95rem}
+details>div{display:grid;gap:10px;padding:6px 0 2px;grid-template-columns:minmax(0,1fr)}
+.pay{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 0}
+.pay div{border-radius:10px;padding:8px 4px;text-align:center;font-size:.82rem;font-weight:700;line-height:1.45;background:#f1f5f9;color:var(--sub)}
+.pay div.p{background:#fee2e2;color:#991b1b}.pay b{display:block;font-size:1.12rem;white-space:nowrap}
+.tw.pt table{table-layout:fixed}.tw.pt th,.tw.pt td{text-align:center;padding:7px 1px;font-size:.84rem;line-height:1.35}
+.tw.pt th:first-child,.tw.pt td:first-child{text-align:center;width:17%;font-weight:700}
+.tw.pt small{font-size:.7rem;color:var(--sub);display:block}
+.tw.pt td.man{background:#fef3c7}.tw.pt td.cur{outline:2px solid var(--accent);outline-offset:-2px;font-weight:800}
+.tiles{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:flex-end;margin:10px 0}
+.tg{display:flex;flex-direction:column;gap:3px;font-size:.74rem;color:var(--sub);font-weight:700}
+.tg>span{display:flex;gap:2px;flex-wrap:wrap}
+.ti{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:24px;height:33px;border:1px solid #94a3b8;border-bottom:3px solid #cbd5e1;border-radius:4px;background:#fffef7;font-size:.86rem;font-weight:800;line-height:1.05}
+.ti i{font-style:normal;font-size:.6rem;font-weight:700}
+.ti.c0{color:#b91c1c}.ti.c1{color:#1d4ed8}.ti.c2{color:#047857}.ti.c3{color:#1f2328;font-size:1.02rem}
+.opts .md+.md{margin-top:6px}
+@media(max-width:350px){.md label{font-size:.78rem}.md small{font-size:.66rem}.lbl{font-size:.82rem}}
+.res .big small.bl{display:block}
+.ans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0 0}
+.ans button{background:#fff;color:var(--text);border:1px solid var(--line);font-weight:700;min-height:50px;font-size:.98rem;padding:6px 4px}
+.ans button.ok{background:#d1fae5;border-color:#10b981;color:#065f46;opacity:1}.ans button.ng{background:#fee2e2;border-color:#ef4444;color:#991b1b}
+.go{width:100%;margin-top:10px;min-height:46px;font-weight:700}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>麻雀の点数計算</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">翻（ハン）と符（フ）を選ぶと、何点のあがりで、だれが何点払うかを計算します。役から翻を数える、面子から符を数える、早見表を見る、手牌の問題で練習するのも可能。4人打ちの一般的なルールです。</p>
+<p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
+<div class="md "><label><input type="radio" name="mode" id="m1" value="1" checked>点数を出す<small>翻と符から</small></label><label><input type="radio" name="mode" id="m2" value="2">符を数える<small>面子と待ちから</small></label><label><input type="radio" name="mode" id="m3" value="3">早見表<small>ぜんぶの点数</small></label><label><input type="radio" name="mode" id="m4" value="4">練習問題<small>点数と符</small></label></div>
+
+<div class="opts" id="who">
+  <h3>あがり方 <button type="button" class="i" data-tip="東家（トンチャ）が親で、ほかの3人が子です。親のあがりは子の約1.5倍になります。" aria-label="説明">i</button></h3>
+  <div class="md "><label><input type="radio" name="oya" id="ko" value="0" checked>子<small>南家・西家・北家</small></label><label><input type="radio" name="oya" id="oy" value="1">親<small>東家</small></label></div>
+  <div class="md "><label><input type="radio" name="agari" id="ron" value="0" checked>ロン<small>1人が全部払う</small></label><label><input type="radio" name="agari" id="tsumo" value="1">ツモ<small>3人で払う</small></label></div>
+</div>
+
+<div class="opts pn p1">
+  <h3>翻（ハン） <button type="button" class="i" data-tip="役とドラの数の合計です。5翻からは満貫・跳満…と点数が決まっていて、符は関係なくなります。" aria-label="説明">i</button></h3>
+  <div class="md n4"><label><input type="radio" name="h" id="h1" value="1">1翻</label><label><input type="radio" name="h" id="h2" value="2">2翻</label><label><input type="radio" name="h" id="h3" value="3">3翻</label><label><input type="radio" name="h" id="h4" value="4">4翻</label><label><input type="radio" name="h" id="h5" value="5">5翻<small>満貫</small></label><label><input type="radio" name="h" id="h6" value="6">6〜7翻<small>跳満</small></label><label><input type="radio" name="h" id="h8" value="8">8〜10翻<small>倍満</small></label><label><input type="radio" name="h" id="h11" value="11">11〜12翻<small>三倍満</small></label></div>
+  <div class="md "><label><input type="radio" name="h" id="h13" value="13">役満<small>13翻以上も</small></label><label><input type="radio" name="h" id="h26" value="26">ダブル役満<small>役満2つ分</small></label></div>
+  <details id="yd"><summary>役から翻を数える</summary><div>
+    <label class="ck wr"><input type="checkbox" id="nk">鳴いている（ポン・チー・明槓をした） <button type="button" class="i" data-tip="鳴くと、リーチや平和などは付かなくなり、三色や混一色などは1翻下がります。暗槓だけなら鳴いたことにはなりません。" aria-label="説明">i</button></label>
+    <div><div class="lbl">付いている役 <button type="button" class="i" data-tip="当てはまる役を全部押します。いっしょに付かない役を押すと、前の役は自動で外れます。鳴いていないツモの「門前清自摸和」1翻は自動で足します。" aria-label="説明">i</button></div><div class="yk" id="yk"></div></div>
+    <div class="g2">
+      <div><div class="lbl"><label for="yh">役牌の数</label> <button type="button" class="i" data-tip="白・發・中、場の風、自分の風の刻子（同じ牌3枚か4枚）1つにつき1翻です。場の風と自分の風が同じ牌なら、1つで2と数えます。" aria-label="説明">i</button></div><div class="tm"><input id="yh" type="number" inputmode="numeric" min="0" max="8" placeholder="例: 1"><span>翻</span></div></div>
+      <div><div class="lbl"><label for="dr">ドラの数</label> <button type="button" class="i" data-tip="表ドラ・裏ドラ・赤ドラ・槓ドラの合計です。ドラは翻に足しますが、役ではないので、ドラだけではあがれません。" aria-label="説明">i</button></div><div class="tm"><input id="dr" type="number" inputmode="numeric" min="0" max="40" placeholder="例: 2"><span>枚</span></div></div>
+    </div>
+    <div id="yr" style="font-weight:700;line-height:1.6"></div>
+  </div></details>
+  <div id="fub">
+    <div class="lbl">符（フ） <button type="button" class="i" data-tip="手の形で決まる点です。一の位を切り上げて10きざみにします（七対子だけ25符）。わからないときは上の「符を数える」で出せます。" aria-label="説明">i</button></div>
+    <div class="md n4"><label><input type="radio" name="f" id="f20" value="20">20符<small>平和ツモ</small></label><label><input type="radio" name="f" id="f25" value="25">25符<small>七対子</small></label><label><input type="radio" name="f" id="f30" value="30">30符</label><label><input type="radio" name="f" id="f40" value="40">40符</label><label><input type="radio" name="f" id="f50" value="50">50符</label><label><input type="radio" name="f" id="f60" value="60">60符</label><label><input type="radio" name="f" id="f70" value="70">70符</label><label><input type="radio" name="f" id="f80" value="80">80符</label></div>
+    <div class="md n3"><label><input type="radio" name="f" id="f90" value="90">90符</label><label><input type="radio" name="f" id="f100" value="100">100符</label><label><input type="radio" name="f" id="f110" value="110">110符</label><label><input type="radio" name="f" id="f120" value="120">120符</label><label><input type="radio" name="f" id="f130" value="130">130符</label><label><input type="radio" name="f" id="f140" value="140">140符</label></div>
+  </div>
+</div>
+<div class="opts pn p1">
+  <h3>本場と供託</h3>
+  <div class="g2">
+    <div><div class="lbl"><label for="hb">本場</label> <button type="button" class="i" data-tip="親の連荘や流局で積まれた100点棒の数です。1本場につき300点（ツモなら1人100点ずつ）増えます。" aria-label="説明">i</button></div><div class="tm"><input id="hb" type="number" inputmode="numeric" min="0" placeholder="例: 1"><span>本場</span></div></div>
+    <div><div class="lbl"><label for="kt">リーチ棒</label> <button type="button" class="i" data-tip="場に出ている1,000点棒の本数です。あがった人が全部もらえます。自分がリーチしたときの1本もここに入れます。" aria-label="説明">i</button></div><div class="tm"><input id="kt" type="number" inputmode="numeric" min="0" placeholder="例: 1"><span>本</span></div></div>
+  </div>
+</div>
+
+<div class="opts pn p2" hidden>
+  <h3>面子（3枚か4枚の組）4つ <button type="button" class="i" data-tip="順子は234のような続き、刻子は同じ牌3枚、槓子は同じ牌4枚です。鳴いた組と、1・9・字牌の組は、チェックを入れます。順子はどれも0符です。" aria-label="説明">i</button></h3>
+  <label class="ck"><input type="checkbox" id="ct7">七対子（2枚の組が7つ） <button type="button" class="i" data-tip="七対子はいつも25符です。10符単位の切り上げもしません。" aria-label="説明">i</button></label>
+  <div id="mb"><div style="display:grid;gap:2px"><div class="mel"><b>1組目</b><select id="t0" aria-label="1組目の種類"><option value="s">順子（123など）</option><option value="k">刻子（同じ3枚）</option><option value="q">槓子（同じ4枚）</option></select><label class="ck"><input type="checkbox" id="o0">鳴いた</label><label class="ck" id="yl0"><input type="checkbox" id="y0">1・9・字牌</label></div><div class="mel"><b>2組目</b><select id="t1" aria-label="2組目の種類"><option value="s">順子（123など）</option><option value="k">刻子（同じ3枚）</option><option value="q">槓子（同じ4枚）</option></select><label class="ck"><input type="checkbox" id="o1">鳴いた</label><label class="ck" id="yl1"><input type="checkbox" id="y1">1・9・字牌</label></div><div class="mel"><b>3組目</b><select id="t2" aria-label="3組目の種類"><option value="s">順子（123など）</option><option value="k">刻子（同じ3枚）</option><option value="q">槓子（同じ4枚）</option></select><label class="ck"><input type="checkbox" id="o2">鳴いた</label><label class="ck" id="yl2"><input type="checkbox" id="y2">1・9・字牌</label></div><div class="mel"><b>4組目</b><select id="t3" aria-label="4組目の種類"><option value="s">順子（123など）</option><option value="k">刻子（同じ3枚）</option><option value="q">槓子（同じ4枚）</option></select><label class="ck"><input type="checkbox" id="o3">鳴いた</label><label class="ck" id="yl3"><input type="checkbox" id="y3">1・9・字牌</label></div></div>
+  <p class="note" style="margin:6px 0 0">暗槓（自分で4枚そろえたカン）は「鳴いた」に入れません。</p></div>
+</div>
+<div class="opts pn p2" id="pw" hidden>
+  <div><div class="lbl">雀頭（2枚の組） <button type="button" class="i" data-tip="頭にした牌です。役牌とは、白・發・中と、場の風、自分の風のことです。" aria-label="説明">i</button></div>
+  <div class="md n3"><label><input type="radio" name="pr" id="pr0" value="0" checked>数牌・関係ない風<small>0符</small></label><label><input type="radio" name="pr" id="pr2" value="2">役牌<small>2符</small></label><label><input type="radio" name="pr" id="pr4" value="4">場の風＝自分の風<small>連風牌</small></label></div></div>
+  <div><div class="lbl">待ちの形 <button type="button" class="i" data-tip="最後の1枚を待っていた形です。両面は34で2・5待ち、カンチャンは35で4待ち、ペンチャンは12で3待ち、シャンポンは2枚の組2つ、単騎は頭の1枚を待つ形です。" aria-label="説明">i</button></div>
+  <div class="md n3"><label><input type="radio" name="wt" id="w1" value="r" checked>両面<small>0符</small></label><label><input type="radio" name="wt" id="w2" value="k">カンチャン<small>2符</small></label><label><input type="radio" name="wt" id="w3" value="p">ペンチャン<small>2符</small></label><label><input type="radio" name="wt" id="w4" value="s">シャンポン<small>0符</small></label><label><input type="radio" name="wt" id="w5" value="t">単騎<small>2符</small></label></div></div>
+  <div id="rcb" hidden><div class="lbl"><label for="rc">ロンでそろった刻子</label> <button type="button" class="i" data-tip="シャンポン待ちをロンしたとき、そろった刻子は相手の牌で作ったので、鳴いた刻子（明刻）と同じ符で数えます。" aria-label="説明">i</button></div><select id="rc"></select></div>
+</div>
+
+<div class="opts pn p4" hidden>
+  <h3>問題の種類 <button type="button" class="i" data-tip="「点数」は翻と符から点数を、「符」は手牌を見て何符かを答えます。" aria-label="説明">i</button></h3>
+  <div class="md n3"><label><input type="radio" name="qk" id="q1" value="1" checked>点数<small>よく出る形</small></label><label><input type="radio" name="qk" id="q2" value="2">点数<small>全部の形</small></label><label><input type="radio" name="qk" id="q3" value="3">符<small>手牌を見て</small></label></div>
+</div>
+
+<div class="res" id="res" aria-live="polite"></div>
+
+<div class="opts">
+  <h3>ルールの設定 <button type="button" class="i" data-tip="お店や仲間うちで決め方が分かれるところです。わからないときは、そのままで大丈夫です。" aria-label="説明">i</button></h3>
+  <label class="ck"><input type="checkbox" id="kr">切り上げ満貫にする <button type="button" class="i" data-tip="4翻30符と3翻60符（子のロンで7,700点）を、満貫（8,000点）として数えるルールです。" aria-label="説明">i</button></label>
+  <label class="ck"><input type="checkbox" id="rf">連風牌の雀頭は2符にする <button type="button" class="i" data-tip="場の風と自分の風が同じ牌を頭にしたときの符です。4符と数えるルールと、2符のルールがあります。" aria-label="説明">i</button></label>
+</div>
+
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>使い方</h2>
+<p>「リーチ、ツモ、ドラ1。…で、何点？」と、あがった瞬間に手が止まった経験はありませんか。麻雀の点数は<mark class="t">翻</mark>と<mark class="t">符</mark>の2つで決まります。<b>点数を出す</b>で2つを選ぶと、あがりの点数と、だれが何点払うかがすぐに出ます。翻がわからなければ「<b>役から翻を数える</b>」を開いて、付いている役を押してください。</p>
+<h2>点数の決まり方</h2>
+<p>もとになる<mark class="t">基本点</mark>は、符×2を（翻＋2）回かけた数です。子のロンはその4倍、親のロンは6倍を払い、<mark class="k">100点未満は切り上げ</mark>ます。翻が1つ増えると点数はほぼ2倍。5翻以上は<mark class="t">満貫</mark>（子8,000点・親12,000点）から順に決まった点数になり、符を数えなくてよくなります。</p>
+<h2>符は「ほとんど30か40」</h2>
+<p>符は、あがったときの20符に、刻子や待ちの分を足して、一の位を切り上げます。順子だけの手なら30符になることがほとんどで、鳴いていないロンに刻子が1つ入ると40符が目安です。覚えておくと楽なのは、<mark class="k">平和のツモは20符、七対子は25符</mark>という2つの例外。1・9・字牌の<mark class="t">暗刻</mark>は8符、<mark class="t">暗槓</mark>は32符と大きいので、カンをした手は「<b>符を数える</b>」で確かめましょう。</p>
+<h2>早く覚えるコツ</h2>
+<p>子の30符のロンは、1,000・2,000・3,900・7,700（7,700は切り上げ満貫なら8,000）。まずこの4つを声に出して覚え、次に親の1,500・2,900・5,800・11,600へ進むと、実戦の多くに対応できます。「<b>練習問題</b>」は電車の中でも1問ずつ進められます。連風牌の符や切り上げ満貫、ダブル役満の扱いはお店や仲間によってちがうので、打つ前に確かめておくと安心です。入力した内容がこの端末の外に送られることはありません。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>親か子か、ロンかツモかを選びます。</li><li>翻と符を選びます（わからなければ、役や面子から数えられます）。</li><li>点数と、だれが何点払うかが出ます。</li></ol>
+  <div class="tips">💡 本場と供託も入れると、もらえる合計と、相手との点差がどれだけ動くかがわかります。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+// ---- 計算（画面とは別） ----
+const up100=x=>Math.ceil(x/100)*100;
+const LIM={5:['満貫',2000],6:['跳満',3000],8:['倍満',4000],11:['三倍満',6000],13:['役満',8000],26:['ダブル役満',16000]};
+// 翻と符 → 基本点と名前
+function base(han,fu,kiri){
+  if(han>=5){const k=han>=26?26:han>=13?13:han>=11?11:han>=8?8:han>=6?6:5;return {b:LIM[k][1],n:LIM[k][0],raw:0}}
+  const raw=fu*2**(han+2);
+  if(raw>=2000)return {b:2000,n:'満貫',raw};
+  if(kiri&&raw===1920)return {b:2000,n:'満貫',raw,k:1};
+  return {b:raw,n:'',raw};
+}
+// 基本点 → 払う点（本場なし）
+const pay=(b,oya,tsumo)=>tsumo?(oya?{ko:up100(b*2),sum:up100(b*2)*3}:{oya:up100(b*2),ko:up100(b),sum:up100(b*2)+up100(b)*2}):{ron:up100(b*(oya?6:4)),sum:up100(b*(oya?6:4))};
+// ありえない組み合わせ
+const bad=(han,fu,tsumo)=>han>=5?'':fu===20&&!tsumo?'20符のロンはありません。20符になるのは平和をツモったときだけです（平和のロンは30符）。'
+  :fu===20&&han<2?'平和のツモは「平和」と「門前清自摸和」で、かならず2翻以上になります。'
+  :fu===25&&han<2?'七対子は2翻の役なので、1翻にはなりません。'
+  :fu===25&&tsumo&&han<3?'七対子のツモは「門前清自摸和」も付いて、かならず3翻以上になります。':'';
+// 符。m:[{t:'s'順子|'k'刻子|'q'槓子,o:鳴いた,y:1・9・字牌}] pr:雀頭の符 w:待ち ts:ツモ rc:ロンでそろった刻子の番号
+function fuOf({m,pr,w,ts,rc}){
+  const rows=[['あがったときの基本（副底）',20]],men=m.every(x=>!x.o);
+  m.forEach((x,i)=>{if(x.t==='s')return;const op=x.o||(!ts&&w==='s'&&i===rc),v=2*(x.y?2:1)*(op?1:2)*(x.t==='q'?4:1);
+    rows.push([(i+1)+'組目: '+(x.y?'1・9・字牌':'2〜8')+'の'+(x.t==='q'?(op?'明槓':'暗槓'):(op?'明刻':'暗刻'))+(op&&!x.o?'（ロンでそろった）':''),v])});
+  if(pr)rows.push([pr===4?'雀頭（連風牌）':'雀頭（役牌）',pr]);
+  if('kpt'.includes(w))rows.push([{k:'カンチャン',p:'ペンチャン',t:'単騎'}[w]+'待ち',2]);
+  const flat=rows.length===1&&w==='r'; // 面子も雀頭も待ちも0符
+  if(flat&&men&&ts)return {rows,sum:20,fu:20,men,sp:'平和のツモは、ツモの2符を付けずに20符とします。'};
+  if(ts)rows.push(['ツモ',2]);else if(men)rows.push(['門前（鳴いていない）のロン',10]);
+  const sum=rows.reduce((a,r)=>a+r[1],0);
+  if(sum===20)return {rows,sum,fu:30,men,sp:'鳴いた手で足す符が1つもないときは、20符ではなく30符とします。'};
+  return {rows,sum,fu:Math.ceil(sum/10)*10,men,sp:flat&&men?'平和のロンは30符です。':''};
+}
+// ---- 手牌の問題 ----  牌の番号: 0〜8萬子 9〜17筒子 18〜26索子 27〜30東南西北 31〜33白發中
+const YAO=t=>t>=27||t%9===0||t%9===8;
+const prFu=(t,ba,ji,rf)=>t>=31?2:t<27?0:t===ba&&t===ji?(rf?2:4):t===ba||t===ji?2:0;
+// あがり牌を、どの組のどこに入れたかで待ちを決める
+const waitOf=(g,t)=>g.t==='p'?'t':g.t==='k'?'s':t===g.a+1?'k':(t===g.a?(g.a%9===6?'p':'r'):(g.a%9===0?'p':'r'));
+// 手の中の牌（あがり牌こみ）を 雀頭＋面子 に分ける全部の方法
+function split(c,need){
+  const out=[];const rec=(i,ms,pr)=>{while(i<34&&!c[i])i++;if(i===34){if(pr!==null&&ms.length===need)out.push({ms:[...ms],pr});return}
+    if(pr===null&&c[i]>=2){c[i]-=2;rec(i,ms,i);c[i]+=2}
+    if(c[i]>=3){c[i]-=3;ms.push({t:'k',a:i});rec(i,ms,pr);ms.pop();c[i]+=3}
+    if(i<27&&i%9<7&&c[i+1]&&c[i+2]){c[i]--;c[i+1]--;c[i+2]--;ms.push({t:'s',a:i});rec(i,ms,pr);ms.pop();c[i]++;c[i+1]++;c[i+2]++}};
+  rec(0,[],null);return out;
+}
+function allFu(hand,fixed,win,ts,ba,ji,rf){ // 分け方を全部ためして符を出す
+  const c=Array(34).fill(0);hand.forEach(t=>c[t]++);const res=[];
+  split(c,4-fixed.length).forEach(({ms,pr})=>{
+    const gs=[...ms,{t:'p',a:pr}];
+    gs.forEach((g,gi)=>{const has=g.t==='s'?win>=g.a&&win<=g.a+2:win===g.a;if(!has)return;
+      const all=[...ms.map(x=>({t:x.t,o:false,y:x.t!=='s'&&YAO(x.a),a:x.a})),...fixed.map(x=>({...x,y:x.t!=='s'&&YAO(x.a)}))];
+      res.push({m:all,pr,w:waitOf(g,win),r:fuOf({m:all,pr:prFu(pr,ba,ji,rf),w:waitOf(g,win),ts,rc:gi})})})});
+  return res;
+}
+function makeHand(rnd,rf){
+  const R=n=>Math.floor(rnd()*n);
+  for(;;){
+    const c=Array(34).fill(0),g=[];
+    for(let k=0;k<4;k++){const x=rnd(),t=x<.55?'s':x<.93?'k':'q',a=t==='s'?R(3)*9+R(7):R(34);
+      g.push({t,a,o:t==='s'?rnd()<.22:rnd()<.4});(t==='s'?[a,a+1,a+2]:Array(t==='k'?3:4).fill(a)).forEach(z=>c[z]++)}
+    const pr=R(34);c[pr]+=2;if(c.some(n=>n>4))continue;
+    const fixed=g.filter(x=>x.o||x.t==='q'),free=g.filter(x=>!x.o&&x.t!=='q');
+    const hand=[...free.flatMap(x=>x.t==='s'?[x.a,x.a+1,x.a+2]:[x.a,x.a,x.a]),pr,pr].sort((a,b)=>a-b);
+    // 四暗刻・四槓子・大三元など、符を使わない役満は出さない
+    if(g.filter(x=>x.t!=='s'&&!x.o).length>=4||g.filter(x=>x.t==='q').length>=3)continue;
+    const hon=g.filter(x=>x.a>=27).length;if(hon>=3||(hon===2&&pr>=27))continue;
+    if(g.every(x=>x.t!=='s'&&YAO(x.a))&&YAO(pr))continue; // 字一色・清老頭のおそれ
+    const win=hand[R(hand.length)],ts=rnd()<.45,ba=27+R(2),ji=27+R(4);
+    const all=allFu(hand,fixed,win,ts,ba,ji,rf);
+    if(!all.length||new Set(all.map(x=>x.r.fu)).size>1)continue; // 読み方で符が変わる手は出さない
+    return {hand,fixed,win,ts,ba,ji,r:all[0].r,sol:all[0]};
+  }
+}
+// ---- 画面 ----
+const $=id=>document.getElementById(id),qa=s=>[...document.querySelectorAll(s)];
+const rv=n=>{const e=document.querySelector('input[name='+n+']:checked');return e?e.value:''};
+const num=id=>{const v=Math.floor(parseFloat($(id).value));return isFinite(v)&&v>0?v:0};
+const n=x=>x.toLocaleString('ja-JP');
+const tip=(t,x)=>`${t} <button type="button" class="i" data-tip="${x}" aria-label="説明">i</button>`;
+const pick=id=>{$(id).checked=true;$(id).dispatchEvent(new Event('change',{bubbles:true}))};
+// 役: [名前, 鳴かないとき, 鳴いたとき(0=付かない), 't'ツモだけ/'r'ロンだけ, いっしょに付かない役]
+const Y=[['リーチ',1,0,'','ダブルリーチ'],['ダブルリーチ',2,0,'',''],['一発',1,0,'','嶺上開花'],['平和',1,0,'','七対子 対々和 三暗刻 三色同刻 三槓子 小三元 混老頭 嶺上開花'],['タンヤオ',1,1,'','チャンタ 純チャン 混老頭 一気通貫 小三元 混一色'],['一盃口',1,0,'','二盃口 七対子 対々和 三暗刻 三色同刻 三槓子 混老頭'],
+['海底（ツモ）',1,1,'t','嶺上開花'],['河底（ロン）',1,1,'r','槍槓'],['嶺上開花',1,1,'t','七対子 二盃口'],['槍槓',1,1,'r',''],
+['三色同順',2,1,'','一気通貫 三色同刻 七対子 対々和 三暗刻 三槓子 混老頭 混一色 清一色 小三元'],['一気通貫',2,1,'','七対子 対々和 三暗刻 三色同刻 三槓子 混老頭 チャンタ 純チャン 二盃口 小三元'],['チャンタ',2,1,'','純チャン 混老頭 七対子 対々和 清一色'],['七対子',2,0,'','二盃口 対々和 三暗刻 三色同刻 三槓子 小三元 純チャン'],['対々和',2,2,'','二盃口 純チャン'],['三暗刻',2,2,'','二盃口'],['三色同刻',2,2,'','二盃口 混一色 清一色 小三元'],['三槓子',2,2,'','二盃口'],['小三元',2,2,'','二盃口 純チャン 清一色'],['混老頭',2,2,'','二盃口 純チャン 清一色'],
+['混一色',3,2,'','清一色 純チャン'],['純チャン',3,2,'',''],['二盃口',3,0,'',''],['清一色',6,5,'','']];
+const X=Y.map((y,a)=>Y.map((z,b)=>y[4].split(' ').includes(z[0])||z[4].split(' ').includes(y[0])));
+$('yk').innerHTML=Y.map((y,i)=>`<label><input type="checkbox" id="k${i}">${y[0]} <small></small></label>`).join('');
+let share='',Q=null,ok=0,tot=0,run=0;
+const kiri=()=>$('kr').checked,oyaF=()=>rv('oya')==='1',tsF=()=>rv('agari')==='1';
+function yaku(set){ // 役→翻。set のときは翻と符のボタンにも入れる
+  const nk=$('nk').checked,ts=tsF();
+  Y.forEach((y,i)=>{const e=$('k'+i),h=nk?y[2]:y[1],no=!h||(y[3]==='t'&&!ts)||(y[3]==='r'&&ts);e.disabled=no;if(no)e.checked=false;e.parentNode.querySelector('small').textContent=(h||y[1])+'翻'});
+  const on=Y.map((y,i)=>i).filter(i=>$('k'+i).checked),L=on.map(i=>[Y[i][0],nk?Y[i][2]:Y[i][1]]),has=s=>on.some(i=>Y[i][0]===s);
+  const yh=num('yh'),dr=num('dr'),any=on.length||yh||dr;
+  if(any&&ts&&!nk)L.unshift(['門前清自摸和',1]);if(yh)L.push(['役牌',yh]);
+  const yk=L.reduce((a,x)=>a+x[1],0),t=yk+dr;if(dr)L.push(['ドラ',dr]);
+  let o=any?`${L.map(x=>`${x[0]}${x[1]}`).join('＋')} ＝ <span style="color:#1d4ed8;font-size:1.2rem">${t}翻</span>`:'<span class="note">役を押すと、合計の翻が出て、上のボタンにも入ります。</span>';
+  if(any&&!yk)o+='<p class="warn">ドラは役ではないので、ドラだけではあがれません。</p>';
+  if(has('一発')&&!has('リーチ')&&!has('ダブルリーチ'))o+='<p class="warn">一発は、リーチ（ダブルリーチ）をしたときだけ付きます。</p>';
+  if(yh&&(has('平和')||has('タンヤオ')||has('七対子')||has('純チャン')||has('清一色')||has('二盃口')))o+='<p class="warn">役牌（字牌の刻子）といっしょには付かない役が入っています。</p>';
+  $('yr').innerHTML=o;
+  if(set&&any&&yk){$('h'+(t>=13?13:t>=11?11:t>=8?8:t>=6?6:t)).checked=true;
+    if(has('平和'))$(ts?'f20':'f30').checked=true;else if(has('七対子'))$('f25').checked=true}
+}
+const payTxt=(p,oya,ts)=>ts?(oya?n(p.ko)+'点オール':`子${n(p.ko)}・親${n(p.oya)}`):n(p.ron)+'点';
+function point(){
+  yaku();const h=+rv('h'),f=+rv('f'),oya=oyaF(),ts=tsF(),hb=num('hb'),kt=num('kt');$('fub').hidden=h>=5;
+  if(!h)return '<div class="sub" style="margin:0">翻を選ぶと、ここに点数が出ます。翻がわからないときは「役から翻を数える」を開いてください。</div>';
+  if(h<5&&!f)return '<div class="sub" style="margin:0">つぎに符を選んでください。順子が多い手なら、まず30符がめやすです。</div>';
+  const no=bad(h,f,ts);if(no)return `<p class="warn" style="margin:0">${no}</p>`;
+  const B=base(h,f,kiri()),p=pay(B.b,oya,ts),get=p.sum+hb*300,all=get+kt*1000,ttl=(h<5?`${h}翻${f}符`:{5:'5翻',6:'6〜7翻',8:'8〜10翻',11:'11〜12翻',13:'役満',26:'ダブル役満'}[h])+(B.n&&h<13?`・${B.n}`:'');
+  let o=`<div class="lb">${tip(`${oya?'親':'子'}の${ts?'ツモ':'ロン'}（${ttl}）`,'本場と供託をのぞいた、手の点数です。口で言う（申告する）ときの点数になります。')}</div><div class="big">${ts?(oya?`${n(p.ko)}点<small> オール</small>`:`${n(p.ko)}・${n(p.oya)}<small>点</small>`):`${n(p.ron)}<small>点</small>`}${ts?`<small class="bl">合計 ${n(p.sum)}点</small>`:''}</div>`;
+  const box=(w,v)=>`<div${v?' class="p"':''}>${w}<b>${v?'−'+n(v):'0'}</b></div>`,a=hb*100;
+  const P=ts?(oya?[['子',p.ko+a],['子',p.ko+a],['子',p.ko+a]]:[['親',p.oya+a],['子',p.ko+a],['子',p.ko+a]]):[['振りこんだ人',p.ron+hb*300],['ほかの人',0],['ほかの人',0]];
+  o+=`<div class="lb" style="margin-top:10px">${tip('だれが何点払う？','本場の分もふくめた、1人ずつの払う点数です。')}</div><div class="pay">${P.map(x=>box(...x)).join('')}</div>`;
+  o+=`<div class="sub">あがった人がもらう点: <b>${n(all)}点</b>${hb||kt?`<br><span class="note">${n(p.sum)}${hb?` ＋ ${hb}本場 ${n(hb*300)}`:''}${kt?` ＋ 供託 ${n(kt*1000)}`:''}</span>`:''}</div>`;
+  o+=`<div class="sub">${tip('点差の動き','あがった人と相手の点差が、いくつ縮まる（広がる）かです。最後の局で逆転できるかの確認に使えます。自分が出したリーチ棒は、もらうと元にもどるので、「供託」に入れた自分の1本分は引いて考えてください。')}: ${ts?(oya?`子と <b>${n(all+P[0][1])}点</b>`:`親と <b>${n(all+P[0][1])}点</b>・子と <b>${n(all+P[1][1])}点</b>`):`振りこんだ人と <b>${n(all+P[0][1])}点</b>・ほかの人と <b>${n(all)}点</b>`}</div>`;
+  if(h<5){const T=ts?(oya?[['子',2,p.ko]]:[['子',1,p.ko],['親',2,p.oya]]):[['',oya?6:4,p.ron]];
+    o+=`<details><summary>計算のしかた</summary><div><div class="sub" style="margin:0">基本点 ＝ ${f} × 2<sup>${h}＋2</sup> ＝ ${n(B.raw)}${B.k?'<br>切り上げ満貫のルールなので、2,000点（満貫）にします。':B.n?'<br>2,000点をこえたので、満貫の2,000点で止めます。':''}<br>${T.map(x=>`${x[0]?x[0]+'が払う: ':''}${n(B.b)} × ${x[1]} ＝ ${n(B.b*x[1])}${B.b*x[1]%100?` → 切り上げて ${n(x[2])}`:''}`).join('<br>')}</div></div></details>`;
+    if(!kiri()&&B.raw===1920)o+='<div class="note">切り上げ満貫のルールなら、満貫の点数になります（下の「ルールの設定」）。</div>'}
+  share=`${oya?'親':'子'}の${ts?'ツモ':'ロン'} ${ttl}: ${payTxt(p,oya,ts)}${hb?`（${hb}本場）`:''}\nあがった人がもらう点 ${n(all)}点`;
+  return o;
+}
+let lastFu=0;
+function fuCount(){
+  const c7=$('ct7').checked,ts=tsF();$('mb').hidden=c7;$('pw').hidden=c7;
+  const go=x=>`<button type="button" class="go" data-fu="${x}">${x}符で点数を出す</button>`;
+  if(c7){lastFu=25;share='七対子 25符';return `<div class="lb">${tip('符','10符単位に切り上げたあとの符です。')}</div><div class="big">25<small>符</small></div><div class="sub">七対子はいつも25符です（切り上げません）。翻は、七対子の2翻から数えます。</div>`+go(25)}
+  const m=[0,1,2,3].map(i=>{const t=$('t'+i).value;$('yl'+i).hidden=t==='s';return {t,o:$('o'+i).checked,y:t!=='s'&&$('y'+i).checked}}),w=rv('wt');
+  const cand=m.map((x,i)=>x.t==='k'&&!x.o?i:-1).filter(i=>i>=0),show=w==='s'&&!ts&&cand.length>0;$('rcb').hidden=!show;
+  const old=$('rc').value,want=cand.map(i=>`<option value="${i}">${i+1}組目（${m[i].y?'1・9・字牌':'2〜8'}）</option>`).join('');
+  if($('rc').dataset.h!==want){$('rc').innerHTML=want;$('rc').dataset.h=want;if(cand.includes(+old)&&old!=='')$('rc').value=old}
+  const w0=s=>`<p class="warn" style="margin:0">${s}</p>`;
+  if(w==='s'&&!cand.length)return w0('シャンポン待ちなら、最後にそろった刻子が1つあります。面子のどれかを「刻子」にして、「鳴いた」を外してください。');
+  if('rkp'.includes(w)&&!m.some(x=>x.t==='s'&&!x.o))return w0('両面・カンチャン・ペンチャン待ちなら、最後にそろった順子が1つあります。「鳴いた」を外した順子を1つ作るか、待ちの形を変えてください。');
+  if(m.filter(x=>x.t!=='s'&&!x.o).length===4&&(ts||w!=='s'))return w0('暗刻・暗槓が4つの手は、四暗刻（役満）です。符は使いません。');
+  if(m.every(x=>x.t==='q'))return w0('槓子が4つの手は、四槓子（役満）です。符は使いません。');
+  let pr=+rv('pr');if(pr===4&&$('rf').checked)pr=2;
+  const r=fuOf({m,pr,w,ts,rc:show?+$('rc').value:-1});lastFu=r.fu;share=`${r.rows.map(x=>x[0]+' '+x[1]).join('\n')}\n合計 ${r.sum}符 → ${r.fu}符`;
+  return `<div class="lb">${tip('符（'+(ts?'ツモ':'ロン')+'）','足した符の一の位を切り上げた数です。')}</div><div class="big">${r.fu}<small>符${r.sum!==r.fu?`（合計 ${r.sum}符を切り上げ）`:''}</small></div>${fuTable(r)}${r.sp?`<div class="sub">${r.sp}</div>`:''}${go(r.fu)}`;
+}
+const fuTable=r=>`<div class="tw"><table>${r.rows.map(x=>`<tr><td style="white-space:normal">${x[0]}</td><td>${x[1]}符</td></tr>`).join('')}<tr class="on"><td>合計</td><td>${r.sum}符</td></tr></table></div>`;
+function table(){
+  const oya=oyaF(),ts=tsF(),k=kiri(),ch=+rv('h'),cf=+rv('f'),cell=(p)=>ts?(oya?n(p.ko)+'<small>オール</small>':`${n(p.ko)}<small>${n(p.oya)}</small>`):n(p.ron);
+  let o=`<div class="lb">${tip(`${oya?'親':'子'}の${ts?'ツモ':'ロン'}の点数`,'上で親と子、ロンとツモを切りかえられます。マスを押すと、その点数のくわしい画面に移ります。')}</div>${ts&&!oya?'<div class="note">上の数字を子が、下の小さい数字を親が払います。</div>':''}<div class="tw pt"><table><tr><th>符</th>${[1,2,3,4].map(h=>`<th>${h}翻</th>`).join('')}</tr>`;
+  [20,25,30,40,50,60,70,80,90,100,110].forEach(f=>{o+=`<tr><td>${f}</td>${[1,2,3,4].map(h=>{if(bad(h,f,ts))return '<td>—</td>';const B=base(h,f,k);return `<td class="${B.n?'man ':''}${h===ch&&f===cf?'cur':''}" data-h="${h}" data-f="${f}">${cell(pay(B.b,oya,ts))}</td>`}).join('')}</tr>`});
+  o+='</table></div><div class="note">黄色は満貫です。</div><div class="tw pt"><table><tr><th style="width:36%">翻</th><th>名前</th><th>点数</th></tr>'+[[5,'5翻'],[6,'6〜7翻'],[8,'8〜10翻'],[11,'11〜12翻'],[13,'13翻〜'],[26,'役満2つ']].map(([h,t])=>`<tr><td style="width:auto">${t}</td><td>${LIM[h][0]}</td><td data-h="${h}" class="${h===ch?'cur':''}">${cell(pay(LIM[h][1],oya,ts))}</td></tr>`).join('')+'</table></div>';
+  return o;
+}
+// 練習
+const R=k=>Math.floor(Math.random()*k),shuf=a=>{for(let i=a.length-1;i>0;i--){const j=R(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const tile=t=>t>=27?`<span class="ti c3" style="color:${t===32?'#047857':t===33?'#b91c1c':'#1f2328'}">${'東南西北白發中'[t-27]}</span>`:`<span class="ti c${t/9|0}">${t%9+1}<i>${'萬筒索'[t/9|0]}</i></span>`;
+function newQ(){
+  const k=rv('qk');
+  if(k==='3'){const q=makeHand(Math.random,$('rf').checked),a=q.r.fu,s=new Set([a]);const L=[20,30,40,50,60,70,80,90,100,110,120,130,140].sort((x,y)=>Math.abs(x-a)-Math.abs(y-a));for(const x of L)if(s.size<4)s.add(x);
+    return {k,q,a:a+'符',op:[...s].sort((x,y)=>x-y).map(x=>x+'符')}}
+  for(;;){
+    const all=k==='2',h=1+R(all?5:4),f=all?[20,25,30,40,50,60,70,80,90,100,110][R(11)]:[30,30,40,40,50,25][R(6)],oya=R(3)===0,ts=R(2)===1,kk=kiri(),hh=h===5?[5,6,8,11,13][R(5)]:h;
+    if(bad(hh,f,ts))continue;
+    const T=(h,f,o)=>payTxt(pay(base(h,f,kk).b,o,ts),o,ts),a=T(hh,f,oya),s=new Set([a]);
+    const D=hh>=5?[5,6,8,11,13].map(x=>[x,30,oya]):[[hh+1,f,oya],[hh-1||1,f,oya],[hh,f+10,oya],[hh,f>=30?f-10:30,oya],[hh+1,f+10,oya]];
+    shuf(D);D.forEach(d=>{if(s.size<4)s.add(T(...d))});for(let g=0;s.size<4&&g<60;g++)s.add(T(1+R(5),[30,40,50,60][R(4)],oya));
+    if(s.size<4)continue;
+    return {k,h:hh,f,oya,ts,a,op:shuf([...s])}}
+}
+function quiz(){
+  if(!Q||Q.k!==rv('qk'))Q=newQ();const q=Q;let o=`<div class="lb">${tip('問題','選択肢から1つ押してください。答えのあとに、考え方が出ます。')}<span style="margin-left:auto">${tot?`正解 ${ok}/${tot}${run>1?`・${run}問連続`:''}`:''}</span></div>`;
+  if(q.k==='3'){const z=q.q,h=[...z.hand];h.splice(h.indexOf(z.win),1);
+    o+=`<div class="sub"><b>何符ですか？</b><br>${'東南'[z.ba-27]}場・自分の風は${'東南西北'[z.ji-27]}・<b>${z.ts?'ツモ':'ロン'}</b></div><div class="tiles"><div class="tg">手の中<span>${h.map(tile).join('')}</span></div><div class="tg">${z.ts?'ツモ':'ロン'}<span>${tile(z.win)}</span></div>${z.fixed.map(x=>`<div class="tg">${x.t==='s'?'チー':x.t==='k'?'ポン':x.o?'明槓':'暗槓'}<span>${(x.t==='s'?[x.a,x.a+1,x.a+2]:Array(x.t==='k'?3:4).fill(x.a)).map(tile).join('')}</span></div>`).join('')}</div>`}
+  else o+=`<div class="big" style="font-size:1.35rem;color:var(--text)">${q.oya?'親':'子'}の${q.ts?'ツモ':'ロン'}<br>${q.h<5?`${q.h}翻${q.f}符`:LIM[q.h][0]}は？</div>`;
+  o+=`<div class="ans">${q.op.map(x=>`<button type="button" data-a="${x}"${q.d?` disabled class="${x===q.a?'ok':x===q.d?'ng':''}"`:''}>${x}</button>`).join('')}</div>`;
+  if(q.d){o+=`<div class="sub"><b>${q.d===q.a?'⭕ 正解！':'❌ 正解は '+q.a}</b></div>`;
+    if(q.k==='3')o+=fuTable({...q.q.r,rows:q.q.r.rows.map(x=>[named(x[0],q.q),x[1]])})+`<div class="sub">${q.q.r.sp||(q.q.r.sum%10?`一の位を切り上げて ${q.q.r.fu}符です。`:'')}</div>`;
+    else{const B=base(q.h,q.f,kiri());o+=`<div class="sub">${q.h<5?`基本点 ＝ ${q.f} × 2<sup>${q.h}＋2</sup> ＝ ${n(B.raw)}${B.n?' → 満貫（2,000）':''}<br>`:`${LIM[q.h][0]}の基本点は ${n(B.b)}<br>`}${q.ts?(q.oya?'子が1人ずつ、基本点の2倍':'子は基本点の1倍、親は2倍'):(q.oya?'親のロンは基本点の6倍':'子のロンは基本点の4倍')}を払い、100点未満は切り上げます。</div>`}
+    o+='<button type="button" class="go" id="nx">次の問題</button>'}
+  return o;
+}
+// 「2組目:」を、牌の名前に変える
+const nm=t=>t>=27?'東南西北白發中'[t-27]:(t%9+1)+'萬筒索'[t/9|0];
+const named=(s,z)=>s.replace(/^(\d)組目: /,(_,i)=>nm(z.sol.m[i-1].a)+' … ').replace('雀頭','雀頭 '+nm(z.sol.pr)+' ');
+function calc(){
+  const m=rv('mode');share='';qa('.pn').forEach(e=>e.hidden=!e.classList.contains('p'+m));$('who').hidden=m==='4';
+  $('res').innerHTML=m==='1'?point():m==='2'?fuCount():m==='3'?table():quiz();
+}
+const mainEl=document.querySelector('main');
+['input','change'].forEach(t=>mainEl.addEventListener(t,e=>{const id=e.target.id||'';if(e.target.closest('.memo'))return;
+  if(/^k\d+$/.test(id)&&e.target.checked)X[+id.slice(1)].forEach((x,i)=>{if(x)$('k'+i).checked=false});
+  if(['kr','rf'].includes(id)&&t==='change'&&Q)Q=null;
+  if(/^k\d+$|^nk$|^yh$|^dr$/.test(id)||(e.target.name==='agari'&&$('yd').open))yaku(true);
+  calc()}));
+const save=e=>e.dispatchEvent(new Event('change',{bubbles:true}));
+$('res').addEventListener('click',e=>{const b=e.target.closest('button,td');if(!b)return;
+  if(b.dataset.fu){$('f'+b.dataset.fu).checked=true;save($('f'+b.dataset.fu));pick('m1');$('who').scrollIntoView({block:'start'})}
+  else if(b.dataset.h){if(b.dataset.f)pick('f'+b.dataset.f);pick('h'+b.dataset.h);pick('m1');$('res').scrollIntoView({block:'center'})}
+  else if(b.dataset.a&&!Q.d){Q.d=b.dataset.a;tot++;if(Q.d===Q.a){ok++;run++}else run=0;calc()}
+  else if(b.id==='nx'){Q=null;calc()}});
+window.btShare=()=>share;
+calc();window.addEventListener('load',calc);
+
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
