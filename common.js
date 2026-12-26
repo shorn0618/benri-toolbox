@@ -127,6 +127,7 @@
     ['tv-size.html','テレビ・モニターのサイズ計算','「43型って何cm？」がすぐわかる。見る距離に合う大きさ、置き場所に入るサイズ、モニターの文字の細かさの計算も可能。','other','てれび テレビ モニター もにたー ディスプレイ インチ 型 サイズ 大きさ 横幅 高さ 視聴距離 4K フルハイビジョン ppi 解像度 デュアルモニター 置き場所'],
     ['saikoro.html','サイコロの確率計算','サイコロを何個かふったときの、合計の出やすさと「〇以上が出る確率」を計算。2d6+3のような式、いちばん高い目だけ使うふり方、成功の数、2人の勝ち負けの確率に、画面でふるボタンも！','other','さいころ サイコロ 骰子 ダイス ダイスロール 確率 2d6 3d6 1d20 1d100 d20 d6 TRPG クトゥルフ CoC D&D 有利 不利 期待値 平均 合計 ボードゲーム 判定 成功率 ふる 振る 乱数 すごろく ゲーム 趣味'],
     ['deck.html','カードゲームの引く確率','デッキに入れた枚数から、最初の手札や数ターン後にほしいカードを引ける確率を計算。何枚入れるとよいかの表、2〜3種類がそろうコンボの確率、引きなおし（マリガン）込みの計算も可能。','other','かーどげーむ カードゲーム デッキ 確率 初手 手札 ドロー マリガン 引き直し コンボ トレカ TCG ポケカ 遊戯王 デュエマ ワンピカード マジック 超幾何分布 トランプ 山札 何枚入れる 計算'],
+    ['nanpure.html','ナンプレを遊ぶ・解く','問題を何問でも作成。止まったら、次に決まるマスを理由つきでヒント。本や新聞の問題の答えさがしと印刷も可能。','other','なんぷれ ナンプレ ナンバープレース すうどく 数独 数字パズル パズル 脳トレ 暇つぶし 解く 答え 解答 自動 印刷'],
     ['bowling.html','ボウリングのスコア計算','倒した本数を1投ずつ押すだけで、ボウリングのスコアを計算。ストライクとスペアの足し方の説明、これから取れる最高点、6人までの順位、過去の記録と平均の計算も可能。','other','ぼうりんぐ ボウリング ボーリング スコア 点数 計算 ストライク スペア 数え方 足し方 ガター フレーム 最高点 パーフェクト アベレージ 平均 ハンデ 順位 記録'],
     ['darts.html','ダーツの点数と上がり方','当たった場所を押すだけで301・501・クリケットの点数を計算するスコアボード。残りの点から、3本以内で上がる組み合わせを的の図で表示！','other','だーつ ダーツ クリケット くりけっと 301 501 701 ゼロワン 点数 スコア 計算 上がり 上がり目 アレンジ アレンジ表 チェックアウト ダブルアウト マスターアウト オープンアウト ブル バースト スコアボード'],
     ['golf.html','ゴルフのスコア計算','打数を押すだけでゴルフのスコアを計算。新ペリア・ペリアの隠しホールを自動で選び、40人までの順位、ニアピンなどの賞、組ごとの平均の計算も可能。','other','ごるふ ゴルフ スコア スコアカード コンペ 幹事 新ペリア しんぺりあ ダブルペリア ペリア ハンデ ハンディキャップ ネット グロス 隠しホール パー バーディ ボギー パット 順位 ベスグロ ブービー'],
@@ -429,6 +430,7 @@
   'tv-size.html':['#64748b',`<rect x="5" y="10" width="38" height="24" rx="3" fill="#fff"/><path d="M10 30L38 14" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/><path d="M11 25v5h5M32 14h6v5" fill="none" stroke="#2563eb" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 40h16M24 34v6" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`],
   'saikoro.html':['#64748b',`<g transform="rotate(-10 17 27)"><rect x="6" y="16" width="22" height="22" rx="5" fill="#fff"/><circle cx="12" cy="22" r="2.200" fill="#334155"/><circle cx="17" cy="27" r="2.200" fill="#334155"/><circle cx="22" cy="32" r="2.200" fill="#334155"/></g><path d="M34 5l10 6v11l-10 6-10-6V11z" fill="#fde68a" stroke="#fff" stroke-width="1.600" stroke-linejoin="round"/><path d="M34 10l6 10H28z" fill="#ef4444"/><path d="M30 42h14M34 37h10" stroke="#fff" stroke-width="2.400" stroke-linecap="round"/>`],
   'deck.html':['#64748b',`<rect x="8" y="12" width="20" height="28" rx="3" fill="#94a3b8" stroke="#fff" stroke-width="2.400" transform="rotate(-12 18 26)"/><rect x="19" y="9" width="21" height="30" rx="3" fill="#fff" transform="rotate(8 29 24)"/><path d="M30 15.500l2.500 5.200 5.700.7-4.200 3.900 1.100 5.600-5-2.800-5.100 2.700 1.100-5.600-4.100-4 5.700-.7z" fill="#f59e0b" transform="rotate(8 30 24)"/>`],
+  'nanpure.html':['#64748b',`<rect x="7" y="7" width="34" height="34" rx="3" fill="#fff"/><path d="M18.300 7v34M29.700 7v34M7 18.300h34M7 29.700h34" stroke="#94a3b8" stroke-width="1.800"/><rect x="19.200" y="19.200" width="9.600" height="9.600" fill="#fde68a"/><g font-family="Arial,sans-serif" font-size="9.500" font-weight="700" text-anchor="middle" fill="#334155"><text x="12.600" y="16.200">5</text><text x="35.400" y="16.200">3</text><text x="24" y="27.500" fill="#1d4ed8">7</text><text x="12.600" y="38.900">9</text><text x="24" y="38.900">2</text></g>`],
   'bowling.html':['#64748b',`<path d="M30 7c3.500 0 4.500 3 4 6-.4 2.600-.6 4 .8 7.500 3 7 2.200 15-1 20.500h-7.600c-3.200-5.500-4-13.500-1-20.500 1.400-3.500 1.200-4.900.8-7.500-.5-3 .5-6 4-6z" fill="#fff"/><path d="M26.200 15.500h7.600M26 19h8" stroke="#ef4444" stroke-width="2"/><circle cx="15" cy="32" r="10" fill="#334155" stroke="#fff" stroke-width="2"/><circle cx="13" cy="27.500" r="1.500" fill="#fff"/><circle cx="17.500" cy="27.500" r="1.500" fill="#fff"/><circle cx="15.500" cy="31.500" r="1.500" fill="#fff"/>`],
   'darts.html':['#64748b',`<circle cx="22" cy="26" r="16" fill="#fff"/><circle cx="22" cy="26" r="10.500" fill="none" stroke="#dc2626" stroke-width="3"/><circle cx="22" cy="26" r="3.600" fill="#dc2626"/><path d="M22 26L35 13" stroke="#fde68a" stroke-width="3" stroke-linecap="round"/><path d="M34 14l1-7 7-3-1 6 5 0-4 6z" fill="#fde68a"/>`],
   'golf.html':['#64748b',`<path d="M25 7v30" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M26 8l14 6-14 7z" fill="#f87171"/><ellipse cx="24" cy="38" rx="17" ry="4.500" fill="#86efac"/><circle cx="14" cy="34" r="4" fill="#fff"/>`],
@@ -476,7 +478,7 @@
     ['moji','文字・文章','文字数、変換、差分','moji-count',[['数える・しらべる','moji-count haiku sabun'],['変換・整える','zenkaku seikei romaji morse jusho tsuzuri kansuji renban']]],
     ['health','健康・運動','体重、睡眠、カロリー','bmi',[['体と食事','bmi kiso-taisha pfc enbun caffeine osake mizu'],['睡眠・暑さ','suimin atsusa'],['運動','hosuu pace shinpaku rm']]],
     ['kurashi','料理・家・手づくり','分量、部屋、ペット、編み物','ryori',[['料理','ryori kata coffee'],['家とペット','kihaku kabe-yuka curtain tv-size size-kansan nimotsu planter suisou inuneko'],['手づくり','amimono nuno resin']]],
-    ['asobi','ゲーム・スポーツ・趣味','麻雀、ボウリング、楽器','darts',[['ゲーム','gacha majan taikyoku saikoro deck'],['スポーツ','bowling darts golf yakyu giahi'],['音楽・写真','bpm capo oto roshutsu']]],
+    ['asobi','ゲーム・スポーツ・趣味','麻雀、ボウリング、楽器','darts',[['ゲーム','gacha majan taikyoku saikoro deck nanpure'],['スポーツ','bowling darts golf yakyu giahi'],['音楽・写真','bpm capo oto roshutsu']]],
     ['minna','くじ・集まり・旅行','抽選、幹事、対戦表','kuji',[['','kuji chusen kanji taisen counter mochimono suitcase']]],
     ['sumaho','スマホ・画像・単位','QR、画像、ギガ、単位','qr',[['スマホと画像','qr barcode gazou password giga download mobile-battery iro insatsu'],['計算と変換','tani-henkan percent'],['相談','ai']]]
   ].map(g=>({id:g[0],name:g[1],sub:g[2],ic:g[3]+'.html',groups:g[0]==='math'?FIELD.map(x=>[x[0],x[1].map(f=>f+'.html')]):g[4].map(x=>[x[0],x[1].split(' ').map(f=>f+'.html')])}));
@@ -725,6 +727,7 @@
         'tv-size.html':[['テレビ てれび モニター もにたー ディスプレイ 何インチ インチ 視聴距離 ppi デュアルモニター 画面の大きさ',5,'型（インチ）から横と高さのcmを出し、見る距離や置き場所に合う大きさも調べます']],
         'saikoro.html':[['ダイス ダイスロール trpg クトゥルフ 2d6 3d6 1d20 1d100 サイコロを振 サイコロをふ さいころを振 さいころをふ サイコロの合計',5,'合計の出やすさと、〇以上が出る確率がグラフでわかります。画面でふることもできます']],
         'deck.html':[['カードゲーム デッキ 初手 手札 マリガン 引き直し 引きなおし トレカ ポケカ 遊戯王 デュエマ 山札 超幾何 ドロー 何枚入れ コンボ',6,'デッキに入れた枚数から、最初の手札や数ターン後に引ける確率を出します']],
+        'nanpure.html':[['ナンプレ なんぷれ ナンバープレース 数独 すうどく 数字パズル 数字のパズル 脳トレ パズル 暇つぶし ひまつぶし',9,'何問でも作れて、止まったら理由つきのヒントが出ます。本や新聞の問題の答えさがしもできます']],
         'bowling.html':[['ボウリング ボーリング ぼうりんぐ ストライク スペアの ガター アベレージ',5,'倒した本数を押すだけで、スコアと最高点、みんなの順位がわかります']],
         'darts.html':[['ダーツ だーつ クリケット ゼロワン ダブルアウト マスターアウト チェックアウト 上がり目 アレンジ表 501 301 701',6,'301・501・クリケットの点数を押すだけで計算し、残りの点からねらう場所を図で出します']],
         'golf.html':[['ゴルフ ごるふ 新ペリア ダブルペリア ペリア ハンデ ハンディ コンペ 隠しホール グロス ネット スコアカード ニアピン ドラコン ブービー 飛び賞 大波賞',6,'打数を押すだけでスコアを計算し、新ペリアの順位やコンペの賞も出します']],
@@ -792,6 +795,7 @@
       const yens=t=>[...t.matchAll(/(\d[\d,]*(?:\.\d+)?)\s*(万)?\s*円(引)?/g)].map(m=>({v:Math.round(N(m[1])*(m[2]?10000:1)),off:!!m[3]}));
       const one=(t,re)=>{const m=t.match(re);return m?N(m[1]):null};
       const FILL={
+        'nanpure.html':t=>/解いて|とけない|解けない|答え|新聞|本の|解答/.test(t)?[['tab','m2','自分の問題を入れる']]:[],
         'oto.html':t=>/ちゅーな|ちゅーにんぐ|チューナ|チューニング|調弦/.test(t)?[['tab','m3','チューナー']]:/もすきーと|モスキート|聞こえる/.test(t)?[['tab','m2','周波数']]:[],
         'morse.html':t=>/練習|おぼえ|覚え|クイズ|聞き取|打つ/.test(t)?[['tab','m3','練習']]:/解読|読み取|読む/.test(t)?[['tab','m2','符号→文字']]:[['tab','m1','文字→符号']],
         'haiku.html':t=>/短歌|和歌|七七|57577/.test(t)?[['tab','m2','短歌']]:/音の数|音数|もーら/.test(t)?[['tab','m3','数えるだけ']]:[['tab','m1','俳句・川柳']],
@@ -1154,7 +1158,7 @@
   // ほかの入力は共通の仕組みで覚えつつ、ツールが自分で別に保存している分（消すときだけ一緒に消す）
   const EXTRA={'nedan.html':'benri-nedan-zai','nenkin-menjo.html':'benri-nenkin-step','kenpo-hikaku.html':'benri-hokenryo-step','shussan.html':'benri-shussan-step','shobyo.html':'benri-shobyo-step','kougaku.html':'benri-kougaku-step','shitsugyo.html':'benri-shitsugyo-step','touki.html':'benri-touki-step','souzokubun.html':'benri-souzokubun-v1','drill.html':'benri-drill-v1','iro.html':'benri-iro-kept','mizu.html':'benri-mizu-log','enbun.html':'benri-enbun-list','rirekisho.html':'benri-rireki-jobs','nissu.html':'benri-nissu-dl','jisa.html':'benri-jisa-cities','kinmu-jikan.html':'benri-kinmu-shift','qr.html':'benri-qr-tab','jikan-keisan.html':'benri-jikan-rows','gaika.html':'benri-gaika-v1','kinenbi.html':'benri-kinenbi-v1','furima.html':'benri-furima-ship','kuji.html':'benri-kuji-v1'};
   const main=document.querySelector('main'),head=main&&main.querySelector('.h1row');
-  if(isTool&&head&&me!=='ai.html'&&me!=='kanji.html'&&me!=='anki.html'&&me!=='sankou.html'&&me!=='prompt.html'&&me!=='mochimono.html'&&me!=='bowling.html'&&me!=='yakyu.html'&&me!=='darts.html'&&me!=='golf.html'&&me!=='taikyoku.html'&&me!=='taisen.html'&&me!=='typing.html'&&me!=='tekisei.html'&&me!=='anzan.html'){ // ツール箱AIは入力を保存しない。幹事ツールは自分で保存する（「入力を消す」で全イベントが消えないように）
+  if(isTool&&head&&me!=='ai.html'&&me!=='kanji.html'&&me!=='anki.html'&&me!=='sankou.html'&&me!=='prompt.html'&&me!=='mochimono.html'&&me!=='bowling.html'&&me!=='yakyu.html'&&me!=='darts.html'&&me!=='golf.html'&&me!=='taikyoku.html'&&me!=='taisen.html'&&me!=='typing.html'&&me!=='tekisei.html'&&me!=='anzan.html'&&me!=='nanpure.html'){ // ツール箱AIは入力を保存しない。幹事ツールは自分で保存する（「入力を消す」で全イベントが消えないように）
     const KEY='bt-in:'+me,OFF='bt-memo-off';
     const off=()=>{try{return localStorage.getItem(OFF)==='1'}catch(e){return false}};
     const wipe=()=>{try{localStorage.removeItem(KEY);if(OWN[me])localStorage.removeItem(OWN[me]);if(EXTRA[me])localStorage.removeItem(EXTRA[me])}catch(e){}};

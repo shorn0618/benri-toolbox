@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ナンプレを無料で遊ぶ・解く｜理由つきヒントと自動で答え・印刷 | べんりツール箱</title>
+<meta name="description" content="ナンプレ（ナンバープレース）を3段階のむずかしさで何問でも作成。次に決まるマスを理由つきで教えるヒント、メモ、続きから再開つき。本や新聞の問題を入れて答えを調べることや、4問まとめて印刷も可能。無料・登録なし。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.note{font-size:.85rem;color:var(--sub)}
+.opts>div{min-width:0}
+.opts h3{font-size:.95rem;margin:4px 0 0;display:flex;align-items:center;gap:6px}
+.md{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0 12px}
+.md.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.md label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-align:center;min-height:46px;padding:6px 4px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:700;font-size:.9rem;line-height:1.35;cursor:pointer}
+.md small{font-weight:500;font-size:.72rem;color:var(--sub)}
+.md input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0}
+.md label:has(input:checked){background:var(--accent);color:#fff;border-color:var(--accent)}
+.md label:has(input:checked) small{color:#dbeafe}
+.md label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts .md{margin:0}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g2>div{min-width:0}
+.tm{display:flex;align-items:center;gap:6px}
+.opts .tm input{width:100%;min-width:0;font-size:16px}
+.opts select{width:100%;font-size:16px}
+.tm span{flex:none;font-size:.9rem;white-space:nowrap}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.quick button{padding:6px 11px;font-size:.84rem;min-height:36px;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.7rem;font-weight:800;color:#1d4ed8;line-height:1.35;overflow-wrap:anywhere}
+.res .big small{font-size:.95rem;font-weight:600;color:var(--sub)}
+.res .sub{margin:6px 0 0;font-size:.92rem;line-height:1.8}
+.res svg{display:block;width:100%;height:auto;margin:10px 0 2px}
+.res ol,.res ul{margin:8px 0 0;padding-left:1.4em;line-height:1.8;font-size:.95rem}
+.warn{color:#b45309;font-weight:700;line-height:1.6;margin:6px 0 0;font-size:.92rem}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+.tw table{width:100%;border-collapse:collapse;font-size:.9rem}
+.tw th,.tw td{border-bottom:1px solid var(--line);padding:8px;text-align:right;white-space:nowrap}
+.tw th:first-child,.tw td:first-child{text-align:left}
+.tw th{background:#f8fafc;color:var(--sub);font-size:.8rem}
+.tw tr:last-child td{border-bottom:0}
+.tw tr.on td{background:#eff6ff;font-weight:700}
+.md.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g2{align-items:end}
+@media(max-width:350px){.md label{font-size:.8rem}.md small{font-size:.66rem}}
+#bd{border:2.5px solid #1f2937;border-radius:4px;background:#1f2937;max-width:470px;margin:0 auto;touch-action:manipulation;user-select:none;-webkit-user-select:none}.rw{display:grid;grid-template-columns:repeat(9,minmax(0,1fr))}
+.c{aspect-ratio:1;padding:0;border-radius:0;background:#fff;color:#1d4ed8;font-size:clamp(1.2rem,6vw,1.75rem);font-weight:500;line-height:1;border:solid #cbd5e1;border-width:0 1px 1px 0;display:grid;place-items:center;min-width:0}
+.c:nth-child(3n){border-right:2px solid #1f2937}.c:last-child{border-right:0}.rw:nth-child(3n) .c{border-bottom:2px solid #1f2937}.rw:last-child .c{border-bottom:0}
+.c.g{color:#111827;font-weight:800}.c.p{background:#f1f5f9}.c.h{background:#fef9c3}.c.q{background:#bfdbfe}.c.s{background:#93c5fd}.c.t{background:#facc15}.c.x{color:#dc2626;background:#fee2e2}.c.s.x{background:#fca5a5}.c:focus-visible{outline:3px solid #111827;outline-offset:-3px}
+.nt{display:grid;grid-template-columns:repeat(3,1fr);width:100%;height:100%;padding:1px;font-size:clamp(.56rem,2.7vw,.8rem);color:#475569;font-weight:600}.nt i{font-style:normal;display:grid;place-items:center;min-height:0;line-height:1}
+.stt{display:flex;justify-content:space-between;gap:8px;max-width:470px;margin:0 auto 6px;font-size:.92rem;color:var(--sub)}.stt b{color:var(--text)}#tm{font-variant-numeric:tabular-nums}
+#pad{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;max-width:470px;margin:10px auto 8px;touch-action:manipulation}#pad button{padding:6px 0;min-height:54px;font-size:1.45rem;font-weight:700;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;line-height:1.1}#pad small{display:block;font-size:.62rem;color:var(--sub);font-weight:500;min-height:1em}#pad .z{opacity:.4}#pad .m{background:#f1f5f9;color:#475569;font-size:1.1rem;border-style:dashed;border-color:#94a3b8}
+.ac{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;max-width:470px;margin:0 auto 12px}.ac.n3{grid-template-columns:repeat(3,minmax(0,1fr))}.ac button,.bt button{min-height:46px;padding:6px 4px;font-weight:700;font-size:.9rem}.ac button.ghost,.bt button.ghost{background:#fff}.ac button:disabled{opacity:.4}#mm[aria-pressed=true]{background:#1e293b;color:#fff;border-color:#1e293b}
+.bt{display:grid;grid-template-columns:1fr 1fr;gap:8px}.res .bt{margin-top:10px}#msg p{margin:0 0 4px}.okk{color:#047857;font-weight:700}#nw{min-height:46px;font-weight:700}#tx{min-height:0;font-size:16px;margin-top:8px}summary{cursor:pointer;color:var(--accent);font-size:.92rem;padding:6px 0}#pp{display:none}
+@media print{body{background:#fff}header,footer,main>*:not(#pp){display:none!important}main{padding:0;max-width:none}#pp{display:block}@page{size:A4;margin:12mm}.pg{display:grid;grid-template-columns:1fr 1fr;gap:8mm 12mm;break-after:page;font-size:11pt}.pg:last-child{break-after:auto}.pg h2{grid-column:1/-1;margin:0}.pg.big{grid-template-columns:140mm;justify-content:center}.pt{border-collapse:collapse;width:100%;border:2.2pt solid #000;margin-top:2mm;table-layout:fixed}.pt td{border:.5pt solid #777;text-align:center;font-size:17pt;height:9.3mm;padding:0;font-weight:700}.big .pt td{height:15.5mm;font-size:25pt}.pt td:nth-child(3n){border-right:2pt solid #000}.pt tr:nth-child(3n) td{border-bottom:2pt solid #000}.pt td.a{font-weight:400;color:#444}}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>ナンプレを遊ぶ・解く</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">問題を何問でも作れます。止まったら、次に決まるマスと「なぜそうなるか」をヒントで。本や新聞の問題を入れて解くのも可能。</p>
+<div class="md "><label><input type="radio" name="mode" id="m1" value="p" checked><span>問題で遊ぶ</span><small>自動で作る</small></label><label><input type="radio" name="mode" id="m2" value="e"><span>自分の問題を入れる</span><small>解き方・答え</small></label></div><div class="opts pl"><h3>むずかしさ <button type="button" class="i" data-tip="「やさしい」は、数字が1か所に決まるところをさがすだけで解けます。「ふつう」は、入る数字を1つにしぼる手も使います。「むずかしい」は、メモを使って候補を消していく手が必要です。" aria-label="説明">i</button></h3><div class="md n3"><label><input type="radio" name="lv" id="l1" value="e" checked><span>やさしい</span></label><label><input type="radio" name="lv" id="l2" value="n"><span>ふつう</span></label><label><input type="radio" name="lv" id="l3" value="h"><span>むずかしい</span></label></div><button type="button" id="nw" class="">新しい問題</button></div><div class="opts ed" hidden><div class="lbl" style="margin:0">本や新聞の問題を入れます <button type="button" class="i" data-tip="マスを押してから、下の数字を押します。同じ数字をもう一度押すと消えます。入れ終わったら「この問題を調べる」を押してください。" aria-label="説明">i</button></div><details><summary>81文字の数字でまとめて入れる</summary><textarea id="tx" rows="3" inputmode="text" aria-label="81文字の数字" placeholder="左上から順に。空きは 0 か . で"></textarea><div class="note" id="txm" role="status"></div></details></div><div class="stt" id="st"></div><div id="bd" role="grid" aria-label="ナンプレの盤"></div><div id="pad" aria-label="数字"></div><div class="ac pl"><button type="button" id="mm" class="ghost">✎ メモ</button><button type="button" id="er" class="ghost">消す</button><button type="button" id="un" class="ghost">1つ戻す</button><button type="button" id="hi" class="">ヒント</button></div><div class="ac ed n3" hidden><button type="button" id="er2" class="ghost">消す</button><button type="button" id="cl" class="ghost">全部消す</button><button type="button" id="go" class="">調べる</button></div><div class="res" id="msg" role="status" hidden></div><div class="opts pl"><h3>困ったとき <button type="button" class="i" data-tip="「まちがいを見る」は、入れた数字のうち、ちがうものだけを赤くします。「メモを全部入れる」は、空いているマスに入るかもしれない数字を小さく書きこみます。「答えを見る」と「最初から」は、2回押すと動きます。" aria-label="説明">i</button></h3><div class="bt"><button type="button" id="ck" class="ghost">まちがいを見る</button><button type="button" id="nf" class="ghost">メモを全部入れる</button><button type="button" id="rs" class="ghost">最初から</button><button type="button" id="an" class="ghost">答えを見る</button></div><h3>紙に印刷する <button type="button" class="i" data-tip="問題のページと、答えのページに分かれて出ます。「4問まとめて」は、上で選んだむずかしさの問題を新しく4つ作ります。" aria-label="説明">i</button></h3><div class="bt"><button type="button" id="p1" class="ghost">今の問題</button><button type="button" id="p4" class="ghost">4問まとめて</button></div></div><div id="pp" aria-hidden="true"></div>
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>電車の中でも、机の上でも、1マスずつ</h2>
+<p>コーヒーがさめるまでの10分に、ちょうどいいのが数字のパズルです。このページは、開いた瞬間に問題が1つできています。むずかしさを変えて何問でも作れますし、途中で閉じても、次に開いたときに続きから始められます。</p>
+<h3>ルールは1つだけ</h3>
+<p><mark class="k">よこの段、たての列、太い線で囲まれた3×3のブロック。そのどれにも、1〜9を1回ずつ入れます。</mark>足し算もかけ算も使いません。<mark class="t">ナンプレ</mark>は「ナンバープレース」を短くした名前です。</p>
+<h3>最初に覚えたい3つの考え方</h3>
+<ul><li><b>数字からさがす</b>: たとえば「4」を1つ決めて、ブロックの中で4が入れるマスをさがします。1か所だけなら決まりです</li><li><b>マスからさがす</b>: 1つのマスに注目して、入らない数字を消していきます。1つだけ残ったら決まりです</li><li><b>メモで消す</b>: 決まらないときは、入るかもしれない数字（<mark class="t">候補</mark>）を小さく書きます。2つのマスに「2と7」しか入らないなら、その列のほかのマスから2と7を消せます</li></ul>
+<h3>ヒントは、答えより先に「見る場所」を教えます</h3>
+<p>「ヒント」を押すと、まず次に決まるマスが黄色くなります。すぐに答えは出ません。考えてもわからないときだけ「理由と答えを見る」を押すと、<b>なぜその数字なのか</b>が順番に出ます。理由を読んでから次のマスを自分で解くと、少しずつ使える手がふえていきます。</p>
+<h3>本や新聞の問題で止まったら</h3>
+<p>「自分の問題を入れる」で数字を入れて「調べる」を押すと、<b>答えが1つに決まる問題か</b>を確かめます。写しまちがいがあると「答えがありません」「答えが2つ以上あります」と出るので、入力の確認にもなります。そのあとは、ヒントを見ながら解くことも、答えを全部見ることもできます。</p>
+<h3>このページの問題について</h3>
+<p>問題は、開いているスマホの中で作っています。数字を1組けずるたびに「考えて解けるか」を確かめているので、<b>答えは必ず1つで、当てずっぽうは必要ありません</b>。むずかしさは使う手の種類で分けためやすです。人によって感じ方はちがいます。</p>
+<p class="note">「数独」は株式会社ニコリの登録商標です。このページは同社とは関係のない、個人が作ったナンバープレースのページです。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>むずかしさを選んで「新しい問題」を押します。</li><li>マスを押して、下の数字を押します。もう一度同じ数字を押すと消えます。</li><li>止まったら「ヒント」。まず場所だけ、次に理由と答えが出ます。</li></ol>
+  <div class="tips">💡 入力は自動で保存されるので、途中で閉じても続きから遊べます。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+const $=id=>document.getElementById(id);
+const rv=n=>document.querySelector('input[name='+n+']:checked').value;
+const ALL=511,bit=d=>1<<d-1,pop=m=>{let n=0;while(m){m&=m-1;n++}return n},ds=m=>[1,2,3,4,5,6,7,8,9].filter(d=>m&bit(d));
+const R=i=>i/9|0,C=i=>i%9,B=i=>(i/27|0)*3+(i%9/3|0);
+const range=[0,1,2,3,4,5,6,7,8],UN=[...range.map(r=>range.map(c=>r*9+c)),...range.map(c=>range.map(r=>r*9+c)),...range.map(b=>range.map(k=>(b/3|0)*27+b%3*3+(k/3|0)*9+k%3))];
+const PE=[...Array(81)].map((_,i)=>[...new Set([...UN[R(i)],...UN[9+C(i)],...UN[18+B(i)]])].filter(j=>j!==i));
+const BN=['左上','上のまん中','右上','左のまん中','まん中','右のまん中','左下','下のまん中','右下'];
+const un=u=>u<9?`よこ${u+1}段目`:u<18?`たて${u-8}列目`:`${BN[u-18]}のブロック`,cn=i=>`${R(i)+1}段目の${C(i)+1}列目`;
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const candOf=v=>v.map((x,i)=>x?0:PE[i].reduce((m,j)=>v[j]?m&~bit(v[j]):m,ALL));
+const clash=v=>{const s=new Set;v.forEach((x,i)=>{if(x)PE[i].forEach(j=>{if(v[j]===x)s.add(i)})});return s};
+// 答えを数える（lim 個まで）。{n:答えの数, s:最初の答え, over:手数が多すぎて打ち切った}
+function count(v0,lim=2,rnd=0){const v=v0.slice(),r=Array(9).fill(0),c=Array(9).fill(0),b=Array(9).fill(0);let n=0,s=null,node=0,over=0;
+  if(clash(v).size)return{n:0,s,over};v.forEach((x,i)=>{if(x){r[R(i)]|=bit(x);c[C(i)]|=bit(x);b[B(i)]|=bit(x)}});
+  const go=()=>{if(++node>400000){over=1;return}let bi=-1,bm=0,bn=10;for(let i=0;i<81;i++)if(!v[i]){const m=ALL&~(r[R(i)]|c[C(i)]|b[B(i)]),k=pop(m);if(k<bn){bn=k;bi=i;bm=m;if(k<2)break}}
+    if(bi<0){n++;s=s||v.slice();return}if(!bn)return;const L=ds(bm);if(rnd)shuf(L);
+    for(const d of L){const q=bit(d);v[bi]=d;r[R(bi)]|=q;c[C(bi)]|=q;b[B(bi)]|=q;go();v[bi]=0;r[R(bi)]&=~q;c[C(bi)]&=~q;b[B(bi)]&=~q;if(n>=lim||over)return}};
+  go();return{n,s,over}}
+// 人が使う手で「次の1手」をさがす。lv は手のむずかしさ、need は「ここにこの数字が入らない」ことを使ったところ
+function step(v,c,max=7){
+  const where=(u,d)=>UN[u].filter(i=>c[i]&bit(d));
+  const hid=(u,d)=>{const w=where(u,d);return w.length===1?{lv:u>17?1:2,put:[w[0],d],need:UN[u].filter(i=>!v[i]&&i!==w[0]).map(i=>[i,d]),u}:null};
+  for(let u=18;u<27;u++)for(let d=1;d<10;d++){const h=hid(u,d);if(h)return h}
+  if(max>1)for(let u=0;u<18;u++)for(let d=1;d<10;d++){const h=hid(u,d);if(h)return h}
+  if(max>2)for(let i=0;i<81;i++)if(c[i]&&pop(c[i])===1){const d=ds(c[i])[0];return{lv:3,put:[i,d],need:range.map(k=>k+1).filter(k=>k!==d).map(k=>[i,k])}}
+  const E=(lv,cells,need,del,t)=>del.length?{lv,cells,need,del,t}:null;let e;
+  if(max>3)for(let u=0;u<27;u++)for(let d=1;d<10;d++){const w=where(u,d);if(w.length<2||w.length>3)continue;
+    for(const t of u>17?[R(w[0]),9+C(w[0])]:[18+B(w[0])])if(w.every(i=>UN[t].includes(i))){e=E(4,w,UN[u].filter(i=>!v[i]&&!w.includes(i)).map(i=>[i,d]),where(t,d).filter(i=>!w.includes(i)).map(i=>[i,d]),`${un(u)}の中で「${d}」が入るのは、${un(t)}と重なるマスだけです。だから、${un(t)}のほかのマスに「${d}」は入りません。`);if(e)return e}}
+  const comb=(a,k)=>k?a.flatMap((x,i)=>comb(a.slice(i+1),k-1).map(y=>[x,...y])):[[]];
+  for(const k of[2,3])if(max>k+2)for(let u=0;u<27;u++){const em=UN[u].filter(i=>!v[i]);
+    for(const w of comb(em.filter(i=>pop(c[i])<=k),k)){const m=w.reduce((a,i)=>a|c[i],0);if(pop(m)!==k)continue;const D=ds(m);
+      e=E(k+3,w,w.flatMap(i=>ds(ALL&~m).map(d=>[i,d])),em.filter(i=>!w.includes(i)).flatMap(i=>ds(c[i]&m).map(d=>[i,d])),`${w.map(cn).join('と')}には、「${D.join('」「')}」しか入りません。この${k}マスで使いきるので、${un(u)}のほかのマスには入りません。`);if(e)return e}
+    const dd=range.map(x=>x+1).filter(d=>{const n=where(u,d).length;return n>1&&n<=k});
+    for(const D of comb(dd,k)){const w=[...new Set(D.flatMap(d=>where(u,d)))];if(w.length!==k)continue;const m=D.reduce((a,d)=>a|bit(d),0);
+      e=E(k+3,w,em.filter(i=>!w.includes(i)).flatMap(i=>D.map(d=>[i,d])),w.flatMap(i=>ds(c[i]&~m).map(d=>[i,d])),`${un(u)}で「${D.join('」「')}」が入るのは、${w.map(cn).join('と')}だけです。だから、この${k}マスにほかの数字は入りません。`);if(e)return e}}
+  if(max>6)for(const o of[0,9])for(let d=1;d<10;d++)for(let a=0;a<9;a++)for(let b=a+1;b<9;b++){const x=where(o+a,d),y=where(o+b,d),P=o?R:C;if(x.length!==2||y.length!==2||P(x[0])!==P(y[0])||P(x[1])!==P(y[1]))continue;const T=x.map(i=>(o?0:9)+P(i)),w=[...x,...y];
+    e=E(7,w,[...UN[o+a],...UN[o+b]].filter(i=>!v[i]&&!w.includes(i)).map(i=>[i,d]),T.flatMap(t=>where(t,d)).filter(i=>!w.includes(i)).map(i=>[i,d]),`${un(o+a)}と${un(o+b)}で「${d}」が入るのは、どちらも${T.map(un).join('と')}のマスだけです。「${d}」はこの4マスのうち、ななめの2マスに入るので、${T.map(un).join('と')}のほかのマスには入りません。`);if(e)return e}
+  return null}
+const setv=(v,c,i,d)=>{v[i]=d;c[i]=0;PE[i].forEach(j=>c[j]&=~bit(d))};
+function logic(v0,max){const v=v0.slice(),c=candOf(v);let top=0,s;while((s=step(v,c,max))){top=Math.max(top,s.lv);if(s.put)setv(v,c,...s.put);else s.del.forEach(([i,d])=>c[i]&=~bit(d))}return{ok:v.every(Boolean),top}}
+// 次に数字が決まるマスと、そこにたどり着くまでに必要な理由だけを返す
+function hint(v){const c=candOf(v),by={},st=[];let s;
+  while((s=step(v,c))&&!s.put){s.del.forEach(([i,d])=>{c[i]&=~bit(d);by[i*9+d]=st.length});st.push(s)}
+  if(!s)return null;const use=new Set,q=[...s.need];while(q.length){const[i,d]=q.pop(),k=by[i*9+d];if(k!==undefined&&!use.has(k)){use.add(k);q.push(...st[k].need)}}
+  return{i:s.put[0],d:s.put[1],u:s.u,lv:s.lv,pre:[...use].sort((a,b)=>a-b).map(k=>st[k])}}
+const LV={e:['やさしい',2,38,0],n:['ふつう',3,28,3],h:['むずかしい',7,0,4]};
+// 問題を作る。人の手だけで最後まで解けることを1マスけずるたびに確かめるので、答えは必ず1つ
+function make(lv){const[,max,keep,min]=LV[lv];let best=null;
+  for(let t=0;t<(min?60:3);t++){const s=count(Array(81).fill(0),1,1).s,g=s.slice();let n=81;
+    for(const i of shuf([...Array(41).keys()])){const j=80-i,k=i===j?1:2;if(n-k<keep)continue;const a=g[i],b=g[j];g[i]=g[j]=0;if(logic(g,max).ok)n-=k;else{g[i]=a;g[j]=b}}
+    best={g,s,n};if(!min||logic(g,max).top>=min)return best}
+  return best}
+// ---- 状態 ----
+const KEY='benri-nanpure-v1',Z=()=>Array(81).fill(0);
+let D={p:null,e:Z(),best:{},lv:'e',mode:'p'},sel=40,memo=false,undo=[],bad=new Set,H=null,ans=null,sure='';
+const okA=a=>Array.isArray(a)&&a.length===81&&a.every(x=>Number.isInteger(x)&&x>=0&&x<512);
+try{const a=JSON.parse(localStorage.getItem(KEY));if(a){if(a.p&&['g','v','n','s'].every(k=>okA(a.p[k])))D.p=a.p;if(okA(a.e))D.e=a.e;if(LV[a.lv])D.lv=a.lv;if(a.best)D.best=a.best;if(a.mode==='e')D.mode='e'}}catch{}
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch{}};
+const newP=(g,s,lv)=>{D.p={g:g.slice(),v:g.slice(),n:Z(),s,lv,t:0,h:0,done:0};undo=[];bad.clear();H=null;sel=Math.max(0,g.indexOf(0));keep()};
+const edit=()=>rv('mode')==='e',tm=t=>(t>=3600?(t/3600|0)+'時間':'')+(t%3600/60|0)+'分'+String(t%60).padStart(2,'0')+'秒';
+$('bd').innerHTML=range.map(r=>`<div role="row" class="rw">${range.map(c=>`<button type="button" role="gridcell" class="c" data-i="${r*9+c}"></button>`).join('')}</div>`).join('');
+const cells=[...$('bd').querySelectorAll('.c')];
+$('pad').innerHTML=range.map(k=>`<button type="button" data-d="${k+1}">${k+1}<small></small></button>`).join('');
+function draw(){
+  const E=edit(),p=D.p,v=E?(ans||D.e):p.v,g=E?D.e:p.g,x=clash(v),sd=v[sel],on=new Set(H?H.hl:[]);
+  cells.forEach((b,i)=>{const n=!E&&!v[i]&&p.n[i];b.className='c'+(g[i]?' g':'')+(i===sel?' s':PE[sel].includes(i)?' p':'')+(sd&&v[i]===sd&&i!==sel?' q':'')+(x.has(i)||bad.has(i)?' x':'')+(on.has(i)?' h':'')+(H&&H.i===i?' t':'');
+    b.innerHTML=v[i]?v[i]:n?`<span class="nt">${range.map(k=>`<i>${n&1<<k?k+1:''}</i>`).join('')}</span>`:'';
+    b.tabIndex=i===sel?0:-1;b.setAttribute('aria-selected',i===sel);b.setAttribute('aria-label',`${cn(i)}、${v[i]?v[i]+(g[i]&&!E?'（問題の数字）':''):n?'メモ '+ds(n).join('と'):'空き'}${x.has(i)?'、重なり':''}`)});
+  [...$('pad').children].forEach((b,k)=>{const n=9-v.filter(q=>q===k+1).length;b.lastChild.textContent=E?'':n>0?'あと'+n:'済';b.classList.toggle('z',!E&&n<1);b.classList.toggle('m',!E&&memo)});
+  $('mm').setAttribute('aria-pressed',memo);$('mm').textContent=memo?'✎ メモ中':'✎ メモ';$('un').disabled=!undo.length;
+  document.querySelectorAll('.pl').forEach(e=>e.hidden=E);document.querySelectorAll('.ed').forEach(e=>e.hidden=!E);
+  if(!E){const left=p.v.filter(q=>!q).length;$('st').innerHTML=`<b>${LV[p.lv]?LV[p.lv][0]:'自分の問題'}</b><span>${p.done?'完成！':`のこり ${left}マス`}</span><span id="tm">${tm(p.t)}</span>`}
+  else $('st').innerHTML=`<b>問題を入れる</b><span>${D.e.filter(Boolean).length}こ 入力ずみ</span>`;
+}
+const say=(h,see)=>{$('msg').innerHTML=h;$('msg').hidden=!h;if(h&&see)$('msg').scrollIntoView({block:'nearest',behavior:'smooth'})};
+const snap=()=>{undo.push([D.p.v.slice(),D.p.n.slice()]);if(undo.length>300)undo.shift()};
+function fin(){const p=D.p;if(p.done||p.v.some((x,i)=>x!==p.s[i]))return p.v.every(Boolean)&&!p.done&&say('<p class="warn">全部うまりましたが、どこかがちがいます。「まちがいを見る」で確かめられます。</p>');
+  p.done=1;const b=D.best[p.lv],rec=LV[p.lv]&&!p.h&&!p.a&&(!b||p.t<b);if(rec)D.best[p.lv]=p.t;keep();
+  say(p.a?'<p class="okk">答えを表示しました。</p>':`<p class="okk">🎉 完成です！ ${tm(p.t)}${p.h?`（ヒント${p.h}回）`:''}</p>${rec&&b?`<p class="sub">自己ベストを ${tm(b-p.t)} ちぢめました。</p>`:LV[p.lv]&&D.best[p.lv]?`<p class="sub">${LV[p.lv][0]}の自己ベスト: ${tm(D.best[p.lv])}（ヒントなしで解いたとき）</p>`:''}`,1)}
+function put(i,d){const E=edit();H=null;bad.clear();
+  if(E){ans=null;D.e[i]=D.e[i]===d?0:d;const x=clash(D.e);say(x.size?'<p class="warn">同じ列かブロックに、同じ数字があります（赤いマス）。</p>':'');keep();draw();return}
+  const p=D.p;if(p.done||p.g[i])return;snap();say('');
+  if(!d){p.v[i]=0;p.n[i]=0}else if(memo){p.v[i]=0;p.n[i]^=bit(d)}
+  else if(p.v[i]===d)p.v[i]=0;else{p.v[i]=d;p.n[i]=0;PE[i].forEach(j=>p.n[j]&=~bit(d))}
+  fin();keep();draw()}
+$('bd').onclick=e=>{const b=e.target.closest('.c');if(b){sel=+b.dataset.i;draw()}};
+$('pad').onclick=e=>{const b=e.target.closest('button');if(b)put(sel,+b.dataset.d)};
+$('mm').onclick=()=>{memo=!memo;draw()};
+$('er').onclick=$('er2').onclick=()=>put(sel,0);
+$('un').onclick=()=>{const u=undo.pop();if(!u||D.p.done)return;[D.p.v,D.p.n]=u;H=null;bad.clear();say('');keep();draw()};
+document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||!(document.activeElement===document.body||$('bd').contains(document.activeElement)))return;
+  const mv={ArrowUp:-9,ArrowDown:9,ArrowLeft:-1,ArrowRight:1}[e.key];
+  if(mv&&$('bd').contains(document.activeElement)){const c=C(sel)+(Math.abs(mv)===1?mv:0),n=sel+mv;if(c>=0&&c<9&&n>=0&&n<81){sel=n;draw();cells[sel].focus()}e.preventDefault()}
+  else if(/^[1-9]$/.test(e.key))put(sel,+e.key);else if(/^(0|Backspace|Delete)$/.test(e.key)){put(sel,0);e.preventDefault()}});
+const wrong=()=>D.p.v.map((x,i)=>x&&x!==D.p.s[i]?i:-1).filter(i=>i>=0);
+$('ck').onclick=()=>{const w=wrong();bad=new Set(w);H=null;draw();say(D.p.v.every((x,i)=>x===D.p.g[i])?'<p class="sub">まだ数字を入れていません。</p>':w.length?`<p class="warn">ちがう数字が ${w.length}こ あります（赤いマス）。</p>`:'<p class="okk">今のところ、全部合っています。</p>',1)};
+$('hi').onclick=()=>{const p=D.p;if(p.done)return;const w=wrong();if(w.length){bad=new Set(w);H=null;draw();say(`<p class="warn">先に、ちがう数字が ${w.length}こ あります（赤いマス）。直してから、もう一度ヒントを押してください。</p>`,1);return}
+  bad.clear();p.h++;const h=hint(p.v.slice());
+  if(!h){const c=candOf(p.v),i=p.v.map((x,k)=>x?99:pop(c[k])).reduce((a,x,k,z)=>x<z[a]?k:a,0);H={i,d:p.s[i],hl:[],why:`<li>この場面は、このページが知っている解き方では理由を説明できません。入る数字の候補は「${ds(c[i]).join('」「')}」で、答えは「${p.s[i]}」です。</li>`}}
+  else{const f=v=>`「${v}」`,why=h.pre.map(s=>`<li>${s.t}</li>`),pl=h.pre.length>0;
+    const seen=pl?'ここまでで消えた分もふくめると、':'';
+    why.push(h.lv<3?`<li>${seen}${un(h.u)}で${f(h.d)}が入るマスは、${cn(h.i)}だけです。${pl?'':'ほかの空きマスから見ると、同じ段・列・ブロックのどこかにもう'+f(h.d)+'があります。'}</li>`:`<li>${seen}${cn(h.i)}に入る数字は${f(h.d)}しか残っていません。${pl?'':'ほかの8つの数字は、同じ段・列・ブロックにもうあります。'}</li>`);
+    H={i:h.i,d:h.d,hl:h.lv<3?UN[h.u]:PE[h.i],why:why.join('')}}
+  sel=H.i;keep();draw();say('<p class="sub" style="margin:0">黄色いマスの数字が決まります。色のついたところを見て、考えてみましょう。</p><div class="bt"><button type="button" class="ghost" data-a="why">理由と答えを見る</button><button type="button" class="ghost" data-a="x">閉じる</button></div>',1)};
+$('msg').onclick=e=>{const a=e.target.dataset.a;if(!a)return;
+  if(a==='x'){H=null;say('');draw()}
+  if(a==='why'&&H)say(`<b>答えは「${H.d}」</b><ol>${H.why}</ol><div class="bt"><button type="button" data-a="in">「${H.d}」を入れる</button><button type="button" class="ghost" data-a="x">閉じる</button></div>`,1);
+  if(a==='in'&&H){const{i,d}=H,m=memo;memo=false;if(D.p.v[i]!==d)put(i,d);memo=m;draw()}
+  if(a==='go'){const r=count(D.e);if(r.n===1){newP(D.e,r.s,'x');swap('p');say('<p class="okk">この問題で始めます。困ったらヒントを押してください。</p>')}}
+  if(a==='all'){ans=count(D.e).s;say('<p class="okk">答えを表示しました（黒が問題、青が答え）。</p><div class="bt"><button type="button" class="ghost" data-a="hide">答えをかくす</button></div>');draw()}
+  if(a==='hide'){ans=null;say('');draw()}};
+const swap=m=>{const r=$(m==='e'?'m2':'m1');r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}))};
+$('nf').onclick=()=>{const p=D.p;if(p.done)return;const c=candOf(p.v);snap();p.n=c.slice();keep();draw();say('<p class="sub">空いているマスに、入るかもしれない数字を全部メモしました。</p>')};
+// 消えて困る操作は2回押す
+const twice=(id,t,fn)=>$(id).onclick=()=>{if(sure!==id){const o=$(id).textContent;sure=id;$(id).textContent=t;setTimeout(()=>{if(sure===id)sure='';$(id).textContent=o},3000);return}sure='';fn()};
+twice('an','本当に見る',()=>{const p=D.p;if(p.done)return;p.a=1;p.v=p.s.slice();undo=[];H=null;bad.clear();fin();draw()});
+twice('rs','本当に戻す',()=>{const p=D.p;p.v=p.g.slice();p.n=Z();p.t=0;p.h=0;p.done=0;p.a=0;undo=[];H=null;bad.clear();say('');keep();draw()});
+twice('cl','本当に消す',()=>{D.e=Z();ans=null;say('');keep();draw()});
+$('nw').onclick=()=>{const p=D.p,going=!p.done&&p.v.some((x,i)=>x!==p.g[i]);if(going&&sure!=='nw'){sure='nw';$('nw').textContent='今の問題をやめて作る';setTimeout(()=>{if(sure==='nw')sure='';$('nw').textContent='新しい問題'},3000);return}
+  sure='';$('nw').textContent='作っています…';setTimeout(()=>{const m=make(D.lv);newP(m.g,m.s,D.lv);$('nw').textContent='新しい問題';say('');draw()},30)};
+$('go').onclick=()=>{ans=null;const n=D.e.filter(Boolean).length,x=clash(D.e);let h;
+  if(!n)h='<p class="sub">問題の数字を入れてから押してください。</p>';else if(x.size)h='<p class="warn">同じ列かブロックに、同じ数字があります（赤いマス）。問題と見くらべてください。</p>';
+  else{const r=count(D.e);h=r.n===1?`<p class="okk">答えが1つに決まる、正しい問題です。</p><p class="sub">${(l=>l.ok?`むずかしさのめやす: ${l.top<3?'やさしい':l.top<4?'ふつう':'むずかしい'}`:'むずかしさのめやす: とてもむずかしい')(logic(D.e,7))}</p><div class="bt"><button type="button" data-a="go">この問題を解く</button><button type="button" class="ghost" data-a="all">答えを全部見る</button></div>`:r.over?'<p class="warn">調べるのに時間がかかりすぎるため、止めました。数字の入れまちがいがないか見てください。</p>':r.n?`<p class="warn">答えが2つ以上あります。数字の入れ忘れがないか見てください${n<17?'（答えが1つになるには、17こ以上の数字が必要です）':''}。</p><div class="bt"><button type="button" class="ghost" data-a="all">答えの1つを見る</button></div>`:'<p class="warn">この問題には答えがありません。数字の入れまちがいがないか見てください。</p>'}
+  draw();say(h,1)};
+$('tx').addEventListener('input',()=>{const s=$('tx').value.normalize('NFKC').replace(/[.・_□*xX\-]/g,'0').replace(/[^0-9]/g,'');$('txm').textContent=s.length===81?'81文字、読みこみました。':s.length?`いま ${s.length}文字です（81文字で読みこみます）。`:'';if(s.length===81){D.e=[...s].map(Number);ans=null;keep();draw()}});
+// ---- 印刷 ----
+const tbl=(g,s)=>`<table class="pt">${range.map(r=>`<tr>${range.map(c=>{const i=r*9+c;return`<td${g[i]?'':' class="a"'}>${g[i]||(s?s[i]:'')}</td>`}).join('')}</tr>`).join('')}</table>`;
+function print4(L,big){$('pp').innerHTML=`<div class="pg${big?' big':''}">${L.map((m,k)=>`<div><b>${big?'':'第'+(k+1)+'問　'}${LV[m.lv]?LV[m.lv][0]:'ナンプレ'}</b>${tbl(m.g)}</div>`).join('')}</div><div class="pg"><h2>答え</h2>${L.map((m,k)=>`<div><b>${big?'':'第'+(k+1)+'問'}</b>${tbl(m.g,m.s)}</div>`).join('')}</div>`;window.print()}
+$('p1').onclick=()=>print4([D.p],1);
+$('p4').onclick=()=>{const o=$('p4').textContent;$('p4').textContent='作っています…';setTimeout(()=>{const L=[1,2,3,4].map(()=>({...make(D.lv),lv:D.lv}));$('p4').textContent=o;print4(L)},30)};
+// ---- 始まり ----
+document.querySelectorAll('input[name=lv]').forEach(r=>{r.checked=r.value===D.lv;r.addEventListener('change',()=>{D.lv=rv('lv');keep()})});
+document.querySelectorAll('input[name=mode]').forEach(r=>{r.checked=r.value===D.mode;r.addEventListener('change',()=>{D.mode=rv('mode');H=null;ans=null;bad.clear();say('');keep();draw()})});
+if(!D.p){const m=make('e');newP(m.g,m.s,'e')}
+let tick=0;setInterval(()=>{if(document.hidden||edit()||D.p.done)return;D.p.t++;if($('tm'))$('tm').textContent=tm(D.p.t);if(++tick%5===0)keep()},1000);
+addEventListener('pagehide',keep);draw();
+window.btTouched=()=>D.p.done||edit()&&ans;
+window.btShare=()=>{const p=D.p;if(edit())return ans?range.map(r=>ans.slice(r*9,r*9+9).join('')).join('\n'):'';return p.done&&!p.a?`ナンプレ${LV[p.lv]?'（'+LV[p.lv][0]+'）':''}を ${tm(p.t)} で完成！${p.h?`（ヒント${p.h}回）`:'（ヒントなし）'}`:''};
+
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
