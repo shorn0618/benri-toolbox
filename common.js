@@ -69,6 +69,7 @@
     ['anki.html','暗記カード（単語帳）','表と裏を登録してめくって覚える、まだのカードだけシャッフル出題','univ','あんき 暗記 暗記カード 単語帳 たんごちょう フラッシュカード 英単語 用語 覚える おぼえる 小テスト 資格 一問一答'],
     ['kobun.html','古文の助動詞の一覧と練習','28この意味・付き方・活用を、有名な作品の例文つきで。「ぬ」「なり」の見分け方と4択テストで復習するのも可能。','univ','こぶん 古文 古典 助動詞 じょどうし 活用表 接続 意味 識別 なり ぬ べし けり 高校 受験 国語 文語 活用'],
     ['shuto.html','都道府県と世界の首都クイズ','47都道府県の県庁所在地と、196か国の首都を一覧と4択で。地図を見て答える問題や、にがてだけの復習も可能。','univ','とどうふけん 都道府県 県庁所在地 けんちょうしょざいち 首都 しゅと 世界の国 国名 地理 社会 地図 クイズ 一般常識 公務員試験 白地図'],
+    ['nengo.html','年号クイズと年表（日本史・世界史）','重要なできごと280こを、年表と4択・ならべかえで。同じころの日本と世界も見られて、にがてだけの復習も可能。','univ','ねんごう 年号 年表 歴史 日本史 世界史 クイズ 暗記 語呂合わせ ならべかえ 受験 中学 高校 社会 いつ 何年'],
     ['jobun.html','法律の条文の読み方と練習','「又は」と「若しくは」、「推定する」と「みなす」のちがいを、本物の条文の図と40問のクイズで。','univ','ほうりつ 法律 条文 じょうぶん 法学部 法令用語 及び 並びに 又は 若しくは みなす 推定 善意 悪意 民法 刑法 憲法 六法'],
     ['tanka.html','どっちが安い？単価比較','100gあたり・1個あたりの値段をくらべる、まとめ買い・割引・ポイントも！','money','たんか 単価 単価比較 どっちが安い 100gあたり 1個あたり グラム単価 まとめ買い 大容量 コスパ 割安 スーパー 買い物 かいもの'],
     ['loan.html','ローン返済シミュレーション','毎月の返済額・返済総額・利息を計算、元利均等と元金均等、ボーナス払い','money','ろーん ローン 返済 へんさい マイカーローン 自動車ローン カーローン 車 バイク ショッピングローン 教育ローン 金利 利息 毎月の返済額 元利均等 元金均等 ボーナス払い'],
@@ -333,6 +334,7 @@
   'anki.html':['#3b82f6',`<rect x="13" y="7" width="26" height="19" rx="3" fill="#bfdbfe" stroke="#fff" stroke-width="2.4" transform="rotate(10 26 16)"/><rect x="7" y="15" width="30" height="22" rx="3.5" fill="#fff"/><circle cx="12" cy="20" r="2" fill="#3b82f6"/><path d="M5 20h7" ${S}/><text x="24" y="32" font-size="13" font-weight="800" fill="#3b82f6" text-anchor="middle" font-family="Arial">A</text><path d="M32 39l4 3 6-8" fill="none" stroke="#fde68a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`],
   'kobun.html':['#3b82f6',`<rect x="9" y="7" width="30" height="34" rx="3" fill="#fff"/><path d="M15 7v34" stroke="#93c5fd" stroke-width="2.500"/><path d="M34 13v21M28 13v16M22 13v21" stroke="#3b82f6" stroke-width="2.200" stroke-linecap="round"/><path d="M41 8c-5 6-9 14-11 24l2.500.800C36 24 40 16 43 11z" fill="#fde68a" stroke="#b45309" stroke-width="1"/>`],
   'shuto.html':['#3b82f6',`<circle cx="21" cy="25" r="16" fill="#fff"/><path d="M21 9c-7 5-7 27 0 32M21 9c7 5 7 27 0 32M5.500 21h31M5.500 30h31" stroke="#93c5fd" stroke-width="2" fill="none"/><path d="M35 6a8 8 0 018 8c0 6-8 13-8 13s-8-7-8-13a8 8 0 018-8z" fill="#fde68a" stroke="#3b82f6" stroke-width="1.500"/><circle cx="35" cy="14" r="3" fill="#b45309"/>`],
+  'nengo.html':['#3b82f6',`<path d="M10 6v36" stroke="#fff" stroke-width="3.200" stroke-linecap="round"/><circle cx="10" cy="12" r="4" fill="#fde68a"/><circle cx="10" cy="24" r="4" fill="#fde68a"/><circle cx="10" cy="36" r="4" fill="#fde68a"/><rect x="18" y="7" width="24" height="9" rx="2.500" fill="#fff"/><rect x="18" y="19.500" width="18" height="9" rx="2.500" fill="#bfdbfe"/><rect x="18" y="32" width="22" height="9" rx="2.500" fill="#fff"/>`],
   'jobun.html':['#3b82f6',`<path d="M8 10h13c2 0 3 1 3 3v27c0-2-1-3-3-3H8z" fill="#fff"/><path d="M40 10H27c-2 0-3 1-3 3v27c0-2 1-3 3-3h13z" fill="#dbeafe"/><path d="M12 17h8M12 22h8M12 27h5" stroke="#3b82f6" stroke-width="2.400" stroke-linecap="round"/><rect x="28" y="16" width="9" height="6" rx="1.500" fill="#fde68a"/><rect x="28" y="26" width="9" height="6" rx="1.500" fill="#fde68a"/><path d="M32.500 22v4" stroke="#b45309" stroke-width="2"/>`],
   'tanka.html':['#10b981',`<path d="M24 8v30M14 38h20" ${S}/><path d="M9 14h30" ${S}/><path d="M9 14l-5 11h10zM39 14l-5 11h10z" fill="#fff" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><circle cx="9" cy="21" r="2.6" fill="#fde68a"/><circle cx="39" cy="21" r="2.6" fill="#a7f3d0"/><path d="M30 33l3 3 6-7" fill="none" stroke="#fde68a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>`],
   'loan.html':['#10b981',`<path d="M7 30l3-8c.6-1.6 1.8-2.5 3.5-2.5h13c1.7 0 2.9.9 3.5 2.5l3 8v6H7z" fill="#fff"/><circle cx="13" cy="36" r="3.4" fill="#10b981" stroke="#fff" stroke-width="2.4"/><circle cx="27" cy="36" r="3.4" fill="#10b981" stroke="#fff" stroke-width="2.4"/><path d="M13 22.5l-1.6 5h17.2l-1.6-5z" fill="#a7f3d0"/><circle cx="37" cy="14" r="8" fill="#fde68a" stroke="#fff" stroke-width="2.4"/><path d="M34 11l3 3.5 3-3.5M37 14.5v4.5M34.5 15.5h5" fill="none" stroke="#10b981" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`],
@@ -516,7 +518,7 @@
     // ここから下は「勉強」の中の科目（算数・数学は上）。ほかのジャンルと両方に入れたツールは、先に書いた上のジャンルが「いまの場所」になる
     ['rika','理科','物理、化学、遺伝','rika',[['中学の理科','rika'],['物理','butsuri butsuri2 ohm oto'],['化学','mol genso'],['生物','iden'],['太陽と月','hinode']],'study'],
     ['kokugo','国語','古文、俳句、敬語、漢数字','kobun',[['古文・俳句','kobun haiku'],['ことば・作文','keigo kansuji moji-count romaji']],'study'],
-    ['shakai','社会','地理、歴史、法律','shuto',[['地理','shuto jisa'],['歴史','wareki'],['法律・経済','jobun bukka']],'study'],
+    ['shakai','社会','地理、歴史、法律','shuto',[['地理','shuto jisa'],['歴史','nengo wareki'],['法律・経済','jobun bukka']],'study'],
     ['eigo','英語','不規則動詞、つづり、単語数','fukisoku',[['','fukisoku tsuzuri eigo-words']],'study'],
     ['anki','暗記・テスト対策','単語帳、復習日、勉強計画','anki',[['おぼえる','anki fukushu'],['計画と本番','benkyo-keikaku shiken-jikan mokuhyo-ten']],'study']
   ].map(g=>({id:g[0],name:g[1],sub:g[2],ic:g[3]+'.html',up:g[5]||'',groups:g[0]==='math'?FIELD.map(x=>[x[0],x[1].map(f=>f+'.html')]):g[4].map(x=>[x[0],x[1].split(' ').map(f=>f+'.html')])}));
@@ -609,6 +611,7 @@
           ['資格 試験 テスト 英検 toeic 宅建 簿記',1,'試験に出る用語や単語を、めくるカードで覚えられます']],
         'kobun.html':[['古文 こぶん 古典文法 古典の文法 助動詞 じょどうし 助動詞の活用 助動詞の接続 識別 係り結び 文語 未然形 連用形 已然形',8,'古文の助動詞の意味・付き方・活用を、例文とテストで覚えられます']],
         'shuto.html':[['都道府県 とどうふけん 県庁所在地 首都 しゅと 世界の国 国の首都 地理 白地図 日本地図 世界地図 一般常識 47都道府県',8,'県庁所在地と世界の首都を、地図とクイズで覚えられます']],
+        'nengo.html':[['年号 ねんごう 年表 日本史 世界史 歴史クイズ 歴史 語呂合わせ 重要年号 何年に起きた 何時代 鎌倉幕府 関ヶ原 フランス革命 明治維新',9,'できごとと年を、年表とクイズで覚えられます']],
         'jobun.html':[['法律の言葉 法令用語 条文の読み方 条文 じょうぶん 並びに 若しくは もしくは ならびに みなす 推定する 遅滞なく 速やかに 善意 悪意 この限りでない 準用 法学部 六法',8,'条文の言葉の使い分けを、図とクイズで覚えられます']],
         'tanka.html':[['単価 たんか 単価比較 どっちが安い どちらが安い どれが安い 安いのは 100gあたり 100グラムあたり 1個あたり 1枚あたり 1本あたり 1mlあたり グラム単価 まとめ買い 大容量 詰め替え つめかえ コスパ 割安 お得 業務スーパー 特売 箱買い セット 何個入り',3,'値段と内容量から100gあたり・1個あたりの値段を出して、どれがいちばん安いかくらべられます'],
           ['スーパー 買い物 ドラッグストア 通販 円 g ml',1,'量がちがう商品の値段を、同じ量あたりでくらべられます']],
@@ -850,6 +853,7 @@
       const yens=t=>[...t.matchAll(/(\d[\d,]*(?:\.\d+)?)\s*(万)?\s*円(引)?/g)].map(m=>({v:Math.round(N(m[1])*(m[2]?10000:1)),off:!!m[3]}));
       const one=(t,re)=>{const m=t.match(re);return m?N(m[1]):null};
       const FILL={
+        'nengo.html':t=>{const r=/世界史/.test(t)?[['tab','w2','世界史']]:/日本史/.test(t)?[['tab','w1','日本史']]:[];if(/くいず|クイズ|問題|てすと|テスト/.test(t))r.push(['mode','2','クイズ']);return r.slice(0,1)},
         'chord.html':t=>/うくれれ|ウクレレ/.test(t)?[['tab','iu','ウクレレ']]:/何のコード|名前/.test(t)?[['tab','m3','名前は？']]:[],
         'iden.html':t=>/血液型/.test(t)?[['tab','m3','血液型']]:/伴性/.test(t)?[['tab','m4','伴性遺伝']]:/組換え|組み換え|組みかえ/.test(t)?[['tab','m5','数から']]:/連鎖|2組|二組|9:3/.test(t)?[['tab','m2','2組・連鎖']]:[],
         'sentaku.html':t=>/いっしょ|一緒|まとめ/.test(t)?[['tab','m2','まとめ洗い']]:/古い|昔|旧|古着/.test(t)?[['tab','m3','古い表示']]:[],
@@ -1232,7 +1236,7 @@
   // ほかの入力は共通の仕組みで覚えつつ、ツールが自分で別に保存している分（消すときだけ一緒に消す）
   const EXTRA={'nedan.html':'benri-nedan-zai','nenkin.html':'benri-nenkin3-step','nenkin-menjo.html':'benri-nenkin-step','kenpo-hikaku.html':'benri-hokenryo-step','shussan.html':'benri-shussan-step','shobyo.html':'benri-shobyo-step','kougaku.html':'benri-kougaku-step','shitsugyo.html':'benri-shitsugyo-step','touki.html':'benri-touki-step','souzokubun.html':'benri-souzokubun-v1','drill.html':'benri-drill-v1','iro.html':'benri-iro-kept','mizu.html':'benri-mizu-log','enbun.html':'benri-enbun-list','rirekisho.html':'benri-rireki-jobs','nissu.html':'benri-nissu-dl','jisa.html':'benri-jisa-cities','kinmu-jikan.html':'benri-kinmu-shift','qr.html':'benri-qr-tab','jikan-keisan.html':'benri-jikan-rows','gaika.html':'benri-gaika-v1','kinenbi.html':'benri-kinenbi-v1','furima.html':'benri-furima-ship','kuji.html':'benri-kuji-v1'};
   const main=document.querySelector('main'),head=main&&main.querySelector('.h1row');
-  if(isTool&&head&&me!=='ai.html'&&me!=='kanji.html'&&me!=='anki.html'&&me!=='sankou.html'&&me!=='prompt.html'&&me!=='mochimono.html'&&me!=='bowling.html'&&me!=='yakyu.html'&&me!=='darts.html'&&me!=='golf.html'&&me!=='taikyoku.html'&&me!=='taisen.html'&&me!=='typing.html'&&me!=='tekisei.html'&&me!=='anzan.html'&&me!=='nanpure.html'&&me!=='fukisoku.html'&&me!=='sentaku.html'&&me!=='keigo.html'&&me!=='kobun.html'&&me!=='shuto.html'&&me!=='hannou.html'&&me!=='jobun.html'&&me!=='genso.html'&&me!=='mail-bun.html'){ // ツール箱AIは入力を保存しない。幹事ツールは自分で保存する（「入力を消す」で全イベントが消えないように）
+  if(isTool&&head&&me!=='ai.html'&&me!=='kanji.html'&&me!=='anki.html'&&me!=='sankou.html'&&me!=='prompt.html'&&me!=='mochimono.html'&&me!=='bowling.html'&&me!=='yakyu.html'&&me!=='darts.html'&&me!=='golf.html'&&me!=='taikyoku.html'&&me!=='taisen.html'&&me!=='typing.html'&&me!=='tekisei.html'&&me!=='anzan.html'&&me!=='nanpure.html'&&me!=='fukisoku.html'&&me!=='nengo.html'&&me!=='sentaku.html'&&me!=='keigo.html'&&me!=='kobun.html'&&me!=='shuto.html'&&me!=='hannou.html'&&me!=='jobun.html'&&me!=='genso.html'&&me!=='mail-bun.html'){ // ツール箱AIは入力を保存しない。幹事ツールは自分で保存する（「入力を消す」で全イベントが消えないように）
     const KEY='bt-in:'+me,OFF='bt-memo-off';
     const off=()=>{try{return localStorage.getItem(OFF)==='1'}catch(e){return false}};
     const wipe=()=>{try{localStorage.removeItem(KEY);if(OWN[me])localStorage.removeItem(OWN[me]);if(EXTRA[me])localStorage.removeItem(EXTRA[me])}catch(e){}};
