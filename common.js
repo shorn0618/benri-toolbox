@@ -87,6 +87,7 @@
     ['kinenbi.html','記念日・誕生日カウント','付き合って何日？100日・〇か月・〇周年の記念日一覧、誕生日まであと何日','date','きねんび 記念日 誕生日 たんじょうび 付き合って何日 付き合った日 100日記念 何日目 1か月記念 周年 結婚記念日 カップル 推し あと何日'],
     ['eigo-words.html','英文ワードカウント','英作文の単語数（words）・文の数・よく使う単語、英検・IELTSの語数まであと何語','moji univ','えいご 英語 英文 ワードカウント わーど words 単語数 語数 英作文 エッセイ 英検 えいけん ielts toefl ライティング'],
     ['fukisoku.html','英語の不規則動詞の一覧とテスト','go-went-gone など160こを、変化の形ごとに表示。かくして覚える、4択と書くテスト、にがてだけの復習も可能。','univ','ふきそくどうし 不規則動詞 過去形 過去分詞 活用 英語 英単語 動詞 変化 中学英語 受験 TOEIC'],
+    ['zenchishi.html','英語の前置詞・句動詞の練習','in・on・at の違いを絵で！前置詞71問と句動詞78この4択クイズ。にがてだけの復習も可能。','univ','ぜんちし 前置詞 句動詞 くどうし 熟語 イディオム 英熟語 in on at by until 英語 文法 中学英語 高校英語 英検 穴埋め 問題'],
     ['counter.html','数取りカウンター','タップで人数・回数・交通量を数える、複数のカウンター・合計と割合','other','かずとり 数取り カウンター かうんたー 数える かぞえる 数取り器 人数 交通量 調査 カチカチ 回数 集計'],
     ['sankou.html','参考文献リストの作成','本・論文・Webページ・判例を、レポート・卒論でよく使う書き方に整えて五十音順に','univ moji','さんこうぶんけん 参考文献 引用文献 文献リスト 書き方 レポート 卒論 そつろん 論文 出典 しゅってん 判例 はんれい 法学部'],
     ['rirekisho.html','履歴書の学歴・職歴の年表','生年月日から入学・卒業の年月を西暦・和暦で、早生まれ・浪人・留年も！','univ date','りれきしょ 履歴書 学歴 がくれき 職歴 しょくれき 入学 卒業 年表 早見表 何年卒 卒業見込み 早生まれ 浪人 留年 就活 しゅうかつ 和暦'],
@@ -374,6 +375,7 @@
   'kinenbi.html':['#f97316',`<rect x="7" y="10" width="34" height="31" rx="4" fill="#fff"/><path d="M7 18h34" stroke="#fdba74" stroke-width="2.6"/><path d="M16 6v8M32 6v8" ${S}/><path d="M24 37c-6.5-4.2-9.5-7.4-9.5-11a4.6 4.6 0 019.5-1.6 4.6 4.6 0 019.5 1.6c0 3.6-3 6.8-9.5 11z" fill="#fb7185"/><path d="M41 2.5l1.3 3.2 3.2 1.3-3.2 1.3L41 11.5l-1.3-3.2-3.2-1.3 3.2-1.3z" fill="#fde68a"/>`],
   'eigo-words.html':['#8b5cf6',`<rect x="7" y="9" width="34" height="30" rx="4" fill="#fff"/><text x="13" y="24" font-size="11" font-weight="800" fill="#8b5cf6" font-family="Arial">ABC</text><path d="M13 30h22M13 35h14" stroke="#c4b5fd" stroke-width="2.6" stroke-linecap="round"/><circle cx="38" cy="37" r="8" fill="#fde68a" stroke="#fff" stroke-width="2.4"/><path d="M34.5 37l2.5 2.5 4.5-5" fill="none" stroke="#8b5cf6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`],
   'fukisoku.html':['#3b82f6',`<rect x="5" y="10" width="17" height="12" rx="3" fill="#fff"/><rect x="26" y="10" width="17" height="12" rx="3" fill="#bfdbfe"/><rect x="15" y="29" width="19" height="12" rx="3" fill="#fde68a"/><path d="M34 23l-4 5M14 23l4 5" stroke="#fff" stroke-width="2.600" stroke-linecap="round"/><g font-family="Arial,sans-serif" font-weight="800" font-size="7.500" text-anchor="middle" fill="#1e3a8a"><text x="13.500" y="18.500">go</text><text x="34.500" y="18.500">went</text><text x="24.500" y="37.700">gone</text></g>`],
+  'zenchishi.html':['#3b82f6',`<rect x="6" y="22" width="22" height="20" rx="3" fill="#fff"/><circle cx="17" cy="32" r="5" fill="#3b82f6"/><circle cx="17" cy="15" r="5" fill="#fde68a"/><path d="M32 15h9M37 10l5 5-5 5" stroke="#fff" stroke-width="2.800" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M33 32h9" stroke="#fff" stroke-width="2.800" stroke-linecap="round" stroke-dasharray="1 4"/>`],
   'counter.html':['#64748b',`<rect x="10" y="6" width="28" height="36" rx="7" fill="#fff"/><rect x="14" y="11" width="20" height="11" rx="2.5" fill="#cbd5e1"/><text x="24" y="20.5" font-size="9" font-weight="800" fill="#334155" text-anchor="middle" font-family="Arial">128</text><circle cx="24" cy="32" r="6.5" fill="#fde68a" stroke="#64748b" stroke-width="1.5"/><path d="M24 29v6M21 32h6" stroke="#64748b" stroke-width="2.2" stroke-linecap="round"/><path d="M38 14h4M38 20h4" ${S}/>`],
   'sankou.html':['#3b82f6',`<path d="M9 10h11a4 4 0 014 4v26a3 3 0 00-3-3H9z" fill="#fff"/><path d="M39 10H28a4 4 0 00-4 4v26a3 3 0 013-3h12z" fill="#dbeafe"/><path d="M13 17h7M13 22h7M13 27h5M28 17h7M28 22h7M28 27h5" stroke="#3b82f6" stroke-width="2.2" stroke-linecap="round"/><circle cx="37" cy="36" r="7.5" fill="#fde68a" stroke="#fff" stroke-width="2.2"/><path d="M34 34h6M34 37h6M34 40h3" stroke="#3b82f6" stroke-width="1.6" stroke-linecap="round"/>`],
   'rirekisho.html':['#3b82f6',`<rect x="9" y="6" width="30" height="36" rx="3" fill="#fff"/><rect x="28" y="11" width="7" height="9" rx="1" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.4"/><path d="M13 12h11M13 17h11M13 25h22M13 30h22M13 35h14" stroke="#3b82f6" stroke-width="2.2" stroke-linecap="round"/><path d="M17 25v10" stroke="#93c5fd" stroke-width="1.4"/>`],
@@ -563,7 +565,7 @@
     ['rika','理科','物理、化学、遺伝','rika',[['中学の理科','rika'],['物理','butsuri butsuri2 ohm oto'],['化学','mol hannoushiki genso'],['生物','iden'],['天気・太陽と月','tenkizu hinode']],'study'],
     ['kokugo','国語','古文、俳句、敬語、漢数字','kobun',[['古文・俳句','kobun kanbun hyakunin haiku'],['ことば・作文','keigo yoji kansuji moji-count romaji']],'study'],
     ['shakai','社会','地理、歴史、法律','shuto',[['地理','shuto chizu kyori jisa'],['歴史','nengo wareki'],['法律・経済','jobun bukka']],'study'],
-    ['eigo','英語・韓国語','不規則動詞、つづり、ハングル','fukisoku',[['英語','fukisoku tsuzuri eigo-words'],['韓国語','hangul']],'study'],
+    ['eigo','英語・韓国語','不規則動詞、前置詞、ハングル','fukisoku',[['英語','fukisoku zenchishi tsuzuri eigo-words'],['韓国語','hangul']],'study'],
     ['anki','暗記・テスト対策','単語帳、復習日、勉強計画','anki',[['おぼえる','anki shiwake fukushu'],['計画と本番','benkyo-keikaku shiken-jikan mokuhyo-ten']],'study']
   ].map(g=>({id:g[0],name:g[1],sub:g[2],ic:g[3]+'.html',up:g[5]||'',groups:g[0]==='math'?FIELD.map(x=>[x[0],x[1].map(f=>f+'.html')]):g[4].map(x=>[x[0],x[1].split(' ').map(f=>f+'.html')])}));
   {const FALL={hoken:'hoken',sansu:'math',math:'math',money:'kaimono',univ:'univ',date:'date',moji:'moji',health:'health',other:'sumaho'},put=new Set(GENRE.flatMap(g=>g.groups.flatMap(x=>x[1])));
@@ -674,6 +676,7 @@
         'eigo-words.html':[['英文 英作文 えいさくぶん ワードカウント わーどかうんと words word 単語数 語数 英単語の数 エッセイ essay 英検 えいけん ielts toefl ライティング 要約 意見論述 何語 語以上',3,'英作文を貼りつけると、単語数（words）と目標の語数まであと何語かがすぐわかります'],
           ['英語 えいご 数える 文字数',1,'英語の文の単語数・文の数を数えられます']],
         'fukisoku.html':[['不規則動詞 ふきそくどうし 過去形 過去分詞 動詞の活用 動詞の変化 三単現 英語の動詞 完了形 受け身 受動態',9,'過去形と過去分詞を、形ごとの一覧とテストで覚えられます']],
+        'zenchishi.html':[['前置詞 ぜんちし 句動詞 くどうし 英熟語 イディオム 群動詞 in on at の違い by と until 英語の穴埋め',9,'前置詞の選び方と句動詞の意味を、クイズで練習できます']],
         'counter.html':[['数取り かずとり 数取り器 カウンター かうんたー カチカチ 数える かぞえる 数を数え 人数を数え 何人来た 来場者 来客数 交通量 通行量 調査 野鳥 回数を数え 正の字',3,'大きなボタンをタップして人数や回数を数え、合計と割合も出せます'],
           ['人数 回数 何回',1,'タップで人数や回数を数えられます']],
         'sankou.html':[['参考文献 さんこうぶんけん 引用文献 文献リスト 参考資料 出典 しゅってん 書き方 卒論 卒業論文 そつろん 論文 引用 判例の書き方 判例 はんれい 民集 判時 apa 五十音順',3,'本・論文・Webページ・判例の情報を入れると、参考文献の書き方に整えて並べます'],
@@ -919,6 +922,7 @@
       const yens=t=>[...t.matchAll(/(\d[\d,]*(?:\.\d+)?)\s*(万)?\s*円(引)?/g)].map(m=>({v:Math.round(N(m[1])*(m[2]?10000:1)),off:!!m[3]}));
       const one=(t,re)=>{const m=t.match(re);return m?N(m[1]):null};
       const FILL={
+        'zenchishi.html':t=>/一覧|いめーじ|違い/.test(t)?[['tab','m3','一覧']]:/句動詞|くどうし|熟語|いでぃおむ/.test(t)?[['tab','m2','句動詞']]:/前置詞|ぜんちし/.test(t)?[['tab','m1','前置詞']]:[],
         'kinshu.html':t=>/両替|必要|何枚/.test(t)?[['tab','m2','何枚いる？']]:/払い方|減ら|へら|財布/.test(t)?[['tab','m3','払い方']]:/れじ|レジ|貯金箱|合計/.test(t)?[['tab','m1','数えて合計']]:[],
         'tenkizu.html':t=>/一覧|表|とは/.test(t)?[['tab','m3','一覧']]:/書き方|かき方|作/.test(t)?[['tab','m2','記号を作る']]:[],
         'hangul.html':t=>/一覧|表|ぱっちむ|しくみ/.test(t)?[['tab','m4','一覧と組み立て']]:/読/.test(t)?[['tab','m2','読む']]:/くいず|練習|覚え/.test(t)?[['tab','m3','練習']]:[],
@@ -1338,7 +1342,7 @@
   // ほかの入力は共通の仕組みで覚えつつ、ツールが自分で別に保存している分（消すときだけ一緒に消す）
   const EXTRA={'hosho.html':'benri-hosho-step','nedan.html':'benri-nedan-zai','nenkin.html':'benri-nenkin3-step','nenkin-menjo.html':'benri-nenkin-step','kenpo-hikaku.html':'benri-hokenryo-step','shussan.html':'benri-shussan-step','shobyo.html':'benri-shobyo-step','kougaku.html':'benri-kougaku-step','shitsugyo.html':'benri-shitsugyo-step','touki.html':'benri-touki-step','souzokubun.html':'benri-souzokubun-v1','drill.html':'benri-drill-v1','iro.html':'benri-iro-kept','mizu.html':'benri-mizu-log','enbun.html':'benri-enbun-list','rirekisho.html':'benri-rireki-jobs','nissu.html':'benri-nissu-dl','jisa.html':'benri-jisa-cities','kinmu-jikan.html':'benri-kinmu-shift','qr.html':'benri-qr-tab','jikan-keisan.html':'benri-jikan-rows','gaika.html':'benri-gaika-v1','kinenbi.html':'benri-kinenbi-v1','furima.html':'benri-furima-ship','kuji.html':'benri-kuji-v1'};
   const main=document.querySelector('main'),head=main&&main.querySelector('.h1row');
-  if(isTool&&head&&me!=='ai.html'&&me!=='kanji.html'&&me!=='anki.html'&&me!=='sankou.html'&&me!=='prompt.html'&&me!=='mochimono.html'&&me!=='bowling.html'&&me!=='yakyu.html'&&me!=='darts.html'&&me!=='golf.html'&&me!=='taikyoku.html'&&me!=='taisen.html'&&me!=='typing.html'&&me!=='tekisei.html'&&me!=='anzan.html'&&me!=='nanpure.html'&&me!=='fukisoku.html'&&me!=='ban.html'&&me!=='chizu.html'&&me!=='gakufu.html'&&me!=='mensetsu.html'&&me!=='shiwake.html'&&me!=='hannoushiki.html'&&me!=='kanbun.html'&&me!=='tenji.html'&&me!=='tenkizu.html'&&me!=='hangul.html'&&me!=='happyo.html'&&me!=='hyo.html'&&me!=='yoji.html'&&me!=='hyakunin.html'&&me!=='sonae.html'&&me!=='nengo.html'&&me!=='sentaku.html'&&me!=='keigo.html'&&me!=='kobun.html'&&me!=='shuto.html'&&me!=='hannou.html'&&me!=='jobun.html'&&me!=='genso.html'&&me!=='mail-bun.html'){ // ツール箱AIは入力を保存しない。幹事ツールは自分で保存する（「入力を消す」で全イベントが消えないように）
+  if(isTool&&head&&me!=='ai.html'&&me!=='kanji.html'&&me!=='anki.html'&&me!=='sankou.html'&&me!=='prompt.html'&&me!=='mochimono.html'&&me!=='bowling.html'&&me!=='yakyu.html'&&me!=='darts.html'&&me!=='golf.html'&&me!=='taikyoku.html'&&me!=='taisen.html'&&me!=='typing.html'&&me!=='tekisei.html'&&me!=='anzan.html'&&me!=='nanpure.html'&&me!=='fukisoku.html'&&me!=='ban.html'&&me!=='chizu.html'&&me!=='gakufu.html'&&me!=='mensetsu.html'&&me!=='shiwake.html'&&me!=='hannoushiki.html'&&me!=='kanbun.html'&&me!=='tenji.html'&&me!=='zenchishi.html'&&me!=='tenkizu.html'&&me!=='hangul.html'&&me!=='happyo.html'&&me!=='hyo.html'&&me!=='yoji.html'&&me!=='hyakunin.html'&&me!=='sonae.html'&&me!=='nengo.html'&&me!=='sentaku.html'&&me!=='keigo.html'&&me!=='kobun.html'&&me!=='shuto.html'&&me!=='hannou.html'&&me!=='jobun.html'&&me!=='genso.html'&&me!=='mail-bun.html'){ // ツール箱AIは入力を保存しない。幹事ツールは自分で保存する（「入力を消す」で全イベントが消えないように）
     const KEY='bt-in:'+me,OFF='bt-memo-off';
     const off=()=>{try{return localStorage.getItem(OFF)==='1'}catch(e){return false}};
     const wipe=()=>{try{localStorage.removeItem(KEY);if(OWN[me])localStorage.removeItem(OWN[me]);if(EXTRA[me])localStorage.removeItem(EXTRA[me])}catch(e){}};
@@ -1387,7 +1391,7 @@
 
   // 結果を「コピー」「LINEで送る」（押したときだけ。文章はブラウザの中で作り、サイトからはどこにも送らない）
   // ツール側で window.btShare=()=>'文章' を決めればそれを使う。無ければ見えている .stat / .big の数字をまとめる
-  const NOSHARE=['tenkizu.html','hangul.html','ban.html','chizu.html','gakufu.html','mensetsu.html','shiwake.html','kanbun.html','tenji.html','happyo.html','hyo.html','hannoushiki.html','yoji.html','hyakunin.html','sonae.html','shoumei.html','shashin-pdf.html','mail-bun.html','gazou.html','mochimono.html','prompt.html','fukushu.html','shukatsu.html','jikanwari.html','renban.html','sankou.html','counter.html','password.html','qr.html','timer.html','zenkaku.html','seikei.html','ai.html','kanji.html','anki.html'];
+  const NOSHARE=['zenchishi.html','tenkizu.html','hangul.html','ban.html','chizu.html','gakufu.html','mensetsu.html','shiwake.html','kanbun.html','tenji.html','happyo.html','hyo.html','hannoushiki.html','yoji.html','hyakunin.html','sonae.html','shoumei.html','shashin-pdf.html','mail-bun.html','gazou.html','mochimono.html','prompt.html','fukushu.html','shukatsu.html','jikanwari.html','renban.html','sankou.html','counter.html','password.html','qr.html','timer.html','zenkaku.html','seikei.html','ai.html','kanji.html','anki.html'];
   const ad=main&&main.querySelector(':scope > .ad');
   if(isTool&&ad&&!NOSHARE.includes(me)){
     const vis=el=>!!(el&&el.getClientRects().length);
