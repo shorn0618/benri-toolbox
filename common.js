@@ -39,6 +39,7 @@
     ['nenkin-menjo.html','学生納付特例・免除・追納の計算','国民年金を払えないとき、学生納付特例や免除は使える？将来の年金がいくら減るか、追納にいくらかかって何年で元がとれるかを計算！','money hoken','こくみんねんきん 国民年金 学生納付特例 がくせいのうふとくれい 学特 免除 めんじょ 納付猶予 追納 ついのう 未納 年金保険料 基礎年金 20歳 障害年金'],
     ['denki.html','電気代計算','家電のW数と使う時間から1日・1か月・1年の電気代、早見表も！','money','でんきだい 電気代 電気料金 でんき 家電 エアコン ドライヤー こたつ 電子レンジ ワット w kwh 節約 せつやく 一人暮らし'],
     ['jisa.html','時差計算・世界時計','日本時間⇔海外の時間、サマータイム対応、会議の時間合わせ表も！','date','じさ 時差 世界時計 せかいどけい 海外 かいがい 日本時間 現地時間 げんちじかん サマータイム 夏時間 留学 りゅうがく 海外旅行 ニューヨーク ロンドン 会議'],
+    ['hinode.html','日の出・日の入りと月の満ち欠け','今日の日の出・日の入り、月の出と月齢、次の満月がすぐわかる！ 月のカレンダーや、1年の昼の長さを見るのも可能。','date','ひので 日の出 日の入り ひのいり 日没 月齢 満月 まんげつ 新月 上弦 下弦 三日月 月の出 月の入り 昼の長さ 夏至 冬至 薄明 ゴールデンアワー 初日の出 天体 星空'],
     ['seikei.html','文字の整形','改行・空白の削除、文字の置きかえ、PDFからコピーした文のつなぎ直し','moji univ','もじのせいけい 整形 せいけい 改行 かいぎょう 削除 空白 くうはく スペース 置換 ちかん 置き換え おきかえ pdf コピー つなぐ 句読点 レポート es'],
     ['hikkoshi.html','引っ越し初期費用の計算','家賃から敷金・礼金・仲介手数料・日割り家賃などの合計、家賃の何か月分か','money','ひっこし 引っ越し 引越し 初期費用 しょきひよう 賃貸 ちんたい 家賃 やちん 敷金 しききん 礼金 れいきん 仲介手数料 日割り 前家賃 一人暮らし 新生活 部屋探し'],
     ['shogakukin.html','奨学金の返済シミュレーション','毎月の返済額・返済総額・利息、繰り上げ返済でへる利息も！','money univ','しょうがくきん 奨学金 返済 へんさい 返還 へんかん jasso 日本学生支援機構 第一種 第二種 利息 りそく 繰り上げ返済 くりあげ 毎月いくら 何年'],
@@ -274,6 +275,7 @@
   'nenkin-menjo.html':['#10b981',`<rect x="8" y="8" width="25" height="32" rx="3" fill="#fff"/><path d="M13 15.5h15M13 21.5h15M13 27.5h8" stroke="#a7f3d0" stroke-width="2.8" stroke-linecap="round"/><circle cx="33" cy="32" r="9" fill="#fde68a" stroke="#fff" stroke-width="2.4"/><path d="M33 27v5.4l3.6 2.2" fill="none" stroke="#b45309" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`],
   'denki.html':['#10b981',`<path d="M27 5L13 27h10l-3 16 15-23H25z" fill="#fff" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/><circle cx="36" cy="36" r="8" fill="#fde68a"/><text x="36" y="40" font-size="10" font-weight="700" text-anchor="middle" fill="#047857" font-family="sans-serif">¥</text>`],
   'jisa.html':['#f97316',`<circle cx="22" cy="24" r="15" fill="#fff"/><path d="M7 24h30M22 9c-5 4-7 9-7 15s2 11 7 15M22 9c5 4 7 9 7 15s-2 11-7 15" fill="none" stroke="#fdba74" stroke-width="2"/><circle cx="35" cy="35" r="9" fill="#fff" stroke="#f97316" stroke-width="2"/><path d="M35 30v5l3 2" fill="none" stroke="#f97316" stroke-width="2.2" stroke-linecap="round"/>`],
+  'hinode.html':['#f97316',`<path d="M6 33a12 12 0 0 1 24 0z" fill="#fde68a"/><path d="M4 33h28M8 39h20" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M18 12v5M5 19l3.500 3.500M31 19l-3.500 3.500" stroke="#fde68a" stroke-width="3" stroke-linecap="round"/><path d="M41 8a9 9 0 1 0 4 13 8 8 0 0 1-4-13z" fill="#fff"/>`],
   'seikei.html':['#8b5cf6',`<rect x="7" y="8" width="24" height="30" rx="3" fill="#fff"/><path d="M12 15h14M12 21h9M12 27h12" stroke="#c4b5fd" stroke-width="2.4" stroke-linecap="round"/><path d="M33 12l4 4-14 14-5 1 1-5z" fill="#fde68a" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M30 34h11M30 39h8" ${S}/>`],
   'hikkoshi.html':['#10b981',`<path d="M9 23L24 10l15 13" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 21v18h22V21" fill="#fff"/><rect x="20" y="28" width="8" height="11" rx="1.5" fill="#a7f3d0"/><circle cx="36" cy="35" r="8" fill="#fde68a" stroke="#fff" stroke-width="2.2"/><text x="36" y="39" font-size="10" font-weight="800" fill="#b45309" text-anchor="middle" font-family="Arial">¥</text>`],
   'shogakukin.html':['#10b981',`<path d="M4 17l18-8 18 8-18 8z" fill="#fff"/><path d="M12 21v8c0 3 4.5 5 10 5s10-2 10-5v-8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M37 19v8" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="36" cy="36" r="8" fill="#fde68a" stroke="#fff" stroke-width="2.2"/><text x="36" y="40" font-size="10" font-weight="800" fill="#b45309" text-anchor="middle" font-family="Arial">¥</text>`],
@@ -446,7 +448,7 @@
     ['hoken','もしものお金','保険、年金、相続','kougaku',[['仕事を休む・やめる','shitsugyo shobyo'],['病院・出産','kougaku shussan'],['保険料と年金','kenpo-hikaku nenkin-menjo'],['相続','touki souzokubun']]],
     ['univ','大学・勉強・就活','単位、レポート、試験、理科','gpa',[['単位と出席','gpa sotsugyo-tani shusseki mokuhyo-ten jikanwari'],['レポート・発表','sankou bunsho-check speech eigo-words typing prompt'],['試験勉強','benkyo-keikaku shiken-jikan fukushu anki'],['就活','shukatsu rirekisho'],['理科','rika butsuri butsuri2 mol ohm']]],
     ['math','算数・数学','小1から高校・大学まで','sankakukansu',[]],
-    ['date','日付・時間','何日後、和暦、タイマー','nissu',[['日付','nissu youbi wareki nenrei kinenbi'],['時間','timer jikan-keisan jisa schedule']]],
+    ['date','日付・時間','何日後、和暦、タイマー','nissu',[['日付','nissu youbi wareki nenrei kinenbi hinode'],['時間','timer jikan-keisan jisa schedule']]],
     ['moji','文字・文章','文字数、変換、差分','moji-count',[['数える・しらべる','moji-count sabun'],['変換・整える','zenkaku seikei romaji kansuji renban']]],
     ['health','健康・運動','体重、睡眠、カロリー','bmi',[['体と食事','bmi kiso-taisha pfc enbun caffeine osake mizu'],['睡眠・暑さ','suimin atsusa'],['運動','hosuu pace shinpaku rm']]],
     ['kurashi','料理・家・手づくり','分量、部屋、ペット、編み物','ryori',[['料理','ryori kata coffee'],['家とペット','kihaku kabe-yuka tv-size size-kansan nimotsu planter suisou inuneko'],['手づくり','amimono nuno resin']]],
@@ -728,6 +730,7 @@
         'nenkin-menjo.html':[['国民年金 こくみんねんきん 学生納付特例 がくせいのうふとくれい 学特 年金の免除 免除 納付猶予 追納 ついのう 年金保険料 年金が払えない 年金払えない 年金を払えない 未納 20歳の年金 年金 ねんきん',3,'制度が使えるかと、将来の年金の変わり方、追納の金額がわかります']],
         'denki.html':[['電気代 でんきだい 電気料金 電気 でんき 光熱費 家電 エアコン クーラー 暖房 冷房 ドライヤー こたつ 電子レンジ ストーブ ホットカーペット 電気毛布 冷蔵庫 ワット w kwh 節電 つけっぱなし',3,'家電のW数と使う時間から、1日・1か月・1年の電気代がわかります']],
         'jisa.html':[['時差 じさ 世界時計 海外 日本時間 現地時間 現地 サマータイム 夏時間 留学 海外旅行 フライト 到着 ニューヨーク ロンドン パリ ハワイ ロサンゼルス シドニー ソウル 国際電話 海外の会議 オンライン会議 配信 時間帯',3,'日本時間と海外の時間を、サマータイムもふくめて変換できます']],
+        'hinode.html':[['日の出 日の入り 日没 初日の出 夕日 夕焼け 月齢 満月 新月 上弦 下弦 三日月 月の形 月の満ち欠け 月の出 夏至 冬至 昼の長さ 暗くなる 明るくなる ゴールデンアワー',6,'日の出・日の入りの時刻と、月の形・次の満月がわかります']],
         'seikei.html':[['改行 かいぎょう 改行を消 改行削除 空白 スペース 空白を消 置換 置き換え 置きかえ 一括 pdf pdfからコピー コピペ 貼り付け 整形 整える 句読点 、。 ，． 表記ゆれ 1行に',3,'改行や空白をまとめて消したり、PDFからコピーした文をつなぎ直したり、文字を置きかえたりできます']],
         'youbi.html':[['曜日 何曜日 なんようび 何曜 カレンダー 祝日 休日 振替休日 祝日一覧 連休 3連休 ゴールデンウィーク gw シルバーウィーク 第1 第2 第3 第4 第5 第何 毎月第 定休日 ゴミの日 万年カレンダー',3,'日付から曜日がわかり、第〇曜日の一覧や祝日・連休つきのカレンダーも見られます']],
         'kiso-taisha.html':[['基礎代謝 代謝 消費カロリー カロリー kcal キロカロリー 摂取カロリー 1日の 何キロカロリー ダイエット 減量 痩せたい やせたい 痩せる 太りたい 増量 目標体重 運動 消費 ジョギング ウォーキング メッツ',3,'基礎代謝と1日の消費カロリー、目標体重までに1日何kcal食べればいいかがわかります']],
@@ -753,6 +756,7 @@
       const yens=t=>[...t.matchAll(/(\d[\d,]*(?:\.\d+)?)\s*(万)?\s*円(引)?/g)].map(m=>({v:Math.round(N(m[1])*(m[2]?10000:1)),off:!!m[3]}));
       const one=(t,re)=>{const m=t.match(re);return m?N(m[1]):null};
       const FILL={
+        'hinode.html':t=>{const i='北海道 青森 岩手 宮城 秋田 山形 福島 茨城 栃木 群馬 埼玉 千葉 東京 神奈川 新潟 富山 石川 福井 山梨 長野 岐阜 静岡 愛知 三重 滋賀 京都 大阪 兵庫 奈良 和歌山 鳥取 島根 岡山 広島 山口 徳島 香川 愛媛 高知 福岡 佐賀 長崎 熊本 大分 宮崎 鹿児島 沖縄'.split(' ').findIndex(k=>t.includes(k)),m=/かれんだー|今月/.test(t)?['tab','m2','1か月']:/昼の長さ|夏至|冬至/.test(t)?['tab','m3','1年']:['tab','m1','1日'];return i>=0?[m,['pf',i+1,'']]:[m]},
         'ido.html':t=>[],
         'typing.html':t=>[],
         'butsuri2.html':t=>{const L=[[/どっぷらー/,'m1','w2','ドップラー効果'],[/弦の|弦を/,'m1','w3','弦の振動'],[/気柱|閉管|開管|共鳴/,'m1','w4','気柱'],[/れんず|実像|虚像/,'m2','l1','レンズ'],[/屈折|全反射|臨界角/,'m2','l2','屈折'],[/やんぐ/,'m2','l3','ヤングの実験'],[/回折格子/,'m2','l4','回折格子'],[/融解熱|蒸発熱|氷をとか/,'m3','h3','氷・水'],[/熱力学|定積|定圧|断熱変化/,'m3','h4','気体の変化'],[/混ぜ|熱量の保存/,'m3','h2','混ぜたあとの温度'],[/比熱|熱量|熱容量/,'m3','h1','熱量'],[/くーろん|静電気/,'m4','e1','静電気の力'],[/こんでんさ|電気容量/,'m4','e2','コンデンサー'],[/電磁誘導|誘導起電力/,'m4','e4','電磁誘導'],[/磁場|磁束密度|それのいど/,'m4','e3','磁場'],[/りあくたんす|いんぴーだんす|共振|交流/,'m4','e5','交流'],[/波長|振動数/,'m1','w1','波']].find(x=>x[0].test(t));return L?[['tab',L[1],L[3]],['tab',L[2],'']]:[]},
