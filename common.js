@@ -22,6 +22,7 @@
     ['romaji.html','ローマ字変換（名前）','パスポートと同じヘボン式、SATO・SATOHもわかる。2025年からの新しいつづり方の変換も可能。','moji','ろーまじ パスポート ヘボン式 へぼん 名前 なまえ'],
     ['jusho.html','住所の英語表記','日本語の住所を貼るだけで英語の順番に。町名のよみ方も自動、海外通販・留学・国際郵便の入力欄にそのままコピー可能。','moji other','じゅうしょ えいご 住所 英語 英文 ローマ字 アドレス address 海外通販 留学 国際郵便 郵便番号 ゆうびんばんごう 町名 読み方'],
     ['tsuzuri.html','英語のつづり・数字の伝え方','電話で名前やアドレスを伝える「A as in Alfa」、1億や日付・時刻の英語の読み方、発音記号の口の形。読み上げも可能。','moji univ','ふぉねてぃっくこーど フォネティックコード アルファ ブラボー 通話表 朝日のア 英語 数字 million billion 発音記号 電話 つづり スペル'],
+    ['haiku.html','俳句・短歌の音の数チェック','五・七・五を1音ずつ自動で数えて、字あまり・字たらずを表示。季語さがしと、縦書きの短冊の画像作りも可能。','moji univ','はいく たんか せんりゅう 俳句 短歌 川柳 五七五 575 音数 文字数 字余り 字足らず 季語 短冊 国語'],
     ['chusen.html','ランダム抽選・くじ引き','名前を入れて当選者・順番・グループ分け','other','ちゅうせん くじ 抽選 ランダム グループ分け 順番'],
     ['kuji.html','くじ引きセット','名前抽選・あみだ・班分け・席替え・当たりはずれ・スマホでビンゴ大会','other','びんご ビンゴ くじびき くじ あみだくじ あみだ 班分け はんわけ 席替え せきがえ 当たりはずれ 抽選 ちゅうせん チーム分け'],
     ['prompt.html','AIプロンプト作成','レポート構成・ES添削・自己PR・面接練習など10場面、空欄をうめてChatGPT・Claude・Geminiにコピー','univ moji','ぷろんぷと プロンプト 例文 テンプレート てんぷれ chatgpt ちゃっとじーぴーてぃー claude くろーど gemini じぇみに 生成ai ai 頼み方 レポート es 自己pr 面接 就活 要約 メール'],
@@ -267,6 +268,7 @@
   'romaji.html':['#8b5cf6',`<rect x="10" y="7" width="26" height="34" rx="3" fill="#fff"/><circle cx="23" cy="19" r="6" fill="none" stroke="#c4b5fd" stroke-width="2.4"/><path d="M17 19h12M23 13c-3 3-3 9 0 12M23 13c3 3 3 9 0 12" stroke="#c4b5fd" stroke-width="1.6" fill="none"/><text x="23" y="36" font-size="8" font-weight="800" fill="#8b5cf6" text-anchor="middle" font-family="Arial">SATO</text>`],
   'jusho.html':['#8b5cf6',`<rect x="5" y="11" width="38" height="26" rx="3" fill="#fff"/><path d="M11 18h13M11 23h17M11 28h10" stroke="#c4b5fd" stroke-width="2.6" stroke-linecap="round"/><rect x="31" y="15" width="8" height="9" rx="1" fill="#fde68a"/><path d="M35 41s-6.5-5.4-6.5-9.6a6.5 6.5 0 0113 0C41.500 35.600 35 41 35 41z" fill="#ef4444"/><circle cx="35" cy="31.400" r="2.300" fill="#fff"/>`],
   'tsuzuri.html':['#8b5cf6',`<path d="M9 8h9l4 10-5 4c2 5 4 7 9 9l4-5 10 4v8c0 2-2 3-4 3C20 40 8 28 6 12c0-2 1-4 3-4z" fill="#fff"/><text x="25" y="18" font-size="14" font-weight="800" fill="#fde68a" font-family="Arial">ABC</text>`],
+  'haiku.html':['#8b5cf6',`<rect x="15" y="6" width="18" height="36" rx="2" fill="#fff"/><path d="M28.500 12v14M24 15v16M19.500 18v13" stroke="#8b5cf6" stroke-width="2.600" stroke-linecap="round"/><circle cx="19.500" cy="36.500" r="2" fill="#f87171"/><path d="M36 8c4 4 5 9 3 15M10 40c-3-4-3-9 0-14" fill="none" stroke="#fde68a" stroke-width="2.400" stroke-linecap="round"/>`],
   'chusen.html':['#ec4899',`<rect x="7" y="16" width="22" height="22" rx="5" fill="#fff" transform="rotate(-12 18 27)"/><g fill="#ec4899" transform="rotate(-12 18 27)"><circle cx="13" cy="21" r="2"/><circle cx="18" cy="27" r="2"/><circle cx="23" cy="33" r="2"/></g><path d="M36 8l1.8 4.2L42 14l-4.2 1.8L36 20l-1.8-4.2L30 14l4.2-1.8z" fill="#fde68a"/><circle cx="38" cy="30" r="2.5" fill="#fde68a"/>`],
   'kuji.html':['#ec4899',`<rect x="6" y="6" width="36" height="36" rx="7" fill="#fff"/><g stroke="#ec4899" stroke-width="2.6" stroke-linecap="round"><path d="M15 12v24M24 12v24M33 12v24"/><path d="M15 17h9M24 23h9M15 29h9"/></g><path d="M24 23h9v13" fill="none" stroke="#facc15" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="33" cy="37" r="3" fill="#facc15"/>`],
   'prompt.html':['#8b5cf6',`<path d="M8 13a5 5 0 015-5h22a5 5 0 015 5v15a5 5 0 01-5 5H22l-8 7v-7h-1a5 5 0 01-5-5z" fill="#fff"/><path d="M14 16h20M14 26h9" stroke="#8b5cf6" stroke-width="2.4" stroke-linecap="round"/><rect x="14" y="19.2" width="13" height="4" rx="1.2" fill="#fde047"/><path d="M36 27l1.9 4.6 4.6 1.9-4.6 1.9L36 40l-1.9-4.6-4.6-1.9 4.6-1.9z" fill="#fde68a" stroke="#8b5cf6" stroke-width="1.6" stroke-linejoin="round"/>`],
@@ -467,7 +469,7 @@
     ['univ','大学・勉強・就活','単位、レポート、試験、理科','gpa',[['単位と出席','gpa sotsugyo-tani shusseki mokuhyo-ten jikanwari'],['レポート・発表','sankou bunsho-check speech eigo-words typing prompt'],['試験勉強','benkyo-keikaku shiken-jikan fukushu anki'],['就活','shukatsu tekisei anzan rirekisho'],['理科','rika butsuri butsuri2 mol ohm']]],
     ['math','算数・数学','小1から高校・大学まで','sankakukansu',[]],
     ['date','日付・時間','何日後、和暦、タイマー','nissu',[['日付','nissu youbi wareki nenrei kinenbi hinode'],['時間','timer jikan-keisan jisa schedule ichinichi']]],
-    ['moji','文字・文章','文字数、変換、差分','moji-count',[['数える・しらべる','moji-count sabun'],['変換・整える','zenkaku seikei romaji jusho tsuzuri kansuji renban']]],
+    ['moji','文字・文章','文字数、変換、差分','moji-count',[['数える・しらべる','moji-count haiku sabun'],['変換・整える','zenkaku seikei romaji jusho tsuzuri kansuji renban']]],
     ['health','健康・運動','体重、睡眠、カロリー','bmi',[['体と食事','bmi kiso-taisha pfc enbun caffeine osake mizu'],['睡眠・暑さ','suimin atsusa'],['運動','hosuu pace shinpaku rm']]],
     ['kurashi','料理・家・手づくり','分量、部屋、ペット、編み物','ryori',[['料理','ryori kata coffee'],['家とペット','kihaku kabe-yuka curtain tv-size size-kansan nimotsu planter suisou inuneko'],['手づくり','amimono nuno resin']]],
     ['asobi','ゲーム・スポーツ・趣味','麻雀、ボウリング、楽器','darts',[['ゲーム','gacha majan taikyoku saikoro deck'],['スポーツ','bowling darts golf yakyu giahi'],['音楽・写真','bpm capo roshutsu']]],
@@ -540,6 +542,7 @@
         'romaji.html':[['ローマ字 パスポート ヘボン 英語表記 名前を英語 アルファベット 英字 ローマ字表記',3,'名前をパスポートと同じヘボン式のローマ字にできます']],
         'jusho.html':[['住所 英語 住所の英語 英語の住所 住所を英語 address 海外通販 国際郵便 住所のローマ字 留学の住所 郵便番号 郵便番号検索 町名の読み方 エアメール',7,'日本語の住所を貼るだけで、英語の書き方と入力欄の形にします']],
         'tsuzuri.html':[['フォネティックコード フォネティック 通話表 和文通話表 朝日のア アルファ ブラボー つづりを伝える スペルを伝える 電話で名前 電話でアドレス 電話で英語 発音記号 英語の数字 数字の読み方 英語で読む 大きな数 million billion ミリオン ビリオン 英語の日付 英語の時刻 西暦の読み方',9,'名前やアドレスを「A as in Alfa」の形で伝えられ、英語の数字の読み方もわかります']],
+        'haiku.html':[['俳句 はいく 短歌 川柳 五七五 五七五七七 575 57577 字余り 字あまり 字足らず 字たらず 季語 短冊 和歌 音の数 音数 モーラ サラリーマン川柳',9,'五・七・五を1音ずつ数えて、縦書きの短冊の画像にもできます']],
         'password.html':[['パスワード 暗証 pass セキュリティ ログイン アカウント 推測されない',3,'推測されにくいパスワードを作ったり、強さを確かめたりできます']],
         'qr.html':[['qr qrコード wi-fi wifi わいふぁい 連絡先 名刺 url 二次元コード',3,'URL・Wi-Fi・連絡先をQRコードにして、読み取ってもらえます']],
         'barcode.html':[['バーコード jan janコード isbn チェックデジット バーコード作成 本の番号 code128 code39 nw-7 ean 商品コード isbn変換 バーコード印刷',6,'バーコードやISBNの番号が正しいかを調べ、画像を作れます']],
@@ -783,6 +786,7 @@
       const yens=t=>[...t.matchAll(/(\d[\d,]*(?:\.\d+)?)\s*(万)?\s*円(引)?/g)].map(m=>({v:Math.round(N(m[1])*(m[2]?10000:1)),off:!!m[3]}));
       const one=(t,re)=>{const m=t.match(re);return m?N(m[1]):null};
       const FILL={
+        'haiku.html':t=>/短歌|和歌|七七|57577/.test(t)?[['tab','m2','短歌']]:/音の数|音数|もーら/.test(t)?[['tab','m3','数えるだけ']]:[['tab','m1','俳句・川柳']],
         'ichinichi.html':t=>/休み|休日|土日/.test(t)?[['tab','d2','休みの日']]:[],
         'bukka.html':t=>/賃金|給料|昇給/.test(t)?[['tab','m3','給料とくらべる']]:/貯金|価値|ねうち|目減り|購買力/.test(t)?[['tab','m2','貯金のねうち']]:/昔|何%/.test(t)?[['tab','m4','昔といま']]:[['tab','m1','物の値段']],
         'tsuzuri.html':t=>/発音記号/.test(t)?[['tab','m3','発音記号']]:/数字|大きな数|みりおん|びりおん|million|billion|日付|時刻|西暦/.test(t)?[['tab','m2','数字']]:[['tab','m1','つづり']],

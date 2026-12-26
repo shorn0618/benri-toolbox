@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>俳句・短歌・川柳の文字数（音数）チェック｜五七五を自動で数える | べんりツール箱</title>
+<meta name="description" content="ひらがなで入れるだけで、五・七・五や五・七・五・七・七の音の数を1音ずつ数えます。「っ」「ー」「きゃ」の数え方、字あまり・字たらず、季語さがし、縦書きの短冊の画像作りも可能。無料・登録なし、入力は送信されません。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.note{font-size:.85rem;color:var(--sub)}
+.opts>div{min-width:0}
+.opts h3{font-size:.95rem;margin:4px 0 0;display:flex;align-items:center;gap:6px}
+.md{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0 12px}
+.md.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.md label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-align:center;min-height:46px;padding:6px 4px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:700;font-size:.9rem;line-height:1.35;cursor:pointer}
+.md small{font-weight:500;font-size:.72rem;color:var(--sub)}
+.md input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0}
+.md label:has(input:checked){background:var(--accent);color:#fff;border-color:var(--accent)}
+.md label:has(input:checked) small{color:#dbeafe}
+.md label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts .md{margin:0}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g2>div{min-width:0}
+.tm{display:flex;align-items:center;gap:6px}
+.opts .tm input{width:100%;min-width:0;font-size:16px}
+.opts select{width:100%;font-size:16px}
+.tm span{flex:none;font-size:.9rem;white-space:nowrap}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.quick button{padding:6px 11px;font-size:.84rem;min-height:36px;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.7rem;font-weight:800;color:#1d4ed8;line-height:1.35;overflow-wrap:anywhere}
+.res .big small{font-size:.95rem;font-weight:600;color:var(--sub)}
+.res .sub{margin:6px 0 0;font-size:.92rem;line-height:1.8}
+.res svg{display:block;width:100%;height:auto;margin:10px 0 2px}
+.res ol,.res ul{margin:8px 0 0;padding-left:1.4em;line-height:1.8;font-size:.95rem}
+.warn{color:#b45309;font-weight:700;line-height:1.6;margin:6px 0 0;font-size:.92rem}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+.tw table{width:100%;border-collapse:collapse;font-size:.9rem}
+.tw th,.tw td{border-bottom:1px solid var(--line);padding:8px;text-align:right;white-space:nowrap}
+.tw th:first-child,.tw td:first-child{text-align:left}
+.tw th{background:#f8fafc;color:var(--sub);font-size:.8rem}
+.tw tr:last-child td{border-bottom:0}
+.tw tr.on td{background:#eff6ff;font-weight:700}
+.md.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g2{align-items:end}
+@media(max-width:350px){.md label{font-size:.8rem}.md small{font-size:.66rem}}
+textarea#t,textarea#w{min-height:0;font-size:17px;line-height:1.7}.okk{color:#047857;font-weight:700;margin:6px 0 0}.ln{display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px;align-items:center;border-top:1px solid var(--line);padding:8px 0;margin-top:8px}.ln+.ln{margin-top:0}.ln .nm{font-size:.82rem;color:var(--sub);font-weight:700;line-height:1.3}.ln .nm b{display:block;font-size:1.25rem;color:#1d4ed8}.ln .nm b.ng{color:#b45309}.ms{display:flex;flex-wrap:wrap;gap:4px}.mo{font-style:normal;min-width:31px;height:34px;padding:0 3px;display:grid;place-items:center;background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;font-size:1rem;font-weight:700}.mo.ov{background:#fff7ed;border-color:#fdba74;color:#b45309}.mo.bad{background:#f3f4f6;border-color:#d1d5db;color:#9ca3af;text-decoration:line-through}#cv{display:block;margin:4px auto;max-width:100%;max-height:480px;width:auto;height:auto;box-shadow:0 3px 14px rgba(0,0,0,.16)}.bt{display:grid;grid-template-columns:1fr 1fr;gap:8px}.bt button{min-height:46px;font-weight:700}.bt button:disabled{opacity:.45}#msg:empty{display:none}.bi{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:6px 0}.bi .op{background:none;color:var(--text);text-align:left;padding:6px 2px;font-size:.98rem;line-height:1.6;font-weight:600;overflow-wrap:anywhere}.bi small{display:block;color:var(--sub);font-weight:400;font-size:.78rem}.bi .ghost{font-size:.82rem;min-height:38px}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>俳句・短歌の音の数チェック</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">五・七・五になっているか、1音ずつ箱に分けて数えます。できた句は、縦書きの短冊の画像にできます！</p>
+<div class="md n3"><label><input type="radio" name="mode" id="m1" value="h" checked><span>俳句・川柳</span><small>五七五</small></label><label><input type="radio" name="mode" id="m2" value="t"><span>短歌</span><small>五七五七七</small></label><label><input type="radio" name="mode" id="m3" value="f"><span>数えるだけ</span><small>決まりなし</small></label></div><div class="opts" style="margin-top:12px"><div><div class="lbl"><label for="t">読み（ひらがな）</label> <button type="button" class="i" data-tip="声に出したときの読みを、ひらがなかカタカナで入れます。「は」「を」は、そのままで大丈夫です。句の間に空白か改行を入れると、正しく分かれます。" aria-label="説明">i</button></div><textarea id="t" rows="3" placeholder="例: ふるいけや かわずとびこむ みずのおと"></textarea></div><div class="quick" id="ex"><button type="button" data-v="h|ふるいけや かわずとびこむ みずのおと|古池や 蛙飛びこむ 水の音">例: 古池や</button><button type="button" data-v="h|かきくえば かねがなるなり ほうりゅうじ|柿くへば 鐘が鳴るなり 法隆寺">例: 柿くへば</button><button type="button" data-v="t|ひさかたの ひかりのどけき はるのひに しずごころなく はなのちるらん|久方の 光のどけき 春の日に しづ心なく 花の散るらむ">例: ひさかたの</button></div></div><div class="res" id="out" aria-live="polite"></div><div class="opts"><h3>短冊にする <button type="button" class="i" data-tip="縦書きの短冊の画像を作ります。画像はこの端末の中で作り、どこにも送りません。" aria-label="説明">i</button></h3><div><div class="lbl"><label for="w">漢字まじりの文</label> <button type="button" class="i" data-tip="短冊に書く文です。空いているときは、上の読みをそのまま使います。列を変えたいところに空白か改行を入れてください。" aria-label="説明">i</button></div><textarea id="w" rows="2" placeholder="例: 古池や 蛙飛びこむ 水の音"></textarea></div><div id="d-nm"><div class="lbl"><label for="nm">作者の名前</label> <button type="button" class="i" data-tip="短冊の左下に入ります。俳号（俳句用のペンネーム）でもかまいません。入れなくても大丈夫です。" aria-label="説明">i</button></div><div class="tm"><input id="nm" type="text" maxlength="12" autocomplete="off" placeholder="例: たろう"></div></div><div class="g2"><div id="d-bg"><div class="lbl"><label for="bg">紙の色</label> <button type="button" class="i" data-tip="短冊の色を選びます。" aria-label="説明">i</button></div><select id="bg"><option value="w">白</option><option value="s">桜</option><option value="m">若草</option><option value="a">空</option><option value="y">金</option></select></div><div id="d-sh"><div class="lbl"><label for="sh">形</label> <button type="button" class="i" data-tip="「短冊」は細長い形、「正方形」はSNSにのせやすい形です。" aria-label="説明">i</button></div><select id="sh"><option value="t">短冊</option><option value="s">正方形</option></select></div></div><canvas id="cv" role="img"></canvas><div class="bt"><button type="button" id="dl">画像を保存・送る</button><button type="button" id="sv" class="ghost">作品帳に残す</button></div><div id="msg" class="note" role="status"></div></div><div class="opts"><h3>作品帳 <button type="button" class="i" data-tip="残した句の一覧です。押すと、もう一度開けます。このスマホの中だけに、100首まで保存します。上の「入力を消す」を押しても、作品帳は消えません。" aria-label="説明">i</button></h3><div id="bk"></div></div>
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>指を折って数える、あの時間を短くする</h2>
+<p>「ふ・る・い・け・や」と、指を折りながら数えたことはありませんか。学校の宿題でも、新聞や会社の俳句の募集でも、最初につまずくのは音の数です。このページに読みを入れると、<b>1音ずつ箱に分けて</b>数えるので、どこが多くて、どこが足りないのかがすぐに見えます。</p>
+<h3>数えるのは「文字」ではなく「音」</h3>
+<p>俳句の五・七・五は、文字の数ではなく<mark class="t">音（拍）</mark>の数です。手をたたきながら読んだとき、<b>1回で言える分が1音</b>だと考えてください。</p>
+<div class="tw"><table><tr><th>言葉</th><th>分け方</th><th>音の数</th></tr><tr><td>きゃく</td><td>きゃ・く</td><td>2音</td></tr><tr><td>がっこう</td><td>が・っ・こ・う</td><td>4音</td></tr><tr><td>しんぶん</td><td>し・ん・ぶ・ん</td><td>4音</td></tr><tr><td>ノート</td><td>ノ・ー・ト</td><td>3音</td></tr><tr><td>チョコレート</td><td>チョ・コ・レ・ー・ト</td><td>5音</td></tr></table></div>
+<p><mark class="k">小さい「ゃ・ゅ・ょ」は前の字とセットで1音、小さい「っ」と「ん」「ー」はそれだけで1音です。</mark></p>
+<h3>1音ずれても、失敗ではない</h3>
+<p>音が多いことを<mark class="t">字あまり</mark>、少ないことを<mark class="t">字たらず</mark>といいます。松尾芭蕉にも字あまりの句があります。まずは五・七・五に合わせてみて、どうしてもその言葉を使いたいときだけくずす、と考えると作りやすくなります。いちばん動かしたくないのは、まん中の七音です。</p>
+<h3>俳句・川柳・短歌のちがい</h3>
+<ul><li><b>俳句</b>: 五・七・五。季節の言葉（<mark class="t">季語</mark>）を1つ入れるのが基本です</li><li><b>川柳</b>: 五・七・五。季語はいりません。人の気持ちや世の中を、おもしろく書きます</li><li><b>短歌</b>: 五・七・五・七・七。季語はなくてもかまいません</li></ul>
+<h3>季語の季節は、いまの感覚とずれる</h3>
+<p>季語は昔の暦をもとにしているので、<b>朝顔・七夕・すいかは秋</b>、<b>五月雨は夏</b>の言葉です。このページの季語さがしは、よく知られた言葉だけの小さな一覧です。本によって季節の分け方がちがうこともあるので、応募するときは<b>歳時記</b>（季語の辞典）で確かめてください。</p>
+<h3>短冊のコツ</h3>
+<p>漢字まじりの文を入れて、列を変えたいところに空白を入れます。夏の夕方の空気や、ストーブの音。そのとき見たものを1つだけ思い浮かべながら、縦書きでながめてみると、直したいところが見つかります。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>俳句・川柳か、短歌かを選びます。</li><li>読みをひらがなで入れます。句の間には空白を入れてください。</li><li>箱の数を見て直したら、「短冊にする」で画像にできます。</li></ol>
+  <div class="tips">💡 オレンジの箱が、決まりの数からはみ出した音です。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+const $=id=>document.getElementById(id);
+const rv=n=>document.querySelector('input[name='+n+']:checked').value;
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const tip=(t,x)=>`${t} <button type="button" class="i" data-tip="${x}" aria-label="説明">i</button>`;
+const FORM={h:[5,7,5],t:[5,7,5,7,7],f:null},NAME={h:['上五','中七','下五'],t:['初句','二句','三句','四句','結句']},KN='〇一二三四五六七八九'.split('');
+const kan=n=>n<10?KN[n]:n<20?'十'+(n>10?KN[n-10]:''):String(n);
+const SM=/[ぁぃぅぇぉゃゅょゎァィゥェォャュョヮ]/,KA=/[ぁ-ゖァ-ヺー]/,SEP=/[\s\/／]/,PUN=/[、。，．,.!！?？「」『』（）()・…―〜~♪ゝゞヽヾ]/;
+// 読みを音に分ける。{m:[{s,x}], x} の x は数えられなかった文字
+function moras(t){const o=[];for(const c of t.normalize('NFKC').replace(/ｰ/g,'ー')){
+  if(/[ゝゞヽヾ]/.test(c)){o.push({s:c});continue}
+  if(PUN.test(c)||SEP.test(c))continue;
+  if(SM.test(c)&&o.length&&!o[o.length-1].x&&!/[っッんンーぁぃぅぇぉゃゅょゎァィゥェォャュョヮ]$/.test(o[o.length-1].s))o[o.length-1].s+=c;
+  else if(KA.test(c))o.push({s:c});else o.push({s:c,x:1})}return o}
+const cnt=a=>a.filter(m=>!m.x).length;
+function split(t,F){const g=t.split(/[\s\/／]+/).filter(x=>moras(x).length).map(moras);if(!F)return{g,auto:0};
+  if(g.length>1&&g.length<=F.length)return{g,auto:0};
+  const all=g.flat(),o=[];let k=0;F.forEach((n,i)=>{if(k>=all.length)return;const e=i===F.length-1?all.length:Math.min(all.length,k+n);o.push(all.slice(k,e));k=e});return{g:o,auto:1}}
+// 季語。[表記, かなで探すときの読み（3音以上だけ）]。数えられるほどのよく知られたものだけ
+const KIGO={新年:'初日の出:はつひので 初詣:はつもうで お年玉:おとしだま 門松:かどまつ 雑煮:ぞうに 初夢:はつゆめ 書初:かきぞめ 書き初め 鏡餅:かがみもち 七草:ななくさ 年賀状:ねんがじょう',
+春:'桜:さくら 梅:うめ 花見:はなみ 春風:はるかぜ 春雨:はるさめ 鶯:うぐいす 蛙:かわず 燕:つばめ 蝶:ちょうちょ 菜の花:なのはな 菫:すみれ 蒲公英:たんぽぽ 土筆:つくし 雪解:ゆきどけ 朧月:おぼろづき 霞:かすみ 雛祭:ひなまつり 入学:にゅうがく 卒業:そつぎょう 風船:ふうせん しゃぼん玉:しゃぼんだま 種まき:たねまき 蛤:はまぐり 若布:わかめ 藤 躑躅:つつじ 啓蟄 花粉症 ぶらんこ:ぶらんこ 潮干狩:しおひがり',
+夏:'筍 蝉:せみしぐれ 向日葵:ひまわり 紫陽花:あじさい 夕立:ゆうだち 梅雨:ばいう 五月雨:さみだれ 蛍:ほたる 金魚:きんぎょ 風鈴:ふうりん 花火:はなび 浴衣:ゆかた 団扇:うちわ 扇風機:せんぷうき 冷房:れいぼう かき氷:かきごおり 麦茶:むぎちゃ 冷奴:ひややっこ 素麺:そうめん 鰻:うなぎ 蚊 蜘蛛 甲虫:かぶとむし 入道雲:にゅうどうぐも 雲の峰 海水浴:かいすいよく プール:ぷーる キャンプ:きゃんぷ 夏休み:なつやすみ 昼寝:ひるね 汗 日傘 虹 若葉:わかば 新緑:しんりょく 鯉のぼり:こいのぼり 時鳥:ほととぎす 蝸牛:かたつむり 滝 トマト:とまと 田植:たうえ',
+秋:'紅葉:もみじ 名月:めいげつ 月見:つきみ 秋風:あきかぜ 秋刀魚:さんま 松茸:まつたけ 栗 柿 林檎:りんご 葡萄:ぶどう 梨 稲 稲妻:いなずま 台風:たいふう 朝顔:あさがお 西瓜:すいか 七夕:たなばた 天の川:あまのがわ 鈴虫:すずむし 蜻蛉:とんぼ 赤蜻蛉:あかとんぼ 赤とんぼ コスモス:こすもす 秋桜 菊 彼岸花:ひがんばな 芒:すすき 銀杏:ぎんなん 露 霧 夜長:よなが 運動会:うんどうかい 案山子:かかし 盆踊:ぼんおどり 芋 新米:しんまい 鰯雲:いわしぐも 渡り鳥:わたりどり 夜食:やしょく 啄木鳥:きつつき',
+冬:'雪 初雪:はつゆき 吹雪:ふぶき 氷 霜 霜柱:しもばしら 木枯:こがらし 時雨 枯葉:かれは 落葉:おちば 炬燵:こたつ こたつ 焚火:たきび 手袋:てぶくろ マフラー:まふらー コート 風邪 咳 マスク:ますく 白鳥:はくちょう 鴨 大根:だいこん 白菜:はくさい 蜜柑:みかん おでん:おでん 鍋 餅 大晦日:おおみそか 年越 年の暮 師走:しわす クリスマス:くりすます 除夜の鐘:じょやのかね 湯豆腐:ゆどうふ 山茶花:さざんか 水仙:すいせん 冬至 節分:せつぶん 息白し 日向ぼこ:ひなたぼこ スキー スケート:すけーと'};
+const hira=s=>s.replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96));
+function kigo(w,y){const Y=hira(y.replace(/[\s\/／]/g,'')),r=[];for(const s in KIGO)KIGO[s].split(' ').forEach(e=>{const[k,...v]=e.split(':'),i=w.replace(/[\s\/／]/g,'').indexOf(k),h=v.find(z=>moras(z).length>2&&Y.includes(z));if(i>=0||h)r.push({s,k,n:i>=0?k:h,l:(i>=0?k:h).length})});
+  return r.filter(a=>!r.some(b=>b!==a&&b.n.length>a.n.length&&b.n.includes(a.n))).filter((a,i,z)=>z.findIndex(b=>b.k===a.k)===i).slice(0,4)}
+let share='';
+function calc(){
+  const m=rv('mode'),F=FORM[m],t=$('t').value,w=$('w').value.trim(),{g,auto}=split(t,F),all=g.flat(),bad=[...new Set(all.filter(x=>x.x).map(x=>x.s))],n=cnt(all);share='';
+  if(!all.length){$('out').innerHTML='<div class="sub" style="margin:0">ひらがなで入れると、ここで1音ずつ数えます。</div>';$('sv').disabled=true;draw();return}
+  $('sv').disabled=false;const c=g.map(cnt),T=F?F.reduce((a,b)=>a+b):0,dif=F?F.map((q,i)=>(c[i]||0)-q):[],ok=F&&dif.every(d=>!d)&&!bad.length;
+  let h=`<div class="lb">${tip('音の数','「きゃ」「しゅ」は2文字で1音。小さい「っ」、のばす「ー」、「ん」も、それぞれ1音と数えます。')}</div><div class="big">${F?c.map(kan).join('・'):n+'音'}<small>${F?`　合わせて${n}音`:''}</small></div>`;
+  if(F&&!bad.length)h+=ok?`<p class="okk">${m==='h'?'五・七・五':'五・七・五・七・七'}にぴったりです！</p>`:g.length<F.length&&n<T?`<p class="warn">あと ${T-n}音で${T}音になります。</p>`:'<p class="warn">'+(auto?`合わせて ${n}音。ぴったりは${T}音なので、${n===T?'音の数は合っています':Math.abs(n-T)+'音'+(n>T?'多い':'少ない')+'です'}。`:dif.map((d,i)=>d?`${NAME[m][i]}が${Math.abs(d)}音${d>0?'多い（字あまり）':'少ない（字たらず）'}`:'').filter(Boolean).join('、')+'です。')+'</p>';
+  if(bad.length)h+=`<p class="warn">「${bad.slice(0,8).map(esc).join('」「')}」は数えていません。漢字・数字・英字は、読みをひらがなで入れてください。</p>`;
+  h+=g.map((a,i)=>`<div class="ln"><span class="nm">${F?NAME[m][i]:i+1+'行目'}<b class="${F&&c[i]!==F[i]?'ng':''}">${c[i]}</b></span><span class="ms">${(k=>a.map(x=>x.x?`<i class="mo bad">${esc(x.s)}</i>`:`<i class="mo${F&&++k>F[i]?' ov':''}">${esc(x.s)}</i>`).join(''))(0)}</span></div>`).join('');
+  if(F&&auto&&n>F[0])h+=`<div class="note">区切りがないので、${F.join('・')}音ずつで分けました。言葉の途中で切れるときは、句の間に空白か改行を入れてください。</div>`;
+  if(m==='h'){const k=kigo(w,t);h+=k.length?`<div class="sub">季語かもしれない言葉: ${k.map(x=>`<b>${esc(x.n)}</b>（${x.s}）`).join('、')}${new Set(k.map(x=>x.s)).size>1?'<br><span class="note">ちがう季節の季語が入っています（季ちがい）。わざとでなければ、1つにしぼるとまとまります。</span>':k.length>1?'<br><span class="note">季語が2つ以上あります（季がさなり）。1つにしぼるのが基本です。</span>':''}</div>`:'<div class="note">このページの小さな季語の一覧にある言葉は、見つかりませんでした。川柳なら、季語はなくて大丈夫です。</div>'}
+  $('out').innerHTML=h;share=`${w||t.trim()}${$('nm').value.trim()?'\n　'+$('nm').value.trim():''}\n（${F?c.join('・')+'／':''}${n}音）`;draw();
+}
+// ---- 短冊 ----
+const BG={w:['#fffdf7','#e7e0cf'],s:['#fdeef3','#f3bccd'],m:['#eef7e8','#b9d9a4'],a:['#eaf3fb','#a9c9e6'],y:['#fbf1d3','#d9b95b']};
+function draw(){
+  const cv=$('cv'),sq=$('sh').value==='s',W=sq?1080:560,H=sq?1080:1500,x=cv.getContext('2d'),b=BG[$('bg').value],F=FORM[rv('mode')];cv.width=W;cv.height=H;
+  let src=$('w').value.trim(),ls=src?src.split(/[\n\r\/／\s]+/).filter(Boolean):split($('t').value,F).g.map(a=>a.map(q=>q.s).join(''));if(!ls.length)ls=['ここに','句が','はいります'];
+  x.fillStyle=b[0];x.fillRect(0,0,W,H);x.strokeStyle=b[1];x.lineWidth=6;x.strokeRect(22,22,W-44,H-44);x.lineWidth=2;x.strokeRect(34,34,W-68,H-68);
+  x.globalAlpha=.35;x.fillStyle=b[1];[[.16,.88,60],[.3,.93,34],[.84,.07,46]].forEach(q=>{for(let i=0;i<5;i++){const r=i*Math.PI*2/5-Math.PI/2;x.beginPath();x.ellipse(W*q[0]+Math.cos(r)*q[2]*.55,H*q[1]+Math.sin(r)*q[2]*.55,q[2]*.5,q[2]*.32,r,0,7);x.fill()}});x.globalAlpha=1;
+  const nm=$('nm').value.trim(),cols=ls.length+(nm?.8:0),ind=sq?.7:.9,top=H*.09,L=ls.map(s=>[...s]),need=Math.max(...L.map((s,i)=>s.length+Math.min(i,4)*ind)),fs=Math.min(sq?120:130,(H*.82)/need,(W-110)/(cols*1.35)),gap=Math.min(fs*1.75,(W-110)/cols);
+  x.fillStyle='#1c1917';x.textAlign='center';x.textBaseline='middle';
+  const tot=gap*(ls.length-1)+(nm?gap*.8:0),x0=W/2+tot/2;
+  const put=(s,cx,y,z)=>{x.font=`600 ${z}px "Hiragino Mincho ProN","Yu Mincho","Noto Serif JP","Noto Serif CJK JP",serif`;s.forEach((c,i)=>{const cy=y+z*(i+.5);
+    if(/[ー〜~―…（）()「」『』\-]/.test(c)){x.save();x.translate(cx,cy);x.rotate(Math.PI/2);if(/[ー〜~]/.test(c))x.scale(1,-1);x.fillText(c,0,0);x.restore()}
+    else if(/[、。，．]/.test(c))x.fillText(c,cx+z*.6,cy-z*.6);else if(/[っッぁぃぅぇぉゃゅょゎァィゥェォャュョヮ]/.test(c))x.fillText(c,cx+z*.1,cy-z*.1);else x.fillText(c,cx,cy)})};
+  L.forEach((s,i)=>put(s,x0-gap*i,top+Math.min(i,4)*ind*fs,fs));
+  if(nm){const s=[...nm],z=Math.min(fs*.58,H*.4/s.length);put(s,x0-tot,H*.9-z*s.length,z)}
+  cv.setAttribute('aria-label','短冊: '+ls.join(' '));
+}
+$('dl').onclick=()=>$('cv').toBlob(async b=>{const f=new File([b],'tanzaku.png',{type:'image/png'});
+  if(/iP|Android/.test(navigator.userAgent)&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]})}catch{}return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='tanzaku.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2e3)});
+// ---- 作品帳 ----
+const KEY='benri-haiku-v1';let bk=[];try{const a=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(a))bk=a}catch{}
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(bk));return 1}catch{return 0}};
+function list(){$('bk').innerHTML=bk.length?bk.map((b,i)=>`<div class="bi"><button type="button" class="op" data-o="${i}">${esc((b.w||b.t).replace(/\s+/g,'　'))}<small>${esc(b.d)}${b.m==='t'?'・短歌':b.m==='h'?'・俳句／川柳':''}</small></button><button type="button" class="ghost" data-x="${i}" aria-label="この句を消す">消す</button></div>`).join(''):'<span class="note">まだありません。「作品帳に残す」で、このスマホの中にためておけます。</span>'}
+$('sv').onclick=()=>{const b={t:$('t').value.trim(),w:$('w').value.trim(),m:rv('mode'),d:new Date().toLocaleDateString('ja-JP')};if(!b.t||bk.some(x=>x.t===b.t&&x.w===b.w)){$('msg').textContent=b.t?'もう残してあります。':'';return}
+  bk.unshift(b);bk=bk.slice(0,100);$('msg').textContent=keep()?'作品帳に残しました。':'保存できませんでした。プライベートモードかもしれません。';list()};
+$('bk').onclick=e=>{const o=e.target.closest('[data-o]'),x=e.target.closest('[data-x]');if(x){if(x.dataset.c){bk.splice(+x.dataset.x,1);keep();list()}else{x.dataset.c=1;x.textContent='本当に消す'}return}
+  if(o){const b=bk[+o.dataset.o];document.querySelector(`input[name=mode][value=${b.m}]`).checked=true;$('t').value=b.t;$('w').value=b.w;['t','w'].forEach(i=>$(i).dispatchEvent(new Event('input',{bubbles:true})));$('m1').closest('.md').querySelector('input:checked').dispatchEvent(new Event('change',{bubbles:true}));scrollTo({top:0,behavior:'smooth'})}};
+$('ex').onclick=e=>{const b=e.target.closest('button');if(!b)return;const[m,t,w]=b.dataset.v.split('|');const r=document.querySelector(`input[name=mode][value=${m}]`);r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}));$('t').value=t;$('w').value=w;['t','w'].forEach(i=>$(i).dispatchEvent(new Event('input',{bubbles:true})))};
+document.querySelector('main').addEventListener('input',()=>{$('msg').textContent='';calc()});document.querySelector('main').addEventListener('change',calc);window.addEventListener('load',calc);calc();list();
+window.btShare=()=>share;
+
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
