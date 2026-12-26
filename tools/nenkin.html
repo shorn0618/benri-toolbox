@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>年金はいくらもらえる？老齢年金・遺族年金・障害年金の計算（2026年度） | べんりツール箱</title>
+<meta name="description" content="老後の年金・遺族年金・障害年金が月いくらになるかを、年収と年数から計算できる無料ツール。60歳・65歳・70歳・75歳のどれから受け取ると得か、子どもの年齢ごとの遺族年金の変わり方までわかります。2026年度の金額で計算し、入力はブラウザ内だけで処理します。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.asking .share,.asking #out{display:none}
+.showing #ask{display:none}
+.dots{display:flex;gap:6px;margin:6px 0 8px}.dots i{flex:1;height:7px;border-radius:9px;background:#e5e7eb}.dots i.d{background:var(--accent)}
+.cnt{font-size:.85rem;color:var(--sub);margin:0 0 8px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 16px;margin:0 0 12px;min-width:0}
+.q h2{margin:0 0 4px;font-size:1.2rem;line-height:1.5}
+.hint{font-size:.84rem;color:var(--sub);margin:3px 0 0;line-height:1.6}
+.a{position:relative;display:flex;gap:10px;align-items:flex-start;border:2px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:10px;font-weight:700;line-height:1.5;cursor:pointer}
+.a small{display:block;font-weight:400;color:var(--sub);font-size:.82rem;line-height:1.55}
+.a input{flex:none;width:20px;height:20px;margin:2px 0 0;accent-color:var(--accent)}
+.a:has(input:checked){border-color:var(--accent);background:#eff6ff}
+.a:has(input:focus-visible){outline:3px solid #93c5fd}
+.fld{margin-top:14px}.lbl{display:flex;align-items:center;gap:6px;font-size:.9rem;font-weight:700;margin:0 0 4px}
+.fld input[type=date]{width:100%;max-width:16em;min-height:46px}
+.nv{display:grid;grid-template-columns:1fr 2fr;gap:10px;margin-top:18px}.nv.one{grid-template-columns:1fr}
+.nv button{padding:13px;font-weight:700;border-radius:12px;font-size:1rem}
+.err{color:#b45309;font-weight:700;font-size:.9rem;margin:10px 0 0}.err:empty{display:none}
+.res{background:var(--card);border:2px solid #a7f3d0;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res.late{border-color:#fcd34d}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.6rem;font-weight:800;color:#047857;line-height:1.4}.res.late .big{color:#b45309}
+.res .sub{margin:4px 0 0;font-size:.9rem;line-height:1.75;overflow-wrap:anywhere}
+.res button.ghost{margin-top:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 4px}.chips button{background:#fff;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:.84rem;text-align:left;line-height:1.45;min-height:44px}
+.chips button b{color:var(--accent)}
+h2.sub{display:flex;align-items:center;gap:6px;font-size:1.05rem;margin:1.5em 0 .5em}
+.flow{margin:0;padding:0;list-style:none;counter-reset:s}.flow li{counter-increment:s;position:relative;padding:0 0 14px 42px;line-height:1.65;font-size:.93rem}
+.flow li:before{content:counter(s);position:absolute;left:0;top:0;width:29px;height:29px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;text-align:center;line-height:29px;font-size:.9rem}
+.flow li:not(:last-child):after{content:"";position:absolute;left:13px;top:32px;bottom:3px;width:3px;background:#dbeafe}
+.flow b{display:block}
+.warn{background:#fffbeb;border:1px solid #fcd34d;border-radius:14px;padding:12px 14px;font-size:.92rem;line-height:1.7}
+.warn ul{margin:4px 0 0;padding-left:1.2em}.warn li{margin:.35em 0}
+.calm{background:#ecfdf5;border-color:#a7f3d0}
+.lk{padding-left:1.2em;font-size:.92rem;line-height:1.9}.lk a{overflow-wrap:anywhere}
+@media print{header,footer,.ad,.guide,#related,.share,.memo,.h1btns,.chips,.nv,#out button{display:none!important}}
+.fld input[type=number]{width:100%;min-width:0;min-height:46px}.tm{display:flex;align-items:center;gap:6px;max-width:19em}.tm span{white-space:nowrap;font-size:.92rem}
+.stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.stat{padding:9px 7px;min-width:0}.stat .n{font-size:1rem;overflow-wrap:anywhere}.stat .l{font-size:.78rem}
+.ok3{counter-reset:s}.flow li b.y{display:inline;color:#047857}
+.eq{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 14px;margin:0;list-style:none;font-size:.92rem;line-height:1.7}.eq li{padding:9px 0;border-top:1px solid var(--line)}.eq li:first-child{border-top:0}.eq b{white-space:nowrap}
+.two2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.two2>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:.82rem;color:var(--sub);line-height:1.55}.two2 b{display:block;font-size:1.15rem;color:#047857}
+.src{font-size:.8rem;color:var(--sub);margin:10px 0 0}
+#cmp .ng{color:#b91c1c}#cmp td{font-size:.86rem}.tot small{display:block;font-weight:400;font-size:.76rem;color:var(--sub)}.ymr{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:8px}.stats{grid-template-columns:1fr 1fr!important}#cmp td{font-size:.76rem!important;padding:9px 1px!important;white-space:nowrap;letter-spacing:-.03em}#cmp th{white-space:nowrap}#cmp tbody th{padding-left:8px!important;font-size:.78rem!important}#cmp{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;table-layout:fixed;font-size:.95rem}
+#cmp th,#cmp td{padding:10px 6px;text-align:center;border-top:1px solid var(--line);line-height:1.4;font-weight:700}#cmp thead th{border-top:0;font-size:.8rem;color:var(--sub)}#cmp tbody th{text-align:left;padding-left:12px;font-size:.86rem}#cmp small{display:block;font-weight:400;font-size:.72rem;color:var(--sub);line-height:1.4}
+#cmp td.win{background:#ecfdf5;color:#047857}.tot{list-style:none;margin:0 0 14px;padding:4px 14px;background:var(--card);border:1px solid var(--line);border-radius:14px}.tot li{align-items:center;display:flex;justify-content:space-between;gap:10px;padding:9px 0;font-size:.92rem;line-height:1.45}.tot li+li{border-top:1px solid var(--line)}.tot b{white-space:nowrap}.tot .win b{color:#047857}
+main select{width:100%;font-size:16px;min-height:46px}.rt{display:grid;grid-template-columns:4.2em repeat(3,minmax(0,1fr));gap:6px;align-items:center;font-size:.8rem;margin-top:8px}.rt input{width:100%;min-width:0;font-size:16px;padding:8px 5px}.rt span{line-height:1.3}
+</style>
+</head>
+<body class="asking">
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>年金はいくらもらえる？</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">老後・万が一のとき・障害が残ったときに、国の年金が月いくらになるかのめやすを出します。質問に1つずつ答えるだけです。入力した内容は送信されません。</p>
+
+<div id="ask">
+<div class="dots" id="dots" aria-hidden="true"></div>
+<p class="cnt" id="step" aria-live="polite"></p>
+
+<section class="q" data-q="mode"><h2 tabindex="-1">知りたいのは、どの年金ですか？ <button type="button" class="i" data-tip="国の年金には、老後・亡くなったとき・障害が残ったときの3つがあります。" aria-label="説明">i</button></h2>
+<label class="a"><input type="radio" name="mode" value="r"><span>老後にもらえる年金<small>老齢年金。何歳から受け取ると得かもくらべます</small></span></label>
+<label class="a"><input type="radio" name="mode" value="i"><span>自分に万が一のとき、家族がもらえる年金<small>遺族年金。子どもの年齢ごとの変わり方も出ます</small></span></label>
+<label class="a"><input type="radio" name="mode" value="s"><span>病気やけがで障害が残ったときの年金<small>障害年金。若い人も対象です</small></span></label>
+</section>
+
+<section class="q" data-q="grade"><h2 tabindex="-1">障害の重さは、どのくらいですか？ <button type="button" class="i" data-tip="障害年金の級です。障害者手帳の級とは決め方がちがいます。わからないときは、2級で計算してみてください。" aria-label="説明">i</button></h2>
+<label class="a"><input type="radio" name="grade" value="1"><span>1級<small>日常生活のほとんどに、ほかの人の助けがいる</small></span></label>
+<label class="a"><input type="radio" name="grade" value="2"><span>2級<small>日常生活がとてもむずかしく、はたらいて収入を得にくい</small></span></label>
+<label class="a"><input type="radio" name="grade" value="3"><span>3級<small>はたらくのに大きな制限がある。厚生年金の人だけ</small></span></label>
+</section>
+
+<section class="q" data-q="work"><h2 tabindex="-1">はたらき方を教えてください <button type="button" class="i" data-tip="会社や役所ではたらく人は厚生年金に入ります。自営業・学生・扶養の人は国民年金だけです。" aria-label="説明">i</button></h2>
+<div id="f-now"><p class="lbl"><span id="l-now">x</span></p>
+<label class="a"><input type="radio" name="now" value="y"><span>入っている<small>会社員・公務員・社会保険つきのパートなど</small></span></label>
+<label class="a"><input type="radio" name="now" value="n"><span>入っていない<small>自営業・学生・扶養に入っている人など</small></span></label>
+</div>
+<p class="hint">※入力しなかった項目は「0」として計算します。</p>
+<div class="fld"><div class="lbl"><label for="yr" id="l-yr">厚生年金に入る年数</label> <button type="button" class="i" data-tip="給料から厚生年金の保険料が引かれている年数です。アルバイトでも、引かれていれば数えます。" aria-label="説明">i</button></div><div class="tm"><input id="yr" type="number" inputmode="decimal" min="0" step="any" placeholder="0"><span>年</span></div><p class="hint" id="p-yr">x</p></div>
+<div class="fld"><div class="lbl"><label for="inc" id="l-inc">平均の年収</label> <button type="button" class="i" data-tip="税金などが引かれる前の、給料とボーナスの合計です。若いころから、やめるまでの平均をだいたいで入れてください。" aria-label="説明">i</button></div><div class="tm"><input id="inc" type="number" inputmode="numeric" min="0" step="1" placeholder="例: 4000000"><span>円</span></div></div>
+<div id="f-q25"><label class="a"><input type="checkbox" id="q25"><span>年金に入っていた期間が、合わせて25年以上ある<small>国民年金・厚生年金・免除や学生納付特例の期間を足します</small></span></label>
+</div></section>
+
+<section class="q" data-q="old"><h2 tabindex="-1">国民年金は、全部払いますか？ <button type="button" class="i" data-tip="20歳から60歳までの40年（480か月）全部払うと、基礎年金は満額になります。厚生年金に入っている月は、払った月に数えます。" aria-label="説明">i</button></h2>
+<p class="hint">※入力しなかった項目は「0」として計算します。</p>
+<div class="fld"><div class="lbl"><label for="miss">払っていない月数</label> <button type="button" class="i" data-tip="未納の月と、学生納付特例や納付猶予を使って、あとから払っていない月の合計です。全額免除の月は、半分の数で入れてください。" aria-label="説明">i</button></div><div class="tm"><input id="miss" type="number" inputmode="numeric" min="0" step="1" placeholder="0"><span>か月</span></div><p class="hint">学生納付特例を2年使って、そのままなら 24 です。</p></div>
+<div class="fld"><div class="lbl"><label for="at">何歳から受け取る？</label> <button type="button" class="i" data-tip="60歳から75歳のあいだで選べます。早いとへり、おそいとふえます。" aria-label="説明">i</button></div><select id="at"></select></div>
+</section>
+
+<section class="q" data-q="sp"><h2 tabindex="-1">配偶者（夫や妻）はいますか？ <button type="button" class="i" data-tip="いっしょに生活している夫や妻のことです。届けを出していない、事実婚の相手もふくみます。" aria-label="説明">i</button></h2>
+<p class="hint" id="sp-p"></p>
+<label class="a"><input type="radio" name="sp" value="n"><span>いない</span></label>
+<label class="a"><input type="radio" name="sp" value="w"><span>妻がいる</span></label>
+<label class="a"><input type="radio" name="sp" value="h"><span>夫がいる</span></label>
+<div id="f-sa"><div class="fld"><div class="lbl"><label for="sa">配偶者の年齢</label> <button type="button" class="i" data-tip="いまの年齢です。年齢で、もらえる期間や加算が変わります。" aria-label="説明">i</button></div><div class="tm"><input id="sa" type="number" inputmode="numeric" min="0" step="1" placeholder="例: 35"><span>歳</span></div></div>
+</div></section>
+
+<section class="q" data-q="kid"><h2 tabindex="-1">18歳になる前の子どもはいますか？ <button type="button" class="i" data-tip="年金でいう「子」は、18歳になって最初の3月31日までの子どもです。障害がある子は20歳になるまでです。" aria-label="説明">i</button></h2>
+<p class="hint" id="kid-p"></p>
+<div class="fld"><div class="lbl"><label for="kn">子どもの人数</label> <button type="button" class="i" data-tip="いなければ、そのまま「いない」で進んでください。" aria-label="説明">i</button></div><select id="kn"><option value="0">いない</option><option value="1">1人</option><option value="2">2人</option><option value="3">3人</option><option value="4">4人</option><option value="5">5人</option></select></div>
+<div id="fk0"><div class="fld"><div class="lbl"><label for="k0">1人目の年齢</label> <button type="button" class="i" data-tip="いまの年齢です。0歳なら、空欄のままで大丈夫です。" aria-label="説明">i</button></div><div class="tm"><input id="k0" type="number" inputmode="numeric" min="0" step="1" placeholder="0"><span>歳</span></div></div>
+</div>
+<div id="fk1"><div class="fld"><div class="lbl"><label for="k1">2人目の年齢</label> <button type="button" class="i" data-tip="いまの年齢です。0歳なら、空欄のままで大丈夫です。" aria-label="説明">i</button></div><div class="tm"><input id="k1" type="number" inputmode="numeric" min="0" step="1" placeholder="0"><span>歳</span></div></div>
+</div>
+<div id="fk2"><div class="fld"><div class="lbl"><label for="k2">3人目の年齢</label> <button type="button" class="i" data-tip="いまの年齢です。0歳なら、空欄のままで大丈夫です。" aria-label="説明">i</button></div><div class="tm"><input id="k2" type="number" inputmode="numeric" min="0" step="1" placeholder="0"><span>歳</span></div></div>
+</div>
+<div id="fk3"><div class="fld"><div class="lbl"><label for="k3">4人目の年齢</label> <button type="button" class="i" data-tip="いまの年齢です。0歳なら、空欄のままで大丈夫です。" aria-label="説明">i</button></div><div class="tm"><input id="k3" type="number" inputmode="numeric" min="0" step="1" placeholder="0"><span>歳</span></div></div>
+</div>
+<div id="fk4"><div class="fld"><div class="lbl"><label for="k4">5人目の年齢</label> <button type="button" class="i" data-tip="いまの年齢です。0歳なら、空欄のままで大丈夫です。" aria-label="説明">i</button></div><div class="tm"><input id="k4" type="number" inputmode="numeric" min="0" step="1" placeholder="0"><span>歳</span></div></div>
+</div>
+</section>
+
+<div class="nv" id="nv"><button type="button" class="ghost" id="back">もどる</button><button type="button" id="next">つぎへ</button></div>
+<p class="err" id="err" aria-live="polite"></p>
+</div>
+
+<div id="out">
+<h2 class="sub" id="out-h" tabindex="-1" style="margin-top:.4em">あなたの答え <button type="button" class="i" data-tip="押すと、その質問だけ直せます。直したあとは、すぐ結果にもどれます。" aria-label="説明">i</button></h2>
+<div class="chips" id="chips"></div>
+
+<div class="res" id="r-main"><div class="lb">もらえる年金のめやす <button type="button" class="i" data-tip="国の年金だけの金額です。会社の年金（企業年金）やiDeCo、民間の保険はふくみません。" aria-label="説明">i</button></div><div class="big" id="big"></div><div class="sub" id="big-s"></div></div>
+<div class="stats" id="stats"></div>
+<div id="tbl"></div>
+<div id="r-warn" style="margin-top:14px"></div>
+
+<h2 class="sub">知っておきたいこと <button type="button" class="i" data-tip="受け取るまでの順番と条件です。" aria-label="説明">i</button></h2>
+<ol class="flow" id="flow"></ol>
+<h2 class="sub">計算のしかた <button type="button" class="i" data-tip="日本年金機構の式と金額にあてはめています。実際は、昔の給料をいまの物価などに合わせて直すので、少しずれます。" aria-label="説明">i</button></h2>
+<ul class="eq" id="eq"></ul>
+
+<h2 class="sub">公式のページ <button type="button" class="i" data-tip="このツールを作るときに確かめたページです。" aria-label="説明">i</button></h2>
+<ul class="lk"><li><a href="https://www.nenkin.go.jp/service/jukyu/seido/roureinenkin/jukyu-yoken/20150401-02.html" target="_blank" rel="noopener">老齢基礎年金（日本年金機構）</a></li><li><a href="https://www.nenkin.go.jp/service/jukyu/seido/izokunenkin/jukyu-yoken/20150424.html" target="_blank" rel="noopener">遺族厚生年金（日本年金機構）</a></li><li><a href="https://www.nenkin.go.jp/service/jukyu/seido/shougainenkin/jukyu-yoken/20150514.html" target="_blank" rel="noopener">障害基礎年金（日本年金機構）</a></li><li><a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000147284_00020.html" target="_blank" rel="noopener">遺族厚生年金の見直し（厚生労働省）</a></li></ul>
+<p class="src">2026年度（2026年4月から）の金額で計算しています（最終確認 2026年12月26日）。1956年4月2日からあとに生まれた人の金額です。自分の記録での正しい見こみは「ねんきんネット」で確かめてください。</p>
+<div class="nv one"><button type="button" class="ghost" id="again">質問にもどる</button></div>
+</div>
+
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>国の年金は3つある</h2>
+<p>年金というと老後のイメージですが、ほかにも2つあります。家族が亡くなったときの<mark class="t">遺族年金</mark>と、病気やけがで障害が残ったときの<mark class="t">障害年金</mark>です。<mark class="k">保険料を払っていれば、20代でも遺族年金や障害年金の対象になります。</mark></p>
+<h2>老後の年金はどう決まる？</h2>
+<p>土台の<mark class="t">基礎年金</mark>は、40年払うと1年に<b>847,300円</b>（月7万円ほど）です。会社などではたらいた人は、その上に<mark class="t">厚生年金</mark>がつきます。平均の年収を12で割った金額に<b>5.481÷1000</b>と、入っていた月数をかけます。平均年収480万円で40年なら、厚生年金は1年に約<b>105万円</b>です。</p>
+<h2>何歳から受け取るのが得？</h2>
+<p>65歳より早くすると1か月ごとに<b>0.4％</b>へり、おそくすると<b>0.7％</b>ふえます。60歳からなら24％へり、70歳からなら42％、75歳からなら84％ふえます。<mark class="k">70歳からにした人が、65歳からの人に合計で追いつくのは、82歳のころです。</mark></p>
+<h2>遺族年金は、家族の形で変わる</h2>
+<p>遺族基礎年金は、18歳になって最初の3月までの子どもがいる家族だけのしくみです。子どもが2人なら、1年に<b>1,334,900円</b>です。会社員が亡くなったときは、これに厚生年金の<b>4分の3</b>がつきます。入社したばかりでも、25年はたらいたとして計算してもらえます。</p>
+<h2>障害年金は、初めて病院に行った日が大切</h2>
+<p><mark class="t">初診日</mark>に厚生年金に入っていた人は、基礎年金と厚生年金の両方が対象です。国民年金だけの人は、1級と2級が対象になります。2級の基礎年金は1年に<b>847,300円</b>、1級は<b>1,059,125円</b>です。</p>
+<p>このツールは、決まった式でめやすを出すものです。内容は<b>2026年12月</b>に、日本年金機構と厚生労働省のページをもとに確かめました。</p>
+</section>
+<div id="related"></div>
+</main>
+<footer>© べんりツール箱</footer>
+<dialog id="howto" class="help">
+<h2>使い方</h2>
+<ol><li>老後・万が一・障害のどれを知りたいかを選びます。</li><li>はたらいた年数と平均の年収、家族のことを入れます。</li><li>月いくらになるかと、変わり方が出ます。答えはあとから直せます。</li></ol>
+<div class="tips">これからの年収は、だいたいで大丈夫です。数字を変えて、くらべてみてください。</div>
+<button class="close">閉じる</button>
+</dialog>
+<script>
+// 老齢・遺族・障害年金のめやす。数字の確認元は docs/hoken-map.md。LAW は毎年4月に新しい年度へ。遺族厚生年金は2028年4月に作りなおす
+const LAW={checked:'2026-12-26',full:847300,one:1059125, // 基礎年金の満額（1年）と、障害1級の額
+  k12:243800,k3:81300, // 子の加算（2人目まで・3人目から）。障害年金の配偶者の加算も k12 と同じ額
+  min3:635500,chu:635500, // 障害厚生3級の最低の額、中高齢寡婦加算
+  rate:5.481,cap:12300000}; // 厚生年金の率（1000分の）、年金に反映される年収の上限（月65万円×12＋賞与150万円×3回）。毎年4月に確かめる
+// 厚生年金（報酬比例）の1年分。inc=平均の年収、m=入っていた月数
+const kosei=(inc,m)=>Math.round(Math.min(LAW.cap,inc)/12*LAW.rate*m/1000);
+const kadd=k=>Math.min(k,2)*LAW.k12+Math.max(0,k-2)*LAW.k3;
+// 老後の年金。miss=国民年金を払っていない月数、at=受け取り始める年齢（60〜75）
+const wari=at=>at<65?100-(65-at)*12*.4:100+(at-65)*12*.7;
+function rorei(inc,m,miss,at){const b=Math.round(LAW.full*(480-miss)/480),k=kosei(inc,m),r=Math.round(wari(at)*10)/10;return{b,k,r,y:Math.round((b+k)*r/100)}}
+// 障害年金。g=等級、now=初めて病院に行った日に厚生年金に入っているか
+function shogai(g,now,inc,m,sp,kids){const b=g===3?0:g===1?LAW.one:LAW.full,kd=g===3?0:kadd(kids),mm=Math.max(300,m),base=now?kosei(inc,mm):0;
+  const k=!now?0:g===3?Math.max(LAW.min3,base):g===1?Math.round(base*1.25):base,s=now&&g<3&&sp?LAW.k12:0;return{b,kd,mm,base,k,s,y:b+kd+k+s,min:now&&g===3&&base<LAW.min3}}
+/* 遺族年金（2028年3月までに亡くなったときの決まり）。sp=''・'w'（妻）・'h'（夫）、a=配偶者の年齢、ages=子の年齢、
+   now=厚生年金に入っているあいだに亡くなったか、q25=年金の期間が合わせて25年以上か。1年ずつ計算して、同じ金額の年をまとめる */
+function izoku(now,q25,inc,m,sp,a,ages){
+  const mm=now?Math.max(300,m):m,k=now||q25&&m?Math.round(kosei(inc,mm)*3/4):0,kid=t=>ages.filter(x=>x+t<18).length,had=kid(0)>0,P=[];
+  let last=0;while(kid(last)>0)last++; // last=子がみんな18歳になる年
+  const end=sp?Math.max(65-a,last,1):last,t40=40-a,chu=k&&(now||m>=240)&&sp==='w'&&(had?a+last>=40&&(t40<=0||kid(t40)>0):a>=40);
+  for(let t=0;t<end;t++){const n=kid(t),x={b:0,k:0,c:0,n};
+    if(n){x.b=LAW.full+(sp?kadd(n):(n>1?LAW.k12:0)+Math.max(0,n-2)*LAW.k3);x.k=k}
+    else if(sp==='w'){const s=had?last:0;if(a+s>=30||t<s+5)x.k=k;if(chu&&a+t>=40&&a+t<65)x.c=LAW.chu}
+    else if(sp==='h'&&a>=55&&a+t>=60)x.k=k;
+    x.y=x.b+x.k+x.c;const p=P[P.length-1];if(p&&p.y===x.y&&p.n===n)p.to=t+1;else P.push({...x,from:t,to:t+1})}
+  return{k,mm,P,chu,after:sp==='w'&&(had?a+last>=30:a>=30)||sp==='h'&&a>=55?k:0}}
+
+const $=id=>document.getElementById(id),rv=n=>{const e=document.querySelector(`input[name=${n}]:checked`);return e?e.value:''};
+const yen=n=>Math.floor(n).toLocaleString('ja-JP')+'円',jd=s=>{const[y,m,d]=s.split('-');return `${+y}年${+m}月${+d}日`};
+const pv=id=>{const x=parseFloat($(id).value);return isFinite(x)&&x>0?x:0};
+$('at').innerHTML=Array.from({length:16},(_,i)=>`<option value="${60+i}"${i===5?' selected':''}>${60+i}歳から${i<5?`（${Math.round((100-wari(60+i))*10)/10}％へる）`:i>5?`（${Math.round((wari(60+i)-100)*10)/10}％ふえる）`:'（ふつう）'}</option>`).join('');
+
+// ---- 質問の進み方 ----
+const Q=['mode','grade','work','old','sp','kid'],NM={mode:'知りたいこと',grade:'障害の重さ',work:'はたらき方',old:'国民年金',sp:'配偶者',kid:'子ども'};
+const list=()=>{const m=rv('mode');return m==='r'?['mode','work','old']:m==='s'?['mode','grade','work','sp','kid']:['mode','work','sp','kid']};
+let cur='mode',edit=false,last=null;
+const SK='benri-nenkin3-step',keep=v=>{try{if(localStorage.getItem('bt-memo-off')!=='1')localStorage.setItem(SK,v)}catch(e){}};
+const kids=()=>Array.from({length:+$('kn').value||0},(_,i)=>pv('k'+i));
+function check(q){
+  if(['mode','grade','sp'].includes(q)&&!rv(q))return'どれか1つを選んでください。';
+  if(q==='work'){if(rv('mode')!=='r'&&!rv('now'))return'いまの年金を、どちらかで選んでください。';
+    if(pv('yr')>55)return'年数が大きすぎるようです。会社で厚生年金に入っている年数を入れてください。';
+    if(pv('inc')&&pv('inc')<100000)return'金額が小さすぎるようです。「400万円」なら 4000000 と入れてください。';
+    if((pv('yr')||rv('mode')!=='r'&&rv('now')==='y')&&!pv('inc'))return'平均の年収を入れてください。';if(pv('inc')&&!pv('yr')&&!(rv('mode')!=='r'&&rv('now')==='y'))return'厚生年金に入る年数を入れてください。'}
+  if(q==='old'){if(pv('miss')>480)return'月数は480か月までです。';if(480-pv('miss')<1&&!pv('yr'))return'国民年金を1か月も払っていないと、計算できません。'}
+  if(q==='sp'&&rv('sp')!=='n'){if(pv('sa')<16||pv('sa')>100)return'配偶者の年齢を入れてください。'}
+  if(q==='kid'&&kids().some(x=>x>=18))return'18歳になる前の子どもだけを数えてください。';
+  return''}
+function sync(){const m=rv('mode'),r=m==='r',n=+$('kn').value||0;$('f-now').hidden=r;$('f-q25').hidden=!(m==='i'&&rv('now')==='n');$('f-sa').hidden=!['w','h'].includes(rv('sp'));
+  $('l-yr').textContent=r?'厚生年金に入る年数（これからの分もふくむ）':'これまで厚生年金に入っていた年数';$('l-inc').textContent=r?'その間の平均の年収（ボーナスこみ）':'これまでの平均の年収（ボーナスこみ）';
+  $('p-yr').textContent=r?'会社や役所ではたらく年数です。22歳から65歳までなら43年です。':'今年入社した人は 1 で大丈夫です。';
+  $('l-now').textContent=m==='i'?'いま、会社などの厚生年金に入っていますか？':'初めて病院に行った日に、会社などの厚生年金に入っていましたか？';
+  $('sp-p').textContent=m==='i'?'あなたに万が一のことがあったとき、残される人を考えます。':'あなたの収入もあって生活している、夫や妻のことです。';
+  $('kid-p').textContent=m==='i'?'子どもの年齢で、もらえる期間が決まります。':'18歳になって最初の3月までの子どもが対象です。';
+  for(let i=0;i<5;i++)$('fk'+i).hidden=i>=n||m!=='i'}
+$('kn').addEventListener('change',sync);
+function show(focus){
+  const L=list();if(!L.includes(cur))cur='mode';const i=L.indexOf(cur);
+  document.querySelectorAll('.q').forEach(s=>s.hidden=s.dataset.q!==cur);
+  $('dots').innerHTML=L.map((_,k)=>`<i class="${k<=i?'d':''}"></i>`).join('');$('step').textContent=`しつもん ${i+1}／${L.length}`;
+  $('back').hidden=!i&&!edit;$('nv').classList.toggle('one',!i&&!edit);
+  $('back').textContent=edit?'結果にもどる':'もどる';$('next').textContent=edit?'直して結果を見る':i===L.length-1?'結果を見る':'つぎへ';
+  $('err').textContent='';sync();
+  if(focus){document.querySelector(`.q[data-q=${cur}] h2`).focus({preventScroll:true});$('dots').scrollIntoView({block:'start'})}}
+function mode(res,focus){document.body.className=res?'showing':'asking';keep(res?'out':cur);
+  if(res){result();if(focus){$('out-h').focus({preventScroll:true});$('out-h').scrollIntoView({block:'start'})}}else show(focus)}
+const firstBad=()=>list().find(q=>check(q));
+function finish(){const bad=firstBad();if(bad){const m=check(bad);cur=bad;mode(false,true);$('err').textContent=m;return}edit=false;mode(true,true)}
+$('next').addEventListener('click',()=>{const e=check(cur);if(e){$('err').textContent=e;return}
+  const L=list(),i=L.indexOf(cur);
+  // 直した答えで質問がふえたら、つづけて聞く
+  if(edit){const m=L.slice(i+1).find(q=>check(q));if(m){cur=m;mode(false,true);return}}
+  if(edit||i===L.length-1)finish();else{cur=L[i+1];mode(false,true)}});
+$('back').addEventListener('click',()=>{if(edit){finish();return}const L=list(),i=L.indexOf(cur);if(i>0){cur=L[i-1];mode(false,true)}});
+$('chips').addEventListener('click',e=>{const b=e.target.closest('[data-e]');if(!b)return;edit=true;cur=b.dataset.e;mode(false,true)});
+$('again').addEventListener('click',()=>{edit=false;cur='mode';mode(false,true)});
+// ---- 結果 ----
+const man=y=>`月${yen(Math.round(y/12))}`;
+function result(){
+  const m=rv('mode'),inc=pv('inc'),mo=Math.round(pv('yr')*12),now=rv('now')==='y',sp=m==='r'||rv('sp')==='n'?'':rv('sp'),sa=pv('sa'),ks=m==='r'?[]:kids(),W=[],E=[],F=[],S=[];
+  const C={mode:{r:'老後',i:'万が一のとき',s:'障害が残ったとき'}[m],grade:rv('grade')+'級',work:(m==='r'?'':now?'厚生年金・':'国民年金だけ・')+(pv('yr')?`${pv('yr')}年・`:'')+`年収${Math.round(inc/1e4)}万円`,old:`${pv('miss')?`払っていない月 ${pv('miss')}か月`:'全部払う'}・${$('at').value}歳から`,sp:{n:'いない',w:`妻 ${sa}歳`,h:`夫 ${sa}歳`}[rv('sp')],kid:ks.length?`${ks.length}人`:'いない'};
+  $('chips').innerHTML=list().map(q=>`<button type="button" data-e="${q}">${NM[q]}: <b>${C[q]}</b></button>`).join('');
+  const eqK=(mm,k)=>{const c=Math.min(LAW.cap,inc);E.push(`<b>厚生年金の分</b>: 年収 ${yen(inc)}`+(inc>LAW.cap?`（上限の ${yen(LAW.cap)} で計算）`:'')+` ÷ 12 ＝ 1か月 ${yen(Math.round(c/12))}`,`${yen(Math.round(c/12))} × 5.481 ÷ 1000 × ${mm}か月`+(mm>mo?`（${mo}か月しかなくても、300か月として計算）`:'')+` ＝ <b>${yen(k)}</b>`)};
+  let y=0,big='',sub='',T='';
+  if(m==='r'){const at=+$('at').value,miss=pv('miss'),r=rorei(inc,mo,miss,at);y=r.y;big=`${at}歳から ${man(y)}`;sub=`1年では ${yen(y)} です。`+(at===65?'':`65歳からもらうより、${Math.abs(Math.round((r.r-100)*10)/10)}％${at<65?'少ない':'多い'}金額が、一生つづきます。`);
+    const q=r.r/100,b=Math.round(r.b*q);S.push(['基礎年金',b,'国民年金から出る分です。だれでも同じ式で、払った月数で決まります。'],['厚生年金',y-b,'会社などで入る年金から出る分です。年収と、入っていた年数で決まります。']);
+    E.push(`<b>基礎年金</b>: 満額 ${yen(LAW.full)} × ${480-miss}か月 ÷ 480か月 ＝ <b>${yen(r.b)}</b>`);if(mo)eqK(mo,r.k);
+    E.push(`合計 ${yen(r.b+r.k)}`+(at===65?'':` × ${r.r}％（${at<65?`1か月早めるごとに0.4％へる`:`1か月おそくするごとに0.7％ふえる`}）`)+` ＝ 1年 <b>${yen(y)}</b>`);
+    // 受け取り始める年齢ごとの、その年齢までの合計
+    const A=[60,65,70,75],G=[75,80,85,90,95],sum=(a,g)=>Math.max(0,g-a)*rorei(inc,mo,miss,a).y;
+    T=`<h2 class="sub">何歳から受け取ると得？ <button type="button" class="i" data-tip="その年齢の誕生日まで受け取ったときの合計です。緑が、いちばん多いものです。税金や社会保険料は引いていません。" aria-label="説明">i</button></h2><table id="cmp"><thead><tr><th></th>${A.map(a=>`<th>${a}歳から</th>`).join('')}</tr></thead><tbody><tr><th>1か月に</th>${A.map(a=>`<td>${(rorei(inc,mo,miss,a).y/12/1e4).toFixed(1)}万円</td>`).join('')}</tr>${G.map(g=>{const v=A.map(a=>sum(a,g)),x=Math.max(...v);return`<tr><th>${g}歳まで</th>${v.map(z=>`<td${z===x?' class="win"':''}>${z?Math.round(z/1e4).toLocaleString('ja-JP')+'万円':'0円'}</td>`).join('')}</tr>`}).join('')}</tbody></table>`;
+    F.push(['年金をもらえる条件','払った月・免除や学生納付特例の月・厚生年金の月を合わせて、10年以上あることです。'],['65歳の前に手紙が届く','誕生日の3か月ほど前に、日本年金機構から請求書が届きます。出さないと始まりません。'],['受け取りは2か月に1回','偶数の月の15日に、2か月分がまとめて振り込まれます。']);
+    if(miss)W.push(`払っていない${miss}か月の分で、基礎年金が1年に ${yen(LAW.full-r.b)} 少なくなっています。10年以内なら追納できます。<a href="nenkin-menjo.html">追納の計算はこちら</a>`);
+    if(480-miss+0<120)W.push('払った月が10年（120か月）より少ないと、免除や学生納付特例の月を足しても10年に足りない場合、<b>年金をもらえません</b>。');
+    if(at<65)W.push('早く受け取ると、<b>一生へったまま</b>で、取り消せません。障害年金を請求できなくなることもあります。減る割合は、1962年4月2日からあとに生まれた人のものです。');
+    if(mo)W.push('どの年齢から受け取る場合も、入れた年数ぜんぶを働いたとして計算しています。早くやめるなら、年数をへらして入れてください。');
+    if(at>65)W.push('おそくすると、税金や健康保険料も上がることがあるので、手取りのふえ方はもう少し小さくなります。');
+    W.push('ここから、所得税・住民税・健康保険料・介護保険料が引かれます。','65歳をすぎて働くと、給料と厚生年金の合計が月65万円をこえた分に応じて、厚生年金がへることがあります。','厚生年金に20年以上入った人に65歳未満の配偶者がいると、加算（加給年金）がつくことがあります。ここには入れていません。');
+    if(inc>LAW.cap)W.push('年収が高くても、保険料と年金には上限があります。');
+    W.push('2003年3月より前に会社で働いていた人は、式が少しちがい、ここより多くなることがあります。');
+  }else if(m==='s'){const g=+rv('grade'),r=shogai(g,now,inc,mo,!!sp&&sa<65,ks.length);y=r.y;big=y?`${g}級なら ${man(y)}`:'3級では、年金が出ません';sub=y?`1年では ${yen(y)} です。障害年金に税金はかかりません。`:'国民年金だけの人が対象になるのは、1級と2級です。';
+    S.push(['基礎年金',r.b+r.kd,'国民年金から出る分です。1級と2級の人が対象で、子の加算もふくみます。'],['厚生年金',r.k+r.s,'初めて病院に行った日に厚生年金に入っていた人に出る分です。配偶者の加算もふくみます。']);
+    if(r.b)E.push(`<b>障害基礎年金</b>: ${g}級 <b>${yen(r.b)}</b>`+(r.kd?` ＋ 子の加算 ${yen(r.kd)}`:''));
+    if(now){eqK(r.mm,r.base);if(g===1)E.push(`1級は 1.25倍 ＝ <b>${yen(r.k)}</b>`);if(r.min)E.push(`3級の最低の金額に足りないので <b>${yen(r.k)}</b>`);if(r.s)E.push(`配偶者の加算 <b>${yen(r.s)}</b>`)}
+    E.push(y?`合計 1年 <b>${yen(y)}</b>`:'対象になる年金がないので、計算する金額がありません。');
+    F.push(['初めて病院に行った日を確かめる','「初診日」といいます。この日にどの年金に入っていたかで、金額が大きく変わります。'],['1年6か月後に決まる','ふつうは初診日から1年6か月たったときの状態で、重さが決まります。'],['請求する','年金事務所や市区町村の窓口に、診断書などを出します。']);
+    W.push('初診日の前の日までに、保険料を<b>3分の2以上</b>払っているか、直前の1年間に未納がないことが条件です（免除や学生納付特例は、払ったのと同じあつかい）。','障害年金の1〜3級は、<b>障害者手帳の級とは別</b>です。手帳が2級でも、年金は3級や対象外のことがあります。','うつ病・がん・糖尿病なども、生活や仕事への影響が大きいと対象になります。');
+    if(sp&&sa>=65)W.push('配偶者が65歳以上なので、配偶者の加算は入れていません。');if(sp&&sa<65&&now&&g<3)W.push('配偶者の加算は、配偶者の年収が850万円より少ないことなどが条件です。');
+    W.push('20歳になる前に初診日がある人は、収入が多いと止まることがあります。');
+  }else{const r=izoku(now,$('q25').checked,inc,mo,sp,sa,ks),P=r.P,p0=P.find(p=>p.y);y=p0?p0.y:0;const who=sp==='w'?'妻':sp==='h'?'夫':'子ども';
+    big=y?`${P[0].y?'はじめは':`${sa+p0.from}歳から`} ${man(y)}`:'遺族年金は出なさそうです';sub=y?`1年では ${yen(y)} です。`+(P.length>1?(ks.length?'子どもの年齢などで、':'')+'下の表のように変わります。':'')+'遺族年金に税金はかかりません。':sp==='h'&&r.k?'子どもがいない夫は、妻が亡くなったときに55歳以上でないと対象になりません。':sp||ks.length?'国民年金だけの人の遺族年金は、18歳になるまでの子どもがいる家族が対象です。':'配偶者も子どももいないときは、父母などが受け取れることがあります。';
+    S.push(['基礎年金',p0?p0.b:0,'国民年金から出る分です。子どもがいる配偶者か、子どもが受け取ります。'],['厚生年金',p0?p0.k+p0.c:0,'亡くなった人の厚生年金の4分の3です。妻への加算もふくみます。']);
+    if(P.length)T=`<h2 class="sub">いつまで、いくら？ <button type="button" class="i" data-tip="${sp?who+'が65歳になるまで':'子どもが18歳になるまで'}を、1年ごとに計算しています。子どもは、実際には18歳になって最初の3月までもらえます。" aria-label="説明">i</button></h2><ul class="tot">${P.map(p=>`<li class="${p.y?'win':''}"><span><b>${sp?`${who} ${sa+p.from}〜${sa+p.to}歳`:`いまから${p.from}〜${p.to}年`}</b><small>${[p.b?`基礎年金（子ども${p.n}人）`:'',p.k?'厚生年金':'',p.c?'妻への加算':''].filter(Boolean).join('＋')||'なし'}</small></span><b>${p.y?man(p.y):'0円'}</b></li>`).join('')}<li><span><b>合計</b></span><b>${yen(P.reduce((s,p)=>s+p.y*(p.to-p.from),0))}</b></li></ul>`;
+    const pb=P.find(p=>p.b);if(pb)E.push(`<b>遺族基礎年金</b>: ${yen(LAW.full)}`+(pb.b>LAW.full?` ＋ 子の加算 ${yen(pb.b-LAW.full)}`:'')+` ＝ 1年 <b>${yen(pb.b)}</b>`);
+    if(P.some(p=>p.k)){eqK(r.mm,kosei(inc,r.mm));E.push(`その4分の3 ＝ 1年 <b>${yen(r.k)}</b>`)}
+    if(P.some(p=>p.c))E.push(`<b>妻への加算</b>（中高齢寡婦加算）: 40歳から65歳まで 1年 <b>${yen(LAW.chu)}</b>`);if(!E.length)E.push('対象になる年金がないので、計算する金額がありません。');
+    F.push(['条件を確かめる','亡くなった人が、保険料を3分の2以上払っているか、直前の1年間に未納がないことが条件です。'],['請求する','年金事務所か市区町村の窓口に、戸籍や亡くなった証明などを出します。自動では始まりません。'],['次の月の分から','亡くなった月の次の月の分から受け取れます。']);
+    W.push('<b>2028年4月</b>から、しくみが大きく変わります。子どものいない60歳未満の夫と、若い妻は、原則5年間（金額は約1.3倍）になる予定です。ここでは、いまの決まりで計算しています。');
+    if(sp)W.push('受け取る人の年収が850万円より多いと、対象になりません。');
+    if(sp&&r.after)W.push(`65歳からは、${who}自身の老後の年金との調整があります。自分の厚生年金が多いほど、遺族厚生年金はへります。`);
+    if(sp==='h'&&sa<55)W.push('夫は、亡くなったときに<b>55歳以上</b>でないと、遺族厚生年金をもらえません'+(ks.length?'。子どもがいるあいだは、子どもが受け取ります。':'。')+'受け取りは60歳からです。');
+    if(sp==='h'&&sa>=55&&!ks.length)W.push('夫が遺族厚生年金を受け取れるのは、60歳からです。');
+    if(sp==='w'&&!ks.length&&sa<30&&r.k)W.push('30歳未満で子どもがいない妻は、<b>5年間</b>だけ受け取れます。');
+    if(!now)W.push('いま厚生年金に入っていない人でも、会社にいたころの病気が原因で5年以内に亡くなったときなどは、厚生年金の分が出ることがあります。')}
+  W.push('2026年度の金額で計算しています。年金の額は毎年変わり、将来の物価や制度によっても変わります。');
+  $('big').textContent=big;$('big-s').textContent=sub;$('r-main').classList.toggle('late',!y);
+  $('stats').innerHTML=S.map(s=>`<div class="stat"><div class="n">${yen(Math.round(s[1]/12))}</div><div class="l">${s[0]}（月） <button type="button" class="i" data-tip="${s[2]}" aria-label="説明">i</button></div></div>`).join('');
+  $('tbl').innerHTML=T;$('eq').innerHTML=E.map(a=>`<li>${a}</li>`).join('');$('flow').innerHTML=F.map(a=>`<li><b>${a[0]}</b>${a[1]}</li>`).join('');
+  $('r-warn').innerHTML=`<div class="warn"><b>気をつけること</b><ul>${W.map(a=>`<li>${a}</li>`).join('')}</ul></div>`;
+  last={n:{r:'老後の年金',i:'遺族年金',s:'障害年金'}[m],b:big,y}}
+document.querySelector('main').addEventListener('change',e=>{if(!e.target.closest('#ask'))return;$('err').textContent='';sync();if(document.body.className==='showing'){if(firstBad()){cur=firstBad();mode(false)}else result()}else if(['mode'].includes(e.target.name))show()});
+window.btShare=()=>{if(document.body.className!=='showing'||!last)return'';return `${last.n}: ${last.b}\n${last.y?`1年では ${yen(last.y)}\n`:''}\n※計算しためやすです`};
+show();
+// 覚えておいた答えがもどったあと、前の続きから
+window.addEventListener('load',()=>{let k='';try{if(localStorage.getItem('bt-memo-off')!=='1')k=localStorage.getItem(SK)||''}catch(e){}
+  sync();const L=list();if(k==='out'&&!firstBad())mode(true);else if(L.includes(k)&&!L.slice(0,L.indexOf(k)).some(q=>check(q))){cur=k;show()}});
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
