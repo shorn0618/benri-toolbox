@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ルーレット（無料・自分で作れる）｜名前や項目を入れて回すだけ・確率の調整つき | べんりツール箱</title>
+<meta name="description" content="項目を入れて回すだけの無料ルーレット！昼ごはん、当番、発表の順番、話のお題に。名前は60こまで、「はずれ×4」で確率も変えられます。出たものを外す、音、全画面、リンクで共有に対応。登録もアプリも不要です。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.note{font-size:.85rem;color:var(--sub)}
+.opts>div{min-width:0}
+.opts h3{font-size:.95rem;margin:4px 0 0;display:flex;align-items:center;gap:6px}
+.md{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0 12px}
+.md.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.md label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-align:center;min-height:46px;padding:6px 4px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:700;font-size:.9rem;line-height:1.35;cursor:pointer}
+.md small{font-weight:500;font-size:.72rem;color:var(--sub)}
+.md input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0}
+.md label:has(input:checked){background:var(--accent);color:#fff;border-color:var(--accent)}
+.md label:has(input:checked) small{color:#dbeafe}
+.md label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts .md{margin:0}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g2>div{min-width:0}
+.tm{display:flex;align-items:center;gap:6px}
+.opts .tm input{width:100%;min-width:0;font-size:16px}
+.opts select{width:100%;font-size:16px}
+.tm span{flex:none;font-size:.9rem;white-space:nowrap}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.quick button{padding:6px 11px;font-size:.84rem;min-height:36px;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.7rem;font-weight:800;color:#1d4ed8;line-height:1.35;overflow-wrap:anywhere}
+.res .big small{font-size:.95rem;font-weight:600;color:var(--sub)}
+.res .sub{margin:6px 0 0;font-size:.92rem;line-height:1.8}
+.res svg{display:block;width:100%;height:auto;margin:10px 0 2px}
+.res ol,.res ul{margin:8px 0 0;padding-left:1.4em;line-height:1.8;font-size:.95rem}
+.warn{color:#b45309;font-weight:700;line-height:1.6;margin:6px 0 0;font-size:.92rem}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+.tw table{width:100%;border-collapse:collapse;font-size:.9rem}
+.tw th,.tw td{border-bottom:1px solid var(--line);padding:8px;text-align:right;white-space:nowrap}
+.tw th:first-child,.tw td:first-child{text-align:left}
+.tw th{background:#f8fafc;color:var(--sub);font-size:.8rem}
+.tw tr:last-child td{border-bottom:0}
+.tw tr.on td{background:#eff6ff;font-weight:700}
+.md.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g2{align-items:end}
+@media(max-width:350px){.md label{font-size:.8rem}.md small{font-size:.66rem}}
+main{padding-top:10px}main p.lead{margin:0 0 8px;font-size:.92rem}.lbl{display:flex;align-items:center;gap:6px;font-size:.82rem;font-weight:700;color:var(--sub);margin-bottom:4px}
+#app{--p:#fff;--t:#1f2328;--a:#2563eb;--at:#fff;--r:#334155;--w:#fff;background:var(--p);color:var(--t);border:1px solid var(--line);border-radius:18px;padding:10px 12px 12px;margin-bottom:14px;text-align:center;scroll-margin-top:8px}#app.l-soft{--p:#fffaf5;--r:#d6bfae;--a:#db2777;--w:#57423a}#app.l-neon{--p:#0b1020;--t:#e2e8f0;--r:#22d3ee;--a:#22d3ee;--at:#082f49;border-color:#0b1020}
+.tp{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:36px}#hd{flex:1;min-width:0;text-align:left;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#fl{margin-left:auto;background:transparent;color:var(--t);border:1px solid currentColor;border-radius:999px;min-height:34px;padding:2px 12px;font-size:.8rem;opacity:.8;white-space:nowrap}
+.wp{position:relative;width:min(284px,76vw);margin:6px auto 0}#sv{display:block;width:100%;height:auto;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}.rm{fill:var(--r)}.sl{stroke:#fff;stroke-width:1.500}.l-neon .sl{stroke:#22d3ee}#wh text{fill:var(--w);font-weight:700;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}.l-color #wh text{paint-order:stroke;stroke:#0005;stroke-width:2.500px;stroke-linejoin:round}.hb{fill:#fff;stroke:var(--r);stroke-width:5}.hc{fill:var(--r)}.l-neon .hb{fill:#0b1020}
+#pt{position:absolute;left:50%;top:-10px;width:34px;margin-left:-17px;height:39px;transform-origin:50% 20%;filter:drop-shadow(0 2px 2px #0005)}#pt path{fill:#dc2626;stroke:#fff;stroke-width:2.500}.l-neon #pt path{fill:#f472b6}#pt.k{animation:pk .09s}@keyframes pk{40%{transform:rotate(-14deg)}}
+#em{position:absolute;inset:30% 14%;margin:0;font-weight:700;font-size:.92rem;color:#fff;display:grid;place-items:center;background:#1f2328dd;border-radius:12px;padding:8px}#rs{height:58px;display:flex;align-items:center;justify-content:center;overflow:hidden;margin:6px 0;line-height:1.2}#rs span{opacity:.7;font-size:.92rem}#rs b{max-width:100%;overflow-wrap:anywhere}#rs.on b{animation:po .35s}@keyframes po{from{transform:scale(.4)}70%{transform:scale(1.12)}}
+#go{background:var(--a);color:var(--at);width:100%;min-height:54px;font-size:1.25rem;font-weight:800;border-radius:14px;touch-action:manipulation}#go:disabled{opacity:.5}.cl{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 10px;font-size:.82rem;font-weight:600;margin-top:6px;min-height:22px}#bk{color:var(--a);border-color:var(--a);min-height:38px;font-size:.85rem;padding:4px 12px}
+#cf{position:absolute;inset:0;pointer-events:none;overflow:visible}#cf i{position:absolute;top:10%;width:8px;height:12px;border-radius:2px;opacity:0;animation:cf 1.500s ease-in}@keyframes cf{0%{opacity:1;transform:none}100%{opacity:0;transform:translate(var(--x),300px) rotate(540deg)}}
+#app.full{position:fixed;inset:0;z-index:35;border:0;border-radius:0;margin:0;display:flex;flex-direction:column;justify-content:center;padding:max(10px,env(safe-area-inset-top)) 14px max(12px,env(safe-area-inset-bottom))}.full .tp{position:absolute;left:14px;right:14px;top:max(10px,env(safe-area-inset-top))}.full .wp{width:min(92vw,58vh)}.full #hd{font-size:1.15rem}.full #rs{height:92px}.full #rs b{zoom:1.300}.full #go{max-width:480px;align-self:center}
+.opts>div{min-width:0}.ch{display:flex;flex-wrap:wrap;gap:6px}.ch button{background:#fff;color:var(--text);border:1px solid var(--line);border-radius:999px;min-height:40px;padding:4px 12px;font-size:.86rem}#tx{min-height:150px;font-size:16px}#pr{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:.82rem;color:var(--sub);max-height:120px;overflow:auto;overflow-wrap:anywhere}.nl{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto;gap:8px;align-items:center}.opts .nl input{width:100%;min-height:44px}#ti{width:100%;min-height:46px;font-size:16px}
+.b3,#looks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.b3 button,#looks button{min-height:46px;padding:4px 2px;font-size:.84rem}#looks button{background:#fff;color:var(--text);border:1px solid var(--line)}#looks button[aria-pressed=true]{border:2px solid var(--accent);font-weight:700}#ms{margin:0;font-size:.86rem;font-weight:700;color:#047857}#ms:empty{display:none}
+#ll{list-style:none;margin:0;padding:0;display:grid;gap:6px}#ll li{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:6px}#ll .ghost{text-align:left;border-color:var(--line);color:var(--text);min-width:0}#ll b,#ll small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#ll small{color:var(--sub)}#ll .dl{background:#fff;color:#64748b;border:1px solid var(--line);padding:0}
+.s2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.s2 select{width:100%;min-height:46px;font-size:16px}.ck{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}.ck label{min-height:42px}.hist{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:12px 0}#hs{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.88rem;overflow-wrap:anywhere}#hl{list-style:none;margin:8px 0;padding:0;max-height:200px;overflow:auto}#hl li{border-top:1px solid var(--line);padding:5px 0;overflow-wrap:anywhere}#hl small{color:var(--sub);display:inline-block;min-width:2em}#hc{width:100%;min-height:42px}
+@media(prefers-reduced-motion:reduce){#pt.k,#rs.on b{animation:none}}@media(orientation:landscape) and (max-height:500px){.full .wp{width:58vh}.full #rs{height:52px}}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>ルーレット</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">押すと回ります。中身は下で自由に変えられます！</p>
+<div id="app" class="l-color"><div class="tp"><span id="hd"></span><button type="button" id="fl">⛶ 大きく</button></div>
+<div class="wp"><svg id="sv" viewBox="0 0 400 400" role="img" aria-label="ルーレット。押すと回ります"><circle cx="200" cy="200" r="198" class="rm"/><g id="wh"></g><circle cx="200" cy="200" r="26" class="hb"/><circle cx="200" cy="200" r="9" class="hc"/></svg><svg id="pt" viewBox="0 0 40 46" aria-hidden="true"><path d="M20 45L4 12a16 11 0 0 1 32 0z"/></svg><p id="em" hidden></p><div id="cf" aria-hidden="true"></div></div>
+<div id="rs" role="status"></div>
+<button type="button" id="go">回す</button><div class="cl"><span id="cn"></span><button type="button" class="ghost" id="bk" hidden>外したものをもどす</button></div></div>
+<div class="opts" id="set">
+<div><div class="lbl">ひな形 <button type="button" class="i" data-tip="押すと、その中身に入れかわります。自分で書いた中身があるときは、「とっておいたリスト」に自動で入れてから入れかえます。" aria-label="説明">i</button></div><div id="tp" class="ch"></div></div>
+<div><div class="lbl"><label for="tx">中身（1行に1つ）</label> <button type="button" class="i" data-tip="1行に1つずつ書きます。60こまでです。「はずれ×4」のように後ろに×と数を書くと、その分だけ広くなって出やすくなります。" aria-label="説明">i</button></div><textarea id="tx" maxlength="3000" placeholder="例：&#10;カレー&#10;ラーメン&#10;はずれ×3" data-nosave></textarea><div id="pr"></div></div>
+<div class="nr"><div class="lbl">数字を入れる <button type="button" class="i" data-tip="「1から30まで」のように、数字を続けて入れます。出席番号やビンゴの代わりに。空らんは0として計算します。" aria-label="説明">i</button></div><div class="nl"><input type="number" inputmode="numeric" id="na" placeholder="1" aria-label="はじめの数" data-nosave><span>から</span><input type="number" inputmode="numeric" id="nz" placeholder="30" aria-label="おわりの数" data-nosave><button type="button" class="ghost" id="nb">入れる</button></div></div>
+<div><div class="lbl"><label for="ti">タイトル</label> <button type="button" class="i" data-tip="ルーレットの上に出る名前です。なくても使えます。" aria-label="説明">i</button></div><input type="text" id="ti" maxlength="30" placeholder="例：今日の夕ごはん" data-nosave></div>
+<div class="b3"><button type="button" class="ghost" id="ks">⭐ とっておく</button><button type="button" class="ghost" id="lk">🔗 リンク</button><button type="button" class="ghost" id="sf">🔀 並びをまぜる</button></div>
+<div class="lbl">ボタンの説明 <button type="button" class="i" data-tip="「とっておく」は、この中身を10こまで残します。「リンク」は、同じルーレットを開けるURLをコピーします（中身はURLの中に入り、サイトには送りません）。「並びをまぜる」は順番を入れかえます。" aria-label="説明">i</button></div><p id="ms" aria-live="polite"></p>
+<div><div class="lbl">とっておいたリスト <button type="button" class="i" data-tip="押すと、その中身に入れかわります。この端末のブラウザの中だけに残ります。" aria-label="説明">i</button></div><p id="le" class="note">まだありません。</p><ul id="ll"></ul></div></div>
+<div class="opts"><div><div class="lbl">見た目 <button type="button" class="i" data-tip="ルーレットの色です。回っているあいだは変えられません。" aria-label="説明">i</button></div><div id="looks"><button type="button" data-v="color">🎨 カラフル</button><button type="button" data-v="soft">🧁 パステル</button><button type="button" data-v="neon">🌃 ナイト</button></div></div>
+<div class="s2"><div><div class="lbl"><label for="stop">止め方</label> <button type="button" class="i" data-tip="「自分で止める」にすると、もう一度押したところから、ゆっくり止まります。どちらでも、出る確率は同じです。" aria-label="説明">i</button></div><select id="stop"><option value="auto">自動で止まる</option><option value="self">自分で止める</option></select></div><div><div class="lbl"><label for="sp">止まるまで</label> <button type="button" class="i" data-tip="止まりはじめてから止まるまでの時間です。短いは約2秒、ふつうは約5秒、長いは約8秒です。" aria-label="説明">i</button></div><select id="sp"><option value="s">短い</option><option value="n">ふつう</option><option value="l">長い（ドキドキ）</option></select></div></div>
+<div class="ck"><label><input type="checkbox" id="rm"> 出たものを外す</label> <button type="button" class="i" data-tip="出たものを、次に回すときにルーレットから外します。当番や発表の順番を、かぶらないように決めたいときに。" aria-label="説明">i</button><label><input type="checkbox" id="snd"> 音</label> <button type="button" class="i" data-tip="回っているときの「カチカチ」と、止まったときの音を鳴らします。マナーモードのときは鳴らないことがあります。" aria-label="説明">i</button></div></div>
+<div class="hist" id="hb" hidden><div class="lbl">出たもの <button type="button" class="i" data-tip="新しい順に50回まで残ります。2回以上回すと、何回ずつ出たかも出ます。" aria-label="説明">i</button></div><div id="hs"></div><ol id="hl"></ol><button type="button" class="ghost" id="hc">記録を消す</button></div>
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>「なんでもいい」が、いちばん決まらない</h2>
+<p>昼休み。「何食べる？」「なんでもいいよ」。そのまま10分がすぎて、結局いつものお店へ。そんなときは、候補を並べて<b>回す</b>だけ。くるくる回るあいだ、心の中で「ラーメン来い」と思った自分に気づけたら、もう答えは出ています。このページは、開いてすぐ回せる無料の<mark class="t">ルーレット</mark>です。</p>
+<h2>中身の書き方</h2>
+<p>「中身」に<b>1行に1つ</b>ずつ書くと、すぐルーレットに反映されます。60こまで入れられます。LINEやExcelの名簿を、そのままはりつけても大丈夫です。</p>
+<p>出やすさを変えたいときは、後ろに<b>×数</b>をつけます。<mark class="k">「当たり」「はずれ×4」と書くと、はずれが4つ分の広さになり、当たりは20%です。</mark>それぞれの<mark class="t">確率</mark>は、書いた中身のすぐ下に出ます。</p>
+<h2>結果は、本当にかたよらない？</h2>
+<p>止まる場所は、ブラウザに入っている、暗号にも使われるしくみの<mark class="t">乱数</mark>で決めています。前に何が出ても、次の確率は変わりません。「さっき出たから、もう出ないはず」と思いたくなりますが、同じものが続くこともふつうにあります。同じものを出したくないときは、「出たものを外す」をオンにしてください。</p>
+<h2>こんな場面で</h2>
+<ul><li><b>発表の順番</b>: 名前を入れて「出たものを外す」をオンに。かぶらずに1人ずつ決まります。</li><li><b>そうじや買い出しの当番</b>: みんなの前で回せば、「ずるい」と言われません。</li><li><b>誕生日会やオンライン飲み会</b>: 話のお題や、プレゼントの順番に。「大きく」で画面いっぱいになります。</li><li><b>勉強の科目</b>: 手をつけられない日は、回して出たものを10分だけ。</li></ul>
+<h2>友だちと同じルーレットを使う</h2>
+<p>「リンク」を押すと、同じ中身のURLがコピーされます。中身はURLの中に入るので、受け取った人には見えます。名前など、人に見せたくないものは入れないでください。このサイトには、何も送られません。</p>
+<p>お金をかける遊びには使わないでください。大事なことは、回した結果をヒントにして、最後は自分で決めましょう。</p>
+<p>あみだくじ・席替え・ビンゴなら<a href="kuji.html">くじ引きセット</a>、名前だけをさっと選ぶなら<a href="chusen.html">抽選</a>、さいころなら<a href="saikoro.html">さいころ</a>もどうぞ。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>ルーレットか「回す」を押します。</li><li>中身は、下の「中身」に1行に1つずつ書きます。</li><li>同じものを出したくないときは「出たものを外す」をオンに。</li></ol>
+  <div class="tips">💡 「はずれ×4」のように書くと、その分だけ出やすくなります。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='benri-roulette-v1',MAXI=60,MAXL=10;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const TPL=[['🍛 昼ごはん','今日の昼ごはん','カレー\nラーメン\nハンバーガー\nうどん・そば\nパスタ\nおにぎり\n丼もの\nサンドイッチ'],['⭕ はい・いいえ','','はい\nいいえ'],['🎲 1〜6','','1\n2\n3\n4\n5\n6'],['🧹 そうじ当番','そうじ当番','床\n台所\nおふろ\nトイレ\nごみ出し\nお休み'],['🎤 話のお題','話のお題','最近うれしかったこと\n今ほしいもの\n子どものころの夢\n行ってみたい場所\n好きな食べもの\nちょっとした自慢\n今週のできごと\nおすすめの曲'],['📚 勉強','今からやる科目','英語\n数学\n国語\n理科\n社会\n5分休み'],['🎁 当たり1・はずれ4','くじ','当たり\nはずれ×4'],['🗒 空にする','','']];
+const PAL={color:['#ef4444','#f59e0b','#22c55e','#0ea5e9','#8b5cf6','#ec4899','#14b8a6','#f97316'],soft:['#fecaca','#fde68a','#bbf7d0','#bae6fd','#ddd6fe','#fbcfe8','#99f6e4','#fed7aa'],neon:['#0f3d5c','#5b1a63','#0d5c4d','#6b2737','#3b2f80','#6b4a10','#155e75','#7a1f4b']};
+let st={ti:TPL[0][1],tx:TPL[0][2],off:[],ls:[],hi:[],look:'color',stop:'auto',sp:'n',rm:false,snd:false,ed:false};
+const S=(v,n)=>String(v==null?'':v).slice(0,n);
+try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&typeof v.tx==='string'){st=Object.assign(st,v);st.ls=(Array.isArray(v.ls)?v.ls:[]).slice(0,MAXL).map(x=>({ti:S(x.ti,30),tx:S(x.tx,3000)}));st.hi=(Array.isArray(v.hi)?v.hi:[]).slice(0,50).map(x=>S(x,40));st.off=(Array.isArray(v.off)?v.off:[]).filter(Number.isInteger);if(!PAL[st.look])st.look='color'}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+/* 1行に1つ。「はずれ×4」のように、後ろに ×数 をつけると、その分だけ広くなる（0 は出さない） */
+function items(){const a=[];st.tx.split('\n').forEach((l,i)=>{let s=l.trim();if(!s)return;let w=1;const m=s.match(/^(.+?)[ 　]*[×*＊✕][ 　]*([0-9０-９]{1,3})$/);if(m){s=m[1].trim();w=Math.min(100,+m[2].normalize('NFKC'))}a.push({s:s.slice(0,40),w,i})});return a}
+let W=[],rot=0,run=null,last=-1;
+/* かたよらない乱数: 0以上 n未満 */
+function rnd(n){const M=Math.floor(4294967296/n)*n,u=new Uint32Array(1);do crypto.getRandomValues(u);while(u[0]>=M);return u[0]%n}
+function build(){
+  const all=items(),A=all.filter(x=>x.w>0&&!st.off.includes(x.i)).slice(0,MAXI),T=A.reduce((a,x)=>a+x.w,0);let p=0;W=A.map(x=>{const o={...x,a:p/T*360,b:(p+x.w)/T*360,p:x.w/T};p+=x.w;return o});
+  const P=PAL[st.look],n=W.length,pt=(r,d)=>{const t=(d-90)*Math.PI/180;return(200+r*Math.cos(t)).toFixed(2)+' '+(200+r*Math.sin(t)).toFixed(2)};
+  const col=k=>{let c=k%P.length;if(k===n-1&&n>1&&c===0)c=n%P.length===1?3:c;return P[c]};
+  let h='';
+  W.forEach((x,k)=>{h+=n===1?`<circle cx="200" cy="200" r="190" fill="${P[0]}"/>`:`<path d="M200 200L${pt(190,x.a)}A190 190 0 ${x.b-x.a>180?1:0} 1 ${pt(190,x.b)}Z" fill="${col(k)}" class="sl"/>`});
+  W.forEach(x=>{let s=x.s,em=t=>[...t].reduce((a,c)=>a+(/[ -~｡-ﾟ]/.test(c)?.58:1),0);const arc=2*Math.PI*135*x.p,big=Math.min(30,arc*.72);let f=Math.min(big,130/em(s));if(f<11&&big>=11){while(em(s)>130/11-1)s=[...s].slice(0,-1).join('');s+='…';f=11}f=Math.max(5,f);
+    const m=(x.a+x.b)/2;h+=`<g transform="rotate(${(m-90).toFixed(3)} 200 200)"><text x="382" y="200" font-size="${f.toFixed(1)}" text-anchor="end" dominant-baseline="central"${/^[69]$/.test(s)?' text-decoration="underline"':''}>${esc(s)}</text></g>`});
+  $('wh').innerHTML=h;
+  $('em').hidden=!!n;$('em').textContent=all.length&&!n?'全部出ました。「外したものをもどす」を押してください':'下の「中身」に、1行に1つずつ書いてください';
+  const over=all.filter(x=>x.w>0&&!st.off.includes(x.i)).length-n;
+  $('cn').textContent=n?n+'こ'+(st.off.length?'（外した '+st.off.length+'こ）':'')+(over>0?'　※'+MAXI+'こまでなので、残り'+over+'こは出ません':''):'';
+  const eq=n&&W.every(x=>x.w===W[0].w);$('pr').innerHTML=!n?'':eq?`どれも同じ確率です（1つ ${(100/n).toFixed(1).replace('.0','')}%）`:W.map(x=>`<span>${esc(x.s)} <b>${(x.p*100).toFixed(1).replace('.0','')}%</b></span>`).join('');
+  $('bk').hidden=!st.off.length;$('hd').textContent=st.ti;$('hd').hidden=!st.ti;
+  $('app').className='l-'+st.look+($('app').classList.contains('full')?' full':'');
+  document.querySelectorAll('#looks button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===st.look));go()}
+const go=()=>{$('go').textContent=!run?'回す':run.ph==='free'?'ストップ！':'……';$('go').disabled=!W.length||!!run&&run.ph==='slow'};
+const at=r=>{const d=((360-r%360)%360+360)%360;const k=W.findIndex(x=>d>=x.a&&d<x.b);return k<0?W.length-1:k};
+const turn=r=>{rot=r;$('wh').setAttribute('transform',`rotate(${r%360} 200 200)`)};
+let AC,tk=0;
+function beep(f,l,v){if(!st.snd)return;try{const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+l);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+l+.01)}catch(e){}}
+function audio(){if(!st.snd)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state!=='running')AC.resume()}catch(e){}}
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+/* 止まる場所は、止めはじめるときに乱数で決める。そこへ向かって、だんだんおそくなる */
+function slow(now,v){
+  const T=W.reduce((a,x)=>a+x.w,0);let r=rnd(T),k=0;while(r>=W[k].w){r-=W[k].w;k++}
+  const x=W[k],a=x.a+(x.b-x.a)*(.1+.8*rnd(10001)/10000),D={s:1800,n:4500,l:8000}[st.sp],E=3.2;let dist=v?v*D/E:{s:3,n:6,l:9}[st.sp]*360; // 自分で止めるときは、いまの速さからつなげる
+  let end=rot+dist;end+=((360-a-end)%360+360)%360;run={ph:'slow',t0:now,r0:rot,d:end-rot,D,E,k,ti:st.ti};go()}
+const V=.75; // 1ミリ秒に動く角度（自分で止めるとき）
+function frame(now){if(!run)return;let r;
+  if(run.ph==='free'){r=run.r0+(now-run.t0)*V}else{const p=Math.min(1,(now-run.t0)/run.D);r=run.r0+run.d*(1-Math.pow(1-p,run.E));if(p>=1){turn(r);return done()}}
+  turn(r);const k=at(r);if(k!==last){last=k;if(now-tk>45){tk=now;beep(900,.03,.12);$('pt').classList.remove('k');void $('pt').getBoundingClientRect();$('pt').classList.add('k')}}
+  run.id=requestAnimationFrame(frame)}
+function press(){
+  if(!W.length||run&&run.ph==='slow')return;audio();const now=performance.now();
+  if(run){turn(run.r0+(now-run.t0)*V);slow(now,V);return}
+  if(W.some(x=>st.off.includes(x.i))){build();if(!W.length){stopRun();$('rs').innerHTML='<span>全部出ました</span>';return}} // 出たものは、次に回すときに外す（それまでは見えるように残す）
+  hit=-1;$('rs').className='';$('rs').innerHTML='<span>どれが出るかな…</span>';$('cf').innerHTML='';
+  if(st.stop==='self'){run={ph:'free',t0:now,r0:rot};go()}else slow(now);
+  if(calm.matches&&run.ph==='slow')run.D=600;
+  run.id=requestAnimationFrame(frame)}
+let hit=-1;
+function done(){const x=W[run.k];run=null;hit=x.i;st.hi.unshift(x.s);st.hi.length=Math.min(50,st.hi.length);
+  $('rs').className='on';$('rs').innerHTML='<b>'+esc(x.s)+'</b>';fit();[660,880,1100].forEach((f,i)=>setTimeout(()=>beep(f,.25,.18),i*110));
+  if(st.rm){st.off.push(hit);$('bk').hidden=false;$('cn').textContent=W.length>1?'のこり '+(W.length-1)+'こ':'これで最後です'}
+  if(!calm.matches){const P=PAL.color;$('cf').innerHTML=Array.from({length:28},(_,i)=>`<i style="left:${rnd(100)}%;background:${P[i%8]};--x:${rnd(120)-60}px;animation-delay:${rnd(250)}ms;animation-duration:${1100+rnd(900)}ms"></i>`).join('');setTimeout(()=>{if(!run)$('cf').innerHTML=''},2600)}
+  hist();go();save()}
+function fit(){const b=$('rs').querySelector('b');if(!b)return;for(const z of[2.1,1.7,1.35,1.1,.95]){b.style.fontSize=z+'rem';if(b.scrollHeight<=$('rs').clientHeight&&b.scrollWidth<=b.clientWidth+1)break}}
+$('go').onclick=press;$('sv').onclick=press;
+addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&(document.activeElement===document.body)&&!document.querySelector('dialog[open]')){e.preventDefault();press()}if(e.key==='Escape'&&$('app').classList.contains('full'))full(false)});
+function hist(){const n=st.hi.length;$('hb').hidden=!n;const m=new Map();st.hi.forEach(s=>m.set(s,(m.get(s)||0)+1));
+  $('hl').innerHTML=st.hi.slice(0,50).map((s,i)=>`<li><small>${n-i}</small> ${esc(s)}</li>`).join('');$('hs').innerHTML=n>1?[...m].sort((a,b)=>b[1]-a[1]).slice(0,60).map(([s,c])=>`<span>${esc(s)} <b>${c}回</b></span>`).join(''):''}
+/* 中身を変える */
+function stopRun(){if(run){cancelAnimationFrame(run.id);run=null}hit=-1;$('rs').className='';$('rs').innerHTML='<span>ルーレットを押すと回ります</span>';$('cf').innerHTML=''}
+function put(ti,tx){stopRun();st.ti=S(ti,30);st.tx=S(tx,3000);st.off=[];$('ti').value=st.ti;$('tx').value=st.tx;turn(0);build();save()}
+const keep=()=>{if(st.ed&&st.tx.trim()&&!st.ls.some(x=>x.tx===st.tx)){st.ls.unshift({ti:st.ti||'前のリスト',tx:st.tx});st.ls.length=Math.min(MAXL,st.ls.length);lists();return true}return false};
+$('tp').innerHTML=TPL.map((t,i)=>`<button type="button" data-i="${i}">${t[0]}</button>`).join('');
+$('tp').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=keep();st.ed=false;const t=TPL[b.dataset.i];put(t[1],t[2]);say(k?'前の中身は「とっておいたリスト」に入れました':'');if(!t[2])$('tx').focus()};
+$('ti').oninput=()=>{st.ti=$('ti').value;st.ed=true;$('hd').textContent=st.ti;$('hd').hidden=!st.ti;save()};
+$('tx').oninput=()=>{stopRun();st.tx=$('tx').value;st.off=[];st.ed=true;build();save()};
+$('nb').onclick=()=>{let a=Math.trunc(+$('na').value||0),b=Math.trunc(+$('nz').value||0);if(a>b)[a,b]=[b,a];if(b-a+1>MAXI){say(MAXI+'こまでにしてください（いまは'+(b-a+1)+'こ）');return}const k=keep();st.ed=true;put(st.ti,Array.from({length:b-a+1},(_,i)=>a+i).join('\n'));say(a+'〜'+b+'を入れました'+(k?'。前の中身は「とっておいたリスト」にあります':''))};
+$('sf').onclick=()=>{const L=st.tx.split('\n').filter(s=>s.trim());for(let i=L.length-1;i>0;i--){const j=rnd(i+1);[L[i],L[j]]=[L[j],L[i]]}st.ed=true;put(st.ti,L.join('\n'))};
+$('bk').onclick=()=>{stopRun();st.off=[];build();save()};
+let sm;function say(s){$('ms').textContent=s;clearTimeout(sm);if(s)sm=setTimeout(()=>$('ms').textContent='',6000)}
+/* とっておく */
+function lists(){$('ll').innerHTML=st.ls.map((x,i)=>`<li><button type="button" class="ghost" data-o="${i}"><b>${esc(x.ti||'名前なし')}</b><small>${esc(x.tx.split('\n').filter(s=>s.trim()).join('・').slice(0,40))}</small></button><button type="button" class="dl" data-d="${i}" aria-label="消す">✕</button></li>`).join('');$('le').hidden=!!st.ls.length}
+$('ks').onclick=()=>{if(!st.tx.trim()){say('中身がありません');return}const i=st.ls.findIndex(x=>x.ti===st.ti&&st.ti||x.tx===st.tx);if(i>=0)st.ls.splice(i,1);else if(st.ls.length>=MAXL){say(MAXL+'こまでです。いらないものを✕で消してください');return}st.ls.unshift({ti:st.ti,tx:st.tx});st.ed=false;lists();save();say('とっておきました')};
+$('ll').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.o){const x=st.ls[b.dataset.o];keep();st.ed=false;put(x.ti,x.tx);$('app').scrollIntoView({block:'start',behavior:calm.matches?'auto':'smooth'})}else{st.ls.splice(+b.dataset.d,1);lists();save()}};
+/* リンク: 中身は # の後ろに入るので、サーバーには送られない */
+const enc=s=>btoa(String.fromCharCode(...new TextEncoder().encode(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),dec=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)));
+$('lk').onclick=async()=>{if(!st.tx.trim()){say('中身がありません');return}const u=location.href.split('#')[0]+'#r='+enc(JSON.stringify([st.ti,st.tx]));if(u.length>2000){say('中身が長すぎて、リンクにできません。へらしてください');return}try{await navigator.clipboard.writeText(u)}catch(e){const x=document.createElement('textarea');x.value=u;document.body.append(x);x.select();document.execCommand('copy');x.remove()}say('リンクをコピーしました。開いた人にも同じルーレットが出ます')};
+function link(){const m=location.hash.match(/^#r=([\w-]+)$/);if(!m)return false;try{const a=JSON.parse(dec(m[1]));if(typeof a[1]!=='string')return false;if(a[1]!==st.tx||S(a[0],30)!==st.ti){keep();st.ed=true;put(a[0],a[1])}history.replaceState(null,'',location.pathname+location.search);say('送られてきたルーレットを開きました');return true}catch(e){return false}}
+addEventListener('hashchange',link);
+$('hc').onclick=()=>{st.hi=[];hist();save()};
+for(const k of['stop','sp']){$(k).value=st[k];if(!$(k).value)$(k).value=st[k]=k==='sp'?'n':'auto';$(k).onchange=()=>{st[k]=$(k).value;save()}}
+for(const k of['rm','snd']){$(k).checked=!!st[k];$(k).onchange=()=>{st[k]=$(k).checked;audio();save()}}
+$('looks').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;if(run)return;st.look=b.dataset.v;build();save()};
+function full(on){$('app').classList.toggle('full',on);document.body.style.overflow=on?'hidden':'';$('fl').textContent=on?'✕ もどる':'⛶ 大きく';fit()}
+$('fl').onclick=()=>full(!$('app').classList.contains('full'));
+$('ti').value=st.ti;$('tx').value=st.tx;stopRun();build();hist();lists();link();
+
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
