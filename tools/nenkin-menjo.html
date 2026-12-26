@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>学生納付特例・免除・追納の計算｜国民年金を払えないとき、将来の年金はいくら減る？ | べんりツール箱</title>
+<meta name="description" content="国民年金の学生納付特例・免除・納付猶予が使えるか、将来の年金がいくら減るか、追納にいくらかかって何年で元がとれるかを計算できる無料ツール。未納との違いや、上乗せなしで払える期限もわかります。2026年度の金額で計算し、入力はブラウザ内だけで処理します。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.asking .share,.asking #out{display:none}
+.showing #ask{display:none}
+.dots{display:flex;gap:6px;margin:6px 0 8px}.dots i{flex:1;height:7px;border-radius:9px;background:#e5e7eb}.dots i.d{background:var(--accent)}
+.cnt{font-size:.85rem;color:var(--sub);margin:0 0 8px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 16px;margin:0 0 12px;min-width:0}
+.q h2{margin:0 0 4px;font-size:1.2rem;line-height:1.5}
+.hint{font-size:.84rem;color:var(--sub);margin:3px 0 0;line-height:1.6}
+.a{position:relative;display:flex;gap:10px;align-items:flex-start;border:2px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:10px;font-weight:700;line-height:1.5;cursor:pointer}
+.a small{display:block;font-weight:400;color:var(--sub);font-size:.82rem;line-height:1.55}
+.a input{flex:none;width:20px;height:20px;margin:2px 0 0;accent-color:var(--accent)}
+.a:has(input:checked){border-color:var(--accent);background:#eff6ff}
+.a:has(input:focus-visible){outline:3px solid #93c5fd}
+.fld{margin-top:14px}.lbl{display:flex;align-items:center;gap:6px;font-size:.9rem;font-weight:700;margin:0 0 4px}
+.fld input[type=date]{width:100%;max-width:16em;min-height:46px}
+.nv{display:grid;grid-template-columns:1fr 2fr;gap:10px;margin-top:18px}.nv.one{grid-template-columns:1fr}
+.nv button{padding:13px;font-weight:700;border-radius:12px;font-size:1rem}
+.err{color:#b45309;font-weight:700;font-size:.9rem;margin:10px 0 0}.err:empty{display:none}
+.res{background:var(--card);border:2px solid #a7f3d0;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res.late{border-color:#fcd34d}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.6rem;font-weight:800;color:#047857;line-height:1.4}.res.late .big{color:#b45309}
+.res .sub{margin:4px 0 0;font-size:.9rem;line-height:1.75;overflow-wrap:anywhere}
+.res button.ghost{margin-top:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 4px}.chips button{background:#fff;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:.84rem;text-align:left;line-height:1.45;min-height:44px}
+.chips button b{color:var(--accent)}
+h2.sub{display:flex;align-items:center;gap:6px;font-size:1.05rem;margin:1.5em 0 .5em}
+.flow{margin:0;padding:0;list-style:none;counter-reset:s}.flow li{counter-increment:s;position:relative;padding:0 0 14px 42px;line-height:1.65;font-size:.93rem}
+.flow li:before{content:counter(s);position:absolute;left:0;top:0;width:29px;height:29px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;text-align:center;line-height:29px;font-size:.9rem}
+.flow li:not(:last-child):after{content:"";position:absolute;left:13px;top:32px;bottom:3px;width:3px;background:#dbeafe}
+.flow b{display:block}
+.warn{background:#fffbeb;border:1px solid #fcd34d;border-radius:14px;padding:12px 14px;font-size:.92rem;line-height:1.7}
+.warn ul{margin:4px 0 0;padding-left:1.2em}.warn li{margin:.35em 0}
+.calm{background:#ecfdf5;border-color:#a7f3d0}
+.lk{padding-left:1.2em;font-size:.92rem;line-height:1.9}.lk a{overflow-wrap:anywhere}
+@media print{header,footer,.ad,.guide,#related,.share,.memo,.h1btns,.chips,.nv,#out button{display:none!important}}
+.fld input[type=number]{width:100%;min-width:0;min-height:46px}.tm{display:flex;align-items:center;gap:6px;max-width:19em}.tm span{white-space:nowrap;font-size:.92rem}
+.stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.stat{padding:9px 7px;min-width:0}.stat .n{font-size:1rem;overflow-wrap:anywhere}.stat .l{font-size:.78rem}
+.ok3{counter-reset:s}.flow li b.y{display:inline;color:#047857}
+.eq{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 14px;margin:0;list-style:none;font-size:.92rem;line-height:1.7}.eq li{padding:9px 0;border-top:1px solid var(--line)}.eq li:first-child{border-top:0}.eq b{white-space:nowrap}
+.two2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.two2>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:.82rem;color:var(--sub);line-height:1.55}.two2 b{display:block;font-size:1.15rem;color:#047857}
+.src{font-size:.8rem;color:var(--sub);margin:10px 0 0}
+#cmp .ng{color:#b91c1c}#cmp td{font-size:.86rem}.tot small{display:block;font-weight:400;font-size:.76rem;color:var(--sub)}.ymr{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:8px}#cmp{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;table-layout:fixed;font-size:.95rem}
+#cmp th,#cmp td{padding:10px 6px;text-align:center;border-top:1px solid var(--line);line-height:1.4;font-weight:700}#cmp thead th{border-top:0;font-size:.8rem;color:var(--sub)}#cmp tbody th{text-align:left;padding-left:12px;font-size:.86rem}#cmp small{display:block;font-weight:400;font-size:.72rem;color:var(--sub);line-height:1.4}
+#cmp tr.win th,#cmp tr.win td{background:#ecfdf5;color:#047857}.tot{list-style:none;margin:0 0 14px;padding:4px 14px;background:var(--card);border:1px solid var(--line);border-radius:14px}.tot li{align-items:center;display:flex;justify-content:space-between;gap:10px;padding:9px 0;font-size:.92rem;line-height:1.45}.tot li+li{border-top:1px solid var(--line)}.tot b{white-space:nowrap}.tot .win b{color:#047857}
+main select{width:100%;font-size:16px;min-height:46px}.rt{display:grid;grid-template-columns:4.2em repeat(3,minmax(0,1fr));gap:6px;align-items:center;font-size:.8rem;margin-top:8px}.rt input{width:100%;min-width:0;font-size:16px;padding:8px 5px}.rt span{line-height:1.3}
+</style>
+</head>
+<body class="asking">
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>国民年金、払えないときの計算</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">学生納付特例や免除が使えるか、将来の年金がどれだけ変わるか、あとから払う「追納」がお得かを計算します。入力した内容は送信されません。</p>
+
+<div id="ask">
+<div class="dots" id="dots" aria-hidden="true"></div>
+<p class="cnt" id="step" aria-live="polite"></p>
+
+<section class="q" data-q="mode"><h2 tabindex="-1">知りたいのは、どれですか？ <button type="button" class="i" data-tip="これから使う制度を調べるか、前に使った分をあとから払う（追納）かを選びます。" aria-label="説明">i</button></h2>
+<label class="a"><input type="radio" name="mode" value="s"><span>学生なので、待ってもらいたい<small>学生納付特例。20歳以上の学生が使えます</small></span></label>
+<label class="a"><input type="radio" name="mode" value="l"><span>収入が少なくて、払うのがきびしい<small>免除・納付猶予。学生でない人が使えます</small></span></label>
+<label class="a"><input type="radio" name="mode" value="t"><span>前に使った分を、あとから払うか迷っている<small>追納。いくらかかって、いくら年金がふえるか</small></span></label>
+</section>
+
+<section class="q" data-q="kind"><h2 tabindex="-1">前に使った制度は、どれですか？ <button type="button" class="i" data-tip="日本年金機構から届いた「承認通知書」に書いてあります。" aria-label="説明">i</button></h2>
+<label class="a"><input type="radio" name="kind" value="g"><span>学生納付特例<small>学生のときに使ったもの</small></span></label>
+<label class="a"><input type="radio" name="kind" value="y"><span>納付猶予<small>50歳未満の人が使えるもの</small></span></label>
+<label class="a"><input type="radio" name="kind" value="z"><span>全額免除</span></label>
+<label class="a"><input type="radio" name="kind" value="q3"><span>4分の3免除</span></label>
+<label class="a"><input type="radio" name="kind" value="h"><span>半額免除</span></label>
+<label class="a"><input type="radio" name="kind" value="q1"><span>4分の1免除</span></label>
+</section>
+
+<section class="q" data-q="inc"><h2 tabindex="-1">前の年の収入はいくらですか？ <button type="button" class="i" data-tip="使えるかどうかは、前の年の所得で決まります。バイト代も収入にふくみます。" aria-label="説明">i</button></h2>
+<p class="hint">※入力しなかった項目は「0」として計算します。</p>
+<div class="fld"><div class="lbl"><label for="a" id="l-a">前の年の年収</label> <button type="button" class="i" data-tip="給料・バイト代の合計で、税金などが引かれる前の金額です。源泉徴収票の「支払金額」です。親からの仕送りや奨学金は入れません。" aria-label="説明">i</button></div><div class="tm"><input id="a" type="number" inputmode="numeric" min="0" step="1" placeholder="例: 800000"><span>円</span></div><p class="hint">バイト代は、全部のバイトを合計します。仕送りと奨学金は入れません。</p></div>
+<div class="fld"><div class="lbl"><label for="an">あなたが扶養している人の数</label> <button type="button" class="i" data-tip="あなたの収入で生活している、子どもなどの人数です。ふつうの学生は0人です。" aria-label="説明">i</button></div><div class="tm"><input id="an" type="number" inputmode="numeric" min="0" step="1" placeholder="0"><span>人</span></div></div>
+<div id="f-low"><label class="a"><input type="checkbox" id="lost"><span>仕事をやめた・失業した<small>離職票などを出すと、前の年の収入を0円として見てもらえます</small></span></label>
+<label class="a"><input type="checkbox" id="old"><span>50歳以上<small>納付猶予は50歳未満の人だけです</small></span></label>
+<label class="a"><input type="checkbox" id="h-sp"><span>結婚している</span></label>
+<div id="f-sp"><div class="fld"><div class="lbl"><label for="sp">配偶者の前の年の年収</label> <button type="button" class="i" data-tip="夫や妻の、給料の合計です。" aria-label="説明">i</button></div><div class="tm"><input id="sp" type="number" inputmode="numeric" min="0" step="1" placeholder="0"><span>円</span></div></div>
+</div><label class="a"><input type="checkbox" id="h-he"><span>世帯主は、自分ではない<small>親といっしょに住んでいる人など</small></span></label>
+<div id="f-he"><div class="fld"><div class="lbl"><label for="he">世帯主の前の年の年収</label> <button type="button" class="i" data-tip="住民票でいちばん上に書いてある人の、給料の合計です。" aria-label="説明">i</button></div><div class="tm"><input id="he" type="number" inputmode="numeric" min="0" step="1" placeholder="0"><span>円</span></div></div>
+<div class="fld"><div class="lbl"><label for="hn">世帯主が扶養している人の数</label> <button type="button" class="i" data-tip="世帯主の収入で生活している家族の人数です。あなたが入っていれば、あなたも数えます。" aria-label="説明">i</button></div><div class="tm"><input id="hn" type="number" inputmode="numeric" min="0" step="1" placeholder="0"><span>人</span></div></div>
+</div></div></section>
+
+<section class="q" data-q="term"><h2 tabindex="-1" id="term-h">いつからいつまでですか？ <button type="button" class="i" data-tip="国民年金は20歳になった月（誕生日が1日の人はその前の月）から払います。" aria-label="説明">i</button></h2>
+<p class="hint" id="term-p"></p>
+<div class="fld"><p class="lbl">はじめの月 <button type="button" class="i" data-tip="制度を使いはじめる（使いはじめた）月です。" aria-label="説明">i</button></p><div class="ymr"><select id="sy" aria-label="はじめの月の年"></select><select id="sm" aria-label="はじめの月の月"></select></div></div>
+<div class="fld"><p class="lbl">終わりの月 <button type="button" class="i" data-tip="制度を使う最後の月です。この月もふくみます。" aria-label="説明">i</button></p><div class="ymr"><select id="ey" aria-label="終わりの月の年"></select><select id="em" aria-label="終わりの月の月"></select></div></div>
+</section>
+
+<section class="q" data-q="tax"><h2 tabindex="-1">あとから払うころの、所得税は何％？ <button type="button" class="i" data-tip="追納したお金は社会保険料控除になり、その分だけ税金が安くなります。住民税の10％も合わせて計算します。" aria-label="説明">i</button></h2>
+<label class="a"><input type="radio" name="tax" value="5"><span>5％・わからない<small>はたらき始めの会社員に多い率です</small></span></label>
+<label class="a"><input type="radio" name="tax" value="10"><span>10％</span></label>
+<label class="a"><input type="radio" name="tax" value="20"><span>20％</span></label>
+<label class="a"><input type="radio" name="tax" value="-1"><span>税金はかからない<small>学生や、収入が少ない人</small></span></label>
+</section>
+
+<div class="nv" id="nv"><button type="button" class="ghost" id="back">もどる</button><button type="button" id="next">つぎへ</button></div>
+<p class="err" id="err" aria-live="polite"></p>
+</div>
+
+<div id="out">
+<h2 class="sub" id="out-h" tabindex="-1" style="margin-top:.4em">あなたの答え <button type="button" class="i" data-tip="押すと、その質問だけ直せます。直したあとは、すぐ結果にもどれます。" aria-label="説明">i</button></h2>
+<div class="chips" id="chips"></div>
+
+<div class="res" id="r-main"><div class="lb">計算のめやす <button type="button" class="i" data-tip="入れてもらった収入と期間から計算しています。使えるかどうかは、日本年金機構の審査で決まります。" aria-label="説明">i</button></div><div class="big" id="big"></div><div class="sub" id="big-s"></div></div>
+<h2 class="sub">くらべると <button type="button" class="i" data-tip="「年金（1年）」は、全部払ったときより、65歳からの1年の年金がいくら少なくなるかです。「障害年金」は、病気やけがで障害が残ったときの年金の条件に、その期間が数えられるかです。" aria-label="説明">i</button></h2>
+<table id="cmp"></table>
+<div id="r-warn" style="margin-top:14px"></div>
+
+<div id="w-pay"><h2 class="sub">あとから払うと、いくら？ <button type="button" class="i" data-tip="追納の金額です。年度ごとに1か月分の金額と期限がちがいます。古い分から払うのが基本です。" aria-label="説明">i</button></h2>
+<ul class="tot" id="pay"></ul></div>
+<div id="w-age"><h2 class="sub">追納は得？ <button type="button" class="i" data-tip="65歳から受け取ったときに、ふえる年金の合計から、追納で払った金額（安くなる税金を引いたあと）を引いたものです。年金にかかる税金や、物価の変化は入れていません。" aria-label="説明">i</button></h2>
+<ul class="tot" id="age"></ul></div>
+<h2 class="sub">手続きのしかた <button type="button" class="i" data-tip="申しこみから結果までの順番です。" aria-label="説明">i</button></h2>
+<ol class="flow" id="flow"></ol>
+<h2 class="sub">計算のしかた <button type="button" class="i" data-tip="日本年金機構の式と金額にあてはめています。端数のあつかいで、少しずれることがあります。" aria-label="説明">i</button></h2>
+<ul class="eq" id="eq"></ul>
+
+<h2 class="sub">公式のページ <button type="button" class="i" data-tip="このツールを作るときに確かめたページです。" aria-label="説明">i</button></h2>
+<ul class="lk"><li><a href="https://www.nenkin.go.jp/service/kokunen/menjo/20150514.html" target="_blank" rel="noopener">学生納付特例制度（日本年金機構）</a></li><li><a href="https://www.nenkin.go.jp/service/kokunen/menjo/20150428.html" target="_blank" rel="noopener">免除・納付猶予制度（日本年金機構）</a></li><li><a href="https://www.nenkin.go.jp/service/kokunen/menjo/20150331.html" target="_blank" rel="noopener">追納制度（日本年金機構）</a></li></ul>
+<p class="src">2026年度の保険料・追納の金額・年金の満額で計算しています（最終確認 2026年12月26日）。めやすなので、正しい金額は年金事務所か「ねんきんネット」で確かめてください。</p>
+<div class="nv one"><button type="button" class="ghost" id="again">質問にもどる</button></div>
+</div>
+
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>払えないとき、何もしないのがいちばん損</h2>
+<p>20歳になると、学生でも国民年金に入ります。2026年度の保険料は1か月<b>17,920円</b>です。払えないときは、学生なら<mark class="t">学生納付特例</mark>、学生でない人は<mark class="t">免除</mark>や<mark class="t">納付猶予</mark>を申しこめます。<mark class="k">何もしないで未納にすると、事故や病気で障害が残ったときの障害年金を、もらえないことがあります。</mark></p>
+<h2>学生納付特例が使える人</h2>
+<p>前の年の所得が<b>128万円</b>以下（扶養する人がいれば1人につき38万円を足す）の学生です。給料だけの人なら、年収でおよそ<b>194万円</b>までです。見られるのは本人の所得だけで、親の収入は関係ありません。申しこみは毎年度いります。</p>
+<h2>将来の年金はいくら減る？</h2>
+<p>年金の満額は、40年（480か月）払って1年に<b>847,300円</b>です。1か月分は、1年の年金のおよそ<b>1,765円</b>にあたります。学生納付特例を24か月使って、あとから払わないと、年金は1年に<b>42,365円</b>少なくなります。全額免除なら、半分は年金に入るので、減る金額も半分です。</p>
+<h2>追納はお得？</h2>
+<p>あとから払うことを<mark class="t">追納</mark>といい、<b>10年以内</b>ならできます。税金の割引がなくても、65歳から<b>約10年</b>受け取ると元がとれる計算です。<mark class="k">使った年度の次の年度から数えて3年度目に入ると、上乗せがつくので、払うなら早めがお得です。</mark>働き始めてから払うと、払った分だけ所得税と住民税も安くなります。</p>
+<h2>未納とのちがい</h2>
+<p>学生納付特例や免除の期間は、年金をもらうための条件（10年）に数えられます。未納の期間は数えられず、2年をすぎるとあとから払うこともできません。</p>
+<p>このツールは、決まった式でめやすを出すものです。内容は<b>2026年12月</b>に、日本年金機構と町田市のページをもとに確かめました。</p>
+</section>
+<div id="related"></div>
+</main>
+<footer>© べんりツール箱</footer>
+<dialog id="howto" class="help">
+<h2>使い方</h2>
+<ol><li>「待ってもらいたい」か「あとから払うか迷っている」かを選びます。</li><li>前の年の収入と、使う期間を入れます。</li><li>使えそうな制度、年金の変わり方、追納の金額が出ます。答えはあとから直せます。</li></ol>
+<div class="tips">これまでの期間は「ねんきんネット」や「ねんきん定期便」で確かめられます。</div>
+<button class="close">閉じる</button>
+</dialog>
+<script>
+// 国民年金の学生納付特例・免除・追納。数字の確認元は docs/hoken-map.md。LAW は毎年4月に新しい年度へ
+const LAW={checked:'2026-12-26',full:847300, // 老齢基礎年金の満額（1年・2026年度）
+  fee:{2026:17920,2027:18290}, // 国民年金保険料（1か月）。先の年度は、わかっている最後の金額で計算
+  part:{q3:4480,h:8960,q1:13440}, // 一部免除の人が払う1か月分（2026年度）
+  // 2026年度中に追納する1か月分。年度ごとに 全額（学特・猶予・全額免除）, 4分の3免除, 半額免除, 4分の1免除。毎年4月に入れかえる
+  tsui:{2016:[16850,12630,8420,4210],2017:[17070,12800,8530,4260],2018:[16900,12670,8450,4220],2019:[16950,12720,8470,4240],2020:[17070,12800,8530,4260],2021:[17110,12830,8550,4270],2022:[16990,12740,8490,4250],2023:[16770,12580,8380,4190],2024:[16980,12730,8490,4240],2025:[17510,13130,8750,4380]}};
+// 制度: n=名前, w=年金に入る割合（8分のいくつ）, i=追納の表の列
+const KIND={g:{n:'学生納付特例',w:0,i:0},y:{n:'納付猶予',w:0,i:0},z:{n:'全額免除',w:4,i:0},q3:{n:'4分の3免除',w:5,i:1},h:{n:'半額免除',w:6,i:2},q1:{n:'4分の1免除',w:7,i:3}};
+// 月は「年×12＋月−1」の通し番号で持つ
+const ym=(y,m)=>y*12+m-1,fyOf=t=>Math.floor((t-3)/12),mj=t=>`${Math.floor(t/12)}年${t%12+1}月`;
+// 年度 y の分をあとから払うときの1か月分。先の年度の分は、保険料から一部免除で払う分を引く
+function price(y,k){const T=LAW.tsui[y];if(T)return T[KIND[k].i];const f=LAW.fee[Math.min(2027,Math.max(2026,y))];return LAW.part[k]?f-LAW.part[k]:f}
+// from〜to 月の分を、now 月に追納するとき。年度ごとに分け、10年をすぎた月は払えない
+function tsuinou(from,to,k,now){const R=[];let late=0;
+  for(let t=from;t<=to;t++){if(t<now-120){late++;continue}const y=fyOf(t);let r=R[R.length-1];if(!r||r.y!==y)R.push(r={y,n:0,p:price(y,k),free:ym(y+3,3),end:t+120});r.n++}
+  return{R,late,n:R.reduce((a,r)=>a+r.n,0),cost:R.reduce((a,r)=>a+r.n*r.p,0)}}
+// 年金（1年分）のうち、n か月ぶんで変わる金額。e=8分のいくつ
+const nen=(n,e=8)=>Math.round(LAW.full*n*e/8/480);
+// 給料だけの人の所得（給与所得控除後）。y=収入の年。2026年の分から最低の控除が74万円
+function shotoku(g,y){g=Math.floor(g);const n=y>=2026;
+  if(g<=(n?2200000:1900000))return Math.max(0,g-(n?740000:650000));
+  if(g<6600000){const a=Math.floor(g/4000)*4000;return g<3600000?a*.7-80000:a*.8-440000}
+  return g<8500000?Math.floor(g*.9-1100000):g-1950000}
+// 使える制度をしらべる。me・sp・he = 本人・配偶者・世帯主の {s:所得, n:扶養の人数}（いなければ null）
+const okStu=me=>me.s<=1280000+380000*me.n;
+function okLow(me,sp,he,old){const all=[me,sp,he].filter(Boolean),z=p=>p.s<=(p.n+1)*350000+320000,f=b=>all.every(p=>p.s<=b+380000*p.n);
+  return[['z',all.every(z)],['y',!old&&[me,sp].filter(Boolean).every(z)],['q3',f(880000)],['h',f(1280000)],['q1',f(1680000)]].filter(x=>x[1]).map(x=>x[0])}
+
+const $=id=>document.getElementById(id),rv=n=>{const e=document.querySelector(`input[name=${n}]:checked`);return e?e.value:''};
+const yen=n=>Math.floor(n).toLocaleString('ja-JP')+'円',jd=s=>{const[y,m,d]=s.split('-');return `${+y}年${+m}月${+d}日`};
+const pv=id=>{const x=parseFloat($(id).value);return isFinite(x)&&x>0?x:0},mode0=()=>rv('mode');
+const N0=(()=>{const d=new Date();return ym(d.getFullYear(),d.getMonth()+1)})(),Y0=Math.floor(N0/12)-1; // N0=今月、Y0=審査に使う「前の年」
+for(const x of['sy','ey']){let h='<option value="">年</option>';for(let y=Y0-11;y<=Y0+8;y++)h+=`<option value="${y}">${y}年（${y>=2019?'令和'+(y===2019?'元':y-2018):'平成'+(y-1988)}年）</option>`;$(x).innerHTML=h}
+for(const x of['sm','em'])$(x).innerHTML='<option value="">月</option>'+Array.from({length:12},(_,i)=>`<option value="${i+1}">${i+1}月</option>`).join('');
+
+// ---- 質問の進み方 ----
+const Q=['mode','kind','inc','term','tax'],NM={mode:'知りたいこと',kind:'使った制度',inc:'収入',term:'期間',tax:'所得税'};
+const list=()=>Q.filter(q=>q==='kind'?mode0()==='t':q==='inc'?mode0()!=='t':true);
+let cur='mode',edit=false,last=null;
+const SK='benri-nenkin-step',keep=v=>{try{if(localStorage.getItem('bt-memo-off')!=='1')localStorage.setItem(SK,v)}catch(e){}};
+const span=()=>({f:ym(+$('sy').value,+$('sm').value),t:ym(+$('ey').value,+$('em').value)});
+function check(q){
+  if(q==='mode'&&!mode0())return'どれか1つを選んでください。';
+  if(q==='kind'&&!rv('kind'))return'どれか1つを選んでください。';
+  if(q==='inc'){for(const x of['a','sp','he'])if(pv(x)&&pv(x)<10000)return'金額が小さすぎるようです。「80万円」なら 800000 と入れてください。';if(['an','hn'].some(x=>pv(x)>15))return'人数を確かめてください。'}
+  if(q==='term'){if(['sy','sm','ey','em'].some(x=>!$(x).value))return'はじめの月と終わりの月を、どちらも選んでください。';const s=span();if(s.t<s.f)return'終わりの月が、はじめの月より前になっています。';if(mode0()==='t'&&s.t>N0)return'追納できるのは、もう使った月の分だけです。終わりの月を、今月までにしてください。'}
+  if(q==='tax'&&!rv('tax'))return'どれか1つを選んでください。わからなければ「5％」で大丈夫です。';
+  return''}
+function sync(){const m=mode0();$('f-low').hidden=m!=='l';$('f-sp').hidden=!$('h-sp').checked;$('f-he').hidden=!$('h-he').checked;$('l-a').textContent=`あなたの${Y0}年の年収`;
+  $('term-h').firstChild.textContent=m==='t'?'その制度を使ったのは、いつからいつまでですか？ ':m==='s'?'学生のあいだ、いつからいつまで使いますか？ ':'いつからいつまで使いますか？ ';
+  $('term-p').textContent=m==='s'?'20歳になった月から、卒業する年の3月までを選ぶ人が多いです。':m==='t'?'「ねんきんネット」や、日本年金機構から届いたはがきで確かめられます。':'まだ決まっていなければ、だいたいで大丈夫です。'}
+function show(focus){
+  const L=list();if(!L.includes(cur))cur='mode';const i=L.indexOf(cur);
+  document.querySelectorAll('.q').forEach(s=>s.hidden=s.dataset.q!==cur);
+  $('dots').innerHTML=L.map((_,k)=>`<i class="${k<=i?'d':''}"></i>`).join('');$('step').textContent=`しつもん ${i+1}／${L.length}`;
+  $('back').hidden=!i&&!edit;$('nv').classList.toggle('one',!i&&!edit);
+  $('back').textContent=edit?'結果にもどる':'もどる';$('next').textContent=edit?'直して結果を見る':i===L.length-1?'結果を見る':'つぎへ';
+  $('err').textContent='';sync();
+  if(focus){document.querySelector(`.q[data-q=${cur}] h2`).focus({preventScroll:true});$('dots').scrollIntoView({block:'start'})}}
+function mode(res,focus){document.body.className=res?'showing':'asking';keep(res?'out':cur);
+  if(res){result();if(focus){$('out-h').focus({preventScroll:true});$('out-h').scrollIntoView({block:'start'})}}else show(focus)}
+const firstBad=()=>list().find(q=>check(q));
+function finish(){const bad=firstBad();if(bad){const m=check(bad);cur=bad;mode(false,true);$('err').textContent=m;return}edit=false;mode(true,true)}
+$('next').addEventListener('click',()=>{const e=check(cur);if(e){$('err').textContent=e;return}
+  const L=list(),i=L.indexOf(cur);
+  // 直した答えで質問がふえたら、つづけて聞く
+  if(edit){const m=L.slice(i+1).find(q=>check(q));if(m){cur=m;mode(false,true);return}}
+  if(edit||i===L.length-1)finish();else{cur=L[i+1];mode(false,true)}});
+$('back').addEventListener('click',()=>{if(edit){finish();return}const L=list(),i=L.indexOf(cur);if(i>0){cur=L[i-1];mode(false,true)}});
+$('chips').addEventListener('click',e=>{const b=e.target.closest('[data-e]');if(!b)return;edit=true;cur=b.dataset.e;mode(false,true)});
+$('again').addEventListener('click',()=>{edit=false;cur='mode';mode(false,true)});
+// ---- 結果 ----
+function result(){
+  const m=mode0(),s=span(),W=[],E=[],months=s.t-s.f+1,tax=+rv('tax'),rate=tax<0?0:tax+10,me={s:$('lost').checked&&m==='l'?0:shotoku(pv('a'),Y0),n:pv('an')};
+  // 使えそうな制度（先頭をおもな結果に使う）
+  let can=m==='t'?[rv('kind')]:m==='s'?(okStu(me)?['g']:[]):okLow(me,$('h-sp').checked?{s:shotoku(pv('sp'),Y0),n:0}:null,$('h-he').checked?{s:shotoku(pv('he'),Y0),n:pv('hn')}:null,$('old').checked);
+  const k=can[0]||'',K=KIND[k],full=nen(months);
+  const C={mode:{s:'学生のあいだ',l:'払うのがきびしい',t:'あとから払うか'}[m],kind:K?K.n:'',inc:pv('a')?`${Math.round(pv('a')/1e4)}万円`:'0円',term:`${mj(s.f)}〜${mj(s.t)}`,tax:{'-1':'かからない'}[tax]||tax+'％'};
+  $('chips').innerHTML=list().map(q=>`<button type="button" data-e="${q}">${NM[q]}: <b>${C[q]}</b></button>`).join('');
+  $('w-pay').hidden=$('w-age').hidden=!k;$('r-main').classList.toggle('late',!k);
+  const T=k?tsuinou(s.f,s.t,k,N0):null,gain=k?nen(T.n,8-K.w):0,lose=k?nen(months,8-K.w):0,back=k?Math.floor(T.cost*rate/100):0,net=k?T.cost-back:0,yrs=gain?net/gain:0;
+  if(m==='t'){
+    $('big').textContent=T.n?`年金が1年に ${yen(gain)} ふえる`:'もう追納できない期間です';$('r-main').classList.toggle('late',!T.n);$('w-pay').hidden=$('w-age').hidden=!T.n;
+    $('big-s').innerHTML=T.n?`${T.n}か月分を追納するのに ${yen(T.cost)} かかります。`+(back?`税金が${yen(back)}ほど安くなるので、実際は${yen(net)}ほどの負担です。`:'')+`65歳から<b>約${yrs.toFixed(1)}年</b>受け取ると、元がとれます。`:'追納できるのは、10年前の同じ月の分までです。';
+  }else if(!k){$('big').textContent=m==='s'?'学生納付特例は使えなさそうです':'免除・猶予は使えなさそうです';
+    $('big-s').textContent=m==='s'?`所得が、線の ${yen(1280000+380000*me.n)} をこえています。社会保険料を引いたあとの所得で決まるので、近い人は窓口で確かめてください。`:'所得が、いちばんゆるい線をこえています。仕事をやめた人は「失業した」にチェックを入れると、使えることがあります。';
+  }else{$('big').textContent=`${K.n}が使えそうです`;const pay=LAW.part[k];
+    $('big-s').innerHTML=(pay?`1か月 ${yen(pay)} だけ払います。`:`${months}か月のあいだ、払わなくてよくなります。`)+`そのままだと、65歳からの年金は1年に ${yen(lose)} 少なくなります。あとから ${yen(T.cost)} を払えば、もとにもどせます。`}
+  // くらべる表（使える制度・全部払う・何もしない）
+  const row=(n,p,y,o,c='')=>`<tr${c}><th>${n}</th><td>${p}</td><td>${y}</td><td>${o}</td></tr>`,mi=v=>v?'−'+yen(v):'へらない';
+  let feeAll=0;for(let t=s.f;t<=s.t;t++){const y=fyOf(t);feeAll+=LAW.fee[Math.min(2027,Math.max(2026,y))]}
+  const past=s.f<ym(2026,4),R=[];
+  if(m!=='t'){can.forEach((c,i)=>R.push(row(KIND[c].n,LAW.part[c]?`月${yen(LAW.part[c])}`:'0円',mi(nen(months,8-KIND[c].w)),'○',i?'':' class="win"')));
+    R.push(row('ふつうに払う',past?'月17,920円など':`合計${yen(feeAll)}`,'へらない','○'),row('何もしない（未納）','0円',mi(full),'<b class="ng">✕のことも</b>'))}
+  else R.push(row('追納する',yen(T.cost),mi(T.late?nen(T.late,8-K.w):0),'○',' class="win"'),row('このまま','0円',mi(lose),'○'));
+  $('cmp').innerHTML=`<thead><tr><th></th><th>払うお金</th><th>年金（1年）</th><th>障害年金</th></tr></thead><tbody>${R.join('')}</tbody>`;
+  if(k&&T.n){
+    $('pay').innerHTML=T.R.map(r=>`<li><span><b>${r.y}年度の${r.n}か月分</b><small>${N0>r.free?'上乗せあり':`${mj(r.free)}までなら上乗せなし`}・${mj(r.end)}までに払わないと、払えなくなる</small></span><b>${yen(r.n*r.p)}</b></li>`).join('')+`<li class="win"><span><b>合計（${T.n}か月）</b></span><b>${yen(T.cost)}</b></li>`;
+    $('age').innerHTML=[75,80,85,90].map(a=>{const d=gain*(a-65)-net;return`<li class="${d>=0?'win':''}"><span>${a}歳まで受け取る</span><b>${d>=0?'＋':'−'}${yen(Math.abs(d))}</b></li>`}).join('');
+    E.push(`<b>ふえる年金</b>: 満額 ${yen(LAW.full)} × ${T.n}か月 ÷ 480か月`+(K.w?` × 8分の${8-K.w}（${K.n}は、もともと8分の${K.w}が年金に入っている）`:'')+` ＝ 1年 <b>${yen(gain)}</b>`);
+    E.push(`<b>追納の金額</b>: ${T.R.map(r=>`${r.y}年度 ${yen(r.p)} × ${r.n}か月`).join(' ＋ ')} ＝ <b>${yen(T.cost)}</b>`);
+    if(back)E.push(`<b>安くなる税金</b>: ${yen(T.cost)} ×（所得税 ${tax}％ ＋ 住民税 10％）＝ およそ <b>${yen(back)}</b>`);
+    E.push(`<b>元がとれるまで</b>: ${yen(net)} ÷ ${yen(gain)} ＝ 約<b>${yrs.toFixed(1)}年</b>（65歳から受け取るとき、約${Math.ceil(65+yrs)}歳）`)}
+  if(m!=='t'){E.push(`<b>あなたの所得</b>: `+($('lost').checked&&m==='l'?'失業の特例で 0円として見てもらえます':`${Y0}年の年収 ${yen(pv('a'))} → 所得 ${yen(me.s)}`));
+    if(m==='s')E.push(`<b>学生納付特例の線</b>: 128万円`+(me.n?` ＋ 38万円 × ${me.n}人`:'')+` ＝ ${yen(1280000+380000*me.n)} 以下（家族の収入は関係なし）`);
+    else E.push(`<b>全額免除・納付猶予の線</b>: （扶養の人数 ＋ 1）× 35万円 ＋ 32万円。あなたは ${yen((me.n+1)*350000+320000)} 以下`,'<b>一部免除の線</b>: 4分の3免除 88万円、半額免除 128万円、4分の1免除 168万円（扶養が1人いるごとに、およそ38万円ふえる）')}
+  if(!E.length)E.push('10年をすぎた月は追納できないので、計算する金額がありません。');
+  $('eq').innerHTML=E.map(a=>`<li>${a}</li>`).join('');
+  if(m!=='t'){W.push('事故や病気の<b>前</b>に申しこんでおくことが大切です。未納のまま大きなけがをすると、あとから申しこんでも<b>障害年金をもらえない</b>ことがあります。');
+    if(s.f<N0-25)W.push(`さかのぼって申しこめるのは、2年1か月前までです。${mj(N0-25)}より前の分は、もう申しこめないことがあります。`);
+    if(k&&LAW.part[k])W.push('一部免除は、残りの分を払わないと<b>未納と同じ</b>あつかいになります。');
+    if(m==='s')W.push('学生納付特例は、<b>1年度ごと</b>（4月〜3月）に申しこみます。毎年わすれずに出しましょう。学生のあいだは、免除や納付猶予は使えません。');
+    else W.push('免除・猶予は、<b>7月から次の年の6月まで</b>が1回分です。1月〜6月分は、もう1年前の収入で審査されます。','社会保険料などを引いたあとの所得で決まるものがあるので、線に近い人は窓口で確かめてください。')}
+  if(k&&K.w===0)W.push(`${K.n}の期間は、年金をもらうための<b>10年</b>には数えられますが、金額には入りません。`);
+  if(T&&T.late)W.push(`10年をすぎた${T.late}か月分は、もう追納できないので計算に入れていません。`);
+  if(k&&T.R.some(r=>r.y>2027))W.push('2028年度からの保険料はまだ決まっていないので、2027年度の 18,290円で計算しています。');
+  if(k&&T.R.some(r=>r.free>=N0))W.push('使った年度の次の年度から数えて3年度目に入ると、追納の金額に<b>上乗せ</b>がつきます。払うなら、その前がお得です。');
+  if(back)W.push('追納したお金は、年末調整か確定申告で<b>社会保険料控除</b>になります。証明書をなくさないようにしましょう。');
+  if(m==='t')W.push('追納しなくても、60〜64歳のあいだに国民年金へ<b>任意加入</b>して、足りない月をうめる方法もあります（40年に足りず、会社の厚生年金に入っていない人）。');
+  if(k)W.push('年金の満額と保険料は毎年変わります。ここでは2026年度の満額で計算しています。');
+  $('flow').innerHTML=(m==='t'?[['申しこむ','「国民年金保険料追納申込書」を、年金事務所に出します（郵送もできます）。'],['納付書が届く','承認されると届きます。古い月の分から払うのが基本です。まとめても、1か月ずつでも払えます。'],['控除の手続きをする','その年の年末調整か確定申告で、払った金額を書きます。']]
+    :[['申しこむ',m==='s'?'マイナポータルか、市区町村の窓口・年金事務所・学校（取りあつかいがある学校だけ）で申しこみます。学生証の写しなどがいります。':'マイナポータルか、市区町村の窓口・年金事務所で申しこみます。失業した人は、離職票などの写しもいります。'],['結果が届く','日本年金機構から、はがきなどで届きます。それまでに届いた納付書は、捨てずに取っておきましょう。'],['あとから払うか決める','10年以内なら追納できます。このページの「あとから払う」で計算できます。']]).map(a=>`<li><b>${a[0]}</b>${a[1]}</li>`).join('');
+  $('r-warn').innerHTML=`<div class="warn"><b>気をつけること</b><ul>${W.map(a=>`<li>${a}</li>`).join('')}</ul></div>`;
+  last={t:$('big').textContent,x:k&&T.n?`追納の金額（${T.n}か月分）: ${yen(T.cost)}\nふえる年金: 1年に${yen(gain)}\n`:''}}
+document.querySelector('main').addEventListener('change',e=>{if(!e.target.closest('#ask'))return;$('err').textContent='';sync();if(document.body.className==='showing'){if(firstBad()){cur=firstBad();mode(false)}else result()}else if(['mode'].includes(e.target.name))show()});
+window.btShare=()=>{if(document.body.className!=='showing'||!last)return'';return `国民年金: ${last.t}\n${last.x}\n※計算しためやすです`};
+show();
+// 覚えておいた答えがもどったあと、前の続きから
+window.addEventListener('load',()=>{let k='';try{if(localStorage.getItem('bt-memo-off')!=='1')k=localStorage.getItem(SK)||''}catch(e){}
+  sync();const L=list();if(k==='out'&&!firstBad())mode(true);else if(L.includes(k)&&!L.slice(0,L.indexOf(k)).some(q=>check(q))){cur=k;show()}});
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
