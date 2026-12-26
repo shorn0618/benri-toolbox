@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ババ抜き・ジジ抜き（無料トランプ）｜相手の表情を読む、コンピューター対戦！ | べんりツール箱</title>
+<meta name="description" content="アプリなしですぐ遊べる無料のババ抜き！コンピューター3人と対戦。札をさわると相手の表情が変わる、かけひきつき。自分の札をつき出してさそうことも可能。ジジ抜きにも切りかえられます。成績の記録と、とちゅうからの再開つき。ルールとコツもやさしく説明します。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.note{font-size:.85rem;color:var(--sub)}
+.opts>div{min-width:0}
+.opts h3{font-size:.95rem;margin:4px 0 0;display:flex;align-items:center;gap:6px}
+.md{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0 12px}
+.md.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.md label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-align:center;min-height:46px;padding:6px 4px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:700;font-size:.9rem;line-height:1.35;cursor:pointer}
+.md small{font-weight:500;font-size:.72rem;color:var(--sub)}
+.md input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0}
+.md label:has(input:checked){background:var(--accent);color:#fff;border-color:var(--accent)}
+.md label:has(input:checked) small{color:#dbeafe}
+.md label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts .md{margin:0}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g2>div{min-width:0}
+.tm{display:flex;align-items:center;gap:6px}
+.opts .tm input{width:100%;min-width:0;font-size:16px}
+.opts select{width:100%;font-size:16px}
+.tm span{flex:none;font-size:.9rem;white-space:nowrap}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.quick button{padding:6px 11px;font-size:.84rem;min-height:36px;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.7rem;font-weight:800;color:#1d4ed8;line-height:1.35;overflow-wrap:anywhere}
+.res .big small{font-size:.95rem;font-weight:600;color:var(--sub)}
+.res .sub{margin:6px 0 0;font-size:.92rem;line-height:1.8}
+.res svg{display:block;width:100%;height:auto;margin:10px 0 2px}
+.res ol,.res ul{margin:8px 0 0;padding-left:1.4em;line-height:1.8;font-size:.95rem}
+.warn{color:#b45309;font-weight:700;line-height:1.6;margin:6px 0 0;font-size:.92rem}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+.tw table{width:100%;border-collapse:collapse;font-size:.9rem}
+.tw th,.tw td{border-bottom:1px solid var(--line);padding:8px;text-align:right;white-space:nowrap}
+.tw th:first-child,.tw td:first-child{text-align:left}
+.tw th{background:#f8fafc;color:var(--sub);font-size:.8rem}
+.tw tr:last-child td{border-bottom:0}
+.tw tr.on td{background:#eff6ff;font-weight:700}
+.md.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g2{align-items:end}
+@media(max-width:350px){.md label{font-size:.8rem}.md small{font-size:.66rem}}
+main{padding-top:10px}.h1row h1{font-size:1.3rem}main p.lead{margin:0 0 4px;font-size:.84rem;line-height:1.4}.lbl{margin-bottom:4px}[hidden]{display:none!important}
+#app{--p:#1f6b45;--t:#fff;--e:#ffffff1c;--x:#ffffff66;--n:#fde047;background:var(--p);color:var(--t);border-radius:16px;padding:8px;margin:0 -10px 12px}#app.l-plain{--p:#e2e8f0;--t:#1f2328;--e:#ffffff99;--x:#94a3b8;--n:#2563eb}#app.l-night{--p:#0f172a;--e:#ffffff12;--x:#64748b}
+.b2{display:grid;grid-template-columns:1.6fr 1fr;gap:8px;margin-top:6px}#app .b2 button,#sk{min-height:46px;background:#fff;color:#1f2328;font-weight:800;font-size:.94rem;padding:2px 6px}#app .b2 button:disabled{opacity:.45}#sk{width:100%;margin-top:6px}
+#rs:not([hidden])~#hd,#rs:not([hidden])~.lb0{display:none}#pl small{white-space:nowrap}#rs{background:#fff;color:#1f2328;border-radius:12px;padding:10px 12px;text-align:center;margin-bottom:8px}#rs h2{margin:0;font-size:1.2rem;border:0;padding:0}#rl{list-style:none;margin:6px 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;font-size:.92rem}#rl li{margin:0}#rl .me{font-weight:800;color:#1d4ed8}#rn{font-size:.82rem;margin:0 0 6px}#rn:empty{display:none}#nx,#go{width:100%;min-height:50px;font-weight:800}
+.sg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;background:#e9eef5;border-radius:12px;padding:3px}.sg button{min-height:44px;background:transparent;color:var(--sub);font-weight:700;font-size:.84rem;padding:2px}.sg [aria-pressed=true]{background:#fff;color:var(--text);box-shadow:0 1px 4px #0003}.cv{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.92rem;min-height:44px}.cv input{width:22px;height:22px;margin:0}.bs{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.84rem;line-height:1.6}#br{background:#e9eef5;color:var(--text);min-height:40px;font-size:.8rem;padding:2px 12px;flex:none}
+
+.h1row h1{white-space:nowrap}#pl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:6px}#pl>div{background:var(--e);border-radius:10px;padding:3px 4px;line-height:1.3;border:2px solid transparent;font-size:.86rem;text-align:center;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:0 4px}#pl .fa{grid-row:1/3;font-size:1.75rem;line-height:1.15}#pl small{font-size:.72rem;white-space:nowrap}#pl .now{border-color:var(--n)}#pl .out{opacity:.75}
+#fd{background:var(--e);border-radius:12px;text-align:center;padding:4px 6px 10px;height:164px}#fd small{display:block;font-size:.78rem;font-weight:700;min-height:1.5em;line-height:1.5}.bk{display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,56px));gap:8px 6px;justify-content:center;align-content:center;height:130px}.bk.one{display:flex;align-items:center;gap:8px}.k{background:#fff;color:#1f2328;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;box-shadow:0 1px 3px #0006}.bk .k{height:58px;min-height:0;padding:0}.bk.one .k{width:66px;height:94px;animation:po .3s ease-out}.bk.one .k b{font-size:1.7rem}.bk.one .k i{font-size:1.6rem}@keyframes po{from{transform:scale(1.25)}}
+#app .k.b{background:repeating-linear-gradient(45deg,#c2410c 0 5px,#ea580c 5px 10px);border:3px solid #fff}#app .k.b.on{transform:translateY(-8px);outline:4px solid #fde047}.k.s1,.k.s3{color:#d11a2a}.k.jk{color:#7c3aed}.k.jk b,.bk.one .k.jk b{font-size:.62rem;letter-spacing:-.05em}
+#ms{text-align:center;font-weight:700;font-size:.86rem;margin:5px 0;min-height:2.8em;line-height:1.4;display:grid;place-items:center}.lb0{font-size:.76rem;font-weight:700;margin:6px 0 0;text-align:center;opacity:.9}
+#hd{display:grid;grid-template-columns:repeat(var(--n,7),minmax(0,1fr));gap:10px 5px;min-height:62px;align-content:start;padding-top:10px}#hd p{grid-column:1/-1;text-align:center;font-weight:800;margin:14px 0}#hd .k{height:56px;min-height:0;padding:0;background:#fff;color:#1f2328;touch-action:manipulation;transition:transform .15s}#hd .k.s1,#hd .k.s3{color:#d11a2a}#hd .k.jk{color:#7c3aed}#hd .up{transform:translateY(-9px);outline:3px solid #fde047}#hd .hot{transform:translateY(-12px) scale(1.12);outline:4px solid #f97316;z-index:2}
+#app #go1{background:#f97316;color:#1f2328}.nt{font-size:.86rem;color:#b42318;font-weight:700;margin:6px 0 0}
+.guide mark.k{display:inline;box-shadow:none;line-height:inherit}
+@media(min-width:620px){#hd{grid-template-columns:repeat(14,minmax(0,1fr))}#hd .k{height:70px}}@media(max-width:350px){#pl .fa{font-size:1.35rem}#pl small{font-size:.64rem}#pl>div{font-size:.76rem}#hd .k{height:50px}.sg button{font-size:.74rem!important}}@media(prefers-reduced-motion:reduce){.bk.one .k{animation:none}#hd .k{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>ババ抜き</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">顔を読んで、ジョーカーをさけよう！</p>
+<div id="app"><div id="pl"></div><div id="fd"></div><p id="ms" role="status"></p>
+<div id="rs" hidden><h2 id="rt"></h2><ol id="rl"></ol><button type="button" id="nx">もう一度あそぶ</button></div>
+<div class="b2" id="b2"><button type="button" id="go1">札をえらぶ</button><button type="button" id="mx">🔀 まぜる</button></div>
+<p class="lb0">あなたの手札（押すと、つき出してさそえます）</p><div id="hd" aria-label="あなたの手札"></div><button type="button" id="sk" hidden>⏩ 終わりまで進める</button></div>
+<div class="opts"><p class="note" style="margin:0">※入力しなくても、すぐ遊べます。</p>
+<button type="button" id="go">🔄 はじめから配る</button><div><div class="lbl">あそび方 <button type="button" class="i" data-tip="ババ抜きは、ジョーカーを最後まで持っていた人の負けです。ジジ抜きは、ジョーカーの代わりに、はじめに1枚だけかくしてぬきます。その数字の1枚があまりますが、どの数字かは終わるまでだれにもわかりません。" aria-label="説明">i</button></div><div id="md" class="sg" role="group" aria-label="あそび方"><button type="button" data-v="0">🃏 ババ抜き</button><button type="button" data-v="1">👴 ジジ抜き</button></div><p id="nt" class="nt" hidden>つぎに配るときから変わります。</p></div><div><div class="lbl">相手の表情 <button type="button" class="i" data-tip="札をえらぶと、相手の顔が変わります。ジョーカーに手がのびると、にやっとします（😏）。「正直」はほとんど顔に出ます。「うそつき」は、3回に1回くらい、わざと逆の顔をします。「無表情」は、まったく変わりません。ジジ抜きでは、いつも無表情です。" aria-label="説明">i</button></div><div id="fc" class="sg" role="group" aria-label="相手の表情"><button type="button" data-v="1">🙂 正直</button><button type="button" data-v="2">😏 うそつき</button><button type="button" data-v="3">😐 無表情</button></div></div><div><div class="lbl">進む速さ <button type="button" class="i" data-tip="コンピューターが札を引く速さです。" aria-label="説明">i</button></div><div id="sp" class="sg" role="group" aria-label="進む速さ"><button type="button" data-v="1">ゆっくり</button><button type="button" data-v="2">ふつう</button><button type="button" data-v="3">はやい</button></div></div><div><div class="lbl">見た目 <button type="button" class="i" data-tip="テーブルの色です。いつでも変えられます。" aria-label="説明">i</button></div><div id="lk" class="sg" role="group" aria-label="見た目"><button type="button" data-v="mori">🟢 みどり</button><button type="button" data-v="plain">⬜ シンプル</button><button type="button" data-v="night">🌙 夜</button></div></div><div class="bs"><span id="rc"></span><button type="button" id="br">成績を消す</button></div></div>
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>「それ、取るの？」と、顔に出てしまう</h2>
+<p>最後の2枚。どちらかがジョーカーで、相手の指が左右にゆれる。ポーカーフェイスのつもりが、つい口もとがゆるんでしまう。<b>ババ抜き</b>のおもしろさは、カードよりも、こんなかけひきにあります。このページでは、コンピューター3人とすぐに遊べて、相手の<b>表情</b>も変わります。登録もアプリもいらない、無料のゲームです。</p>
+<h2>ルール</h2>
+<ul><li>トランプ52枚とジョーカー1枚を、4人で分けます。同じ数字の2枚は、はじめに自動ですてます</li><li>自分の番が来たら、となりの人の手札から1枚引きます。同じ数字がそろったら、2枚すてます</li><li>手札がなくなった人からあがり。<b>最後までジョーカーを持っていた人が負け</b>です</li></ul>
+<h2>操作のしかた</h2>
+<p>うら向きの札を1回押すとえらべて、相手の顔が変わります。<mark class="k">すぐに引かず、何枚かさわって、顔をくらべてみましょう。</mark>決めたら、もう一度押すか「この札を引く」で引きます。</p>
+<table><tr><th>相手の顔</th><th>意味</th></tr><tr><td>😏 にやり</td><td>ジョーカーに手がのびて、うれしい…かもしれない</td></tr><tr><td>😟 不安</td><td>安全な札を取られそう…かもしれない</td></tr><tr><td>🙂 ふつう</td><td>ジョーカーを持っていないことが多い</td></tr></table>
+<p>「正直」の相手なら、10回に9回くらいは顔のとおりです。「うそつき」は、わざと逆の顔をすることがあります。</p>
+<h2>自分のジョーカーを引かせるコツ</h2>
+<p>自分の手札を押すと、<mark class="t">つき出す</mark>ことができます。3人には性格があって、次にあなたから引く人によって、作戦が変わります。</p>
+<ul><li><b>ハルはすなお</b>: つき出した札を、よく引きます。ジョーカーをつき出してみましょう</li><li><b>ナツは気にしない</b>: つき出しても、えらび方は変わりません</li><li><b>アキはうたがい深い</b>: つき出した札をさけます。安全な札をつき出すと、ジョーカーを引く見こみが上がります</li></ul>
+<p>あなたから引くのは、はじめはハルです。ハルがあがるとナツ、ナツもあがるとアキに変わります。引かれる前に「まぜる」で場所を変えることもできますが、コンピューターは札の場所をおぼえていないので、気分を変えるためのボタンです。</p>
+<h2>ジジ抜きとのちがい</h2>
+<p>ジジ抜きは、ジョーカーを使わず、はじめに1枚だけ、だれも見ないでぬきます。すると、その数字は3枚になり、最後に1枚あまります。どの数字が「ジジ」なのかは、終わるまでわかりません。なかなかそろわない数字が、あやしいと考えてみてください。</p>
+<p>コンピューターは、あなたの手札の中身を見ていません。札は毎回、かたよりが出ないようにまぜています。成績と、とちゅうのゲームは端末の中だけに残り、どこにも送りません。トランプなら<a href="daifugo.html">大富豪</a>、<a href="shichinarabe.html">七並べ</a>、<a href="suijaku.html">神経衰弱</a>、<a href="solitaire.html">ソリティア</a>もどうぞ。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>うら向きの札を押すと、相手の顔が変わります。</li><li>決めたら、もう一度押して引きます。</li><li>同じ数字がそろうと、自動ですてます。最後までジョーカーを持っていた人の負けです。</li></ol>
+  <div class="tips">💡 自分の札を押すと、つき出してさそえます。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+/* 札 0〜51（13ごとに ♠♥♣♦、数字は A〜K）、52=ジョーカー。g.h[人]=手札、g.x=ジジ抜きでぬいた札(-1=ババ抜き) */
+const JK=52,ra=c=>c===JK?-1:c%13,mixA=(a,R)=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const N=4,live=(g,i)=>!g.fin.includes(i)&&!g.end,nxt=(g,i)=>{for(let k=1;k<N;k++){const j=(i+k)%N;if(live(g,j))return j}return i},src=(g,i)=>{for(let k=1;k<N;k++){const j=(i+N-k)%N;if(live(g,j))return j}return i};
+/* 同じ数字を2枚ずつ捨てる */
+const pairs=h=>{const o=[],k=[];for(const c of h){const i=c===JK?-1:k.findIndex(d=>ra(d)===ra(c)&&d!==JK);if(i<0)k.push(c);else o.push(k.splice(i,1)[0],c)}return[k,o]};
+function deal(mode,R){for(;;){const d=mixA(Array.from({length:mode?52:53},(_,i)=>i),R),g={mode,x:mode?d.pop():-1,h:[[],[],[],[]],used:[],fin:[],t:0,end:0},s=Math.floor(R()*N);d.forEach((c,i)=>g.h[(i+s)%N].push(c));for(let i=0;i<N;i++){const[k,o]=pairs(g.h[i]);g.h[i]=k;g.used.push(...o)}if(g.h.some(h=>!h.length))continue;g.t=Math.floor(R()*N);return g}}
+/* 人 g.t が、となりの手札の i 番目を引く。もどり値 {c:引いた札,s:引かれた人,m:そろった札,out:あがった人たち} */
+function draw1(g,i,R){const t=g.t,s=src(g,t),c=g.h[s].splice(i,1)[0],m=c===JK?-1:g.h[t].findIndex(d=>d!==JK&&ra(d)===ra(c)),out=[];let w=-1;if(m>=0){w=g.h[t].splice(m,1)[0];g.used.push(w,c)}else g.h[t].splice(Math.floor(R()*(g.h[t].length+1)),0,c);
+  for(const p of[s,t])if(!g.h[p].length){g.fin.push(p);out.push(p)}if(g.fin.length===N-1)g.end=1;else g.t=nxt(g,t);return{c,s,m:w,out}}
+/* コンピューターが、どの札をえらぶか。up=つき出した札の番号たち。ハル=すなお、ナツ=気にしない、アキ=うたがい深い */
+function pick(n,up,who,R){const w=Array.from({length:n},(_,i)=>up.includes(i)&&up.length<n?(who===1?6:who===3?.15:1):1);let r=R()*w.reduce((a,b)=>a+b,0);for(let i=0;i<n;i++)if((r-=w[i])<0)return i;return n-1}
+const loser=g=>[0,1,2,3].find(i=>!g.fin.includes(i));
+/* ---- 画面 ---- */
+const $=id=>document.getElementById(id),KEY='benri-babanuki-v1',SU=['♠\uFE0E','♥\uFE0E','♣\uFE0E','♦\uFE0E'],SN=['スペード','ハート','クラブ','ダイヤ'],RK='A 2 3 4 5 6 7 8 9 10 J Q K'.split(' '),NM=['あなた','ハル','ナツ','アキ'],SP={1:1700,2:1000,3:420};
+const nm=c=>c===JK?'ジョーカー':SU[c/13|0]+RK[ra(c)],rnd=()=>{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]/4294967296};
+let st={mode:0,fc:1,sp:2,look:'mori',g:null,s:{n:0,w:0,l:0}},T=0,sel=-1,up=new Set(),busy=0,FC=[],hot=-1,sh='',FA=['','','',''];
+function good(g){try{if(!g||g.end||![0,1].includes(g.mode)||!Array.isArray(g.fin)||g.h.length!==4)return false;const a=[...g.used,...g.h.flat()];if(g.mode){if(!(g.x>=0&&g.x<52))return false;a.push(g.x,52)}a.sort((x,y)=>x-y);if(a.length!==53||a.some((c,i)=>c!==i))return false;if(new Set(g.fin).size!==g.fin.length||g.fin.some(i=>![0,1,2,3].includes(i)))return false;for(let i=0;i<4;i++)if(!g.h[i].length!==g.fin.includes(i)||pairs(g.h[i])[1].length)return false;return[0,1,2,3].includes(g.t)&&live(g,g.t)}catch(e){return false}}
+try{const v=JSON.parse(localStorage.getItem(KEY));if(v){st.mode=v.mode?1:0;if([1,2,3].includes(v.fc))st.fc=v.fc;if([1,2,3].includes(v.sp))st.sp=v.sp;if(['mori','plain','night'].includes(v.look))st.look=v.look;if(v.s&&v.s.n>0&&v.s.w>=0&&v.s.l>=0)st.s={n:v.s.n|0,w:v.s.w|0,l:v.s.l|0};if(good(v.g))st.g={mode:v.g.mode,x:v.g.x,h:v.g.h,used:v.g.used,fin:v.g.fin,t:v.g.t,end:0}}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}},msg=x=>$('ms').textContent=x;
+const face=c=>`<b>${c===JK?'JOKER':RK[ra(c)]}</b><i>${c===JK?'🃏':SU[c/13|0]}</i>`,cl=c=>c===JK?'jk':'s'+(c/13|0);
+const mine=()=>{const g=st.g;return!g.end&&g.t===0&&live(g,0)&&!busy};
+/* 相手の顔。ジョーカーを持っているときだけ、さわった札で変わる */
+function mkFace(){const g=st.g,s=src(g,0),h=g.h[s],J=h.includes(JK);FC=h.map(c=>st.fc===3||g.mode?'😐':!J?(st.fc===1||rnd()<.7?'🙂':rnd()<.5?'😏':'😟'):(rnd()<(st.fc===1?.92:.68))===(c===JK)?'😏':'😟')}
+function draw(){const g=st.g,me=mine(),s=g.end?-1:src(g,g.t);
+  $('pl').innerHTML=[1,2,3].map(i=>{const f=g.fin.indexOf(i);return`<div class="${g.t===i&&!g.end?'now':''}${f>=0?' out':''}"><span class="fa">${f>=0?'😆':g.end?'😭':FA[i]||'😐'}</span><b>${NM[i]}</b><small>${f>=0?(f+1)+'位であがり':g.end?'負け':'のこり'+g.h[i].length+'枚'}</small></div>`}).join('');
+  if(me){const n=g.h[s].length;$('fd').innerHTML=`<small>${NM[s]}の手札（うら向き）</small><div class="bk" style="--n:${Math.min(7,Math.ceil(n/(n>7?2:1)))}">${g.h[s].map((_,i)=>`<button type="button" class="k b${i===sel?' on':''}" data-b="${i}" aria-label="左から${i+1}枚目" aria-pressed="${i===sel}"></button>`).join('')}</div>`}else $('fd').innerHTML=sh||'<small></small><div class="bk"></div>';
+  const H=g.h[0];$('hd').style.setProperty('--n',Math.max(7,Math.ceil(H.length/2)));$('hd').innerHTML=H.map((c,i)=>`<button type="button" class="k ${cl(c)}${up.has(c)?' up':''}${i===hot?' hot':''}" data-c="${c}" aria-label="${c===JK?'ジョーカー':SN[c/13|0]+'の'+RK[ra(c)]}" aria-pressed="${up.has(c)}">${face(c)}</button>`).join('')||`<p>${g.fin.includes(0)?'🎉 あなたは'+(g.fin.indexOf(0)+1)+'位であがりました':''}</p>`;
+  $('go1').disabled=!me||sel<0;$('go1').textContent=me&&sel>=0?'この札を引く':'札をえらぶ';$('mx').disabled=H.length<2||g.end||hot>=0;$('sk').hidden=g.end||live(g,0);$('rs').hidden=!g.end;$('b2').hidden=g.end||!live(g,0)}
+const wait=(f,k=1)=>{clearTimeout(T);T=setTimeout(f,SP[st.sp]*k)};
+function turn(){clearTimeout(T);busy=0;hot=-1;sel=-1;const g=st.g;if(g.end)return over();const s=src(g,g.t);
+  if(g.t===0){sh='';FA=['','','',''];mixA(g.h[s],rnd);mkFace();FA[s]=st.fc===3||g.mode?'😐':'🙂';draw();return msg(`あなたの番です。${NM[s]}から1枚えらんでください`)}
+  if(!live(g,0))return wait(()=>cpu(),.6);sh=`<small>${NM[g.t]}が、${s?NM[s]:'あなた'}の札をえらんでいます…</small><div class="bk"></div>`;draw();msg(s?`${NM[g.t]}の番です`:`${NM[g.t]}があなたの手札をねらっています`);wait(cpu,s?.7:1.1)}
+function cpu(){const g=st.g,t=g.t,s=src(g,t),n=g.h[s].length,i=s?Math.floor(rnd()*n):pick(n,g.h[0].map((c,i)=>up.has(c)?i:-1).filter(i=>i>=0),t,rnd);if(s||!live(g,0))return done(i);busy=1;hot=i;draw();msg(`${NM[t]}が、これを引きます！`);wait(()=>done(i),.8)}
+function done(i){const g=st.g,t=g.t,r=draw1(g,i,rnd);hot=-1;sel=-1;up.delete(r.c);busy=1;save();const jo=r.c===JK,W=NM[t];let m;
+  if(t===0)m=jo?'🃏 ジョーカーを引いてしまいました…':r.m>=0?`${nm(r.c)} を引いて、${nm(r.m)} とそろいました！`:`${nm(r.c)} を引きました。そろいませんでした`;else if(!r.s)m=jo?`🎉 ${W}がジョーカーを引いてくれました！`:`${W}が ${nm(r.c)} を引きました`+(r.m>=0?'。そろったようです':'');else m=r.m>=0?`${W}は${NM[r.s]}から引いて、${nm(r.c)} と ${nm(r.m)} をすてました`:`${W}は${NM[r.s]}から1枚引きました`;
+  FA=['','','',''];if(t&&!r.s&&jo)FA[t]='😱';else if(t&&r.m>=0)FA[t]='😄';if(t===0&&jo)FA[r.s]='😆';for(const p of r.out)m+=`　${p?NM[p]+'が':'あなたが'}${g.fin.indexOf(p)+1}位であがり！`;
+  const vis=t===0||!r.s?[r.c]:[];if(r.m>=0)vis.splice(0,9,r.c,r.m);sh=`<small>${W}が${r.s?NM[r.s]:'あなた'}から引いた札</small><div class="bk one">${vis.length?vis.map(c=>`<div class="k ${cl(c)}">${face(c)}</div>`).join(''):'<div class="k b"></div>'}</div>`;draw();msg(m);wait(turn,t===0||!r.s||r.out.length?1.7:1.1)}
+function over(){const g=st.g,l=loser(g);if(!g.cnt){g.cnt=1;st.s.n++;if(g.fin[0]===0)st.s.w++;if(l===0)st.s.l++;save()}sh=`<small>${g.mode?`ぬいてあった札は ${nm(g.x)}。ジジは「${RK[ra(g.x)]}」でした`:'最後に残ったジョーカー'}</small><div class="bk one"><div class="k ${cl(g.h[l][0])}">${face(g.h[l][0])}</div></div>`;draw();const p=g.fin.indexOf(0);$('rt').textContent=p===0?'👑 1位！おめでとう！':p===1?'🥈 2位です！':p===2?'😅 ぎりぎりセーフの3位':'😭 あなたの負け…';$('rl').innerHTML=[...g.fin,l].map((q,i)=>`<li class="${q?'':'me'}"><b>${i<3?i+1+'位':'負け'}</b> ${NM[q]}</li>`).join('');msg('');rec()}
+$('fd').onclick=e=>{const b=e.target.closest('[data-b]');if(!b||!mine())return;const i=+b.dataset.b;if(i===sel)return done(i);sel=i;const g=st.g,s=src(g,0);FA[s]=FC[i];draw();msg(st.fc===3||g.mode?'もう一度押すと引きます':`${NM[s]}の顔が ${FC[i]} になりました。もう一度押すと引きます`)};
+$('go1').onclick=()=>{if(mine()&&sel>=0)done(sel)};
+$('hd').onclick=e=>{const b=e.target.closest('[data-c]');if(!b||hot>=0||st.g.end)return;const c=+b.dataset.c;up.has(c)?up.delete(c):up.add(c);draw()};
+$('mx').onclick=()=>{mixA(st.g.h[0],rnd);draw();save()};
+$('sk').onclick=()=>{clearTimeout(T);const g=st.g;while(!g.end)draw1(g,Math.floor(rnd()*g.h[src(g,g.t)].length),rnd);save();turn()};
+function start(){clearTimeout(T);st.g=deal(st.mode,rnd);sel=hot=-1;up.clear();sh='<small>同じ数字の2枚は、はじめにすててあります</small><div class="bk"></div>';FA=['','','',''];busy=1;draw();msg(`${NM[st.g.t]}から始めます`+(st.mode?'。ジジがどれかは、だれも知りません':''));save();rec();wait(turn,1.3)}
+const top0=()=>scrollTo({top:0,behavior:'smooth'});$('nx').onclick=()=>{start();top0()};$('go').onclick=()=>{const b=$('go'),L='🔄 はじめから配る';if(!st.g.end&&!b._a){b.textContent='もう一度押すと、配りなおします';b._a=setTimeout(()=>{b._a=0;b.textContent=L},4000);return}clearTimeout(b._a);b._a=0;b.textContent=L;start();top0()};
+const seg=(id,k)=>$(id).onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;st[k]=k==='look'?b.dataset.v:+b.dataset.v;opt();save();if(k==='mode')$('nt').hidden=st.g.mode===st.mode;if(k==='fc'&&mine()){mkFace();sel=-1;draw()}};seg('md','mode');seg('fc','fc');seg('sp','sp');seg('lk','look');
+function rec(){$('rc').textContent=`成績: ${st.s.n}回（1位 ${st.s.w}回・負け ${st.s.l}回）`;$('nt').hidden=st.g.mode===st.mode}
+$('br').onclick=()=>{const b=$('br');if(b._a){clearTimeout(b._a);b._a=0;b.textContent='成績を消す';st.s={n:0,w:0,l:0};save();rec();return}b.textContent='もう一度押すと消えます';b._a=setTimeout(()=>{b._a=0;b.textContent='成績を消す'},3500)};
+function opt(){for(const[id,k]of[['md','mode'],['fc','fc'],['sp','sp'],['lk','look']])$(id).querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===String(st[k])));for(const l of['mori','plain','night'])$('app').classList.toggle('l-'+l,st.look===l)}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTimeout(T);else if(st.g&&!st.g.end)turn()});opt();if(st.g){rec();turn()}else start();
+
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
