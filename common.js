@@ -184,6 +184,7 @@
     ['kakuritsu.html','確率の計算','さいころ・コイン・玉・くじ・トランプの確率を、分数の答えと途中の式つきで。36マスの表、反復試行、条件付き確率、期待値も！','univ math','かくりつ 確率 さいころ サイコロ コイン 玉 袋 くじ引き トランプ 余事象 少なくとも 反復試行 はんぷくしこう 条件付き確率 じょうけんつきかくりつ ベイズ 期待値 きたいち ぞろ目 数学 宿題 SPI 中2 数A 高1'],
     ['mol.html','化学のモル計算','化学式を入れるだけで分子量・式量を計算し、g・mol・個数・気体の体積を途中の式つきで換算。化学反応式の係数合わせと過不足、気体の状態方程式、濃度、pHと中和の計算も可能。','univ','気体の状態方程式 PV=nRT ボイルシャルル 過不足 かがく 化学 化学基礎 モル mol モル計算 物質量 分子量 式量 原子量 アボガドロ数 22.4L 標準状態 化学式 化学反応式 係数 係数合わせ 量的関係 質量パーセント濃度 モル濃度 mol/L 希釈 溶液 密度 pH 中和 中和滴定 電離度 水和物 高校 理科 受験 共通テスト'],
     ['genso.html','元素の周期表とクイズ','118この元素を押すと、原子量・族・身近な使いみちを表示。色分けと、記号と名前を覚える4択クイズつき！','univ','げんそ 元素 しゅうきひょう 周期表 元素記号 原子番号 原子量 化学 理科 高校化学 中学理科 覚え方 水兵リーベ クイズ 族 周期'],
+    ['hannoushiki.html','化学反応式の係数合わせ','反応式を入れると係数を計算。＋−でそろえる練習と、中学・高校の反応式86この一覧、酸化還元の式の作り方も！','univ','かがくはんのうしき 化学反応式 係数 係数合わせ 化学 理科 イオン反応式 半反応式 酸化還元 燃焼 中和 化学式 中学 高校 受験'],
     ['iden.html','遺伝の計算','親の遺伝子を選ぶと、かけ合わせの表と3:1などの比を図で表示！2組の遺伝子、血液型、伴性遺伝、組換え価の計算も可能。','univ','いでん 遺伝 メンデル 分離比 顕性 潜性 優性 劣性 かけ合わせ 血液型 連鎖 組換え価 組みかえ価 検定交雑 伴性遺伝 生物 理科 エンドウ'],
     ['ohm.html','電気の計算（オームの法則）','電圧・電流・抵抗・電力を途中の式つきで計算。直列・並列の合成抵抗を回路の図で表示、電熱線の熱量、抵抗のカラーコード、LEDにつける抵抗の計算も可能。','univ','でんき 電気の計算 オームの法則 おーむのほうそく 電圧 電流 抵抗 電力 電力量 熱量 ジュール ワット アンペア ボルト オーム 直列 並列 合成抵抗 回路 電熱線 カラーコード 抵抗器 LED 電子工作 中2 中学 理科 物理 高校入試'],
     ['rika.html','中学理科の計算','密度・濃度・圧力・湿度・仕事・地震の問題を、途中の式と図つきで計算。溶解度と再結晶、浮力、てこ、ばねの計算も可能。','univ','りか 理科 中学理科 密度 みつど 質量 体積 質量パーセント濃度 のうど 食塩水 溶解度 再結晶 圧力 あつりょく パスカル 水圧 浮力 湿度 しつど 露点 飽和水蒸気量 仕事 仕事率 ジュール 動滑車 斜面 てこ ばね フックの法則 地震 P波 S波 初期微動継続時間 中1 中2 中3 高校入試'],
@@ -410,6 +411,7 @@
   'kakuritsu.html':['#3b82f6',`<rect x="7" y="13" width="23" height="23" rx="5" fill="#fff"/><circle cx="13" cy="19" r="2.4" fill="#3b82f6"/><circle cx="18.5" cy="24.5" r="2.4" fill="#ef4444"/><circle cx="24" cy="30" r="2.4" fill="#3b82f6"/><text x="38" y="21" font-size="12" font-weight="800" fill="#fde68a" text-anchor="middle" font-family="Arial">1</text><path d="M33 24h10" stroke="#fde68a" stroke-width="2.2"/><text x="38" y="36" font-size="12" font-weight="800" fill="#fde68a" text-anchor="middle" font-family="Arial">6</text>`],
   'mol.html':['#3b82f6',`<path d="M19 6h10M21 6v12L10 37a4 4 0 0 0 3.500 6h21a4 4 0 0 0 3.500-6L27 18V6" fill="#fff" stroke="#fff" stroke-width="2.800" stroke-linejoin="round" stroke-linecap="round"/><path d="M16.500 30h15l5 8.500a2 2 0 0 1-1.800 3H13.300a2 2 0 0 1-1.800-3z" fill="#4ade80"/><circle cx="20" cy="36" r="2" fill="#fff"/><circle cx="27" cy="34" r="1.500" fill="#fff"/><circle cx="24" cy="25" r="1.600" fill="#4ade80"/>`],
   'genso.html':['#3b82f6',`<rect x="5" y="9" width="8" height="8" rx="1.500" fill="#fca5a5"/><rect x="35" y="9" width="8" height="8" rx="1.500" fill="#fff"/><rect x="5" y="19" width="8" height="8" rx="1.500" fill="#fca5a5"/><rect x="15" y="29" width="8" height="8" rx="1.500" fill="#fde68a"/><rect x="25" y="19" width="8" height="8" rx="1.500" fill="#bfdbfe"/><rect x="35" y="19" width="8" height="8" rx="1.500" fill="#fff"/><rect x="5" y="29" width="8" height="8" rx="1.500" fill="#fca5a5"/><rect x="25" y="29" width="8" height="8" rx="1.500" fill="#bfdbfe"/><rect x="35" y="29" width="8" height="8" rx="1.500" fill="#fff"/><path d="M14 42h20" stroke="#fff" stroke-width="2.400" stroke-linecap="round"/>`],
+  'hannoushiki.html':['#3b82f6',`<path d="M17 6v11L7.500 34c-1.500 3 0 6 3.500 6h15c3.500 0 5-3 3.500-6L20 17V6" fill="#fff" stroke="#fff" stroke-width="2.400" stroke-linejoin="round"/><path d="M12.500 28h12l3 6c.800 1.700 0 3-2 3h-14c-2 0-2.800-1.300-2-3z" fill="#34d399"/><path d="M14.500 6h8" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M32 17h10M38.500 13.500L42 17l-3.500 3.500" stroke="#fde68a" stroke-width="2.600" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="36" cy="30" r="3.600" fill="#fca5a5"/><circle cx="41" cy="35.500" r="2.600" fill="#fff"/>`],
   'iden.html':['#3b82f6',`<path d="M15 5c0 13 18 13 18 25S15 38 15 45M33 5c0 13-18 13-18 25s18 8 18 15" fill="none" stroke="#fff" stroke-width="3.200" stroke-linecap="round"/><path d="M17 11h14M20 16h8M18 25h12M16 31h16M19 37h10" stroke="#fde68a" stroke-width="2.600" stroke-linecap="round"/>`],
   'ohm.html':['#3b82f6',`<path d="M27 5L12 27h11l-3 16 16-23H25z" fill="#fde68a" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/>`],
   'rika.html':['#3b82f6',`<path d="M19 7h10M21 7v11L10 37a4 4 0 003.500 5h21a4 4 0 003.500-5L27 18V7" fill="#fff" stroke="#fff" stroke-width="2.600" stroke-linejoin="round" stroke-linecap="round"/><path d="M17 29h14l5 8.500a2 2 0 01-1.700 3H13.700a2 2 0 01-1.700-3z" fill="#fb923c"/><circle cx="21" cy="35" r="2" fill="#fff"/><circle cx="28" cy="33" r="1.600" fill="#fff"/>`],
@@ -526,7 +528,7 @@
     ['minna','くじ・集まり・旅行','抽選、幹事、対戦表','kuji',[['','kuji chusen kanji goshugi taisen counter mochimono suitcase']]],
     ['sumaho','スマホ・画像・単位','QR、画像、ギガ、単位','qr',[['スマホと画像','qr barcode gazou shoumei shashin-pdf password giga download mobile-battery iro insatsu yoshi'],['計算と変換','tani-henkan percent'],['相談','ai']]],
     // ここから下は「勉強」の中の科目（算数・数学は上）。ほかのジャンルと両方に入れたツールは、先に書いた上のジャンルが「いまの場所」になる
-    ['rika','理科','物理、化学、遺伝','rika',[['中学の理科','rika'],['物理','butsuri butsuri2 ohm oto'],['化学','mol genso'],['生物','iden'],['太陽と月','hinode']],'study'],
+    ['rika','理科','物理、化学、遺伝','rika',[['中学の理科','rika'],['物理','butsuri butsuri2 ohm oto'],['化学','mol hannoushiki genso'],['生物','iden'],['太陽と月','hinode']],'study'],
     ['kokugo','国語','古文、俳句、敬語、漢数字','kobun',[['古文・俳句','kobun hyakunin haiku'],['ことば・作文','keigo yoji kansuji moji-count romaji']],'study'],
     ['shakai','社会','地理、歴史、法律','shuto',[['地理','shuto jisa'],['歴史','nengo wareki'],['法律・経済','jobun bukka']],'study'],
     ['eigo','英語','不規則動詞、つづり、単語数','fukisoku',[['','fukisoku tsuzuri eigo-words']],'study'],
@@ -728,6 +730,7 @@
           ['数学 宿題',1,'文字の式の計算を、途中の式で確かめられます']],
         'mol.html':[['状態方程式 pv=nrt ボイルシャルル 過不足 モル計算 モル濃度 物質量 分子量 式量 原子量 アボガドロ 標準状態 化学式 化学反応式 反応式の係数 質量パーセント濃度 中和滴定 電離度 水和物 化学基礎 何モル モルは モルの 塩酸 硫酸 phの計算 phを求 phはいくつ 水酸化ナトリウム 化学の',6,'化学式を入れると、分子量やモル、濃度、反応式の係数が途中の式つきで出ます']],
         'genso.html':[['周期表 しゅうきひょう 元素 元素記号 原子番号 原子量 アルカリ金属 ハロゲン 貴ガス 希ガス 遷移元素 ランタノイド 電気陰性度 水兵リーベ すいへいりーべ レアアース',9,'118の元素の記号・原子量・使いみちがわかり、クイズで覚えられます']],
+        'hannoushiki.html':[['化学反応式 反応式 係数 係数合わせ イオン反応式 半反応式 酸化還元 燃焼の式 中和の式',9,'係数を自動で計算したり、＋−でそろえる練習ができます']],
         'iden.html':[['遺伝 いでん 遺伝子 メンデル 分離比 顕性 潜性 優性 劣性 かけ合わせ 血液型 連鎖 組換え 組み換え 検定交雑 伴性遺伝 エンドウ 染色体',9,'かけ合わせの表と、子の比がわかります']],
         'ohm.html':[['オームの法則 おーむの法則 合成抵抗 直列回路 並列回路 直列つなぎ 並列つなぎ 電熱線 カラーコード 抵抗器 抵抗の色 ledの抵抗 電子工作 何オーム 何アンペア 電流の計算 電圧の計算 電力の計算 電気回路 何ジュール ジュールの 電熱線の熱量',6,'電圧・電流・抵抗の計算を、回路の図と途中の式つきで出します']],
         'rika.html':[['中学理科 理科の計算 密度の計算 密度を 物質の密度 ばねの のび 質量パーセント濃度 食塩水 溶解度 再結晶 圧力 水圧 浮力 パスカル 飽和水蒸気量 露点 仕事率 動滑車 てこ フックの法則 初期微動 震源 p波 s波',6,'密度・濃度・圧力・湿度・仕事・地震を、途中の式と図つきで計算します']],
@@ -868,6 +871,7 @@
       const yens=t=>[...t.matchAll(/(\d[\d,]*(?:\.\d+)?)\s*(万)?\s*円(引)?/g)].map(m=>({v:Math.round(N(m[1])*(m[2]?10000:1)),off:!!m[3]}));
       const one=(t,re)=>{const m=t.match(re);return m?N(m[1]):null};
       const FILL={
+        'hannoushiki.html':t=>/酸化還元|半反応/.test(t)?[['tab','m3','酸化還元の式']]:/一覧/.test(t)?[['tab','m4','式の一覧']]:/練習|問題/.test(t)?[['tab','m1','練習']]:/計算|自動/.test(t)?[['tab','m2','係数を計算']]:[],
         'yoji.html':t=>/四字|熟語/.test(t)?[['tab','a2','四字熟語']]:/ことわざ|諺|慣用句/.test(t)?[['tab','a3','ことわざ']]:[],
         'hyakunin.html':t=>/一覧|意味|訳/.test(t)?[['tab','m3','一覧と意味']]:/かるた|競技/.test(t)?[['tab','m2','かるた']]:/決まり字/.test(t)?[['tab','t3','決まり字→下の句']]:[],
         'sonae.html':t=>{const d=t.match(/(\d+)\s*日/),p=t.match(/(\d+)\s*人/),r=[];if(/一人|1人|ひとり/.test(t))r.push(['pa','1','1人']);else if(p)r.push(['pa',p[1],p[1]+'人']);if(d||/1週間|一週間/.test(t)){const n=d?+d[1]:7,k={3:'d1',7:'d2',10:'d3',14:'d4'}[n];if(k)r.push(['tab',k,n+'日分'])}return r},
@@ -1256,7 +1260,7 @@
   // ほかの入力は共通の仕組みで覚えつつ、ツールが自分で別に保存している分（消すときだけ一緒に消す）
   const EXTRA={'nedan.html':'benri-nedan-zai','nenkin.html':'benri-nenkin3-step','nenkin-menjo.html':'benri-nenkin-step','kenpo-hikaku.html':'benri-hokenryo-step','shussan.html':'benri-shussan-step','shobyo.html':'benri-shobyo-step','kougaku.html':'benri-kougaku-step','shitsugyo.html':'benri-shitsugyo-step','touki.html':'benri-touki-step','souzokubun.html':'benri-souzokubun-v1','drill.html':'benri-drill-v1','iro.html':'benri-iro-kept','mizu.html':'benri-mizu-log','enbun.html':'benri-enbun-list','rirekisho.html':'benri-rireki-jobs','nissu.html':'benri-nissu-dl','jisa.html':'benri-jisa-cities','kinmu-jikan.html':'benri-kinmu-shift','qr.html':'benri-qr-tab','jikan-keisan.html':'benri-jikan-rows','gaika.html':'benri-gaika-v1','kinenbi.html':'benri-kinenbi-v1','furima.html':'benri-furima-ship','kuji.html':'benri-kuji-v1'};
   const main=document.querySelector('main'),head=main&&main.querySelector('.h1row');
-  if(isTool&&head&&me!=='ai.html'&&me!=='kanji.html'&&me!=='anki.html'&&me!=='sankou.html'&&me!=='prompt.html'&&me!=='mochimono.html'&&me!=='bowling.html'&&me!=='yakyu.html'&&me!=='darts.html'&&me!=='golf.html'&&me!=='taikyoku.html'&&me!=='taisen.html'&&me!=='typing.html'&&me!=='tekisei.html'&&me!=='anzan.html'&&me!=='nanpure.html'&&me!=='fukisoku.html'&&me!=='yoji.html'&&me!=='hyakunin.html'&&me!=='sonae.html'&&me!=='nengo.html'&&me!=='sentaku.html'&&me!=='keigo.html'&&me!=='kobun.html'&&me!=='shuto.html'&&me!=='hannou.html'&&me!=='jobun.html'&&me!=='genso.html'&&me!=='mail-bun.html'){ // ツール箱AIは入力を保存しない。幹事ツールは自分で保存する（「入力を消す」で全イベントが消えないように）
+  if(isTool&&head&&me!=='ai.html'&&me!=='kanji.html'&&me!=='anki.html'&&me!=='sankou.html'&&me!=='prompt.html'&&me!=='mochimono.html'&&me!=='bowling.html'&&me!=='yakyu.html'&&me!=='darts.html'&&me!=='golf.html'&&me!=='taikyoku.html'&&me!=='taisen.html'&&me!=='typing.html'&&me!=='tekisei.html'&&me!=='anzan.html'&&me!=='nanpure.html'&&me!=='fukisoku.html'&&me!=='hannoushiki.html'&&me!=='yoji.html'&&me!=='hyakunin.html'&&me!=='sonae.html'&&me!=='nengo.html'&&me!=='sentaku.html'&&me!=='keigo.html'&&me!=='kobun.html'&&me!=='shuto.html'&&me!=='hannou.html'&&me!=='jobun.html'&&me!=='genso.html'&&me!=='mail-bun.html'){ // ツール箱AIは入力を保存しない。幹事ツールは自分で保存する（「入力を消す」で全イベントが消えないように）
     const KEY='bt-in:'+me,OFF='bt-memo-off';
     const off=()=>{try{return localStorage.getItem(OFF)==='1'}catch(e){return false}};
     const wipe=()=>{try{localStorage.removeItem(KEY);if(OWN[me])localStorage.removeItem(OWN[me]);if(EXTRA[me])localStorage.removeItem(EXTRA[me])}catch(e){}};
@@ -1305,7 +1309,7 @@
 
   // 結果を「コピー」「LINEで送る」（押したときだけ。文章はブラウザの中で作り、サイトからはどこにも送らない）
   // ツール側で window.btShare=()=>'文章' を決めればそれを使う。無ければ見えている .stat / .big の数字をまとめる
-  const NOSHARE=['yoji.html','hyakunin.html','sonae.html','shoumei.html','shashin-pdf.html','mail-bun.html','gazou.html','mochimono.html','prompt.html','fukushu.html','shukatsu.html','jikanwari.html','renban.html','sankou.html','counter.html','password.html','qr.html','timer.html','zenkaku.html','seikei.html','ai.html','kanji.html','anki.html'];
+  const NOSHARE=['hannoushiki.html','yoji.html','hyakunin.html','sonae.html','shoumei.html','shashin-pdf.html','mail-bun.html','gazou.html','mochimono.html','prompt.html','fukushu.html','shukatsu.html','jikanwari.html','renban.html','sankou.html','counter.html','password.html','qr.html','timer.html','zenkaku.html','seikei.html','ai.html','kanji.html','anki.html'];
   const ad=main&&main.querySelector(':scope > .ad');
   if(isTool&&ad&&!NOSHARE.includes(me)){
     const vis=el=>!!(el&&el.getClientRects().length);
