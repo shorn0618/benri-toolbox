@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>お絵かき・手書きメモ（無料・アプリ不要）｜スマホに指でかける、筆談にも！ | べんりツール箱</title>
+<meta name="description" content="スマホやタブレットに指でかける無料のお絵かき・手書きメモ！ペン・マーカー・直線・消しゴム、色と太さ、もどす・やりなおす。黒板や方眼の紙、画像で保存、背景の透明も可能。紙を相手に向けるボタンつきで筆談にも便利です。登録もアプリも不要。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.note{font-size:.85rem;color:var(--sub)}
+.opts>div{min-width:0}
+.opts h3{font-size:.95rem;margin:4px 0 0;display:flex;align-items:center;gap:6px}
+.md{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0 12px}
+.md.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.md label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-align:center;min-height:46px;padding:6px 4px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:700;font-size:.9rem;line-height:1.35;cursor:pointer}
+.md small{font-weight:500;font-size:.72rem;color:var(--sub)}
+.md input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0}
+.md label:has(input:checked){background:var(--accent);color:#fff;border-color:var(--accent)}
+.md label:has(input:checked) small{color:#dbeafe}
+.md label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts .md{margin:0}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g2>div{min-width:0}
+.tm{display:flex;align-items:center;gap:6px}
+.opts .tm input{width:100%;min-width:0;font-size:16px}
+.opts select{width:100%;font-size:16px}
+.tm span{flex:none;font-size:.9rem;white-space:nowrap}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.quick button{padding:6px 11px;font-size:.84rem;min-height:36px;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.7rem;font-weight:800;color:#1d4ed8;line-height:1.35;overflow-wrap:anywhere}
+.res .big small{font-size:.95rem;font-weight:600;color:var(--sub)}
+.res .sub{margin:6px 0 0;font-size:.92rem;line-height:1.8}
+.res svg{display:block;width:100%;height:auto;margin:10px 0 2px}
+.res ol,.res ul{margin:8px 0 0;padding-left:1.4em;line-height:1.8;font-size:.95rem}
+.warn{color:#b45309;font-weight:700;line-height:1.6;margin:6px 0 0;font-size:.92rem}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+.tw table{width:100%;border-collapse:collapse;font-size:.9rem}
+.tw th,.tw td{border-bottom:1px solid var(--line);padding:8px;text-align:right;white-space:nowrap}
+.tw th:first-child,.tw td:first-child{text-align:left}
+.tw th{background:#f8fafc;color:var(--sub);font-size:.8rem}
+.tw tr:last-child td{border-bottom:0}
+.tw tr.on td{background:#eff6ff;font-weight:700}
+.md.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g2{align-items:end}
+@media(max-width:350px){.md label{font-size:.8rem}.md small{font-size:.66rem}}
+main{padding-top:10px}.h1row h1{font-size:1.3rem}main p.lead{margin:0 0 6px;font-size:.9rem}.lbl{margin-bottom:4px}[hidden]{display:none!important}
+#app{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#app button{touch-action:manipulation}#ar{display:grid;place-items:center;border-radius:14px;background:#dfe6ee}#pp{position:relative;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px #cbd5e1}#pp canvas{position:absolute;inset:0;width:100%;height:100%;display:block}#cv{touch-action:none;cursor:crosshair}#pp.turn{transform:rotate(180deg)}#hint{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;color:#94a3b8;font-weight:700}
+#ct{display:grid;gap:6px;margin-top:8px}.sg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;background:#e9eef5;border-radius:12px;padding:3px}.sg button{min-height:42px;background:transparent;color:var(--sub);font-weight:700;font-size:.82rem;padding:2px;white-space:nowrap}.sg [aria-pressed=true]{background:#fff;color:var(--text);box-shadow:0 1px 4px #0003}
+#co{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2px}#co button,#cl{min-height:40px;height:40px;background:transparent;padding:0;display:grid;place-items:center;border-radius:8px;margin:0;position:relative}#co i{width:22px;height:22px;border-radius:50%;box-shadow:0 0 0 1px #0003}#co [aria-pressed=true],#cl.on{background:#fff;box-shadow:0 0 0 2px var(--accent)}#co.off{opacity:.5}#cl::before{content:"";width:22px;height:22px;border-radius:50%;background:conic-gradient(red,#ff0,#0c0,#0cf,#00f,#f0f,red)}#cc{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;padding:0;cursor:pointer}
+.rw{display:grid;grid-template-columns:minmax(0,1fr) 44px 44px 62px;gap:5px}#wd{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#e9eef5;border-radius:12px;padding:2px}#wd button{min-height:40px;padding:0;background:transparent;display:grid;place-items:center}#wd i{border-radius:50%;background:#475569}#wd [aria-pressed=true]{background:#fff;box-shadow:0 1px 4px #0003}#wd [aria-pressed=true] i{background:var(--accent)}
+.rw>button,.r2 button{min-height:44px;padding:0 4px;background:#fff;color:var(--text);border:1px solid var(--line);font-size:.84rem;font-weight:700;white-space:nowrap}#un,#re,#pv,#nt{font-size:1.25rem!important}#app button:disabled{opacity:.35}.r2{display:grid;grid-template-columns:40px 48px 40px minmax(0,1.5fr) minmax(0,1fr);gap:5px;align-items:center}#no{text-align:center;font-size:.86rem;font-variant-numeric:tabular-nums}#tn[aria-pressed=true]{background:var(--accent);color:#fff}#fu .b{display:none}
+#app.full{position:fixed;inset:0;z-index:60;background:var(--bg,#f4f7fb);display:flex;flex-direction:column;padding:max(8px,env(safe-area-inset-top)) 8px max(8px,env(safe-area-inset-bottom))}.full #ar{flex:1;min-height:0;overflow:hidden}.full #fu .b{display:inline}.full #fu .a{display:none}
+.sv2{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;margin:12px 0}.sv2 button{min-height:52px;font-weight:800}#sh{background:#fff;color:var(--accent);border:2px solid var(--accent)}#bs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#bs button,#dl{background:#fff;color:var(--text);border:1px solid var(--line);min-height:44px;padding:4px 10px;font-size:.86rem}#bs button{padding:4px 2px}#bs [aria-pressed=true]{border:2px solid var(--accent);font-weight:700}.nt{font-size:.84rem;color:var(--sub);margin:0}label.cv{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.92rem;min-height:44px}.cv input{width:22px;height:22px;margin:0}
+@media(max-width:350px){.sg button{font-size:.72rem}.r2 button,.rw>button{font-size:.74rem}.rw{grid-template-columns:minmax(0,1fr) 38px 38px 52px}.r2{grid-template-columns:34px 42px 34px minmax(0,1.5fr) minmax(0,1fr)}}
+@media(min-width:700px) and (orientation:landscape){#app.full #ct{max-width:640px;width:100%;margin-inline:auto}}
+#toast{position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));max-width:480px;margin:0 auto;background:#1f2328;color:#fff;border-radius:14px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;z-index:40;font-size:.92rem;font-weight:700;box-shadow:0 8px 24px #0005;min-height:52px}#toast button{background:transparent;color:#93c5fd;font-weight:700;white-space:nowrap;min-height:40px;padding:4px 6px}
+#toast{z-index:70}#app.full~#toast{bottom:auto;top:max(12px,env(safe-area-inset-top))}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>お絵かき</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">開いてすぐ、指でかける紙です！</p>
+<div id="app"><div id="ar"><div id="pp"><canvas id="bg"></canvas><canvas id="cv" aria-label="かく紙"></canvas><span id="hint">ここに指でかけます</span></div></div>
+<div id="ct"><div id="ks" class="sg"><button type="button" data-k="p">✏️ ペン</button><button type="button" data-k="m">🖍 マーカー</button><button type="button" data-k="l">📏 直線</button><button type="button" data-k="e">🧽 消す</button></div>
+<div id="co"><label id="cl"><input type="color" id="cc" aria-label="好きな色"></label></div>
+<div class="rw"><div id="wd"></div><button type="button" id="un" aria-label="1つもどす">↩</button><button type="button" id="re" aria-label="やりなおす">↪</button><button type="button" id="al">全消し</button></div>
+<div class="r2"><button type="button" id="pv" aria-label="前のページ">‹</button><b id="no"></b><button type="button" id="nt"></button><button type="button" id="tn">🔄 相手に向ける</button><button type="button" id="fu"><span class="a">⛶ 広く</span><span class="b">✕ もどる</span></button></div></div></div>
+<div class="sv2"><button type="button" id="sv">🖼 画像で保存</button><button type="button" id="sh" hidden>📤 送る</button></div>
+<div class="opts"><p class="note" style="margin:0">※入力するところはありません。かいたものは、この端末に自動で残ります。</p>
+<div><div class="lbl">道具 <button type="button" class="i" data-tip="ペンはふつうの線、マーカーは下がすける太い線です。直線は、押したところから離したところまで、まっすぐに引けます。消すは、なぞったところだけが消えます。" aria-label="説明">i</button></div><p class="nt">画面対応のペン（Apple Pencilなど）なら、強く書くほど線が太くなります。</p></div>
+<div><div class="lbl">紙 <button type="button" class="i" data-tip="ページごとに選べます。黒板にすると、黒でかいた線は自動で白になります。かいたあとで変えても、線は消えません。" aria-label="説明">i</button></div><div id="bs"><button type="button" data-b="white">⬜ 白い紙</button><button type="button" data-b="board">🟩 黒板</button><button type="button" data-b="cream">🟨 クリーム</button><button type="button" data-b="note">📄 ノート</button><button type="button" data-b="grid">▦ 方眼</button></div></div>
+<div><div class="lbl">紙の形 <button type="button" class="i" data-tip="ましかくはアイコンに、たて長はスマホいっぱいに、よこ長は図や地図に向いています。これもページごとに選べます。" aria-label="説明">i</button></div><div id="fs" class="sg"><button type="button" data-f="s">ましかく</button><button type="button" data-f="t">たて長</button><button type="button" data-f="y">よこ長</button></div></div>
+<div><label class="cv"><input type="checkbox" id="tr"> 背景を透明にして保存</label> <button type="button" class="i" data-tip="線だけの画像になります。手がきの文字やサインを、ほかの画像や資料に重ねたいときに使います。" aria-label="説明">i</button></div>
+<div><button type="button" id="dl">🗑 このページを消す</button> <button type="button" class="i" data-tip="いま開いているページを、1まい消します。ページは10まいまで作れます。まちがえて消しても、すぐなら元にもどせます。" aria-label="説明">i</button></div></div>
+<div id="toast" role="status" hidden><span id="tm"></span><button type="button" id="tu">元にもどす</button></div>
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>言葉で説明しにくいときは、かいてしまおう</h2>
+<p>待ち合わせ場所の道順を、電話で伝えようとして口ごもる。ふと浮かんだロゴの形が、紙を探しているうちに消えていく。そんなとき、開いてすぐかける紙があると助かります。このページは、スマホやタブレットに指でかける、無料の<b>お絵かき・手書きメモ</b>です。登録もアプリもいりません。</p>
+<h2>かき方</h2>
+<p>白い紙を指でなぞると、そのまま線になります。<b>ペン・マーカー・直線・消す</b>の4つの道具と、色、5だんかいの太さが選べます。まちがえても<b>↩</b>で何回でももどせるので、気楽にかいてみてください。小さく感じたら<b>⛶ 広く</b>を押すと、画面いっぱいの紙になります。</p>
+<h2>筆談に使うなら「相手に向ける」</h2>
+<p>声が出しにくいとき、にぎやかな場所にいるとき、耳の聞こえにくい方と話すとき。<mark class="t">筆談</mark>では、書いたあとにスマホをくるっと回して見せることが多いものです。<b>🔄 相手に向ける</b>を押せば、紙だけがさかさまになり、机に置いたまま向かいの人に見せられます。向かいの人は、そのまま続けて書きこめます。</p>
+<h2>紙は5種類、10まいまで</h2>
+<ul><li><b>白い紙・クリーム</b>: 絵やサイン、ちょっとしたメモに</li><li><b>黒板</b>: 暗い部屋でもまぶしくない紙です。黒の線は自動で白になります</li><li><b>ノート・方眼</b>: 文字をそろえたいとき、図形やグラフ、間取りの下がきに</li></ul>
+<h2>画像で保存する</h2>
+<p>「画像で保存」を押すと、<mark class="t">PNG</mark>という形の画像になります。「背景を透明にして保存」にチェックを入れると線だけの画像になり、手がきの文字を写真や資料に重ねられます。「送る」が出ている端末では、そこからメッセージアプリに送ったり、写真に保存したりできます。</p>
+<h2>消えないようにするには</h2>
+<p>かいたものは、この端末のブラウザの中に自動で残り、どこにも送りません。ただし、ブラウザの履歴やデータを消すと、いっしょに消えます。iPhoneのSafariでは、しばらく開かないと消えることもあります。<mark class="k">大切な絵は、「画像で保存」もしておいてください。</mark></p>
+<p>文字を大きく見せたいときは<a href="moji-board.html">文字ボード</a>、文章で残すなら<a href="memo.html">メモ帳</a>、かいた絵の大きさを変えるなら<a href="gazou.html">画像の圧縮・切り抜き</a>もどうぞ。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>白い紙を、指やペンでなぞります。</li><li>色や太さを変えて、まちがえたら↩でもどします。</li><li>「画像で保存」で、絵を残せます。</li></ol>
+  <div class="tips">💡 「⛶ 広く」で、画面いっぱいの紙になります。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+const $=id=>document.getElementById(id),KEY='benri-oekaki-v1',MAXP=10,MAXC=2000000;
+const COL=[['a','黒（黒板では白）'],['#dc2626','赤'],['#f97316','オレンジ'],['#facc15','黄'],['#16a34a','緑'],['#38bdf8','水色'],['#2563eb','青'],['#8b5cf6','むらさき'],['#ec4899','ピンク'],['#92400e','茶'],['#9ca3af','グレー']];
+const WID=[4,9,18,36,72],SZ={s:[1000,1000],t:[1000,1400],y:[1400,1000]},BG={white:'#ffffff',note:'#ffffff',grid:'#ffffff',cream:'#fdf6e3',board:'#1f4d3a'};
+/* 1ページ＝{f:紙の形, b:紙の種類, s:線の配列}。線＝{k:p ペン/m マーカー/l 直線/e 消しゴム/x 全部消す, c:色, w:太さ, p:[x,y,…], q:[筆圧0〜100,…]}。位置は紙のはば1000（よこは1400）の目もり */
+const blank=(f,b)=>({f:f||'s',b:b||'white',s:[],r:[]});
+let P=[blank()],n=0,ui={k:'p',c:'a',cc:'#7c3aed',w:1,tr:0},full=false,turn=false,cur=null,undo=null;
+const one=(v,a,d)=>a.includes(v)?v:d,hex=v=>typeof v==='string'&&/^#[0-9a-f]{6}$/i.test(v),num=a=>Array.isArray(a)&&a.every(Number.isFinite);
+function load(){try{const v=JSON.parse(localStorage.getItem(KEY));if(!v)return;const p=(Array.isArray(v.p)?v.p:[]).slice(0,MAXP).map(g=>({f:one(g.f,Object.keys(SZ),'s'),b:one(g.b,Object.keys(BG),'white'),r:[],s:(Array.isArray(g.s)?g.s:[]).filter(t=>t&&'pmle'.includes(t.k)&&t.k.length===1&&(t.c==='a'||hex(t.c))&&t.w>0&&num(t.p)&&t.p.length>1&&t.p.length%2===0&&(!t.q||num(t.q)&&t.q.length*2===t.p.length))}));if(p.length)P=p;n=Math.min(Math.max(0,v.n|0),P.length-1);const u=v.u||{};ui={k:one(u.k,['p','m','l','e'],'p'),c:u.c==='a'||hex(u.c)?u.c:'a',cc:hex(u.cc)?u.cc:'#7c3aed',w:one(u.w,[0,1,2,3,4],1),tr:u.tr?1:0}}catch(e){}}
+const live=g=>{let i=g.s.length-1;while(i>=0&&g.s[i].k!=='x')i--;return g.s.slice(i+1)};
+let sv,warned=false;function save(){clearTimeout(sv);sv=0;let ok=false;try{const j=JSON.stringify({p:P.map(g=>({f:g.f,b:g.b,s:live(g)})),n,u:ui});if(j.length<MAXC){localStorage.setItem(KEY,j);ok=true}}catch(e){}if(ok)warned=false;else if(!warned){warned=true;toast('かいた量が多く、これより先は自動で残せません。「画像で保存」をしてください')}}
+const later=()=>{if(!sv)sv=setTimeout(save,500)};addEventListener('pagehide',()=>{if(sv)save()});document.addEventListener('visibilitychange',()=>{if(document.hidden&&sv)save()});
+let tm;function toast(s,b){undo=b||null;$('tm').textContent=s;$('tu').hidden=!b;$('toast').hidden=false;clearTimeout(tm);tm=setTimeout(()=>{$('toast').hidden=true;undo=null},b?7000:4500)}
+$('tu').onclick=()=>{const f=undo;undo=null;$('toast').hidden=true;if(f)f()};
+const pg=()=>P[n],cv=$('cv'),cx=cv.getContext('2d'),base=document.createElement('canvas'),bx=base.getContext('2d');let sc=1;
+function paper(c,g,S){const [W,H]=SZ[g.f];c.save();c.setTransform(S,0,0,S,0,0);c.fillStyle=BG[g.b];c.fillRect(0,0,W,H);if(g.b==='note'||g.b==='grid'){c.beginPath();c.strokeStyle=g.b==='note'?'#bfd3ea':'#d3e0ee';c.lineWidth=2;const d=g.b==='note'?70:50;for(let y=d;y<H;y+=d){c.moveTo(0,y);c.lineTo(W,y)}if(g.b==='grid')for(let x=d;x<W;x+=d){c.moveTo(x,0);c.lineTo(x,H)}c.stroke()}c.restore()}
+function line(c,t,g,S){const p=t.p,N=p.length;c.save();c.setTransform(S,0,0,S,0,0);c.lineCap=c.lineJoin='round';c.strokeStyle=c.fillStyle=t.c==='a'?(g.b==='board'?'#ffffff':'#1f2328'):t.c;c.lineWidth=t.w;
+  if(t.k==='e')c.globalCompositeOperation='destination-out';if(t.k==='m')c.globalAlpha=.4;
+  if(N<4){c.beginPath();c.arc(p[0],p[1],t.w/2,0,7);c.fill()}
+  else if(t.q){for(let i=2;i<N;i+=2){c.beginPath();c.lineWidth=t.w*(.35+(t.q[i/2-1]+t.q[i/2])/200*1.3);c.moveTo(p[i-2],p[i-1]);c.lineTo(p[i],p[i+1]);c.stroke()}}
+  else{c.beginPath();c.moveTo(p[0],p[1]);for(let i=2;i<N-2;i+=2)c.quadraticCurveTo(p[i],p[i+1],(p[i]+p[i+2])/2,(p[i+1]+p[i+3])/2);c.lineTo(p[N-2],p[N-1]);c.stroke()}c.restore()}
+function show(){cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,cv.width,cv.height);cx.drawImage(base,0,0);if(cur)line(cx,cur,pg(),sc)}
+function redraw(){bx.setTransform(1,0,0,1,0,0);bx.clearRect(0,0,base.width,base.height);for(const t of live(pg()))line(bx,t,pg(),sc);show()}
+function size(){const [W,H]=SZ[pg().f],a=$('ar'),w=a.clientWidth,h=full?a.clientHeight:Math.min(w,Math.max(280,innerHeight-(a.getBoundingClientRect().top+scrollY)-160)),z=Math.min(w/W,h/H);if(!w||!h)return;const cw=Math.round(W*z),ch=Math.round(H*z),d=Math.min(devicePixelRatio||1,3);$('pp').style.width=cw+'px';$('pp').style.height=ch+'px';for(const c of[cv,base,$('bg')]){c.width=Math.round(cw*d);c.height=Math.round(ch*d)}sc=cv.width/W;paper($('bg').getContext('2d'),pg(),sc);redraw()}
+const at=e=>{const r=cv.getBoundingClientRect(),[W,H]=SZ[pg().f];let x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;if(turn){x=1-x;y=1-y}return[Math.round(x*W),Math.round(y*H)]};
+let pid=null,pt='',penAt=-9999,raf=0;const pr=e=>Math.round(Math.min(1,Math.max(0,e.pressure))*100);
+function add(e){const [x,y]=at(e),p=cur.p,N=p.length;if(cur.k==='l'){p[2]=x;p[3]=y;return}if(N>1&&Math.hypot(p[N-2]-x,p[N-1]-y)<2.5)return;p.push(x,y);if(cur.q)cur.q.push(pr(e))}
+cv.addEventListener('pointerdown',e=>{if(e.button)return;
+  /* ペンで書いているあいだは、手のひらや指を線にしない */
+  if(e.pointerType==='pen'){penAt=e.timeStamp;if(pid!==null&&pt==='touch'){cur=null;pid=null}}else if(e.pointerType==='touch'&&e.timeStamp-penAt<800)return;
+  if(pid!==null)return;e.preventDefault();pid=e.pointerId;pt=e.pointerType;try{cv.setPointerCapture(pid)}catch(x){}
+  cur={k:ui.k,c:ui.c,w:WID[ui.w]*(ui.k==='e'?2:ui.k==='m'?2.5:1),p:[]};if(ui.k==='p'&&pt==='pen'&&e.pressure>0)cur.q=[];if(ui.k==='l')cur.p=at(e);else add(e);show()});
+cv.addEventListener('pointermove',e=>{if(e.pointerType==='pen')penAt=e.timeStamp;if(e.pointerId!==pid||!cur)return;const l=e.getCoalescedEvents?e.getCoalescedEvents():[];(l.length?l:[e]).forEach(add);if(!raf)raf=requestAnimationFrame(()=>{raf=0;show()})});
+function end(e){if(e.pointerId!==pid)return;if(e.pointerType==='pen')penAt=e.timeStamp;pid=null;if(!cur)return;const t=cur,g=pg();cur=null;g.s.push(t);g.r=[];line(bx,t,g,sc);show();btn();later()}
+cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+for(const k of['touchstart','touchmove'])cv.addEventListener(k,e=>e.preventDefault(),{passive:false});cv.addEventListener('contextmenu',e=>e.preventDefault());
+function btn(){const g=pg();$('un').disabled=!g.s.length;$('re').disabled=!g.r.length;$('al').disabled=!live(g).length;$('no').textContent=(n+1)+' / '+P.length;$('pv').disabled=!n;$('nt').textContent=n<P.length-1?'›':'＋';$('nt').setAttribute('aria-label',n<P.length-1?'次のページ':'ページをふやす');$('hint').hidden=!!g.s.length}
+function draw(){document.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===ui.k));document.querySelectorAll('[data-c]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===ui.c));$('cl').classList.toggle('on',ui.c===ui.cc&&!COL.some(c=>c[0]===ui.c));$('cc').value=ui.cc;document.querySelectorAll('[data-w]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.w===ui.w));document.querySelectorAll('[data-b]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.b===pg().b));document.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===pg().f));$('tr').checked=!!ui.tr;$('co').style.setProperty('--ink',pg().b==='board'?'#fff':'#1f2328');$('co').classList.toggle('off',ui.k==='e');$('pp').classList.toggle('turn',turn);$('tn').setAttribute('aria-pressed',turn);btn()}
+const undo_=()=>{const g=pg();if(cur||!g.s.length)return;g.r.push(g.s.pop());redraw();btn();later()},redo_=()=>{const g=pg();if(cur||!g.r.length)return;g.s.push(g.r.pop());redraw();btn();later()};
+$('un').onclick=undo_;$('re').onclick=redo_;$('al').onclick=()=>{const g=pg();if(!live(g).length)return;g.s.push({k:'x'});g.r=[];redraw();btn();save();toast('全部消しました',()=>{if(g.s.length&&g.s[g.s.length-1].k==='x'){g.s.pop();if(pg()===g)redraw();btn();save()}})};
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();e.shiftKey?redo_():undo_()}else if(e.key==='Escape'&&full)close_()});
+$('co').insertAdjacentHTML('afterbegin',COL.map(c=>`<button type="button" data-c="${c[0]}" aria-label="${c[1]}"><i style="background:${c[0]==='a'?'var(--ink)':c[0]}"></i></button>`).join(''));
+$('wd').innerHTML=WID.map((w,i)=>`<button type="button" data-w="${i}" aria-label="太さ${i+1}"><i style="width:${[4,7,11,17,25][i]}px;height:${[4,7,11,17,25][i]}px"></i></button>`).join('');
+$('ks').onclick=e=>{const b=e.target.closest('[data-k]');if(b){ui.k=b.dataset.k;draw();later()}};$('wd').onclick=e=>{const b=e.target.closest('[data-w]');if(b){ui.w=+b.dataset.w;draw();later()}};
+const color=c=>{ui.c=c;if(ui.k==='e')ui.k='p';draw();later()};$('co').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b)color(b.dataset.c)});$('cc').onclick=()=>color(ui.cc);$('cc').oninput=()=>{ui.cc=$('cc').value;color(ui.cc)};
+$('bs').onclick=e=>{const b=e.target.closest('[data-b]');if(b){pg().b=b.dataset.b;size();draw();later()}};
+$('fs').onclick=e=>{const b=e.target.closest('[data-f]');if(!b||b.dataset.f===pg().f)return;const g=pg(),[W,H]=SZ[b.dataset.f];const out=live(g).some(t=>t.k!=='e'&&t.p.some((v,i)=>v>(i%2?H:W)));g.f=b.dataset.f;size();draw();later();if(out)toast('紙からはみ出した線があります。形をもどすと、また出ます')};
+const move=k=>{cur=null;pid=null;n=k;size();draw();later()};
+$('pv').onclick=()=>{if(n)move(n-1)};$('nt').onclick=()=>{if(n<P.length-1)return move(n+1);if(P.length>=MAXP)return toast('ページは'+MAXP+'まいまでです。いらないページを消してください');P.push(blank(pg().f,pg().b));move(n+1)};
+$('dl').onclick=()=>{const k=n,g=P[k];if(P.length===1&&!live(g).length)return toast('まだ何もかいていません');P.splice(k,1);const nb=P.length?null:blank(g.f,g.b);if(nb)P.push(nb);move(Math.min(k,P.length-1));toast('このページを消しました',()=>{if(nb&&P[0]===nb&&!nb.s.length)P.shift();P.splice(Math.min(k,P.length),0,g);move(P.indexOf(g))})};
+$('tr').onchange=()=>{ui.tr=$('tr').checked?1:0;later()};
+function pic(){const g=pg(),[W,H]=SZ[g.f],S=1.6,a=document.createElement('canvas'),b=document.createElement('canvas');a.width=b.width=W*S;a.height=b.height=H*S;const c=a.getContext('2d'),d=b.getContext('2d');for(const t of live(g))line(d,t,g,S);if(!ui.tr)paper(c,g,S);c.drawImage(b,0,0);return new Promise(r=>a.toBlob(r,'image/png'))}
+const get=async()=>{if(!live(pg()).length){toast('先に何かかいてください');return null}const b=await pic();if(!b)toast('画像を作れませんでした');return b};
+$('sv').onclick=async()=>{const b=await get();if(!b)return;const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='oekaki-'+(n+1)+'.png';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),20000);toast('画像を保存しました')};
+try{if(navigator.canShare&&navigator.canShare({files:[new File(['a'],'a.png',{type:'image/png'})]}))$('sh').hidden=false}catch(e){}
+$('sh').onclick=async()=>{const b=await get();if(!b)return;try{await navigator.share({files:[new File([b],'oekaki.png',{type:'image/png'})]})}catch(e){if(e.name!=='AbortError')toast('送れませんでした。「画像で保存」を使ってください')}};
+$('tn').onclick=()=>{turn=!turn;draw()};
+function open_(){if(full)return;full=true;const g=pg();if(!g.s.length&&g.f==='s')g.f=innerHeight>innerWidth?'t':'y';$('app').classList.add('full');document.documentElement.style.overflow='hidden';history.pushState({oe:1},'');size();draw()}
+function close_(back){if(!full)return;full=false;$('app').classList.remove('full');document.documentElement.style.overflow='';if(!back&&history.state&&history.state.oe)history.back();size();draw();scrollTo(0,0)}
+$('fu').onclick=()=>full?close_():open_();addEventListener('popstate',()=>close_(true));if(history.state&&history.state.oe)history.replaceState(null,'');
+let sz='';new ResizeObserver(()=>{const k=$('ar').clientWidth+'x'+(full?$('ar').clientHeight:0);if(k!==sz&&!cur){sz=k;size()}}).observe($('ar'));
+load();draw();size();addEventListener('load',()=>{if(!cur)size()});
+
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
