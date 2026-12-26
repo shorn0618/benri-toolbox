@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>生命保険はいくら必要？必要保障額の計算・シミュレーション | べんりツール箱</title>
+<meta name="description" content="生命保険の必要保障額を、質問に答えるだけで計算できる無料ツール。遺族年金・配偶者の収入・貯金を引いて、家族に足りない金額だけを出します。子どもの進路ごとの学費や、5年後・10年後の金額の変わり方もわかります。登録なし、入力はブラウザ内だけで処理します。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.asking .share,.asking #out{display:none}
+.showing #ask{display:none}
+.dots{display:flex;gap:6px;margin:6px 0 8px}.dots i{flex:1;height:7px;border-radius:9px;background:#e5e7eb}.dots i.d{background:var(--accent)}
+.cnt{font-size:.85rem;color:var(--sub);margin:0 0 8px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 16px;margin:0 0 12px;min-width:0}
+.q h2{margin:0 0 4px;font-size:1.2rem;line-height:1.5}
+.hint{font-size:.84rem;color:var(--sub);margin:3px 0 0;line-height:1.6}
+.a{position:relative;display:flex;gap:10px;align-items:flex-start;border:2px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:10px;font-weight:700;line-height:1.5;cursor:pointer}
+.a small{display:block;font-weight:400;color:var(--sub);font-size:.82rem;line-height:1.55}
+.a input{flex:none;width:20px;height:20px;margin:2px 0 0;accent-color:var(--accent)}
+.a:has(input:checked){border-color:var(--accent);background:#eff6ff}
+.a:has(input:focus-visible){outline:3px solid #93c5fd}
+.fld{margin-top:14px}.lbl{display:flex;align-items:center;gap:6px;font-size:.9rem;font-weight:700;margin:0 0 4px}
+.fld input[type=date]{width:100%;max-width:16em;min-height:46px}
+.nv{display:grid;grid-template-columns:1fr 2fr;gap:10px;margin-top:18px}.nv.one{grid-template-columns:1fr}
+.nv button{padding:13px;font-weight:700;border-radius:12px;font-size:1rem}
+.err{color:#b45309;font-weight:700;font-size:.9rem;margin:10px 0 0}.err:empty{display:none}
+.res{background:var(--card);border:2px solid #a7f3d0;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res.late{border-color:#fcd34d}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.6rem;font-weight:800;color:#047857;line-height:1.4}.res.late .big{color:#b45309}
+.res .sub{margin:4px 0 0;font-size:.9rem;line-height:1.75;overflow-wrap:anywhere}
+.res button.ghost{margin-top:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 4px}.chips button{background:#fff;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:.84rem;text-align:left;line-height:1.45;min-height:44px}
+.chips button b{color:var(--accent)}
+h2.sub{display:flex;align-items:center;gap:6px;font-size:1.05rem;margin:1.5em 0 .5em}
+.flow{margin:0;padding:0;list-style:none;counter-reset:s}.flow li{counter-increment:s;position:relative;padding:0 0 14px 42px;line-height:1.65;font-size:.93rem}
+.flow li:before{content:counter(s);position:absolute;left:0;top:0;width:29px;height:29px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;text-align:center;line-height:29px;font-size:.9rem}
+.flow li:not(:last-child):after{content:"";position:absolute;left:13px;top:32px;bottom:3px;width:3px;background:#dbeafe}
+.flow b{display:block}
+.warn{background:#fffbeb;border:1px solid #fcd34d;border-radius:14px;padding:12px 14px;font-size:.92rem;line-height:1.7}
+.warn ul{margin:4px 0 0;padding-left:1.2em}.warn li{margin:.35em 0}
+.calm{background:#ecfdf5;border-color:#a7f3d0}
+.lk{padding-left:1.2em;font-size:.92rem;line-height:1.9}.lk a{overflow-wrap:anywhere}
+@media print{header,footer,.ad,.guide,#related,.share,.memo,.h1btns,.chips,.nv,#out button{display:none!important}}
+.fld input[type=number]{width:100%;min-width:0;min-height:46px}.tm{display:flex;align-items:center;gap:6px;max-width:19em}.tm span{white-space:nowrap;font-size:.92rem}
+.stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.stat{padding:9px 7px;min-width:0}.stat .n{font-size:1rem;overflow-wrap:anywhere}.stat .l{font-size:.78rem}
+.ok3{counter-reset:s}.flow li b.y{display:inline;color:#047857}
+.eq{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 14px;margin:0;list-style:none;font-size:.92rem;line-height:1.7}.eq li{padding:9px 0;border-top:1px solid var(--line)}.eq li:first-child{border-top:0}.eq b{white-space:nowrap}
+.two2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.two2>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:.82rem;color:var(--sub);line-height:1.55}.two2 b{display:block;font-size:1.15rem;color:#047857}
+.src{font-size:.8rem;color:var(--sub);margin:10px 0 0}
+#cmp .ng{color:#b91c1c}#cmp td{font-size:.86rem}.tot small{display:block;font-weight:400;font-size:.76rem;color:var(--sub)}.ymr{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:8px}.stats{grid-template-columns:1fr 1fr!important}#cmp td{font-size:.76rem!important;padding:9px 1px!important;white-space:nowrap;letter-spacing:-.03em}#cmp th{white-space:nowrap}#cmp tbody th{padding-left:8px!important;font-size:.78rem!important}#cmp{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;table-layout:fixed;font-size:.95rem}
+#cmp th,#cmp td{padding:10px 6px;text-align:center;border-top:1px solid var(--line);line-height:1.4;font-weight:700}#cmp thead th{border-top:0;font-size:.8rem;color:var(--sub)}#cmp tbody th{text-align:left;padding-left:12px;font-size:.86rem}#cmp small{display:block;font-weight:400;font-size:.72rem;color:var(--sub);line-height:1.4}
+#cmp td.win{background:#ecfdf5;color:#047857}.tot{list-style:none;margin:0 0 14px;padding:4px 14px;background:var(--card);border:1px solid var(--line);border-radius:14px}.tot li{align-items:center;display:flex;justify-content:space-between;gap:10px;padding:9px 0;font-size:.92rem;line-height:1.45}.tot li+li{border-top:1px solid var(--line)}.tot b{white-space:nowrap}.tot .win b{color:#047857}
+.yr i{flex:1;height:12px;background:var(--line);border-radius:6px;overflow:hidden}.yr u{display:block;height:100%;background:#10b981;border-radius:6px}.yr li>span{width:3.6em}.yr li>b{width:6.2em;text-align:right}
+main select{width:100%;font-size:16px;min-height:46px}.rt{display:grid;grid-template-columns:4.2em repeat(3,minmax(0,1fr));gap:6px;align-items:center;font-size:.8rem;margin-top:8px}.rt input{width:100%;min-width:0;font-size:16px;padding:8px 5px}.rt span{line-height:1.3}
+</style>
+</head>
+<body class="asking">
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>生命保険はいくら必要？</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">あなたに万が一のことがあったとき、家族に足りなくなる金額（必要保障額）を計算します。質問に1つずつ答えるだけです。保険の勧誘はなく、入力した内容は送信されません。</p>
+
+<div id="ask">
+<div class="dots" id="dots" aria-hidden="true"></div>
+<p class="cnt" id="step" aria-live="polite"></p>
+
+<section class="q" data-q="sp"><h2 tabindex="-1">配偶者（夫や妻）はいますか？ <button type="button" class="i" data-tip="いっしょに生活している夫や妻のことです。届けを出していない、事実婚の相手もふくみます。" aria-label="説明">i</button></h2>
+<p class="hint">あなたに万が一のことがあったとき、残される人を考えます。</p>
+<label class="a"><input type="radio" name="sp" value="n"><span>いない</span></label>
+<label class="a"><input type="radio" name="sp" value="w"><span>妻がいる</span></label>
+<label class="a"><input type="radio" name="sp" value="h"><span>夫がいる</span></label>
+<div id="f-sa"><div class="fld"><div class="lbl"><label for="sa">配偶者の年齢</label> <button type="button" class="i" data-tip="いまの年齢です。" aria-label="説明">i</button></div><div class="tm"><input id="sa" type="number" inputmode="numeric" min="0" step="1" placeholder="例: 35"><span>歳</span></div></div>
+<div class="fld"><div class="lbl"><label for="to">配偶者が何歳になるまでの分を考える？</label> <button type="button" class="i" data-tip="長く見るほど、必要な金額はふえます。女性は半分の人が、男性は4人に1人が90歳まで生きます（2025年の簡易生命表）。" aria-label="説明">i</button></div><select id="to"><option value="85">85歳まで</option><option value="90" selected>90歳まで（ふつう）</option><option value="95">95歳まで</option><option value="100">100歳まで</option></select></div>
+</div></section>
+
+<section class="q" data-q="spw"><h2 tabindex="-1">配偶者は、これからはたらきますか？ <button type="button" class="i" data-tip="あなたが亡くなったあとの収入です。いま専業主婦（夫）でも、はたらく予定があれば入れてください。" aria-label="説明">i</button></h2>
+<p class="hint">※入力しなかった項目は「0」として計算します。はたらかないなら、空欄のまま進んでください。</p>
+<div class="fld"><div class="lbl"><label for="wk">これからの手取りの年収</label> <button type="button" class="i" data-tip="税金などを引いたあとの、1年に受け取る金額です。いまの収入か、はたらいたときの見こみを入れてください。" aria-label="説明">i</button></div><div class="tm"><input id="wk" type="number" inputmode="numeric" min="0" step="1" placeholder="例: 2000000"><span>円</span></div></div>
+<div class="fld"><div class="lbl"><label for="wt">何歳まではたらく？</label> <button type="button" class="i" data-tip="この年齢の誕生日まで、同じ収入がつづくとして計算します。" aria-label="説明">i</button></div><div class="tm"><input id="wt" type="number" inputmode="numeric" min="0" step="1" placeholder="例: 60"><span>歳</span></div></div>
+<div class="fld"><div class="lbl"><label for="wy">厚生年金に入る年数（ぜんぶで）</label> <button type="button" class="i" data-tip="これまでと、これからの合計です。配偶者が65歳からもらう年金の計算に使います。" aria-label="説明">i</button></div><div class="tm"><input id="wy" type="number" inputmode="decimal" min="0" step="any" placeholder="0"><span>年</span></div><p class="hint">扶養のあいだは数えません。</p></div>
+</section>
+
+<section class="q" data-q="kid"><h2 tabindex="-1">独立していない子どもはいますか？ <button type="button" class="i" data-tip="高校か大学を出るまでの子どもを数えてください。" aria-label="説明">i</button></h2>
+<div class="fld"><div class="lbl"><label for="kn">子どもの人数</label> <button type="button" class="i" data-tip="いなければ、そのまま「いない」で進んでください。" aria-label="説明">i</button></div><select id="kn"><option value="0">いない</option><option value="1">1人</option><option value="2">2人</option><option value="3">3人</option><option value="4">4人</option><option value="5">5人</option></select></div>
+<div id="fk0"><div class="fld"><div class="lbl"><label for="k0">1人目の年齢</label> <button type="button" class="i" data-tip="いまの年齢です。0歳なら、空欄のままで大丈夫です。" aria-label="説明">i</button></div><div class="tm"><input id="k0" type="number" inputmode="numeric" min="0" step="1" placeholder="0"><span>歳</span></div></div>
+</div>
+<div id="fk1"><div class="fld"><div class="lbl"><label for="k1">2人目の年齢</label> <button type="button" class="i" data-tip="いまの年齢です。0歳なら、空欄のままで大丈夫です。" aria-label="説明">i</button></div><div class="tm"><input id="k1" type="number" inputmode="numeric" min="0" step="1" placeholder="0"><span>歳</span></div></div>
+</div>
+<div id="fk2"><div class="fld"><div class="lbl"><label for="k2">3人目の年齢</label> <button type="button" class="i" data-tip="いまの年齢です。0歳なら、空欄のままで大丈夫です。" aria-label="説明">i</button></div><div class="tm"><input id="k2" type="number" inputmode="numeric" min="0" step="1" placeholder="0"><span>歳</span></div></div>
+</div>
+<div id="fk3"><div class="fld"><div class="lbl"><label for="k3">4人目の年齢</label> <button type="button" class="i" data-tip="いまの年齢です。0歳なら、空欄のままで大丈夫です。" aria-label="説明">i</button></div><div class="tm"><input id="k3" type="number" inputmode="numeric" min="0" step="1" placeholder="0"><span>歳</span></div></div>
+</div>
+<div id="fk4"><div class="fld"><div class="lbl"><label for="k4">5人目の年齢</label> <button type="button" class="i" data-tip="いまの年齢です。0歳なら、空欄のままで大丈夫です。" aria-label="説明">i</button></div><div class="tm"><input id="k4" type="number" inputmode="numeric" min="0" step="1" placeholder="0"><span>歳</span></div></div>
+</div>
+<div id="f-c"><p class="lbl fld">どんな進路を考えますか？ <button type="button" class="i" data-tip="文部科学省の調査の平均額で、学費を計算します。塾・習いごと・給食もふくみます。子どもが何人かいるときは、同じ進路として計算します。" aria-label="説明">i</button></p>
+<label class="a"><input type="radio" name="c" value="k"><span>高校まで公立で、卒業後に独立<small>18歳まで</small></span></label>
+<label class="a"><input type="radio" name="c" value="n"><span>高校まで公立、大学は国立<small>22歳まで</small></span></label>
+<label class="a"><input type="radio" name="c" value="b"><span>高校まで公立、大学は私立の文系<small>22歳まで</small></span></label>
+<label class="a"><input type="radio" name="c" value="r"><span>高校まで公立、大学は私立の理系<small>22歳まで</small></span></label>
+<label class="a"><input type="radio" name="c" value="p"><span>幼稚園と高校、大学が私立<small>小・中は公立、大学は文系</small></span></label>
+<label class="a"><input type="radio" name="c" value="z"><span>ぜんぶ私立<small>小学校から大学の文系まで</small></span></label>
+</div></section>
+
+<section class="q" data-q="work"><h2 tabindex="-1">あなたのはたらき方は？ <button type="button" class="i" data-tip="家族がもらえる遺族年金の金額が決まります。" aria-label="説明">i</button></h2>
+<p class="lbl">いま、会社などの厚生年金に入っていますか？</p>
+<label class="a"><input type="radio" name="now" value="y"><span>入っている<small>会社員・公務員・社会保険つきのパートなど</small></span></label>
+<label class="a"><input type="radio" name="now" value="n"><span>入っていない<small>自営業・学生・扶養に入っている人など</small></span></label>
+<p class="hint">※入力しなかった項目は「0」として計算します。</p>
+<div class="fld"><div class="lbl"><label for="yr">これまで厚生年金に入っていた年数</label> <button type="button" class="i" data-tip="給料から厚生年金の保険料が引かれていた年数です。" aria-label="説明">i</button></div><div class="tm"><input id="yr" type="number" inputmode="decimal" min="0" step="any" placeholder="0"><span>年</span></div><p class="hint">今年入社した人は 1 で大丈夫です。</p></div>
+<div class="fld"><div class="lbl"><label for="inc">これまでの平均の年収（ボーナスこみ）</label> <button type="button" class="i" data-tip="税金などが引かれる前の、給料とボーナスの合計です。だいたいで大丈夫です。" aria-label="説明">i</button></div><div class="tm"><input id="inc" type="number" inputmode="numeric" min="0" step="1" placeholder="例: 4000000"><span>円</span></div></div>
+<div id="f-q25"><label class="a"><input type="checkbox" id="q25"><span>年金に入っていた期間が、合わせて25年以上ある<small>国民年金・厚生年金・免除や学生納付特例の期間を足します</small></span></label>
+</div></section>
+
+<section class="q" data-q="cost"><h2 tabindex="-1">いま、毎月いくら使っていますか？ <button type="button" class="i" data-tip="家族みんなの分です。あなたが亡くなったあとは、子どもの独立まで7割、そのあとは5割になるとして計算します。" aria-label="説明">i</button></h2>
+<p class="hint">※入力しなかった項目は「0」として計算します。</p>
+<div class="fld"><div class="lbl"><label for="live">毎月の生活費（住まいと学費はのぞく）</label> <button type="button" class="i" data-tip="食費・光熱費・スマホ代・日用品などの合計です。住まいと学費は別に計算するので、入れないでください。" aria-label="説明">i</button></div><div class="tm"><input id="live" type="number" inputmode="numeric" min="0" step="1" placeholder="例: 200000"><span>円</span></div></div>
+<p class="lbl fld">住まい <button type="button" class="i" data-tip="家のローンに団信（団体信用生命保険）がついていると、亡くなったときに残りのローンがなくなります。" aria-label="説明">i</button></p>
+<label class="a"><input type="radio" name="hs" value="rent"><span>賃貸<small>いまの家賃がつづくとして計算します</small></span></label>
+<label class="a"><input type="radio" name="hs" value="own"><span>持ち家（ローンは残らない）<small>払い終わった、または団信に入っている</small></span></label>
+<label class="a"><input type="radio" name="hs" value="loan"><span>持ち家（ローンが残る）<small>団信に入っていない</small></span></label>
+<div class="fld"><div class="lbl"><label for="hm" id="l-hm">毎月の住まいのお金</label> <button type="button" class="i" data-tip="家賃や管理費など、毎月かかる金額です。固定資産税は12で割って足してください。" aria-label="説明">i</button></div><div class="tm"><input id="hm" type="number" inputmode="numeric" min="0" step="1" placeholder="例: 80000"><span>円</span></div></div>
+<div id="f-ly"><div class="fld"><div class="lbl"><label for="ly">ローンの残りの年数</label> <button type="button" class="i" data-tip="払い終わるまでの年数です。" aria-label="説明">i</button></div><div class="tm"><input id="ly" type="number" inputmode="numeric" min="0" step="1" placeholder="例: 20"><span>年</span></div></div>
+</div></section>
+
+<section class="q" data-q="money"><h2 tabindex="-1">貯金や、いまの保険はありますか？ <button type="button" class="i" data-tip="あるお金の分だけ、保険で備える金額はへります。" aria-label="説明">i</button></h2>
+<p class="hint">※入力しなかった項目は「0」として計算します。</p>
+<div class="fld"><div class="lbl"><label for="sav">貯金・投資など</label> <button type="button" class="i" data-tip="家族が使えるお金の合計です。" aria-label="説明">i</button></div><div class="tm"><input id="sav" type="number" inputmode="numeric" min="0" step="1" placeholder="例: 3000000"><span>円</span></div></div>
+<div class="fld"><div class="lbl"><label for="ret">会社の死亡退職金・弔慰金</label> <button type="button" class="i" data-tip="亡くなったときに、会社から家族に出るお金です。会社の決まり（就業規則など）で確かめられます。" aria-label="説明">i</button></div><div class="tm"><input id="ret" type="number" inputmode="numeric" min="0" step="1" placeholder="0"><span>円</span></div><p class="hint">わからなければ、空欄のままで大丈夫です。</p></div>
+<div class="fld"><div class="lbl"><label for="ins">いま入っている生命保険</label> <button type="button" class="i" data-tip="亡くなったときに受け取れる金額の合計です。" aria-label="説明">i</button></div><div class="tm"><input id="ins" type="number" inputmode="numeric" min="0" step="1" placeholder="0"><span>円</span></div></div>
+<div class="fld"><div class="lbl"><label for="fun">葬儀・お墓などに用意する金額</label> <button type="button" class="i" data-tip="引っこしや、子どもの結婚の援助なども、考えていれば足してください。" aria-label="説明">i</button></div><div class="tm"><input id="fun" type="number" inputmode="numeric" min="0" step="1" placeholder="例: 1000000"><span>円</span></div><p class="hint">葬儀は、総額の真ん中の値が約97万円です（鎌倉新書の2026年の調査）。</p></div>
+</section>
+
+<div class="nv" id="nv"><button type="button" class="ghost" id="back">もどる</button><button type="button" id="next">つぎへ</button></div>
+<p class="err" id="err" aria-live="polite"></p>
+</div>
+
+<div id="out">
+<h2 class="sub" id="out-h" tabindex="-1" style="margin-top:.4em">あなたの答え <button type="button" class="i" data-tip="押すと、その質問だけ直せます。直したあとは、すぐ結果にもどれます。" aria-label="説明">i</button></h2>
+<div class="chips" id="chips"></div>
+
+<div class="res" id="r-main"><div class="lb">保険で備えたい金額のめやす <button type="button" class="i" data-tip="出ていくお金から、入ってくるお金と貯金を引いた金額です。いま入っている保険を引く前の金額です。" aria-label="説明">i</button></div><div class="big" id="big"></div><div class="sub" id="big-s"></div></div>
+<div class="stats" id="stats"></div>
+<div id="tbl"></div>
+<div id="r-warn" style="margin-top:14px"></div>
+
+<h2 class="sub">保険を選ぶ前に <button type="button" class="i" data-tip="保険を選ぶ前にすると、むだがへることです。" aria-label="説明">i</button></h2>
+<ol class="flow" id="flow"></ol>
+<h2 class="sub">計算のしかた <button type="button" class="i" data-tip="1年ごとに、出ていくお金と入ってくるお金を足し引きしています。" aria-label="説明">i</button></h2>
+<ul class="eq" id="eq"></ul>
+
+<h2 class="sub">公式のページ <button type="button" class="i" data-tip="このツールを作るときに確かめたページです。" aria-label="説明">i</button></h2>
+<ul class="lk"><li><a href="https://www.jili.or.jp/lifeplan/lifesecurity/1218.html" target="_blank" rel="noopener">必要保障額の計算の例（生命保険文化センター）</a></li><li><a href="https://www.nenkin.go.jp/service/jukyu/seido/izokunenkin/jukyu-yoken/20150424.html" target="_blank" rel="noopener">遺族厚生年金（日本年金機構）</a></li><li><a href="https://www.mext.go.jp/content/20261223-mxt_chousa01-000054245_1.pdf" target="_blank" rel="noopener">子供の学習費調査 令和7年度（文部科学省・PDF）</a></li><li><a href="https://www.mext.go.jp/a_menu/koutou/shinkou/07021403/1412031_00006.htm" target="_blank" rel="noopener">私立大学の学費の平均 令和7年度（文部科学省）</a></li></ul>
+<p class="src">年金は2026年度の金額、学費は2025年度の調査で計算しています（最終確認 2026年12月26日）。特定の保険をすすめるものではありません。年金だけをくわしく見たいときは<a href="nenkin.html">年金の計算</a>をどうぞ。</p>
+<div class="nv one"><button type="button" class="ghost" id="again">質問にもどる</button></div>
+</div>
+
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>必要保障額とは？</h2>
+<p><mark class="t">必要保障額</mark>は、家族を支える人が亡くなったときに、のこされた家族に足りなくなるお金です。これから出ていくお金から、入ってくるお金と貯金を引いて出します。<mark class="k">生命保険は、この足りない分だけ用意すれば十分です。</mark></p>
+<h2>まず国の遺族年金がある</h2>
+<p>会社員が亡くなり、妻と子ども2人がのこされたとします。平均年収420万円なら、<mark class="t">遺族年金</mark>は1年に約<b>177万円</b>（月14万円ほど）です。自営業の人は基礎年金だけなので、約<b>133万円</b>です。そのぶん、自営業の家庭は多めの備えがいります。</p>
+<h2>学費はどのくらい？</h2>
+<p>文部科学省の調査では、幼稚園から高校まで全部公立だと、塾や給食もふくめて約<b>634万円</b>です。全部私立なら約<b>2,249万円</b>になります。大学の4年間は、国立で約<b>243万円</b>、私立の文系で約<b>454万円</b>、理系で約<b>613万円</b>です。</p>
+<h2>住宅ローンがある人は、団信を確かめる</h2>
+<p><mark class="t">団信</mark>（団体信用生命保険）に入っていると、亡くなったときに残りのローンがなくなります。家賃がかからなくなるので、賃貸の家庭より必要な金額がぐっと小さくなります。</p>
+<h2>独身や学生に、大きな死亡保険はいる？</h2>
+<p>自分の収入で暮らしている家族がいないなら、必要なのは葬儀などのお金くらいです。<mark class="k">若い独身の人は、死亡保険よりも、病気やけがで働けなくなったときの備えと貯金を先に考えるのがおすすめです。</mark></p>
+<h2>見直すタイミング</h2>
+<p>必要な金額は、子どもが生まれたころに大きく、育つにつれてへっていくのがふつうです。共働きの家庭などでは、とちゅうでふえることもあります。結婚・出産・家の購入・転職のときに、もう一度計算してみてください。</p>
+<p>生活費を7割・5割とする計算は、生命保険文化センターや日本FP協会が使っている方法です。内容は<b>2026年12月</b>に確かめました。</p>
+</section>
+<div id="related"></div>
+</main>
+<footer>© べんりツール箱</footer>
+<dialog id="howto" class="help">
+<h2>使い方</h2>
+<ol><li>のこされる家族と、配偶者の収入を答えます。</li><li>子どもの進路、毎月の生活費、貯金を入れます。</li><li>保険で備えたい金額と、その中身が出ます。答えはあとから直せます。</li></ol>
+<div class="tips">数字はだいたいで大丈夫です。配偶者の収入や進路を変えて、くらべてみてください。</div>
+<button class="close">閉じる</button>
+</dialog>
+<script>
+// 生命保険の必要保障額。数字の確認元は docs/hoken-map.md。LAW は毎年4月、EDU は学習費調査（2年ごとの12月）と私大の平均（毎年12月）で更新。遺族厚生年金は2028年4月に作りなおす
+const LAW={checked:'2026-12-26',full:847300, // 基礎年金の満額（1年）
+  k12:243800,k3:81300, // 子の加算（2人目まで・3人目から）
+  chu:635500, // 中高齢寡婦加算
+  rate:5.481,cap:12300000}; // 厚生年金の率（1000分の）、年金に反映される年収の上限（月65万円×12＋賞与150万円×3回）。毎年4月に確かめる
+// 厚生年金（報酬比例）の1年分。inc=平均の年収、m=入っていた月数
+const kosei=(inc,m)=>Math.round(Math.min(LAW.cap,inc)/12*LAW.rate*m/1000);
+const kadd=k=>Math.min(k,2)*LAW.k12+Math.max(0,k-2)*LAW.k3;
+/* 遺族年金（2028年3月までに亡くなったときの決まり）。sp=''・'w'（妻）・'h'（夫）、a=配偶者の年齢、ages=子の年齢、
+   now=厚生年金に入っているあいだに亡くなったか、q25=年金の期間が合わせて25年以上か。1年ずつ計算して、同じ金額の年をまとめる */
+function izoku(now,q25,inc,m,sp,a,ages){
+  const mm=now?Math.max(300,m):m,k=now||q25&&m?Math.round(kosei(inc,mm)*3/4):0,kid=t=>ages.filter(x=>x+t<18).length,had=kid(0)>0,P=[];
+  let last=0;while(kid(last)>0)last++; // last=子がみんな18歳になる年
+  const end=sp?Math.max(65-a,last,1):last,t40=40-a,chu=k&&(now||m>=240)&&sp==='w'&&(had?a+last>=40&&(t40<=0||kid(t40)>0):a>=40);
+  for(let t=0;t<end;t++){const n=kid(t),x={b:0,k:0,c:0,n};
+    if(n){x.b=LAW.full+(sp?kadd(n):(n>1?LAW.k12:0)+Math.max(0,n-2)*LAW.k3);x.k=k}
+    else if(sp==='w'){const s=had?last:0;if(a+s>=30||t<s+5)x.k=k;if(chu&&a+t>=40&&a+t<65)x.c=LAW.chu}
+    else if(sp==='h'&&a>=55&&a+t>=60)x.k=k;
+    x.y=x.b+x.k+x.c;const p=P[P.length-1];if(p&&p.y===x.y&&p.n===n)p.to=t+1;else P.push({...x,from:t,to:t+1})}
+  return{k,mm,P,chu,after:sp==='w'&&(had?a+last>=30:a>=30)||sp==='h'&&a>=55?k:0}}
+/* 学費。学校ごとの年数と、その間の合計（文科省 令和7年度の子供の学習費調査。塾や給食もふくむ）。u は私立大学（令和7年度の平均）と国立大学（標準額）の [1年分, 入学料] */
+const EDU={pub:[551845,2307075,1690169,1786770],pri:[1188980,12252163,5437120,3615821],yrs:[3,6,3,3],u:{n:[535800,282000],b:[1080610,219951],r:[1471352,245362]}};
+// 進路。s は幼稚園・小・中・高が私立か、u は大学
+const COURSE={k:{s:[0,0,0,0],u:''},n:{s:[0,0,0,0],u:'n'},b:{s:[0,0,0,0],u:'b'},r:{s:[0,0,0,0],u:'r'},p:{s:[1,0,0,1],u:'b'},z:{s:[1,1,1,1],u:'b'}};
+const indep=c=>COURSE[c].u?22:18; // 独立する年齢
+// x 歳の1年にかかる学費
+function edu(c,x){const o=COURSE[c];if(x<3||x>=indep(c))return 0;if(x>=18)return EDU.u[o.u][0]+(x===18?EDU.u[o.u][1]:0);
+  const i=x<6?0:x<12?1:x<15?2:3;return Math.round((o.s[i]?EDU.pri:EDU.pub)[i]/EDU.yrs[i])}
+/* 必要保障額。o: sp・a（配偶者の年齢）・to（何歳まで考えるか）・wk（配偶者の手取り年収）・wt（何歳まで働くか）・wy（配偶者が厚生年金に入る年数）・ages・c（進路）・
+   now・q25・inc・m（亡くなる人の年金）・live（いまの1か月の生活費）・hs（家）・hm（1か月の住まいのお金）・ly（ローンの残りの年数）・fun（葬儀）・sav（貯金）・ret（死亡退職金） */
+function hosho(o){
+  const ind=indep(o.c),ages=o.ages.filter(x=>x<ind),kidY=ages.length?ind-Math.min(...ages):0,end=o.sp?Math.max(o.to-o.a,kidY,0):kidY;
+  const z=izoku(o.now,o.q25,o.inc,o.m,o.sp,o.a,ages),own=o.sp?kosei(o.wk/.8,o.wy*12):0; // 手取りは年収の8割とみなす
+  const X={live1:0,live2:0,home:0,edu:0,fun:o.fun},Y={izoku:0,work:0,old:0},R=[];let cum=o.fun,peak=cum,at=0;
+  for(let t=0;t<end;t++){
+    const k=t<kidY,a=o.a+t,l=Math.round(o.live*12*(k?.7:.5)),h=o.hs==='loan'&&t>=o.ly?0:o.hm*12,e=ages.reduce((s,x)=>s+edu(o.c,x+t),0),p=z.P.find(p=>t>=p.from&&t<p.to);
+    let iz=p?p.y:0,ol=0;
+    if(o.sp&&a>=65){ // 65歳からは自分の基礎年金＋厚生年金（自分の分・遺族の分・組み合わせの、いちばん多いもの）
+      const kk=Math.max(own,z.after,Math.round(z.after*2/3+own/2)),oy=LAW.full+kk;if(oy>=iz){ol=LAW.full+own;iz=kk-own}}
+    const w=o.sp&&a<o.wt?o.wk:0;
+    X[k?'live1':'live2']+=l;X.home+=h;X.edu+=e;Y.izoku+=iz;Y.work+=w;Y.old+=ol;cum+=l+h+e-iz-w-ol;R.push({t,out:l+h+e,inn:iz+w+ol,cum});if(cum>peak){peak=cum;at=t+1}}
+  const out=X.live1+X.live2+X.home+X.edu+X.fun,inn=Y.izoku+Y.work+Y.old,have=o.sav+o.ret;
+  // 途中でお金がなくならないように、合計の差ではなく、足りない額がいちばん大きくなる年で見る
+  return{X,Y,out,inn,have,end,kidY,ind,z,own,R,peak,at,total:out-inn,need:Math.max(0,peak-have)}}
+// n年後に亡くなったとき。貯金やいまの暮らしは同じとみなす
+const later=(o,n)=>hosho({...o,a:o.a+n,ages:o.ages.map(x=>x+n),m:o.now?o.m+n*12:o.m,ly:Math.max(0,o.ly-n)});
+
+const $=id=>document.getElementById(id),rv=n=>{const e=document.querySelector(`input[name=${n}]:checked`);return e?e.value:''};
+const yen=n=>Math.floor(n).toLocaleString('ja-JP')+'円',jd=s=>{const[y,m,d]=s.split('-');return `${+y}年${+m}月${+d}日`};
+const pv=id=>{const x=parseFloat($(id).value);return isFinite(x)&&x>0?x:0};
+
+// ---- 質問の進み方 ----
+const Q=['sp','spw','kid','work','cost','money'],NM={sp:'残される人',spw:'配偶者の仕事',kid:'子ども',work:'あなたの年金',cost:'毎月のお金',money:'貯金など'};
+const list=()=>['w','h'].includes(rv('sp'))?Q:Q.filter(q=>q!=='spw');
+let cur='sp',edit=false,last=null;
+const SK='benri-hosho-step',keep=v=>{try{if(localStorage.getItem('bt-memo-off')!=='1')localStorage.setItem(SK,v)}catch(e){}};
+const kids=()=>Array.from({length:+$('kn').value||0},(_,i)=>pv('k'+i));
+function check(q){
+  if(q==='sp'){if(!rv('sp'))return'どれか1つを選んでください。';if(rv('sp')!=='n'&&(pv('sa')<16||pv('sa')>100))return'配偶者の年齢を入れてください。'}
+  if(q==='spw'){if(pv('wk')&&pv('wk')<100000)return'金額が小さすぎるようです。「200万円」なら 2000000 と入れてください。';if(pv('wk')&&!pv('wt'))return'何歳まで働くかを入れてください。';if(pv('wt')>100)return'働く年齢を確かめてください。';if(pv('wy')>55)return'厚生年金に入る年数が大きすぎるようです。'}
+  if(q==='kid'&&kids().length){if(!rv('c'))return'子どもの進路を、どれか1つ選んでください。';const n=indep(rv('c'));if(kids().some(x=>x>=n))return`この進路では、${n}歳で独立するとして計算します。${n}歳になる前の子どもだけを数えてください。`}
+  if(q==='work'){if(!rv('now'))return'厚生年金に入っているかを、どちらかで選んでください。';if(pv('yr')>55)return'年数が大きすぎるようです。会社で厚生年金に入っている年数を入れてください。';
+    if(pv('inc')&&pv('inc')<100000)return'金額が小さすぎるようです。「400万円」なら 4000000 と入れてください。';if((pv('yr')||rv('now')==='y')&&!pv('inc'))return'平均の年収を入れてください。';if(pv('inc')&&!pv('yr')&&rv('now')==='n')return'厚生年金に入っていた年数を入れてください。'}
+  if(q==='cost'){if(!rv('hs'))return'住まいを、どれか1つ選んでください。';if([pv('live'),pv('hm')].some(x=>x&&x<1000))return'金額が小さすぎるようです。「20万円」なら 200000 と入れてください。';if(rv('hs')==='loan'&&pv('hm')&&!pv('ly'))return'ローンの残りの年数を入れてください。';
+    if((rv('sp')!=='n'||kids().length)&&!pv('live'))return'毎月の生活費を入れてください。'}
+  if(q==='money'&&['fun','sav','ret','ins'].some(k=>pv(k)&&pv(k)<1000))return'金額が小さすぎるようです。「100万円」なら 1000000 と入れてください。';
+  return''}
+function sync(){const n=+$('kn').value||0,h=rv('hs');$('f-sa').hidden=!['w','h'].includes(rv('sp'));$('f-c').hidden=!n;$('f-q25').hidden=rv('now')!=='n';$('f-ly').hidden=h!=='loan';
+  $('l-hm').textContent=h==='rent'?'毎月の家賃':h==='loan'?'毎月のローンの支払い':'毎月の管理費・固定資産税など';
+  for(let i=0;i<5;i++)$('fk'+i).hidden=i>=n}
+$('kn').addEventListener('change',sync);
+function show(focus){
+  const L=list();if(!L.includes(cur))cur='sp';const i=L.indexOf(cur);
+  document.querySelectorAll('.q').forEach(s=>s.hidden=s.dataset.q!==cur);
+  $('dots').innerHTML=L.map((_,k)=>`<i class="${k<=i?'d':''}"></i>`).join('');$('step').textContent=`しつもん ${i+1}／${L.length}`;
+  $('back').hidden=!i&&!edit;$('nv').classList.toggle('one',!i&&!edit);
+  $('back').textContent=edit?'結果にもどる':'もどる';$('next').textContent=edit?'直して結果を見る':i===L.length-1?'結果を見る':'つぎへ';
+  $('err').textContent='';sync();
+  if(focus){document.querySelector(`.q[data-q=${cur}] h2`).focus({preventScroll:true});$('dots').scrollIntoView({block:'start'})}}
+function mode(res,focus){document.body.className=res?'showing':'asking';keep(res?'out':cur);
+  if(res){result();if(focus){$('out-h').focus({preventScroll:true});$('out-h').scrollIntoView({block:'start'})}}else show(focus)}
+const firstBad=()=>list().find(q=>check(q));
+function finish(){const bad=firstBad();if(bad){const m=check(bad);cur=bad;mode(false,true);$('err').textContent=m;return}edit=false;mode(true,true)}
+$('next').addEventListener('click',()=>{const e=check(cur);if(e){$('err').textContent=e;return}
+  const L=list(),i=L.indexOf(cur);
+  // 直した答えで質問がふえたら、つづけて聞く
+  if(edit){const m=L.slice(i+1).find(q=>check(q));if(m){cur=m;mode(false,true);return}}
+  if(edit||i===L.length-1)finish();else{cur=L[i+1];mode(false,true)}});
+$('back').addEventListener('click',()=>{if(edit){finish();return}const L=list(),i=L.indexOf(cur);if(i>0){cur=L[i-1];mode(false,true)}});
+$('chips').addEventListener('click',e=>{const b=e.target.closest('[data-e]');if(!b)return;edit=true;cur=b.dataset.e;mode(false,true)});
+$('again').addEventListener('click',()=>{edit=false;cur='sp';mode(false,true)});
+// ---- 結果 ----
+const man=n=>n<5000?'0円':n>=1e8?`${Math.floor(Math.round(n/1e4)/1e4)}億${(Math.round(n/1e4)%1e4||'').toLocaleString('ja-JP')}${Math.round(n/1e4)%1e4?'万':''}円`:Math.round(n/1e4).toLocaleString('ja-JP')+'万円';
+const CN={k:'高校まで公立',n:'大学は国立',b:'大学は私立の文系',r:'大学は私立の理系',p:'高校から私立',z:'小学校から私立'};
+function result(){
+  const sp=rv('sp')==='n'?'':rv('sp'),who=sp==='w'?'妻':'夫',ks=kids(),now=rv('now')==='y',hs=rv('hs'),ins=pv('ins'),W=[],E=[];
+  const o={sp,a:sp?pv('sa'):0,to:+$('to').value,wk:sp?pv('wk'):0,wt:pv('wt'),wy:sp?pv('wy'):0,ages:ks,c:ks.length?rv('c'):'k',now,q25:!now&&$('q25').checked,inc:pv('inc'),m:Math.round(pv('yr')*12),live:pv('live'),hs,hm:pv('hm'),ly:pv('ly'),fun:pv('fun'),sav:pv('sav'),ret:pv('ret')};
+  const r=hosho(o),X=r.X,Y=r.Y,rest=Math.max(0,r.need-ins);
+  const C={sp:sp?`${who} ${o.a}歳`:'配偶者なし',spw:o.wk?`手取り年${man(o.wk)}・${o.wt}歳まで`:'収入なし',kid:ks.length?`${ks.length}人・${CN[o.c]}`:'いない',work:(now?'厚生年金・':'国民年金だけ・')+`年収${man(o.inc)}`,cost:`生活費 ${man(o.live)}・${{rent:'賃貸',own:'持ち家',loan:'ローンが残る'}[hs]}`,money:`貯金 ${man(o.sav)}`+(ins?`・保険 ${man(ins)}`:'')};
+  $('chips').innerHTML=list().map(q=>`<button type="button" data-e="${q}">${NM[q]}: <b>${C[q]}</b></button>`).join('');
+  const none=r.need<5000;
+  $('big').textContent=none?'大きな保険はいらなさそう':`約${man(r.need)}`;
+  $('big-s').textContent=!r.end?'生活費を残す相手がいないので、葬儀などのお金があれば足ります。':none?'国の年金・収入・貯金で、のこされた家族のお金が足りる計算です。':ins?(rest<5000?`いまの保険 ${man(ins)} で足りています。`:`いまの保険 ${man(ins)} を引くと、あと約${man(rest)} 足りません。`):'あなたにいま万が一のことがあったとき、家族に足りなくなる金額です。';
+  $('r-main').classList.toggle('late',!none&&ins>0&&rest>=5000);
+  const st=(n,l,t)=>`<div class="stat"><div class="n">${n}</div><div class="l">${l} <button type="button" class="i" data-tip="${t}" aria-label="説明">i</button></div></div>`;
+  $('stats').innerHTML=st(man(r.out),'これから出ていくお金','のこされた家族の生活費・住まい・学費と、葬儀などのお金の合計です。')+st(man(r.inn+r.have),'入ってくるお金と貯金','遺族年金、配偶者の収入と老後の年金、貯金、死亡退職金の合計です。');
+  const li=(n,s,v)=>v>=1?`<li><span>${n}${s?`<small>${s}</small>`:''}</span><b>${man(v)}</b></li>`:'',tip=t=>`<button type="button" class="i" data-tip="${t}" aria-label="説明">i</button>`;
+  let T='';
+  if(r.end){
+    T=`<h2 class="sub">出ていくお金 ${tip('いまの物価のままで計算しています。')}</h2><ul class="tot">${li(sp?'生活費（子どもの独立まで）':'子どもの生活費',`いまの7割 × ${r.kidY}年`,X.live1)}${li(ks.length?'生活費（独立のあと）':'生活費',`いまの5割 × ${r.end-r.kidY}年`,X.live2)}${li('住まい',{rent:'家賃',own:'管理費・税金など',loan:`ローンの残り ${Math.min(o.ly,r.end)}年`}[hs],X.home)}${li('学費',ks.length?CN[o.c]:'',X.edu)}${li('葬儀など','',X.fun)}<li><span><b>合計</b></span><b>${man(r.out)}</b></li></ul>`
+    +`<h2 class="sub">入ってくるお金 ${tip('税金がかかる分は、手取りより少し多めに出ています。遺族年金には税金がかかりません。')}</h2><ul class="tot">${li('遺族年金','国からもらえる分',Y.izoku)}${li(`${who}がはたらく収入`,`${o.wt}歳まで`,Y.work)}${li(`${who}の老後の年金`,'65歳から',Y.old)}${li('貯金','',o.sav)}${li('死亡退職金など','',o.ret)}<li><span><b>合計</b></span><b>${man(r.inn+r.have)}</b></li></ul>`;
+    const N=[0,5,10,15,20,25,30].filter(n=>!n||(sp?o.a+n<=70:n<r.kidY)),V=N.map(n=>later(o,n).need),mx=Math.max(...V);
+    if(V.length>1&&mx>=5000)T+=`<h2 class="sub">時間がたつと、いくらになる？ ${tip('貯金・収入・生活費がいまと同じまま、年だけたった場合の金額です。ふつうは、子どもが大きくなるほどへっていきます。')}</h2><ul class="tot yr">${N.map((n,i)=>`<li><span>${n?n+'年後':'いま'}</span><i><u style="width:${Math.round(V[i]/mx*100)}%"></u></i><b>${man(V[i])}</b></li>`).join('')}</ul>`;
+    if(V.length>1&&mx>V[0]*1.05)W.push(`あなたの家庭では、${N[V.indexOf(mx)]}年後に約${man(mx)}までふえます。${sp&&o.wk?who+'がはたらける年数がへっていくことなどが理由です。':''}数年ごとに計算しなおしてください。`);else if(V.length>1&&V[V.length-1]<V[0]*.7)W.push('必要な金額は、年がたつとへっていきます。ずっと同じ金額の保険より、<b>だんだんへる形の保険</b>（収入保障保険など）のほうが、むだが少ないことがあります。');
+  }
+  $('tbl').innerHTML=T;
+  if(r.peak-Math.max(r.total,0)>=5000)W.push(`最後まで足した差は ${man(Math.max(0,r.total-r.have))} ですが、とちゅうの${r.at}年後までにお金がなくなるので、そこを越えられる <b>${man(r.need)}</b> にしています。`);
+  if(hs==='own')W.push('住宅ローンの<b>団信</b>（団体信用生命保険）に入っていれば、亡くなったときに残りのローンはなくなります。入っていない人は「ローンが残る」を選んでください。');
+  if(sp&&!o.wk)W.push(`${who}の収入を0円で計算しています。はたらく予定があるなら、入れると金額が大きく変わります。`);
+  if(sp==='h'&&o.a<55)W.push('夫は、妻が亡くなったときに55歳以上でないと、遺族厚生年金をもらえません（いまの決まり）。子どもがいるあいだは、子どもが受け取ります。');
+  if(sp&&o.wk/.8>8500000)W.push('配偶者の年収が850万円より多いと、遺族年金の対象にならないことがあります。ここでは、もらえるとして計算しています。');
+  if(sp)W.push('<b>2028年4月</b>から遺族厚生年金が変わり、子どものいない60歳未満の人は原則5年間になる予定です。若い夫婦は、ここより多く必要になることがあります。');
+  if(ks.length)W.push('学費は全国の平均です。塾や給食をふくみ、保育園のお金と、1人暮らしの仕送りはふくみません。児童手当や、高校・大学の授業料の支援も入れていないので、少し多めに出ます。');
+  W.push('物価の上がり方や、貯金のふえ方は入れていません。年に1回か、子どもが生まれたとき・家を買ったときに見直してください。');
+  const n1=r.kidY;
+  if(X.live1)E.push(`<b>生活費（独立まで）</b>: ${yen(o.live)} × 70％ × 12か月 × ${n1}年 ＝ <b>${yen(X.live1)}</b>`);
+  if(X.live2)E.push(`<b>生活費${ks.length?'（独立のあと）':''}</b>: ${yen(o.live)} × 50％ × 12か月 × ${r.end-n1}年 ＝ <b>${yen(X.live2)}</b>`);
+  if(r.end&&(r.z.after||r.z.P.some(p=>p.k))){E.push(`<b>遺族厚生年金</b>: ${yen(Math.round(Math.min(LAW.cap,o.inc)/12))} × 5.481 ÷ 1000 × ${r.z.mm}か月 × 3/4 ＝ 1年 <b>${yen(r.z.k)}</b>`)}
+  const pb=r.z.P.find(p=>p.b);if(pb)E.push(`<b>遺族基礎年金</b>: 子どもが18歳になるまで、はじめは1年 <b>${yen(pb.b)}</b>`);
+  if(r.z.P.some(p=>p.c))E.push(`<b>妻への加算</b>: 40歳から65歳まで 1年 <b>${yen(LAW.chu)}</b>`);
+  if(r.own)E.push(`<b>${who}の厚生年金</b>: 手取り ÷ 0.8 を年収とみて ${o.wy}年分 ＝ 1年 <b>${yen(r.own)}</b>`);
+  if(r.end)E.push(`足りない額がいちばん大きくなるのは <b>${r.at?r.at+'年後':'はじめ'}</b> で、${yen(r.peak)}`);
+  E.push(`${yen(r.peak)} − 貯金など ${yen(r.have)} ＝ <b>${r.peak>r.have?yen(r.need):'足りる（0円）'}</b>`);
+  $('eq').innerHTML=E.map(a=>`<li>${a}</li>`).join('');
+  $('flow').innerHTML=[['いまの保障を集める','会社の弔慰金や死亡退職金、いまの保険、住宅ローンの団信を確かめます。もう足りていることもあります。'],['足りない分だけを考える','金額と、必要な期間（子どもが独立するまでなど）を決めてからくらべると、選びやすくなります。'],['何社かでくらべる','同じ金額でも、会社や形で保険料がちがいます。すぐに決めず、持ち帰って考えて大丈夫です。']].map(a=>`<li><b>${a[0]}</b>${a[1]}</li>`).join('');
+  $('r-warn').innerHTML=`<div class="warn"><b>気をつけること</b><ul>${W.map(a=>`<li>${a}</li>`).join('')}</ul></div>`;
+  last={b:$('big').textContent,out:r.out,inn:r.inn+r.have}}
+document.querySelector('main').addEventListener('change',e=>{if(!e.target.closest('#ask'))return;$('err').textContent='';sync();if(document.body.className==='showing'){if(firstBad()){cur=firstBad();mode(false)}else result()}else if(['sp'].includes(e.target.name))show()});
+window.btShare=()=>{if(document.body.className!=='showing'||!last)return'';return `生命保険の必要保障額: ${last.b}\n出ていくお金 ${man(last.out)}・入ってくるお金と貯金 ${man(last.inn)}\n\n※計算しためやすです`};
+show();
+// 覚えておいた答えがもどったあと、前の続きから
+window.addEventListener('load',()=>{let k='';try{if(localStorage.getItem('bt-memo-off')!=='1')k=localStorage.getItem(SK)||''}catch(e){}
+  sync();const L=list();if(k==='out'&&!firstBad())mode(true);else if(L.includes(k)&&!L.slice(0,L.indexOf(k)).some(q=>check(q))){cur=k;show()}});
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
