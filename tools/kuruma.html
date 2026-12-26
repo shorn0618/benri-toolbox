@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>車の維持費の計算｜買う・カーシェア・レンタカー、月に何回でどれが得？ | べんりツール箱</title>
+<meta name="description" content="車の維持費を、自動車税・重量税・自賠責・車検・任意保険・駐車場・ガソリン代まで入れて年と月で計算。軽自動車や普通車の税金は選ぶだけ。カーシェア・レンタカーとくらべて、月に何回乗ると買うほうが得かも表示！無料・登録なし。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.note{font-size:.85rem;color:var(--sub)}
+.opts>div{min-width:0}
+.opts h3{font-size:.95rem;margin:4px 0 0;display:flex;align-items:center;gap:6px}
+.md{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0 12px}
+.md.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.md label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-align:center;min-height:46px;padding:6px 4px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:700;font-size:.9rem;line-height:1.35;cursor:pointer}
+.md small{font-weight:500;font-size:.72rem;color:var(--sub)}
+.md input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0}
+.md label:has(input:checked){background:var(--accent);color:#fff;border-color:var(--accent)}
+.md label:has(input:checked) small{color:#dbeafe}
+.md label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts .md{margin:0}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g2>div{min-width:0}
+.tm{display:flex;align-items:center;gap:6px}
+.opts .tm input{width:100%;min-width:0;font-size:16px}
+.opts select{width:100%;font-size:16px}
+.tm span{flex:none;font-size:.9rem;white-space:nowrap}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.quick button{padding:6px 11px;font-size:.84rem;min-height:36px;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.7rem;font-weight:800;color:#1d4ed8;line-height:1.35;overflow-wrap:anywhere}
+.res .big small{font-size:.95rem;font-weight:600;color:var(--sub)}
+.res .sub{margin:6px 0 0;font-size:.92rem;line-height:1.8}
+.res svg{display:block;width:100%;height:auto;margin:10px 0 2px}
+.res ol,.res ul{margin:8px 0 0;padding-left:1.4em;line-height:1.8;font-size:.95rem}
+.warn{color:#b45309;font-weight:700;line-height:1.6;margin:6px 0 0;font-size:.92rem}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+.tw table{width:100%;border-collapse:collapse;font-size:.9rem}
+.tw th,.tw td{border-bottom:1px solid var(--line);padding:8px;text-align:right;white-space:nowrap}
+.tw th:first-child,.tw td:first-child{text-align:left}
+.tw th{background:#f8fafc;color:var(--sub);font-size:.8rem}
+.tw tr:last-child td{border-bottom:0}
+.tw tr.on td{background:#eff6ff;font-weight:700}
+.md.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g2{align-items:end}
+@media(max-width:350px){.md label{font-size:.8rem}.md small{font-size:.66rem}}
+.ck{display:flex;align-items:center;gap:8px;font-size:.93rem}.ck label{min-height:34px;display:flex;flex-wrap:nowrap;align-items:center;gap:8px}.brs{display:grid;gap:12px;margin:12px 0 4px}.brs>div{display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:baseline}.brs span{font-weight:700;font-size:.92rem}.brs b{font-size:1.08rem}.brs small{font-weight:500;color:var(--sub);font-size:.78rem}.brs i{grid-column:1/-1;height:12px;border-radius:0 5px 5px 0;display:block}.brs>div>small{grid-column:1/-1}
+.lg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.82rem;justify-content:center}.lg span{display:inline-flex;align-items:center;gap:5px}.lg i{width:18px;height:5px;border-radius:3px}.al td{white-space:normal}.al td:last-child,.al th:last-child{white-space:nowrap}.al small{display:block;color:var(--sub);font-size:.76rem;line-height:1.5}#q2{margin-top:6px}
+@media(max-width:350px){.opts .tm input{padding:8px 6px}.tm span{font-size:.78rem}.lbl{font-size:.8rem}}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>車の維持費くらべ</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">車を買うと、1年でいくら？カーシェアやレンタカーとくらべて、月に何回乗ると買うほうが得かまでわかります！</p>
+<p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
+<div class="opts"><h3>どのくらい乗る？ <button type="button" class="i" data-tip="ふだんの使い方を入れます。買い物・通学・旅行など、平均でかまいません。" aria-label="説明">i</button></h3><div class="g2"><div id="d-n"><div class="lbl"><label for="n">月に乗る回数</label> <button type="button" class="i" data-tip="1か月に車を使う回数です。行って帰って1回と数えます。" aria-label="説明">i</button></div><div class="tm"><input id="n" type="number" inputmode="decimal" step="any" min="0" placeholder="例: 4"><span>回</span></div></div><div id="d-km"><div class="lbl"><label for="km">1回の距離</label> <button type="button" class="i" data-tip="行きと帰りを合わせた距離です。" aria-label="説明">i</button></div><div class="tm"><input id="km" type="number" inputmode="decimal" step="any" min="0" placeholder="例: 30"><span>km</span></div></div><div id="d-hr"><div class="lbl"><label for="hr">1回の時間</label> <button type="button" class="i" data-tip="借りてから返すまでの時間です。お店にとめている時間も入れます。カーシェアとレンタカーの計算に使います。" aria-label="説明">i</button></div><div class="tm"><input id="hr" type="number" inputmode="decimal" step="any" min="0" placeholder="例: 5"><span>時間</span></div></div><div id="d-yr"><div class="lbl"><label for="yr">何年乗る？</label> <button type="button" class="i" data-tip="買ってから手放すまでの年数です。長く乗るほど、1年あたりの車の値段は下がります。" aria-label="説明">i</button></div><div class="tm"><input id="yr" type="number" inputmode="decimal" step="any" min="0" placeholder="例: 7"><span>年</span></div></div></div></div><div class="opts"><h3>車のこと <button type="button" class="i" data-tip="税金は、エンジンの大きさ（排気量）と車の重さで決まります。どちらも車検証や、車のカタログで見られます。" aria-label="説明">i</button></h3><div class="quick" id="q1"><button type="button" data-v="k,1">軽自動車</button><button type="button" data-v="1.5,1.5">コンパクトカー</button><button type="button" data-v="2.0,2">ミニバン・SUV</button></div><div class="g2"><div id="d-cc"><div class="lbl"><label for="cc">排気量</label> <button type="button" class="i" data-tip="エンジンの大きさです。1500ccは1.5Lのことです。" aria-label="説明">i</button></div><select id="cc"><option value="k">軽自動車</option><option value="1.0">1.0Lまで</option><option value="1.5" selected>1.0〜1.5L</option><option value="2.0">1.5〜2.0L</option><option value="2.5">2.0〜2.5L</option><option value="3.0">2.5〜3.0L</option><option value="3.5">3.0〜3.5L</option><option value="4.0">3.5〜4.0L</option><option value="4.5">4.0〜4.5L</option><option value="6.0">4.5〜6.0L</option><option value="6.1">6.0Lより大きい</option><option value="ev">電気自動車</option></select></div><div id="d-wt"><div class="lbl"><label for="wt">車の重さ</label> <button type="button" class="i" data-tip="重量税は0.5トンごとに上がります。人や荷物をのせない重さ（車両重量）で選びます。" aria-label="説明">i</button></div><select id="wt"><option value="0.5">0.5tまで</option><option value="1">1tまで</option><option value="1.5" selected>1.5tまで</option><option value="2">2tまで</option><option value="2.5">2.5tまで</option><option value="3">3tまで</option></select></div></div><div id="d-ag"><div class="lbl"><label for="ag">車の新しさ</label> <button type="button" class="i" data-tip="最初に登録してからの年数です。13年をこえると、ガソリン車の自動車税と重量税が高くなります（ディーゼル車の自動車税は11年から）。" aria-label="説明">i</button></div><select id="ag"><option value="new">2019年10月より後に登録（または新車）</option><option value="old">2019年9月までに登録（13年以内）</option><option value="13">13年をこえた</option><option value="18">18年をこえた</option></select></div><div class="ck" id="eco"><label><input type="checkbox" id="ec"> 重量税が安いエコカー</label> <button type="button" class="i" data-tip="燃費のよい車は、車検のときの重量税が安い税率（本則税率）になります。いまの車が当てはまるかは、車検の見積もりか、国土交通省の「次回自動車重量税額照会サービス」で確かめられます。" aria-label="説明">i</button></div><div class="g2"><div id="d-pr"><div class="lbl"><label for="pr">車の値段</label> <button type="button" class="i" data-tip="登録の費用や税金もふくめた、支払いの合計を入れます。いま持っている車なら0のままにすると、これからかかるお金だけがわかります。" aria-label="説明">i</button></div><div class="tm"><input id="pr" type="number" inputmode="decimal" step="any" min="0" placeholder="例: 150"><span>万円</span></div></div><div id="d-se"><div class="lbl"><label for="se">手放すときの値段</label> <button type="button" class="i" data-tip="乗り終わった後に売れそうな値段です。わからなければ空けておきます。" aria-label="説明">i</button></div><div class="tm"><input id="se" type="number" inputmode="decimal" step="any" min="0" placeholder="例: 30"><span>万円</span></div></div><div id="d-pk"><div class="lbl"><label for="pk">駐車場</label> <button type="button" class="i" data-tip="1か月の駐車場代です。家にとめるなら0です。" aria-label="説明">i</button></div><div class="tm"><input id="pk" type="number" inputmode="decimal" step="any" min="0" placeholder="例: 8000"><span>円/月</span></div></div><div id="d-in"><div class="lbl"><label for="in">任意保険</label> <button type="button" class="i" data-tip="1年分の保険料です。年齢で大きくちがい、21歳より下はとくに高くなります。見積もりの数字を入れてください。" aria-label="説明">i</button></div><div class="tm"><input id="in" type="number" inputmode="decimal" step="any" min="0" placeholder="例: 80000"><span>円/年</span></div></div><div id="d-sk"><div class="lbl"><label for="sk">車検の基本料と整備</label> <button type="button" class="i" data-tip="2年に1回、お店に払う分です。税金と自賠責はこのページが自動で足すので、入れません。" aria-label="説明">i</button></div><div class="tm"><input id="sk" type="number" inputmode="decimal" step="any" min="0" placeholder="例: 5"><span>万円</span></div></div><div id="d-mt"><div class="lbl"><label for="mt">タイヤ・オイルなど</label> <button type="button" class="i" data-tip="タイヤ、オイル交換、洗車、点検などの1年分です。" aria-label="説明">i</button></div><div class="tm"><input id="mt" type="number" inputmode="decimal" step="any" min="0" placeholder="例: 20000"><span>円/年</span></div></div><div id="d-fe"><div class="lbl"><label for="fe">燃費</label> <button type="button" class="i" data-tip="ガソリン1Lで走れる距離です。カタログの数字より、実際は2〜3割短くなることが多いです。" aria-label="説明">i</button></div><div class="tm"><input id="fe" type="number" inputmode="decimal" step="any" min="0" placeholder="例: 15"><span>km/L</span></div></div><div id="d-gp"><div class="lbl"><label for="gp">ガソリンの値段</label> <button type="button" class="i" data-tip="1Lの値段です。電気自動車なら、1kWhの電気代を入れて、燃費には1kWhで走る距離を入れます。" aria-label="説明">i</button></div><div class="tm"><input id="gp" type="number" inputmode="decimal" step="any" min="0" placeholder="例: 170"><span>円/L</span></div></div></div></div><div class="opts"><h3>カーシェア・レンタカーの料金 <button type="button" class="i" data-tip="くらべたいほうだけ入れます。使わないほうは、空けておきます。" aria-label="説明">i</button></h3><div><b>カーシェア</b><div class="quick" id="q2"><button type="button" data-v="t">タイムズカー（ベーシック）の料金を入れる</button></div></div><div class="g2"><div id="d-c15"><div class="lbl"><label for="c15">15分の料金</label> <button type="button" class="i" data-tip="短い時間で使うときの料金です。" aria-label="説明">i</button></div><div class="tm"><input id="c15" type="number" inputmode="decimal" step="any" min="0" placeholder="例: 220"><span>円</span></div></div><div id="d-cm"><div class="lbl"><label for="cm">月の基本料金</label> <button type="button" class="i" data-tip="使わない月もかかる会費です。学生は無料になる会社もあります。" aria-label="説明">i</button></div><div class="tm"><input id="cm" type="number" inputmode="decimal" step="any" min="0" placeholder="例: 880"><span>円/月</span></div></div><div id="d-c6"><div class="lbl"><label for="c6">6時間までの最大料金</label> <button type="button" class="i" data-tip="6時間まで使っても、時間の料金がこれより高くならない金額です。なければ空けておきます。" aria-label="説明">i</button></div><div class="tm"><input id="c6" type="number" inputmode="decimal" step="any" min="0" placeholder="例: 4290"><span>円</span></div></div><div id="d-c12"><div class="lbl"><label for="c12">12時間までの最大料金</label> <button type="button" class="i" data-tip="12時間までの上限の料金です。" aria-label="説明">i</button></div><div class="tm"><input id="c12" type="number" inputmode="decimal" step="any" min="0" placeholder="例: 5500"><span>円</span></div></div><div id="d-c24"><div class="lbl"><label for="c24">24時間までの最大料金</label> <button type="button" class="i" data-tip="24時間までの上限の料金です。" aria-label="説明">i</button></div><div class="tm"><input id="c24" type="number" inputmode="decimal" step="any" min="0" placeholder="例: 6600"><span>円</span></div></div><div id="d-ck"><div class="lbl"><label for="ck">距離の料金</label> <button type="button" class="i" data-tip="走った距離でかかる料金です。ガソリン代は、これにふくまれていることが多いです。" aria-label="説明">i</button></div><div class="tm"><input id="ck" type="number" inputmode="decimal" step="any" min="0" placeholder="例: 20"><span>円/km</span></div></div><div id="d-cf"><div class="lbl"><label for="cf">無料で走れる距離</label> <button type="button" class="i" data-tip="距離の料金がかからない分です。タイムズカーは20kmまで（ナイトパックをのぞく）です。" aria-label="説明">i</button></div><div class="tm"><input id="cf" type="number" inputmode="decimal" step="any" min="0" placeholder="例: 20"><span>km</span></div></div></div><div><b>レンタカー</b></div><div class="g2"><div id="d-rd"><div class="lbl"><label for="rd">1日（24時間）の料金</label> <button type="button" class="i" data-tip="24時間の料金です。24時間より短くても、1日分で計算します。" aria-label="説明">i</button></div><div class="tm"><input id="rd" type="number" inputmode="decimal" step="any" min="0" placeholder="例: 6500"><span>円</span></div></div><div id="d-rc"><div class="lbl"><label for="rc">1回の補償料</label> <button type="button" class="i" data-tip="事故のときの負担をへらす、免責補償などの料金です。" aria-label="説明">i</button></div><div class="tm"><input id="rc" type="number" inputmode="decimal" step="any" min="0" placeholder="例: 1100"><span>円</span></div></div></div></div><div class="res" id="out" aria-live="polite"></div><div class="res" id="uc"></div>
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>車は「買った後」に、いくらかかるんだろう</h2>
+<p>免許を取って、はじめて自分で運転した帰り道。窓を開けて走りながら、「自分の車がほしいな」と思った人も多いはずです。ただ、車は<b>とめているだけでもお金がかかる</b>買い物です。このページでは、買う・カーシェア・レンタカーの3つを、同じ使い方でくらべられます。</p>
+<h3>車にかかるお金は2種類</h3>
+<ul><li><b><mark class="t">固定費</mark></b>: 乗らなくてもかかるお金。税金、保険、駐車場、車検、車の値段</li><li><b><mark class="t">変動費</mark></b>: 乗った分だけかかるお金。ガソリン代、カーシェアの利用料</li></ul>
+<p><mark class="k">たまにしか乗らない人ほど、固定費の割合が大きくなります。</mark>だから、月に数回ならカーシェア、毎日の通勤や送りむかえなら買うほうが安くなりやすいのです。</p>
+<h3>2026年に変わった数字も入っています</h3>
+<div class="tw"><table class="al"><tr><th>項目</th><th>軽</th><th>1.5L・1.5tまで</th></tr><tr><td>自動車税（1年）</td><td>10,800円</td><td>30,500円</td></tr><tr><td>重量税（2年）</td><td>6,600円</td><td>24,600円</td></tr><tr><td>自賠責（2年）</td><td>18,660円</td><td>18,560円</td></tr></table></div>
+<p><mark class="t">自賠責保険</mark>は、入ることが法律で決まっている保険です。2026年11月から値上がりしました。相手のけがの分しか出ないので、車や物の分は<mark class="t">任意保険</mark>で備えます。</p>
+<h3>学生がまず調べたいのは任意保険</h3>
+<p>10代から20代前半は、任意保険がとても高くなりがちです。家族の車に乗るなら、家族の保険の「年齢条件」を変えるほうが安いこともあります。買う前に、保険の見積もりを取って、上の欄に入れてみてください。</p>
+<h3>お金以外のちがい</h3>
+<ul><li><b>買う</b>: いつでも乗れて、荷物を置いたままにできる。手放すときの手間がある</li><li><b>カーシェア</b>: 24時間、短い時間でも借りられる。連休は予約が取りにくい</li><li><b>レンタカー</b>: 長い距離や大人数に向く。お店が開いている時間に借りる</li></ul>
+<p class="note">自動車税は埼玉県の税率表、軽自動車税は広島市の令和8年度の表、重量税は財務省の税率、カーシェアの例はタイムズカーの料金ページで確認しました（2026年12月）。自賠責は離島と沖縄県をのぞく金額です。料金は変わるので、契約の前に公式ページで確かめてください。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>月に乗る回数・距離・時間を入れます。</li><li>車の種類を選び、駐車場や保険の金額を入れます。税金は自動です。</li><li>カーシェアやレンタカーの料金を入れて、くらべます。</li></ol>
+  <div class="tips">💡 いま持っている車なら、車の値段を空けておくと「これからかかるお金」だけがわかります。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+const $=id=>document.getElementById(id),num=i=>Math.max(0,parseFloat($(i).value)||0),yen=x=>Math.round(x).toLocaleString('ja-JP')+'円',r1=x=>String(Math.round(x*10)/10);
+const tip=(t,x)=>`${t} <button type="button" class="i" data-tip="${x}" aria-label="説明">i</button>`;
+// 税金など。変わったら、ここと CHK・説明文を直す（自動車税: 埼玉県の表、軽: 広島市 令和8年度、重量税: 財務省の税率×2年、自賠責: 2026年11月からの24か月・離島と沖縄をのぞく、検査手数料: 指定工場）
+const CHK='2026年12月';
+const TAX={ '1.0':[25000,29500,33900],'1.5':[30500,34500,39600],'2.0':[36000,39500,45400],'2.5':[43500,45000,51700],'3.0':[50000,51000,58600],'3.5':[57000,58000,66700],'4.0':[65500,66500,76400],'4.5':[75500,76500,87900],'6.0':[87000,88000,101200],'6.1':[110000,111000,127600],ev:[25000,29500,29500],k:[10800,10800,12900]};
+const JU={n:4100,a:5700,b:6300,e:2500},JK={n:3300,a:4100,b:4400,e:2500},JIB={k:18660,f:18560},TES=2100;
+function fixed(){const c=$('cc').value,k=c==='k',a=$('ag').value,ev=c==='ev',eco=$('ec').checked||ev,o=a==='13'||a==='18'; // o: 13年をこえた
+  const tax=TAX[c][o?2:a==='old'?1:0],r=eco?'e':a==='18'?'b':a==='13'?'a':'n',jy=k?JK[r]*2:JU[r]*2*+$('wt').value*2;
+  const y=num('yr'),dep=y?Math.max(0,num('pr')*1e4-num('se')*1e4)/y:0;
+  return[['車の値段（1年分）',dep,y?`（${r1(num('pr'))}万円−${r1(num('se'))}万円）÷${r1(y)}年`:num('pr')?'「何年乗る？」を入れると計算します':'車の値段が0円の計算です'],['駐車場',num('pk')*12,`${yen(num('pk'))}×12か月`],['任意保険',num('in'),'1年分'],[k?'軽自動車税':'自動車税',tax,'毎年5月に払う税金'],['車検の税金と自賠責',(jy+JIB[k?'k':'f']+TES)/2,`重量税 ${yen(jy)}＋自賠責 ${yen(JIB[k?'k':'f'])}＋手数料 ${yen(TES)}。2年分を半分に`],['車検の基本料・整備',num('sk')*1e4/2,'2年に1回を半分に'],['タイヤ・オイルなど',num('mt'),'1年分']]}
+const gas=()=>num('fe')?num('km')/num('fe')*num('gp'):0;
+// カーシェア1回分: 15分ごとの料金と最大料金の安いほう＋無料の距離をこえた分
+function share1(){const h=num('hr'),q=Math.ceil(h*4-1e-9)*num('c15'),cap=[[6,num('c6')],[12,num('c12')],[24,num('c24')]].filter(x=>x[1]&&h<=x[0]).map(x=>x[1]),t=Math.min(q||Infinity,...cap);return{t:t===Infinity?0:t,cap:cap.length&&Math.min(...cap)<(q||Infinity),d:Math.max(0,num('km')-num('cf'))*num('ck')}}
+let share='';
+function chart(L,n){const N=Math.max(8,Math.ceil(n*1.6/4)*4,...L.map(l=>l.x?Math.min(40,Math.ceil(l.x*1.25/4)*4):0)),M=Math.max(...L.map(l=>l.f+l.v*N*12))*1.05||1,X=x=>46+x/N*276,Y=y=>176-y/M*160,st=[1,2,5].flatMap(a=>[1e3,1e4,1e5,1e6,1e7].map(b=>a*b)).sort((a,b)=>a-b).find(s=>M/s<=5)||M;
+  let g='';for(let y=0;y<=M;y+=st)g+=`<path d="M46 ${Y(y).toFixed(1)}H322" stroke="#e5e7eb"/><text x="42" y="${(Y(y)+3.5).toFixed(1)}" text-anchor="end">${y?r1(y/1e4)+'万':'0'}</text>`;for(let x=0;x<=N;x+=N/4)g+=`<text x="${X(x)}" y="190" text-anchor="middle">${r1(x)}回</text>`;
+  return`<svg viewBox="0 0 340 206" role="img" aria-label="月に乗る回数と1年のお金のグラフ" font-size="10" fill="#6b7280">${g}<text x="184" y="203" text-anchor="middle">月に乗る回数</text><path d="M${X(n).toFixed(1)} 16V176" stroke="#94a3b8" stroke-dasharray="4 3"/><text x="${Math.min(X(n),290).toFixed(1)}" y="11" text-anchor="middle" fill="#475569">いま ${r1(n)}回</text>${L.map(l=>`<path d="M${X(0)} ${Y(l.f).toFixed(1)}L${X(N)} ${Y(l.f+l.v*N*12).toFixed(1)}" stroke="${l.c}" stroke-width="3" stroke-linecap="round" ${l.ds?`stroke-dasharray="${l.ds}"`:''}/><circle cx="${X(n).toFixed(1)}" cy="${Y(l.f+l.v*n*12).toFixed(1)}" r="4.500" fill="${l.c}" stroke="#fff" stroke-width="1.500"/>`).join('')}</svg><div class="lg">${L.map(l=>`<span><i style="background:${l.c}"></i>${l.n}</span>`).join('')}</div>`}
+function calc(){
+  $('d-wt').hidden=$('cc').value==='k';$('eco').hidden=$('cc').value==='ev';
+  const n=num('n'),F=fixed(),f=F.reduce((a,b)=>a+b[1],0),g=gas(),s=share1(),hasS=num('c15')||num('c6')||num('c12')||num('c24'),hasR=num('rd'),long=num('hr')>24;
+  const L=[{n:'買う（持つ）',f,v:g,c:'#2563eb'}];if(hasS&&!long)L.push({n:'カーシェア',f:num('cm')*12,v:s.t+s.d,c:'#d97706',ds:'7 5'});if(hasR)L.push({n:'レンタカー',f:0,v:num('rd')*Math.max(1,Math.ceil(num('hr')/24-1e-9))+num('rc')+g,c:'#059669',ds:'2 5'});
+  L.forEach(l=>l.t=l.f+l.v*n*12);const best=L.reduce((a,b)=>b.t<a.t?b:a),A=L[0];
+  L.slice(1).forEach(l=>{l.x=l.v>A.v&&A.f>l.f?(A.f-l.f)/12/(l.v-A.v):0});
+  let h='';
+  if(!n)h='<div class="lb">'+tip('持っているだけでかかるお金','1回も乗らなくてもかかる、1年分のお金です。')+`</div><div class="big">${yen(f)}<small>／年（月 ${yen(f/12)}）</small></div><p class="note">「月に乗る回数」を入れると、カーシェアやレンタカーとくらべられます。</p>`;
+  else{h=`<div class="lb">${tip(L.length>1?'いちばん安い':'車を持つと','車の値段を乗る年数で割った分もふくめた、1年分のお金でくらべています。')}</div><div class="big">${L.length>1?best.n:yen(A.t)}<small>${L.length>1?`　1年で ${yen(best.t)}`:`／年（月 ${yen(A.t/12)}）`}</small></div>`;
+    const mx=Math.max(...L.map(l=>l.t))||1;h+=`<div class="brs">${L.map(l=>`<div><span>${l.n}</span><b>${yen(l.t)}<small>／年</small></b><i style="width:${Math.max(1,l.t/mx*100)}%;background:${l.c}"></i><small>月 ${yen(l.t/12)}・1回あたり ${yen(l.t/n/12)}</small></div>`).join('')}</div>`;
+    if(L.length>1){h+=`<div class="lb" style="margin-top:12px">${tip('何回乗ると、買うほうが得？','ここに入れた距離と時間のまま、乗る回数だけを変えたときに、2つの線が交わる所です。')}</div><ul>${L.slice(1).map(l=>`<li>${l.n}とくらべると: ${l.x?`<b>月に${r1(l.x)}回</b>より多く乗るなら、買うほうが安くなります`:A.f<=l.f?'乗る回数が少なくても、買うほうが安くなります':'何回乗っても、買うほうが高くなります'}</li>`).join('')}</ul>${chart(L,n)}`}
+    else h+='<p class="note">下の「カーシェア・レンタカーの料金」を入れると、くらべられます。</p>';if(long&&hasS)h+='<p class="warn">1回24時間をこえるカーシェアは、このページでは計算していません。</p>'}
+  if(num('km')&&!num('fe'))h+='<p class="warn">燃費を入れると、ガソリン代もふくめて計算します（いまは0円）。</p>';
+  $('out').innerHTML=h;
+  const G=g*n*12;$('uc').innerHTML=`<div class="lb">${tip('車を持つお金の中身','1年分にならした金額です。車検は2年に1回払うものを、半分にしています。新車の最初の車検は3年後なので、最初の数年はこれより少し安くなります。')}</div><div class="tw"><table class="al"><tr><th>項目</th><th>1年分</th></tr>${[...F,['ガソリン代',G,`1回 ${yen(g)}×月${r1(n)}回×12か月`]].map(x=>`<tr><td><b>${x[0]}</b><small>${x[2]}</small></td><td>${yen(x[1])}</td></tr>`).join('')}<tr class="on"><td>合計</td><td>${yen(f+G)}</td></tr></table></div>${hasS&&!long&&n?`<p class="note">カーシェア1回分: 時間の料金 ${yen(s.t)}${s.cap?'（最大料金）':''}＋距離の料金 ${yen(s.d)}。ガソリン代は、料金にふくまれています。</p>`:''}<p class="note">税金と自賠責は、${CHK}に確認した金額です。県や市の独自の割引、グリーン化特例（燃費のよい新車の次の年だけ安くなる制度）は入れていません。</p>`;
+  share=n?`🚗 月${r1(n)}回・1回${r1(num('km'))}km\n${L.map(l=>`${l.n}: 年 ${yen(l.t)}（月 ${yen(l.t/12)}）`).join('\n')}${L.slice(1).filter(l=>l.x).map(l=>`\n${l.n}より買うほうが得になるのは 月${r1(l.x)}回から`).join('')}`:`車を持つだけで 年 ${yen(f)}`;
+}
+const fill=o=>{for(const k in o){const e=$(k);e.value=o[k];e.dispatchEvent(new Event(e.tagName==='SELECT'?'change':'input',{bubbles:true}))}};
+$('q1').onclick=e=>{const b=e.target.closest('button');if(b){const[c,w]=b.dataset.v.split(',');fill({cc:c,wt:w})}};
+$('q2').onclick=e=>{if(e.target.closest('button'))fill({c15:220,c6:4290,c12:5500,c24:6600,ck:20,cf:20,cm:880})};
+['input','change'].forEach(t=>document.querySelector('main').addEventListener(t,calc));addEventListener('load',calc);calc();window.btShare=()=>share;
+
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
