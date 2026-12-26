@@ -71,6 +71,7 @@
     ['gaika.html','外貨の換算・旅行の予算','ドル・ユーロ・ウォンを円に、手数料こみの金額、旅行の予算とチップ','money','がいか 外貨 為替 かわせ レート 両替 りょうがえ ドル ユーロ ウォン 台湾ドル 円 海外旅行 旅行 予算 チップ 留学 手数料'],
     ['anki.html','暗記カード（単語帳）','表と裏を登録してめくって覚える、まだのカードだけシャッフル出題','univ','あんき 暗記 暗記カード 単語帳 たんごちょう フラッシュカード 英単語 用語 覚える おぼえる 小テスト 資格 一問一答'],
     ['kobun.html','古文の助動詞の一覧と練習','28この意味・付き方・活用を、有名な作品の例文つきで。「ぬ」「なり」の見分け方と4択テストで復習するのも可能。','univ','こぶん 古文 古典 助動詞 じょどうし 活用表 接続 意味 識別 なり ぬ べし けり 高校 受験 国語 文語 活用'],
+    ['kanbun.html','漢文の返り点と句形','読む順に字を押して、レ点・一二点・再読文字を練習！句形の一覧とクイズ、書き下し文で復習するのも可能。','univ','かんぶん 漢文 返り点 かえりてん レ点 一二点 書き下し文 再読文字 句形 句法 古典 訓読 共通テスト'],
     ['hyakunin.html','百人一首の一覧とかるた練習','100首の意味・読み方・決まり字の一覧と、クイズ、ひとりでできるかるた練習。にがてな歌だけの復習も可能。','univ','ひゃくにんいっしゅ 百人一首 小倉百人一首 かるた 和歌 短歌 上の句 下の句 決まり字 作者 意味 現代語訳 古文 国語 暗記 冬休み 競技かるた ちはやふる'],
     ['yoji.html','四字熟語・ことわざクイズ','四字熟語125こ、ことわざ99こ。意味・まちがえやすい漢字・読み方をクイズで。似た意味を選ぶ、就活のテストの形も！','univ','よじじゅくご 四字熟語 ことわざ 諺 慣用句 漢字 意味 読み方 クイズ 国語 語彙 受験 spi 言語 就活 高校受験'],
     ['shuto.html','都道府県と世界の首都クイズ','47都道府県の県庁所在地と、196か国の首都を一覧と4択で。地図を見て答える問題や、にがてだけの復習も可能。','univ','とどうふけん 都道府県 県庁所在地 けんちょうしょざいち 首都 しゅと 世界の国 国名 地理 社会 地図 クイズ 一般常識 公務員試験 白地図'],
@@ -347,6 +348,7 @@
   'gaika.html':['#10b981',`<circle cx="18" cy="19" r="10" fill="#fff"/><path d="M14.5 14.5c1-1.5 6-2 6 1s-6 2-6 5 5 2.5 6.5 1M18 11.5v15" fill="none" stroke="#10b981" stroke-width="2.2" stroke-linecap="round"/><circle cx="31" cy="30" r="10" fill="#fde68a" stroke="#fff" stroke-width="2.4"/><path d="M27 25l4 5 4-5M31 30v6M28 31h6M28 34h6" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M33 8c5 1 8 5 8 9M41 17l2-4M41 17l-4-1M15 40c-5-1-8-5-8-9M7 31l-2 4M7 31l4 1" ${S}/>`],
   'anki.html':['#3b82f6',`<rect x="13" y="7" width="26" height="19" rx="3" fill="#bfdbfe" stroke="#fff" stroke-width="2.4" transform="rotate(10 26 16)"/><rect x="7" y="15" width="30" height="22" rx="3.5" fill="#fff"/><circle cx="12" cy="20" r="2" fill="#3b82f6"/><path d="M5 20h7" ${S}/><text x="24" y="32" font-size="13" font-weight="800" fill="#3b82f6" text-anchor="middle" font-family="Arial">A</text><path d="M32 39l4 3 6-8" fill="none" stroke="#fde68a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`],
   'kobun.html':['#3b82f6',`<rect x="9" y="7" width="30" height="34" rx="3" fill="#fff"/><path d="M15 7v34" stroke="#93c5fd" stroke-width="2.500"/><path d="M34 13v21M28 13v16M22 13v21" stroke="#3b82f6" stroke-width="2.200" stroke-linecap="round"/><path d="M41 8c-5 6-9 14-11 24l2.500.800C36 24 40 16 43 11z" fill="#fde68a" stroke="#b45309" stroke-width="1"/>`],
+  'kanbun.html':['#3b82f6',`<rect x="9" y="5" width="30" height="38" rx="3" fill="#fff"/><path d="M29 11v9M25 13h8M26 20l3-4 3 4M29 27v9M25 28h8M25.500 36h7" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M22 20v5l3-2.500" stroke="#dc2626" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 34c-4-4-4-14 0-19M14 18l3-3.500 2 4" stroke="#f59e0b" stroke-width="2.200" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`],
   'hyakunin.html':['#3b82f6',`<rect x="7" y="7" width="16" height="24" rx="2" fill="#fff" stroke="#86efac" stroke-width="2.400"/><path d="M12 12v13M18 12v9" stroke="#475569" stroke-width="2" stroke-linecap="round"/><g transform="rotate(12 33 28)"><rect x="25" y="16" width="16" height="24" rx="2" fill="#fff" stroke="#86efac" stroke-width="2.400"/><path d="M33 20c-4 2-5 6-4.500 9h9c.500-3-.500-7-4.500-9z" fill="#f472b6"/><circle cx="33" cy="22.500" r="2.600" fill="#475569"/><path d="M28 34h10" stroke="#fbbf24" stroke-width="2.400" stroke-linecap="round"/></g>`],
   'yoji.html':['#3b82f6',`<rect x="6" y="6" width="17" height="17" rx="2.500" fill="#fff"/><rect x="25" y="6" width="17" height="17" rx="2.500" fill="#fff"/><rect x="6" y="25" width="17" height="17" rx="2.500" fill="#fff"/><rect x="25" y="25" width="17" height="17" rx="2.500" fill="#fde68a"/><path d="M10 14.500h9M14.500 10v9M29 11h9M29 18h9M33.500 11v7M10 30h9M10 34h9M10 38h9" stroke="#475569" stroke-width="2" stroke-linecap="round"/><path d="M31 31a2.800 2.800 0 1 1 3.500 2.700c-.700.300-1 .800-1 1.600" stroke="#b45309" stroke-width="2.200" fill="none" stroke-linecap="round"/><circle cx="33.500" cy="38.500" r="1.400" fill="#b45309"/>`],
   'shuto.html':['#3b82f6',`<circle cx="21" cy="25" r="16" fill="#fff"/><path d="M21 9c-7 5-7 27 0 32M21 9c7 5 7 27 0 32M5.500 21h31M5.500 30h31" stroke="#93c5fd" stroke-width="2" fill="none"/><path d="M35 6a8 8 0 018 8c0 6-8 13-8 13s-8-7-8-13a8 8 0 018-8z" fill="#fde68a" stroke="#3b82f6" stroke-width="1.500"/><circle cx="35" cy="14" r="3" fill="#b45309"/>`],
@@ -539,7 +541,7 @@
     ['sumaho','スマホ・画像・単位','QR、画像、ギガ、単位','qr',[['スマホと画像','qr barcode gazou shoumei shashin-pdf password giga download mobile-battery iro insatsu yoshi'],['計算と変換','tani-henkan percent'],['相談','ai']]],
     // ここから下は「勉強」の中の科目（算数・数学は上）。ほかのジャンルと両方に入れたツールは、先に書いた上のジャンルが「いまの場所」になる
     ['rika','理科','物理、化学、遺伝','rika',[['中学の理科','rika'],['物理','butsuri butsuri2 ohm oto'],['化学','mol hannoushiki genso'],['生物','iden'],['太陽と月','hinode']],'study'],
-    ['kokugo','国語','古文、俳句、敬語、漢数字','kobun',[['古文・俳句','kobun hyakunin haiku'],['ことば・作文','keigo yoji kansuji moji-count romaji']],'study'],
+    ['kokugo','国語','古文、俳句、敬語、漢数字','kobun',[['古文・俳句','kobun kanbun hyakunin haiku'],['ことば・作文','keigo yoji kansuji moji-count romaji']],'study'],
     ['shakai','社会','地理、歴史、法律','shuto',[['地理','shuto kyori jisa'],['歴史','nengo wareki'],['法律・経済','jobun bukka']],'study'],
     ['eigo','英語','不規則動詞、つづり、単語数','fukisoku',[['','fukisoku tsuzuri eigo-words']],'study'],
     ['anki','暗記・テスト対策','単語帳、復習日、勉強計画','anki',[['おぼえる','anki fukushu'],['計画と本番','benkyo-keikaku shiken-jikan mokuhyo-ten']],'study']
@@ -633,6 +635,7 @@
         'anki.html':[['暗記 あんき 暗記カード 単語帳 たんごちょう フラッシュカード 単語 英単語 古文単語 用語 覚える 覚えたい 覚えられない おぼえる 一問一答 小テスト 単語テスト 語彙 条文 年号 暗記アプリ',3,'表と裏のカードを作って、まだ覚えていないカードだけをくり返し出題できます'],
           ['資格 試験 テスト 英検 toeic 宅建 簿記',1,'試験に出る用語や単語を、めくるカードで覚えられます']],
         'kobun.html':[['古文 こぶん 古典文法 古典の文法 助動詞 じょどうし 助動詞の活用 助動詞の接続 識別 係り結び 文語 未然形 連用形 已然形',8,'古文の助動詞の意味・付き方・活用を、例文とテストで覚えられます']],
+        'kanbun.html':[['漢文 かんぶん 返り点 かえりてん レ点 一二点 上下点 書き下し文 書き下し 再読文字 置き字 句形 句法 訓読 訓点 漢文の読み方 反語 使役 部分否定',9,'返り点の読む順番と、句形の読み方・意味を練習できます']],
         'hyakunin.html':[['百人一首 小倉百人一首 かるた 決まり字 上の句 下の句 和歌 競技かるた 小野小町 紫式部 ちはやぶる',9,'100首の意味と読み方、決まり字のクイズ、かるたの練習ができます']],
         'yoji.html':[['四字熟語 ことわざ 諺 慣用句 熟語 語彙 言葉の意味 五里霧中 一期一会 spi 言語 似た意味',8,'意味・漢字・読み方を、クイズと一覧で覚えられます']],
         'shuto.html':[['都道府県 とどうふけん 県庁所在地 首都 しゅと 世界の国 国の首都 地理 白地図 日本地図 世界地図 一般常識 47都道府県',8,'県庁所在地と世界の首都を、地図とクイズで覚えられます']],
@@ -886,6 +889,7 @@
       const yens=t=>[...t.matchAll(/(\d[\d,]*(?:\.\d+)?)\s*(万)?\s*円(引)?/g)].map(m=>({v:Math.round(N(m[1])*(m[2]?10000:1)),off:!!m[3]}));
       const one=(t,re)=>{const m=t.match(re);return m?N(m[1]):null};
       const FILL={
+        'kanbun.html':t=>/くいず|クイズ/.test(t)?[['tab','m4','句形クイズ']]:/句形|句法|反語|使役|否定/.test(t)?[['tab','m3','句形の一覧']]:[],
         'tenji.html':t=>/一覧|表/.test(t)?[['tab','m4','一覧']]:/読み|よみ/.test(t)?[['tab','m2','点字を読む']]:/くいず|クイズ|練習|覚え/.test(t)?[['tab','m3','練習']]:[],
         'happyo.html':t=>[],
         'kyori.html':t=>{const a='札幌 仙台 東京 横浜 金沢 名古屋 京都 大阪 神戸 広島 福岡 長崎 鹿児島 那覇 富士山 北京 上海 台北 香港'.split(' ').concat([['ぱり','パリ'],['ろんどん','ロンドン'],['にゅーよーく','ニューヨーク'],['そうる','ソウル'],['ろさんぜるす','ロサンゼルス'],['しどにー','シドニー'],['ろーま','ローマ']]).map(x=>Array.isArray(x)?[t.indexOf(x[0]),x[1]]:[t.indexOf(x),x]).filter(x=>x[0]>=0).sort((x,y)=>x[0]-y[0]);return a.length>1?[['ha',a[0][1],a[0][1]],['hb',a[1][1],a[1][1]]]:a.length?[['ha',a[0][1],a[0][1]]]:[]},
@@ -1280,7 +1284,7 @@
   // ほかの入力は共通の仕組みで覚えつつ、ツールが自分で別に保存している分（消すときだけ一緒に消す）
   const EXTRA={'nedan.html':'benri-nedan-zai','nenkin.html':'benri-nenkin3-step','nenkin-menjo.html':'benri-nenkin-step','kenpo-hikaku.html':'benri-hokenryo-step','shussan.html':'benri-shussan-step','shobyo.html':'benri-shobyo-step','kougaku.html':'benri-kougaku-step','shitsugyo.html':'benri-shitsugyo-step','touki.html':'benri-touki-step','souzokubun.html':'benri-souzokubun-v1','drill.html':'benri-drill-v1','iro.html':'benri-iro-kept','mizu.html':'benri-mizu-log','enbun.html':'benri-enbun-list','rirekisho.html':'benri-rireki-jobs','nissu.html':'benri-nissu-dl','jisa.html':'benri-jisa-cities','kinmu-jikan.html':'benri-kinmu-shift','qr.html':'benri-qr-tab','jikan-keisan.html':'benri-jikan-rows','gaika.html':'benri-gaika-v1','kinenbi.html':'benri-kinenbi-v1','furima.html':'benri-furima-ship','kuji.html':'benri-kuji-v1'};
   const main=document.querySelector('main'),head=main&&main.querySelector('.h1row');
-  if(isTool&&head&&me!=='ai.html'&&me!=='kanji.html'&&me!=='anki.html'&&me!=='sankou.html'&&me!=='prompt.html'&&me!=='mochimono.html'&&me!=='bowling.html'&&me!=='yakyu.html'&&me!=='darts.html'&&me!=='golf.html'&&me!=='taikyoku.html'&&me!=='taisen.html'&&me!=='typing.html'&&me!=='tekisei.html'&&me!=='anzan.html'&&me!=='nanpure.html'&&me!=='fukisoku.html'&&me!=='hannoushiki.html'&&me!=='tenji.html'&&me!=='happyo.html'&&me!=='hyo.html'&&me!=='yoji.html'&&me!=='hyakunin.html'&&me!=='sonae.html'&&me!=='nengo.html'&&me!=='sentaku.html'&&me!=='keigo.html'&&me!=='kobun.html'&&me!=='shuto.html'&&me!=='hannou.html'&&me!=='jobun.html'&&me!=='genso.html'&&me!=='mail-bun.html'){ // ツール箱AIは入力を保存しない。幹事ツールは自分で保存する（「入力を消す」で全イベントが消えないように）
+  if(isTool&&head&&me!=='ai.html'&&me!=='kanji.html'&&me!=='anki.html'&&me!=='sankou.html'&&me!=='prompt.html'&&me!=='mochimono.html'&&me!=='bowling.html'&&me!=='yakyu.html'&&me!=='darts.html'&&me!=='golf.html'&&me!=='taikyoku.html'&&me!=='taisen.html'&&me!=='typing.html'&&me!=='tekisei.html'&&me!=='anzan.html'&&me!=='nanpure.html'&&me!=='fukisoku.html'&&me!=='hannoushiki.html'&&me!=='kanbun.html'&&me!=='tenji.html'&&me!=='happyo.html'&&me!=='hyo.html'&&me!=='yoji.html'&&me!=='hyakunin.html'&&me!=='sonae.html'&&me!=='nengo.html'&&me!=='sentaku.html'&&me!=='keigo.html'&&me!=='kobun.html'&&me!=='shuto.html'&&me!=='hannou.html'&&me!=='jobun.html'&&me!=='genso.html'&&me!=='mail-bun.html'){ // ツール箱AIは入力を保存しない。幹事ツールは自分で保存する（「入力を消す」で全イベントが消えないように）
     const KEY='bt-in:'+me,OFF='bt-memo-off';
     const off=()=>{try{return localStorage.getItem(OFF)==='1'}catch(e){return false}};
     const wipe=()=>{try{localStorage.removeItem(KEY);if(OWN[me])localStorage.removeItem(OWN[me]);if(EXTRA[me])localStorage.removeItem(EXTRA[me])}catch(e){}};
@@ -1329,7 +1333,7 @@
 
   // 結果を「コピー」「LINEで送る」（押したときだけ。文章はブラウザの中で作り、サイトからはどこにも送らない）
   // ツール側で window.btShare=()=>'文章' を決めればそれを使う。無ければ見えている .stat / .big の数字をまとめる
-  const NOSHARE=['tenji.html','happyo.html','hyo.html','hannoushiki.html','yoji.html','hyakunin.html','sonae.html','shoumei.html','shashin-pdf.html','mail-bun.html','gazou.html','mochimono.html','prompt.html','fukushu.html','shukatsu.html','jikanwari.html','renban.html','sankou.html','counter.html','password.html','qr.html','timer.html','zenkaku.html','seikei.html','ai.html','kanji.html','anki.html'];
+  const NOSHARE=['kanbun.html','tenji.html','happyo.html','hyo.html','hannoushiki.html','yoji.html','hyakunin.html','sonae.html','shoumei.html','shashin-pdf.html','mail-bun.html','gazou.html','mochimono.html','prompt.html','fukushu.html','shukatsu.html','jikanwari.html','renban.html','sankou.html','counter.html','password.html','qr.html','timer.html','zenkaku.html','seikei.html','ai.html','kanji.html','anki.html'];
   const ad=main&&main.querySelector(':scope > .ad');
   if(isTool&&ad&&!NOSHARE.includes(me)){
     const vis=el=>!!(el&&el.getClientRects().length);
