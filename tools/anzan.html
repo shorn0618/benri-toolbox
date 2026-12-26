@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>暗算トレーニング｜1けたの連続たし算（クレペリン風）・フラッシュ暗算・四則の練習 | べんりツール箱</title>
+<meta name="description" content="1けたのたし算を続ける作業検査の練習と、暗算トレーニングが無料でできます。1分ごとの数をグラフにして、ペースとまちがいがわかります。フラッシュ暗算、＋−×÷の時間制限つきの練習も可能。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.note{font-size:.85rem;color:var(--sub)}
+.opts>div{min-width:0}
+.opts h3{font-size:.95rem;margin:4px 0 0;display:flex;align-items:center;gap:6px}
+.md{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0 12px}
+.md.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.md label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-align:center;min-height:46px;padding:6px 4px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:700;font-size:.9rem;line-height:1.35;cursor:pointer}
+.md small{font-weight:500;font-size:.72rem;color:var(--sub)}
+.md input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0}
+.md label:has(input:checked){background:var(--accent);color:#fff;border-color:var(--accent)}
+.md label:has(input:checked) small{color:#dbeafe}
+.md label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts .md{margin:0}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g2>div{min-width:0}
+.tm{display:flex;align-items:center;gap:6px}
+.opts .tm input{width:100%;min-width:0;font-size:16px}
+.opts select{width:100%;font-size:16px}
+.tm span{flex:none;font-size:.9rem;white-space:nowrap}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.quick button{padding:6px 11px;font-size:.84rem;min-height:36px;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.7rem;font-weight:800;color:#1d4ed8;line-height:1.35;overflow-wrap:anywhere}
+.res .big small{font-size:.95rem;font-weight:600;color:var(--sub)}
+.res .sub{margin:6px 0 0;font-size:.92rem;line-height:1.8}
+.res svg{display:block;width:100%;height:auto;margin:10px 0 2px}
+.res ol,.res ul{margin:8px 0 0;padding-left:1.4em;line-height:1.8;font-size:.95rem}
+.warn{color:#b45309;font-weight:700;line-height:1.6;margin:6px 0 0;font-size:.92rem}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+.tw table{width:100%;border-collapse:collapse;font-size:.9rem}
+.tw th,.tw td{border-bottom:1px solid var(--line);padding:8px;text-align:right;white-space:nowrap}
+.tw th:first-child,.tw td:first-child{text-align:left}
+.tw th{background:#f8fafc;color:var(--sub);font-size:.8rem}
+.tw tr:last-child td{border-bottom:0}
+.tw tr.on td{background:#eff6ff;font-weight:700}
+.md.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g2{align-items:end}
+@media(max-width:350px){.md label{font-size:.8rem}.md small{font-size:.66rem}}
+main [hidden]{display:none!important}#set{display:grid;grid-template-columns:minmax(0,1fr)}.bx{display:grid;gap:12px}.go{width:100%;padding:14px;border:0;border-radius:12px;background:#2563eb;color:#fff;font-size:1.05rem;font-weight:800;cursor:pointer}.res .go{margin-top:12px}#play{display:grid;gap:10px;scroll-margin-top:8px}.hd{display:flex;align-items:center;gap:10px;font-size:.92rem}#lt{font-weight:800;font-size:1.05rem;font-variant-numeric:tabular-nums}#l1:empty{display:none}#l2{color:#475569}#qt{margin-left:auto}#qt,#dl{border:1px solid #cbd5e1;background:#fff;color:#334155;border-radius:8px;padding:7px 12px;font-size:.86rem;cursor:pointer}#dl{margin-top:8px}.bar{height:6px;border-radius:4px;background:#e2e8f0;overflow:hidden}.bar i{display:block;height:100%;background:#2563eb}
+#qs{min-height:120px;display:grid;align-content:center;justify-items:center;text-align:center;overflow:hidden}.rw{display:flex;align-items:flex-start;justify-content:center;font-variant-numeric:tabular-nums}.dg{width:27px;text-align:center;font-size:1.5rem;font-weight:600;color:#94a3b8;line-height:46px}.dg.cu{font-size:2.3rem;font-weight:800;color:#1d4ed8}.dg.dn{color:#cbd5e1}.as{width:13px;margin-top:46px;text-align:center;font-size:1rem;color:#94a3b8;font-weight:700;overflow:visible;display:flex;justify-content:center}.as.cu{color:#f59e0b;font-size:1.5rem}.as.ng{color:#dc2626}.fl{animation:fl .5s}@keyframes fl{from{background:#fef08a}to{background:transparent}}.big1{font-size:2.2rem;font-weight:800;line-height:1.3}.bf{font-size:2rem;font-weight:800;color:#1d4ed8;letter-spacing:.06em;min-height:1.4em}.nx{color:#64748b;font-size:.92rem}.fn{font-size:4.6rem;font-weight:800;line-height:1.2;min-height:1.2em;font-variant-numeric:tabular-nums}.fn small{color:#cbd5e1}.rs{line-height:1.9;margin:0}#fb{margin:0;text-align:center;min-height:1.6em;font-weight:700;font-size:.95rem}#fb.ok{color:#15803d}#fb.ng{color:#b91c1c}
+#pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;touch-action:manipulation;user-select:none;-webkit-user-select:none}#pad button{min-height:58px;border:1px solid #cbd5e1;border-radius:12px;background:#fff;color:#1f2937;font-size:1.6rem;font-weight:700;touch-action:manipulation}#pad button:active{background:#dbeafe}#pad #kk{font-size:1.05rem;background:#2563eb;color:#fff}#k0{grid-column:2}.vok{color:#15803d!important}.vng{color:#b91c1c!important}.kv{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.kv div{background:#eff6ff;border-radius:10px;padding:8px 10px;min-width:0}.kv span{display:block;font-size:.8rem;color:var(--sub);font-weight:700}.kv b{font-size:1.12rem;color:#1d4ed8}.mk{letter-spacing:.1em;overflow-wrap:anywhere;margin:4px 0}@media(max-width:350px){.dg{width:23px}.md small{display:none}}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>暗算トレーニング</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">1分から始める計算の練習！ となりの数を足し続けて、1分ごとのペースをグラフで見られます。</p>
+<div id="set"><div class="md n3"><label><input type="radio" name="mode" id="m1" value="1" checked><span>連続たし算</span><small>となりを足す</small></label><label><input type="radio" name="mode" id="m2" value="2"><span>暗算</span><small>＋−×÷</small></label><label><input type="radio" name="mode" id="m3" value="3"><span>フラッシュ</span><small>次々に出る数</small></label></div><div class="opts bx"><div id="p1"><div id="d-t1"><div class="lbl"><label for="t1">時間</label> <button type="button" class="i" data-tip="最初の答えを入れたときに、時計が動き出します。30分は、15分のあと5分休んで、もう15分続ける形です。" aria-label="説明">i</button></div><select id="t1"><option value="1">1分</option><option value="3">3分</option><option value="5">5分</option><option value="10">10分</option><option value="15">15分</option><option value="30">15分＋休み5分＋15分</option></select></div><p class="note" style="margin:8px 0 0">となり合う2つの数を足して、<b>一の位だけ</b>を答えます。7と8なら15なので「5」。1分たつごとに、新しい行に変わります。</p></div><div id="p2"><div class="g2"><div id="d-op"><div class="lbl"><label for="op">計算</label> <button type="button" class="i" data-tip="「まぜて」は、4つの計算がかわるがわる出ます。" aria-label="説明">i</button></div><select id="op"><option value="+">たし算</option><option value="-">ひき算</option><option value="×">かけ算</option><option value="÷">わり算</option><option value="mix">まぜて</option></select></div><div id="d-lv"><div class="lbl"><label for="lv">むずかしさ</label> <button type="button" class="i" data-tip="やさしい＝1けた、ふつう＝2けた（かけ算・わり算は2けたと1けた）、むずかしい＝3けた（かけ算・わり算は2けたと2けた）です。" aria-label="説明">i</button></div><select id="lv"><option value="1">やさしい</option><option value="2">ふつう</option><option value="3">むずかしい</option></select></div></div><div style="margin-top:10px"><div id="d-t2"><div class="lbl"><label for="t2">時間</label> <button type="button" class="i" data-tip="最初の数字を打ったときに、時計が動き出します。答えのけた数だけ打つと、自動で○×が出ます。" aria-label="説明">i</button></div><select id="t2"><option value="60">1分</option><option value="120">2分</option><option value="180">3分</option><option value="300">5分</option></select></div></div></div><div id="p3"><div class="g2"><div id="d-fd"><div class="lbl"><label for="fd">けた数</label> <button type="button" class="i" data-tip="出てくる数の大きさです。" aria-label="説明">i</button></div><select id="fd"><option value="1">1けた</option><option value="2">2けた</option><option value="3">3けた</option></select></div><div id="d-fn"><div class="lbl"><label for="fn">数のこ数</label> <button type="button" class="i" data-tip="いくつの数を足すかです。" aria-label="説明">i</button></div><select id="fn"><option value="3">3こ</option><option value="5">5こ</option><option value="7">7こ</option><option value="10">10こ</option><option value="15">15こ</option></select></div></div><div style="margin-top:10px"><div id="d-fs"><div class="lbl"><label for="fs">1つを見せる時間</label> <button type="button" class="i" data-tip="小さいほど速く、むずかしくなります。" aria-label="説明">i</button></div><select id="fs"><option value="2">2秒</option><option value="1.5">1.5秒</option><option value="1">1秒</option><option value="0.7">0.7秒</option><option value="0.5">0.5秒</option></select></div></div><p class="note" style="margin:8px 0 0">次々に出る数を頭の中で足して、最後に合計を答えます。</p></div><button type="button" class="go" id="go">▶ はじめる</button></div></div>
+<div id="play" class="opts" hidden>
+  <div class="hd"><span id="l1"></span><span id="lt"></span><span id="l2"></span><button type="button" id="qt">やめる</button></div>
+  <div class="bar"><i id="pb"></i></div>
+  <div id="qs"></div><p id="fb" aria-live="polite"></p>
+  <button type="button" class="go" id="sm" hidden></button>
+  <div id="pad"><button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button><button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button><button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button><button type="button" data-k="B" id="bk" aria-label="1文字消す">⌫</button><button type="button" data-k="0" id="k0">0</button><button type="button" data-k="K" id="kk">決定</button></div>
+</div>
+<div class="res" id="out" aria-live="polite" hidden></div><div class="res" id="his" hidden></div>
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>1けたのたし算を、とにかく続ける練習</h2>
+<p>となり合う数を足して、一の位だけを答える。やることはこれだけなのに、5分も続けると、手が止まったりまちがえたりします。このページの「連続たし算」は、<b>1分ごとにできた数をグラフにする</b>ので、自分のペースのくずれ方がよくわかります。</p>
+<h3>どんなときに使う？</h3>
+<ul><li><mark class="t">作業検査</mark>の練習: 就職や免許の適性検査で、1けたのたし算を長い時間続けるもの（クレペリン検査など）に、手を慣らしておく</li><li>勉強の前の1分: 頭の切りかえに</li><li>買い物や仕事の<b>暗算</b>を速くしたいとき: 「暗算」で苦手な計算だけを練習</li><li>集中の練習: 「フラッシュ」は、目をはなすと答えられません</li></ul>
+<h3>連続たし算のコツ</h3>
+<p><mark class="k">とばさない、止まらない、もどらない。</mark>まちがえても直さずに、次へ進みます。足して10になる組（1と9、2と8、3と7、4と6、5と5）を見たらすぐ「0」と打てるようになると、ぐっと速くなります。9を足すときは「1をひく」と考えるのも速い方法です（9＋6なら、6−1で5）。</p>
+<h3>結果の見方</h3>
+<p>グラフは、だれでも少し上下します。へった分があっても気にしすぎなくて大丈夫です。まちがいが<b>20こに1こ</b>より多いときは、速さよりも正しさを先に。ここの「コツ」や、めやすの数字は、このサイトで決めたものです。</p>
+<h3>本物の検査とのちがい</h3>
+<p>数字はその場で作った乱数で、<b>本物の検査用紙や問題とは関係ありません</b>。本物は紙にえんぴつで書くものが多く、数字の並びや時間、答えの見方もちがいます。性格や向き・不向きの判定はしません。紙で受ける人は、書く練習もしておくと安心です。</p>
+<p>記録は、お使いの端末の中だけに保存され、どこにも送られません。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>練習の種類と時間を選んで「はじめる」を押します。</li><li>画面の数字のボタン（パソコンはキーボード）で答えます。</li><li>1分ごとの数と、まちがいの割合が出ます。</li></ol>
+  <div class="tips">💡 連続たし算は、足した答えの「一の位」だけを押します。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+const $=i=>document.getElementById(i),KEY='benri-anzan-v1',rv=n=>document.querySelector(`input[name=${n}]:checked`).value,tip=(l,x)=>`${l} <button type="button" class="i" data-tip="${x}" aria-label="説明">i</button>`,r=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+let D={hist:[],s:{}};try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.hist)D=Object.assign(D,d)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}};
+let G=null,tk=0,txt='';
+// 問題を作る
+const nxd=p=>{let x;do x=r(1,9);while(x===p);return x};
+function prob(op,lv){const o=op==='mix'?'+-×÷'[r(0,3)]:op;let a,b;if(o==='+'||o==='-'){[a,b]=lv===1?[r(1,9),r(1,9)]:lv===2?[r(10,99),r(10,99)]:[r(100,999),r(100,999)];if(o==='-'){if(lv===1)a+=b;else if(a===b)a++;if(a<b)[a,b]=[b,a]}return{q:`${a} ${o==='-'?'−':'＋'} ${b}`,a:o==='+'?a+b:a-b}}
+  if(o==='×'){[a,b]=lv===1?[r(2,9),r(2,9)]:lv===2?[r(11,99),r(2,9)]:[r(11,99),r(11,99)];return{q:`${a} × ${b}`,a:a*b}}
+  [a,b]=lv===1?[r(2,9),r(2,9)]:lv===2?[r(11,99),r(2,9)]:[r(11,99),r(11,29)];return{q:`${a*b} ÷ ${b}`,a}}
+const PH={'1':[1],'3':[3],'5':[5],'10':[10],'15':[15],'30':[15,-5,15]};
+function start(){const m=rv('mode');txt='';$('set').hidden=$('out').hidden=$('his').hidden=true;$('play').hidden=false;$('sm').hidden=true;$('pad').hidden=false;G={m,on:true,buf:'',ok:0,ng:0,L:[],t0:0};$('bk').hidden=m==='1';$('kk').hidden=m!=='3';$('pad').className=m==='1'?'one':'';
+  if(m==='1'){G.ph=PH[$('t1').value];G.pi=0;G.mins=[];newRow();G.n=G.ph[0];}else if(m==='2'){G.T=+$('t2').value;G.op=$('op').value;G.lv=+$('lv').value;G.P=prob(G.op,G.lv);G.N=prob(G.op,G.lv)}else{flash();return}
+  draw();$('play').scrollIntoView({block:'start'});clearInterval(tk);tk=setInterval(tick,100);bar()}
+function newRow(){G.row=[r(1,9)];while(G.row.length<200)G.row.push(nxd(G.row[G.row.length-1]));G.i=0;G.an=[]}
+function draw(){if(G.m==='1'){const s=[];for(let k=G.i-2;k<G.i+6;k++){const c=k===G.i||k===G.i+1?' cu':k<G.i?' dn':'';s.push(`<span class="dg${c}">${G.row[k]||''}</span>`);if(k<G.i+5){const a=G.an[k];s.push(`<span class="as${k===G.i?' cu':''}${a&&!a[1]?' ng':''}">${a?a[0]:k===G.i?'?':''}</span>`)}}$('qs').innerHTML=`<div class="rw">${s.join('')}</div>`}else $('qs').innerHTML=`<div class="big1">${G.P.q}</div><div class="bf">${G.buf||'?'}</div><div class="nx">つぎ: ${G.N.q}</div>`}
+const mmss=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+function bar(){const s=G.t0?(Date.now()-G.t0)/1e3:0;if(G.m==='1'){const T=G.n*60;$('l1').textContent=G.ph.length>1?(G.pi?'後半':'前半'):'';$('lt').textContent='のこり '+mmss(Math.max(0,Math.ceil(T-s)));$('pb').style.width=100-(s%60)/60*100+'%';$('l2').textContent=`${Math.min(G.n,Math.floor(s/60)+1)}分目`}else{$('l1').textContent='';$('lt').textContent='のこり '+mmss(Math.max(0,Math.ceil(G.T-s)));$('pb').style.width=Math.max(0,100-s/G.T*100)+'%';$('l2').textContent=`正解 ${G.ok}`}}
+const minute=()=>{const k=G.pi?G.ph[0]:0,n=Math.floor((Date.now()-G.t0)/6e4);return k+n};
+function tick(){if(!G||!G.on)return;if(G.rest){const l=Math.ceil((G.rest-Date.now())/1e3);if(l<=0)return half();$('lt').textContent='のこり '+mmss(l);return}if(!G.t0)return;const s=(Date.now()-G.t0)/1e3;if(G.m==='1'){if(s>=G.n*60){if(G.pi===0&&G.ph.length>1){G.rest=Date.now()+3e5;$('pad').hidden=true;$('l1').textContent='休けい';$('l2').textContent='';$('pb').style.width='100%';$('qs').innerHTML='<p class="rs">前半が終わりました。手と目を休めましょう。<br><b>あと5分で、後半が始められます。</b></p>';$('sm').hidden=false;$('sm').textContent='休けいをとばして後半へ';$('sm').onclick=half;return}return finish()}const m=Math.floor(s/60);if(m!==G.cm){if(G.cm!==undefined&&m>0){newRow();draw();$('qs').classList.remove('fl');void $('qs').offsetWidth;$('qs').classList.add('fl')}G.cm=m}}else if(s>=G.T)return finish();bar()}
+function half(){G.rest=0;G.pi=1;G.n=G.ph[2];G.t0=0;G.cm=undefined;newRow();$('sm').hidden=true;$('pad').hidden=false;draw();bar()}
+function key(k){if(!G||!G.on||G.rest)return;if(G.m==='3')return key3(k);if(G.m==='1'){if(!/^\d$/.test(k))return;if(!G.t0){G.t0=Date.now();G.cm=0}else tick();if(!G||!G.on||G.rest)return;const a=(G.row[G.i]+G.row[G.i+1])%10,ok=+k===a,m=minute();G.mins[m]=G.mins[m]||[0,0];G.mins[m][ok?0:1]++;ok?G.ok++:G.ng++;G.an[G.i]=[k,ok];G.i++;if(G.i>190)newRow();draw();return}
+  if(k==='B'){G.buf=G.buf.slice(0,-1);return draw()}if(!/^\d$/.test(k)||!G.t0&&k==='0'&&G.P.a)return;if(!G.t0)G.t0=Date.now();if(Date.now()-G.t0>=G.T*1e3)return finish();G.buf+=k;if(G.buf.length>=String(G.P.a).length){const ok=+G.buf===G.P.a;ok?G.ok++:(G.ng++,G.L.push([G.P.q,G.buf,G.P.a]));const p=$('fb');p.textContent=ok?'⭕':`❌ ${G.P.q} ＝ ${G.P.a}`;p.className=ok?'ok':'ng';G.buf='';G.P=G.N;do G.N=prob(G.op,G.lv);while(G.N.q===G.P.q)}draw()}
+// フラッシュ暗算
+function flash(){const dg=+$('fd').value,n=+$('fn').value,sp=+$('fs').value*1e3,lo=dg===1?1:10**(dg-1),hi=10**dg-1,L=[];for(let i=0;i<n;i++){let x;do x=r(lo,hi);while(x===L[i-1]);L.push(x)}G.F=L;G.wait=true;$('pad').hidden=true;$('fb').textContent='';$('l1').textContent=`${dg}けた × ${n}こ`;$('l2').textContent='';$('lt').textContent=$('fs').value+'秒';$('pb').style.width='100%';$('play').scrollIntoView({block:'start'});const g=G,sh=x=>$('qs').innerHTML=`<div class="fn">${x}</div>`,at=(f,t)=>setTimeout(()=>{if(G===g)f()},t);[3,2,1].forEach((c,i)=>at(()=>sh(`<small>${c}</small>`),i*700));L.forEach((x,i)=>{const t=2300+i*sp;at(()=>{sh(x);$('pb').style.width=(1-(i+1)/n)*100+'%'},t);at(()=>sh(''),t+sp*.82)});at(()=>{G.wait=false;$('pad').hidden=false;$('kk').hidden=false;d3()},2300+n*sp)}
+const d3=()=>$('qs').innerHTML=`<div class="nx">全部でいくつ？</div><div class="bf">${G.buf||'?'}</div>`;
+function key3(k){if(G.wait)return;if(k==='B')G.buf=G.buf.slice(0,-1);else if(k==='K'){if(G.buf)fin3();return}else if(/^\d$/.test(k)&&G.buf.length<6)G.buf=G.buf==='0'?k:G.buf+k;d3()}
+function fin3(){const S=G.F.reduce((a,b)=>a+b),ok=+G.buf===S,c=[$('fd').value,$('fn').value,$('fs').value].join('/'),B=G.buf;let run=0;const f=G.F;D.hist.push({d:Date.now(),m:'3',c,s:ok?1:0});trim();for(const h of D.hist.filter(h=>h.m==='3'&&h.c===c).reverse()){if(h.s)run++;else break}end();let t=0;txt=`⚡ フラッシュ暗算（${$('fd').value}けた×${$('fn').value}こ・${$('fs').value}秒）: ${ok?'正解！':'ざんねん'}`;
+  $('out').innerHTML=`<div class="big ${ok?'vok':'vng'}">${ok?'⭕ 正解！':'❌ ざんねん'} <small>答えは ${S.toLocaleString()}${ok?'':`（あなたの答え ${(+B).toLocaleString()}）`}</small></div>${ok&&run>1?`<p class="sub"><b>${run}回続けて正解中</b>${run>=3?'。次は、数をふやすか、速くしてみましょう。':''}</p>`:''}<div class="lb">${tip('出た数と、とちゅうの合計','どこでまちがえたかを見直せます。')}</div><div class="tw"><table><tr><th>出た数</th><th>ここまでの合計</th></tr>${f.map(x=>`<tr><td>${x}</td><td>${(t+=x).toLocaleString()}</td></tr>`).join('')}</table></div><button type="button" class="go" id="ag">↻ もう一度</button>`;done()}
+const trim=()=>{D.hist=D.hist.slice(-300);save()},end=()=>{clearInterval(tk);G=null;$('play').hidden=true;$('set').hidden=false;$('fb').textContent=''},done=()=>{$('out').hidden=false;$('ag').onclick=start;hist();$('out').scrollIntoView({block:'start'})};
+function chart(M,ph){const n=M.length,mx=Math.max(...M.map(x=>x[0]+x[1]),10),w=300/n,Y=v=>110-v/mx*92,av=M.reduce((a,x)=>a+x[0]+x[1],0)/n,st=n>20?5:n>10?3:1;return`<svg viewBox="0 0 340 132" role="img" aria-label="1分ごとの数のグラフ"><path d="M32 12V110H336" fill="none" stroke="#94a3b8" stroke-width="1.5"/>${M.map((x,i)=>{const t=x[0]+x[1];return`<rect x="${34+i*w+w*.12}" y="${Y(t)}" width="${w*.76}" height="${110-Y(t)}" rx="2" fill="#60a5fa"/>${x[1]?`<rect x="${34+i*w+w*.12}" y="${Y(x[1])}" width="${w*.76}" height="${110-Y(x[1])}" rx="2" fill="#ef4444"/>`:''}${n<=10?`<text x="${34+i*w+w/2}" y="${Y(t)+11}" font-size="10" text-anchor="middle" font-weight="700" fill="#fff">${t}</text>`:''}${(i%st===0||i===n-1&&i%st>st/2)?`<text x="${34+i*w+w/2}" y="123" font-size="10" text-anchor="middle" fill="#475569">${i+1}</text>`:''}`}).join('')}<path d="M34 ${Y(av)}H336" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="5 4"/>${ph&&ph.length>1&&n>ph[0]?`<path d="M${34+ph[0]*w} 12V110" stroke="#64748b" stroke-dasharray="2 3"/>`:''}<g font-size="10" fill="#475569"><text x="28" y="${Y(mx)+4}" text-anchor="end">${mx}</text><text x="28" y="113" text-anchor="end">0</text><text x="28" y="123" text-anchor="end">分</text></g></svg>`}
+function finish(early){if(!G)return;const g=G;if(g.m==='1'){const el=g.t0?(Date.now()-g.t0)/6e4:0,full=early?(g.rest?g.ph[0]:(g.pi?g.ph[0]:0)+Math.floor(el)):g.ph.filter(x=>x>0).reduce((a,b)=>a+b);if(full<1){end();return hist()}const M=Array.from({length:full},(_,i)=>g.mins[i]||[0,0]),T=M.map(x=>x[0]+x[1]),sum=T.reduce((a,b)=>a+b),ng=M.reduce((a,x)=>a+x[1],0),av=sum/full,sd=Math.sqrt(T.reduce((a,x)=>a+(x-av)**2,0)/full),c=early?full+'*':$('t1').value,old=D.hist.filter(h=>h.m==='1'),best=Math.max(0,...old.map(h=>h.s));end();const s=Math.round(av*10)/10;D.hist.push({d:Date.now(),m:'1',c,s,e:sum?Math.round(ng/sum*1000)/10:0});trim();
+    txt=`🧮 連続たし算（${full}分）: 1分に平均${s}こ、まちがい${ng}こ`;const A=[];if(ng/sum>.05)A.push('まちがいが20こに1こより多くなっています。少しだけゆっくりにして、正しく続けることを先に。');if(full>=5){const h=Math.floor(full/2),a=T.slice(0,h).reduce((x,y)=>x+y,0)/h,b=T.slice(-h).reduce((x,y)=>x+y,0)/h;if(b<a*.9)A.push(`うしろの半分で、1分あたり${(a-b).toFixed(1)}こへりました。つかれが出やすいところです。長めの練習で慣れていきます。`);else if(b>a*1.05)A.push(`うしろの半分のほうが、1分あたり${(b-a).toFixed(1)}こ多くできました。あとから調子が上がっています。`);else A.push('はじめから終わりまで、ほぼ同じ速さで続けられました。')}
+    $('out').innerHTML=`<div class="lb">${tip('1分あたりの平均','まちがいもふくめて、1分に答えた数の平均です。最後の、1分に足りない分は入れていません。')}</div><div class="big">${s} <small>こ/分</small></div>${best&&s>best?`<p class="sub"><b>🎉 自己ベスト更新！</b>（これまでは ${best}）</p>`:''}<div class="kv"><div><span>答えた数</span><b>${sum}こ</b></div><div><span>まちがい</span><b>${ng}こ（${sum?(ng/sum*100).toFixed(1):0}%）</b></div>${full>1?`<div><span>いちばん多い分</span><b>${Math.max(...T)}こ</b></div><div><span>いちばん少ない分</span><b>${Math.min(...T)}こ</b></div>`:''}</div>${full>1?`<div class="lb">${tip('1分ごとの数','青い棒が答えた数、下の赤いところがまちがいの数、オレンジの点線が平均です。')}</div>${chart(M,g.ph)}<p class="sub">1分ごとのばらつきは、平均からおよそ±${sd.toFixed(1)}こです。</p>`:''}${A.map(x=>`<p class="sub">💡 ${x}</p>`).join('')}<button type="button" class="go" id="ag">↻ もう一度</button>`;return done()}
+  const n=g.ok+g.ng,c=[g.op,g.lv,g.T].join('/'),old=D.hist.filter(h=>h.m==='2'&&h.c===c),best=Math.max(0,...old.map(h=>h.s));if(early&&!n){end();return hist()}if(early){end();return hist()}end();D.hist.push({d:Date.now(),m:'2',c,s:g.ok,e:n?Math.round(g.ng/n*1000)/10:0});trim();const nm=$('op').selectedOptions[0].text+'・'+$('lv').selectedOptions[0].text;txt=`🧮 暗算（${nm}・${g.T/60}分）: ${g.ok}問正解`;
+  $('out').innerHTML=`<div class="lb">${tip('正解した数','時間の中で、正しく答えられた問題の数です。')}</div><div class="big">${g.ok} <small>問</small></div>${best&&g.ok>best?`<p class="sub"><b>🎉 自己ベスト更新！</b>（これまでは ${best}問）</p>`:''}<div class="kv"><div><span>まちがい</span><b>${g.ng}問</b></div><div><span>1問あたり</span><b>${n?(g.T/n).toFixed(1):'—'}秒</b></div></div>${g.L.length?`<div class="lb">${tip('まちがえた問題','右が正しい答えです。')}</div><div class="tw"><table><tr><th>問題</th><th>あなた</th><th>答え</th></tr>${g.L.slice(0,30).map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td><td><b>${x[2]}</b></td></tr>`).join('')}</table></div>`:n?'<p class="sub">まちがいはありませんでした！</p>':''}<button type="button" class="go" id="ag">↻ もう一度</button>`;done()}
+let del=false;
+function hist(){const m=rv('mode'),b=$('his'),H=D.hist.filter(h=>h.m===m&&(m==='1'||h.c===cfg(m))),u=m==='1'?'こ/分':'問';b.hidden=!D.hist.length;if(b.hidden)return;let h=`<div class="lb">${tip('これまでの記録',(m==='1'?'1分あたりの平均の数です。':'いま選んでいる設定の記録です。')+'この端末だけに保存され、どこにも送られません。')}</div>`;if(!H.length)h+=`<p class="sub">この${m==='1'?'練習':'設定'}の記録は、まだありません。</p>`;else if(m==='3'){const L=H.slice(-20),k=H.filter(x=>x.s).length;h+=`<p class="sub">${H.length}回のうち<b>${k}回正解</b>（${Math.round(k/H.length*100)}%）</p><p class="mk">${L.map(x=>x.s?'⭕':'❌').join('')}</p>`}else{const L=H.slice(-20),M=Math.max(...L.map(x=>x.s),5),X=i=>L.length>1?40+i/(L.length-1)*280:180,Y=v=>12+(1-v/M)*84,d=t=>{const z=new Date(t);return`${z.getMonth()+1}/${z.getDate()}`};h+=`<div class="kv"><div><span>いちばん多い</span><b>${Math.max(...H.map(x=>x.s))}${u}</b></div><div><span>練習した回数</span><b>${H.length}回</b></div></div><svg viewBox="0 0 340 118" role="img" aria-label="記録のグラフ"><path d="M34 8V96H330" fill="none" stroke="#94a3b8" stroke-width="1.5"/><path d="${L.map((x,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(x.s).toFixed(1)).join('')}" fill="none" stroke="#1d4ed8" stroke-width="2.5"/>${L.map((x,i)=>`<circle cx="${X(i)}" cy="${Y(x.s)}" r="4" fill="#1d4ed8"/>`).join('')}<g font-size="11" fill="#475569"><text x="30" y="${Y(M)+4}" text-anchor="end">${Math.round(M)}</text><text x="30" y="99" text-anchor="end">0</text><text x="${X(0)}" y="112" text-anchor="middle">${d(L[0].d)}</text>${L.length>1?`<text x="${X(L.length-1)}" y="112" text-anchor="middle">${d(L[L.length-1].d)}</text>`:''}</g></svg>`}
+  b.innerHTML=h+`<button type="button" id="dl">${del?'もう一度押すと、全部の記録が消えます':'記録を消す'}</button>`;$('dl').onclick=()=>{if(del){D.hist=[];del=false;save();$('out').hidden=true}else del=true;hist()}}
+const cfg=m=>m==='2'?[$('op').value,$('lv').value,$('t2').value].join('/'):[$('fd').value,$('fn').value,$('fs').value].join('/');
+const SEL=['t1','t2','op','lv','fd','fn','fs'];
+function ui(){const m=rv('mode');['1','2','3'].forEach(x=>$('p'+x).hidden=x!==m);D.s={m};SEL.forEach(k=>D.s[k]=$(k).value);save();del=false;hist()}
+{const s=D.s||{};if(s.m)$('m'+s.m).checked=true;SEL.forEach(k=>{if(s[k])$(k).value=s[k]})}
+$('set').addEventListener('change',ui);$('go').onclick=start;$('qt').onclick=()=>{if(G&&G.m==='3'){end();hist()}else finish(true)};
+$('pad').addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(b){e.preventDefault();b.dataset.p=1;key(b.dataset.k)}});$('pad').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.p){delete b.dataset.p;return}key(b.dataset.k)});
+document.addEventListener('keydown',e=>{if(!G||!G.on||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.normalize('NFKC'),x=/^\d$/.test(k)?k:e.code&&/^(Digit|Numpad)\d$/.test(e.code)?e.code.slice(-1):e.key==='Backspace'?'B':e.key==='Enter'&&e.target.tagName!=='BUTTON'?'K':null;if(x){e.preventDefault();key(x)}else if(e.key==='Escape')$('qt').click()});
+window.btTouched=()=>!!txt;window.btShare=()=>txt;ui();
+
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
