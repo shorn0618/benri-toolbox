@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>カレンダー作成・印刷（無料・祝日入り）｜A4・A3、1か月・1年、予定も入れられる | べんりツール箱</title>
+<meta name="description" content="好きな月のカレンダーをすぐ印刷できる無料ツール！日本の祝日入りで、1か月ずつ・1年を1まいに・4月はじまりに対応。予定を入れてから印刷でき、日曜/月曜はじまり、A4・A3・B5・はがき、たて・よこを選べます。PDFと画像の保存も可能。登録不要です。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.note{font-size:.85rem;color:var(--sub)}
+.opts>div{min-width:0}
+.opts h3{font-size:.95rem;margin:4px 0 0;display:flex;align-items:center;gap:6px}
+.md{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0 12px}
+.md.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.md label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-align:center;min-height:46px;padding:6px 4px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:700;font-size:.9rem;line-height:1.35;cursor:pointer}
+.md small{font-weight:500;font-size:.72rem;color:var(--sub)}
+.md input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0}
+.md label:has(input:checked){background:var(--accent);color:#fff;border-color:var(--accent)}
+.md label:has(input:checked) small{color:#dbeafe}
+.md label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts .md{margin:0}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g2>div{min-width:0}
+.tm{display:flex;align-items:center;gap:6px}
+.opts .tm input{width:100%;min-width:0;font-size:16px}
+.opts select{width:100%;font-size:16px}
+.tm span{flex:none;font-size:.9rem;white-space:nowrap}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.quick button{padding:6px 11px;font-size:.84rem;min-height:36px;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.7rem;font-weight:800;color:#1d4ed8;line-height:1.35;overflow-wrap:anywhere}
+.res .big small{font-size:.95rem;font-weight:600;color:var(--sub)}
+.res .sub{margin:6px 0 0;font-size:.92rem;line-height:1.8}
+.res svg{display:block;width:100%;height:auto;margin:10px 0 2px}
+.res ol,.res ul{margin:8px 0 0;padding-left:1.4em;line-height:1.8;font-size:.95rem}
+.warn{color:#b45309;font-weight:700;line-height:1.6;margin:6px 0 0;font-size:.92rem}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+.tw table{width:100%;border-collapse:collapse;font-size:.9rem}
+.tw th,.tw td{border-bottom:1px solid var(--line);padding:8px;text-align:right;white-space:nowrap}
+.tw th:first-child,.tw td:first-child{text-align:left}
+.tw th{background:#f8fafc;color:var(--sub);font-size:.8rem}
+.tw tr:last-child td{border-bottom:0}
+.tw tr.on td{background:#eff6ff;font-weight:700}
+.md.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g2{align-items:end}
+@media(max-width:350px){.md label{font-size:.8rem}.md small{font-size:.66rem}}
+main{padding-top:10px}.h1row h1{font-size:1.12rem}main p.lead{margin:0 0 8px;font-size:.92rem}[hidden]{display:none!important}.lbl{margin-bottom:4px}
+.sg{display:grid;grid-template-columns:repeat(var(--k),minmax(0,1fr));gap:3px;background:#e9eef5;border-radius:12px;padding:3px}.sg button{min-height:42px;background:transparent;color:var(--sub);font-weight:700;padding:2px;font-size:.88rem}.sg [aria-pressed=true]{background:#fff;color:var(--text);box-shadow:0 1px 4px #0003}
+.mh{display:grid;grid-template-columns:50px 1fr 50px;align-items:center;text-align:center;margin:8px 0}.mh button{min-height:44px;padding:0;background:#e9eef5;color:var(--text)}.mh b{font-size:1.1rem}
+#pv{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 6px}#pv>div{flex:0 0 calc(100% - 4px);background:#fff;border:1px solid var(--line);box-shadow:0 2px 8px #0002;scroll-snap-align:center;box-sizing:border-box}#pv.mu>div{flex-basis:92%}#pv.ta{justify-content:safe center}#pv.ta>div{flex-basis:min(72%,300px)}#pv svg{display:block;width:100%;height:100%}#nt{margin:4px 0}
+.ob{display:grid;grid-template-columns:2fr 1fr 1fr;gap:6px;margin-top:6px}.ob button{min-height:54px;font-weight:700;padding:4px}#b1,#b2{background:#fff;color:var(--accent);border:1px solid var(--accent)}#ms{font-size:.86rem;font-weight:700;color:#047857;min-height:1.4em;margin:6px 0}.opts select{min-height:48px;margin:0}.opts textarea{width:100%;box-sizing:border-box;font-size:16px;padding:10px;border:1px solid var(--line);border-radius:10px;margin:0;font-family:inherit}#eb{margin:4px 0 0}#eb:empty{display:none}
+.cv{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.92rem;min-height:42px}.cv input{width:22px;height:22px;margin:0;flex:none}
+#pr{display:none}@media print{body>*{display:none!important}body>main{display:block!important;max-width:none;margin:0;padding:0}main>*{display:none!important}html,body{background:#fff;margin:0;padding:0}main>#pr{display:block!important}#pr svg{display:block;break-after:page}#pr svg:last-child{break-after:auto}}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>カレンダー作成</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">祝日入りのカレンダーを、すぐ印刷！</p>
+<div class="sg" style="--k:2"><button type="button" data-o="k" data-v="m">1か月ずつ</button><button type="button" data-o="k" data-v="y">1年を1まいに</button></div><div class="mh"><button type="button" id="pp" aria-label="前へ">◀</button><b id="nm" role="status"></b><button type="button" id="pn" aria-label="次へ">▶</button></div>
+<div id="pv"></div><p id="nt" class="note"></p>
+<div class="ob"><button type="button" id="b3">🖨 印刷する</button><button type="button" id="b1">PDF</button><button type="button" id="b2">画像</button></div><p id="ms" role="status"></p>
+<div class="opts"><p class="note" style="margin:0">※予定を書かなかったときは、祝日だけのカレンダーになります。</p><div><div class="lbl">デザイン <button type="button" class="i" data-tip="「シンプル」は見やすい定番、「やわらか」は月ごとに色が変わり、「白黒」は色を使わずインクを節約できます。" aria-label="説明">i</button></div><div class="sg" style="--k:3"><button type="button" data-o="look" data-v="simple">シンプル</button><button type="button" data-o="look" data-v="soft">やわらか</button><button type="button" data-o="look" data-v="mono">白黒</button></div></div>
+<div class="g2"><div><div class="lbl">向き <button type="button" class="i" data-tip="紙の向きです。1か月ずつなら「よこ」のほうが、1ますが広くなります。" aria-label="説明">i</button></div><div class="sg" style="--k:2"><button type="button" data-o="or" data-v="y">よこ</button><button type="button" data-o="or" data-v="t">たて</button></div></div><div><div class="lbl">はじまり <button type="button" class="i" data-tip="週のはじまりを、日曜日と月曜日から選べます。" aria-label="説明">i</button></div><div class="sg" style="--k:2"><button type="button" data-o="mon" data-v="0">日曜</button><button type="button" data-o="mon" data-v="1">月曜</button></div></div></div>
+<div class="g2"><div><div class="lbl"><label for="sz">紙の大きさ</label> <button type="button" class="i" data-tip="印刷する紙の大きさです。家のプリンターならA4、壁に大きくはるならコンビニでA3がおすすめです。" aria-label="説明">i</button></div><select id="sz"><option value="A4">A4</option><option value="A3">A3</option><option value="B5">B5</option><option value="post">はがき</option></select></div>
+<div id="fn"><div class="lbl"><label for="n">何か月分</label> <button type="button" class="i" data-tip="えらんだ月から、続けて何か月分を作るかです。1か月が1まいになります。" aria-label="説明">i</button></div><select id="n"><option value="1">1か月</option><option value="2">2か月</option><option value="3">3か月</option><option value="6">6か月</option><option value="12">12か月</option></select></div><div id="fa"><div class="lbl">年のはじまり <button type="button" class="i" data-tip="学校や会社の年度に合わせるなら「4月」を選びます。" aria-label="説明">i</button></div><div class="sg" style="--k:2"><button type="button" data-o="ap" data-v="0">1月</button><button type="button" data-o="ap" data-v="1">4月</button></div></div></div>
+<div id="fm"><div><label class="cv"><input type="checkbox" id="mini"> 前の月と次の月を小さく入れる</label> <button type="button" class="i" data-tip="右上に、前の月と次の月の小さなカレンダーが入ります。" aria-label="説明">i</button></div><div><label class="cv"><input type="checkbox" id="memo"> 下にメモ欄を入れる</label> <button type="button" class="i" data-tip="いちばん下に、3行分のメモ欄が入ります。その分、ますは少し小さくなります。" aria-label="説明">i</button></div><div><label class="cv"><input type="checkbox" id="line"> ますの中に線を入れる</label> <button type="button" class="i" data-tip="予定を手で書きこみやすいように、うすい点線が入ります。" aria-label="説明">i</button></div></div>
+<div><div class="lbl"><label for="ev">予定を入れておく</label> <button type="button" class="i" data-tip="1行に1つ、日にちと予定を書きます。「1/15 テスト」は毎年その日に、「2027/1/15 テスト」はその年だけに入ります。「8/10-8/15 夏休み」のように続けて入れることもできます。1年カレンダーでは、色の印だけがつきます。" aria-label="説明">i</button></div><textarea id="ev" rows="4" maxlength="3000" placeholder="1/15 レポートしめきり&#10;2027/2/3 面接&#10;8/10-8/15 夏休み"></textarea><p id="eb" class="warn"></p></div></div>
+<div id="pr"></div><style id="ps"></style>
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>冷蔵庫にはる1まいを、自分の形で</h2>
+<p>スマホにも予定は入っているのに、家族の予定は冷蔵庫の紙のカレンダーに書いてある。ペンで丸をつけた日が近づいてくる、あの感じは紙ならではです。このページは、<b>必要な月だけを、好きな形で印刷できる</b>無料のカレンダー作成ツール。日本の<mark class="t">祝日</mark>と振替休日が、はじめから入っています。</p>
+<h2>印刷までは、3つだけ</h2>
+<ul><li>「1か月ずつ」か「1年を1まいに」を選ぶ</li><li>◀ ▶ で月を合わせる</li><li>「印刷する」を押す（家にプリンターがなければ「PDF」）</li></ul>
+<h2>予定を入れてから印刷する</h2>
+<p>「予定を入れておく」に「1/15 レポートしめきり」のように書くと、その日のますに入ります。<b>1/15</b>だけなら毎年、<b>2027/1/15</b>と年をつければその年だけ。「8/10-8/15 夏休み」のように続けて入れることもできます。誕生日やごみの日を入れておくと、毎月書きなおす手間がなくなります。</p>
+<h2>こんな使い方に</h2>
+<ul><li><b>試験勉強</b>: 「ますの中に線を入れる」で、毎日やることを書きこむ計画表に</li><li><b>シフトや当番</b>: 「下にメモ欄を入れる」で、連絡や決まりごとも1まいに</li><li><b>年間の見通し</b>: 1年カレンダーを「4月はじまり」にして、行事に印をつける</li><li><b>壁に大きく</b>: A3のPDFを作って、コンビニのプリントサービスで印刷</li></ul>
+<h2>きれいに印刷するコツ</h2>
+<p>印刷の画面で、用紙の向きをカレンダーと同じにして、余白を「なし」、または「用紙に合わせる」にしてください。<mark class="k">iPhoneやiPadでは、「PDF」にしてから印刷すると、大きさや向きがくずれにくくなります。</mark>「白黒」のデザインは、色のインクを使いません。</p>
+<h2>祝日について</h2>
+<p>祝日は、今の法律をもとに計算しています。<mark class="t">春分の日</mark>と<mark class="t">秋分の日</mark>は、前の年の2月に正式に発表されるので、2028年より先は計算による予定です。法律が変わると、祝日も変わることがあります。書いた予定は、この端末のブラウザの中だけに保存され、どこにも送りません。</p>
+<p>曜日や連休をすぐ調べたいときは<a href="youbi.html">曜日・カレンダー計算</a>、授業の表を作るなら<a href="jikanwari.html">時間割</a>、毎日の〇をつけたいときは<a href="shukan.html">習慣チェック</a>もどうぞ。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>「1か月ずつ」か「1年を1まいに」を選びます。</li><li>◀ ▶ で、作りたい月に合わせます。</li><li>「印刷する」か「PDF」を押します。</li></ol>
+  <div class="tips">💡 下の「予定を入れておく」に書くと、ますの中に予定が入ります。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+const $=id=>document.getElementById(id);
+const WD=['日','月','火','水','木','金','土'];
+const DAY=86400000;
+const U=(y,m,d)=>{const t=new Date(Date.UTC(2000,0,1));t.setUTCFullYear(y,m-1,d);return t};// 0〜99年も正しく
+const wdOf=(y,m,d)=>U(y,m,d).getUTCDay();
+const dim=(y,m)=>{const t=U(y,m+1,0);return t.getUTCDate()};
+const now=new Date(),TY=now.getFullYear(),TM=now.getMonth()+1,TD=now.getDate();
+const today=U(TY,TM,TD);
+// その月の第n w曜日（日）
+const nth=(y,m,n,w)=>1+((w-wdOf(y,m,1)+7)%7)+(n-1)*7;
+// 春分・秋分（1980〜2099年の計算式）
+const shun=y=>Math.floor(20.8431+0.242194*(y-1980)-Math.floor((y-1980)/4));
+const shuu=y=>Math.floor(23.2488+0.242194*(y-1980)-Math.floor((y-1980)/4));
+// 祝日（1989〜2099年）: { m*100+d : 名前 }
+const HC={};
+function hol(y){
+  if(HC[y])return HC[y];
+  const B={},H={};
+  if(y<1989||y>2099)return HC[y]=H;
+  const a=(m,d,n)=>{B[m*100+d]=n};
+  a(1,1,'元日');a(1,y<2000?15:nth(y,1,2,1),'成人の日');a(2,11,'建国記念の日');
+  if(y>=2020)a(2,23,'天皇誕生日');
+  a(3,shun(y),'春分の日');
+  a(4,29,y>=2007?'昭和の日':'みどりの日');
+  a(5,3,'憲法記念日');if(y>=2007)a(5,4,'みどりの日');a(5,5,'こどもの日');
+  if(y===2020)a(7,23,'海の日');else if(y===2021)a(7,22,'海の日');else if(y>=2003)a(7,nth(y,7,3,1),'海の日');else if(y>=1996)a(7,20,'海の日');
+  if(y===2020)a(8,10,'山の日');else if(y===2021)a(8,8,'山の日');else if(y>=2016)a(8,11,'山の日');
+  a(9,y>=2003?nth(y,9,3,1):15,'敬老の日');
+  a(9,shuu(y),'秋分の日');
+  if(y===2020)a(7,24,'スポーツの日');else if(y===2021)a(7,23,'スポーツの日');
+  else if(y>=2020)a(10,nth(y,10,2,1),'スポーツの日');else if(y>=2000)a(10,nth(y,10,2,1),'体育の日');else a(10,10,'体育の日');
+  a(11,3,'文化の日');a(11,23,'勤労感謝の日');
+  if(y<=2018)a(12,23,'天皇誕生日');
+  if(y===1989)a(2,24,'昭和天皇の大喪の礼');
+  if(y===1990)a(11,12,'即位礼正殿の儀');
+  if(y===1993)a(6,9,'皇太子徳仁親王の結婚の儀');
+  if(y===2019){a(5,1,'天皇の即位の日');a(10,22,'即位礼正殿の儀')}
+  Object.assign(H,B);
+  const key=t=>(t.getUTCMonth()+1)*100+t.getUTCDate();
+  // 振替休日（祝日が日曜日→次の祝日でない日。2006年までは次の日が祝日でなければ月曜日）
+  Object.keys(B).map(Number).sort((p,q)=>p-q).forEach(k=>{
+    const m=Math.floor(k/100),d=k%100;if(wdOf(y,m,d)!==0)return;
+    let t=new Date(U(y,m,d).getTime()+DAY);
+    if(y>=2007){while(B[key(t)])t=new Date(t.getTime()+DAY)}else if(B[key(t)])return;
+    if(t.getUTCFullYear()===y)H[key(t)]='振替休日';
+  });
+  // 国民の休日（前の日と次の日が祝日の、祝日でない日）
+  for(let t=U(y,1,2);t.getUTCFullYear()===y;t=new Date(t.getTime()+DAY)){
+    const k=key(t);if(H[k]||t.getUTCDay()===0)continue;
+    const p=new Date(t.getTime()-DAY),n=new Date(t.getTime()+DAY);
+    if(B[key(p)]&&n.getUTCFullYear()===y&&B[key(n)])H[k]='国民の休日';
+  }
+  return HC[y]=H;
+}
+const holName=(y,m,d)=>hol(y)[m*100+d]||'';
+const holNote=y=>y<1989||y>2099?'※祝日は1989〜2099年だけに対応しています。この年の祝日は表示しません。':y>=2028?'※'+y+'年の春分の日・秋分の日は計算による予定です（前の年の2月に正式発表）。':'';
+
+const KEY='benri-calendar-v1',SZ={A4:[210,297],A3:[297,420],B5:[182,257],post:[100,148]},EN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let st={k:'m',n:1,ap:0,mon:0,or:'y',sz:'A4',look:'simple',mini:1,memo:0,line:0,ev:''},Y=TY,M=TM;
+try{const v=JSON.parse(localStorage.getItem(KEY));if(v)st={k:v.k==='y'?'y':'m',n:[1,2,3,6,12].includes(v.n)?v.n:1,ap:v.ap?1:0,mon:v.mon?1:0,or:v.or==='t'?'t':'y',sz:SZ[v.sz]?v.sz:'A4',look:['simple','soft','mono'].includes(v.look)?v.look:'simple',mini:v.mini===0?0:1,memo:v.memo?1:0,line:v.line?1:0,ev:typeof v.ev==='string'?v.ev.slice(0,3000):''}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+/* はじめに出す月: 20日をすぎたら来月。1年カレンダーは、10月からは来年 */
+function first(){if(st.k==='y'){Y=TM>=10?TY+1:TY;if(st.ap&&TM<=3)Y=TY;else if(st.ap&&TM<10)Y=TY;M=st.ap?4:1}else{Y=TY;M=TM;if(TD>=20)mv(1)}}
+const mv=k=>{const t=Y*12+M-1+k;Y=Math.floor(t/12);M=t%12+1};
+const add=(y,m,k)=>{const t=y*12+m-1+k;return[Math.floor(t/12),t%12+1]};
+const wa=y=>y>=2019?'令和'+(y===2019?'元':y-2018)+'年':'';
+/* 予定: 「1/15 テスト」（毎年）、「2027/1/15 テスト」、「8/10-8/15 夏休み」。読めない行は数えて知らせる */
+function events(){const E=[];let bad=0;for(const l of st.ev.split('\n')){const s=l.normalize('NFKC').trim();if(!s)continue;const m=/^(?:(\d{4})[\/.年-])?(\d{1,2})[\/.月](\d{1,2})日?(?:\s*[-~〜–—]\s*(?:(\d{1,2})[\/.月])?(\d{1,2})日?)?[\s:、,]+(.+)$/.exec(s);if(!m){bad++;continue}const a=+m[2],b=+m[3],c=m[5]?+(m[4]||a):a,d=m[5]?+m[5]:b,ok=(x,y)=>x>=1&&x<=12&&y>=1&&y<=dim(m[1]?+m[1]:2028,x);if(!ok(a,b)||!ok(c,d)){bad++;continue}E.push({y:m[1]?+m[1]:0,a:a*100+b,b:c*100+d,t:m[6].trim().slice(0,30)})}return{E,bad}}
+/* 年をまたぐ期間（12/28-1/3）は、はじまりの年を基準にする */
+const hit=(e,y,m,d)=>{const k=m*100+d;if(e.a<=e.b)return(!e.y||e.y===y)&&k>=e.a&&k<=e.b;return(k>=e.a&&(!e.y||e.y===y))||(k<=e.b&&(!e.y||e.y===y-1))};
+const wid=s=>[...s].reduce((a,c)=>a+(/[\x20-\x7e｡-ﾟ]/.test(c)?.56:1),0);
+function wrap(s,w){const o=[];let l='',n=0;for(const c of s){const k=wid(c);if(n+k>w&&l){o.push(l);l='';n=0}l+=c;n+=k}if(l)o.push(l);return o}
+const TH={simple:{t:'#1f2937',s:'#64748b',g:'#cbd5e1',r:'#dc2626',b:'#2563eb',hr:'#fff5f5',hb:'#f5f9ff',e:'#047857',ac:['#1f2937']},soft:{t:'#4b3b47',s:'#8b7480',g:'#ead9e0',r:'#d6456b',b:'#4a7fc1',hr:'#fff1f4',hb:'#f0f6fd',e:'#7a5a00',ac:['#5b8fc9','#d9779a','#e58aa5','#e07fae','#5fae74','#6f8fc4','#3f9fbf','#e3943a','#8d78c4','#cf7a3d','#b5743f','#5a9a78']},mono:{t:'#000',s:'#444',g:'#999',r:'#000',b:'#000',hr:'#eee',hb:'#fff',e:'#000',ac:['#000']}};
+const tx=(x,y,z,s,f,o='')=>`<text x="${x.toFixed(2)}" y="${y.toFixed(2)}" font-size="${z}" fill="${f}" ${o}>${esc(s)}</text>`;
+const wk=()=>st.mon?[1,2,3,4,5,6,0]:[0,1,2,3,4,5,6];
+const colr=(T,y,m,d)=>{const w=wdOf(y,m,d);return holName(y,m,d)||w===0?T.r:w===6?T.b:T.t};
+/* 小さい月（1年カレンダーと、前後の月） */
+function small(y,m,x,y0,w,h,T,E,head){const c=w/7,o=(wdOf(y,m,1)-st.mon+7)%7,r=(h-(head?0:0))/8,z=Math.min(r*.72,c*.62);let s=tx(x+w/2,y0+r*.78,+(z*1.25).toFixed(2),m+'月',T.ac[(m-1)%T.ac.length],'text-anchor="middle" font-weight="700"');wk().forEach((d,i)=>s+=tx(x+c*(i+.5),y0+r*1.78,+(z*.82).toFixed(2),WD[d],d===0?T.r:d===6?T.b:T.s,'text-anchor="middle"'));
+  for(let d=1;d<=dim(y,m);d++){const i=o+d-1,cx=x+c*(i%7+.5),cy=y0+r*(2+Math.floor(i/7)+.8),off=holName(y,m,d)||wdOf(y,m,d)===0;if(E&&E.some(e=>hit(e,y,m,d)))s+=`<rect x="${(cx-c*.44).toFixed(2)}" y="${(cy-z*.98).toFixed(2)}" width="${(c*.88).toFixed(2)}" height="${(z*1.3).toFixed(2)}" rx="${(z*.3).toFixed(2)}" fill="${st.look==='mono'?'none':'#fde68a'}" stroke="${st.look==='mono'?'#000':'none'}" stroke-width=".25"/>`;s+=tx(cx,cy,+z.toFixed(2),d,colr(T,y,m,d),`text-anchor="middle"${off?' font-weight="700"':''}${st.look==='mono'&&holName(y,m,d)?' text-decoration="underline"':''}`)}return s}
+function month(y,m,E){const[a,b]=SZ[st.sz],W=st.or==='y'?b:a,H=st.or==='y'?a:b,k=Math.min(W,H)/210,T=TH[st.look],ac=T.ac[(m-1)%T.ac.length],p=8*Math.max(k,.7),hh=22*k,wh=7*k;let s=`<rect width="${W}" height="${H}" fill="#fff"/>`;
+  s+=tx(p,p+17*k,+(20*k).toFixed(2),m,ac,'font-weight="700"');const nx=p+(m>9?26:15)*k;s+=tx(nx,p+9*k,+(5.4*k).toFixed(2),y+'年'+(wa(y)?'（'+wa(y)+'）':''),T.t,'font-weight="600"')+tx(nx,p+16*k,+(5.4*k).toFixed(2),EN[m-1],T.s);
+  if(st.mini){const w=27*k,h=21*k;[[-1,W-p-w*2-5*k],[1,W-p-w]].forEach(([d,x])=>{const[q,r]=add(y,m,d);s+=small(q,r,x,p-2*k,w,h,T)})}
+  const gy=p+hh,mh=st.memo?30*k:0,cw=(W-p*2)/7,o=(wdOf(y,m,1)-st.mon+7)%7,R=Math.ceil((o+dim(y,m))/7),ch=(H-p-gy-wh-mh)/R;
+  wk().forEach((d,i)=>{const x=p+cw*i;s+=`<rect x="${x.toFixed(2)}" y="${gy.toFixed(2)}" width="${cw.toFixed(2)}" height="${wh}" fill="${st.look==='soft'?ac:st.look==='mono'?'#fff':'#f1f5f9'}"${st.look==='soft'?' fill-opacity=".18"':''}/>`+tx(x+cw/2,gy+wh*.7,+(4.2*k).toFixed(2),WD[d],d===0?T.r:d===6?T.b:T.t,'text-anchor="middle" font-weight="700"')});
+  const gt=gy+wh;for(let d=1;d<=dim(y,m);d++){const i=o+d-1,x=p+cw*(i%7),q=gt+ch*Math.floor(i/7),h=holName(y,m,d),w=wdOf(y,m,d);if(h||w===0||w===6)s+=`<rect x="${x.toFixed(2)}" y="${q.toFixed(2)}" width="${cw.toFixed(2)}" height="${ch.toFixed(2)}" fill="${h||w===0?T.hr:T.hb}"/>`;
+    const z=7*k,dy=q+7*k;s+=tx(x+1.6*k,dy,+z.toFixed(2),d,colr(T,y,m,d),'font-weight="700"');if(h){const l=cw-(d>9?11.5:7.5)*k,hz=Math.min(3.1*k,l/wid(h));s+=tx(x+cw-1.2*k,dy-.6*k,+hz.toFixed(2),h,T.r,'text-anchor="end"')}
+    const L=E.filter(e=>hit(e,y,m,d)).map(e=>e.t);let bot=dy+1.5*k;if(L.length){const room=q+ch-1.2*k-bot;let ez=4*k,ls;for(;ez>2*k;ez-=.2*k){ls=L.flatMap(t=>wrap('・'.slice(0,L.length>1?1:0)+t,(cw-2.8*k)/ez));if(ls.length*ez*1.25<=room)break}ls=ls.slice(0,Math.max(1,Math.floor(room/(ez*1.25))));ls.forEach((t,j)=>s+=tx(x+1.6*k,bot+ez*(j*1.25+.95),+ez.toFixed(2),t,T.e,'font-weight="600"'));bot+=ls.length*ez*1.25}
+    if(st.line)for(let v=bot+6.5*k;v<q+ch-1.5*k;v+=6.5*k)s+=`<path d="M${(x+1.6*k).toFixed(2)} ${v.toFixed(2)}H${(x+cw-1.6*k).toFixed(2)}" stroke="${T.g}" stroke-width="${.18*k}" stroke-dasharray="${.8*k} ${.8*k}"/>`}
+  let g='';for(let i=0;i<=7;i++)g+=`M${(p+cw*i).toFixed(2)} ${gy.toFixed(2)}V${(gt+ch*R).toFixed(2)}`;for(let i=0;i<=R;i++)g+=`M${p} ${(gt+ch*i).toFixed(2)}H${(W-p).toFixed(2)}`;g+=`M${p} ${gy.toFixed(2)}H${(W-p).toFixed(2)}`;s+=`<path d="${g}" fill="none" stroke="${T.g}" stroke-width="${(.3*k).toFixed(2)}"/>`;
+  if(st.memo){const t=H-p-mh+3*k;s+=tx(p,t+5*k,+(4*k).toFixed(2),'メモ',T.s,'font-weight="700"');for(let i=1;i<=3;i++)s+=`<path d="M${(i===1?p+12*k:p).toFixed(2)} ${(t+(i*8.5-2)*k).toFixed(2)}H${(W-p).toFixed(2)}" stroke="${T.g}" stroke-width="${.25*k}"/>`}
+  return{W,H,b:s,t:y+'年'+m+'月'}}
+function year(E){const[a,b]=SZ[st.sz],W=st.or==='y'?b:a,H=st.or==='y'?a:b,k=Math.min(W,H)/210,T=TH[st.look],p=9*Math.max(k,.7),C=st.or==='y'?4:3,R=12/C,[y2]=add(Y,M,11),hd=18*k,gx=7*k,gy=5*k,w=(W-p*2-gx*(C-1))/C,h=(H-p*2-hd-gy*(R-1))/R;let s=`<rect width="${W}" height="${H}" fill="#fff"/>`+tx(W/2,p+11*k,+(11*k).toFixed(2),y2===Y?`${Y}年${wa(Y)?'（'+wa(Y)+'）':''}`:`${Y}年度（${Y}年4月〜${y2}年3月）`,T.t,'text-anchor="middle" font-weight="700"');
+  for(let i=0;i<12;i++){const[y,m]=add(Y,M,i);s+=small(y,m,p+(w+gx)*(i%C),p+hd+(h+gy)*Math.floor(i/C),w,h,T,E,1)}return{W,H,b:s,t:Y+'年'+(st.ap?'度':'')}}
+const svg=(P,a='')=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${P.W} ${P.H}" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Noto Sans CJK JP','Yu Gothic',Meiryo,sans-serif" ${a}>${P.b}</svg>`;
+let PG=[];function draw(){const{E,bad}=events();if(st.k==='y'){M=st.ap?4:1;PG=[year(E)]}else PG=Array.from({length:st.n},(_,i)=>month(...add(Y,M,i),E));$('pv').innerHTML=PG.map(P=>`<div style="aspect-ratio:${P.W}/${P.H}">${svg(P,`role="img" aria-label="${P.t}のカレンダー"`)}</div>`).join('');$('pv').className=(PG.length>1?'mu':'')+(st.or==='t'?' ta':'');
+  $('nm').textContent=st.k==='y'?`${Y}年${st.ap?'度':''}`:`${Y}年${M}月${st.n>1?` から${st.n}か月`:''}`;document.querySelectorAll('[data-o]').forEach(b=>b.setAttribute('aria-pressed',String(st[b.dataset.o])===b.dataset.v));$('fn').hidden=$('fm').hidden=st.k==='y';$('fa').hidden=st.k!=='y';$('n').value=st.n;$('sz').value=st.sz;for(const i of['mini','memo','line'])$(i).checked=!!st[i];
+  const ys=[...new Set(PG.length?[Y,add(Y,M,st.k==='y'?11:st.n-1)[0]]:[])],nt=ys.map(holNote).filter(Boolean);$('nt').textContent=[PG.length>1?`全部で${PG.length}まいです。横に動かすと、次の月が見られます。`:'',...nt].filter(Boolean).join(' ');$('eb').textContent=bad?`${bad}行は日にちが読めませんでした。「1/15 テスト」の形で書いてください。`:'';$('ms').textContent='';save()}
+$('pp').onclick=()=>{if(st.k==='y')Y--;else mv(-1);lim();draw()};$('pn').onclick=()=>{if(st.k==='y')Y++;else mv(1);lim();draw()};const lim=()=>{if(Y<1990)Y=1990;if(Y>2098)Y=2098};
+document.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const o=b.dataset.o,v=b.dataset.v;const old=st[o];st[o]=/^\d$/.test(v)?+v:v;if((o==='k'||o==='ap')&&old!==st[o])first();draw()});
+$('n').onchange=()=>{st.n=+$('n').value;draw()};$('sz').onchange=()=>{st.sz=$('sz').value;draw()};for(const i of['mini','memo','line'])$(i).onchange=()=>{st[i]=$(i).checked?1:0;draw()};let et;$('ev').oninput=()=>{st.ev=$('ev').value;clearTimeout(et);et=setTimeout(draw,250)};
+const say=t=>$('ms').textContent=t,phone=/iP|Android/.test(navigator.userAgent)||/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1;
+const px=P=>P.W>P.H?[3508,Math.round(3508*P.H/P.W)]:[Math.round(3508*P.W/P.H),3508];
+const canvas=P=>new Promise((ok,ng)=>{const im=new Image,[w,h]=px(P);im.onload=()=>{const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);ok(c)};im.onerror=ng;im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg(P,`width="${w}" height="${h}"`))});
+const blob=(c,t,k)=>new Promise((ok,ng)=>c.toBlob(b=>{c.width=c.height=0;b?ok(b):ng()},t,k));
+async function give(F,ok){if(phone&&navigator.canShare&&navigator.canShare({files:F})){try{await navigator.share({files:F});say('');return}catch(e){if(e.name==='AbortError'){say('');return}}}for(const f of F){const a=document.createElement('a'),u=URL.createObjectURL(f);a.href=u;a.download=f.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),20000);await new Promise(r=>setTimeout(r,300))}say(ok)}
+async function pdf(PS){const e=new TextEncoder(),out=[],of=[],N=PS.length;let len=0;const w=x=>{const b=typeof x==='string'?e.encode(x):x;out.push(b);len+=b.length},ob=(i,f)=>{of[i]=len;w(`${i} 0 obj\n`);f();w('\nendobj\n')};w('%PDF-1.4\n');ob(1,()=>w('<</Type/Catalog/Pages 2 0 R>>'));ob(2,()=>w(`<</Type/Pages/Count ${N}/Kids[${PS.map((_,i)=>`${3+i*3} 0 R`).join(' ')}]>>`));
+  for(let i=0;i<N;i++){say(`PDFを作っています…（${i+1}／${N}）`);const P=PS[i],[cw,ch]=px(P),W=(P.W*72/25.4).toFixed(2),H=(P.H*72/25.4).toFixed(2),j=new Uint8Array(await(await blob(await canvas(P),'image/jpeg',.92)).arrayBuffer()),a=3+i*3,s=`q ${W} 0 0 ${H} 0 0 cm /I Do Q`;ob(a,()=>w(`<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${W} ${H}]/Resources<</XObject<</I ${a+1} 0 R>>>>/Contents ${a+2} 0 R>>`));ob(a+1,()=>{w(`<</Type/XObject/Subtype/Image/Width ${cw}/Height ${ch}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${j.length}>>\nstream\n`);w(j);w('\nendstream')});ob(a+2,()=>w(`<</Length ${s.length}>>\nstream\n${s}\nendstream`))}
+  const x=len,n=3+N*3;w(`xref\n0 ${n}\n0000000000 65535 f \n`);for(let i=1;i<n;i++)w(String(of[i]).padStart(10,'0')+' 00000 n \n');w(`trailer\n<</Size ${n}/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`);return new Blob(out,{type:'application/pdf'})}
+const name=()=>'calendar-'+Y+(st.k==='y'?'':'-'+String(M).padStart(2,'0'));let busy=0;const job=f=>async()=>{if(busy)return;busy=1;clearTimeout(et);draw();try{await f(PG)}catch(e){say('作れませんでした。もう一度ためしてください。')}busy=0};
+$('b1').onclick=job(async P=>give([new File([await pdf(P)],name()+'.pdf',{type:'application/pdf'})],'PDFを保存しました。'));
+$('b2').onclick=job(async P=>{const F=[];for(const p of P){say(`画像を作っています…（${F.length+1}／${P.length}）`);F.push(new File([await blob(await canvas(p),'image/png')],name()+(P.length>1?'-'+(F.length+1):'')+'.png',{type:'image/png'}))}await give(F,F.length+'まいの画像を保存しました。')});
+$('b3').onclick=()=>{clearTimeout(et);draw();const P=PG[0];$('ps').textContent=`@page{size:${P.W}mm ${P.H}mm;margin:0}#pr svg{width:${P.W}mm;height:${P.H-.3}mm}`;$('pr').innerHTML=PG.map(p=>svg(p)).join('');say('印刷の画面で、用紙の向きを「'+(st.or==='y'?'横':'縦')+'」、余白を「なし」にすると、大きく印刷できます。');print()};
+first();$('ev').value=st.ev;draw();
+
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
