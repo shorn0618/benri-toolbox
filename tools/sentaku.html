@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>洗濯表示の意味をマークからしらべる｜一覧とまとめ洗いの判定 | べんりツール箱</title>
+<meta name="description" content="服のタグと同じ洗濯表示のマークを押すだけで、意味と洗い方がわかります。桶・三角・四角・アイロン・丸のマークを一覧から選択。いっしょに洗えるかの判定、2016年までの古い表示との対応も確認可能。2024年8月の改正に対応。無料・登録なし。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.note{font-size:.85rem;color:var(--sub)}
+.opts>div{min-width:0}
+.opts h3{font-size:.95rem;margin:4px 0 0;display:flex;align-items:center;gap:6px}
+.md{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0 12px}
+.md.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.md label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-align:center;min-height:46px;padding:6px 4px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:700;font-size:.9rem;line-height:1.35;cursor:pointer}
+.md small{font-weight:500;font-size:.72rem;color:var(--sub)}
+.md input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0}
+.md label:has(input:checked){background:var(--accent);color:#fff;border-color:var(--accent)}
+.md label:has(input:checked) small{color:#dbeafe}
+.md label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts .md{margin:0}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g2>div{min-width:0}
+.tm{display:flex;align-items:center;gap:6px}
+.opts .tm input{width:100%;min-width:0;font-size:16px}
+.opts select{width:100%;font-size:16px}
+.tm span{flex:none;font-size:.9rem;white-space:nowrap}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.quick button{padding:6px 11px;font-size:.84rem;min-height:36px;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.7rem;font-weight:800;color:#1d4ed8;line-height:1.35;overflow-wrap:anywhere}
+.res .big small{font-size:.95rem;font-weight:600;color:var(--sub)}
+.res .sub{margin:6px 0 0;font-size:.92rem;line-height:1.8}
+.res svg{display:block;width:100%;height:auto;margin:10px 0 2px}
+.res ol,.res ul{margin:8px 0 0;padding-left:1.4em;line-height:1.8;font-size:.95rem}
+.warn{color:#b45309;font-weight:700;line-height:1.6;margin:6px 0 0;font-size:.92rem}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+.tw table{width:100%;border-collapse:collapse;font-size:.9rem}
+.tw th,.tw td{border-bottom:1px solid var(--line);padding:8px;text-align:right;white-space:nowrap}
+.tw th:first-child,.tw td:first-child{text-align:left}
+.tw th{background:#f8fafc;color:var(--sub);font-size:.8rem}
+.tw tr:last-child td{border-bottom:0}
+.tw tr.on td{background:#eff6ff;font-weight:700}
+.md.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g2{align-items:end}
+@media(max-width:350px){.md label{font-size:.8rem}.md small{font-size:.66rem}}
+main [hidden]{display:none!important}.gp{padding:12px 0;border-top:1px solid var(--line)}.gp:first-child{border:0;padding-top:0}.lbl small{color:var(--sub);font-weight:500;margin-left:6px}
+.sy{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:6px}.sy button{background:#fff;color:#1f2937;border:1.5px solid var(--line);border-radius:11px;padding:7px 2px 6px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;min-height:84px}.sy svg{width:46px;height:50px;overflow:visible}.sy span{font-size:.7rem;line-height:1.3;font-weight:700}.sy [aria-pressed=true]{border-color:#2563eb;background:#dbeafe;box-shadow:0 0 0 1.5px #2563eb}
+.in{margin:8px 0 0;background:#eff6ff;color:#1f2937;border-radius:9px;padding:9px 12px;line-height:1.7;font-size:.94rem}
+.mr{display:grid;grid-template-columns:58px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.mr svg,.gi svg,.or svg{background:#fff;border-radius:8px;overflow:visible;padding:4px;box-sizing:border-box}.mr svg{width:58px;height:62px}.mr small{display:block;color:var(--sub);font-size:.78rem}.mr b{font-size:1.1rem}.mr p{margin:2px 0 0;line-height:1.7;font-size:.95rem}.wy{line-height:1.75;margin:10px 0}
+.nm{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin:12px 0 8px}.nm input{font-size:16px;min-height:46px;min-width:0;box-sizing:border-box;width:100%}.nm button{font-size:.88rem;padding:8px 12px}@media(max-width:350px){.nm{grid-template-columns:minmax(0,1fr)}}
+.gi{display:grid;grid-template-columns:42px minmax(0,1fr) 44px;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}.gi svg{width:42px;height:46px}.gi b{display:block;overflow-wrap:anywhere}.gi small{color:var(--sub)}.gi button{background:none;color:var(--sub);min-height:44px;padding:0;font-size:1.05rem}#ca{margin-top:10px}
+.ht{border-left:4px solid #dc2626;background:#fef2f2;color:#1f2937;border-radius:0 8px 8px 0;padding:8px 12px;margin:10px 0}.ht.s{border-color:#f59e0b;background:#fffbeb}.ht p{margin:2px 0 0;line-height:1.7}
+#ol h3{margin:18px 0 4px;font-size:1rem}.or{display:grid;grid-template-columns:54px minmax(0,1fr) 54px;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.or svg{width:54px;height:56px}.or p{margin:0;line-height:1.6;font-size:.94rem}.nw{text-align:center;color:var(--sub);line-height:1.2}.nw small{font-size:.68rem;display:block}.nw svg{width:44px;height:46px}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>洗濯表示の意味しらべ</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">タグと同じマークを押すと、意味と洗い方が出ます。何着かまとめて洗えるかの判定も可能。</p>
+<div class="md n3"><label><input type="radio" name="mode" id="m1" value="1" checked><span>マークを読む</span><small>1着ずつ</small></label><label><input type="radio" name="mode" id="m2" value="2"><span>まとめ洗い</span><small>何着かまとめて</small></label><label><input type="radio" name="mode" id="m3" value="3"><span>古い表示</span><small>2016年11月まで</small></label></div><div id="B1"><div class="opts"><p class="note" style="margin:0">服のタグと同じマークを押してください。もう一度押すと消えます。</p><div id="pk"></div></div><div class="res" id="rd" aria-live="polite"></div></div><div id="B2" hidden><div class="opts"><div><div class="lbl">洗いたい服の「桶」のマーク <button type="button" class="i" data-tip="タグの桶のマークを、1着につき1回押します。「マークを読む」から名前つきで入れることもできます。" aria-label="説明">i</button></div><div class="sy" id="wp"></div></div><div><div class="lbl">入れた服 <button type="button" class="i" data-tip="この端末の中だけに残ります。" aria-label="説明">i</button></div><div id="gl"></div></div></div><div class="res" id="mx" aria-live="polite"></div></div><div id="B3" hidden><div class="opts"><div><div class="lbl">2016年11月までの表示 <button type="button" class="i" data-tip="左が古いマーク、右が今のいちばん近いマークです。決め方がちがうので、ぴったり同じ意味ではありません。" aria-label="説明">i</button></div><div id="ol"></div></div></div></div>
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>タグのマークは、5つの形だけ覚えればいい</h2>
+<p>お気に入りのニットを洗濯機に入れる直前、ふとタグを見る。桶に、三角に、丸にP。暗号みたいで、そっとタグをもどして「えい」とスタートを押す。そして夕方、ひとまわり小さくなったニットと目が合う。……そうなる前に、タグと同じマークを上で押してみてください。</p>
+<ul><li><b>桶</b>: 家での洗濯</li><li><b>三角</b>: 漂白</li><li><b>四角</b>: 乾燥（中に丸があれば乾燥機、線だけなら干し方）</li><li><b>アイロン</b>: そのままアイロン</li><li><b>丸</b>: お店のクリーニング</li></ul>
+<h3>数字・点・線・×の読み方</h3>
+<p>桶の数字は<mark class="t">液温</mark>（水やお湯の温度）の上限です。点は多いほど高い温度、下の線は多いほどやさしい力を表します。×が重なっていたら「してはいけない」です。<mark class="k">マークは「この方法がおすすめ」ではなく「ここまでなら大丈夫」という上限です。</mark>40℃と書いてあっても、水道の水で洗って問題ありません。</p>
+<h3>まちがえやすい3つ</h3>
+<ul><li><b>桶に手のマーク</b>は「手で洗う」。下に線が1本あるものは、力ではなく<b>30℃まで</b>という意味です。</li><li><b>丸の中のP・F・W</b>は、お店の人に向けた印です。「ドライ」と書かれた洗濯機のコースとは別のものです。</li><li><b>四角の中のたて線</b>が2本なら、<mark class="t">ぬれ干し</mark>。脱水しないで干します。</li></ul>
+<h3>まとめて洗うときの考え方</h3>
+<p>いちばん弱い服に合わせます。40℃のTシャツと、30℃で弱くのブラウスを一緒に入れるなら、30℃・弱い力です。洗濯ネットに入れると、こすれるのを減らせます。タグに「洗濯ネット使用」「裏返しにして洗う」のような言葉が書いてあれば、それも守りましょう。</p>
+<h3>表示は2回変わっている</h3>
+<p>今の形になったのは<b>2016年12月</b>。それより前の服には「手洗イ」「ドライ」など、日本語入りのマークが付いています。<b>2024年8月</b>にも、手洗いの30℃と、スチームなしのアイロンのマークがふえ、アイロンの温度が少し変わりました。古着を洗うときは「古い表示」で確かめてください。</p>
+<p class="note">マークの意味は、消費者庁の「洗濯表示」のページ（JIS L 0001:2024、旧JIS L 0217）で確認し、やさしく書きなおしたものです（2026年12月に確認）。絵は見分けやすいように自分でかいたもので、規格の図とは細かい形がちがいます。コースの名前は洗濯機によってちがうので、説明書も見てください。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>服のタグを見て、同じマークを押します。</li><li>押したマークのすぐ下に意味が出ます。いちばん下には、全部まとめて出ます。</li><li>「まとめ洗い」で、いっしょに洗えるかを確かめます。</li></ol>
+  <div class="tips">💡 日本語が書いてあるマークは「古い表示」でさがせます。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+const $=id=>document.getElementById(id),rv=n=>document.querySelector('input[name='+n+']:checked').value;
+const tip=(t,x)=>`${t} <button type="button" class="i" data-tip="${x}" aria-label="説明">i</button>`;
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// ---- マークの絵 ----
+const X='<path d="M9 9L51 51M51 9L9 51" stroke="#dc2626" stroke-width="3.200"/>',T=(t,s,y=38)=>`<text x="30" y="${y}" font-size="${s}" text-anchor="middle" fill="#1f2937" stroke="none" font-weight="700">${t}</text>`,ln=n=>Array.from({length:n},(_,i)=>`<path d="M14 ${53+i*5}H46"/>`).join(''),dot=(n,y)=>Array.from({length:n},(_,i)=>`<circle cx="${30+(i-(n-1)/2)*9}" cy="${y}" r="2.800" fill="#1f2937" stroke="none"/>`).join('');
+const TUB='<path d="M5 16L12 47H48L55 16M7.500 22Q12 17 17 22T27 22T37 22T47 22T53 21"/>',HAND='<path d="M8 6L21 27Q25 35 33 38L42 41Q46 42 45 39Q44 37 36 33L45 35Q49 35 47 32Q45 30 37 27Q34 21 29 20L20 5" fill="#fff" stroke-width="2.200"/>',SQ='<rect x="9" y="9" width="42" height="42"/>',CI='<circle cx="30" cy="28" r="19"/>',IR='<path d="M7 43C8 31 14 25 24 25H45L52 43ZM19 15H42L45 25"/>';
+const deg=c=>c===190?95:Math.floor(c/10)*10-100;
+const DR={
+w:c=>c===100?TUB+X:c===110||c===111?TUB+HAND+ln(c-110):TUB+T(deg(c),17,41)+ln(c%10),
+b:c=>'<path d="M30 9L53 49H7Z"/>'+(c===210?'<path d="M26 49L39.500 25M36 49L45 33"/>':c===200?X:''),
+t:c=>SQ+'<circle cx="30" cy="30" r="20.500"/>'+(c===300?X:dot((c-300)/10,30)),
+n:c=>{const k=Math.floor(c/10)%10,v={4:'M30 16V44',3:'M25 16V44M35 16V44',2:'M16 30H44',1:'M16 26H44M16 35H44'}[k];return SQ+`<path d="${v}"/>`+(c%10?'<path d="M9 23L23 9"/>':'')},
+i:c=>IR+(c===500?X:dot(Math.floor(c/10)%10,36))+(c===511?'<path d="M19 46L17 56M30 46V56M41 46L43 56"/><path d="M20 46L40 57M40 46L20 57" stroke="#dc2626" stroke-width="2.600"/>':''),
+d:c=>CI+(c===600?X:T(c>=620?'P':'F',23,36)+ln(c%10)),
+c:c=>CI+(c===700?T('W',23,36)+X:T('W',23,36)+ln(c%10))};
+const svg=(inner,l)=>`<svg viewBox="0 0 60 60" role="img" aria-label="${l}"><g fill="none" stroke="#1f2937" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round">${inner}</g></svg>`;
+// ---- 意味 [番号, 短い名前, くわしく] ----
+const ST=['ふつうの強さ','弱い力','とても弱い力'],CO=['標準コースなどで洗えます。','弱水流・ソフトなど、弱めのコースを選びます。','おしゃれ着・ドライ・手洗いなど、いちばんやさしいコースを選びます。'];
+const Wm=[190,170,160,161,150,151,140,141,142,130,131,132].map(c=>{const d=deg(c),s=c%10;return[c,`${d}℃まで・${['ふつう','弱く','とても弱く'][s]}`,`${d}℃までの水かお湯で、洗濯機で洗えます。力は「${ST[s]}」まで。${CO[s]}`]});
+const M={
+w:['洗う','桶（おけ）',[...Wm,[110,'手洗い・40℃まで','洗濯機は使わず、40℃までの水かお湯で手洗いします。こすらず、やさしく押し洗いします。'],[111,'手洗い・30℃まで','洗濯機は使わず、30℃までの水で手洗いします。桶の下の線1本が30℃の印です。'],[100,'家で洗えない','家では水洗いできません。クリーニングのマークを見て、お店に出します。']],'桶の中の数字は、水の温度の上限です。下の線は「力を弱く」の印で、多いほどやさしく洗います。'],
+b:['漂白','三角',[[220,'漂白できる','塩素系も酸素系も、漂白剤が使えます。'],[210,'酸素系だけOK','酸素系の漂白剤だけ使えます。塩素系は色が抜けたり、生地がいたんだりします。'],[200,'漂白できない','漂白剤は、塩素系も酸素系も使えません。漂白剤入りの洗剤にも気をつけます。']],'三角は漂白のマークです。ななめ線が2本入っていたら、酸素系だけが使えます。'],
+t:['乾燥機','四角の中に丸',[[320,'高温でOK','乾燥機が使えます。温度は80℃まで。'],[310,'低温でOK','乾燥機が使えます。温度は60℃まで。低温の設定にします。'],[300,'乾燥機はだめ','乾燥機は使えません。縮んだり、いたんだりします。外か部屋で干します。']],'四角の中の丸は、回る乾燥機の印です。点が多いほど、高い温度に耐えられます。'],
+n:['干す','四角の中に線',[[440,'つり干し','脱水してから、ハンガーなどにつって干します。'],[445,'日陰でつり干し','脱水してから、日の当たらない所でつって干します。'],[430,'ぬれつり干し','脱水しないで、ぬれたままつって干します。水の重みでしわがのびます。'],[435,'日陰でぬれつり干し','脱水しないで、日の当たらない所で、ぬれたままつって干します。'],[420,'平干し','脱水してから、平らに広げて干します。ニットなど、のびやすい服に多い印です。'],[425,'日陰で平干し','脱水してから、日の当たらない所で平らに広げて干します。'],[410,'ぬれ平干し','脱水しないで、平らに広げて干します。'],[415,'日陰でぬれ平干し','脱水しないで、日の当たらない所で平らに広げて干します。']],'たて線はつる、横線は平らに置く、線が2本なら脱水しない。左上のななめ線は日陰の印です。'],
+i:['アイロン','アイロン',[[530,'高温（210℃まで）','210℃までのアイロンがかけられます。アイロンの「高」です。'],[520,'中温（160℃まで）','160℃までのアイロンがかけられます。アイロンの「中」です。'],[510,'低温（120℃まで）','120℃までのアイロンがかけられます。アイロンの「低」です。2024年8月より前の表示では「110℃まで・スチームなし」という意味なので、古い服ではスチームを使わないほうが安心です。'],[511,'低温・スチームなし','120℃までのアイロンを、スチームなしでかけます。蒸気で、もとにもどらないいたみが出ることがあります。'],[500,'アイロンはだめ','アイロンはかけられません。']],'点が多いほど、高い温度でかけられます。迷ったら、低い温度から、あて布をして試します。'],
+d:['ドライ','丸の中にP・F',[[620,'P・ふつう','お店でドライクリーニングできます。家ではできません。Pは使える液の種類で、お店の人のための印です。'],[621,'P・弱く','お店で、弱い力のドライクリーニングができます。お店の人のための印です。'],[610,'F・ふつう','石油系などの液で、ドライクリーニングできます。お店の人のための印です。'],[611,'F・弱く','石油系などの液で、弱い力のドライクリーニングができます。お店の人のための印です。'],[600,'ドライはだめ','ドライクリーニングはできません。']],'丸はお店のクリーニングの印です。中の文字は、使う液の種類を表します。'],
+c:['ウエット','丸の中にW',[[710,'W・ふつう','お店で、水を使うクリーニング（ウエットクリーニング）ができます。家の洗濯とはちがう、専門の方法です。'],[711,'W・弱く','お店で、弱い力のウエットクリーニングができます。'],[712,'W・とても弱く','お店で、とても弱い力のウエットクリーニングができます。'],[700,'ウエットはだめ','ウエットクリーニングはできません。']],'Wは、お店が水を使って洗う方法です。汗などの水のよごれを落とすときに使います。']};
+const find=(g,c)=>M[g][2].find(x=>x[0]===c),pic=(g,c)=>svg(DR[g](c),find(g,c)[1]);
+// ---- 1着を読む ----
+let S={},G=[];
+try{const d=JSON.parse(localStorage.getItem('benri-sentaku-v1'));if(Array.isArray(d))G=d.filter(x=>x&&typeof x.n==='string'&&find('w',x.w)&&(!x.b||find('b',x.b))&&(!x.t||find('t',x.t))).slice(0,30)}catch{}
+const save=()=>{try{localStorage.setItem('benri-sentaku-v1',JSON.stringify(G))}catch{}};
+$('pk').innerHTML=Object.entries(M).map(([g,m])=>`<div class="gp"><div class="lbl">${tip(`${m[0]}<small>${m[1]}</small>`,m[3])}</div><div class="sy">${m[2].map(x=>`<button type="button" data-g="${g}" data-c="${x[0]}" aria-pressed="false">${pic(g,x[0])}<span>${x[1].replace(/・|(?=（)/,'<br>')}</span></button>`).join('')}</div><p class="in" id="in-${g}" hidden></p></div>`).join('');
+let share='';
+function read(){document.querySelectorAll('#pk [data-g]').forEach(b=>b.setAttribute('aria-pressed',S[b.dataset.g]===+b.dataset.c));Object.keys(M).forEach(g=>{const e=$('in-'+g),x=S[g]&&find(g,S[g]);e.hidden=!x;e.innerHTML=x?`<b>${x[1]}</b> ${x[2]}`:''});const k=Object.keys(M).filter(g=>S[g]);
+  if(!k.length){$('rd').innerHTML='<p class="note">服のタグと同じマークを押すと、ここに意味が出ます。いくつでも選べます。</p>';share='';return}
+  const a=[];if(S.w===100){a.push(!S.d&&!S.c?'家では洗えません。クリーニングのマーク（丸）も見てみましょう。':S.d===600&&(S.c===700||!S.c)?'水洗いもドライもできない服です。買ったお店かクリーニング店に相談しましょう。':'家では洗わず、クリーニング店に出しましょう。')}
+  if(S.w===110||S.w===111)a.push('洗濯機の「手洗いコース」は、このマークの手洗いと同じではありません。使えるかどうかは洗濯機の説明書で確かめ、心配なら手で洗いましょう。');
+  if(S.n&&Math.floor(S.n/10)%2===1)a.push('線が2本の干し方では、脱水をしません。洗濯機で洗うときは、脱水の前に取り出します。');
+  if(S.t===300&&S.w&&S.w>=130)a.push('洗濯から乾燥まで続けて動かす設定にしていないか、確かめましょう。');
+  if(S.w>=130&&S.w<=132)a.push('お風呂の残り湯は30℃をこえることがあります。水道の水で洗うと安心です。');
+  $('rd').innerHTML=`<div class="lb">${tip('このタグの意味','表示は「ここまでなら大丈夫」という上限です。表示よりやさしくするのは問題ありません。')}</div>`+k.map(g=>{const x=find(g,S[g]);return`<div class="mr">${pic(g,S[g])}<div><small>${M[g][0]}</small><b>${x[1]}</b><p>${x[2]}</p></div></div>`}).join('')+a.map(t=>`<p class="wy">📝 ${t}</p>`).join('')+(S.w?'<div class="nm"><input id="gn" type="text" maxlength="12" data-nosave aria-label="服の名前" placeholder="服の名前（例: 白シャツ）"><button type="button" id="ad">まとめ洗いに入れる</button></div>':'')+'<button type="button" class="ghost" id="rs">選んだマークを消す</button>';
+  share='🧺 洗濯表示\n'+k.map(g=>`${M[g][0]}: ${find(g,S[g])[1]}`).join('\n')}
+$('pk').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;const g=b.dataset.g,c=+b.dataset.c;if(S[g]===c)delete S[g];else S[g]=c;read()});
+const uniq=n=>{let k=n,i=2;while(G.some(x=>x.n===k))k=n+i++;return k};
+$('rd').addEventListener('click',e=>{if(e.target.id==='rs'){S={};read()}if(e.target.id==='ad'){if(G.length>=30){e.target.textContent='30着までです';return}const n=uniq($('gn').value.trim()||'服'+(G.length+1));G.push({n,w:S.w,b:S.b||0,t:S.t||0});save();mix();e.target.textContent=`「${n}」を入れました`;e.target.disabled=true}});
+// ---- まとめて洗える？ ----
+$('wp').innerHTML=M.w[2].map(x=>`<button type="button" data-w="${x[0]}">${pic('w',x[0])}<span>${x[1].replace('・','<br>')}</span></button>`).join('');
+$('wp').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b||G.length>=30)return;G.push({n:uniq('服'+(G.length+1)),w:+b.dataset.w,b:0,t:0});save();mix()});
+function plan(L){const m=L.filter(x=>x.w>=130);if(!m.length)return null;return{m,t:Math.min(...m.map(x=>deg(x.w))),s:Math.max(...m.map(x=>x.w%10))}}
+function mix(){$('gl').innerHTML=G.length?G.map((x,i)=>`<div class="gi">${pic('w',x.w)}<span><b>${esc(x.n)}</b><small>${find('w',x.w)[1]}</small></span><button type="button" data-x="${i}" aria-label="${esc(x.n)}を消す">✕</button></div>`).join('')+'<button type="button" class="ghost" id="ca">全部消す</button>':'<p class="note">上のマークを押すと、1着ずつここに入ります。同じマークは何回押しても大丈夫です。</p>';
+  if(!G.length){$('mx').innerHTML='<p class="note">洗いたい服のマークを入れると、いっしょに洗えるかどうかが出ます。</p>';return}
+  const p=plan(G),h=G.filter(x=>x.w===110||x.w===111),no=G.filter(x=>x.w===100),nm=l=>l.map(x=>esc(x.n)).join('、');let o='';
+  if(p){const t=p.m.filter(x=>x.t===300),tk=p.m.every(x=>x.t===310||x.t===320),bn=p.m.filter(x=>x.b===200),bk=p.m.every(x=>x.b),weak=p.m.filter(x=>x.w%10===p.s),str=p.m.filter(x=>x.w%10===0);
+    o+=`<div class="lb">${tip('洗濯機で、いっしょに洗うなら','入れた服の中で、いちばん低い温度と、いちばん弱い力に合わせます。')}</div><div class="big">${p.t}℃まで・${ST[p.s]}</div><p class="wy">${CO[p.s]}対象は${p.m.length}着（${nm(p.m)}）です。</p>`;
+    if(p.s&&str.length)o+=`<p class="wy">📝 ${nm(weak)}だけがやさしい洗い方の服です。よごれが気になるなら、${nm(str)}と分けて2回にすると、ふつうの強さで洗えます。</p>`;
+    o+=`<p class="wy">🌀 乾燥機: ${t.length?`${nm(t)}は使えません。先に取り出します。`:tk?`全部使えます。${p.m.some(x=>x.t===310)?'低温（60℃まで）にします。':'高温（80℃まで）で大丈夫です。'}`:'乾燥機のマークを入れていない服があります。タグで確かめてください。'}</p>`+`<p class="wy">△ 漂白剤: ${bn.length?`${nm(bn)}があるので使えません。`:bk?(p.m.some(x=>x.b===210)?'酸素系だけ使えます。':'使えます。'):'漂白のマークを入れていない服があります。タグで確かめてください。'}</p>`}
+  if(h.length)o+=`<div class="ht s"><b>別に手洗い</b><p>${nm(h)}。いっしょに手洗いするなら、${h.some(x=>x.w===111)?30:40}℃までにします。</p></div>`;
+  if(no.length)o+=`<div class="ht"><b>家では洗えない</b><p>${nm(no)}。クリーニング店に相談しましょう。</p></div>`;
+  $('mx').innerHTML=o+'<p class="note">色の濃い服や新しい服は、マークに関係なく色が移ることがあります。白い服とは分けましょう。</p>'}
+$('gl').addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(b)G.splice(+b.dataset.x,1);else if(e.target.id==='ca')G=[];else return;save();mix()});
+// ---- 2016年11月までの表示 ----
+const BOX='<path d="M8 12H52V46Q52 51 47 51H13Q8 51 8 46Z"/>',OT='<path d="M5 14L12 50H48L55 14Z"/>',SH='<path d="M22 12L8 20L13 30L17 28V50H43V28L47 30L52 20L38 12Q30 19 22 12Z"/>',FL='<path d="M24 8H36V20L51 50H9L24 20Z"/>',TW='<path d="M6 24L18 17L42 17L54 24L54 36L42 43L18 43L6 36ZM18 17Q26 30 18 43M30 17Q38 30 30 43M42 17Q50 30 42 43"/>',C2='<circle cx="30" cy="30" r="22"/>',SD='<path d="M13 32L25 14M17 37L31 16"/>';
+const O=[['水洗い',[[BOX+T('95',22),'95℃まで。洗濯機で洗えます',190],[BOX+T('60',22),'60℃まで。洗濯機で洗えます',160],[BOX+T('40',22),'40℃まで。洗濯機で洗えます',140],[BOX+T('弱',14,28)+T('40',16,45),'40℃まで。弱い水流か、弱い手洗い',141],[BOX+T('弱',14,28)+T('30',16,45),'30℃まで。弱い水流か、弱い手洗い',131],[OT+T('手洗イ',12,30)+T('30',14,45),'30℃まで。弱い手洗いだけ',111],[OT+X,'水洗いできません',100]]],
+['塩素系の漂白',[[FL+T('エンソ',9,34)+T('サラシ',9,45),'塩素系の漂白剤が使えます',220],[FL+T('エンソ',9,34)+T('サラシ',9,45)+X,'塩素系の漂白剤は使えません（酸素系のことは書いていない）',0]]],
+['アイロン',[[IR+T('高',13,40),'高温（180〜210℃）でかけます',530],[IR+T('中',13,40),'中温（140〜160℃）でかけます',520],[IR+T('低',13,40),'低温（80〜120℃）でかけます',510],[IR+X,'アイロンはかけられません',500]]],
+['ドライクリーニング',[[C2+T('ドライ',13,35),'ドライクリーニングできます',620],[C2+T('ドライ',12,28)+T('セキユ系',9,42),'石油系の液だけ使えます',610],[C2+T('ドライ',13,35)+X,'ドライクリーニングできません',600]]],
+['しぼる',[[TW+`<rect x="13" y="22" width="34" height="16" fill="#fff" stroke="none"/>`+T('ヨワク',11,34),'弱くしぼるか、短い時間だけ脱水します',0],[TW+X,'しぼってはいけません',0]]],
+['干す',[[SH,'つって干します',440],[SH+SD,'日陰でつって干します',445],[SH+T('平',17,42),'平らに広げて干します',420],[SH+SD+T('平',17,42),'日陰で平らに広げて干します',425]]]];
+const gOf=c=>Object.keys(M).find(g=>find(g,c));
+$('ol').innerHTML=O.map(([h,l])=>`<h3>${h}</h3>`+l.map(([d,t,n])=>`<div class="or">${svg(d,t)}<p>${t}</p>${n?`<div class="nw"><small>今なら</small>${pic(gOf(n),n)}</div>`:'<div class="nw"><small>同じ印なし</small></div>'}</div>`).join('')).join('');
+function tab(){['1','2','3'].forEach(k=>$('B'+k).hidden=rv('mode')!==k)}
+document.querySelectorAll('[name=mode]').forEach(e=>e.addEventListener('change',tab));window.addEventListener('load',()=>setTimeout(tab,0));
+window.btShare=()=>share;read();mix();tab();
+
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
