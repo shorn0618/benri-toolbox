@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>やることリスト（ToDoリスト）｜登録なしで使える無料のタスク管理・期限・くり返し | べんりツール箱</title>
+<meta name="description" content="開いてすぐ書ける、無料のやることリスト（ToDo）！「明日 レポート」と書くだけで期限がつき、毎日・毎週・毎月のくり返し、並べかえ、大事の印にも対応。登録なし、アプリ不要、スマホの中だけに保存されます。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.note{font-size:.85rem;color:var(--sub)}
+.opts>div{min-width:0}
+.opts h3{font-size:.95rem;margin:4px 0 0;display:flex;align-items:center;gap:6px}
+.md{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0 12px}
+.md.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.md label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-align:center;min-height:46px;padding:6px 4px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:700;font-size:.9rem;line-height:1.35;cursor:pointer}
+.md small{font-weight:500;font-size:.72rem;color:var(--sub)}
+.md input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0}
+.md label:has(input:checked){background:var(--accent);color:#fff;border-color:var(--accent)}
+.md label:has(input:checked) small{color:#dbeafe}
+.md label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts .md{margin:0}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g2>div{min-width:0}
+.tm{display:flex;align-items:center;gap:6px}
+.opts .tm input{width:100%;min-width:0;font-size:16px}
+.opts select{width:100%;font-size:16px}
+.tm span{flex:none;font-size:.9rem;white-space:nowrap}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.quick button{padding:6px 11px;font-size:.84rem;min-height:36px;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.7rem;font-weight:800;color:#1d4ed8;line-height:1.35;overflow-wrap:anywhere}
+.res .big small{font-size:.95rem;font-weight:600;color:var(--sub)}
+.res .sub{margin:6px 0 0;font-size:.92rem;line-height:1.8}
+.res svg{display:block;width:100%;height:auto;margin:10px 0 2px}
+.res ol,.res ul{margin:8px 0 0;padding-left:1.4em;line-height:1.8;font-size:.95rem}
+.warn{color:#b45309;font-weight:700;line-height:1.6;margin:6px 0 0;font-size:.92rem}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+.tw table{width:100%;border-collapse:collapse;font-size:.9rem}
+.tw th,.tw td{border-bottom:1px solid var(--line);padding:8px;text-align:right;white-space:nowrap}
+.tw th:first-child,.tw td:first-child{text-align:left}
+.tw th{background:#f8fafc;color:var(--sub);font-size:.8rem}
+.tw tr:last-child td{border-bottom:0}
+.tw tr.on td{background:#eff6ff;font-weight:700}
+.md.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g2{align-items:end}
+@media(max-width:350px){.md label{font-size:.8rem}.md small{font-size:.66rem}}
+main{padding-top:10px}main p.lead{margin:0 0 8px;font-size:.92rem}.lb,.lbl{display:flex;align-items:center;gap:6px;font-size:.82rem;font-weight:700;color:var(--s)}.lbl{color:var(--sub);margin-bottom:4px}
+#app{--p:#fff;--t:#1f2328;--s:#64748b;--n:#e5e7eb;--a:#2563eb;--at:#fff;--g:#f1f5f9;--ov:#b91c1c;--ob:#fee2e2;--td:#9a3412;--tb:#ffedd5;background:var(--p);color:var(--t);border:1px solid var(--n);border-radius:18px;padding:12px;margin-bottom:14px}
+#app.l-note{--p:#fffdf3;--n:#d9e4ef;--a:#0f766e;--g:#f5efdc;--s:#6b6250;border-color:#e6dcc0}#app.l-note .ls{background:linear-gradient(90deg,transparent 0 21px,#f3b4b4 21px 22px,transparent 22px)}#app.l-dark .i{color:#93c5fd;border-color:#93c5fd}#app.l-note .ln{border-bottom:1px solid #bcd3e8}#app.l-note .ls li{border:0;border-radius:0;background:transparent;margin:0}#app.l-note{border-radius:6px}#app.l-note .ck{width:40px;margin-left:-18px}
+#app.l-dark{--p:#111827;--t:#f8fafc;--s:#a3b1c6;--n:#374151;--a:#34d399;--at:#052e1b;--g:#1f2937;--ov:#fecaca;--ob:#7f1d1d;--td:#fed7aa;--tb:#7c2d12;border-color:#111827}
+#app input,#app select,#app textarea{font-size:16px;background:var(--p);color:var(--t);border:1px solid var(--n);min-width:0}#app.l-dark input,#app.l-dark select,#app.l-dark textarea{color-scheme:dark;background:#0b1220}
+.ar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.ar input{height:50px;border-width:2px!important;border-radius:12px;width:100%}.ar button{background:var(--a);color:var(--at);font-weight:700;font-size:1.05rem;border-radius:12px;padding:0 18px}
+#aw{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 10px}#aw button:not(.i){background:var(--g);color:var(--t);border:2px solid transparent;border-radius:999px;min-height:38px;padding:2px 12px;font-size:.88rem}#aw button[aria-pressed=true]:not(.i){border-color:var(--a);font-weight:700}#ad{height:40px;padding:4px 8px}
+#tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--g);border-radius:12px;padding:4px}#tabs button{background:transparent;color:var(--s);font-weight:700;min-height:40px;padding:2px;font-size:.9rem;white-space:nowrap}#tabs button[aria-pressed=true]{background:var(--p);color:var(--t);box-shadow:0 1px 3px #0003}#tabs i{font-style:normal;font-size:.8rem;margin-left:2px}
+#pg{display:flex;align-items:center;gap:8px;font-size:.82rem;font-weight:700;color:var(--s);margin:10px 2px 0}.pb{flex:1;height:8px;border-radius:4px;background:var(--g);overflow:hidden}#pgb{height:100%;background:var(--a);border-radius:4px;transition:width .3s}
+.ls{list-style:none;margin:10px 0 0;padding:0}.ls li{border:1px solid var(--n);border-radius:12px;margin:0 0 7px;background:var(--p);min-width:0}.gh{font-size:.85rem;color:var(--s);margin:14px 4px -4px}
+.ln{display:flex;align-items:center}.ln button{background:transparent;color:var(--t);padding:0;min-height:52px}.ck{width:46px;flex:none;display:grid;place-items:center}.ck span{width:26px;height:26px;border-radius:50%;border:2px solid var(--s);display:block;position:relative}.ck[aria-checked=true] span{background:var(--a);border-color:var(--a)}.ck[aria-checked=true] span::after{content:"";position:absolute;left:8px;top:3px;width:6px;height:12px;border:solid var(--at);border-width:0 3px 3px 0;transform:rotate(45deg)}
+.ln .tx{flex:1;min-width:0;text-align:left;padding:8px 2px;line-height:1.45}.tx b{display:block;font-weight:600;font-size:1.02rem;overflow-wrap:anywhere}.mt{display:flex;flex-wrap:wrap;gap:3px 6px;margin-top:3px}.du{font-size:.76rem;color:var(--s);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.du.ov,.du.td{border-radius:6px;padding:0 6px;font-weight:700}.du.ov{color:var(--ov);background:var(--ob)}.du.td{color:var(--td);background:var(--tb)}
+.ln .sb{width:40px;flex:none;font-size:1.25rem;color:var(--s)}.ln .st[aria-pressed=true]{color:#f59e0b}.ln .hd{width:36px;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none}.dn b{text-decoration:line-through;color:var(--s);font-weight:400}.mv{box-shadow:0 6px 18px #0004;position:relative;z-index:2;outline:2px solid var(--a)}
+.new{animation:nw .7s}@keyframes nw{from{background:var(--tb)}}@media(prefers-reduced-motion:reduce){.new{animation:none}#pgb{transition:none}}
+.ed{display:grid;gap:10px;padding:4px 12px 12px;border-top:1px dashed var(--n)}.ed>div{min-width:0}.ed input,.ed select,.ed textarea{width:100%;height:46px;-webkit-appearance:none;appearance:none}.ed select{-webkit-appearance:auto;appearance:auto}.ed textarea{height:84px;min-height:84px}.e2{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}.dr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}.dr button{color:var(--a);border-color:var(--a)}.eb{display:grid;grid-template-columns:1fr 1fr;gap:8px}.eb button{min-height:46px;font-weight:700;background:var(--a);color:var(--at)}.eb .warn{background:transparent;color:var(--ov);border:1px solid var(--ov)}
+@media(min-width:560px){.e2{grid-template-columns:1fr 1fr}}
+.em{text-align:center;color:var(--s);padding:18px 6px;margin:0}#dw{margin-top:8px}#dt{background:transparent;color:var(--s);font-weight:700;width:100%;text-align:left;min-height:44px;padding:4px}#dc{width:100%;min-height:44px;color:var(--s);border-color:var(--n)}
+#looks,.b3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#looks button{background:#fff;color:var(--text);border:1px solid var(--line);min-height:44px;padding:4px 2px;font-size:.86rem}#looks button[aria-pressed=true]{border:2px solid var(--accent);font-weight:700}#set select{width:100%;min-height:46px;font-size:16px}.b3>*{min-height:46px;padding:4px;font-size:.84rem}.opts .fb{justify-content:center;border:1px solid var(--accent);color:var(--accent);border-radius:8px;cursor:pointer;font-size:.84rem;position:relative}.fb input{position:absolute;inset:0;opacity:0;width:100%;height:100%}.fb:focus-within{outline:3px solid #93c5fd}
+#toast{position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));max-width:480px;margin:0 auto;background:#1f2328;color:#fff;border-radius:14px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;z-index:40;font-size:.92rem;font-weight:700;box-shadow:0 8px 24px #0005;min-height:52px}#toast button{background:transparent;color:#93c5fd;font-weight:700;white-space:nowrap;min-height:40px;padding:4px 6px}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>やることリスト</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">書いて「追加」を押すだけ。自動で保存されます！</p>
+<div id="app" class="l-simple">
+<form id="af" autocomplete="off"><div class="ar"><input type="text" id="at" maxlength="200" enterkeyhint="done" placeholder="やることを書く" aria-label="やること"><button type="submit">追加</button></div>
+<div id="aw"><span class="lb">期限 <button type="button" class="i" data-tip="追加する前に選ぶと、その日が期限になります。「明日 レポート」「12/28まで 買い物」「金曜 ゼミ」のように、頭に日にちを書いても大丈夫です。" aria-label="説明">i</button></span><button type="button" data-w="">なし</button><button type="button" data-w="0">今日</button><button type="button" data-w="1">明日</button><button type="button" data-w="pick">日にち</button><input type="date" id="ad" aria-label="期限の日にち" hidden></div></form>
+<div id="tabs"><button type="button" data-t="all">すべて <i></i></button><button type="button" data-t="today">今日まで <i></i></button><button type="button" data-t="star">★大事 <i></i></button></div>
+<div id="pg"><div class="pb"><div id="pgb"></div></div><span id="pgt"></span> <button type="button" class="i" data-tip="今日チェックした数と、期限が今日まで（すぎたものもふくむ）でまだの数です。" aria-label="説明">i</button></div>
+<div id="ll"></div>
+<div id="dw"><button type="button" id="dt"></button><ul class="ls" id="dl"></ul><button type="button" id="dc" class="ghost">おわったものを全部消す</button></div>
+</div>
+<div class="opts" id="set">
+<div><div class="lbl">見た目 <button type="button" class="i" data-tip="リストのデザインです。選んだものは、次に開いたときも同じです。" aria-label="説明">i</button></div><div id="looks"><button type="button" data-look="simple">⚪ シンプル</button><button type="button" data-look="note">📒 ノート</button><button type="button" data-look="dark">⚫ ダーク</button></div></div>
+<div><div class="lbl"><label for="so">並べ方</label> <button type="button" class="i" data-tip="「自分の順」は、右の⠿を指でつかんで上下に動かせます。「期限の近い順」は、今日・明日・7日以内などに分かれます。" aria-label="説明">i</button></div><select id="so"><option value="man">自分の順（⠿で動かす）</option><option value="due">期限の近い順</option></select></div>
+<div><div class="lbl">コピーとバックアップ <button type="button" class="i" data-tip="リストはこの端末のブラウザの中だけにあります。機種変更の前や、大事なときは「ファイルに保存」を。「読みこむ」で、そのファイルのやることを今のリストに足せます。" aria-label="説明">i</button></div><div class="b3"><button type="button" class="ghost" id="cp">📋 コピー</button><button type="button" class="ghost" id="ex">⬇ ファイルに保存</button><label class="fb">⬆ 読みこむ<input type="file" id="im" accept=".json,application/json"></label></div></div>
+</div>
+<div id="toast" role="status" hidden><span id="tm"></span><button type="button" id="tu">元にもどす</button></div>
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>頭の中を、いちど紙の上に出すように</h2>
+<p>レポート、バイトのシフト提出、牛乳を買う。寝る前にふとんの中で「あ、あれもやらなきゃ」と思い出して、落ち着かなくなる夜はありませんか。頭の中で覚えておこうとすると、それだけで疲れてしまいます。思いついたら、上の欄に書いて<b>追加</b>。これだけで使える、無料の<mark class="t">ToDoリスト</mark>（やることリスト）です。登録もアプリも要りません。</p>
+<h2>書くだけで、期限までつく</h2>
+<p>「明日 レポート」「12/28まで 買い物」「金曜 ゼミの準備」。<mark class="k">頭に日にちを書いて、あいだを空けるだけで、期限が自動でつきます。</mark>すぎたものは赤、今日のものはオレンジで目立ちます。LINEやメモに書いてあるリストは、そのままコピーしてはりつけると、1行ずつ分けてまとめて入ります。</p>
+<h2>くり返しと、並べかえ</h2>
+<p>やることの文を押すと、中身を直せます。<mark class="t">くり返し</mark>を「毎週」や「毎月」にしておけば、チェックしたときに次の分が自動でできます。ゴミの日、毎週の小テスト、家賃の振りこみなどに。順番を変えたいときは、右の<b>⠿</b>を指でつかんで動かしてください。</p>
+<h2>続けるコツは「小さく書く」</h2>
+<ul><li>「レポート」より「レポートの資料を2つさがす」。すぐ始められる大きさまで分けると、手が動きます。</li><li>今日やるものは3つくらいまで。多すぎる日は、期限を明日にずらしても大丈夫です。</li><li>本当に大事なものだけ<b>☆</b>をつける。全部につけると、目立たなくなります。</li></ul>
+<h2>リストはどこに保存される？</h2>
+<p>この端末のブラウザの中だけに保存され、どこにも送りません。そのかわり、ほかのスマホやパソコンとは自動でつながりません。また、<mark class="k">ブラウザの履歴やデータを消したときや、iPhoneのSafariで長いあいだ開かなかったときは、リストが消えることがあります。</mark>大事なものは、ときどき「ファイルに保存」をしておくと安心です。プライベートブラウズでは、閉じると消えます。</p>
+<p>期限の時間に音で知らせる機能はありません。時間が決まっている用事は、スマホのアラームやカレンダーも一緒に使ってください。</p>
+<p>旅行の荷物は<a href="mochimono.html">持ち物チェックリスト</a>、テストまでの日数は<a href="nissu.html">日数の計算</a>、1日の時間の使い方は<a href="ichinichi.html">1日のスケジュール</a>もどうぞ。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>上の欄にやることを書いて「追加」を押します。</li><li>おわったら、左の丸を押します。</li><li>文を押すと、期限・くり返し・メモを変えられます。右の⠿で並べかえ。</li></ol>
+  <div class="tips">💡 「明日 レポート」のように書くと、期限もつきます。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='benri-todo-v1',MAX=300,MAXD=100,WD='日月火水木金土';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,10);
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const dt=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const today=()=>iso(new Date()),plus=(s,n)=>{const d=dt(s);d.setDate(d.getDate()+n);return iso(d)};
+const okD=s=>/^\d{4}-\d\d-\d\d$/.test(s)&&iso(dt(s))===s;
+const gap=s=>Math.round((dt(s)-dt(today()))/864e5);
+const REP={'':'くり返さない',d:'毎日',wd:'平日（月〜金）',w:'毎週',m:'毎月'};
+let st={items:[],tab:'all',sort:'man',look:'simple',fold:true},open='',undo=null,when='';
+/* 読みこみ: 形のおかしいデータは直すか捨てる（バックアップの読みこみでも使う） */
+const tidy=a=>(Array.isArray(a)?a:[]).filter(x=>x&&typeof x.t==='string'&&x.t.trim()).slice(0,MAX+MAXD).map(x=>({id:/^[a-z0-9]{1,12}$/.test(x.id)?x.id:uid(),t:x.t.slice(0,100),due:okD(x.due)?x.due:'',star:x.star?1:0,rep:x.rep&&REP[x.rep]?x.rep:'',rd:+x.rd||0,memo:String(x.memo||'').slice(0,500),done:+x.done||0,ch:/^[a-z0-9]{1,12}$/.test(x.ch)?x.ch:'',pr:x.pr&&REP[x.pr]?x.pr:''}));
+function load(){try{const v=JSON.parse(localStorage.getItem(KEY));if(v){st=Object.assign(st,v);st.items=tidy(v.items);if(!['simple','note','dark'].includes(st.look))st.look='simple';if(!['all','today','star'].includes(st.tab))st.tab='all'}}catch(e){}}
+let failed=false;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st));failed=false}catch(e){if(!failed)toast('保存できませんでした。端末の空きか、プライベートモードを確認してください');failed=true}}
+/* 「明日 レポート」「12/28まで 買い物」「金曜 ゼミ」の、頭の日にちを期限にする */
+function parse(s){
+  const m=s.match(/^(今日|きょう|本日|明日|あした|明後日|あさって|来週|[0-9０-９]{1,2}[\/／月][0-9０-９]{1,2}日?|[日月火水木金土]曜日?)(?:(まで|までに|に)?[\s　]+|(までに|まで)[、,]?)(\S.*)$/);
+  if(!m)return{t:s,due:''};
+  const w=m[1].normalize('NFKC'),t=today();let due='';
+  if(/今日|きょう|本日/.test(w))due=t;else if(/^(明日|あした)$/.test(w))due=plus(t,1);else if(/明後日|あさって/.test(w))due=plus(t,2);else if(w==='来週')due=plus(t,7);
+  else if(/曜/.test(w)){let n=(WD.indexOf(w[0])-dt(t).getDay()+7)%7;due=plus(t,n||7)}
+  else{const[a,b]=w.match(/\d+/g).map(Number),y=dt(t).getFullYear();for(const Y of[y,y+1,y+2,y+3,y+4]){const x=Y+'-'+String(a).padStart(2,'0')+'-'+String(b).padStart(2,'0');if(okD(x)&&x>=t){due=x;break}}}
+  return due?{t:m[4],due}:{t:s,due:''}}
+const dlab=s=>{const n=gap(s),d=dt(s),b=(d.getFullYear()!==new Date().getFullYear()?d.getFullYear()+'/':'')+(d.getMonth()+1)+'/'+d.getDate()+'('+WD[d.getDay()]+')';return n===0?'今日':n===1?'明日 '+b:n===-1?'きのうまで':n<0?-n+'日すぎ '+b:n<7?b+' あと'+n+'日':b};
+/* くり返しの次の日。毎月は元の日（31日なら月の終わり）を守る */
+function next(it){let d=it.due||today();const t=today();do{
+  if(it.rep==='d')d=plus(d,1);else if(it.rep==='w')d=plus(d,7);else if(it.rep==='wd'){do d=plus(d,1);while([0,6].includes(dt(d).getDay()))}
+  else{const x=dt(d),r=it.rd||x.getDate(),y=x.getFullYear(),m=x.getMonth()+1;d=iso(new Date(y,m,Math.min(r,new Date(y,m+1,0).getDate())))}
+}while(d<=t);return d}
+const live=()=>st.items.filter(x=>!x.done);
+const mark=()=>JSON.stringify(st.items);
+let tm;function toast(s,back){undo=back||null;$('tm').textContent=s;$('tu').hidden=!back;$('toast').hidden=false;clearTimeout(tm);tm=setTimeout(()=>{$('toast').hidden=true;undo=null},back?7000:4000)}
+$('tu').onclick=()=>{if(!undo)return;st.items=tidy(JSON.parse(undo));undo=null;$('toast').hidden=true;draw()};
+function add(lines){
+  const bk=mark();let n=0,last=null;
+  for(const l of lines){let s=l.replace(/^[\s　]*(?:[・●\-*□☐✓✔]\s*|\d{1,2}[.)、]\s+)?/,'').trim();if(!s)continue;if(live().length>=MAX){toast('やることは'+MAX+'こまでです');break}
+    const p=parse(s),due=p.due||(when==='pick'?($('ad').value||''):when!==''?plus(today(),+when):st.tab==='today'?today():'');
+    last={id:uid(),t:p.t.slice(0,100),due,star:st.tab==='star'?1:0,rep:'',rd:0,memo:'',done:0,ch:'',pr:''};
+    let i=st.items.findIndex(x=>x.done);if(i<0)i=st.items.length;st.items.splice(i,0,last);n++}
+  if(!n)return;
+  if(n>1)toast(n+'こ追加しました',bk);else if(parse(lines[0].trim()).due)toast('期限を「'+dlab(last.due)+'」にしました',bk);
+  setWhen('');draw();const el=document.querySelector(`[data-id="${last.id}"]`);if(el){el.classList.add('new');const r=el.getBoundingClientRect();if(r.bottom>innerHeight-10&&n<2)el.scrollIntoView({block:'center',behavior:'smooth'})}}
+$('af').onsubmit=e=>{e.preventDefault();const v=$('at').value;if(!v.trim()){$('at').focus();return}$('at').value='';add([v]);$('at').focus({preventScroll:true})};
+$('at').addEventListener('paste',e=>{const s=e.clipboardData.getData('text')||'';const L=s.split(/\r?\n/).filter(x=>x.trim());if(L.length>1){e.preventDefault();add(L.slice(0,100))}});
+function setWhen(v){when=v;document.querySelectorAll('#aw button[data-w]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===v));$('ad').hidden=v!=='pick';if(v==='pick'&&!$('ad').value)$('ad').value=today()}
+$('aw').onclick=e=>{const b=e.target.closest('[data-w]');if(b)setWhen(b.dataset.w)};
+function check(id){
+  const i=st.items.findIndex(x=>x.id===id),it=st.items[i];if(!it)return;const bk=mark();open='';
+  if(!it.done){
+    st.items.splice(i,1);
+    if(it.rep){const c={...it,id:uid(),rd:it.rd||(it.due?dt(it.due).getDate():0),due:next(it)};st.items.splice(i,0,c);it.ch=c.id;it.pr=it.rep;it.rep=''}
+    it.done=Date.now();const f=st.items.findIndex(x=>x.done);st.items.splice(f<0?st.items.length:f,0,it);
+    const D=st.items.filter(x=>x.done);if(D.length>MAXD)st.items=st.items.filter(x=>!x.done).concat(D.slice(0,MAXD));
+    const left=live().filter(x=>x.due&&x.due<=today()).length;
+    toast(it.pr?'おつかれさま！ 次は '+dlab(st.items.find(x=>x.id===it.ch).due):!live().length?'🎉 全部おわりました！':!left&&it.due&&it.due<=today()?'🎉 今日の分は全部おわりました！':'おつかれさま！',bk)
+  }else{
+    st.items.splice(i,1);it.done=0;
+    if(it.pr){const c=st.items.findIndex(x=>x.id===it.ch&&!x.done);if(c>=0)st.items.splice(c,1);it.rep=it.pr;it.pr='';it.ch=''}
+    let f=st.items.findIndex(x=>x.done);st.items.splice(f<0?st.items.length:f,0,it)}
+  draw()}
+const TIP=(t)=>`<button type="button" class="i" data-tip="${t}" aria-label="説明">i</button>`;
+function row(x,drag){
+  const n=x.due?gap(x.due):9,c=x.done?'':n<0?'ov':n===0?'td':'';
+  const meta=(x.due&&!x.done?`<span class="du ${c}">📅 ${dlab(x.due)}</span>`:'')+(x.done?`<span class="du">${(d=>(d.getMonth()+1)+'/'+d.getDate())(new Date(x.done))} におわり</span>`:'')+(x.rep?`<span class="du">🔁 ${REP[x.rep].replace(/（.*/,'')}</span>`:'')+(x.memo?`<span class="du">📝 ${esc(x.memo.split('\n')[0].slice(0,30))}</span>`:'');
+  const o=open===x.id;
+  return`<li data-id="${x.id}" class="${x.done?'dn':''}${o?' op':''}"><div class="ln"><button type="button" class="ck" data-a="ck" role="checkbox" aria-checked="${!!x.done}" aria-label="${esc(x.t)}"><span></span></button><button type="button" class="tx" data-a="op" aria-expanded="${o}"><b>${esc(x.t)}</b>${meta?`<span class="mt">${meta}</span>`:''}</button>${x.done?`<button type="button" class="sb" data-a="rm" aria-label="消す">✕</button>`:`<button type="button" class="sb st" data-a="st" aria-pressed="${!!x.star}" aria-label="大事">${x.star?'★':'☆'}</button>`}${drag?`<button type="button" class="sb hd" data-a="hd" aria-label="並べかえ（上下の矢印キーでも動きます）">⠿</button>`:''}</div>${o?edit(x):''}</li>`}
+const edit=x=>`<div class="ed"><div><div class="lb"><label for="e-t">内容</label> ${TIP('やることの文を直せます。100文字までです。')}</div><input type="text" id="e-t" maxlength="100" value="${esc(x.t)}"></div>
+<div class="e2"><div><div class="lb"><label for="e-d">期限</label> ${TIP('この日までにやる、という日です。すぎると赤くなります。いらないときは「なし」を押します。')}</div><div class="dr"><input type="date" id="e-d" value="${x.due}"><button type="button" class="ghost" data-a="nd">なし</button></div></div>
+<div><div class="lb"><label for="e-r">くり返し</label> ${TIP('チェックすると、次の日にちの分が自動でできます。毎週のゼミ、毎月の支払いなどに。毎月31日にすると、31日がない月は最後の日になります。')}</div><select id="e-r">${Object.keys(REP).map(k=>`<option value="${k}"${k===x.rep?' selected':''}>${REP[k]}</option>`).join('')}</select></div></div>
+<div><div class="lb"><label for="e-m">メモ</label> ${TIP('持っていく物、場所、電話番号などを書いておけます。500文字までです。')}</div><textarea id="e-m" maxlength="500" rows="3">${esc(x.memo)}</textarea></div>
+<div class="eb"><button type="button" class="warn" data-a="rm">🗑 消す</button><button type="button" data-a="cl">閉じる</button></div></div>`;
+const pass=x=>st.tab==='today'?x.due&&x.due<=today():st.tab==='star'?x.star:true;
+function draw(){
+  const L=live(),T=today(),A=L.filter(pass),man=st.sort==='man'&&st.tab!=='today';
+  const cnt={all:L.length,today:L.filter(x=>x.due&&x.due<=T).length,star:L.filter(x=>x.star).length};
+  document.querySelectorAll('#tabs button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.t===st.tab);b.querySelector('i').textContent=cnt[b.dataset.t]});
+  const dn=st.items.filter(x=>x.done),dt0=dn.filter(x=>iso(new Date(x.done))===T).length,tot=dt0+cnt.today;
+  $('pg').hidden=!tot;$('pgt').textContent=`今日は ${dt0}こ おわり`+(cnt.today?`・のこり ${cnt.today}こ`:' 🎉');$('pgb').style.width=(tot?dt0/tot*100:0)+'%';
+  let h='';
+  if(man)h=A.length?`<ul class="ls" id="ml">${A.map(x=>row(x,st.tab==='all'&&A.length>1)).join('')}</ul>`:'';
+  else{const G=[['期限をすぎた',x=>x.due&&x.due<T],['今日',x=>x.due===T],['明日',x=>x.due===plus(T,1)],['7日以内',x=>x.due&&gap(x.due)>1&&gap(x.due)<=7],['それより先',x=>x.due&&gap(x.due)>7],['期限なし',x=>!x.due]];
+    for(const[n,f]of G){const g=A.filter(f).sort((a,b)=>(a.due||'').localeCompare(b.due||'')||b.star-a.star);if(g.length)h+=`<h3 class="gh">${n}</h3><ul class="ls">${g.map(x=>row(x)).join('')}</ul>`}}
+  $('ll').innerHTML=h||`<p class="em">${st.tab==='today'?'今日までのやることは、ありません。':st.tab==='star'?'☆を押すと、大事なものがここに集まります。':dn.length?'🎉 全部おわりました。':'上の欄に書いて「追加」を押すと、ここにならびます。'}</p>`;
+  $('dw').hidden=!dn.length;$('dt').textContent=(st.fold?'▶':'▼')+' おわったもの（'+dn.length+'）';$('dt').setAttribute('aria-expanded',!st.fold);$('dl').hidden=st.fold;$('dc').hidden=st.fold;
+  $('dl').innerHTML=st.fold?'':dn.slice().sort((a,b)=>b.done-a.done).map(x=>row(x)).join('');
+  $('app').className='l-'+st.look;document.querySelectorAll('[data-look]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.look===st.look));$('so').value=st.sort;
+  save()}
+$('app').addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,li=b.closest('li'),id=li.dataset.id,x=st.items.find(y=>y.id===id);if(!x)return;
+  if(a==='ck')check(id);
+  else if(a==='st'){x.star=x.star?0:1;draw()}
+  else if(a==='op'){if(x.done)return;open=open===id?'':id;draw()}
+  else if(a==='cl'){open='';draw()}
+  else if(a==='nd'){x.due='';x.rep='';draw()}
+  else if(a==='rm'){const bk=mark();st.items=st.items.filter(y=>y.id!==id);open='';toast('消しました',bk);draw()}});
+$('app').addEventListener('input',e=>{const li=e.target.closest('li');if(!li)return;const x=st.items.find(y=>y.id===li.dataset.id),i=e.target.id;
+  if(i==='e-t'){if(e.target.value.trim()){x.t=e.target.value;li.querySelector('.tx b').textContent=x.t;save()}}else if(i==='e-m'){x.memo=e.target.value;save()}});
+$('app').addEventListener('change',e=>{const li=e.target.closest('li');if(!li)return;const x=st.items.find(y=>y.id===li.dataset.id),i=e.target.id;
+  if(i==='e-d'){x.due=okD(e.target.value)?e.target.value:'';x.rd=x.due?dt(x.due).getDate():0;if(!x.due)x.rep='';draw()}
+  else if(i==='e-r'){x.rep=e.target.value;if(x.rep&&!x.due)x.due=today();x.rd=x.due?dt(x.due).getDate():0;draw()}});
+/* 並べかえ: ⠿ をつかんで動かす。矢印キーでも */
+function order(){const ids=[...document.querySelectorAll('#ml>li')].map(l=>l.dataset.id),m=new Map(st.items.map(x=>[x.id,x]));st.items=ids.map(i=>m.get(i)).concat(st.items.filter(x=>x.done))}
+let dg=null;
+$('app').addEventListener('pointerdown',e=>{const b=e.target.closest('.hd');if(!b||e.button>0)return;e.preventDefault();if(open){const id=b.closest('li').dataset.id;open='';draw();dg={li:document.querySelector(`[data-id="${id}"]`)}}else dg={li:b.closest('li')};dg.id=e.pointerId;dg.y=e.clientY;dg.li.classList.add('mv')});
+let sc=0;
+function move(){if(!dg)return;const y=dg.y,ul=dg.li.parentNode;for(const l of ul.children){if(l===dg.li)continue;const r=l.getBoundingClientRect(),q=dg.li.getBoundingClientRect();if(y>r.top+r.height/2&&r.top>q.top)l.after(dg.li);else if(y<r.top+r.height/2&&r.top<q.top){l.before(dg.li);break}}}
+addEventListener('pointermove',e=>{if(dg&&e.pointerId===dg.id){dg.y=e.clientY;move();if(!sc)sc=requestAnimationFrame(function f(){sc=0;if(!dg)return;const v=dg.y<70?-8:dg.y>innerHeight-70?8:0;if(v){scrollBy(0,v);move();sc=requestAnimationFrame(f)}})}});
+for(const n of['pointerup','pointercancel'])addEventListener(n,e=>{if(!dg||e.pointerId!==dg.id)return;dg=null;order();draw()});
+$('app').addEventListener('keydown',e=>{const b=e.target.closest&&e.target.closest('.hd');if(!b||!/^Arrow(Up|Down)$/.test(e.key))return;e.preventDefault();const li=b.closest('li'),id=li.dataset.id;if(e.key==='ArrowUp'){if(li.previousElementSibling)li.previousElementSibling.before(li)}else if(li.nextElementSibling)li.nextElementSibling.after(li);order();draw();document.querySelector(`[data-id="${id}"] .hd`).focus()});
+$('tabs').onclick=e=>{const b=e.target.closest('button[data-t]');if(b){st.tab=b.dataset.t;open='';draw()}};
+$('dt').onclick=()=>{st.fold=!st.fold;draw()};
+$('dc').onclick=()=>{const bk=mark();st.items=live();toast('おわったものを消しました',bk);draw()};
+$('so').onchange=()=>{st.sort=$('so').value;open='';draw()};
+$('looks').onclick=e=>{const b=e.target.closest('[data-look]');if(b){st.look=b.dataset.look;draw()}};
+const out=()=>live().map(x=>'□ '+x.t+(x.due?'（'+dlab(x.due).replace(/ あと.*/,'')+'）':'')).join('\n');
+$('cp').onclick=async()=>{const t=out();if(!t){toast('やることがありません');return}try{await navigator.clipboard.writeText(t)}catch(e){const x=document.createElement('textarea');x.value=t;document.body.append(x);x.select();document.execCommand('copy');x.remove()}toast('コピーしました')};
+$('ex').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'benri-todo',items:st.items})],{type:'application/json'}));a.download='todo-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+$('im').onchange=async()=>{const f=$('im').files[0];$('im').value='';if(!f)return;try{const v=JSON.parse(await f.text());if(v.app!=='benri-todo')throw 0;const bk=mark(),have=new Set(st.items.map(x=>x.id)),n=tidy(v.items).filter(x=>!have.has(x.id));const all=st.items.concat(n);st.items=all.filter(x=>!x.done).slice(0,MAX).concat(all.filter(x=>x.done).slice(0,MAXD));toast(n.length?n.length+'こ読みこみました':'新しいものは、ありませんでした',bk);draw()}catch(e){toast('このファイルは読みこめません。「保存」で作ったファイルを選んでください')}};
+addEventListener('storage',e=>{if(e.key===KEY&&!open){load();draw()}});
+let day=today();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&day!==today()){day=today();draw()}});
+load();setWhen('');draw();
+
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
