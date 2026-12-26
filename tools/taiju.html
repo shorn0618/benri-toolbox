@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>体重の記録とグラフ（無料・登録なし）｜7日の平均で変化が見える、目標まであと何kg | べんりツール箱</title>
+<meta name="description" content="体重を入れるだけでグラフになる無料の記録ツール！7日の平均線で、毎日の上がり下がりにまどわされず変化が見えます。目標まであと何kg、1か月のペース、届く日のめやす、体脂肪率、BMI、CSVに対応。登録もアプリも不要です。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.note{font-size:.85rem;color:var(--sub)}
+.opts>div{min-width:0}
+.opts h3{font-size:.95rem;margin:4px 0 0;display:flex;align-items:center;gap:6px}
+.md{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0 12px}
+.md.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.md label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-align:center;min-height:46px;padding:6px 4px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:700;font-size:.9rem;line-height:1.35;cursor:pointer}
+.md small{font-weight:500;font-size:.72rem;color:var(--sub)}
+.md input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0}
+.md label:has(input:checked){background:var(--accent);color:#fff;border-color:var(--accent)}
+.md label:has(input:checked) small{color:#dbeafe}
+.md label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts .md{margin:0}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g2>div{min-width:0}
+.tm{display:flex;align-items:center;gap:6px}
+.opts .tm input{width:100%;min-width:0;font-size:16px}
+.opts select{width:100%;font-size:16px}
+.tm span{flex:none;font-size:.9rem;white-space:nowrap}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.quick button{padding:6px 11px;font-size:.84rem;min-height:36px;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.7rem;font-weight:800;color:#1d4ed8;line-height:1.35;overflow-wrap:anywhere}
+.res .big small{font-size:.95rem;font-weight:600;color:var(--sub)}
+.res .sub{margin:6px 0 0;font-size:.92rem;line-height:1.8}
+.res svg{display:block;width:100%;height:auto;margin:10px 0 2px}
+.res ol,.res ul{margin:8px 0 0;padding-left:1.4em;line-height:1.8;font-size:.95rem}
+.warn{color:#b45309;font-weight:700;line-height:1.6;margin:6px 0 0;font-size:.92rem}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+.tw table{width:100%;border-collapse:collapse;font-size:.9rem}
+.tw th,.tw td{border-bottom:1px solid var(--line);padding:8px;text-align:right;white-space:nowrap}
+.tw th:first-child,.tw td:first-child{text-align:left}
+.tw th{background:#f8fafc;color:var(--sub);font-size:.8rem}
+.tw tr:last-child td{border-bottom:0}
+.tw tr.on td{background:#eff6ff;font-weight:700}
+.md.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g2{align-items:end}
+@media(max-width:350px){.md label{font-size:.8rem}.md small{font-size:.66rem}}
+main{padding-top:10px}.h1row h1{font-size:1.3rem}main p.lead{margin:0 0 8px;font-size:.92rem}.lb,.lbl{display:flex;align-items:center;gap:6px;font-size:.82rem;font-weight:700;color:var(--s)}.lbl{color:var(--sub);margin-bottom:4px}[hidden]{display:none!important}
+#app{--p:#fff;--t:#1f2328;--s:#5b6778;--n:#e2e8f0;--g:#f1f5f9;--a:#be185d;--at:#fff;--l:#2563eb;background:var(--p);color:var(--t);border:1px solid var(--line);border-radius:18px;padding:12px;margin-bottom:14px}#app.l-soft{--p:#fff7f8;--n:#f3d9df;--g:#fdeaee;--s:#7d5a65;--l:#9d3f6c;border-color:#f3d9df}#app.l-dark{--p:#111827;--t:#f8fafc;--s:#a3b1c6;--n:#374151;--g:#1f2937;--a:#f9a8d4;--at:#500724;--l:#60a5fa;border-color:#111827}#app.l-dark .i{color:#93c5fd;border-color:#93c5fd}
+#app button:not(.i){background:var(--g);color:var(--t);border:0;border-radius:10px;min-height:44px;padding:4px 6px;font-weight:700}#app button:focus-visible{outline:3px solid #60a5fa;outline-offset:1px}
+.top{text-align:center;position:relative}.hd b{font-size:.92rem;color:var(--s)}#app #hb{position:absolute;right:0;top:0;min-height:38px;font-size:.78rem;padding:4px 12px}#bv{font-size:3rem;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums}#bv small{font-size:1.1rem;margin-left:4px;color:var(--s)}.top p{margin:0;font-size:.88rem;color:var(--s)}#app #gt{color:var(--t);font-weight:700;margin-top:4px}#gt small{font-weight:500;color:var(--s)}
+.wr{display:grid;grid-template-columns:64px minmax(0,1fr) 64px;gap:8px;margin:12px 0 8px}#app .wr button{font-size:1.6rem;min-height:58px;touch-action:manipulation;user-select:none;-webkit-user-select:none}.wi{position:relative}.wi span{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--s);font-weight:700;pointer-events:none}#app input{height:46px;width:100%;min-width:0;margin:0;font-size:16px;background:var(--p);color:var(--t);border:1px solid var(--n);border-radius:10px;padding:4px 10px}#app #w{height:58px;font-size:1.7rem;font-weight:800;text-align:center;padding:4px 40px}#app input::placeholder{color:var(--s);opacity:.55}#app.l-dark input{color-scheme:dark;background:#0b1220}#app #fa{padding-right:28px}@media(max-width:374px){#app #da{padding:4px 4px;font-size:16px;letter-spacing:-.03em}#app #da::-webkit-calendar-picker-indicator{margin:0;padding:0}}
+.dm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}#app #go{width:100%;min-height:52px;background:var(--a);color:var(--at);font-size:1.1rem}#app #dx{width:100%;margin-top:6px;color:#c81e1e}#app.l-dark #dx{color:#fca5a5}.wn{background:#fef3c7;color:#78350f;border-radius:10px;padding:10px 12px;font-size:.88rem;line-height:1.7;margin:10px 0 0}
+#gr{margin-top:16px}.sgm{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:var(--g);border-radius:12px;padding:3px;margin-bottom:8px}.sgm.n2{grid-template-columns:1fr 1fr}#app .sgm button{min-height:40px;background:transparent;color:var(--s);font-size:.86rem}#app .sgm [aria-pressed=true]{background:var(--p);color:var(--t);box-shadow:0 1px 4px #0003}
+#ch{display:block;width:100%;height:auto;touch-action:pan-y;cursor:crosshair}#ch text{font-size:11px;fill:var(--s)}.gl{stroke:var(--n);stroke-width:1}.go{stroke:var(--s);stroke-width:1.5;stroke-dasharray:5 4}.pt{fill:var(--l);opacity:.38}.av{fill:none;stroke:var(--l);stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}.cx{stroke:var(--s);stroke-width:1}.cp{fill:var(--l);stroke:var(--p);stroke-width:2}#rd{text-align:center;font-size:.84rem;font-weight:700;margin:4px 0;min-height:1.6em}.lg{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 14px;font-size:.78rem;color:var(--s);margin:0}.lg i{display:inline-block;vertical-align:middle;margin-right:5px}.lg .a{width:8px;height:8px;border-radius:50%;background:var(--l);opacity:.45}.lg .b{width:18px;height:3px;border-radius:2px;background:var(--l)}.lg .c{width:18px;border-top:2px dashed var(--s)}
+#sts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;text-align:center;margin-top:12px}#sts:empty{display:none}#sts>div{background:var(--g);border-radius:10px;padding:8px 2px}#sts b{display:block;font-size:1.2rem;font-variant-numeric:tabular-nums}#sts small{font-size:.74rem;color:var(--s);display:inline-flex;align-items:center;gap:4px;font-weight:700}
+#ls{margin-top:14px}#app #ls .it{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;background:transparent;border-radius:0;border-bottom:1px solid var(--n);min-height:46px;padding:4px 2px;font-weight:500;font-size:.9rem}.it em{font-style:normal;display:flex;align-items:baseline;gap:8px;font-variant-numeric:tabular-nums}.it small{color:var(--s)}.it .df{width:3.4em;text-align:right}#app #mr{width:100%;margin-top:8px;font-size:.86rem}
+.hid #bv,.hid #pv,.hid #gt,.hid #ls em,.hid #sts b,.hid .cw,.hid #rd,.hid #wn{filter:blur(11px);user-select:none}.hid #w::placeholder{color:transparent}
+#looks,.b3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#looks button{background:#fff;color:var(--text);border:1px solid var(--line);min-height:44px;padding:4px 2px;font-size:.86rem}#looks button[aria-pressed=true]{border:2px solid var(--accent);font-weight:700}.opts #gl,.opts #hi{min-height:46px;margin:0}
+.b3>*{min-height:46px;padding:4px;font-size:.86rem}.opts .fb{justify-content:center;border:1px solid var(--accent);color:var(--accent);border-radius:8px;cursor:pointer;position:relative;font-size:.86rem;display:flex;align-items:center}.fb input{position:absolute;inset:0;opacity:0;width:100%;height:100%}.fb:focus-within{outline:3px solid #93c5fd}
+#toast{position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));max-width:480px;margin:0 auto;background:#1f2328;color:#fff;border-radius:14px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;z-index:40;font-size:.92rem;font-weight:700;box-shadow:0 8px 24px #0005;min-height:52px}#toast button{background:transparent;color:#93c5fd;font-weight:700;white-space:nowrap;min-height:40px;padding:4px 6px}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>体重の記録</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">入れるだけで、グラフになる！</p>
+<div id="app" class="l-simple"><div class="top"><div class="hd"><b id="td"></b><button type="button" id="hb">かくす</button></div><div id="bv" role="status"></div><p id="pv"></p><p id="gt" hidden></p></div>
+<form id="f" autocomplete="off"><div class="wr"><button type="button" id="mi" aria-label="0.1へらす">−</button><div class="wi"><input type="text" id="w" inputmode="decimal" maxlength="6" aria-label="体重（kg）" enterkeyhint="done"><span>kg</span></div><button type="button" id="pl" aria-label="0.1ふやす">＋</button></div>
+<div class="dm"><div><div class="lb"><label for="da">日にち</label> <button type="button" class="i" data-tip="はかった日です。前の日を選ぶと、つけ忘れた分を入れたり、直したりできます。記録は1日に1つです。" aria-label="説明">i</button></div><input type="date" id="da" min="2000-01-01"></div><div><div class="lb"><label for="fa">体脂肪率</label> <button type="button" class="i" data-tip="体重計に出る体脂肪率（%）です。はからない人は、空のままで大丈夫です。" aria-label="説明">i</button></div><div class="wi"><input type="text" id="fa" inputmode="decimal" maxlength="5" placeholder="なくてもOK"><span>%</span></div></div></div>
+<button type="submit" id="go">記録する</button><button type="button" id="dx" hidden>🗑 この日の記録を消す</button></form>
+<p id="wn" class="wn" hidden></p>
+<div id="gr" hidden><div id="kd" class="sgm n2" role="group" aria-label="グラフの種類"><button type="button" data-k="w">体重</button><button type="button" data-k="f">体脂肪率</button></div><div id="rg" class="sgm" role="group" aria-label="期間"><button type="button" data-r="30">1か月</button><button type="button" data-r="90">3か月</button><button type="button" data-r="365">1年</button><button type="button" data-r="all">全部</button></div>
+<div class="cw"><svg id="ch" role="img"></svg></div><p id="rd"></p><p class="lg"><span><i class="a"></i>はかった日</span><span><i class="b"></i>7日の平均</span><span id="lgo"><i class="c"></i>目標</span></p></div>
+<div id="sts"></div><div id="ls"></div></div>
+<div class="opts"><p class="note" style="margin:0">※入力しなかった項目は「0」として計算します（目標・身長が空のときは、その計算を出しません）。</p><div class="g2"><div><div class="lbl"><label for="gl">目標の体重</label> <button type="button" class="i" data-tip="なりたい体重です。グラフに点線が出て、「あと何kg」と、今のペースでの届く日のめやすが出ます。増やしたい人も使えます。" aria-label="説明">i</button></div><div class="tm"><input type="text" id="gl" inputmode="decimal" maxlength="6" placeholder="なし"><span>kg</span></div></div><div><div class="lbl"><label for="hi">身長</label> <button type="button" class="i" data-tip="入れるとBMIが出ます。目標がやせすぎになっていないかも確かめます。" aria-label="説明">i</button></div><div class="tm"><input type="text" id="hi" inputmode="decimal" maxlength="5" placeholder="なし"><span>cm</span></div></div></div>
+<div><div class="lbl">見た目 <button type="button" class="i" data-tip="カードのデザインです。選んだものは、次に開いたときも同じです。" aria-label="説明">i</button></div><div id="looks"><button type="button" data-look="simple">⚪ シンプル</button><button type="button" data-look="soft">🌸 やわらか</button><button type="button" data-look="dark">⚫ ダーク</button></div></div>
+<div><div class="lbl">バックアップ <button type="button" class="i" data-tip="記録はこの端末のブラウザの中だけにあります。「保存」でファイルにして、「読みこむ」で今の記録に足せます。ほかのアプリのCSV（1列目が日にち、2列目が体重）も読みこめます。" aria-label="説明">i</button></div><div class="b3"><button type="button" class="ghost" id="ex">⬇ 保存</button><label class="fb">⬆ 読みこむ<input type="file" id="im" accept=".json,.csv,.txt,application/json,text/csv"></label><button type="button" class="ghost" id="cv">CSV</button></div></div></div>
+<div id="toast" role="status" hidden><span id="tm"></span><button type="button" id="tu">元にもどす</button></div>
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>昨日より0.6kg増えた朝に</h2>
+<p>洗面所の体重計に乗って、昨日より増えた数字に少しへこむ。そんな朝はありませんか。でも体重は、飲んだ水や食べたもの、汗の量だけでも毎日ゆれ動きます。このページは、体重を入れるだけでグラフになる、無料の<mark class="t">体重の記録</mark>です。濃い線で<mark class="t">7日の平均</mark>を引くので、<mark class="k">1日ごとの上がり下がりにふり回されず、本当に変わっているかどうかが見えます。</mark></p>
+<h2>毎日の記録は、数秒で</h2>
+<p>入力欄には前の体重がうすく出ているので、<b>−</b>と<b>＋</b>で0.1kgずつ合わせるのが早いです。「584」のように小数点をとばして打っても、58.4kgと読みとります。つけ忘れた日は、日にちを変えれば後から入れられます。</p>
+<h2>はかるコツは「いつも同じとき」</h2>
+<ul><li>朝起きて、トイレに行ったあと、朝ごはんの前など、<b>毎日同じ時間</b>に決める</li><li>同じ体重計を、かたい平らな床に置いて使う</li><li>はかれない日があっても気にしない。平均の線は、ある記録だけで計算します</li></ul>
+<h2>ペースのめやすは「1か月に1%」</h2>
+<p>厚生労働省の資料では、体重を減らしたい人の目標を、まず<b>1か月で今の体重の1%</b>、そのあと<b>3〜6か月で3%</b>としています。70kgの人なら、1か月に0.7kgほどです。<mark class="k">急な減量は筋肉も落ちやすいので、ゆっくりのほうが安心です。</mark>このページでは、1か月に3%をこえるペースで減っているときに注意を出します（この線引きは、このサイトで決めためやすです）。</p>
+<h2>目標の決め方</h2>
+<p>身長を入れると、<a href="bmi.html">BMI</a>と、目標がやせすぎ（BMI18.5未満）になっていないかも確かめます。増やしたい人も、同じように目標を入れてください。届く日のめやすは、最近28日の記録がこのまま続いたときの計算です。成長期の人、妊娠中の人、治療中の人は、目標を自分だけで決めず、医師や保健室の先生に相談してください。</p>
+<h2>記録はどこにある？</h2>
+<p>この端末のブラウザの中だけに保存され、どこにも送りません。人に見られたくないときは「かくす」で数字がぼやけます。<mark class="k">ブラウザの履歴やデータを消したときや、iPhoneのSafariで長いあいだ開かなかったときは、記録が消えることがあります。</mark>ときどき「保存」でファイルにしておくと安心です。</p>
+<p>食事の量を考えるなら<a href="pfc.html">PFCバランス</a>と<a href="kiso-taisha.html">基礎代謝</a>、毎日続けるくふうは<a href="shukan.html">習慣チェック</a>もどうぞ。</p>
+<p class="note">参考: 厚生労働省「健康づくりサポートネット」の体重の資料（男性・1か月1%、3〜6か月で3%、毎日同じ時間にはかる。2026年12月に確認）</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>体重を入れます。−と＋で0.1kgずつ動かせます。</li><li>「記録する」を押すと、グラフに点が増えます。</li><li>下で目標の体重を入れると、あと何kgかが出ます。</li></ol>
+  <div class="tips">💡 1日ごとの数字より、濃い線（7日の平均）を見るのがおすすめです。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='benri-taiju-v1',WD='日月火水木金土';
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const dt=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const okD=s=>typeof s==='string'&&/^20\d\d-\d\d-\d\d$/.test(s)&&iso(dt(s))===s;
+const plus=(s,n)=>{const d=dt(s);d.setDate(d.getDate()+n);return iso(d)};
+const gap=(a,b)=>Math.round((dt(b)-dt(a))/864e5);
+const today=()=>iso(new Date());
+const md=(s,y)=>{const d=dt(s);return(y?d.getFullYear()+'年':'')+(d.getMonth()+1)+'月'+d.getDate()+'日'};
+const r1=n=>Math.round(n*10)/10,f1=n=>n.toFixed(1),sg=n=>{n=r1(n);return n>0?'+'+f1(n):n<0?'−'+f1(-n):'±0.0'};
+/* e＝{日にち:{w:体重kg, f:体脂肪率%}}。1日1つ。g＝目標、gs＝目標を決めたときの体重（減らすのか増やすのかを知るため） */
+let st={e:{},g:0,gs:0,h:0,look:'simple',rg:'30',hide:0,k:'w'},undo=null,more=false;
+const num=s=>{const v=parseFloat(String(s).normalize('NFKC').replace(/,/g,'.').replace(/[^\d.]/g,''));return isFinite(v)?v:0};
+/* 「584」のように小数点をとばして入れたときは 58.4 と読む */
+const wOf=s=>{let v=num(s);if(v>300&&!/[.．,]/.test(s))v/=10;return r1(v)};
+const okW=w=>typeof w==='number'&&w>=1&&w<=300,okF=f=>typeof f==='number'&&f>=1&&f<=70;
+const tidy=e=>{const o={};if(e&&typeof e==='object')for(const d of Object.keys(e).sort())if(okD(d)&&e[d]&&okW(e[d].w)){o[d]={w:r1(e[d].w)};if(okF(e[d].f))o[d].f=r1(e[d].f)}return o};
+const fix=v=>{st.e=tidy(v.e);st.g=okW(v.g)?r1(v.g):0;st.gs=okW(v.gs)?r1(v.gs):0;st.h=typeof v.h==='number'&&v.h>=50&&v.h<=250?v.h:0;st.look=['simple','soft','dark'].includes(v.look)?v.look:'simple';st.rg=['30','90','365','all'].includes(v.rg)?v.rg:'30';st.hide=v.hide?1:0;st.k=v.k==='f'?'f':'w'};
+function load(){try{const v=JSON.parse(localStorage.getItem(KEY));if(v)fix(v)}catch(e){}}
+let failed=false;const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));failed=false}catch(e){if(!failed)toast('保存できませんでした。端末の空きか、プライベートモードを確認してください');failed=true}};
+let tm;function toast(s,b){undo=b||null;$('tm').textContent=s;$('tu').hidden=!b;$('toast').hidden=false;clearTimeout(tm);tm=setTimeout(()=>{$('toast').hidden=true;undo=null},b?7000:4000)}
+const mark=()=>JSON.stringify([st.e,st.gs]);$('tu').onclick=()=>{if(!undo)return;[st.e,st.gs]=JSON.parse(undo);$('toast').hidden=true;undo=null;blank();draw()};
+const TIP=t=>`<button type="button" class="i" data-tip="${t}" aria-label="説明">i</button>`;
+/* その日までの7日間に、はかった日の平均 */
+const avg=(d,k='w')=>{let s=0,n=0;for(let i=0;i<7;i++){const x=st.e[plus(d,-i)];if(x&&x[k]){s+=x[k];n++}}return n?s/n:null};
+/* ペース: 最近28日の記録に、いちばん合う直線を引く。7日分・2週間以上の広がりがあるときだけ */
+function pace(){const T=today(),P=[];for(let i=27;i>=0;i--){const x=st.e[plus(T,-i)];if(x)P.push([27-i,x.w])}if(P.length<7||P[P.length-1][0]-P[0][0]<14)return null;const n=P.length,mx=P.reduce((a,p)=>a+p[0],0)/n,my=P.reduce((a,p)=>a+p[1],0)/n;let a=0,b=0;for(const[x,y]of P){a+=(x-mx)*(y-my);b+=(x-mx)**2}return a/b}
+const last=()=>{const D=Object.keys(st.e).filter(d=>d<=today()).sort();return D.length?D[D.length-1]:''};
+const bmi=w=>w/(st.h/100)**2;
+function chart(){const T=today(),k=st.k,all=Object.keys(st.e).filter(d=>d<=T&&st.e[d][k]).sort();const S=st.rg==='all'?(all[0]||T):plus(T,-st.rg+1),D=all.filter(d=>d>=S),svg=$('ch');$('gr').hidden=!all.length;if(!all.length)return;
+  const W=Math.max(240,svg.parentNode.clientWidth),H=210,L=34,R=10,U=12,B=24,span=Math.max(1,gap(S,T)),X=d=>L+gap(S,d)/span*(W-L-R),un=k==='w'?'kg':'%';svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  if(!D.length){svg.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle">この期間の記録はありません</text>`;$('rd').textContent='';svg._p=null;return}
+  const A=D.map(d=>avg(d,k)),V=D.map(d=>st.e[d][k]);let lo=Math.min(...V,...A),hi=Math.max(...V,...A);const g=k==='w'&&st.g&&st.g>lo-5&&st.g<hi+5;if(g){lo=Math.min(lo,st.g);hi=Math.max(hi,st.g)}if(hi-lo<2){const m=(hi+lo)/2;lo=m-1;hi=m+1}
+  const q=[.5,1,2,5,10,20,50].find(s=>(hi-lo)/s<=5)||100;lo=Math.floor(lo/q-.15)*q;hi=Math.ceil(hi/q+.15)*q;const Y=v=>U+(hi-v)/(hi-lo)*(H-U-B);let s='';
+  for(let v=lo;v<=hi+1e-9;v+=q)s+=`<path class="gl" d="M${L} ${Y(v).toFixed(1)}H${W-R}"/><text x="${L-6}" y="${(Y(v)+4).toFixed(1)}" text-anchor="end">${q<1?v.toFixed(1):v}</text>`;
+  const n=W<320?3:4;for(let i=0;i<n;i++){const d=plus(S,Math.round(span*i/(n-1)));if(i&&span<n)break;s+=`<text x="${X(d).toFixed(1)}" y="${H-6}" text-anchor="${i===0?'start':i===n-1?'end':'middle'}">${span>400?dt(d).getFullYear()%100+'/'+(dt(d).getMonth()+1):(dt(d).getMonth()+1)+'/'+dt(d).getDate()}</text>`}
+  if(g)s+=`<path class="go" d="M${L} ${Y(st.g).toFixed(1)}H${W-R}"/>`;
+  const r=D.length>120?1.4:D.length>45?2.2:3.2;s+=D.map((d,i)=>`<circle class="pt" cx="${X(d).toFixed(1)}" cy="${Y(V[i]).toFixed(1)}" r="${r}"/>`).join('');
+  if(D.length>1)s+=`<path class="av" d="M${D.map((d,i)=>X(d).toFixed(1)+' '+Y(A[i]).toFixed(1)).join('L')}"/>`;s+='<g id="cur"></g>';svg.innerHTML=s;svg._p=D.map((d,i)=>({d,x:X(d),y:Y(V[i]),v:V[i],a:A[i]}));svg._w=W;svg._b=H-B;
+  svg.setAttribute('aria-label',`${md(D[0],1)}から${md(D[D.length-1],1)}までの${k==='w'?'体重':'体脂肪率'}のグラフ。いちばん新しい値は${f1(V[V.length-1])}${un}`);$('lgo').hidden=!g;$('rd').textContent='グラフを押すと、その日の数字が出ます'}
+function pick(e){const s=$('ch');if(!s._p)return;const b=s.getBoundingClientRect(),x=(e.clientX-b.left)/b.width*s._w;const p=s._p.reduce((a,c)=>Math.abs(c.x-x)<Math.abs(a.x-x)?c:a),u=st.k==='w'?'kg':'%';$('cur').innerHTML=`<path class="cx" d="M${p.x} 8V${s._b}"/><circle class="cp" cx="${p.x}" cy="${p.y}" r="5"/>`;$('rd').textContent=`${md(p.d)}：${f1(p.v)}${u}（7日の平均 ${f1(p.a)}${u}）`}
+$('ch').addEventListener('pointerdown',pick);$('ch').addEventListener('pointermove',pick);
+function form(){const T=today(),d=$('da').value||T,x=st.e[d],l=last();$('w').placeholder=l?f1(st.e[l].w):'58.4';$('go').textContent=x?(d===T?'今日の分を直す':md(d)+'の分を直す'):d===T?'記録する':md(d)+'の分を記録';$('dx').hidden=!x}
+function blank(){$('w').value=$('fa').value='';$('da').value=today()}
+function draw(){const T=today(),l=last(),D=Object.keys(st.e).sort().reverse(),x=st.e[l];$('app').className='l-'+st.look+(st.hide?' hid':'');$('hb').textContent=st.hide?'見せる':'かくす';$('hb').setAttribute('aria-pressed',!!st.hide);
+  $('td').textContent=l?(l===T?'今日':md(l))+'の体重':'体重';$('bv').innerHTML=x?f1(x.w)+'<small>kg</small>':'—<small>kg</small>';
+  const pv=D.find(d=>d<l);$('pv').textContent=x&&pv?`${gap(pv,l)===1?'前の日':md(pv)}より ${sg(x.w-st.e[pv].w)}kg`:l?'明日もはかると、変わり方が見えてきます':'下に体重を入れて「記録する」を押すと、始まります';
+  const s=pace(),a=l?avg(l):null,mo=s===null?null:s*30,low=st.h&&st.g&&bmi(st.g)<18.5;let t='',w='';
+  if(x&&st.g){const u=Math.sign(r1(st.g-(st.gs||x.w))),df=r1(st.g-x.w);t=u&&df*u<=0?`${low?"":"🎉 "}目標の${f1(st.g)}kgに届いています`:!df?`目標の${f1(st.g)}kgと同じです`:`目標の${f1(st.g)}kgまで あと${f1(Math.abs(df))}kg`;
+    if(df*u>0&&!low&&s!==null&&s*u>0&&!(s<0&&-mo>a*.03)){const n=Math.ceil((st.g-a)/s);if(n>0&&n<=730)t+=`<br><small>今のペースなら ${md(plus(T,n),n>300)}ごろ</small>`}}
+  if(low)w=`目標のBMIは${f1(bmi(st.g))}で、やせすぎ（18.5未満）の範囲です。${f1(Math.ceil(18.5*(st.h/100)**2*10)/10)}kg以上がめやすです。`;
+  else if(mo!==null&&-mo>a*.03)w='減るペースがかなり速めです。急な減量は筋肉も落ちやすくなります。心当たりがないときや、体調が気になるときは、医療機関に相談してください。';
+  $('gt').innerHTML=t;$('gt').hidden=!t;$('wn').textContent=w;$('wn').hidden=!w;
+  const b=l?avg(plus(l,-7)):null,c=(v,n,p)=>`<div><b>${v}</b><small>${n} ${TIP(p)}</small></div>`;
+  $('sts').innerHTML=!x?'':c(f1(a)+'kg','7日の平均','いちばん新しい記録までの7日間に、はかった日の平均です。体重は水分や食事で毎日上がり下がりするので、1日ごとの数字より、こちらを見るのがおすすめです。')+c(b===null?'—':sg(a-b)+'kg','1週間で','7日の平均が、1週間前の7日の平均からどれだけ変わったかです。')+c(mo===null?'—':sg(mo)+'kg','1か月のペース','最近28日の記録から、このまま続くと1か月（30日）で何kg変わるかを計算しています。7日分以上、2週間以上の記録がたまると出ます。')+(st.h?c(f1(bmi(x.w)),'BMI','体重(kg)÷身長(m)÷身長(m)です。18.5以上25未満が「普通体重」です。大人向けのめやすで、病気の診断ではありません。'):'');
+  const hf=D.some(d=>st.e[d].f);if(!hf)st.k='w';$('kd').hidden=!hf;document.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===st.k));document.querySelectorAll('[data-r]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===st.rg));document.querySelectorAll('[data-look]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.look===st.look));
+  form();chart();const Z=more?D:D.slice(0,7);$('ls').innerHTML=D.length?`<div class="lb">きろく（${D.length}日分） ${TIP('「差」は、1つ前の記録との差です。押すと、上の入力欄に出てきて、直したり消したりできます。')}</div>`+Z.map((d,i)=>{const q=D[i+1],y=st.e[d];return`<button type="button" class="it" data-d="${d}"><span>${md(d,d.slice(0,4)!==T.slice(0,4))}（${WD[dt(d).getDay()]}）</span><em>${y.f?`<small>${f1(y.f)}%</small>`:''}<b>${f1(y.w)}kg</b><small class="df">${q?sg(y.w-st.e[q].w):''}</small></em></button>`}).join('')+(D.length>7?`<button type="button" id="mr">${more?'たたむ':'ぜんぶ見る'}</button>`:''):'';
+  for(const[i,v]of[['gl',st.g],['hi',st.h]])if(document.activeElement!==$(i))$(i).value=v||'';save()}
+$('f').onsubmit=e=>{e.preventDefault();const T=today(),w=wOf($('w').value),d=$('da').value||T,fs=$('fa').value.trim(),f=r1(num(fs));if(!$('w').value.trim()){toast('体重を入れてください');$('w').focus();return}if(!okW(w)){toast('体重は1〜300kgで入れてください');return}if(!okD(d)||d>T){toast('日にちは、今日までで選んでください');return}if(fs&&!okF(f)){toast('体脂肪率は1〜70%で入れてください');return}
+  const bk=mark(),old=st.e[d];st.e[d]=f?{w,f}:{w};if(st.g&&!st.gs)st.gs=w;blank();draw();$('w').blur();toast((d===T?'今日':md(d))+'の'+f1(w)+'kgを'+(old?'直しました':'記録しました'),bk)};
+$('dx').onclick=()=>{const d=$('da').value||today(),bk=mark();delete st.e[d];blank();draw();toast(md(d)+'の記録を消しました',bk)};
+const fill=d=>{const x=st.e[d];$('w').value=x?f1(x.w):'';$('fa').value=x&&x.f?f1(x.f):''};$('da').onchange=()=>{if(!$('da').value)$('da').value=today();if(st.e[$('da').value]||!$('w').value)fill($('da').value);form()};
+$('ls').onclick=e=>{const b=e.target.closest('button');if(!b||b.classList.contains('i'))return;if(b.id==='mr'){more=!more;draw();return}$('da').value=b.dataset.d;fill(b.dataset.d);form();$('f').scrollIntoView({block:'center'})};
+/* −と＋: 押すと0.1、押しつづけると早く動く。空のときは前の体重から */
+const step=k=>{const l=last(),b=wOf($('w').value)||(l?st.e[l].w:0);if(!b){toast('はじめに体重を入れてください');$('w').focus();return}$('w').value=f1(Math.min(300,Math.max(1,r1(b+k*.1))))};
+for(const[i,k]of[['mi',-1],['pl',1]]){let t;const off=()=>clearTimeout(t),run=n=>{t=setTimeout(()=>{step(k);run(60)},n)};$(i).addEventListener('pointerdown',()=>{off();run(450)});for(const v of['pointerup','pointerleave','pointercancel'])$(i).addEventListener(v,off);$(i).onclick=()=>step(k);$(i).oncontextmenu=e=>e.preventDefault()}
+$('rg').onclick=e=>{const b=e.target.closest('[data-r]');if(b){st.rg=b.dataset.r;draw()}};$('kd').onclick=e=>{const b=e.target.closest('[data-k]');if(b){st.k=b.dataset.k;draw()}};
+$('hb').onclick=()=>{st.hide=st.hide?0:1;draw()};$('looks').onclick=e=>{const b=e.target.closest('[data-look]');if(b){st.look=b.dataset.look;draw()}};
+$('gl').oninput=()=>{const v=wOf($('gl').value),l=last();st.g=okW(v)?v:0;st.gs=st.g&&l?st.e[l].w:0;draw()};$('hi').oninput=()=>{const v=num($('hi').value);st.h=v>=50&&v<=250?r1(v):0;draw()};$('gl').onblur=$('hi').onblur=()=>setTimeout(draw);
+const dl=(n,s,t)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:t}));a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+const D0=()=>Object.keys(st.e).sort();
+$('ex').onclick=()=>{if(!last()){toast('まだ記録がありません');return}dl('taiju-'+today()+'.json',JSON.stringify({app:'benri-taiju',...st}),'application/json')};
+$('cv').onclick=()=>{if(!last()){toast('まだ記録がありません');return}dl('taiju-'+today()+'.csv','\ufeff'+['日にち,体重(kg),体脂肪率(%)',...D0().map(d=>[d,f1(st.e[d].w),st.e[d].f?f1(st.e[d].f):''].join(','))].join('\r\n'),'text/csv')};
+/* CSV: 1列目が日にち、2列目が体重、3列目があれば体脂肪率 */
+const csv=s=>{const o={};for(const l of s.split(/\r?\n/)){const c=l.split(/[,\t;]/).map(x=>x.trim().replace(/^"|"$/g,'')),m=/^(20\d\d)[-\/.年](\d{1,2})[-\/.月](\d{1,2})(?!\d)/.exec(c[0].replace('\ufeff',''));if(!m)continue;const d=m[1]+'-'+m[2].padStart(2,'0')+'-'+m[3].padStart(2,'0'),w=num(c[1]||''),f=num(c[2]||'');if(okW(w))o[d]={w,f}}return tidy(o)};
+$('im').onchange=async()=>{const f=$('im').files[0];$('im').value='';if(!f)return;try{const s=await f.text(),bk=mark(),emp=!last();let v=null,e;if(/^\s*\{/.test(s)){v=JSON.parse(s);if(v.app!=='benri-taiju')throw 0;e=tidy(v.e)}else e=csv(s);const N=Object.keys(e).filter(d=>d<=today()&&!st.e[d]);if(!Object.keys(e).length)throw 0;
+  if(v&&emp){const k=st.look;fix({...v,look:k});st.e={}}for(const d of N)st.e[d]=e[d];st.e=tidy(st.e);if(st.g&&!st.gs&&last())st.gs=st.e[last()].w;toast(N.length+'日分を読みこみました'+(N.length<Object.keys(e).length?'（もうある日は、今の記録を残しました）':''),bk);draw()}catch(e){toast('読みこめませんでした。「保存」のファイルか、「日にち,体重」のCSVを選んでください')}};
+addEventListener('storage',e=>{if(e.key===KEY){load();draw()}});let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(chart,150)});
+let day='';const tick=()=>{const t=today();if(day&&day!==t){if($('da').value===day)$('da').value=t;$('da').max=t;draw()}day=t};document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});setInterval(tick,30000);
+load();$('da').value=$('da').max=today();draw();tick();
+
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
