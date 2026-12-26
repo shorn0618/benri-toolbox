@@ -177,6 +177,7 @@
     ['kakuritsu.html','確率の計算','さいころ・コイン・玉・くじ・トランプの確率を、分数の答えと途中の式つきで。36マスの表、反復試行、条件付き確率、期待値も！','univ math','かくりつ 確率 さいころ サイコロ コイン 玉 袋 くじ引き トランプ 余事象 少なくとも 反復試行 はんぷくしこう 条件付き確率 じょうけんつきかくりつ ベイズ 期待値 きたいち ぞろ目 数学 宿題 SPI 中2 数A 高1'],
     ['mol.html','化学のモル計算','化学式を入れるだけで分子量・式量を計算し、g・mol・個数・気体の体積を途中の式つきで換算。化学反応式の係数合わせと過不足、気体の状態方程式、濃度、pHと中和の計算も可能。','univ','気体の状態方程式 PV=nRT ボイルシャルル 過不足 かがく 化学 化学基礎 モル mol モル計算 物質量 分子量 式量 原子量 アボガドロ数 22.4L 標準状態 化学式 化学反応式 係数 係数合わせ 量的関係 質量パーセント濃度 モル濃度 mol/L 希釈 溶液 密度 pH 中和 中和滴定 電離度 水和物 高校 理科 受験 共通テスト'],
     ['genso.html','元素の周期表とクイズ','118この元素を押すと、原子量・族・身近な使いみちを表示。色分けと、記号と名前を覚える4択クイズつき！','univ','げんそ 元素 しゅうきひょう 周期表 元素記号 原子番号 原子量 化学 理科 高校化学 中学理科 覚え方 水兵リーベ クイズ 族 周期'],
+    ['iden.html','遺伝の計算','親の遺伝子を選ぶと、かけ合わせの表と3:1などの比を図で表示！2組の遺伝子、血液型、伴性遺伝、組換え価の計算も可能。','univ','いでん 遺伝 メンデル 分離比 顕性 潜性 優性 劣性 かけ合わせ 血液型 連鎖 組換え価 組みかえ価 検定交雑 伴性遺伝 生物 理科 エンドウ'],
     ['ohm.html','電気の計算（オームの法則）','電圧・電流・抵抗・電力を途中の式つきで計算。直列・並列の合成抵抗を回路の図で表示、電熱線の熱量、抵抗のカラーコード、LEDにつける抵抗の計算も可能。','univ','でんき 電気の計算 オームの法則 おーむのほうそく 電圧 電流 抵抗 電力 電力量 熱量 ジュール ワット アンペア ボルト オーム 直列 並列 合成抵抗 回路 電熱線 カラーコード 抵抗器 LED 電子工作 中2 中学 理科 物理 高校入試'],
     ['rika.html','中学理科の計算','密度・濃度・圧力・湿度・仕事・地震の問題を、途中の式と図つきで計算。溶解度と再結晶、浮力、てこ、ばねの計算も可能。','univ','りか 理科 中学理科 密度 みつど 質量 体積 質量パーセント濃度 のうど 食塩水 溶解度 再結晶 圧力 あつりょく パスカル 水圧 浮力 湿度 しつど 露点 飽和水蒸気量 仕事 仕事率 ジュール 動滑車 斜面 てこ ばね フックの法則 地震 P波 S波 初期微動継続時間 中1 中2 中3 高校入試'],
     ['butsuri.html','高校物理の計算（力学）','等加速度運動・斜方投射・斜面と摩擦・エネルギー・衝突・円運動・人工衛星・振り子の問題を、途中の式と図つきで計算！','univ','ぶつり 物理 高校物理 物理基礎 力学 等加速度 加速度 自由落下 投げ上げ 水平投射 斜方投射 放物運動 運動方程式 斜面 摩擦 摩擦係数 滑車 張力 エネルギー 運動量 衝突 反発係数 ばね 単振動 単振り子 振り子 円運動 向心力 角速度 万有引力 人工衛星 第一宇宙速度 滑車 自由落下 共通テスト'],
@@ -399,6 +400,7 @@
   'kakuritsu.html':['#3b82f6',`<rect x="7" y="13" width="23" height="23" rx="5" fill="#fff"/><circle cx="13" cy="19" r="2.4" fill="#3b82f6"/><circle cx="18.5" cy="24.5" r="2.4" fill="#ef4444"/><circle cx="24" cy="30" r="2.4" fill="#3b82f6"/><text x="38" y="21" font-size="12" font-weight="800" fill="#fde68a" text-anchor="middle" font-family="Arial">1</text><path d="M33 24h10" stroke="#fde68a" stroke-width="2.2"/><text x="38" y="36" font-size="12" font-weight="800" fill="#fde68a" text-anchor="middle" font-family="Arial">6</text>`],
   'mol.html':['#3b82f6',`<path d="M19 6h10M21 6v12L10 37a4 4 0 0 0 3.500 6h21a4 4 0 0 0 3.500-6L27 18V6" fill="#fff" stroke="#fff" stroke-width="2.800" stroke-linejoin="round" stroke-linecap="round"/><path d="M16.500 30h15l5 8.500a2 2 0 0 1-1.800 3H13.300a2 2 0 0 1-1.800-3z" fill="#4ade80"/><circle cx="20" cy="36" r="2" fill="#fff"/><circle cx="27" cy="34" r="1.500" fill="#fff"/><circle cx="24" cy="25" r="1.600" fill="#4ade80"/>`],
   'genso.html':['#3b82f6',`<rect x="5" y="9" width="8" height="8" rx="1.500" fill="#fca5a5"/><rect x="35" y="9" width="8" height="8" rx="1.500" fill="#fff"/><rect x="5" y="19" width="8" height="8" rx="1.500" fill="#fca5a5"/><rect x="15" y="29" width="8" height="8" rx="1.500" fill="#fde68a"/><rect x="25" y="19" width="8" height="8" rx="1.500" fill="#bfdbfe"/><rect x="35" y="19" width="8" height="8" rx="1.500" fill="#fff"/><rect x="5" y="29" width="8" height="8" rx="1.500" fill="#fca5a5"/><rect x="25" y="29" width="8" height="8" rx="1.500" fill="#bfdbfe"/><rect x="35" y="29" width="8" height="8" rx="1.500" fill="#fff"/><path d="M14 42h20" stroke="#fff" stroke-width="2.400" stroke-linecap="round"/>`],
+  'iden.html':['#3b82f6',`<path d="M15 5c0 13 18 13 18 25S15 38 15 45M33 5c0 13-18 13-18 25s18 8 18 15" fill="none" stroke="#fff" stroke-width="3.200" stroke-linecap="round"/><path d="M17 11h14M20 16h8M18 25h12M16 31h16M19 37h10" stroke="#fde68a" stroke-width="2.600" stroke-linecap="round"/>`],
   'ohm.html':['#3b82f6',`<path d="M27 5L12 27h11l-3 16 16-23H25z" fill="#fde68a" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/>`],
   'rika.html':['#3b82f6',`<path d="M19 7h10M21 7v11L10 37a4 4 0 003.500 5h21a4 4 0 003.500-5L27 18V7" fill="#fff" stroke="#fff" stroke-width="2.600" stroke-linejoin="round" stroke-linecap="round"/><path d="M17 29h14l5 8.500a2 2 0 01-1.700 3H13.700a2 2 0 01-1.700-3z" fill="#fb923c"/><circle cx="21" cy="35" r="2" fill="#fff"/><circle cx="28" cy="33" r="1.600" fill="#fff"/>`],
   'butsuri.html':['#3b82f6',`<path d="M7 40C14 8 28 8 38 30" fill="none" stroke="#fff" stroke-width="2.800" stroke-dasharray="4 3.500" stroke-linecap="round"/><circle cx="39" cy="33" r="5" fill="#fde68a" stroke="#fff" stroke-width="2"/><path d="M5 42h38" stroke="#fff" stroke-width="2.800" stroke-linecap="round"/><path d="M8 38l9-12" stroke="#fde68a" stroke-width="3.200" stroke-linecap="round"/><path d="M20 22l-1.500 7-5-3.700z" fill="#fde68a"/>`],
@@ -510,7 +512,7 @@
     ['minna','くじ・集まり・旅行','抽選、幹事、対戦表','kuji',[['','kuji chusen kanji goshugi taisen counter mochimono suitcase']]],
     ['sumaho','スマホ・画像・単位','QR、画像、ギガ、単位','qr',[['スマホと画像','qr barcode gazou password giga download mobile-battery iro insatsu yoshi'],['計算と変換','tani-henkan percent'],['相談','ai']]],
     // ここから下は「勉強」の中の科目（算数・数学は上）。ほかのジャンルと両方に入れたツールは、先に書いた上のジャンルが「いまの場所」になる
-    ['rika','理科','物理、化学、周期表','rika',[['中学の理科','rika'],['物理','butsuri butsuri2 ohm oto'],['化学','mol genso'],['太陽と月','hinode']],'study'],
+    ['rika','理科','物理、化学、遺伝','rika',[['中学の理科','rika'],['物理','butsuri butsuri2 ohm oto'],['化学','mol genso'],['生物','iden'],['太陽と月','hinode']],'study'],
     ['kokugo','国語','古文、俳句、敬語、漢数字','kobun',[['古文・俳句','kobun haiku'],['ことば・作文','keigo kansuji moji-count romaji']],'study'],
     ['shakai','社会','地理、歴史、法律','shuto',[['地理','shuto jisa'],['歴史','wareki'],['法律・経済','jobun bukka']],'study'],
     ['eigo','英語','不規則動詞、つづり、単語数','fukisoku',[['','fukisoku tsuzuri eigo-words']],'study'],
@@ -707,6 +709,7 @@
           ['数学 宿題',1,'文字の式の計算を、途中の式で確かめられます']],
         'mol.html':[['状態方程式 pv=nrt ボイルシャルル 過不足 モル計算 モル濃度 物質量 分子量 式量 原子量 アボガドロ 標準状態 化学式 化学反応式 反応式の係数 質量パーセント濃度 中和滴定 電離度 水和物 化学基礎 何モル モルは モルの 塩酸 硫酸 phの計算 phを求 phはいくつ 水酸化ナトリウム 化学の',6,'化学式を入れると、分子量やモル、濃度、反応式の係数が途中の式つきで出ます']],
         'genso.html':[['周期表 しゅうきひょう 元素 元素記号 原子番号 原子量 アルカリ金属 ハロゲン 貴ガス 希ガス 遷移元素 ランタノイド 電気陰性度 水兵リーベ すいへいりーべ レアアース',9,'118の元素の記号・原子量・使いみちがわかり、クイズで覚えられます']],
+        'iden.html':[['遺伝 いでん 遺伝子 メンデル 分離比 顕性 潜性 優性 劣性 かけ合わせ 血液型 連鎖 組換え 組み換え 検定交雑 伴性遺伝 エンドウ 染色体',9,'かけ合わせの表と、子の比がわかります']],
         'ohm.html':[['オームの法則 おーむの法則 合成抵抗 直列回路 並列回路 直列つなぎ 並列つなぎ 電熱線 カラーコード 抵抗器 抵抗の色 ledの抵抗 電子工作 何オーム 何アンペア 電流の計算 電圧の計算 電力の計算 電気回路 何ジュール ジュールの 電熱線の熱量',6,'電圧・電流・抵抗の計算を、回路の図と途中の式つきで出します']],
         'rika.html':[['中学理科 理科の計算 密度の計算 密度を 物質の密度 ばねの のび 質量パーセント濃度 食塩水 溶解度 再結晶 圧力 水圧 浮力 パスカル 飽和水蒸気量 露点 仕事率 動滑車 てこ フックの法則 初期微動 震源 p波 s波',6,'密度・濃度・圧力・湿度・仕事・地震を、途中の式と図つきで計算します']],
         'butsuri.html':[['物理 高校物理 物理基礎 力学 等加速度 加速度 自由落下 鉛直投げ上げ 水平投射 斜方投射 運動方程式 斜面をすべる 摩擦係数 張力 力学的エネルギー 運動量 反発係数 弾性 円運動 向心力 角速度 万有引力 人工衛星 単振動 振り子',6,'等加速度運動や斜方投射、斜面、エネルギーの問題を途中の式と図つきで計算します']],
@@ -844,6 +847,7 @@
       const yens=t=>[...t.matchAll(/(\d[\d,]*(?:\.\d+)?)\s*(万)?\s*円(引)?/g)].map(m=>({v:Math.round(N(m[1])*(m[2]?10000:1)),off:!!m[3]}));
       const one=(t,re)=>{const m=t.match(re);return m?N(m[1]):null};
       const FILL={
+        'iden.html':t=>/血液型/.test(t)?[['tab','m3','血液型']]:/伴性/.test(t)?[['tab','m4','伴性遺伝']]:/組換え|組み換え|組みかえ/.test(t)?[['tab','m5','数から']]:/連鎖|2組|二組|9:3/.test(t)?[['tab','m2','2組・連鎖']]:[],
         'sentaku.html':t=>/いっしょ|一緒|まとめ/.test(t)?[['tab','m2','まとめ洗い']]:/古い|昔|旧|古着/.test(t)?[['tab','m3','古い表示']]:[],
         'goshugi.html':t=>{const k=/結婚|祝儀/.test(t)?0:/香典|葬|通夜|霊前|仏前/.test(t)?1:/出産/.test(t)?2:/入学/.test(t)?3:/新築/.test(t)?4:/見舞/.test(t)?5:-1;if(/返し|内祝/.test(t))return[['tab','m2','お返し']];return k<0?[]:[['tab','s'+k,['結婚式','お葬式','出産','入学','新築','お見舞い'][k]]]},
         'keigo.html':t=>/くいず|クイズ|練習|問題|テスト|てすと/.test(t)?[['tab','m3','クイズ']]:/二重|チェック|ちぇっく|直/.test(t)?[['tab','m2','文のチェック']]:[],
