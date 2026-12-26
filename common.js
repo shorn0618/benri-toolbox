@@ -111,6 +111,7 @@
     ['gasoline.html','ガソリン代・交通費の計算','距離・燃費・ガソリンの値段から往復のガソリン代、高速代・駐車場代を足して1人あたり、電車とのくらべ','money','がそりん ガソリン ガソリン代 がそりんだい 燃費 ねんぴ 交通費 こうつうひ 車 くるま ドライブ 高速代 駐車場 割り勘 帰省 旅行 往復 マイカー通勤 km'],
     ['ido.html','夜行バス・新幹線・飛行機くらべ','料金と移動時間を「時給」でまとめてくらべて、どれが得かわかる！ 空港までの交通費・浮く宿代・JRの学割の計算も可能。','money univ','やこうばす 夜行バス 高速バス 新幹線 しんかんせん 飛行機 ひこうき 特急 フェリー 車 帰省 旅行 就活 交通費 移動 比較 学割 LCC 格安航空'],
     ['insatsu.html','印刷の枚数と料金の計算','ページ数と部数から、両面・2in1・4in1で紙は何枚？白黒・カラーの1枚の値段を入れて料金、印刷のしかたのくらべ表','other','いんさつ 印刷 プリント ぷりんと 枚数 両面 りょうめん 2in1 4in1 集約 割り付け コピー コンビニ 料金 白黒 カラー レジュメ 資料 論文 PDF 部数'],
+    ['yoshi.html','用紙サイズとピクセルの計算','A4やはがきは何ピクセル？写真はどこまで大きく印刷できる？A4→A3のコピーは何%？を、すぐに計算。','other','ようし 用紙 サイズ 大きさ 紙 a4 a3 b4 b5 はがき 名刺 L判 ピクセル px 解像度 dpi 印刷 塗り足し 封筒 コピー 倍率 拡大 縮小'],
     ['pfc.html','PFCバランスの計算','目標カロリーとたんぱく質・脂質・炭水化物の%から何gとればいいか、食事摂取基準とのくらべ、1食ごとの量、食べた量からPFCの%','health','ぴーえふしー pfc PFCバランス たんぱく質 タンパク質 プロテイン 脂質 炭水化物 糖質 マクロ栄養素 栄養 えいよう 何g カロリー ダイエット 減量 筋トレ 増量 食事'],
     ['fukushu.html','復習日のカレンダー','勉強した日から1・3・7・14・30日後の復習日を自動で計算、今日やる復習・遅れている復習、月のカレンダー、科目ごとの一覧、.ics','univ','ふくしゅう 復習 復習日 復習のタイミング 忘却曲線 ぼうきゃくきょくせん エビングハウス 分散学習 暗記 記憶 勉強 資格 受験 テスト カレンダー スケジュール'],
     ['iryohi.html','医療費控除のめやす','1年の医療費と保険金・所得から医療費控除の金額と戻る所得税・住民税、10万円か所得の5%、セルフメディケーション税制とのくらべ','money','いりょうひこうじょ 医療費控除 医療費 いりょうひ 控除 確定申告 還付 かんぷ 10万円 セルフメディケーション 市販薬 病院 歯医者 出産 税金 戻る'],
@@ -454,6 +455,7 @@
   'toukei.html':['#3b82f6',`<path d="M8 39h32" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><rect x="9" y="29" width="5" height="8" rx="1" fill="#fff"/><rect x="15.5" y="21" width="5" height="16" rx="1" fill="#fff"/><rect x="22" y="15" width="5" height="22" rx="1" fill="#fff"/><rect x="28.5" y="22" width="5" height="15" rx="1" fill="#fff"/><rect x="35" y="30" width="5" height="7" rx="1" fill="#fff"/><path d="M7 32c9-1 10-22 17.5-22S33 31 42 32" stroke="#fde68a" stroke-width="2.6" fill="none" stroke-linecap="round"/>`],
   'rm.html':['#ec4899',`<path d="M14 24h20" stroke="#fff" stroke-width="4"/><rect x="10" y="12" width="6" height="24" rx="2" fill="#fff"/><rect x="32" y="12" width="6" height="24" rx="2" fill="#fff"/><rect x="5" y="17" width="4" height="14" rx="1.5" fill="#fbcfe8"/><rect x="39" y="17" width="4" height="14" rx="1.5" fill="#fbcfe8"/>`],
   'insatsu.html':['#64748b',`<rect x="14" y="7" width="20" height="12" rx="1.5" fill="#fff"/><rect x="6" y="17" width="36" height="16" rx="4" fill="#fff"/><circle cx="36" cy="23" r="2" fill="#a7f3d0"/><rect x="13" y="28" width="22" height="14" rx="1.5" fill="#fde68a" stroke="#fff" stroke-width="2"/><path d="M17 33h14M17 37h9" stroke="#b45309" stroke-width="2" stroke-linecap="round"/>`],
+  'yoshi.html':['#64748b',`<rect x="6" y="6" width="26" height="36" rx="2" fill="#fff"/><rect x="6" y="17" width="18" height="25" rx="2" fill="#bfdbfe"/><rect x="6" y="28" width="10" height="14" rx="1.500" fill="#60a5fa"/><path d="M38 7v34M35 10l3-3 3 3M35 38l3 3 3-3" stroke="#fde68a" stroke-width="2.400" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`],
   'kanji.html':['#f97316',`<rect x="10" y="9" width="28" height="33" rx="4" fill="#fff"/><rect x="17" y="5" width="14" height="7" rx="2.5" fill="#fed7aa" stroke="#fff" stroke-width="2"/><path d="M15 21l2.5 2.5 4.5-4.5M15 30l2.5 2.5 4.5-4.5" fill="none" stroke="#10b981" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 21h8M25 30h8" stroke="#fdba74" stroke-width="2.4" stroke-linecap="round"/><path d="M37 30v13M37 31h8l-2.5 3 2.5 3h-8" fill="#fde68a" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>`],
   'ai.html':['#64748b',`<path d="M8 12a5 5 0 015-5h18a5 5 0 015 5v12a5 5 0 01-5 5H19l-7 6v-6h0a5 5 0 01-4-5z" fill="#fff"/><circle cx="16" cy="18" r="2" fill="#64748b"/><circle cx="22" cy="18" r="2" fill="#64748b"/><circle cx="28" cy="18" r="2" fill="#64748b"/><path d="M38 26l1.6 3.6L43 31l-3.4 1.6L38 36l-1.6-3.4L33 31l3.4-1.4z" fill="#fde68a"/><path d="M33 37l.9 1.9 1.9.9-1.9.9-.9 1.9-.9-1.9-1.9-.9 1.9-.9z" fill="#fde68a"/>`],
   };
@@ -480,7 +482,7 @@
     ['kurashi','料理・家・手づくり','分量、部屋、ペット、編み物','ryori',[['料理','ryori kata coffee'],['家とペット','kihaku kabe-yuka curtain tv-size size-kansan nimotsu planter suisou inuneko'],['手づくり','amimono nuno resin']]],
     ['asobi','ゲーム・スポーツ・趣味','麻雀、ボウリング、楽器','darts',[['ゲーム','gacha majan taikyoku saikoro deck nanpure'],['スポーツ','bowling darts golf yakyu giahi'],['音楽・写真','bpm capo oto roshutsu']]],
     ['minna','くじ・集まり・旅行','抽選、幹事、対戦表','kuji',[['','kuji chusen kanji taisen counter mochimono suitcase']]],
-    ['sumaho','スマホ・画像・単位','QR、画像、ギガ、単位','qr',[['スマホと画像','qr barcode gazou password giga download mobile-battery iro insatsu'],['計算と変換','tani-henkan percent'],['相談','ai']]]
+    ['sumaho','スマホ・画像・単位','QR、画像、ギガ、単位','qr',[['スマホと画像','qr barcode gazou password giga download mobile-battery iro insatsu yoshi'],['計算と変換','tani-henkan percent'],['相談','ai']]]
   ].map(g=>({id:g[0],name:g[1],sub:g[2],ic:g[3]+'.html',groups:g[0]==='math'?FIELD.map(x=>[x[0],x[1].map(f=>f+'.html')]):g[4].map(x=>[x[0],x[1].split(' ').map(f=>f+'.html')])}));
   {const FALL={hoken:'hoken',sansu:'math',math:'math',money:'kaimono',univ:'univ',date:'date',moji:'moji',health:'health',other:'sumaho'},put=new Set(GENRE.flatMap(g=>g.groups.flatMap(x=>x[1])));
     TOOLS.forEach(t=>{const c=(t[3]||'other').split(' '),id=isMath(t)?'math':isHoken(t)?'hoken':FALL[c[0]]||'sumaho',g=GENRE.find(x=>x.id===id);
@@ -736,7 +738,7 @@
         'bpm.html':[['bpm テンポ メトロノーム ディレイ 曲の速さ 音符の長さ 分音符 小節 曲の長さ',5,'曲に合わせてたたくとBPMが測れて、音符の長さや小節数もわかります']],
         'giahi.html':[['ギア比 ギヤ比 スプロケット スプロケ チェーンリング ケイデンス ロードバイク クロスバイク ヒルクライム 自転車のギア 自転車の速さ 自転車で坂 自転車の坂',5,'歯の数から、1回転で進む距離と時速、坂に必要な力がわかります']],
         'capo.html':[['カポ キー変更 キーを 移調 コード進行 コード譜 弾き語り ギターの ウクレレ バレーコード セーハ',5,'コードを歌いやすいキーに直して、弾きやすいカポの位置もわかります']],
-        'oto.html':[['周波数 しゅうはすう ヘルツ 何hz チューナー ちゅーなー チューニング 音の高さ 音名 ドレミ 音階 ピッチ 440hz 442hz セント 調弦 モスキート音 聞こえる音 a4',9,'ドレミの周波数がわかり、マイクで楽器の音も合わせられます']],
+        'oto.html':[['周波数 しゅうはすう ヘルツ 何hz チューナー ちゅーなー チューニング 音の高さ 音名 ドレミ 音階 ピッチ 440hz 442hz セント 調弦 モスキート音 聞こえる音',9,'ドレミの周波数がわかり、マイクで楽器の音も合わせられます']],
         'coffee.html':[['コーヒー豆 コーヒーの粉 コーヒーの量 コーヒーの分量 コーヒーを淹れ コーヒーをいれ アイスコーヒー 水出しコーヒー ハンドドリップ フレンチプレス コールドブリュー',5,'杯数と濃さから、豆とお湯の量がわかります。注ぐタイマーつきです'],['コーヒー 珈琲',2.5,'杯数と濃さから、豆とお湯の量がわかります']],
         'kata.html':[['ケーキ型 パン型 食パン型 パウンド型 マフィン型 シフォン型 丸型 角型 型のサイズ 型の大きさ 号のケーキ ケーキの型 お菓子の型 型に合わせ ベーカーズパーセント',6,'型の大きさのちがいから、材料を何倍にするかがわかります']],
         'suisou.html':[['水槽 金魚 メダカ めだか 熱帯魚 アクアリウム 底砂 ソイル カルキ抜き 塩水浴 塩浴 水換えの量',5,'水量と重さ、砂利の量、水かえの量、カルキ抜きの量がわかります']],
@@ -752,6 +754,7 @@
         'juminzei.html':[['住民税 じゅうみんぜい 住民税いくら 住民税の計算 市民税 県民税 区民税 特別徴収 普通徴収 天引き 6月から 住民税が引かれる 新社会人 2年目 手取りが減る 住民税 非課税 住民税がかからない 110万 119万 均等割 所得割 森林環境税 住民税決定通知書 納付書',3,'前の年の年収から、住民税の1年の金額と毎月の天引きがわかります'],
           ['税金 手取り 給料 新社会人',1,'住民税の毎月の天引きと、2年目にいくら引かれるかがわかります']],
         'insatsu.html':[['いんさつ 印刷 プリント 印刷枚数 紙の枚数 両面印刷 両面 2in1 4in1 集約印刷 割り付け コピー代 印刷代 コンビニ印刷 白黒 カラー レジュメ 資料 論文 部数 何枚',3,'ページ数と部数から、紙の枚数と印刷の料金がわかります']],
+        'yoshi.html':[['用紙サイズ 用紙の大きさ 紙のサイズ 紙の大きさ 何ピクセル ピクセル数 解像度 dpi a4 a3 b4 b5 はがきサイズ 名刺サイズ l判 2l 塗り足し 封筒 長3 角2 長形 角形 コピーの倍率 拡大コピー 縮小コピー 拡大率 縮小率',5,'用紙に合うピクセル、写真がきれいに印刷できる大きさ、コピーの倍率がわかります']],
         'kanji.html':[['幹事 かんじ 出欠 しゅっけつ 出席 参加者 参加者リスト 名簿 メンバー 人数集計 未回答 返事 旅行の計画 合宿 送別会 歓迎会 忘年会 新年会 bbq イベント 準備 段取り',3,'イベントごとに参加者と出欠をまとめて、参加人数や未回答の人を自動で数えます']],
         'chokin.html':[['貯金 ちょきん 貯める 貯めたい ためる 積立 積み立て つみたて 目標額 毎月いくら いつ貯まる 貯まる 留学費 nisa 利息 複利 へそくり',3,'毎月いくら貯めればいつ目標に届くか、期限から毎月の金額を逆算できます']],
         'bukka.html':[['物価 インフレ デフレ 値上げ 値上がり 実質賃金 購買力 お金の価値 お金のねうち 貯金の価値 目減り 10年後の値段 将来の値段 消費者物価 物価上昇',9,'物価が上がったときの将来の値段と、貯金・給料のねうちがわかります']],
@@ -795,6 +798,7 @@
       const yens=t=>[...t.matchAll(/(\d[\d,]*(?:\.\d+)?)\s*(万)?\s*円(引)?/g)].map(m=>({v:Math.round(N(m[1])*(m[2]?10000:1)),off:!!m[3]}));
       const one=(t,re)=>{const m=t.match(re);return m?N(m[1]):null};
       const FILL={
+        'yoshi.html':t=>{const r=[],P=[...t.matchAll(/([ab])([0-7])(?!\d)/g)].map(m=>(m[1]+m[2]).toUpperCase());if(/倍率|拡大|縮小|こぴー/.test(t)&&P.length>1)return[['tab','m3','コピーの倍率'],['ca',P[0],P[0]],['cb',P[1],P[1]]];if(/倍率|拡大こぴー|縮小こぴー/.test(t))return[['tab','m3','コピーの倍率']];if(P[0])r.push(['tab','m1','用紙→ピクセル'],['pp',P[0],P[0]]);const d=t.match(/(\d{2,3})\s*dpi/);if(d)r.push(['dp',d[1],d[1]+'dpi']);return r},
         'nanpure.html':t=>/解いて|とけない|解けない|答え|新聞|本の|解答/.test(t)?[['tab','m2','自分の問題を入れる']]:[],
         'oto.html':t=>/ちゅーな|ちゅーにんぐ|チューナ|チューニング|調弦/.test(t)?[['tab','m3','チューナー']]:/もすきーと|モスキート|聞こえる/.test(t)?[['tab','m2','周波数']]:[],
         'morse.html':t=>/練習|おぼえ|覚え|クイズ|聞き取|打つ/.test(t)?[['tab','m3','練習']]:/解読|読み取|読む/.test(t)?[['tab','m2','符号→文字']]:[['tab','m1','文字→符号']],
