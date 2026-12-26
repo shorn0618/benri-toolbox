@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>消費税計算（税込⇔税抜・10%/8%）| べんりツール箱</title>
-<meta name="description" content="金額を入れるだけで税込・税抜・消費税額を計算する無料ツール。10%と軽減税率8%に対応し、端数の切り捨て・切り上げ・四捨五入も選べます。複数の商品の合計にも対応。">
+<title>消費税計算（税込⇔税抜・10%/8%/食品1%）| べんりツール箱</title>
+<meta name="description" content="金額を入れるだけで税込・税抜・消費税額を計算する無料ツール。10%と軽減税率8%、2027年4月からの食料品1%に対応し、端数の切り捨て・切り上げ・四捨五入も選べます。複数の商品の合計にも対応。">
 <link rel="stylesheet" href="../style.css">
 <style>
 .items{display:grid;gap:8px;margin-top:8px}
@@ -19,7 +19,7 @@
 <header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
 <main>
 <div class="h1row"><h1>消費税計算</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
-<p class="lead">金額を入れると、税込・税抜・消費税額がすぐにわかります。10%と8%（軽減税率）がまざっていても大丈夫です。</p>
+<p class="lead">金額を入れると、税込・税抜・消費税額がすぐにわかります。10%・8%・1%がまざっていても大丈夫です。</p>
 
 <p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
 <div class="opts">
@@ -31,7 +31,8 @@
     <button type="button" class="i" data-tip="消費税の1円未満の端数をどうするかです。お店では「切り捨て」が一番多く使われています。" aria-label="説明">i</button></label>
 </div>
 
-<h2 style="margin-top:1em">金額 <button type="button" class="i" data-tip="商品ごとに金額と税率を入れます。食料品（お酒・外食を除く）や新聞は8%、それ以外は10%です。" aria-label="説明">i</button></h2>
+<h2 style="margin-top:1em">金額 <button type="button" class="i" data-tip="商品ごとに金額と税率を入れます。食べ物・飲み物（お酒と外食をのぞく）は、2027年3月31日まで8%、2027年4月1日から2029年3月31日までは1%です。定期購読の新聞は8%、それ以外は10%です。" aria-label="説明">i</button></h2>
+<p class="note" id="food" style="margin:0 0 8px"></p>
 <div class="items" id="items"></div>
 <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
   <button id="add" class="ghost">＋ 商品を追加</button>
@@ -41,17 +42,19 @@
 <div class="stats">
   <div class="stat"><div class="n" id="o-in">0</div><div class="l">税込の合計 <button type="button" class="i" data-tip="消費税を含めた、実際に払う金額です。" aria-label="説明">i</button></div></div>
   <div class="stat"><div class="n" id="o-ex">0</div><div class="l">税抜の合計 <button type="button" class="i" data-tip="消費税を含まない本体価格の合計です。" aria-label="説明">i</button></div></div>
-  <div class="stat"><div class="n" id="o-tax">0</div><div class="l">消費税額 <button type="button" class="i" data-tip="税込と税抜の差、つまり払う消費税の金額です。下に10%分と8%分の内訳が出ます。" aria-label="説明">i</button></div></div>
+  <div class="stat"><div class="n" id="o-tax">0</div><div class="l">消費税額 <button type="button" class="i" data-tip="税込と税抜の差、つまり払う消費税の金額です。下に税率ごとの内訳が出ます。" aria-label="説明">i</button></div></div>
 </div>
 <p id="detail" style="color:var(--sub);font-size:.9rem"></p>
 <div class="hand" id="hand" hidden><a id="towari" href="waribiki.html">この金額を「割引計算」で割り引く →</a>
-  <button type="button" class="i" data-tip="ここで出した金額を、割引計算のページの「元の値段」にそのまま入れて開きます。セールで〇%オフになったらいくらかを続けて計算できます。税率が1つだけなら税抜の金額と税率、10%と8%がまざっているときは税込の合計を渡します。" aria-label="説明">i</button></div>
+  <button type="button" class="i" data-tip="ここで出した金額を、割引計算のページの「元の値段」にそのまま入れて開きます。セールで〇%オフになったらいくらかを続けて計算できます。税率が1つだけなら税抜の金額と税率、ちがう税率がまざっているときは税込の合計を渡します。" aria-label="説明">i</button></div>
 
 <div class="ad">広告スペース</div>
 <section class="guide">
 <h2>使い方</h2>
 <p>値札や見積もりの金額を入れると、消費税を含めた金額と税金の額をすぐに計算します。「入れる金額は」で、入力する金額が<mark class="t">税抜（本体価格）</mark>か税込かを選んでください。税込の金額を入れれば、<mark class="k">本体価格がいくらで消費税がいくらなのかを逆算できます</mark>。レシートの内訳を確かめたり、フリマやバイト先で税込価格を出したりするときに便利です。</p>
-<p>日本の消費税は基本が<b>10%</b>で、お酒と外食をのぞく飲み物・食べ物や、定期購読の新聞は<mark class="t">軽減税率</mark>の8%です。コンビニで<mark class="k">「持ち帰り」なら8%、「店内で食べる」なら10%</mark>になります。商品を追加すれば、10%と8%がまざった買い物の合計も計算できます。</p>
+<p>日本の消費税は基本が<b>10%</b>で、お酒と外食をのぞく飲み物・食べ物や、定期購読の新聞は<mark class="t">軽減税率</mark>です。コンビニで<mark class="k">「持ち帰り」なら軽減税率、「店内で食べる」なら10%</mark>になります。商品を追加すれば、ちがう税率がまざった買い物の合計も計算できます。</p>
+<h2>食べ物の消費税は、2027年4月から1%</h2>
+<p>食べ物・飲み物の消費税は、<b>2027年4月1日から2029年3月31日までの2年間、8%から1%に下がります</b>（2026年12月に、国税庁のQ&Aで確認）。たとえば税抜1,000円の食料品は、1,080円から1,010円になります。定期購読の新聞は8%、お酒と外食は10%のままです。前から契約している定期便などは、4月1日より後でも8%のことがあります。</p>
 <p>計算した金額がセールで安くなる場合は、結果の下の<b>この金額を「割引計算」で割り引く</b>ボタンを押してください。<mark class="k">金額を入れ直さなくても、割引計算のページに金額が入った状態で開きます</mark>。反対に、割引計算のページからも割引後の値段をこのページに引きつげます。</p>
 <p>1円未満の端数は、お店によって切り捨て・四捨五入・切り上げのどれかで処理されます。<mark class="k">多くのお店は切り捨て</mark>ですが、ずれが出るときは端数の処理を変えてみてください。計算は商品ごとではなく、税率ごとの合計に対して行っています（レシートと同じ方式）。</p>
 </section>
@@ -59,37 +62,42 @@
 </main>
 <dialog id="howto" class="help">
   <h2>かんたん使い方</h2>
-  <ol><li>入れる金額が「税抜」か「税込」かを選びます。</li><li>金額を入れて、税率（10%か8%）を選びます。商品が複数なら「＋商品を追加」。</li><li>税込・税抜の合計と消費税額が下に出ます。</li></ol>
-  <div class="tips">💡 食べ物・飲み物（お酒と外食をのぞく）は8%、それ以外は10%です。</div>
+  <ol><li>入れる金額が「税抜」か「税込」かを選びます。</li><li>金額を入れて、税率（10%・8%・1%）を選びます。商品が複数なら「＋商品を追加」。</li><li>税込・税抜の合計と消費税額が下に出ます。</li></ol>
+  <div class="tips">💡 食べ物・飲み物（お酒と外食をのぞく）は、2027年4月1日から1%、それまでは8%です。</div>
   <button class="close">閉じる</button>
 </dialog>
 <footer>© べんりツール箱</footer>
 <script>
 const $=id=>document.getElementById(id);
 const KEY='benri-shohizei';
+// 飲食料品の税率（お酒・外食をのぞく）: 2027/4/1〜2029/3/31 は1%、その前後は8%（国税庁Q&A 令和8年12月で確認）
+const YMD=(d=>d.getFullYear()*1e4+(d.getMonth()+1)*100+d.getDate())(new Date()),FOOD=YMD>=20270401&&YMD<20290401?1:8;
+const TL=FOOD===1?{8:'8%（定期購読の新聞）',1:'1%（食べ物・飲み物）'}:{8:'8%（食べ物・新聞）',1:YMD<20270401?'1%（食べ物・2027年4月から）':'1%（食べ物・2029年3月まで）'};
+const FOODMSG=FOOD===1?'いまの食べ物・飲み物の税率は1%です（2029年3月31日まで。お酒と外食は10%）。':'いまの食べ物・飲み物の税率は8%です（お酒と外食は10%）。'+(YMD<20270401?'2027年4月1日から1%になります。':'');
+$('food').textContent='🍙 '+FOODMSG;
 let items=[{v:'',r:10}];
 try{const sv=JSON.parse(localStorage.getItem(KEY));if(sv&&Array.isArray(sv.items)&&sv.items.length){items=sv.items;$('kind').value=sv.kind||'ex';$('rnd').value=sv.rnd||'floor'}}catch(e){}
-// 「割引計算」から来たとき（?price=金額&tax=in|ex10|ex8）。前回の入力より優先する
+// 「割引計算」から来たとき（?price=金額&tax=in|ex10|ex8|ex1）。前回の入力より優先する
 let fromWari=false;
 {const q=new URLSearchParams(location.search);
   if(q.has('price')){const v=Math.max(0,Math.floor(+q.get('price')||0)),t=q.get('tax');
-    items=[{v:v||'',r:t==='ex8'?8:10}];$('kind').value=t==='ex8'||t==='ex10'?'ex':'in';
+    items=[{v:v||'',r:t==='ex8'?8:t==='ex1'?1:10}];$('kind').value=['ex10','ex8','ex1'].includes(t)?'ex':'in';
     if(['floor','round','ceil'].includes(q.get('rnd')))$('rnd').value=q.get('rnd');
     fromWari=t==='in'?'in':'ex';history.replaceState(null,'',location.pathname)}}
 const R=(x,m)=>m==='ceil'?Math.ceil(x-1e-9):m==='round'?Math.round(x):Math.floor(x+1e-9);
 function render(){
   $('items').innerHTML=items.map((x,i)=>`<div class="it" data-i="${i}">
     <input class="v" type="number" inputmode="numeric" min="0" placeholder="金額（円）" value="${x.v}">
-    <select class="r"><option value="10"${x.r==10?' selected':''}>10%</option><option value="8"${x.r==8?' selected':''}>8%（軽減）</option></select>
+    <select class="r"><option value="10"${x.r==10?' selected':''}>10%</option>${[FOOD,9-FOOD].map(r=>`<option value="${r}"${x.r==r?' selected':''}>${TL[r]}</option>`).join('')}</select>
     <button class="ghost del" ${items.length<2?'disabled':''}>×</button></div>`).join('');
   calc();
 }
 function calc(){
   const kind=$('kind').value,m=$('rnd').value;
-  const sum={10:0,8:0};
+  const sum={10:0,8:0,1:0};
   for(const x of items){const v=parseFloat(x.v);if(v>0)sum[x.r]+=v}
   let ex=0,inc=0,tax=0;const det=[];
-  for(const r of [10,8]){
+  for(const r of [10,8,1]){
     const v=sum[r];if(!v)continue;
     let e,t;
     if(kind==='ex'){e=v;t=R(v*r/100,m)}
@@ -101,7 +109,7 @@ function calc(){
   $('o-tax').textContent=tax.toLocaleString()+'円';
   $('detail').textContent=det.join('／');
   // 割引計算へ引きつぐ（税率が1つなら税抜＋税率、まざっていれば税込の合計）
-  const rs=[10,8].filter(r=>sum[r]>0);
+  const rs=[10,8,1].filter(r=>sum[r]>0);
   $('hand').hidden=!(inc>0);
   if(inc>0){const one=rs.length===1&&kind==='ex';
     $('towari').href='waribiki.html?price='+(one?ex:inc)+'&tax='+(one?'ex'+rs[0]:'in')+'&rnd='+m}
@@ -116,7 +124,7 @@ $('clear').onclick=()=>{items=[{v:'',r:10}];render()};
 $('kind').onchange=calc;$('rnd').onchange=calc;
 render();
 if(fromWari){const p=document.createElement('p');p.className='note';
-  p.textContent=fromWari==='in'?'「割引計算」で出した割引後の値段（税込）を入れました。税率は10%にしています。食べ物・飲み物なら8%に変えてください。':'「割引計算」で出した割引後の値段（税抜）を入れました。';
+  p.textContent=fromWari==='in'?'「割引計算」で出した割引後の値段（税込）を入れました。税率は10%にしています。食べ物・飲み物なら'+FOOD+'%に変えてください。':'「割引計算」で出した割引後の値段（税抜）を入れました。';
   $('items').before(p)}
 </script>
 <script src="../common.js"></script>

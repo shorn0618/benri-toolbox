@@ -32,8 +32,8 @@ table.hy th:first-child,table.hy td:first-child{text-align:left}
     <input id="p" type="number" inputmode="numeric" min="0" placeholder="例: 3980"><span class="unit">円</span>
     <button type="button" class="i" data-tip="割引される前の値段です。値札に書いてある金額をそのまま入れてください。" aria-label="説明">i</button></label>
   <label>値段の表示
-    <select id="tax"><option value="in">税込の値段</option><option value="ex10">税抜の値段（10%）</option><option value="ex8">税抜の値段（8%・食品）</option></select>
-    <button type="button" class="i" data-tip="値札が「税込」か「税抜」かを選びます。税抜を選ぶと、レジで払う税込の金額も出します。食べ物・飲み物（お酒と外食をのぞく）は8%です。" aria-label="説明">i</button></label>
+    <select id="tax"><option value="in">税込の値段</option><option value="ex10">税抜の値段（10%）</option><option value="ex8">税抜の値段（8%・食べ物）</option><option value="ex1">税抜の値段（1%・食べ物 2027年4月から）</option></select>
+    <button type="button" class="i" data-tip="値札が「税込」か「税抜」かを選びます。税抜を選ぶと、レジで払う税込の金額も出します。食べ物・飲み物（お酒と外食をのぞく）は、2027年3月31日まで8%、2027年4月1日から2029年3月31日までは1%です。" aria-label="説明">i</button></label>
   <label>割引の種類
     <select id="kind"><option value="pct">〇%オフ</option><option value="wari">〇割引</option><option value="yen">〇円引き</option><option value="second">2点目〇%オフ（半額など）</option><option value="rev">何%オフか調べる</option></select>
     <button type="button" class="i" data-tip="お店の表示に合わせて選びます。「3割引」は30%オフと同じです。「2点目半額」は、2点目の割引を50%にします。「何%オフか調べる」は、元の値段と割引後の値段から割引率を出します。" aria-label="説明">i</button></label>
@@ -75,7 +75,7 @@ table.hy th:first-child,table.hy td:first-child{text-align:left}
 <p>セールの値札を見て「結局いくらになるの？」と思ったときに使う計算ツールです。<b>元の値段</b>と割引を入れると、割引後の値段・レジで払う金額・安くなった金額がすぐに出ます。割引の種類は<mark class="t">〇%オフ</mark>、<mark class="t">〇割引</mark>、〇円引き、<mark class="t">2点目半額</mark>、何%オフか調べる、の5つから選べます。<mark class="k">「3割引」は30%オフと同じ</mark>で、「元の値段×0.7」が割引後の値段です。</p>
 <p>「30%オフからさらに10%オフ」のような<mark class="t">重ね割引</mark>は、「さらに」の欄に10を入れてください。重ね割引は、割引したあとの値段からもう一度割り引くので、<mark class="k">合わせて40%オフではなく37%オフ</mark>になります。下の「実質の割引率」で本当の割引率がわかります。</p>
 <p>値札に「3,980円→2,780円」とだけ書いてあるときは、割引の種類で<b>何%オフか調べる</b>を選んでください。<mark class="k">「実質の割引率」に何%オフかが出る</mark>ので、「全品30%オフ」のお店とどちらがお得か、すぐにくらべられます。</p>
-<p>「2点目半額」は、2つ買うと2点目が50%オフになるセールです。<mark class="k">2つ合わせると実質25%オフ</mark>なので、1つだけほしいときは25%オフ以上のほかのセールのほうがお得かもしれません。値段が税抜で書かれているお店では、「値段の表示」で税抜を選ぶと、消費税をふくめた<b>支払う金額</b>も計算します。食べ物・飲み物（お酒と外食をのぞく）は<mark class="t">軽減税率</mark>の8%です。</p>
+<p>「2点目半額」は、2つ買うと2点目が50%オフになるセールです。<mark class="k">2つ合わせると実質25%オフ</mark>なので、1つだけほしいときは25%オフ以上のほかのセールのほうがお得かもしれません。値段が税抜で書かれているお店では、「値段の表示」で税抜を選ぶと、消費税をふくめた<b>支払う金額</b>も計算します。食べ物・飲み物（お酒と外食をのぞく）は<mark class="t">軽減税率</mark>で、2027年3月31日まで8%、<b>2027年4月1日から2029年3月31日までは1%</b>です（2026年12月に、国税庁のQ&Aで確認）。</p>
 <p>1円未満の端数は、多くのお店で切り捨てですが、お店によっては四捨五入や切り上げのこともあるので、レジの金額とずれるときは「端数の処理」を変えてみてください。入力した数字はこのページの中だけで計算し、どこにも送信しません。</p>
 <p>割引後の値段の<mark class="t">消費税</mark>がいくらかを知りたいときや、ほかの商品と合わせた合計を出したいときは、<b>割引後の値段を「消費税計算」で見る</b>ボタンを押してください。<mark class="k">割引後の値段が入った状態で消費税計算のページが開きます</mark>。消費税計算のページからも、計算した金額をこのページの「元の値段」に引きつげます。</p>
 </section>
@@ -93,6 +93,10 @@ const $=id=>document.getElementById(id);
 const num=id=>{const v=parseFloat($(id).value);return isFinite(v)&&v>0?v:0};
 const R=(x,m)=>m==='ceil'?Math.ceil(x-1e-9):m==='round'?Math.round(x):Math.floor(x+1e-9);
 const yen=v=>v.toLocaleString()+'円';
+// 飲食料品の税率: 2027/4/1〜2029/3/31 は1%、その前後は8%。いまの税率を上に出す（国税庁Q&A 令和8年12月で確認）
+{const d=new Date(),y=d.getFullYear()*1e4+(d.getMonth()+1)*100+d.getDate(),o=v=>$('tax').querySelector(`[value=${v}]`);
+  if(y>=20270401&&y<20290401){o('ex1').textContent='税抜の値段（1%・食べ物）';o('ex8').textContent='税抜の値段（8%・定期購読の新聞）';o('ex8').before(o('ex1'))}
+  else if(y>=20290401)o('ex1').textContent='税抜の値段（1%・食べ物 2029年3月まで）'}
 const LBL={pct:['割引','%','何%安くなるかを入れます。例: 20%オフなら「20」。'],
   wari:['割引','割','何割安くなるかを入れます。例: 3割引なら「3」（30%オフと同じ）。'],
   yen:['値引き','円','何円安くなるかを入れます。例: 500円引きなら「500」。'],
@@ -106,7 +110,7 @@ function setKind(){
 }
 function calc(){
   const m=$('rnd').value,k=$('kind').value,tx=$('tax').value;
-  const rate=tx==='ex10'?10:tx==='ex8'?8:0;
+  const rate=tx==='ex10'?10:tx==='ex8'?8:tx==='ex1'?1:0;
   const toIn=v=>rate?R(v*(100+rate)/100,m):v;
   const p=num('p'),p2=k==='second'?num('p2'):0;
   let d1=num('d1'),d2=k==='rev'?0:Math.min(num('d2'),100);const warn=[];
@@ -147,13 +151,13 @@ function calc(){
 $('kind').addEventListener('change',setKind);
 $('same').onclick=()=>{$('p2').value=$('p').value;calc()};
 setKind();
-// 「消費税計算」から来たとき（?price=金額&tax=in|ex10|ex8）。前回の入力を呼び出したあとで上書きする
+// 「消費税計算」から来たとき（?price=金額&tax=in|ex10|ex8|ex1）。前回の入力を呼び出したあとで上書きする
 document.addEventListener('DOMContentLoaded',()=>{
   const q=new URLSearchParams(location.search);if(!q.has('price'))return;
   const set=(id,v)=>{$(id).value=v;$(id).dispatchEvent(new Event('input',{bubbles:true}));$(id).dispatchEvent(new Event('change',{bubbles:true}))};
   const t=q.get('tax');
   set('p',Math.max(0,Math.floor(+q.get('price')||0))||'');
-  set('tax',['in','ex10','ex8'].includes(t)?t:'in');
+  set('tax',['in','ex10','ex8','ex1'].includes(t)?t:'in');
   if(['floor','round','ceil'].includes(q.get('rnd')))set('rnd',q.get('rnd'));
   const p=document.createElement('p');p.className='note';
   p.textContent='「消費税計算」で出した金額を「元の値段」に入れました。割引の種類と数字を入れてください。';
