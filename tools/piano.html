@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ピアノ（画面でひける鍵盤・無料）｜録音、光る鍵で練習、和音もひける！ | べんりツール箱</title>
+<meta name="description" content="スマホやパソコンの画面ですぐひける無料のピアノ鍵盤！同時に押して和音、録音とくり返し再生、つぎの鍵が光る練習12曲（きらきら星・かえるの合唱など）、ドレミ表示、オルガンやオルゴールの音も可能。アプリも登録も不要。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.note{font-size:.85rem;color:var(--sub)}
+.opts>div{min-width:0}
+.opts h3{font-size:.95rem;margin:4px 0 0;display:flex;align-items:center;gap:6px}
+.md{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0 12px}
+.md.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.md label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-align:center;min-height:46px;padding:6px 4px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:700;font-size:.9rem;line-height:1.35;cursor:pointer}
+.md small{font-weight:500;font-size:.72rem;color:var(--sub)}
+.md input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0}
+.md label:has(input:checked){background:var(--accent);color:#fff;border-color:var(--accent)}
+.md label:has(input:checked) small{color:#dbeafe}
+.md label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts .md{margin:0}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g2>div{min-width:0}
+.tm{display:flex;align-items:center;gap:6px}
+.opts .tm input{width:100%;min-width:0;font-size:16px}
+.opts select{width:100%;font-size:16px}
+.tm span{flex:none;font-size:.9rem;white-space:nowrap}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.quick button{padding:6px 11px;font-size:.84rem;min-height:36px;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.7rem;font-weight:800;color:#1d4ed8;line-height:1.35;overflow-wrap:anywhere}
+.res .big small{font-size:.95rem;font-weight:600;color:var(--sub)}
+.res .sub{margin:6px 0 0;font-size:.92rem;line-height:1.8}
+.res svg{display:block;width:100%;height:auto;margin:10px 0 2px}
+.res ol,.res ul{margin:8px 0 0;padding-left:1.4em;line-height:1.8;font-size:.95rem}
+.warn{color:#b45309;font-weight:700;line-height:1.6;margin:6px 0 0;font-size:.92rem}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+.tw table{width:100%;border-collapse:collapse;font-size:.9rem}
+.tw th,.tw td{border-bottom:1px solid var(--line);padding:8px;text-align:right;white-space:nowrap}
+.tw th:first-child,.tw td:first-child{text-align:left}
+.tw th{background:#f8fafc;color:var(--sub);font-size:.8rem}
+.tw tr:last-child td{border-bottom:0}
+.tw tr.on td{background:#eff6ff;font-weight:700}
+.md.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g2{align-items:end}
+@media(max-width:350px){.md label{font-size:.8rem}.md small{font-size:.66rem}}
+main{padding-top:10px}.h1row h1{font-size:1.15rem;white-space:nowrap}main p.lead{margin:0 0 4px;font-size:.84rem}.lbl{margin-bottom:4px}[hidden]{display:none!important}
+#app{--p:#e2e8f3;--t:#1f2328;background:var(--p);color:var(--t);border-radius:16px;padding:8px;margin:0 -8px 12px}#app[data-lk=dark]{--p:#18181b;--t:#fafafa}#app[data-lk=color]{--p:#fff1d6}
+#hd{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:6px;align-items:center}#rg{text-align:center;font-weight:700;font-size:.8rem;line-height:1.2}#app #hd button,#app #b2 button{min-height:44px;padding:2px 10px;background:#fff;color:#1f2328;font-weight:700;font-size:.86rem;touch-action:manipulation}#app button:disabled{opacity:.4}
+#ms{text-align:center;font-weight:700;font-size:.84rem;margin:4px 0;line-height:1.4;min-height:1.4em}
+#sp{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-bottom:6px}#sp span{background:#fff;color:#1f2328;border-radius:8px;text-align:center;font-weight:700;font-size:.8rem;padding:3px 0;white-space:nowrap;overflow:hidden}#sp .dn{opacity:.4}#sp .nw{background:#facc15}
+#kb{position:relative;height:260px;border-radius:4px 4px 10px 10px;overflow:hidden;background:#0f172a;border-top:6px solid #7f1d1d;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;cursor:pointer}#kb i{position:absolute;top:0;font-style:normal;pointer-events:none}
+#kb .w{bottom:0;background:linear-gradient(#f1f3f6,#fff 12%);border:1px solid #94a3b8;border-top:0;border-radius:0 0 8px 8px;box-shadow:inset 0 -7px 0 #dbe1ea;color:#1f2328;display:flex;align-items:flex-end;justify-content:center;padding-bottom:12px}#kb b{font-size:.84rem;line-height:1.1;text-align:center}#kb b small{display:block;font-size:.6rem;color:#dc2626}
+#kb .k{height:62%;background:linear-gradient(#1f2937,#0b0f19 80%);border-radius:0 0 6px 6px;box-shadow:inset 0 -6px 0 #374151,0 3px 4px #0006;z-index:2}
+[data-lk=color] #kb .c0{background:#fca5a5;box-shadow:inset 0 -7px 0 #00000018}[data-lk=color] #kb .c2{background:#fdba74;box-shadow:inset 0 -7px 0 #00000018}[data-lk=color] #kb .c4{background:#fde047;box-shadow:inset 0 -7px 0 #00000018}[data-lk=color] #kb .c5{background:#86efac;box-shadow:inset 0 -7px 0 #00000018}[data-lk=color] #kb .c7{background:#67e8f9;box-shadow:inset 0 -7px 0 #00000018}[data-lk=color] #kb .c9{background:#93c5fd;box-shadow:inset 0 -7px 0 #00000018}[data-lk=color] #kb .c11{background:#d8b4fe;box-shadow:inset 0 -7px 0 #00000018}
+#app #kb .w.on{background:#93c5fd;box-shadow:inset 0 -3px 0 #3b82f6}#app #kb .k.on{background:#2563eb;box-shadow:inset 0 -3px 0 #1d4ed8}#app #kb .nx:not(.on){background:#fde047;box-shadow:inset 0 0 0 3px #ca8a04;animation:nx 1s infinite}#app[data-lk=color] #kb .nx:not(.on){background:#fff;box-shadow:inset 0 0 0 5px #dc2626}@keyframes nx{50%{filter:brightness(.88)}}
+#b2{display:grid;grid-template-columns:1fr 1fr 1.6fr;gap:6px;margin-top:8px}#app #b2 button{min-height:50px;padding:2px}#app #b2 .rec{background:#dc2626;color:#fff}
+#app.big{position:fixed;inset:0;z-index:60;margin:0;border-radius:0;display:flex;flex-direction:column;padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}#app.big #kb{flex:1;height:auto!important;min-height:0}html.nos{overflow:hidden}@media(max-height:480px){#app.big #ms{margin:1px 0;font-size:.78rem}#app.big #hd button,#app.big #b2 button{min-height:36px}#app.big #b2{margin-top:5px}}
+.pr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.pr select{min-height:46px;width:100%}.pr button{min-height:46px;font-weight:700}
+.sg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;background:#e9eef5;border-radius:12px;padding:3px}.sg button{min-height:44px;background:transparent;color:var(--sub);font-weight:700;font-size:.8rem;padding:2px;white-space:nowrap}.sg [aria-pressed=true]{background:#fff;color:var(--text);box-shadow:0 1px 4px #0003}.opts .cv{display:inline-flex;flex-wrap:nowrap;align-items:center;gap:8px;font-weight:700;font-size:.92rem;min-height:44px}.cv input{width:22px;height:22px;margin:0}
+@media(max-width:350px){.sg button{font-size:.7rem}#app #hd button,#app #b2 button{font-size:.75rem;padding:2px 6px}#rg{font-size:.7rem}#kb b{font-size:.72rem}}@media(prefers-reduced-motion:reduce){#app #kb .nx{animation:none}}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>ピアノ</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">押せば鳴る、画面の鍵盤！</p>
+<div id="app"><div id="hd"><button type="button" id="lw" aria-label="1オクターブ下へ">◀&#xFE0E; 低く</button><span id="rg"></span><button type="button" id="hi" aria-label="1オクターブ上へ">高く ▶&#xFE0E;</button><button type="button" id="bg">⛶ 大きく</button></div>
+<p id="ms" role="status"></p><div id="sp" role="img" hidden></div>
+<div id="kb" role="application" aria-label="鍵盤。パソコンではAからはじまるキーでもひけます"></div>
+<div id="b2"><button type="button" id="rc">● 録音</button><button type="button" id="pl">▶ 再生</button><button type="button" id="ls">💡 光る鍵で練習</button></div></div>
+<div class="opts"><p class="note" style="margin:0">※入力するところはありません。録音は、この端末の中だけに残ります。</p>
+<div><div class="lbl"><label for="sg">練習する曲</label> <button type="button" class="i" data-tip="「💡 光る鍵で練習」を押すと、つぎに押す鍵が光ります。まちがえても、正しい鍵を押すまで待ってくれます。「お手本」は、曲を最後まで聞かせてくれます。" aria-label="説明">i</button></div><div class="pr"><select id="sg"></select><button type="button" id="dm">▶ お手本</button></div></div>
+<div><div class="lbl">音の種類 <button type="button" class="i" data-tip="ピアノとオルゴールは、だんだん小さくなって消える音です。オルガンとゲーム音は、押しているあいだ鳴り続けます。どれもこの画面の中で作った音で、本物の楽器の録音ではありません。" aria-label="説明">i</button></div><div id="ss" class="sg" role="group" aria-label="音の種類"><button type="button" data-v="piano">🎹 ピアノ</button><button type="button" data-v="organ">オルガン</button><button type="button" data-v="box">オルゴール</button><button type="button" data-v="game">ゲーム音</button></div></div>
+<div><label class="cv"><input type="checkbox" id="pd"> 音をのばす</label> <button type="button" class="i" data-tip="本物のピアノの右のペダルと同じはたらきです。指をはなしても、音が自然に消えるまで残ります。ピアノの音のときに使えます。" aria-label="説明">i</button> <label class="cv"><input type="checkbox" id="lo"> 録音をくり返す</label> <button type="button" class="i" data-tip="「再生」で、録音を最後まで流したら、また最初から流します。伴奏を録音して、くり返しながらメロディーを重ねてひけます。" aria-label="説明">i</button></div>
+<div><div class="lbl">鍵の数 <button type="button" class="i" data-tip="白い鍵の数です。8こは鍵が太くて、小さい子でも押しやすくなります。15こは2オクターブ分で、スマホを横にしたときや、パソコン・タブレットに向いています。" aria-label="説明">i</button></div><div id="sn" class="sg" role="group" aria-label="鍵の数"><button type="button" data-v="8">8 太い</button><button type="button" data-v="10">10 ふつう</button><button type="button" data-v="15">15 広い</button></div></div>
+<div><div class="lbl">鍵の文字 <button type="button" class="i" data-tip="白い鍵に書く、音の名前です。●は、ピアノのまんなかのドです。" aria-label="説明">i</button></div><div id="sl" class="sg" role="group" aria-label="鍵の文字"><button type="button" data-v="1">ドレミ</button><button type="button" data-v="2">CDE</button><button type="button" data-v="0">なし</button></div></div>
+<div><div class="lbl">見た目 <button type="button" class="i" data-tip="いつでも変えられます。「カラフル」は、音ごとに鍵の色がちがいます。" aria-label="説明">i</button></div><div id="lk" class="sg" role="group" aria-label="見た目"><button type="button" data-v="light">☀️ 明るい</button><button type="button" data-v="dark">🎩 黒</button><button type="button" data-v="color">🌈 カラフル</button></div></div></div>
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>思い出したメロディーを、その場で鳴らす</h2>
+<p>帰り道にふと浮かんだ曲。楽譜は読めないけれど、最初の音がどれか探してみたい。そんなとき、スマホを開いて鍵盤を押せば、すぐに音が出ます。インストールも登録もいらない、無料の<mark class="t">ピアノ</mark>です。指を2本、3本と同時に置けば<b>和音</b>になり、すべらせると流れるように鳴ります。</p>
+<h2>はじめての1曲は「光る鍵で練習」から</h2>
+<p>曲をえらんで<b>💡 光る鍵で練習</b>を押すと、つぎに押す鍵が黄色く光ります。<mark class="k">正しい鍵を押すまで待ってくれるので、自分の速さで進められます。</mark>先に「お手本」を聞いてリズムをつかむと、ぐっとひきやすくなります。「きらきら星」「かえるの合唱」は、同じ音が続くので、小さい子の1曲目にも向いています。</p>
+<h2>録音して、くり返して、重ねる</h2>
+<p><b>● 録音</b>を押してひくと、押した鍵とタイミングを5分まで覚えます。「録音をくり返す」にチェックを入れて再生すれば、低い音の伴奏を流しながら、上にメロディーを重ねられます。新しく録音すると、前の録音は入れかわります。</p>
+<h2>こんなときに</h2>
+<table><tr><th>場面</th><th>おすすめの設定</th></tr><tr><td>小さい子と遊ぶ</td><td>鍵の数8・カラフル・ドレミ</td></tr><tr><td>合唱やカラオケの音とり</td><td>オルガン（押しているあいだ鳴る）</td></tr><tr><td>両手でひいてみる</td><td>「大きく」を押して、スマホを横に</td></tr><tr><td>コードを確かめる</td><td>鍵の文字を CDE に</td></tr></table>
+<h2>パソコンのキーボードでもひけます</h2>
+<p><b>A S D F G H J K</b> がドレミファソラシド、その上の <b>W E T Y U</b> が黒い鍵です。キーボードによっては、3つ以上同時に押すと、鳴らないキーが出ることがあります。</p>
+<h2>音が出ないとき</h2>
+<ul><li>iPhoneは、横のスイッチやコントロールセンターの<b>消音モード</b>を切ってみてください</li><li>音量を上げて、もう一度鍵を押してください</li><li>ワイヤレスのイヤホンは、少しおくれて聞こえます。ひくときは、本体のスピーカーか有線がおすすめです</li></ul>
+<p>音はこの画面の中で計算して作っています。録音は端末の中だけに残り、どこにも送りません。練習の曲は、著作権の期間が終わった曲と、昔から伝わる民謡などのメロディーだけを入れています。コードの押さえ方は<a href="chord.html">コード</a>、楽譜の読み方は<a href="gakufu.html">楽譜</a>、テンポをはかるなら<a href="bpm.html">BPM</a>もどうぞ。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>鍵盤を押すと、音が出ます。同時に押すと和音です。</li><li>「光る鍵で練習」で、曲をひいてみます。</li><li>「録音」と「再生」で、自分の演奏を聞けます。</li></ol>
+  <div class="tips">💡 スマホを横にして「大きく」を押すと、両手でひけます。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+const $=id=>document.getElementById(id),KEY='benri-piano-v1',one=(v,a,d)=>a.includes(v)?v:d,SEMI=[0,2,4,5,7,9,11];
+/* 白い鍵は 番号w=オクターブ×7+何番目 で数える（まんなかのド=28）。音の高さmはMIDIの番号（まんなかのド=60） */
+const midi=w=>12*((w/7|0)+1)+SEMI[w%7],DO=['ド','ド♯','レ','レ♯','ミ','ファ','ファ♯','ソ','ソ♯','ラ','ラ♯','シ'],CD=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'],hz=m=>440*2**((m-69)/12);
+/* 曲。小文字=まんなかのオクターブ、大文字=1つ上、','=1つ下、'#'=半音上、数字=拍の長さ。著作権の切れた曲・民謡のメロディーだけ */
+const SG=[['kira','きらきら星',110,'c c g g a a g2|f f e e d d c2|g g f f e e d2|g g f f e e d2|c c g g a a g2|f f e e d d c2'],['kaeru','かえるの合唱',120,'c d e f|e d c2|e f g a|g f e2|c2 c2|c2 c2|c.5 c.5 d.5 d.5 e.5 e.5 f.5 f.5|e d c2'],['mary','メリーさんのひつじ',120,'e1.5 d.5 c d|e e e2|d d d2|e g g2|e1.5 d.5 c d|e e e2|d d e d|c4'],['bun','ぶんぶんぶん',110,'g f e2|d.5 e.5 f.5 d.5 c2|e.5 f.5 g.5 e.5 d.5 e.5 f.5 d.5|e.5 f.5 g.5 e.5 d.5 e.5 f.5 d.5|g f e2|d.5 e.5 f.5 d.5 c2'],['cho','ちょうちょう',120,'g e e2|f d d2|c d e f|g g g2|g e e e|f d d d|c e g g|e e e2|d d d d|d e f2|e e e e|e f g2|g e e e|f d d d|c e g g|e e e2'],['london','ロンドン橋',120,'g1.5 a.5 g f|e f g2|d e f2|e f g2|g1.5 a.5 g f|e f g2|d2 g2|e c3'],['chime','学校のチャイム',70,'e c d g,|g, d e c'],['yorokobi','よろこびの歌',116,'e e f g|g f e d|c c d e|e1.5 d.5 d2|e e f g|g f e d|c c d e|d1.5 c.5 c2'],['jingle','ジングルベル',150,'e e e2|e e e2|e g c1.5 d.5|e4|f f f1.5 f.5|f e e e.5 e.5|e d d e|d2 g2|e e e2|e e e2|e g c1.5 d.5|e4|f f f1.5 f.5|f e e e.5 e.5|g g f d|c4'],['alps','アルプス一万尺',170,'c c d e|c e d2|c c d e|c2 b,2|c c d e|f e d c|b, g, a, b,|c2 c2'],['birthday','ハッピーバースデー',110,'c.75 c.25|d c f|e2 c.75 c.25|d c g|f2 c.75 c.25|C a f|e d a#.75 a#.25|a f g|f2'],['sakura','さくらさくら',84,'a a b2|a a b2|a b C b|a b.5 a.5 f2|e c e f|e e.5 c.5 b,2|a b C b|a b.5 a.5 f2|e c e f|e e.5 c.5 b,2|a a b2|a a b2|e f b.5 a.5 f|e4']];
+const parse=s=>s.split(/[ |]+/).map(x=>{const[,c,o,q,l]=x.match(/^([a-gA-G])(,?)(#?)([\d.]*)$/),u=c<'a';return{m:60+SEMI['cdefgab'.indexOf(c.toLowerCase())]+(u?12:0)-(o?12:0)+(q?1:0),l:l?+l:1}});
+/* 音づくり: ピアノとオルゴールは、倍音ごとにちがう速さで小さくなる波を足して作る */
+function wave(k,m,R=44100){const f=hz(m),bx=k==='box',T=bx?1.1*2**((72-m)/24):Math.min(3.6,Math.max(.35,2.4*2**((60-m)/22))),n=Math.floor(R*Math.min(4,T*3.2)),o=new Float32Array(n),P=[];if(bx)P.push([1,1,1],[2,.12,.6],[5.4,.22,.1]);else for(let i=1;i<=12;i++)P.push([i*Math.sqrt(1+.00035*i*i),(i===7?.4:1)/i**(m<55?.95:1.35),1/(1+.42*(i-1))]);
+  for(const[r,a,d]of P){const w=2*Math.PI*f*r/R;if(f*r>R*.4)continue;const c=2*Math.cos(w);let s1=-Math.sin(w),s2=-Math.sin(2*w);/* sin のくり返し計算 */let e1=a*(bx?0:.62),e2=a*(bx?1:.38);const g1=Math.exp(-1/(R*T*d*.22)),g2=Math.exp(-1/(R*T*d));for(let i=0;i<n;i++){const s=c*s1-s2;s2=s1;s1=s;o[i]+=s*(e1+e2);e1*=g1;e2*=g2}}
+  let p=0;for(let i=0;i<n;i++){if(i<90)o[i]*=i/90;if(n-i<2000)o[i]*=(n-i)/2000;const a=Math.abs(o[i]);if(a>p)p=a}for(let i=0;i<n;i++)o[i]*=.5/p;return o}
+/* ---- */
+let st={n:innerWidth>640?15:10,lo:28,lb:1,snd:'piano',look:'light',ped:0,loop:0,rec:[],song:'kira'},ac=null,out=null,BF={},ON=new Map(),lit=new Map(),REC=null,PL=null,LS=null,pw={};
+const okR=r=>Array.isArray(r)&&r.length<8000&&r.every(e=>Array.isArray(e)&&e[0]>=0&&e[0]<=6e5&&Number.isInteger(e[1])&&e[1]>20&&e[1]<109&&(e[2]===0||e[2]===1));
+try{const v=JSON.parse(localStorage.getItem(KEY));if(v){st.n=one(v.n,[8,10,15],st.n);if(Number.isInteger(v.lo)&&v.lo>=14&&v.lo<=42)st.lo=v.lo;st.lb=one(v.lb,[0,1,2],1);st.snd=one(v.snd,['piano','organ','box','game'],'piano');st.look=one(v.look,['light','dark','color'],'light');st.ped=v.ped?1:0;st.loop=v.loop?1:0;if(okR(v.rec))st.rec=v.rec;st.song=one(v.song,SG.map(s=>s[0]),'kira')}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}},msg=x=>$('ms').textContent=x;
+function audio(){if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive'});const c=ac.createDynamicsCompressor();c.threshold.value=-14;c.ratio.value=6;c.attack.value=.002;c.release.value=.15;out=ac.createGain();out.gain.value=.75;const w=ac.createWaveShaper(),q=new Float32Array(1025);for(let i=0;i<1025;i++){const x=(i/512-1)*2;q[i]=Math.tanh(x)*.98}w.curve=q;/* たくさん同時に鳴らしても、音が割れないように */const h=ac.createGain();h.gain.value=.5;out.connect(c);c.connect(h);h.connect(w);w.connect(ac.destination);for(const[k,a]of[['organ',[0,1,.55,.35,.3,.05,.16,0,.14]],['game',[0,1,0,.33,0,.2,0,.14]]])pw[k]=ac.createPeriodicWave(new Float32Array(a.length),new Float32Array(a))}if(ac.state!=='running')ac.resume();return ac}
+function sound(m){const k=st.snd,a=audio(),t=a.currentTime,g=a.createGain();let s;g.connect(out);if(k==='piano'||k==='box'){const id=k+m;if(!BF[id]){const w=wave(k,m);BF[id]=a.createBuffer(1,w.length,44100);BF[id].getChannelData(0).set(w)}s=a.createBufferSource();s.buffer=BF[id];g.gain.value=1}else{s=a.createOscillator();s.setPeriodicWave(pw[k]);s.frequency.value=hz(m);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(k==='game'?.16:.2,t+.012)}s.connect(g);s.start(t);return{s,g,t,k}}
+function hush(v,now){const a=ac,hold=v.k==='piano'||v.k==='box';if(!now&&hold&&(st.ped||v.k==='box'))return;/* のばす */const t=Math.max(a.currentTime,a.state==='running'?0:v.t+.35),r=hold?.16:.05;try{v.g.gain.cancelScheduledValues(t);v.g.gain.setTargetAtTime(0,t,r/2);v.s.stop(t+r*4)}catch(e){}}
+/* iPhoneでは指をはなすまで音を出せないことがあるので、はなしたときにもう一度起こす */
+/* --- 鍵盤 --- */
+let KW=[],KB=[],NN=10;const kb=$('kb');
+function count(){const b=$('app').classList.contains('big');return b&&innerWidth>innerHeight?Math.max(15,st.n):st.n}
+function build(){NN=count();if(LS){const w=LS.q.map(x=>x.m),a=Math.min(...w),b=Math.max(...w);let lo=28;while(midi(lo)>a)lo--;while(midi(lo+NN-1)<b){if(midi(lo+1)<=a)lo++;else NN++}st.lo=lo}st.lo=Math.max(14,Math.min(50-NN,st.lo));KW=[];KB=[];let h='';for(let i=0;i<NN;i++){const w=st.lo+i,m=midi(w);KW.push(m);h+=`<i class="w c${m%12}" data-m="${m}" style="left:${i/NN*100}%;width:${100/NN}%"><b>${lab(m)}</b></i>`}for(let i=0;i<NN;i++){const w=st.lo+i,m=midi(w)+1;if(i<NN-1&&[0,1,3,4,5].includes(w%7)){KB.push([i+1,m]);h+=`<i class="k" data-m="${m}" style="left:${(i+.7)/NN*100}%;width:${60/NN}%"></i>`}}kb.innerHTML=h;const c=m=>DO[m%12]+(Math.floor(m/12)-1);$('rg').textContent=`${c(KW[0])} 〜 ${c(KW[NN-1])}`;$('lw').disabled=st.lo<=14||!!LS;$('hi').disabled=st.lo>=50-NN||!!LS;lamp();for(const[m,n]of lit)n>0&&key(m).forEach(e=>e.classList.add('on'))}
+const lab=m=>{const s=st.lb===1?DO[m%12]:st.lb===2?CD[m%12]:'';return s+(m===60&&s?'<small>●</small>':'')},key=m=>kb.querySelectorAll(`[data-m="${m}"]`);
+function at(x,y){const r=kb.getBoundingClientRect(),u=(x-r.left)/r.width*NN;if(u<0||u>=NN||y<r.top||y>r.bottom)return null;if(y-r.top<r.height*.62)for(const[p,m]of KB)if(Math.abs(u-p)<=.32)return m;return KW[Math.floor(u)]}
+const shine=(m,d)=>{const n=Math.max(0,(lit.get(m)||0)+d);lit.set(m,n);key(m).forEach(e=>e.classList.toggle('on',n>0))};
+function down(id,m){const v=sound(m);ON.set(id,{m,v});shine(m,1);log(m,1);if(LS&&!PL)hit(m)}
+function up(id){const o=ON.get(id);if(!o)return;ON.delete(id);if(o.v)hush(o.v);if(o.m!==null){shine(o.m,-1);log(o.m,0)}}
+kb.addEventListener('pointerdown',e=>{if(e.button)return;e.preventDefault();if(PL&&LS)halt();const m=at(e.clientX,e.clientY);if(m===null)return;try{kb.setPointerCapture(e.pointerId)}catch(x){}up(e.pointerId);down(e.pointerId,m)});
+kb.addEventListener('pointermove',e=>{const o=ON.get(e.pointerId);if(!o)return;const m=at(e.clientX,e.clientY);if(m===null||m===o.m||LS)return;up(e.pointerId);down(e.pointerId,m)});
+for(const k of['pointerup','pointercancel','lostpointercapture'])kb.addEventListener(k,e=>{if(ac&&ac.state!=='running')ac.resume();up(e.pointerId)});kb.addEventListener('contextmenu',e=>e.preventDefault());
+/* パソコンのキー: A S D F…が白い鍵、W E T Y U…が黒い鍵 */
+const PC=['KeyA','KeyW','KeyS','KeyE','KeyD','KeyF','KeyT','KeyG','KeyY','KeyH','KeyU','KeyJ','KeyK','KeyO','KeyL','KeyP','Semicolon'];
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('app').classList.contains('big'))return big(0);const i=PC.indexOf(e.code);if(i<0||e.repeat||e.ctrlKey||e.metaKey||e.altKey||e.isComposing||e.target.closest('input,select,textarea,dialog')||document.querySelector('dialog[open]')||ON.has(e.code))return;e.preventDefault();if(PL&&LS)halt();down(e.code,midi(Math.ceil(st.lo/7)*7)+i)});addEventListener('keyup',e=>up(e.code));
+function quiet(){for(const[id,o]of[...ON]){if(o.v)hush(o.v,1);if(o.m!==null)shine(o.m,-1);ON.delete(id)}}addEventListener('blur',quiet);document.addEventListener('visibilitychange',()=>{if(document.hidden){if(REC)recEnd();halt();quiet()}});
+/* --- 録音と再生 --- */
+function log(m,o){if(!REC||PL)return;const t=Math.round(performance.now());if(REC.t0===null){if(!o)return;REC.t0=t}if(t-REC.t0>3e5||REC.e.length>7000)return recEnd('5分までなので、録音を終わりました。');REC.e.push([t-REC.t0,m,o])}
+function recEnd(x){const r=REC;REC=null;if(r&&r.e.length){st.rec=r.e;save();msg(x||'録音しました。「▶ 再生」で聞けます。')}else msg('音がなかったので、前の録音をそのまま残しました。');ui()}
+$('rc').onclick=()=>{if(REC){quiet();return recEnd()}halt();REC={t0:null,e:[]};msg('● 録音中。ひきはじめから録音します。');ui()};
+/* ev=[ミリ秒, 高さ, 1押す/0はなす]。1つの時計で順に鳴らす */
+function play(ev,end,loop){halt();quiet();if(!ev.length)return;audio();const p=PL={i:0,t0:performance.now()+120,on:new Map(),tm:0},dur=ev[ev.length-1][0];const tick=()=>{if(PL!==p)return;const now=performance.now()-p.t0;while(p.i<ev.length&&ev[p.i][0]<=now){const[,m,o]=ev[p.i++],v=p.on.get(m);if(v){hush(v);p.on.delete(m);shine(m,-1)}if(o){p.on.set(m,sound(m));shine(m,1)}}if(p.i>=ev.length){if(loop&&st.loop){p.i=0;p.t0+=dur+500}else{halt();end&&end();return}}p.tm=setTimeout(tick,Math.max(1,Math.min(200,ev[p.i][0]-(performance.now()-p.t0))))};tick();ui()}
+function halt(){const p=PL;if(!p)return;PL=null;clearTimeout(p.tm);for(const[m,v]of p.on){hush(v,1);shine(m,-1)}ui()}
+$('pl').onclick=()=>{if(PL&&!LS){halt();msg('');return}if(LS)leave();play(st.rec,()=>msg('おわりました。'),1);msg('録音を再生しています。')};
+/* --- 曲の練習 --- */
+const cur=()=>SG.find(s=>s[0]===st.song);
+function lamp(){kb.querySelectorAll('.nx').forEach(e=>e.classList.remove('nx'));if(!LS||PL||LS.i>=LS.q.length)return;key(LS.q[LS.i].m).forEach(e=>e.classList.add('nx'))}
+function strip(){$('sp').hidden=!LS;if(!LS)return;const L=LS,a=Math.max(0,Math.min(L.i-1,L.q.length-7));$('sp').innerHTML=L.q.slice(a,a+7).map((x,k)=>`<span class="${a+k<L.i?'dn':a+k===L.i?'nw':''}">${(st.lb===2?CD:DO)[x.m%12]}${x.l>=2?'ー':''}</span>`).join('');$('sp').setAttribute('aria-label',L.i<L.q.length?'つぎは'+DO[L.q[L.i].m%12]:'おわり')}
+function learn(){halt();if(REC)recEnd();const s=cur(),lo=LS?LS.lo:st.lo;LS={lo,q:parse(s[3]),i:0,bad:0};build();strip();ui();msg(`「${s[1]}」。光っている鍵を押してください。`)}
+function leave(){if(LS)st.lo=LS.lo;LS=null;halt();build();strip();ui();msg('')}
+function hit(m){const L=LS;if(L.i>=L.q.length)return;if(m===L.q[L.i].m){L.i++;if(L.i>=L.q.length)msg(`🎉 さいごまでひけました！${L.bad?'':' まちがいなしです。'}`);else msg(`${L.i} / ${L.q.length}`)}else{L.bad++;msg(`そこは「${DO[m%12]}」。つぎは「${DO[L.q[L.i].m%12]}」です。`)}strip();lamp();ui()}
+$('ls').onclick=()=>LS&&LS.i<LS.q.length?leave():learn();$('sg').onchange=()=>{st.song=$('sg').value;save();if(LS)learn()};
+$('dm').onclick=()=>{if(PL&&LS){halt();lamp();msg('');return}if(!LS||LS.i>=LS.q.length)learn();const b=6e4/cur()[2];let t=0;const ev=[];for(const x of LS.q){const d=x.l*b;ev.push([Math.round(t),x.m,1],[Math.round(t+d*.92),x.m,0]);t+=d}play(ev,()=>{lamp();msg('つぎは、光っている鍵を押してください。')});lamp();msg('お手本です。')};
+/* --- 設定 --- */
+function ui(){$('rc').textContent=REC?'■\uFE0E 終わる':'●\uFE0E 録音';$('rc').className=REC?'rec':'';$('pl').textContent=PL&&!LS?'■\uFE0E 止める':'▶\uFE0E 再生';$('pl').disabled=!st.rec.length||!!REC;$('ls').textContent=LS&&LS.i<LS.q.length?'✕ 練習をやめる':LS?'↻ もう一度':'💡 光る鍵で練習';$('dm').textContent=PL&&LS?'■\uFE0E 止める':'▶\uFE0E お手本';$('sg').value=st.song;for(const[id,k]of[['ss','snd'],['sl','lb'],['sn','n'],['lk','look']])$(id).querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===String(st[k])));$('pd').checked=!!st.ped;$('lo').checked=!!st.loop;$('app').dataset.lk=st.look}
+const seg=(id,k)=>$(id).onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;st[k]=typeof st[k]==='number'?+b.dataset.v:b.dataset.v;ui();if(k!=='snd'&&k!=='look'){quiet();build();strip()}else if(k==='snd')warm();save()};seg('ss','snd');seg('sl','lb');seg('sn','n');seg('lk','look');
+$('pd').onchange=()=>{st.ped=$('pd').checked?1:0;save()};$('lo').onchange=()=>{st.loop=$('lo').checked?1:0;save()};const oct=d=>{quiet();st.lo+=d*7;build();save()};$('lw').onclick=()=>oct(-1);$('hi').onclick=()=>oct(1);
+function big(v){quiet();const b=v===undefined?!$('app').classList.contains('big'):!!v;$('app').classList.toggle('big',b);document.documentElement.classList.toggle('nos',b);$('bg').textContent=b?'✕ もどす':'⛶ 大きく';if(b&&innerHeight>innerWidth)msg('スマホを横にすると、鍵が15こになります。');build()}$('bg').onclick=()=>big();
+/* ひく前に、見えている鍵の音を作っておく（1つずつ、合間に） */
+let wt=0;function warm(){clearTimeout(wt);const k=st.snd;if(k!=='piano'&&k!=='box')return;const L=[...KW,...KB.map(x=>x[1])].filter(m=>!BF[k+m]);const go=()=>{const m=L.shift();if(m===undefined||!ac)return;if(!BF[k+m]){const w=wave(k,m);BF[k+m]=ac.createBuffer(1,w.length,44100);BF[k+m].getChannelData(0).set(w)}wt=setTimeout(go,30)};go()}
+kb.addEventListener('pointerdown',()=>{if(!wt)wt=setTimeout(warm,60)});
+$('sg').innerHTML=SG.map(s=>`<option value="${s[0]}">${s[1]}</option>`).join('');
+const fit=()=>{const a=kb.getBoundingClientRect(),h=innerHeight-(a.top+scrollY)-$('b2').offsetHeight-22;kb.style.height=Math.max(190,Math.min(h,330))+'px'};let ow=innerWidth+'/'+innerHeight;addEventListener('resize',()=>{const k=innerWidth+'/'+innerHeight;if(k===ow)return;ow=k;if(count()!==NN){quiet();build()}});
+build();ui();strip();fit();msg('鍵を押すと、音が出ます。');addEventListener('load',fit);
+
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
