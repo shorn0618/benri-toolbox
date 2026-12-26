@@ -11,6 +11,7 @@
     ['nenrei.html','年齢・干支計算','満年齢・干支・学年・厄年・還暦の年までまとめて！','date','ねんれい 年齢 えと 干支 何歳 なんさい 誕生日'],
     ['password.html','パスワード生成','ランダム・覚えやすい単語つなぎ・強さチェック','other','ぱすわーど pass 暗証'],
     ['nenshu-kabe.html','バイト年収計算・年収の壁','178万・136万・130万の壁まであといくら？毎月の記録とグラフも！','money','ねんしゅう かべ 壁 103万 扶養 ふよう バイト'],
+    ['goshugi.html','ご祝儀・香典のめやすと袋の書き方','結婚式・お葬式・出産祝いなどで包む額を、相手と年代から表示。袋の書き方が見本の絵でわかります！お返しの計算つき。','money','ごしゅうぎ ご祝儀 こうでん 香典 出産祝い 入学祝い 新築祝い お見舞い 相場 いくら のし袋 祝儀袋 香典袋 水引 表書き 御霊前 御仏前 内祝い お返し 半返し 香典返し'],
     ['zenkaku.html','全角⇔半角 変換','入れたそばから変換、ひらがな⇔カタカナも！','moji','ぜんかく はんかく 全角 半角 変換'],
     ['qr.html','QRコード作成','URL・Wi-Fi・連絡先のQRコード、色も変えられる','other','きゅーあーる qrコード wi-fi wifi'],
     ['barcode.html','バーコード・ISBNのチェックと作成','番号の打ちまちがいを発見、読めない1けたの復元、ISBNの10けた⇔13けたの変換。バーコードの画像づくりとA4印刷も可能。','other','ばーこーど バーコード JAN ISBN EAN チェックデジット CODE128 CODE39 NW-7 本の番号 作成 印刷'],
@@ -271,6 +272,7 @@
   'nenrei.html':['#ec4899',`<rect x="10" y="24" width="28" height="15" rx="3" fill="#fff"/><path d="M10 30c4 3 6-2 9 0s5 3 9 0 6-2 10 0" fill="none" stroke="#fbcfe8" stroke-width="2.6"/><path d="M18 24v-6M24 24v-6M30 24v-6" ${S}/><path d="M18 11c-2 2 0 4 0 4s2-2 0-4zM24 11c-2 2 0 4 0 4s2-2 0-4zM30 11c-2 2 0 4 0 4s2-2 0-4z" fill="#fde68a" stroke="#fde68a" stroke-width="1.6"/>`],
   'password.html':['#64748b',`<path d="M16 22v-5a8 8 0 0116 0v5" ${S}/><rect x="11" y="22" width="26" height="19" rx="4" fill="#fff"/><circle cx="24" cy="30" r="3" fill="#64748b"/><path d="M24 32v4" stroke="#64748b" stroke-width="2.6" stroke-linecap="round"/><g transform="rotate(40 38 30)"><rect x="35" y="16" width="6" height="20" rx="1" fill="#fde68a" stroke="#fff" stroke-width="1.6"/><path d="M35 36l3 5 3-5z" fill="#fff"/></g>`],
   'nenshu-kabe.html':['#10b981',`<rect x="8" y="28" width="7" height="11" rx="1.5" fill="#fff"/><rect x="18" y="22" width="7" height="17" rx="1.5" fill="#fff"/><rect x="28" y="15" width="7" height="24" rx="1.5" fill="#fff"/><path d="M5 14h38" stroke="#fde68a" stroke-width="2.6" stroke-dasharray="4 3"/><circle cx="39" cy="9" r="5" fill="#fde68a"/><text x="39" y="12" font-size="7" font-weight="800" fill="#b45309" text-anchor="middle" font-family="Arial">¥</text>`],
+  'goshugi.html':['#16a34a',`<rect x="11" y="4" width="26" height="40" rx="2" fill="#fff"/><path d="M11 23h26M11 26h26" stroke="#ef4444" stroke-width="1.800"/><path d="M24 24.500C17 15 11 19 15 23s7 2 9 1.500c2 .5 5 2.500 9-1.500s-2-8-9 1.500zM23 26l-5 7M25 26l5 7" fill="none" stroke="#ef4444" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 8v8M24 35v5" stroke="#374151" stroke-width="2.600" stroke-linecap="round"/>`],
   'zenkaku.html':['#8b5cf6',`<text x="13" y="30" font-size="16" font-weight="800" fill="#fff" text-anchor="middle" font-family="Arial">A</text><text x="35" y="31" font-size="20" font-weight="800" fill="#fde68a" text-anchor="middle" font-family="Arial">Ａ</text><path d="M18 36h12m-3-3 3 3-3 3M30 14H18m3-3-3 3 3 3" ${S} stroke-width="2"/>`],
   'qr.html':['#64748b',`<rect x="8" y="8" width="13" height="13" rx="2" ${S}/><rect x="27" y="8" width="13" height="13" rx="2" ${S}/><rect x="8" y="27" width="13" height="13" rx="2" ${S}/><rect x="12.5" y="12.5" width="4" height="4" fill="#fff"/><rect x="31.5" y="12.5" width="4" height="4" fill="#fff"/><rect x="12.5" y="31.5" width="4" height="4" fill="#fff"/><path d="M28 28h4v4h-4zM35 28h5v3h-5zM28 35h3v5h-3zM34 34h6v6h-6z" fill="#fde68a"/>`],
   'barcode.html':['#64748b',`<rect x="6" y="10" width="36" height="28" rx="3" fill="#fff"/><path d="M11 15v14M18 15v14M27 15v14M37 15v14" stroke="#1f2937" stroke-width="2"/><path d="M14.5 15v14M23 15v14M32 15v14" stroke="#1f2937" stroke-width="3.4"/><path d="M12 33.5h24" stroke="#94a3b8" stroke-width="2.4" stroke-dasharray="3 2"/><path d="M4 22h40" stroke="#ef4444" stroke-width="2"/>`],
@@ -503,7 +505,7 @@
     ['health','健康・運動','体重、睡眠、カロリー','bmi',[['体と食事','bmi kiso-taisha pfc enbun caffeine osake mizu'],['睡眠・暑さ','suimin atsusa'],['運動','hosuu pace shinpaku rm']]],
     ['kurashi','料理・家・手づくり','分量、部屋、ペット、編み物','ryori',[['料理','ryori kata coffee'],['家とペット','kihaku kabe-yuka curtain tv-size size-kansan nimotsu planter suisou inuneko'],['手づくり','amimono nuno resin']]],
     ['asobi','ゲーム・スポーツ・趣味','麻雀、ボウリング、楽器','darts',[['ゲーム','gacha majan taikyoku saikoro deck nanpure hannou'],['スポーツ','bowling darts golf yakyu giahi'],['音楽・写真','bpm capo oto roshutsu']]],
-    ['minna','くじ・集まり・旅行','抽選、幹事、対戦表','kuji',[['','kuji chusen kanji taisen counter mochimono suitcase']]],
+    ['minna','くじ・集まり・旅行','抽選、幹事、対戦表','kuji',[['','kuji chusen kanji goshugi taisen counter mochimono suitcase']]],
     ['sumaho','スマホ・画像・単位','QR、画像、ギガ、単位','qr',[['スマホと画像','qr barcode gazou password giga download mobile-battery iro insatsu yoshi'],['計算と変換','tani-henkan percent'],['相談','ai']]],
     // ここから下は「勉強」の中の科目（算数・数学は上）。ほかのジャンルと両方に入れたツールは、先に書いた上のジャンルが「いまの場所」になる
     ['rika','理科','物理、化学、周期表','rika',[['中学の理科','rika'],['物理','butsuri butsuri2 ohm oto'],['化学','mol genso'],['太陽と月','hinode']],'study'],
@@ -565,6 +567,7 @@
           ['立て替え 立替 精算 せいさん 旅行 送金 返す 払った',3,'だれがだれにいくら返せばいいかを、少ない送金回数で出せます']],
         'nenshu-kabe.html':[['年収の壁 壁 103万 106万 123万 130万 150万 160万 178万 扶養 年末まで あといくら 働ける 稼げる 稼いで 上限 超えない 親の 勤労学生 所得税 税金がかから',4,'今年あといくら働けるか、扶養や税金の「壁」までの残りがわかります'],
           ['バイト 年収 月収 稼ぎ 時給 週',1.5,'バイトの年収を出して、年収の壁まであといくらか確かめられます']],
+        'goshugi.html':[['ご祝儀 祝儀 香典 結婚式 結婚祝い お葬式 葬式 お通夜 出産祝い 入学祝い 新築祝い お見舞い のし袋 香典袋 水引 表書き 御霊前 御仏前 内祝い 半返し 香典返し お返し',9,'包む額のめやすと、袋の書き方がわかります']],
         'jikyu-gekkyu.html':[['時給 月給 日給 年収 月収 給料 給与 換算 求人 残業代 割増',3,'時給から月給・年収を、月給から時給を計算できます']],
         'kinmu-jikan.html':[['勤務時間 シフト 実働 休憩 出勤 退勤 何時から 何時まで 何時間働 深夜 夜勤 残業 給料計算 今月の給料',3,'出勤・退勤の時刻から実働時間と給料、1か月のシフトから月給を出せます'],
           ['バイト 時から 時まで',1.5,'バイトの勤務時間と給料を計算できます']],
@@ -838,6 +841,7 @@
       const yens=t=>[...t.matchAll(/(\d[\d,]*(?:\.\d+)?)\s*(万)?\s*円(引)?/g)].map(m=>({v:Math.round(N(m[1])*(m[2]?10000:1)),off:!!m[3]}));
       const one=(t,re)=>{const m=t.match(re);return m?N(m[1]):null};
       const FILL={
+        'goshugi.html':t=>{const k=/結婚|祝儀/.test(t)?0:/香典|葬|通夜|霊前|仏前/.test(t)?1:/出産/.test(t)?2:/入学/.test(t)?3:/新築/.test(t)?4:/見舞/.test(t)?5:-1;if(/返し|内祝/.test(t))return[['tab','m2','お返し']];return k<0?[]:[['tab','s'+k,['結婚式','お葬式','出産','入学','新築','お見舞い'][k]]]},
         'keigo.html':t=>/くいず|クイズ|練習|問題|テスト|てすと/.test(t)?[['tab','m3','クイズ']]:/二重|チェック|ちぇっく|直/.test(t)?[['tab','m2','文のチェック']]:[],
         'kobun.html':t=>/てすと|テスト|問題|練習|くいず|クイズ/.test(t)?[['tab','m4','テスト']]:/識別|見分け/.test(t)?[['tab','m2','見分け']]:/動詞の活用/.test(t)&&!/助動詞/.test(t)?[['tab','m3','動詞']]:[],
         'shuto.html':t=>{const r=[];if(/首都|世界|国/.test(t)&&!/都道府県|県庁/.test(t))r.push(['tab','w2','世界']);else r.push(['tab','w1','日本']);if(/くいず|クイズ|てすと|テスト|問題|練習/.test(t))r.push(['tab','m2','クイズ']);return r},
