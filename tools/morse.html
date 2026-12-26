@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>モールス信号の変換と練習｜ひらがな・英語を符号と音に（和文・欧文） | べんりツール箱</title>
+<meta name="description" content="ひらがなや英字を入れるだけでモールス符号に変換し、音とランプで再生。符号から文字への読みとり、ボタンで打つ練習、聞きとりの4択クイズ、和文・欧文の一覧表も可能。無料・登録なし、入力は送信されません。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.note{font-size:.85rem;color:var(--sub)}
+.opts>div{min-width:0}
+.opts h3{font-size:.95rem;margin:4px 0 0;display:flex;align-items:center;gap:6px}
+.md{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0 12px}
+.md.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.md label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-align:center;min-height:46px;padding:6px 4px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:700;font-size:.9rem;line-height:1.35;cursor:pointer}
+.md small{font-weight:500;font-size:.72rem;color:var(--sub)}
+.md input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0}
+.md label:has(input:checked){background:var(--accent);color:#fff;border-color:var(--accent)}
+.md label:has(input:checked) small{color:#dbeafe}
+.md label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts .md{margin:0}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g2>div{min-width:0}
+.tm{display:flex;align-items:center;gap:6px}
+.opts .tm input{width:100%;min-width:0;font-size:16px}
+.opts select{width:100%;font-size:16px}
+.tm span{flex:none;font-size:.9rem;white-space:nowrap}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.quick button{padding:6px 11px;font-size:.84rem;min-height:36px;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.7rem;font-weight:800;color:#1d4ed8;line-height:1.35;overflow-wrap:anywhere}
+.res .big small{font-size:.95rem;font-weight:600;color:var(--sub)}
+.res .sub{margin:6px 0 0;font-size:.92rem;line-height:1.8}
+.res svg{display:block;width:100%;height:auto;margin:10px 0 2px}
+.res ol,.res ul{margin:8px 0 0;padding-left:1.4em;line-height:1.8;font-size:.95rem}
+.warn{color:#b45309;font-weight:700;line-height:1.6;margin:6px 0 0;font-size:.92rem}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+.tw table{width:100%;border-collapse:collapse;font-size:.9rem}
+.tw th,.tw td{border-bottom:1px solid var(--line);padding:8px;text-align:right;white-space:nowrap}
+.tw th:first-child,.tw td:first-child{text-align:left}
+.tw th{background:#f8fafc;color:var(--sub);font-size:.8rem}
+.tw tr:last-child td{border-bottom:0}
+.tw tr.on td{background:#eff6ff;font-weight:700}
+.md.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g2{align-items:end}
+@media(max-width:350px){.md label{font-size:.8rem}.md small{font-size:.66rem}}
+main [hidden]{display:none!important}textarea#t,textarea#c{min-height:0;font-size:17px;line-height:1.6}#c{letter-spacing:.08em}.sg{display:inline-flex;gap:3px;align-items:center;height:12px}.sg i{display:block;height:7px;border-radius:4px;background:currentColor}.sg .d{width:7px}.sg .h{width:19px}.cells{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.cell{background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:10px;padding:5px 9px;min-width:44px;display:grid;justify-items:center;gap:2px}.cell b{font-size:1.1rem;color:var(--text)}.cell.now{background:#fde68a;border-color:#f59e0b}.wd{width:14px}.txt{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:9px 11px;line-height:1.9;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}.bt{display:flex;gap:8px;align-items:center;margin-top:10px}.bt button{min-height:46px;font-weight:700;flex:1}.lamp{flex:none;width:34px;height:34px;border-radius:50%;background:#e5e7eb;border:3px solid #cbd5e1}.lamp.on{background:#fbbf24;border-color:#f59e0b}.kb{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:8px}.kb button{background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;min-height:48px;font-weight:700;padding:4px;font-size:.88rem;touch-action:manipulation}.kb button:nth-child(-n+2){grid-column:span 3;font-size:1.5rem;background:#eff6ff}.kb button:nth-child(n+3){grid-column:span 2}.ck{display:flex;align-items:center;gap:6px;min-height:34px}.kq{text-align:center;margin:12px 0 0;color:#1d4ed8}.kq small,.kc small{display:block;color:var(--sub);font-size:.82rem}.kq b{display:block;font-size:3rem;line-height:1.2;color:var(--text)}.kq span{display:flex;justify-content:center;min-height:16px}.kq .sg{transform:scale(1.5)}.kc{display:flex;justify-content:center;align-items:center;min-height:36px;margin:12px 0 6px;color:#0f766e}.kc .sg{transform:scale(1.5)}#key{width:100%;height:130px;border-radius:20px;font-size:1.3rem;font-weight:800;background:#2563eb;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#key small{display:block;font-size:.82rem;font-weight:500;color:#dbeafe;margin-top:4px}#key.on{background:#f59e0b}.kr{min-height:32px;text-align:center;font-weight:700;margin:8px 0;line-height:1.6}.kr.ok{color:#047857}.kr.ng{color:#b45309}#lp{width:100%;min-height:64px;font-size:1.15rem;font-weight:700;margin-top:12px}.lo{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}.lo button{min-height:62px;font-size:1.5rem;font-weight:800;background:#fff;color:var(--text);border:1px solid var(--line)}.lo button.g{background:#d1fae5;border-color:#10b981}.lo button.b{background:#fee2e2;border-color:#ef4444}#sk{width:100%;margin-top:8px}details.opts summary{cursor:pointer;font-weight:700;min-height:32px;line-height:32px}.tg{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px;margin:6px 0 14px}.tg .r{background:#fff;color:#1d4ed8;border:1px solid var(--line);display:grid;grid-template-columns:22px 1fr;gap:4px;align-items:center;padding:6px 6px;min-height:42px;justify-items:start}.tg b{color:var(--text);font-size:1rem}.tg .sg{gap:2px}.tg .sg .h{width:13px}.tg .sg .d{width:6px}.tg .sg i{height:6px}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>モールス信号の変換と練習</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">ことばを「トン・ツー」に変えて、音とランプで確かめられます。自分で打つ練習と、聞きとりクイズもできます！</p>
+<div class="md n3"><label><input type="radio" name="mode" id="m1" value="1" checked><span>文字→符号</span><small>ことばを変換</small></label><label><input type="radio" name="mode" id="m2" value="2"><span>符号→文字</span><small>読みとる</small></label><label><input type="radio" name="mode" id="m3" value="3"><span>練習</span><small>打つ・聞く</small></label></div><div class="opts" style="margin-top:12px"><div id="p1"><div class="lbl"><label for="t">ことば</label> <button type="button" class="i" data-tip="ひらがな・カタカナなら和文モールス、英字なら欧文モールスになります。漢字は、読みをひらがなで入れてください。" aria-label="説明">i</button></div><textarea id="t" rows="2" placeholder="例: SOS、ありがとう"></textarea><div class="quick" id="ex" style="margin-top:8px"><button type="button" data-v="SOS">SOS</button><button type="button" data-v="HELLO">HELLO</button><button type="button" data-v="I LOVE YOU">I LOVE YOU</button><button type="button" data-v="ありがとう">ありがとう</button><button type="button" data-v="おめでとう">おめでとう</button></div></div><div id="p2"><div id="d-lg"><div class="lbl"><label for="lg">読み方</label> <button type="button" class="i" data-tip="同じ符号でも、欧文と和文で文字がちがいます。たとえば「・−」は、欧文では A、和文では イ です。" aria-label="説明">i</button></div><select id="lg"><option value="en">欧文（英字）</option><option value="ja">和文（かな）</option></select></div><div style="margin-top:10px"><div class="lbl"><label for="c">符号</label> <button type="button" class="i" data-tip="文字と文字の間は空白、ことばとことばの間は「／」で区切ります。. や - で入れても読めます。" aria-label="説明">i</button></div><textarea id="c" rows="2" placeholder="例: ・・・ −−− ・・・" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea></div><div class="kb"><button type="button" data-v="・" aria-label="トン">・</button><button type="button" data-v="−" aria-label="ツー">−</button><button type="button" data-v=" ">次の文字</button><button type="button" data-v="w">次のことば</button><button type="button" data-v="x" aria-label="1つ消す">⌫</button></div></div><div id="p3"><div class="md "><label><input type="radio" name="pm" id="q1" value="a" checked><span>打つ</span><small>ボタンでトン・ツー</small></label><label><input type="radio" name="pm" id="q2" value="b"><span>聞きとる</span><small>音を聞いて4択</small></label></div><div style="margin-top:10px"><div id="d-lv"><div class="lbl"><label for="lv">出す文字</label> <button type="button" class="i" data-tip="はじめは短い符号の6文字がおすすめです。慣れたらふやしてください。" aria-label="説明">i</button></div><select id="lv"><option value="e">英字 はじめの6文字</option><option value="a">英字 A〜Z</option><option value="n">数字 0〜9</option><option value="j">かな はじめの7文字</option><option value="k">かな ぜんぶ</option></select></div></div><div id="pa"><div class="kq"><small>この文字を打ってみよう</small><b id="kq"></b><span id="kh"></span></div><div class="kc" id="kc"></div><button type="button" id="key">ここを押す<small>短く＝トン　長く＝ツー</small></button><div class="kr" id="kr" role="status"></div><div class="ck"><label><input type="checkbox" id="ht" checked> お手本を見せる</label> <button type="button" class="i" data-tip="オフにすると、符号を見ずに思い出して打つ練習になります。" aria-label="説明">i</button></div><div class="note">打った文字: <span id="kb"></span></div><button type="button" class="ghost" id="sk">別の文字にする</button></div><div id="pb"><button type="button" id="lp">▶ 音を聞く</button><div class="lo" id="lo"></div><div class="kr" id="lr" role="status"></div><div class="note" id="ls"></div></div></div></div><div class="res" id="out" aria-live="polite"></div><div class="opts"><h3>音と光 <button type="button" class="i" data-tip="再生と練習で使う設定です。" aria-label="説明">i</button></h3><div class="g2"><div id="d-sp"><div class="lbl"><label for="sp">速さ</label> <button type="button" class="i" data-tip="1分間に打てることばの数（WPM）で表します。はじめは5〜7、アマチュア無線の通信では15〜25くらいがよく使われます。" aria-label="説明">i</button></div><select id="sp"><option value="5">とてもゆっくり（5）</option><option value="7" selected>ゆっくり（7）</option><option value="12">ふつう（12）</option><option value="20">はやい（20）</option></select></div><div id="d-gp"><div class="lbl"><label for="gp">文字の間</label> <button type="button" class="i" data-tip="文字と文字の間を広げると、1文字ずつ聞きとりやすくなります。" aria-label="説明">i</button></div><select id="gp"><option value="1">ふつう</option><option value="2">広め</option><option value="3">とても広め</option></select></div></div><div class="ck"><label><input type="checkbox" id="so" checked> 音を出す</label> <button type="button" class="i" data-tip="600Hzの「ピー」という音です。iPhoneで鳴らないときは、消音（マナー）モードを解除してください。" aria-label="説明">i</button></div><div class="ck"><label><input type="checkbox" id="li" checked> ランプを光らせる</label> <button type="button" class="i" data-tip="再生中に、画面の小さなランプが音に合わせて光ります。まぶしい点めつをさけるため、速さが5か7のときだけ光ります。" aria-label="説明">i</button></div><div class="note" id="ln" hidden>点めつが速くなりすぎるので、この速さではランプは光りません。</div></div><details class="opts"><summary>モールス符号の一覧（押すと音が出ます）</summary><div id="tb"></div></details>
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>「トン」と「ツー」だけで、ことばが飛ぶ</h2>
+<p>真っ暗な海で、遠くの船の明かりがチカ、チカ、とまたたく。あの短い光と長い光だけで、文字を伝えるのが<mark class="t">モールス符号</mark>です。使うのは、短い音「トン」（・）と、長い音「ツー」（−）の<b>2つだけ</b>。このページでは、ことばを符号に変えて、音とランプで試せます。</p>
+<h3>長さの決まり</h3>
+<ul><li>ツーの長さは、トンの<b>3つ分</b></li><li>1文字の中のすき間は、トン1つ分</li><li>文字と文字の間は、トン3つ分</li><li>ことばとことばの間は、トン7つ分</li></ul>
+<p><mark class="k">大事なのは、音の長さよりも「間」です。</mark>間がつまると、「・・・」（S）と「・・」（I）＋「・」（E）の区別がつかなくなります。</p>
+<h3>英語用と日本語用がある</h3>
+<p>世界で使われる<mark class="t">欧文モールス</mark>のほかに、日本には「イロハ」の<mark class="t">和文モールス</mark>があります。同じ「・−」でも、欧文では A、和文では イ。読みとるときは、どちらかを選んでください。和文では「が」を「カ」と「゛」の2つに分け、小さい「っ」は「ツ」と同じ符号で送ります。</p>
+<h3>おぼえるコツ</h3>
+<p>表を目でおぼえるより、<b>音のリズムでおぼえる</b>ほうが、実際に聞きとれるようになります。まずは E（トン）・T（ツー）・A・N・I・M の6文字。「練習」の「聞きとる」で耳をならしてから、「打つ」でまねしてみてください。1日5分でも、1週間たつとリズムが勝手にうかぶようになってきます。</p>
+<h3>もしものときのSOS</h3>
+<p>SOSは「<b>・・・−−−・・・</b>」。短く3回、長く3回、短く3回です。声が届かないときは、ライトを光らせたり、固いものをたたいたりして知らせることもできます。<mark class="k">命の危険があるときは、まず119番・118番（海）・110番へ。</mark></p>
+<h3>気をつけること</h3>
+<ul><li>無線機で電波を出すには、免許が必要です。このページは音と光だけなので、免許はいりません</li><li>助けがいらないのに、SOSを無線で送ってはいけません</li><li>光の点めつで気分が悪くなる人は、「ランプを光らせる」をオフにしてください</li></ul>
+<p>欧文は国際電気通信連合（ITU）の勧告、和文は日本の無線で使われているモールス符号です。符号の一覧は、2026年12月に複数の公開されている表と照らし合わせました。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>「文字→符号」で、ことばをひらがなか英字で入れます。</li><li>「音で聞く」を押すと、音とランプで流れます。</li><li>「練習」で、自分で打ったり聞きとったりしてみます。</li></ol>
+  <div class="tips">💡 マスを1つ押すと、その文字だけの音が聞けます。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+const $=id=>document.getElementById(id);
+const rv=n=>document.querySelector('input[name='+n+']:checked').value;
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const tip=(t,x)=>`${t} <button type="button" class="i" data-tip="${x}" aria-label="説明">i</button>`;
+const P=s=>Object.fromEntries(s.trim().split(/\s+/).map(x=>[x[0],x.slice(1)]));
+const EN=P('A.- B-... C-.-. D-.. E. F..-. G--. H.... I.. J.--- K-.- L.-.. M-- N-. O--- P.--. Q--.- R.-. S... T- U..- V...- W.-- X-..- Y-.-- Z--..'),
+NU=P('1.---- 2..--- 3...-- 4....- 5..... 6-.... 7--... 8---.. 9----. 0-----'),
+SY=P("..-.-.- ,--..-- ?..--.. !-.-.-- /-..-. @.--.-. =-...- +.-.-. --....- (-.--. )-.--.- \".-..-. '.----. :---..."),
+JA=P('ア--.-- イ.- ウ..- エ-.--- オ.-... カ.-.. キ-.-.. ク...- ケ-.-- コ---- サ-.-.- シ--.-. ス---.- セ.---. ソ---. タ-. チ..-. ツ.--. テ.-.-- ト..-.. ナ.-. ニ-.-. ヌ.... ネ--.- ノ..-- ハ-... ヒ--..- フ--.. ヘ. ホ-.. マ-..- ミ..-.- ム- メ-...- モ-..-. ヤ.-- ユ-..-- ヨ-- ラ... リ--. ル-.--. レ--- ロ.-.- ワ-.- ヲ.--- ン.-.-. ヰ.-..- ヱ.--.. ゛.. ゜..--. ー.--.- 、.-.-.- 」.-.-.. （-.--.- ）.-..-.');
+SY['-']='-....-';
+const inv=o=>Object.fromEntries(Object.entries(o).map(([k,v])=>[v,k])),D={en:{...inv(SY),...inv(NU),...inv(EN)},ja:{...inv(NU),...inv(JA)}};
+const BIG=c=>({'ァ':'ア','ィ':'イ','ゥ':'ウ','ェ':'エ','ォ':'オ','ッ':'ツ','ャ':'ヤ','ュ':'ユ','ョ':'ヨ','ヮ':'ワ','。':'」','，':'、','「':'（','゙':'゛','゚':'゜','〜':'ー','～':'ー'}[c]||c);
+// 文字 → [{c:文字, m:符号, x:まとめて表示する元の文字}] と語の区切り {sp:1}
+function enc(t){const jp=/[ぁ-ヺｦ-ﾟ]/.test(t),o=[];for(const w of t.replace(/[Ａ-Ｚａ-ｚ０-９！？．，＠／＋＝－：]/g,c=>c.normalize('NFKC')).split(/[\s　]+/).filter(Boolean)){if(o.length)o.push({sp:1});
+  for(const ch of w){const k=ch.replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+96)).replace(/[ｦ-ﾟ]/g,c=>c.normalize('NFKC'));for(const d of k.normalize('NFD')){const u=BIG(d).toUpperCase(),m=(jp&&u!=='」'&&JA[u])||EN[u]||NU[u]||(jp?JA[u]:0)||SY[u]||JA[u];o.push({c:u,m:m||''})}}}return{o,jp}}
+const clean=s=>s.replace(/[・･·•∙．●]/g,'.').replace(/[−ー―–—_ｰ‐‑－━]/g,'-').replace(/[|｜／\n]/g,'/').replace(/　/g,'/').replace(/ {3,}/g,'/');
+function dec(s,l){const bad=[];let t=clean(s).split('/').map(w=>w.trim().split(/\s+/).filter(Boolean).map(m=>{if(D[l][m])return D[l][m];if(l==='en'&&m==='...---...')return'SOS';bad.push(m);return'□'}).join('')).filter(Boolean).join(' ');
+  if(l==='ja')t=t.replace(/゛/g,'\u3099').replace(/゜/g,'\u309a').normalize('NFC').replace(/\u3099/g,'゛').replace(/\u309a/g,'゜');return{t,bad}}
+const sig=m=>`<span class="sg" aria-label="${[...m].map(c=>c==='.'?'トン':'ツー').join('')}">${[...m].map(c=>`<i class="${c==='.'?'d':'h'}"></i>`).join('')}</span>`,ton=m=>[...m].map(c=>c==='.'?'・':'−').join('');
+let share='',now=null;
+// ---- 音と光 ----
+let ac=null,osc=null,gn=null,tms=[],playing=false;
+const unit=()=>1200/ +$('sp').value,gap=()=>+$('gp').value,lit=()=>$('li').checked&&+$('sp').value<=7;
+function audio(){if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();osc=ac.createOscillator();gn=ac.createGain();osc.frequency.value=600;gn.gain.value=0;osc.connect(gn).connect(ac.destination);osc.start()}ac.resume();return ac}
+const lamp=on=>document.querySelectorAll('.lamp').forEach(e=>e.classList.toggle('on',!!on));
+function stop(){tms.forEach(clearTimeout);tms=[];playing=false;lamp(0);if(gn){gn.gain.cancelScheduledValues(ac.currentTime);gn.gain.setTargetAtTime(0,ac.currentTime,.004)}document.querySelectorAll('.pl').forEach(b=>b.textContent=b.dataset.l);document.querySelectorAll('.cell.now').forEach(e=>e.classList.remove('now'))}
+// list=[符号 または null（語の間）]
+function play(list,cb,done){stop();try{audio()}catch{return}playing=true;const u=unit(),s=$('so').checked,L=lit();let t=80;const t0=ac.currentTime;
+  list.forEach((m,i)=>{if(!m){t+=u*4*gap();return}tms.push(setTimeout(()=>cb&&cb(i),t));for(const c of m){const d=(c==='.'?1:3)*u;if(s){const a=t0+t/1e3;gn.gain.setValueAtTime(0,a);gn.gain.linearRampToValueAtTime(.35,a+.005);gn.gain.setValueAtTime(.35,a+d/1e3-.005);gn.gain.linearRampToValueAtTime(0,a+d/1e3)}
+    if(L){tms.push(setTimeout(()=>lamp(1),t),setTimeout(()=>lamp(0),t+d))}t+=d+u}t+=u*2*gap()});tms.push(setTimeout(()=>{stop();done&&done()},t+60))}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+// ---- 変換 ----
+function calc(){
+  const m=rv('mode');[1,2,3].forEach(i=>$('p'+i).hidden=m!==String(i));$('out').hidden=m==='3';share='';
+  $('ln').hidden=+$('sp').value<=7||!$('li').checked;
+  if(m==='1'){const{o,jp}=enc($('t').value),ok=o.filter(x=>x.m),bad=[...new Set(o.filter(x=>!x.sp&&!x.m).map(x=>x.c))];now=o.map(x=>x.sp?null:x.m||null);
+    if(!ok.length){$('out').innerHTML=bad.length?'<p class="warn" style="margin:0">漢字は変換できません。ひらがな・カタカナ・英字・数字で入れてください。</p>':'<div class="sub" style="margin:0">文字を入れると、ここにモールス符号が出ます。</div>';return}
+    const u=ok.reduce((s,x)=>s+[...x.m].reduce((a,c)=>a+(c==='.'?2:4),2),0)*unit()/1e3,str=o.map(x=>x.sp?'／':x.m?ton(x.m):'').filter(Boolean).join('　').replace(/　／　/g,' ／ ');
+    $('out').innerHTML=`<div class="lb">${tip(jp?'和文モールス':'欧文モールス','短い音が「トン」（・）、長い音が「ツー」（−）です。マスを押すと、その文字だけ聞けます。')}</div><div class="cells">${o.map((x,i)=>x.sp?'<span class="wd"></span>':x.m?`<button type="button" class="cell" data-i="${i}"><b>${esc(x.c)}</b>${sig(x.m)}</button>`:'').join('')}</div><div class="txt">${esc(str)}</div><div class="bt"><button type="button" class="pl" data-l="▶ 音で聞く">▶ 音で聞く</button><button type="button" class="ghost cp">符号をコピー</button><span class="lamp" aria-hidden="true"></span></div><div class="note">この速さで約${u<1?1:Math.round(u)}秒です。</div>${bad.length?`<p class="warn">「${bad.slice(0,8).map(esc).join('」「')}」は変換できないので、とばしました。</p>`:''}${jp?'<div class="note">和文では、小さい「っ・ゃ・ゅ・ょ」を大きい字と同じ符号で送ります。「が」は「カ」と「゛」の2つに分けます。</div>':''}${/^\s*sos\s*$/i.test($('t').value)?'<div class="note">本物の遭難信号のSOSは、文字の間をあけずに「・・・−−−・・・」と続けて送ります。</div>':''}`;share=`${$('t').value.trim()}\n${str}`}
+  if(m==='2'){const l=$('lg').value,s=$('c').value,{t,bad}=dec(s,l);now=clean(s).split('/').flatMap((w,i)=>(i?[null]:[]).concat(w.trim().split(/\s+/).filter(x=>/^[.\-]+$/.test(x))));
+    if(!s.trim()){$('out').innerHTML='<div class="sub" style="margin:0">下のボタンか文字入力で「・」と「−」を入れると、ここに文字が出ます。</div>';return}
+    $('out').innerHTML=`<div class="lb">${tip('読みとった文字','□ は、その符号に合う文字がないところです。区切りの位置や、和文・欧文の選び方を見直してください。')}</div><div class="big" style="min-height:1.4em">${esc(t)}</div><div class="bt"><button type="button" class="pl" data-l="▶ 音で聞く">▶ 音で聞く</button><span class="lamp" aria-hidden="true"></span></div>${bad.length?`<p class="warn">読めない符号: ${bad.slice(0,5).map(x=>esc(ton(x.replace(/[^.\-]/g,''))||x.slice(0,12))).join('　')}</p>`:''}`;share=`${s.trim()}\n${t}`}
+}
+document.addEventListener('click',e=>{const b=e.target.closest('.pl'),c=e.target.closest('.cell'),k=e.target.closest('.kb button'),x=e.target.closest('#tb button.r'),q=e.target.closest('#ex button'),cp=e.target.closest('.cp');
+  if(b){if(playing){stop();return}const L=now||[];if(!L.some(Boolean))return;play(L,i=>{document.querySelectorAll('.cell').forEach(z=>z.classList.toggle('now',z.dataset.i===String(i)))});if(playing)b.textContent='■ 止める'}
+  if(c)play([now[+c.dataset.i]],()=>c.classList.add('now'));if(x)play([x.dataset.m]);
+  if(q){$('t').value=q.dataset.v;$('t').dispatchEvent(new Event('input',{bubbles:true}))}
+  if(cp){const s=document.querySelector('.txt').textContent;(navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()).then(()=>{cp.textContent='コピーしました'},()=>{const r=document.createRange();r.selectNodeContents(document.querySelector('.txt'));const g=getSelection();g.removeAllRanges();g.addRange(r);cp.textContent='長押しでコピー'});setTimeout(()=>cp.textContent='符号をコピー',1800)}
+  if(k){const i=$('c'),v=k.dataset.v;i.value=v==='x'?i.value.replace(/\s*[^\s]?\s*$/,''):v==='w'?i.value.trimEnd()+(i.value.trim()?' ／ ':''):v===' '?i.value.trimEnd()+' ':i.value+v;i.dispatchEvent(new Event('input',{bubbles:true}))}});
+// ---- 打つ練習 ----
+let dn=0,up=0,cur='',buf='',tq='',gt=null,wt=null;
+const pk=a=>a[Math.random()*a.length|0],KANA=Object.keys(JA).filter(c=>/[ア-ン]/.test(c)&&!/[ヰヱ]/.test(c)),SETS={e:[...'ETANIM'],a:Object.keys(EN),n:Object.keys(NU),j:[...'ヘムイタヤヨラ'],k:KANA};
+const mp=()=>/[jk]/.test($('lv').value)?JA:{...EN,...NU};
+function nextQ(){let a;do a=pk(SETS[$('lv').value]);while(a===tq);tq=a;$('kq').textContent=tq;$('kh').innerHTML=$('ht').checked?sig(mp()[tq]):'';$('kr').textContent='';$('kr').className='kr'}
+const show=()=>{$('kc').innerHTML=(cur?sig(cur):'<small>・と−がここに出ます</small>')};
+function down(e){if(e.cancelable)e.preventDefault();if(dn)return;stop();clearTimeout(gt);clearTimeout(wt);try{audio()}catch{}dn=performance.now();if($('so').checked&&gn){gn.gain.cancelScheduledValues(ac.currentTime);gn.gain.setTargetAtTime(.35,ac.currentTime,.004)}$('key').classList.add('on')}
+function upp(){if(!dn)return;const d=performance.now()-dn,u=unit();dn=0;if(gn)gn.gain.setTargetAtTime(0,ac.currentTime,.004);$('key').classList.remove('on');cur+=d<u*2?'.':'-';if(cur.length>8)cur=cur.slice(-8);show();
+  gt=setTimeout(()=>{const l=/[jk]/.test($('lv').value)?'ja':'en',g=D[l][cur]||'□',ok=cur===mp()[tq];$('kr').innerHTML=ok?`○ 「${esc(tq)}」です！`:`「${esc(g)}」になりました（${ton(cur)}）`;$('kr').className='kr '+(ok?'ok':'ng');buf=(buf+g).slice(-24);$('kb').textContent=buf;cur='';wt=setTimeout(()=>{show();if(ok)nextQ()},ok?900:1200)},Math.max(450,u*3))}
+const K=$('key');K.addEventListener('pointerdown',e=>{try{K.setPointerCapture(e.pointerId)}catch{}down(e)});['pointerup','pointercancel','lostpointercapture'].forEach(n=>K.addEventListener(n,upp));K.addEventListener('contextmenu',e=>e.preventDefault());K.addEventListener('touchstart',e=>e.preventDefault(),{passive:false});
+K.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){down(e)}else if(e.key===' ')e.preventDefault()});K.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();upp()}});K.addEventListener('blur',upp);
+$('sk').onclick=()=>{cur='';show();nextQ()};
+// ---- 聞きとり ----
+let la='',ls=[0,0],lock=false;
+function nextL(){const S=SETS[$('lv').value];let a;do a=pk(S);while(a===la);la=a;lock=false;const o=[a];while(o.length<4){const c=pk(S);if(!o.includes(c))o.push(c)}o.sort(()=>Math.random()-.5);$('lo').innerHTML=o.map(c=>`<button type="button" data-a="${c}">${c}</button>`).join('');$('lr').textContent='';$('lr').className='kr'}
+$('lp').onclick=()=>{if(!la)nextL();play([mp()[la]])};
+$('lo').onclick=e=>{const b=e.target.closest('button');if(!b||lock)return;lock=true;const ok=b.dataset.a===la;ls[0]+=ok;ls[1]++;b.classList.add(ok?'g':'b');[...$('lo').children].find(x=>x.dataset.a===la).classList.add('g');$('lr').innerHTML=(ok?'○ 正解！ ':'× 答えは ')+`「${la}」 ${ton(mp()[la])}`;$('lr').className='kr '+(ok?'ok':'ng');$('ls').textContent=`${ls[1]}問中 ${ls[0]}問 正解`;setTimeout(()=>{nextL();if(rv('mode')==='3'&&rv('pm')==='b'&&!document.hidden)play([mp()[la]])},ok?1000:2200)};
+function prac(){const a=rv('pm')==='a';$('pa').hidden=!a;$('pb').hidden=a}
+['pm'].forEach(n=>document.querySelectorAll(`input[name=${n}]`).forEach(r=>r.addEventListener('change',()=>{stop();prac()})));$('lv').addEventListener('change',()=>{cur='';show();nextQ();nextL()});$('ht').addEventListener('change',()=>{if(tq)$('kh').innerHTML=$('ht').checked?sig(mp()[tq]):''});
+const tbl=(h,o)=>`<h3>${h}</h3><div class="tg">${Object.entries(o).map(([c,m])=>`<button type="button" class="r" data-m="${m}"><b>${esc(c)}</b>${sig(m)}</button>`).join('')}</div>`;
+$('tb').innerHTML=tbl('英字',EN)+tbl('数字',NU)+tbl('記号（欧文）',SY)+tbl('かな・記号（和文）',JA);
+document.querySelector('main').addEventListener('input',e=>{if(e.target.closest('#p3'))return;stop();calc()});document.querySelector('main').addEventListener('change',e=>{if(e.target.name==='mode')stop();if(!/^(t|c)$/.test(e.target.id))calc()});
+window.addEventListener('load',()=>{calc();prac();show();nextQ();nextL()});calc();prac();show();nextQ();nextL();
+window.btShare=()=>share;
+
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
