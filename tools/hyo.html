@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>表の変換｜Excelの表をMarkdown・CSV・HTML・LaTeXに、行と列の入れかえ | べんりツール箱</title>
+<meta name="description" content="Excelやスプレッドシートの表を貼りつけるだけで、CSV・Markdown・HTML・LaTeX・JSON・LINE向けの文に変換する無料ツール。行と列の入れかえ、並べかえ、合計、数字のカンマ取り、重複の削除に対応。文字化けしたCSVの読みこみも可能。表は送信せず、端末の中だけで処理します。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.note{font-size:.85rem;color:var(--sub)}
+.opts>div{min-width:0}
+.opts h3{font-size:.95rem;margin:4px 0 0;display:flex;align-items:center;gap:6px}
+.md{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0 12px}
+.md.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.md label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-align:center;min-height:46px;padding:6px 4px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:700;font-size:.9rem;line-height:1.35;cursor:pointer}
+.md small{font-weight:500;font-size:.72rem;color:var(--sub)}
+.md input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0}
+.md label:has(input:checked){background:var(--accent);color:#fff;border-color:var(--accent)}
+.md label:has(input:checked) small{color:#dbeafe}
+.md label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts .md{margin:0}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g2>div{min-width:0}
+.tm{display:flex;align-items:center;gap:6px}
+.opts .tm input{width:100%;min-width:0;font-size:16px}
+.opts select{width:100%;font-size:16px}
+.tm span{flex:none;font-size:.9rem;white-space:nowrap}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.quick button{padding:6px 11px;font-size:.84rem;min-height:36px;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.7rem;font-weight:800;color:#1d4ed8;line-height:1.35;overflow-wrap:anywhere}
+.res .big small{font-size:.95rem;font-weight:600;color:var(--sub)}
+.res .sub{margin:6px 0 0;font-size:.92rem;line-height:1.8}
+.res svg{display:block;width:100%;height:auto;margin:10px 0 2px}
+.res ol,.res ul{margin:8px 0 0;padding-left:1.4em;line-height:1.8;font-size:.95rem}
+.warn{color:#b45309;font-weight:700;line-height:1.6;margin:6px 0 0;font-size:.92rem}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+.tw table{width:100%;border-collapse:collapse;font-size:.9rem}
+.tw th,.tw td{border-bottom:1px solid var(--line);padding:8px;text-align:right;white-space:nowrap}
+.tw th:first-child,.tw td:first-child{text-align:left}
+.tw th{background:#f8fafc;color:var(--sub);font-size:.8rem}
+.tw tr:last-child td{border-bottom:0}
+.tw tr.on td{background:#eff6ff;font-weight:700}
+.md.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g2{align-items:end}
+@media(max-width:350px){.md label{font-size:.8rem}.md small{font-size:.66rem}}
+.guide .tw th,.guide .tw td{white-space:normal}#in,#ot{min-height:0;height:150px}#ot{height:190px}#tb th.r button{text-align:right}main [hidden]{display:none!important}.hint{font-size:.86rem;color:var(--sub);line-height:1.65;margin:6px 0 0}.hint:empty,.sub:empty,.warn:empty{display:none}#in,#ot{width:100%;box-sizing:border-box;font-size:16px;font-family:ui-monospace,Menlo,Consolas,"MS Gothic",monospace;line-height:1.5;padding:10px;border:1px solid var(--line);border-radius:8px;resize:vertical;background:#fff;color:#1e293b}#ot{font-size:14px;margin-top:8px;overflow:auto}
+.ck{display:flex;align-items:center;gap:6px}.ck label{display:flex!important;align-items:center;gap:6px;min-height:42px;font-weight:700;font-size:.92rem;margin:0}.ck input{width:20px;height:20px;margin:0}.fb{position:relative;display:inline-flex!important;margin:0}.fb input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.fb span{display:flex;align-items:center;padding:6px 11px;font-size:.84rem;min-height:36px;box-sizing:border-box;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}.fb:focus-within span{outline:2px solid #111827}
+.em{text-align:center;color:var(--sub);background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:18px 10px;margin:12px 0}#tb{max-height:420px;overflow:auto}#tb th{padding:0;text-align:left;position:sticky;top:0}#tb th button{width:100%;min-height:42px;background:none;color:#1d4ed8;text-align:left;padding:6px 10px;font-size:.88rem;border-radius:0;white-space:nowrap;font-weight:700}#tb th.on button{background:#2563eb;color:#fff}#tb td{text-align:left;max-width:260px;overflow:hidden;text-overflow:ellipsis}#tb td.r{text-align:right}#tb td.on{background:#eff6ff}#cb{background:#eff6ff;border-radius:10px;padding:10px;margin-top:10px}#cn{overflow-wrap:anywhere}.quick button{min-height:40px}.quick button:disabled{opacity:.45}.b2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.b2 button{min-height:50px;font-weight:700}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>表の変換</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">Excelの表を貼るだけで、Markdown・CSV・HTMLなどに。行と列の入れかえや、合計の計算も可能。</p>
+<p class="note" style="margin:0 0 8px">※合計では、空欄を「0」として計算します。</p>
+<div class="opts"><div><div class="lbl"><label for="in">表を貼りつける</label> <button type="button" class="i" data-tip="Excelやスプレッドシートで表を選んでコピーし、ここに貼りつけます。CSV・Markdown・HTMLの表も、自動で見分けます。" aria-label="説明">i</button></div><textarea id="in" rows="5" data-nosave spellcheck="false" autocomplete="off" placeholder="ここに貼りつけ"></textarea><div class="quick" style="margin-top:8px"><label class="fb"><input type="file" id="fi" accept=".csv,.tsv,.txt,.md,.html,text/*"><span>CSVファイルを開く</span></label><button type="button" id="sm">見本を入れる</button><button type="button" id="cr">空にする</button></div><p class="hint">🔒 表の中身は、この端末の中だけで処理します。保存も送信もしません。</p></div>
+<div><div class="lbl">区切り <button type="button" class="i" data-tip="ふつうは「自動」で大丈夫です。「山田 太郎 20」のように、空白1つで区切った文を表にしたいときは「空白」を選びます。" aria-label="説明">i</button></div><div class="md "><label><input type="radio" name="dl" id="e1" value="a" checked><span>自動</span></label><label><input type="radio" name="dl" id="e2" value="s"><span>空白で区切る</span></label></div></div>
+<div class="ck"><label><input type="checkbox" id="hd" checked> 1行目は見出し</label><button type="button" class="i" data-tip="1行目が「名前」「点数」のような見出しなら、入れておきます。並べかえや合計のときに、見出しは動きません。" aria-label="説明">i</button></div></div><p class="warn" id="wn" role="status"></p>
+<p class="em" id="em">表を貼りつけると、ここに出ます。</p>
+<div id="re" hidden><div class="res"><div class="lb">表 <button type="button" class="i" data-tip="見出しを押すと、その列を動かしたり、並べかえたりできます。" aria-label="説明">i</button></div><p class="sub" id="kd"></p><div class="tw" id="tb" tabindex="0" role="region" aria-label="表の見本"></div><p class="hint" id="mr"></p>
+<div id="cb" hidden><div class="lbl">「<b id="cn"></b>」の列を <button type="button" class="i" data-tip="「小さい順」は、数字だけの列なら数の大きさで、ほかは文字の順でならべます。漢字は、読み方の順にならないことがあります。空欄は、いつも最後です。" aria-label="説明">i</button></div><div class="quick"><button type="button" data-op="a">小さい順</button><button type="button" data-op="z">大きい順</button><button type="button" data-op="L">← 左へ</button><button type="button" data-op="R">右へ →</button><button type="button" data-op="x">消す</button></div></div>
+<div class="lbl" style="margin-top:12px">直す <button type="button" class="i" data-tip="押すたびに、表が変わります。まちがえたら「1つもどす」を押してください。「数字を直す」は、「1,200円」や全角の「１２」を、計算できる 1200 や 12 にします。" aria-label="説明">i</button></div><div class="quick"><button type="button" data-op="t">行と列を入れかえ</button><button type="button" data-op="g">合計の行を足す</button><button type="button" data-op="n">数字を直す</button><button type="button" data-op="s">よけいな空白を消す</button><button type="button" data-op="e">空の行と列を消す</button><button type="button" data-op="d">同じ行を消す</button><button type="button" id="ud" disabled>↩ 1つもどす</button></div><p class="sub" id="ms" role="status"></p></div>
+<div class="res"><div class="lb">何の形にする？ <button type="button" class="i" data-tip="えらぶと、下の文字がその形に変わります。" aria-label="説明">i</button></div><div class="md n3"><label><input type="radio" name="fm" id="f1" value="csv" checked><span>CSV</span></label><label><input type="radio" name="fm" id="f2" value="tsv"><span>Excelに貼る</span></label><label><input type="radio" name="fm" id="f3" value="md"><span>Markdown</span></label><label><input type="radio" name="fm" id="f4" value="txt"><span>そろえた文字</span></label><label><input type="radio" name="fm" id="f5" value="html"><span>HTML</span></label><label><input type="radio" name="fm" id="f6" value="li"><span>LINE向けの文</span></label><label><input type="radio" name="fm" id="f7" value="tex"><span>LaTeX</span></label><label><input type="radio" name="fm" id="f8" value="json"><span>JSON</span></label></div><p class="hint" id="nt"></p><textarea id="ot" rows="8" readonly data-nosave wrap="off" aria-label="できあがり"></textarea><div class="b2"><button type="button" id="cp">コピー</button><button type="button" id="sv" class="ghost">保存する</button></div><p class="sub" id="cm" role="status"></p></div></div>
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>「この表、どうやって貼ればいいの？」を1回で</h2>
+<p>レポートの締め切り前。Excelでまとめた表をAIチャットに貼ったら、数字がばらばら。ブログに貼れば、たてがずれる。相手のアプリによって、表の「書き方」がちがうからです。ここに1回貼りつければ、使いたい形をえらぶだけで、中身はそのまま、書き方だけを変えられます。</p>
+<h3>どの形をえらぶ？</h3>
+<div class="tw"><table><tr><th>使う場所</th><th>えらぶ形</th></tr><tr><td>Excel・スプレッドシート</td><td>Excelに貼る</td></tr><tr><td>Notion・GitHub・AIチャット</td><td>Markdown</td></tr><tr><td>ほかのソフトに取りこむ</td><td>CSV</td></tr><tr><td>ホームページ・ブログ</td><td>HTML</td></tr><tr><td>LINE・スマホのメモ</td><td>LINE向けの文</td></tr><tr><td>理系のレポート</td><td>LaTeX</td></tr></table></div>
+<h3>言葉の意味</h3>
+<ul><li><mark class="t">CSV</mark>: セルを「,」で区切った、いちばんよく使われる表のファイルです。</li><li><mark class="t">Markdown</mark>: 「|」で区切って書く、メモやAIチャットでよく使う書き方です。</li><li><mark class="t">見出し</mark>: 1行目の「名前」「点数」のような、列の名前です。</li></ul>
+<h3>合計が出ないときは</h3>
+<p>「1,200円」や、全角の「１２」のような数字は、Excelでは文字として扱われて、計算できないことがあります。<b>数字を直す</b>を押すと、<mark class="k">「1200」「12」のような、計算できる形にそろいます。</mark>そのあとで<b>Excelに貼る</b>をえらんでコピーしてください。</p>
+<h3>CSVが文字化けするときは</h3>
+<p>古い形（Shift_JIS）で保存されたCSVは、アプリによって文字がくずれます。<b>CSVファイルを開く</b>で読みこむと、自動で見分けます。そのまま<b>CSV</b>で保存しなおせば、Excelでも読みやすい形になります。</p>
+<h3>気をつけること</h3>
+<ul><li>電話番号や学籍番号のように0から始まる数字は、Excelに貼ると、先頭の0が消えることがあります。貼る前に、Excelのセルの書式を「文字列」にしてください。</li><li>セルの色、罫線、結合、計算式は、うつせません。</li><li>5,000行・60列までの表に使えます。</li></ul>
+<p>文章の整理は<a href="seikei.html">文字の整形</a>、平均やグラフの計算は<a href="toukei.html">データの統計計算</a>をどうぞ。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>Excelなどの表をコピーして、貼りつけます。</li><li>必要なら、並べかえや合計を足します。</li><li>使いたい形をえらんで、コピーします。</li></ol>
+  <div class="tips">💡 AIチャットに表を見せるときは、「Markdown」がおすすめです。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+const $=id=>document.getElementById(id),rv=n=>document.querySelector('input[name='+n+']:checked').value,esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const MAXR=5000,MAXC=60;let T=[],U=[],sel=-1,kind='';
+// ---- 読む ----
+// 区切り d の表。"…" の中の改行と区切りも読む（Excel・CSV の決まり）
+function csv(s,d){const R=[];let r=[],c='',q=false,f=true;for(let i=0;i<s.length;i++){const x=s[i];if(q){if(x==='"'){if(s[i+1]==='"'){c+='"';i++}else q=false}else c+=x}else if(x==='"'&&f){q=true;f=false}else if(x===d){r.push(c);c='';f=true}else if(x==='\n'){r.push(c);R.push(r);r=[];c='';f=true}else{c+=x;f=false}}r.push(c);R.push(r);return{R,q}}
+const fit=R=>{const n=Math.max(1,...R.map(r=>r.length));return R.map(r=>r.concat(Array(n-r.length).fill('')))};
+function parse(s){s=s.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n').replace(/\n+$/,'');if(!s.trim()){kind='';return[]}const L=s.split('\n').filter(x=>x.trim());
+  if(/<table[\s>]/i.test(s)){const t=new DOMParser().parseFromString(s,'text/html').querySelector('table');if(t){kind='HTMLの表';return fit([...t.rows].map(r=>[...r.cells].flatMap(c=>[c.textContent.replace(/\s+/g,' ').trim(),...Array(Math.min(MAXC,c.colSpan)-1).fill('')])))}}
+  const rule=x=>/^\s*\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)*\|?\s*$/.test(x)&&x.includes('-');
+  if(L.length>1&&L[0].includes('|')&&L.some((x,i)=>i&&rule(x)&&x.includes('|')||L[0].trim().startsWith('|')&&i&&rule(x))){kind='Markdownの表';const ri=L.findIndex((x,i)=>i&&rule(x));return fit(L.filter((x,i)=>i!==ri).map(x=>x.trim().replace(/^\|/,'').replace(/(^|[^\\])\|$/,'$1').split(/(?<!\\)\|/).map(c=>c.trim().replace(/\\\|/g,'|').replace(/<br\s*\/?>/gi,'\n'))))}
+  const try_=(d,n)=>{let a=csv(s,d);if(a.q)a={R:s.split('\n').map(x=>x.split(d))};kind=n;return fit(a.R)};
+  if(s.includes('\t'))return try_('\t','Excel・スプレッドシートの表');const f=rv('dl');if(f==='s'||(f==='a'&&!/[,;]/.test(s)&&L.some(x=>/\S(?: {2,}|　)\S/.test(x)))){kind='空白で区切った表';return fit(L.map(x=>x.trim().split(f==='s'?/[ 　]+/:/ {2,}|　+/)))}
+  const c=(s.match(/,/g)||[]).length,z=(s.match(/;/g)||[]).length;if(c||z)return try_(z>c?';':',',z>c?'「;」で区切った表':'CSV');kind='1列の表';return fit(L.map(x=>[x]))}
+function load(){T=parse($('in').value);U=[];sel=-1;let m='';if(T.length>MAXR){m=`行が多いので、はじめの${MAXR.toLocaleString()}行だけ使います。`;T=T.slice(0,MAXR)}if(T[0]&&T[0].length>MAXC){m+=`列は${MAXC}列まで使います。`;T=T.map(r=>r.slice(0,MAXC))}$('wn').textContent=m;draw()}
+// ---- 数字として読む（1,200円・１２・−5・△3・12%） ----
+function nm(s){const t=String(s).normalize('NFKC').replace(/[\s,円¥$]/g,'').replace(/^[−–△▲]/,'-').replace(/%$/,'');return/^[+-]?(\d+\.?\d*|\.\d+)$/.test(t)?parseFloat(t):null}
+const hd=()=>$('hd').checked&&T.length>1,body=()=>hd()?T.slice(1):T,isN=c=>{const v=body().map(r=>r[c]).filter(x=>x.trim());return v.length>0&&v.every(x=>nm(x)!==null)};
+// ---- 直す ----
+const act=(f,m)=>{const b=JSON.stringify(T),keep=T,n=f(T.map(r=>r.slice()));if(!n)return;if(JSON.stringify(n)===b){$('ms').textContent='変わるところはありませんでした。';return}U.push(keep);if(U.length>30)U.shift();T=fit(n);if(!T.length)T=[['']];$('ms').textContent=typeof m==='function'?m(keep):m;draw()};
+const H=t=>hd()?[t[0]]:[],B=t=>hd()?t.slice(1):t;
+const OP={t:[t=>t[0].map((_,c)=>t.map(r=>r[c])),'行と列を入れかえました。'],
+  e:[t=>{const r=t.filter(x=>x.some(c=>c.trim()));if(!r.length)return r;const k=r[0].map((_,c)=>r.some(x=>x[c].trim()));return r.map(x=>x.filter((_,c)=>k[c]))},'空の行と列を消しました。'],
+  d:[t=>{const s=new Set;return[...H(t),...B(t).filter(r=>{const k=JSON.stringify(r);return s.has(k)?false:s.add(k)})]},o=>`同じ行を ${o.length-T.length}行 消しました。`],
+  s:[t=>t.map(r=>r.map(c=>c.replace(/^[\s　]+|[\s　]+$/g,'').replace(/[ 　]+/g,' '))),'よけいな空白を消しました。'],
+  n:[t=>t.map(r=>r.map(c=>{const v=c.normalize('NFKC').trim();return nm(c)!==null&&/[,円¥$０-９−△▲．，％]/.test(c)?v.replace(/[\s,円¥$]/g,'').replace(/^[−–△▲]/,'-'):c})),'数字を、計算できる形（1200 など）に直しました。'],
+  g:[t=>{const b=B(t),k=t[0].map((_,c)=>{const v=b.map(r=>r[c]).filter(x=>x.trim());return v.length&&v.every(x=>nm(x)!==null)&&!v.every(x=>/%|％/.test(x))});if(!k.some(Boolean)){$('ms').textContent='数字だけの列がないので、合計を出せません。';return null}const dp=x=>{const m=x.normalize('NFKC').match(/\.(\d+)/);return m?m[1].length:0};let l=k.findIndex(x=>!x);return[...t,t[0].map((_,c)=>{if(k[c]){const p=Math.min(10,Math.max(...b.map(r=>dp(r[c]))));return b.reduce((s,r)=>s+(nm(r[c])||0),0).toFixed(p)}return c===l?'合計':''})]},'いちばん下に、合計の行を足しました。'],
+  L:[t=>{if(sel<1)return null;sel--;return t.map(r=>{[r[sel],r[sel+1]]=[r[sel+1],r[sel]];return r})},'列を左にうつしました。'],R:[t=>{if(sel<0||sel>=t[0].length-1)return null;sel++;return t.map(r=>{[r[sel],r[sel-1]]=[r[sel-1],r[sel]];return r})},'列を右にうつしました。'],
+  a:[t=>srt(t,1),'小さい順（あいうえお順）にならべました。'],z:[t=>srt(t,-1),'大きい順にならべました。'],x:[t=>{if(t[0].length<2){$('ms').textContent='最後の1列は消せません。';return null}const c=sel;sel=-1;return t.map(r=>r.filter((_,i)=>i!==c))},'列を消しました。「1つもどす」で元にもどせます。']};
+// 空欄はいつも最後。数字の列は大きさで、ほかは文字の順
+function srt(t,k){const c=sel,b=B(t),v=b.map(r=>r[c]).filter(x=>x.trim()),n=v.length&&v.every(x=>nm(x)!==null),e=b.filter(r=>!r[c].trim());return[...H(t),...b.filter(r=>r[c].trim()).sort((p,q)=>k*(n?nm(p[c])-nm(q[c]):p[c].localeCompare(q[c],'ja',{numeric:true}))),...e]}
+document.querySelectorAll('[data-op]').forEach(b=>b.onclick=()=>act(...OP[b.dataset.op]));$('ud').onclick=()=>{if(U.length){T=U.pop();sel=-1;$('ms').textContent='1つもどしました。';draw()}};
+// ---- 書き出す ----
+const wd=s=>[...s].reduce((n,c)=>n+(/[\u1100-\u115f\u2e80-\ua4cf\uac00-\ud7a3\uf900-\ufaff\ufe30-\ufe6f\uff00-\uff60\uffe0-\uffe6]|[\u{1f300}-\u{1faff}]/u.test(c)?2:1),0),one=s=>s.replace(/\n/g,' ');
+const q=(s,d)=>s.includes(d)||/["\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s,tex=s=>one(s).replace(/\\/g,'\u0001').replace(/[&%$#_{}]/g,'\\$&').replace(/~/g,'\\textasciitilde{}').replace(/\^/g,'\\textasciicircum{}').replace(/\u0001/g,'\\textbackslash{}');
+const FM={csv:['csv',()=>T.map(r=>r.map(c=>q(c,',')).join(',')).join('\n')],tsv:['tsv',()=>T.map(r=>r.map(c=>q(c,'\t')).join('\t')).join('\n')],
+  md:['md',()=>{const e=s=>s.replace(/\|/g,'\\|').replace(/\n/g,'<br>'),l=r=>'| '+r.map(e).join(' | ')+' |',h=hd()?T[0]:T[0].map(()=>'');return[l(h),'| '+h.map((_,c)=>isN(c)?'---:':'---').join(' | ')+' |',...body().map(l)].join('\n')}],
+  txt:['txt',()=>{const w=T[0].map((_,c)=>Math.max(1,...T.map(r=>wd(one(r[c]))))),n=T[0].map((_,c)=>isN(c)),l=r=>r.map((s,c)=>{s=one(s);const p=' '.repeat(w[c]-wd(s));return n[c]?p+s:s+p}).join('  ').trimEnd();return[...(hd()?[l(T[0]),w.map(x=>'-'.repeat(x)).join('  ')]:[]),...body().map(l)].join('\n')}],
+  html:['html',()=>{const e=s=>esc(s).replace(/\n/g,'<br>'),l=(r,t)=>'    <tr>'+r.map(c=>`<${t}>${e(c)}</${t}>`).join('')+'</tr>';return'<table>\n'+(hd()?'  <thead>\n'+l(T[0],'th')+'\n  </thead>\n':'')+'  <tbody>\n'+body().map(r=>l(r,'td')).join('\n')+'\n  </tbody>\n</table>'}],
+  tex:['tex',()=>{const l=r=>r.map(tex).join(' & ')+' \\\\';return'\\begin{tabular}{'+T[0].map((_,c)=>isN(c)?'r':'l').join('')+'}\n\\hline\n'+(hd()?l(T[0])+'\n\\hline\n':'')+body().map(l).join('\n')+'\n\\hline\n\\end{tabular}'}],
+  json:['json',()=>{if(!hd())return JSON.stringify(T,null,1);const s={},k=T[0].map((h,i)=>{let n=h.trim()||'列'+(i+1);while(Object.hasOwn(s,n))n+='_2';s[n]=1;return n});return JSON.stringify(body().map(r=>Object.fromEntries(k.map((h,i)=>[h,r[i]]))),null,2)}],
+  li:['txt',()=>{const h=hd()?T[0]:null;return body().map(r=>'・'+r.map((c,i)=>[h&&i?h[i]:'',one(c)]).filter(x=>x[1].trim()).map(([a,b],i)=>i?(a?`${a}: ${b}`:b):b).join(' / ')).join('\n')}]};
+const NOTE={csv:'いろいろなソフトで開ける形です。ファイルに保存すると、Excelでも文字化けしにくい形（UTF-8・BOMつき）になります。',tsv:'コピーして、Excelやスプレッドシートのセルを1つ選んで貼りつけると、表のまま入ります。',md:'Notion・GitHub・AIチャットなどで、表として表示されます。',txt:'メールやプログラムのコメント向けです。等幅フォント（MSゴシックなど）で見ると、たてがそろいます。LINEでは、ずれて見えます。',html:'ホームページやブログの編集画面に貼りつけます。',tex:'理系のレポートで使う LaTeX の表です。',json:'プログラムで使う形です。値は、すべて文字のまま入れています。',li:'表が見にくいLINEやスマホのメモ向けに、1行ずつの文にします。'};
+let OUT='';function out(){const k=rv('fm');OUT=FM[k][1]();$('ot').value=OUT.length>200000?OUT.slice(0,200000)+'\n…（長いので、ここまで表示。コピーと保存は全部できます）':OUT;$('nt').textContent=NOTE[k];$('cm').textContent=''}
+function draw(){const on=T.length>0;$('re').hidden=!on;$('em').hidden=on;if(!on)return;const n=T[0].length,b=body();if(sel>=n)sel=-1;$('kd').innerHTML=`${b.length.toLocaleString()}行 × ${n}列 <small>${kind}として読みました</small>`;const h=hd();
+  $('tb').innerHTML='<table><tr>'+T[0].map((x,c)=>`<th class="${c===sel?'on':''}${isC[c]?' r':''}"><button type="button" data-c="${c}" aria-pressed="${c===sel}">${h?esc(x)||'（空）':'列'+(c+1)}</button></th>`).join('')+'</tr>'+b.slice(0,30).map(r=>'<tr>'+r.map((x,c)=>`<td class="${c===sel?'on':''}${isC[c]?' r':''}">${esc(x).replace(/\n/g,'<br>')}</td>`).join('')+'</tr>').join('')+'</table>';$('mr').textContent=b.length>30?`はじめの30行だけ見せています（あと${(b.length-30).toLocaleString()}行）。`:'';
+  $('cb').hidden=sel<0;if(sel>=0)$('cn').textContent=(h?T[0][sel]||'（空）':'列'+(sel+1));$('ud').disabled=!U.length;out()}
+let isC=[];const d0=draw;draw=function(){isC=T.length?T[0].map((_,c)=>isN(c)):[];d0()};
+$('tb').onclick=e=>{const b=e.target.closest('[data-c]');if(b){const c=+b.dataset.c;sel=sel===c?-1:c;draw()}};
+// ---- 入れる・出す ----
+let tm=0;$('in').addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(load,150)});
+// ホームページの表をコピーしたとき、区切りが消えることがあるので、HTML のほうを使う
+$('in').addEventListener('paste',e=>{const d=e.clipboardData;if(!d)return;const h=d.getData('text/html'),t=d.getData('text/plain');if(t.length>20000&&!$('in').value){e.preventDefault();$('in').value=t;load();return}if(h&&/<table[\s>]/i.test(h)&&!t.includes('\t')){const x=new DOMParser().parseFromString(h,'text/html').querySelector('table');if(x&&x.rows.length){e.preventDefault();$('in').value=[...x.rows].map(r=>[...r.cells].map(c=>q(c.textContent.replace(/\s+/g,' ').trim(),'\t')).join('\t')).join('\n');load()}}});
+async function file(f){if(!f)return;if(f.size>5e6){$('wn').textContent='5MBより大きいファイルは読めません。';return}if(/\.xls[xm]?$/i.test(f.name)){$('wn').textContent='Excelのファイルは、そのままでは読めません。Excelで開いて、表をコピーして貼りつけてください。';return}const b=new Uint8Array(await f.arrayBuffer());let s;try{s=new TextDecoder('utf-8',{fatal:true}).decode(b)}catch{s=new TextDecoder('shift_jis').decode(b)}if(s.includes('\u0000')){$('wn').textContent='このファイルは、文字の表として読めませんでした。';return}$('in').value=s;load()}
+$('fi').onchange=e=>{const f=e.target.files[0];e.target.value='';file(f)};
+document.querySelectorAll('input[name=dl]').forEach(e=>e.addEventListener('change',load));document.querySelectorAll('input[name=fm]').forEach(e=>e.addEventListener('change',()=>T.length&&out()));$('hd').addEventListener('change',()=>draw());
+$('sm').onclick=()=>{$('in').value='商品\t個数\t売上\nクッキー\t24\t3,600\nマフィン\t18\t4,500\nドリンク\t40\t6,000';load()};$('cr').onclick=()=>{$('in').value='';load();$('in').focus()};
+$('cp').onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText(OUT)}catch{const t=$('ot');t.value=OUT;t.select();try{ok=document.execCommand('copy')}catch{ok=false}}$('cm').textContent=ok?'コピーしました。':'コピーできませんでした。下の文字を選んでコピーしてください。'};
+$('sv').onclick=()=>{const k=rv('fm'),x=FM[k][0],w=k==='csv'||k==='tsv',a=document.createElement('a');a.href=URL.createObjectURL(new Blob([(w?'\uFEFF':'')+(w?OUT.replace(/\r?\n/g,'\r\n'):OUT)],{type:'text/plain;charset=utf-8'}));a.download='table.'+x;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);$('cm').textContent=`table.${x} を保存しました。`};
+load();window.addEventListener('load',()=>setTimeout(load,0));
+
+</script>
+<script src="../common.js"></script>
+</body>
+</html>

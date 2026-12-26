@@ -50,6 +50,7 @@
     ['jisa.html','時差計算・世界時計','日本時間⇔海外の時間、サマータイム対応、会議の時間合わせ表も！','date','じさ 時差 世界時計 せかいどけい 海外 かいがい 日本時間 現地時間 げんちじかん サマータイム 夏時間 留学 りゅうがく 海外旅行 ニューヨーク ロンドン 会議'],
     ['hinode.html','日の出・日の入りと月の満ち欠け','今日の日の出・日の入り、月の出と月齢、次の満月がすぐわかる！ 月のカレンダーや、1年の昼の長さを見るのも可能。','date','ひので 日の出 日の入り ひのいり 日没 月齢 満月 まんげつ 新月 上弦 下弦 三日月 月の出 月の入り 昼の長さ 夏至 冬至 薄明 ゴールデンアワー 初日の出 天体 星空'],
     ['seikei.html','文字の整形','改行・空白の削除、文字の置きかえ、PDFからコピーした文のつなぎ直し','moji univ','もじのせいけい 整形 せいけい 改行 かいぎょう 削除 空白 くうはく スペース 置換 ちかん 置き換え おきかえ pdf コピー つなぐ 句読点 レポート es'],
+    ['hyo.html','表の変換（Excel→Markdown・CSVなど）','Excelの表を貼るだけで、CSV・Markdown・HTML・LaTeXに変換。行と列の入れかえ、並べかえ、合計も！表は送信しません。','moji','ひょう 表 変換 excel エクセル スプレッドシート csv tsv markdown マークダウン html latex json 行列入れ替え 転置 並べ替え 文字化け 表計算'],
     ['hikkoshi.html','引っ越し初期費用の計算','家賃から敷金・礼金・仲介手数料・日割り家賃などの合計、家賃の何か月分か','money','ひっこし 引っ越し 引越し 初期費用 しょきひよう 賃貸 ちんたい 家賃 やちん 敷金 しききん 礼金 れいきん 仲介手数料 日割り 前家賃 一人暮らし 新生活 部屋探し'],
     ['shogakukin.html','奨学金の返済シミュレーション','毎月の返済額・返済総額・利息、繰り上げ返済でへる利息も！','money univ','しょうがくきん 奨学金 返済 へんさい 返還 へんかん jasso 日本学生支援機構 第一種 第二種 利息 りそく 繰り上げ返済 くりあげ 毎月いくら 何年'],
     ['percent.html','パーセント・割合の計算','〇は〇の何%？〇%増し・減、増減率・前年比、割・分・厘も！小5の割合の問題は、見分け方と図、式の選び方つき！','other univ sansu','もとにする量 くらべる量 比べられる量 くもわ 線分図 文章題 ぱーせんと パーセント 割合 わりあい 何% 何パーセント 百分率 歩合 ぶあい 割 分 厘 増減率 ぞうげんりつ 前年比 ぜんねんひ 何割 値上げ率 計算式 小4 小5 算数'],
@@ -321,6 +322,7 @@
   'jisa.html':['#f97316',`<circle cx="22" cy="24" r="15" fill="#fff"/><path d="M7 24h30M22 9c-5 4-7 9-7 15s2 11 7 15M22 9c5 4 7 9 7 15s-2 11-7 15" fill="none" stroke="#fdba74" stroke-width="2"/><circle cx="35" cy="35" r="9" fill="#fff" stroke="#f97316" stroke-width="2"/><path d="M35 30v5l3 2" fill="none" stroke="#f97316" stroke-width="2.2" stroke-linecap="round"/>`],
   'hinode.html':['#f97316',`<path d="M6 33a12 12 0 0 1 24 0z" fill="#fde68a"/><path d="M4 33h28M8 39h20" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M18 12v5M5 19l3.500 3.500M31 19l-3.500 3.500" stroke="#fde68a" stroke-width="3" stroke-linecap="round"/><path d="M41 8a9 9 0 1 0 4 13 8 8 0 0 1-4-13z" fill="#fff"/>`],
   'seikei.html':['#8b5cf6',`<rect x="7" y="8" width="24" height="30" rx="3" fill="#fff"/><path d="M12 15h14M12 21h9M12 27h12" stroke="#c4b5fd" stroke-width="2.4" stroke-linecap="round"/><path d="M33 12l4 4-14 14-5 1 1-5z" fill="#fde68a" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M30 34h11M30 39h8" ${S}/>`],
+  'hyo.html':['#8b5cf6',`<rect x="5" y="8" width="24" height="22" rx="2.500" fill="#fff"/><path d="M5 15h24M5 22.500h24M13 8v22M21 8v22" stroke="#a78bfa" stroke-width="1.800"/><rect x="5" y="8" width="24" height="7" rx="2.500" fill="#fde68a"/><path d="M33 14h5a4 4 0 0 1 4 4v3M38.500 18l3.500 3.500 3.500-3.500" stroke="#fff" stroke-width="2.400" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="20" y="28" width="23" height="14" rx="2.500" fill="#fff" stroke="#8b5cf6" stroke-width="2"/><path d="M26 32v6M31.500 32v6M37 32v6" stroke="#6d28d9" stroke-width="2.200" stroke-linecap="round"/>`],
   'hikkoshi.html':['#10b981',`<path d="M9 23L24 10l15 13" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 21v18h22V21" fill="#fff"/><rect x="20" y="28" width="8" height="11" rx="1.5" fill="#a7f3d0"/><circle cx="36" cy="35" r="8" fill="#fde68a" stroke="#fff" stroke-width="2.2"/><text x="36" y="39" font-size="10" font-weight="800" fill="#b45309" text-anchor="middle" font-family="Arial">¥</text>`],
   'shogakukin.html':['#10b981',`<path d="M4 17l18-8 18 8-18 8z" fill="#fff"/><path d="M12 21v8c0 3 4.5 5 10 5s10-2 10-5v-8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M37 19v8" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="36" cy="36" r="8" fill="#fde68a" stroke="#fff" stroke-width="2.2"/><text x="36" y="40" font-size="10" font-weight="800" fill="#b45309" text-anchor="middle" font-family="Arial">¥</text>`],
   'percent.html':['#64748b',`<circle cx="24" cy="24" r="16" fill="#fff"/><path d="M24 24V8a16 16 0 0114.9 21.8z" fill="#fde68a" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/><circle cx="15" cy="20" r="3" fill="none" stroke="#64748b" stroke-width="2.2"/><circle cx="23" cy="32" r="3" fill="none" stroke="#64748b" stroke-width="2.2"/><path d="M25 17l-12 18" stroke="#64748b" stroke-width="2.2" stroke-linecap="round"/>`],
@@ -521,7 +523,7 @@
     ['univ','大学・就活','単位、レポート、適性検査','gpa',[['単位と出席','gpa sotsugyo-tani shusseki mokuhyo-ten jikanwari'],['レポート・発表','sankou bunsho-check speech eigo-words typing prompt mail-bun keigo'],['就活','shukatsu tekisei anzan rirekisho shoumei']]],
     ['math','算数・数学','小1から高校・大学まで','sankakukansu',[],'study'],
     ['date','日付・時間','何日後、和暦、タイマー','nissu',[['日付','nissu youbi wareki nenrei kinenbi hinode'],['時間','timer jikan-keisan jisa schedule ichinichi']]],
-    ['moji','文字・文章','文字数、変換、差分','moji-count',[['数える・しらべる','moji-count haiku sabun'],['変換・整える','zenkaku seikei romaji morse jusho tsuzuri kansuji renban']]],
+    ['moji','文字・文章','文字数、変換、差分','moji-count',[['数える・しらべる','moji-count haiku sabun'],['変換・整える','zenkaku seikei hyo romaji morse jusho tsuzuri kansuji renban']]],
     ['health','健康・運動','体重、睡眠、カロリー','bmi',[['体と食事','bmi kiso-taisha pfc enbun caffeine osake mizu'],['睡眠・暑さ','suimin atsusa'],['運動','hosuu pace shinpaku rm']]],
     ['kurashi','料理・家・手づくり','分量、部屋、ペット、編み物','ryori',[['料理','ryori kata coffee'],['家とペット','kihaku sentaku sonae kabe-yuka curtain tv-size size-kansan nimotsu planter suisou inuneko'],['手づくり','amimono nuno resin']]],
     ['asobi','ゲーム・スポーツ・趣味','麻雀、ボウリング、楽器','darts',[['ゲーム','gacha majan taikyoku saikoro deck nanpure hannou'],['スポーツ','bowling darts golf yakyu giahi'],['音楽・写真','bpm capo chord oto roshutsu']]],
@@ -846,6 +848,7 @@
         'jisa.html':[['時差 じさ 世界時計 海外 日本時間 現地時間 現地 サマータイム 夏時間 留学 海外旅行 フライト 到着 ニューヨーク ロンドン パリ ハワイ ロサンゼルス シドニー ソウル 国際電話 海外の会議 オンライン会議 配信 時間帯',3,'日本時間と海外の時間を、サマータイムもふくめて変換できます']],
         'hinode.html':[['日の出 日の入り 日没 初日の出 夕日 夕焼け 月齢 満月 新月 上弦 下弦 三日月 月の形 月の満ち欠け 月の出 夏至 冬至 昼の長さ 暗くなる 明るくなる ゴールデンアワー',6,'日の出・日の入りの時刻と、月の形・次の満月がわかります']],
         'seikei.html':[['改行 かいぎょう 改行を消 改行削除 空白 スペース 空白を消 置換 置き換え 置きかえ 一括 pdf pdfからコピー コピペ 貼り付け 整形 整える 句読点 、。 ，． 表記ゆれ 1行に',3,'改行や空白をまとめて消したり、PDFからコピーした文をつなぎ直したり、文字を置きかえたりできます']],
+        'hyo.html':[['表の変換 表を変換 表をコピー エクセルの表 excel エクセル csv tsv markdown マークダウン latex json スプレッドシート 行と列 転置 csvの文字化け',9,'Excelの表を、Markdown・CSV・HTMLなどに変えられます']],
         'youbi.html':[['曜日 何曜日 なんようび 何曜 カレンダー 祝日 休日 振替休日 祝日一覧 連休 3連休 ゴールデンウィーク gw シルバーウィーク 第1 第2 第3 第4 第5 第何 毎月第 定休日 ゴミの日 万年カレンダー',3,'日付から曜日がわかり、第〇曜日の一覧や祝日・連休つきのカレンダーも見られます']],
         'kiso-taisha.html':[['基礎代謝 代謝 消費カロリー カロリー kcal キロカロリー 摂取カロリー 1日の 何キロカロリー ダイエット 減量 痩せたい やせたい 痩せる 太りたい 増量 目標体重 運動 消費 ジョギング ウォーキング メッツ',3,'基礎代謝と1日の消費カロリー、目標体重までに1日何kcal食べればいいかがわかります']],
         'seikatsuhi.html':[['生活費 一人暮らし ひとり暮らし 家計 家計簿 予算 やりくり 仕送り 食費 光熱費 水道光熱費 通信費 固定費 節約 毎月いくら 月いくら 赤字 新生活 上京 生活できる',3,'家賃・食費・光熱費などの1か月の予算と、手取りに対する割合・毎月の残りがわかります']],
@@ -871,6 +874,7 @@
       const yens=t=>[...t.matchAll(/(\d[\d,]*(?:\.\d+)?)\s*(万)?\s*円(引)?/g)].map(m=>({v:Math.round(N(m[1])*(m[2]?10000:1)),off:!!m[3]}));
       const one=(t,re)=>{const m=t.match(re);return m?N(m[1]):null};
       const FILL={
+        'hyo.html':t=>{const k=/まーくだうん|マークダウン|markdown/.test(t)?['f3','Markdown']:/latex|てふ/.test(t)?['f7','LaTeX']:/json/.test(t)?['f8','JSON']:/html/.test(t)?['f5','HTML']:/らいん|line/.test(t)?['f6','LINE向けの文']:/csv/.test(t)?['f1','CSV']:0;return k?[['tab',...k]]:[]},
         'hannoushiki.html':t=>/酸化還元|半反応/.test(t)?[['tab','m3','酸化還元の式']]:/一覧/.test(t)?[['tab','m4','式の一覧']]:/練習|問題/.test(t)?[['tab','m1','練習']]:/計算|自動/.test(t)?[['tab','m2','係数を計算']]:[],
         'yoji.html':t=>/四字|熟語/.test(t)?[['tab','a2','四字熟語']]:/ことわざ|諺|慣用句/.test(t)?[['tab','a3','ことわざ']]:[],
         'hyakunin.html':t=>/一覧|意味|訳/.test(t)?[['tab','m3','一覧と意味']]:/かるた|競技/.test(t)?[['tab','m2','かるた']]:/決まり字/.test(t)?[['tab','t3','決まり字→下の句']]:[],
@@ -1260,7 +1264,7 @@
   // ほかの入力は共通の仕組みで覚えつつ、ツールが自分で別に保存している分（消すときだけ一緒に消す）
   const EXTRA={'nedan.html':'benri-nedan-zai','nenkin.html':'benri-nenkin3-step','nenkin-menjo.html':'benri-nenkin-step','kenpo-hikaku.html':'benri-hokenryo-step','shussan.html':'benri-shussan-step','shobyo.html':'benri-shobyo-step','kougaku.html':'benri-kougaku-step','shitsugyo.html':'benri-shitsugyo-step','touki.html':'benri-touki-step','souzokubun.html':'benri-souzokubun-v1','drill.html':'benri-drill-v1','iro.html':'benri-iro-kept','mizu.html':'benri-mizu-log','enbun.html':'benri-enbun-list','rirekisho.html':'benri-rireki-jobs','nissu.html':'benri-nissu-dl','jisa.html':'benri-jisa-cities','kinmu-jikan.html':'benri-kinmu-shift','qr.html':'benri-qr-tab','jikan-keisan.html':'benri-jikan-rows','gaika.html':'benri-gaika-v1','kinenbi.html':'benri-kinenbi-v1','furima.html':'benri-furima-ship','kuji.html':'benri-kuji-v1'};
   const main=document.querySelector('main'),head=main&&main.querySelector('.h1row');
-  if(isTool&&head&&me!=='ai.html'&&me!=='kanji.html'&&me!=='anki.html'&&me!=='sankou.html'&&me!=='prompt.html'&&me!=='mochimono.html'&&me!=='bowling.html'&&me!=='yakyu.html'&&me!=='darts.html'&&me!=='golf.html'&&me!=='taikyoku.html'&&me!=='taisen.html'&&me!=='typing.html'&&me!=='tekisei.html'&&me!=='anzan.html'&&me!=='nanpure.html'&&me!=='fukisoku.html'&&me!=='hannoushiki.html'&&me!=='yoji.html'&&me!=='hyakunin.html'&&me!=='sonae.html'&&me!=='nengo.html'&&me!=='sentaku.html'&&me!=='keigo.html'&&me!=='kobun.html'&&me!=='shuto.html'&&me!=='hannou.html'&&me!=='jobun.html'&&me!=='genso.html'&&me!=='mail-bun.html'){ // ツール箱AIは入力を保存しない。幹事ツールは自分で保存する（「入力を消す」で全イベントが消えないように）
+  if(isTool&&head&&me!=='ai.html'&&me!=='kanji.html'&&me!=='anki.html'&&me!=='sankou.html'&&me!=='prompt.html'&&me!=='mochimono.html'&&me!=='bowling.html'&&me!=='yakyu.html'&&me!=='darts.html'&&me!=='golf.html'&&me!=='taikyoku.html'&&me!=='taisen.html'&&me!=='typing.html'&&me!=='tekisei.html'&&me!=='anzan.html'&&me!=='nanpure.html'&&me!=='fukisoku.html'&&me!=='hannoushiki.html'&&me!=='hyo.html'&&me!=='yoji.html'&&me!=='hyakunin.html'&&me!=='sonae.html'&&me!=='nengo.html'&&me!=='sentaku.html'&&me!=='keigo.html'&&me!=='kobun.html'&&me!=='shuto.html'&&me!=='hannou.html'&&me!=='jobun.html'&&me!=='genso.html'&&me!=='mail-bun.html'){ // ツール箱AIは入力を保存しない。幹事ツールは自分で保存する（「入力を消す」で全イベントが消えないように）
     const KEY='bt-in:'+me,OFF='bt-memo-off';
     const off=()=>{try{return localStorage.getItem(OFF)==='1'}catch(e){return false}};
     const wipe=()=>{try{localStorage.removeItem(KEY);if(OWN[me])localStorage.removeItem(OWN[me]);if(EXTRA[me])localStorage.removeItem(EXTRA[me])}catch(e){}};
@@ -1309,7 +1313,7 @@
 
   // 結果を「コピー」「LINEで送る」（押したときだけ。文章はブラウザの中で作り、サイトからはどこにも送らない）
   // ツール側で window.btShare=()=>'文章' を決めればそれを使う。無ければ見えている .stat / .big の数字をまとめる
-  const NOSHARE=['hannoushiki.html','yoji.html','hyakunin.html','sonae.html','shoumei.html','shashin-pdf.html','mail-bun.html','gazou.html','mochimono.html','prompt.html','fukushu.html','shukatsu.html','jikanwari.html','renban.html','sankou.html','counter.html','password.html','qr.html','timer.html','zenkaku.html','seikei.html','ai.html','kanji.html','anki.html'];
+  const NOSHARE=['hyo.html','hannoushiki.html','yoji.html','hyakunin.html','sonae.html','shoumei.html','shashin-pdf.html','mail-bun.html','gazou.html','mochimono.html','prompt.html','fukushu.html','shukatsu.html','jikanwari.html','renban.html','sankou.html','counter.html','password.html','qr.html','timer.html','zenkaku.html','seikei.html','ai.html','kanji.html','anki.html'];
   const ad=main&&main.querySelector(':scope > .ad');
   if(isTool&&ad&&!NOSHARE.includes(me)){
     const vis=el=>!!(el&&el.getClientRects().length);
