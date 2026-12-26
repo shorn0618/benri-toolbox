@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>災害の備えは何日分？水・食料・トイレの必要量を人数から計算 | べんりツール箱</title>
+<meta name="description" content="家族の人数と日数から、災害のときに必要な水・食べ物・携帯トイレ・カセットボンベの量を計算。農林水産省や内閣府の数字をもとに、赤ちゃん・ペットの分まで出します。家にある数を入れると買い物リストに。賞味期限のリストつき。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.note{font-size:.85rem;color:var(--sub)}
+.opts>div{min-width:0}
+.opts h3{font-size:.95rem;margin:4px 0 0;display:flex;align-items:center;gap:6px}
+.md{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0 12px}
+.md.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.md label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-align:center;min-height:46px;padding:6px 4px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:700;font-size:.9rem;line-height:1.35;cursor:pointer}
+.md small{font-weight:500;font-size:.72rem;color:var(--sub)}
+.md input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0}
+.md label:has(input:checked){background:var(--accent);color:#fff;border-color:var(--accent)}
+.md label:has(input:checked) small{color:#dbeafe}
+.md label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts .md{margin:0}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g2>div{min-width:0}
+.tm{display:flex;align-items:center;gap:6px}
+.opts .tm input{width:100%;min-width:0;font-size:16px}
+.opts select{width:100%;font-size:16px}
+.tm span{flex:none;font-size:.9rem;white-space:nowrap}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.quick button{padding:6px 11px;font-size:.84rem;min-height:36px;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.7rem;font-weight:800;color:#1d4ed8;line-height:1.35;overflow-wrap:anywhere}
+.res .big small{font-size:.95rem;font-weight:600;color:var(--sub)}
+.res .sub{margin:6px 0 0;font-size:.92rem;line-height:1.8}
+.res svg{display:block;width:100%;height:auto;margin:10px 0 2px}
+.res ol,.res ul{margin:8px 0 0;padding-left:1.4em;line-height:1.8;font-size:.95rem}
+.warn{color:#b45309;font-weight:700;line-height:1.6;margin:6px 0 0;font-size:.92rem}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+.tw table{width:100%;border-collapse:collapse;font-size:.9rem}
+.tw th,.tw td{border-bottom:1px solid var(--line);padding:8px;text-align:right;white-space:nowrap}
+.tw th:first-child,.tw td:first-child{text-align:left}
+.tw th{background:#f8fafc;color:var(--sub);font-size:.8rem}
+.tw tr:last-child td{border-bottom:0}
+.tw tr.on td{background:#eff6ff;font-weight:700}
+.md.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g2{align-items:end}
+@media(max-width:350px){.md label{font-size:.8rem}.md small{font-size:.66rem}}
+main [hidden]{display:none!important}.hint{font-size:.88rem;color:var(--sub);line-height:1.6;margin:8px 0 0}.em{text-align:center;color:var(--sub);background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:18px 10px;margin:12px 0}.mo{margin:10px 0 0}.mo summary{cursor:pointer;font-weight:700;padding:11px 4px;color:var(--accent)}
+.pb{height:10px;border-radius:5px;background:#e2e8f0;overflow:hidden;margin-top:8px}.pb i{display:block;height:100%;width:0;background:#16a34a}.sm{min-height:42px;font-size:.88rem}.res .sub:empty{display:none}.gh{font-size:.98rem;margin:18px 0 2px;padding:0 0 4px;border-bottom:2px solid #bfdbfe}
+#ls .rw{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:11px 0;border-bottom:1px solid var(--line);align-items:center}.nm{line-height:1.5;font-size:.95rem}.qt{white-space:nowrap;font-size:.88rem;text-align:right}.qt strong{font-size:1.4rem;color:#1d4ed8;margin-right:2px}.ex{grid-column:1/-1;font-size:.82rem;color:var(--sub);line-height:1.5}.hv{display:flex!important;align-items:center;gap:6px;font-size:.84rem;color:var(--sub);margin:0;white-space:nowrap;font-weight:500}.hv input{width:72px!important;min-height:42px;font-size:16px;padding:6px 8px;box-sizing:border-box}.lf{white-space:nowrap;font-size:.9rem;font-weight:700;color:#b45309;text-align:right}.ok .lf{color:#166534}.ok .qt strong{color:#64748b}
+.wd{width:100%;min-height:50px;font-weight:700;margin-top:14px}#qk{margin:8px 0 12px}.res .tm input{width:100%;min-width:0;font-size:16px;min-height:46px;box-sizing:border-box}#dw{margin-top:10px}#xl{list-style:none;padding:0;margin:8px 0}#xl li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;border-left:5px solid #94a3b8;background:#f8fafc;border-radius:8px;padding:8px 8px 8px 10px;margin-top:7px}#xl b{overflow-wrap:anywhere}#xl span{font-size:.84rem;color:var(--sub)}#xl small{display:block;color:var(--sub);font-size:.8rem}#xl em{font-style:normal;font-weight:700;font-size:.86rem;text-align:right}#xl button{min-height:40px;padding:6px 9px;font-size:.8rem;background:#fff;color:#b91c1c;border:1px solid #fecaca}#xl .r{border-color:#dc2626;background:#fef2f2}#xl .r em{color:#b91c1c}#xl .o{border-color:#ea580c;background:#fff7ed}#xl .o em{color:#c2410c}#xl .y{border-color:#ca8a04;background:#fefce8}@media(max-width:350px){.hv span{display:none}}.cl{text-align:center;margin:4px 0 14px}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>災害の備えの量を計算</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">水は何本？トイレは何回分？人数と日数から、必要な量と、あと何を買えばいいかがわかります。</p>
+<p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
+<div class="opts"><div><div class="lbl">何日分？ <button type="button" class="i" data-tip="国は「最低3日分、できれば1週間分」をすすめています。大きな地震では、水道やガスが1週間以上止まることがあります。" aria-label="説明">i</button></div><div class="md n4"><label><input type="radio" name="dd" id="d1" value="3"><span>3日</span><small>最低</small></label><label><input type="radio" name="dd" id="d2" value="7" checked><span>7日</span><small>おすすめ</small></label><label><input type="radio" name="dd" id="d3" value="10"><span>10日</span></label><label><input type="radio" name="dd" id="d4" value="14"><span>14日</span></label></div></div>
+<div class="g2"><div id="d-pa"><div class="lbl"><label for="pa">大人・子ども</label> <button type="button" class="i" data-tip="ふつうの食事をする人の数です。小さい子も1人と数えると、少し余裕ができます。" aria-label="説明">i</button></div><div class="tm"><input id="pa" type="number" inputmode="numeric" step="1" min="0" placeholder="例 1"><span>人</span></div></div><div id="d-pb"><div class="lbl"><label for="pb">赤ちゃん</label> <button type="button" class="i" data-tip="ミルクやおむつを使う子の数です。1人以上にすると、ミルクの回数などの欄が出ます。" aria-label="説明">i</button></div><div class="tm"><input id="pb" type="number" inputmode="numeric" step="1" min="0" placeholder="0"><span>人</span></div></div></div>
+<div class="g2" id="bb" hidden><div id="d-bm"><div class="lbl"><label for="bm">ミルクの回数</label> <button type="button" class="i" data-tip="1人が1日に飲む回数です。空けておくと、6回で計算します。" aria-label="説明">i</button></div><div class="tm"><input id="bm" type="number" inputmode="numeric" step="1" min="0" placeholder="6"><span>回/日</span></div></div><div id="d-bf"><div class="lbl"><label for="bf">離乳食の回数</label> <button type="button" class="i" data-tip="1人が1日に食べる回数です。まだ食べていないなら、空けておきます。" aria-label="説明">i</button></div><div class="tm"><input id="bf" type="number" inputmode="numeric" step="1" min="0" placeholder="0"><span>回/日</span></div></div></div>
+<div><div class="lbl">主食 <button type="button" class="i" data-tip="ごはんを何で用意するかです。「まぜる」は、お米・パックごはん・めん類に分けます。" aria-label="説明">i</button></div><div class="md n3"><label><input type="radio" name="st" id="s1" value="x" checked><span>まぜる</span></label><label><input type="radio" name="st" id="s2" value="k"><span>お米だけ</span></label><label><input type="radio" name="st" id="s3" value="p"><span>パックごはん</span></label></div></div></div>
+<details class="mo"><summary>生理用品・スマホ・ペットも計算する</summary><div class="opts"><div class="g2"><div id="d-ps"><div class="lbl"><label for="ps">生理用品を使う人</label> <button type="button" class="i" data-tip="1人30枚で計算します（東京都の備蓄の例）。" aria-label="説明">i</button></div><div class="tm"><input id="ps" type="number" inputmode="numeric" step="1" min="0" placeholder="0"><span>人</span></div></div><div id="d-ph"><div class="lbl"><label for="ph">スマホの台数</label> <button type="button" class="i" data-tip="1日1回充電するとして、必要な電気の量を出します。" aria-label="説明">i</button></div><div class="tm"><input id="ph" type="number" inputmode="numeric" step="1" min="0" placeholder="0"><span>台</span></div></div></div><div class="g2"><div id="d-pf"><div class="lbl"><label for="pf">ペットのフード</label> <button type="button" class="i" data-tip="1日に食べる量です。何匹もいるときは、合計を入れます。袋に書いてある量か、「犬・猫のごはんと年齢の計算」のツールで調べられます。" aria-label="説明">i</button></div><div class="tm"><input id="pf" type="number" inputmode="numeric" step="1" min="0" placeholder="例 60"><span>g/日</span></div></div><div id="d-pw"><div class="lbl"><label for="pw">ペットの水</label> <button type="button" class="i" data-tip="1日に飲む量です。いつもの量をはかっておくと確かです。何匹もいるときは、合計を入れます。" aria-label="説明">i</button></div><div class="tm"><input id="pw" type="number" inputmode="numeric" step="1" min="0" placeholder="例 200"><span>ml/日</span></div></div></div></div></details>
+<p class="em" id="no">人数を入れると、必要な量が出ます。</p>
+<div class="res" id="out" hidden><div class="lb">必要な量 <button type="button" class="i" data-tip="それぞれのⓘを押すと、計算のしかたと、もとにした資料がわかります。「家にある」に数を入れると、あといくつ必要かが出ます。" aria-label="説明">i</button></div><div class="big" id="ttl"></div><div class="pb"><i id="pg"></i></div><p class="sub" id="pt"></p><button type="button" id="on" class="ghost sm" aria-pressed="false">たりないものだけ見る</button><div id="ls"></div><p class="sub" id="all" hidden>たりないものはありません。あとは、期限だけ見ておきましょう。</p><button type="button" id="cp" class="wd">たりない分の買い物リストをコピー</button><p class="sub" id="cm" role="status"></p></div>
+<div class="res"><div class="lb"><b>期限のリスト</b> <button type="button" class="i" data-tip="家にある食べ物や電池の期限を入れておくと、近い順にならびます。この端末の中だけに保存します。" aria-label="説明">i</button></div><div class="quick" id="qk"><button type="button" data-v="水">水</button><button type="button" data-v="缶詰">缶詰</button><button type="button" data-v="レトルト">レトルト</button><button type="button" data-v="パックごはん">パックごはん</button><button type="button" data-v="カセットボンベ">ボンベ</button><button type="button" data-v="電池">電池</button><button type="button" data-v="薬">薬</button></div>
+<div class="g2 g3"><div id="d-xn"><div class="lbl"><label for="xn">名前</label> <button type="button" class="i" data-tip="何の期限かを書きます。上のボタンでも入れられます。" aria-label="説明">i</button></div><div class="tm"><input id="xn" type="text" maxlength="30" autocomplete="off" placeholder="例 さばの缶詰"></div></div><div id="d-xq"><div class="lbl"><label for="xq">数（なくてもOK）</label> <button type="button" class="i" data-tip="「6本」「3個」のように書きます。" aria-label="説明">i</button></div><div class="tm"><input id="xq" type="text" maxlength="12" autocomplete="off" placeholder="例 6缶"></div></div></div><div id="dw"><div id="d-xd"><div class="lbl"><label for="xd">期限</label> <button type="button" class="i" data-tip="パッケージの賞味期限や使用期限です。「2028年5月」のように月までしか書いていないときは、その月の最後の日にします。" aria-label="説明">i</button></div><div class="tm"><input id="xd" type="date" placeholder=""></div></div></div><button type="button" id="ad" class="wd">リストに入れる</button><p class="sub" id="xm" role="status"></p>
+<p class="hint" id="xe">まだ何も入っていません。</p><p class="sub" id="xs"></p><ul id="xl"></ul><button type="button" id="un" class="ghost sm" hidden></button><button type="button" id="ic" class="ghost wd" hidden>期限の30日前をカレンダーに入れる</button></div>
+<p class="cl"><button type="button" id="cl" class="ghost sm">入力を全部消す</button> <button type="button" class="i" data-tip="人数・家にある数・期限のリストを、全部消します。入れたものは、この端末の中だけに保存されています。" aria-label="説明">i</button></p>
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>「うちは何本あればいいの？」に、数字で答えます</h2>
+<p>夜中に大きなゆれが来て、朝になっても蛇口から水が出ない。冷蔵庫の中身は1日で尽き、近くのコンビニの棚は空っぽ。そんな朝に、いちばんほっとするのは、押し入れの水の箱と、何日分かの食べ物です。人数と日数を入れて、まずは家にあるものを数えてみてください。</p>
+<h3>計算のもとにした数字</h3>
+<div class="tw"><table><tr><th>もの</th><th>1人分</th><th>もとの資料</th></tr><tr><td>水</td><td>1日3L</td><td>農林水産省</td></tr><tr><td>カセットボンベ</td><td>1週間に約6本</td><td>農林水産省</td></tr><tr><td>お米</td><td>1食75g</td><td>農林水産省</td></tr><tr><td>携帯トイレ</td><td>1週間に35回分</td><td>内閣府</td></tr><tr><td>おむつ・紙類など</td><td>例から割り出し</td><td>東京都</td></tr><tr><td>ペットのフード</td><td>5日分以上</td><td>環境省</td></tr></table></div>
+<p class="note">2026年12月に、それぞれの資料で確かめました。季節や体質で、必要な量は変わります。夏は水を多めに用意してください。トイレを流す水や、体を洗う水は、この計算に入っていません。</p>
+<h3>先にそろえるなら、水とトイレ</h3>
+<p>食べ物は、家にある物で1〜2日はなんとかなることが多いです。でも、<mark class="k">トイレは数時間でがまんできなくなります。</mark>マンションでは、水が出ても、排水管がこわれていると流せないことがあります。水と<mark class="t">携帯トイレ</mark>（便器に袋をかぶせて、固めて捨てるもの）を最初にそろえるのがおすすめです。</p>
+<h3>特別な非常食でなくてもいい</h3>
+<p>いつも食べているレトルトや缶詰を少し多めに買い、古い順に食べて、食べた分を買いたす。このやり方を<mark class="t">ローリングストック</mark>といいます。食べなれた味のまま、期限切れも防げます。下の<b>期限のリスト</b>に入れておくと、次に食べるものがすぐに分かります。</p>
+<h3>一人ぐらしの場合</h3>
+<p>1人の7日分は、水が2Lのペットボトルで<b>11本</b>、カセットボンベが<b>6本</b>、携帯トイレが<b>35回分</b>です。水は箱にすると2箱。ベッドの下や玄関など、<mark class="k">分けて置くと、1か所が開かなくなっても取り出せます。</mark>お金が気になるなら、まず3日分から始めて、買い物のたびに1つずつ足していけば大丈夫です。</p>
+<h3>気をつけること</h3>
+<ul><li>カセットコンロは、火のまわりを片づけて、換気をしながら使います。</li><li>いつも飲む薬、めがね、入れ歯、アレルギーに合う食品は、お店に並ぶまで時間がかかります。多めに持っておくと安心です。</li><li>高齢の方には、おかゆなど、やわらかい主食も入れてください。</li><li>この計算は、家で過ごすときの量です。逃げるときのリュックは、<b>背負って歩ける重さ</b>にします。</li></ul>
+<p>リュックの中身は<a href="mochimono.html">持ち物リスト</a>、スマホの充電の回数は<a href="mobile-battery.html">モバイルバッテリーの計算</a>、フードの量は<a href="inuneko.html">犬・猫のごはんと年齢の計算</a>をどうぞ。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>何日分かを選んで、人数を入れます。</li><li>「家にある」に数を入れると、たりない分がわかります。</li><li>買い物リストをコピーして、買ったものの期限をリストに入れます。</li></ol>
+  <div class="tips">💡 まずは水と携帯トイレの3日分から始めてみてください。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+const $=id=>document.getElementById(id),rv=n=>document.querySelector('input[name='+n+']:checked').value,num=v=>{const x=parseFloat(v);return isFinite(x)&&x>0?x:0},val=id=>num($(id).value),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const KEY='benri-sonae-v1',IN=['pa','pb','bm','bf','ps','pf','pw','ph'];let H={},X=[],only=false;
+const memo=()=>{try{return localStorage.getItem('bt-memo-off')!=='1'}catch{return false}};
+function save(){if(!memo())return;try{localStorage.setItem(KEY,JSON.stringify({i:Object.fromEntries(IN.map(k=>[k,$(k).value])),d:rv('dd'),r:rv('st'),H,X}))}catch{}}
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&memo()){IN.forEach(k=>{if(s.i&&s.i[k]!=null)$(k).value=s.i[k]});const q=(n,v)=>{const e=document.querySelector(`input[name=${n}][value="${CSS.escape(String(v))}"]`);if(e)e.checked=true};q('dd',s.d);q('st',s.r);if(s.H&&typeof s.H==='object')H=s.H;if(Array.isArray(s.X))X=s.X.filter(x=>x&&typeof x.n==='string'&&/^\d{4}-\d\d-\d\d$/.test(x.d)).slice(0,100)}}catch{}
+// ---- 必要な量。g＝官公庁の数字、t＝東京都の例（大人3人と赤ちゃん1人の3日分）から割り出し、m＝このサイトのめやす ----
+const up=v=>Math.ceil(v-1e-9);
+function need(){const A=Math.floor(val('pa')),B=Math.floor(val('pb')),D=+rv('dd'),P=A+B,S=Math.floor(val('ps')),ph=Math.floor(val('ph')),R=[],st=rv('st'),add=(g,id,n,q,u,why,x)=>{if(q>0)R.push({g,id,n,q,u,why,x})};if(!P&&!val('pf')&&!val('pw'))return null;
+  const m=A*3*D,L=P*3*D;
+  add('水と食べ物','mz','水（2Lのペットボトル）',up(L/2),'本',`1人1日3リットル × ${P}人 × ${D}日 ＝ ${L}リットル。飲む分と、かんたんな料理の分です（農林水産省）。`,`6本入りの箱で${up(up(L/2)/6)}箱・約${Math.round(up(L/2)*2)}kg`);
+  if(st==='k'){add('水と食べ物','km','お米',up(m*75/100)/10,'kg',`1食75g × ${m}食です（1食の量は農林水産省）。たくのに、水とガスを使います。無洗米だと、とぐ水がいりません。`,`${m}食分`)}
+  else if(st==='p')add('水と食べ物','pg','パックごはん・アルファ米',m,'食',`大人・子ども ${A}人 × 3食 × ${D}日です。パックごはんは温める必要があります。アルファ米は、水だけでも作れます。`);
+  else{const a=up(m/2),b=up(m/4),c=m-a-b;add('水と食べ物','km','お米',up(a*75/100)/10,'kg',`${a}食分です。1食75g（農林水産省）で計算しています。`,`${a}食分`);add('水と食べ物','pg','パックごはん・アルファ米',b,'食','半分をお米、4分の1をパックごはん、残りをめん類にした例です。わけ方は、このサイトのめやすです。');add('水と食べ物','mn','カップめん・乾めん・パスタ',c,'食','そうめんなどの細いめんは、早くゆであがるので、ガスと水の節約になります。')}
+  add('水と食べ物','sh','おかず（缶詰・レトルト）',m,'食',`1食に1つで数えています。農林水産省の例（大人2人の1週間で42食分）と同じ割合です。肉や魚の缶詰も入れてください。`);
+  add('水と食べ物','ys','野菜ジュース・くだものの缶詰',A*D,'本',`野菜がたりなくなりやすいので、1人1日1本。東京都の備蓄の例から割り出しました。`);
+  add('水と食べ物','ok','お菓子・栄養補助食品',A*D,'個','すぐ食べられて、気持ちも楽になります。食べなれた、好きなものを。1人1日1個は、このサイトのめやすです。');
+  add('トイレと衛生','tl','携帯トイレ',A*5*D,'回分',`1人1日5回 × ${A}人 × ${D}日です（内閣府の「1週間で35回分」と同じ割合）。水が流れないとき、いちばん早く困ります。`);
+  add('トイレと衛生','tp','トイレットペーパー',Math.max(1,up(A*D*4/9)),'ロール','東京都の例（大人3人の3日分で4ロール）から割り出しました。ふつうの長さのもので数えています。');
+  add('トイレと衛生','wt','ウェットティッシュ',up(P*D/5)*50,'枚','手や体をふく分です。東京都の例（4人の3日分で120枚）から、1人1日10枚で計算し、50枚ずつに切り上げました。');
+  add('トイレと衛生','ms','マスク',A*D,'枚','1人1日1枚です（東京都の例と同じ割合）。');
+  add('トイレと衛生','nk','生理用品',S*30,'枚',`${S}人 × 30枚です（東京都の例）。使う量に合わせて直してください。`);
+  add('電気とガス','cb','カセットボンベ',up(A*6*D/7),'本',`1人1週間で約6本です（農林水産省）。使用期限は約7年です。`,'カセットコンロも1台');
+  add('電気とガス','rt','明かり（LEDランタン）',3,'台','部屋・台所・トイレに1つずつで、最低3台です（東京都など）。手が空くヘッドライトも、人数分あると安心です。','使う電池も、種類を見て多めに');
+  if(ph)add('電気とガス','ju','スマホの充電',ph*D,'回分',`スマホ${ph}台を、1日1回ずつ充電する量です（このサイトのめやす）。10,000mAhのモバイルバッテリーで、2回くらいです。`,`10,000mAhなら約${up(ph*D/2)}台分。電池式や手回し式も使えます`);
+  if(B){const k=val('bm')||6;add('赤ちゃん','ml','ミルク',up(B*k*D),'回分',`1日${k}回 × ${B}人 × ${D}日です。${val('bm')?'':'回数が空いているので、6回で計算しました（このサイトのめやす）。'}お湯がわかせないときのために、液体ミルクも入れてください。母乳の場合も、少しあると安心です。`);add('赤ちゃん','hb','使い捨ての哺乳びん',up(B*k*D),'個','洗えないときのために、ミルクの回数と同じ数です。洗って使えるなら、へらせます。');
+    const f=val('bf');add('赤ちゃん','rn','離乳食',up(B*f*Math.max(14,D)),'食',`1日${f}回 × ${B}人です。農林水産省は「2週間分あると安心」としているので、短い日数を選んでも14日分で計算します。`);
+    add('赤ちゃん','om','おむつ',B*10*D,'枚','1日10枚です（東京都の例と同じ割合）。大きくなるとサイズが変わるので、ときどき見直してください。');add('赤ちゃん','sf','おしりふき',B*D,'パック','1日1パックです（東京都の例と同じ割合）。')}
+  const pd=Math.max(5,D);if(val('pf'))add('ペット','fd','ペットのフード',up(val('pf')*pd/100)/10,'kg',`1日${val('pf')}g × ${pd}日です。環境省は「少なくとも5日分、できれば7日分以上」としているので、3日を選んでも5日分で計算します。療法食は、もっと多めに。`);if(val('pw'))add('ペット','pm','ペットの水（2Lのペットボトル）',up(val('pw')*pd/2000),'本',`1日${val('pw')}ml × ${pd}日です。人の水とは別に用意します。`);
+  return R}
+function draw(){const R=need();$('out').hidden=!R;$('no').hidden=!!R;if(!R)return;const D=rv('dd');$('ttl').innerHTML=`${D}日分 <small>${[val('pa')&&Math.floor(val('pa'))+'人',val('pb')&&'赤ちゃん'+Math.floor(val('pb'))+'人',(val('pf')||val('pw'))&&'ペット'].filter(Boolean).join('・')}</small>`;let g='',h='';
+  R.forEach(r=>{if(r.g!==g){g=r.g;h+=`<h3 class="gh">${g}</h3>`}h+=`<div class="rw" data-r="${r.id}"><div class="nm"><b>${r.n}</b> <button type="button" class="i" data-tip="${esc(r.why)}" aria-label="説明">i</button></div><div class="qt"><strong>${r.q.toLocaleString()}</strong>${r.u}</div>${r.x?`<div class="ex">${r.x}</div>`:''}<label class="hv">家にある <input type="number" inputmode="decimal" min="0" step="any" data-h="${r.id}" value="${esc(H[r.id]??'')}" placeholder="0"><span>${r.u}</span></label><div class="lf"></div></div>`});$('ls').innerHTML=h;left(R)}
+const lack=r=>Math.max(0,Math.round((r.q-num(H[r.id]))*10)/10);
+function left(R=need()){if(!R)return;let n=0;R.forEach(r=>{const e=document.querySelector(`[data-r="${r.id}"]`),k=lack(r);if(!k)n++;e.classList.toggle('ok',!k);e.querySelector('.lf').textContent=k?`あと ${k.toLocaleString()}${r.u}`:'✓ たりています';e.hidden=only&&!k});document.querySelectorAll('.gh').forEach(h=>{let e=h.nextElementSibling,s=false;while(e&&e.classList.contains('rw')){s=s||!e.hidden;e=e.nextElementSibling}h.hidden=!s});$('pg').style.width=n/R.length*100+'%';$('pt').textContent=n===R.length?'全部そろっています！':`${R.length}こ中 ${n}こ そろいました`;$('all').hidden=!(only&&n===R.length)}
+$('ls').addEventListener('input',e=>{const k=e.target.dataset.h;if(!k)return;if(e.target.value==='')delete H[k];else H[k]=e.target.value;save();const o=only;only=false;left();only=o});
+$('on').onclick=()=>{only=!only;$('on').textContent=only?'全部を見せる':'たりないものだけ見る';$('on').setAttribute('aria-pressed',only);left()};
+async function copy(t){try{await navigator.clipboard.writeText(t);return true}catch{const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch{}a.remove();return ok}}
+const list=()=>{const R=need()||[],L=R.filter(r=>lack(r));return L.length?`【災害の備え・買うもの】${rv('dd')}日分\n`+L.map(r=>`□ ${r.n} ${lack(r).toLocaleString()}${r.u}`).join('\n'):''};
+$('cp').onclick=async()=>{const t=list();$('cm').textContent=!t?'たりないものはありません。':await copy(t)?'買い物リストをコピーしました。LINEやメモに貼りつけられます。':'コピーできませんでした。'};
+// ---- 期限のリスト ----
+const DAY=864e5,today=()=>{const d=new Date();return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())},ut=s=>{const[y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)},jp=s=>{const[y,m,d]=s.split('-');return`${y}年${+m}月${+d}日`};let del=null,ed=-1;
+function dl(){X.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0);$('xl').innerHTML=X.map((x,i)=>{const n=Math.round((ut(x.d)-today())/DAY),c=n<0?'r':n<=30?'o':n<=90?'y':'';return`<li class="${c}"><div><b>${esc(x.n)}</b>${x.q?` <span>${esc(x.q)}</span>`:''}<small>${jp(x.d)}</small></div><em>${n<0?`${-n}日すぎました`:n===0?'今日まで':n<=90?`あと${n}日`:`あと約${Math.floor(n/30.44)}か月`}</em><button type="button" data-x="${i}" aria-label="${esc(x.n)}を消す">消す</button></li>`}).join('');$('xe').hidden=!!X.length;$('ic').hidden=!X.some(x=>ut(x.d)>=today());const s=X.filter(x=>ut(x.d)-today()<=90*DAY).length;$('xs').textContent=X.length?s?`3か月以内に食べる・使うもの: ${s}こ`:'3か月以内に期限が来るものはありません。':''}
+$('ad').onclick=()=>{const n=$('xn').value.trim(),d=$('xd').value;if(!n||!d){$('xm').textContent=n?'期限の日にちを入れてください。':'名前を入れてください。';return}if(X.length>=100){$('xm').textContent='100こまで入れられます。';return}X.push({n:n.slice(0,30),q:$('xq').value.trim().slice(0,12),d});$('xn').value=$('xq').value=$('xd').value='';$('xm').textContent='入れました。';del=null;$('un').hidden=true;save();dl()};
+$('qk').onclick=e=>{const b=e.target.closest('[data-v]');if(b){$('xn').value=b.dataset.v;$('xm').textContent='つぎに、パッケージの期限を入れてください。'}};
+$('xl').onclick=e=>{const b=e.target.closest('[data-x]');if(!b)return;del=X.splice(+b.dataset.x,1)[0];$('un').hidden=false;$('un').textContent=`「${del.n}」を消しました。元にもどす`;save();dl()};$('un').onclick=()=>{if(del)X.push(del);del=null;$('un').hidden=true;save();dl()};
+const icsD=t=>new Date(t).toISOString().slice(0,10).replace(/-/g,''),icsT=s=>String(s).replace(/[\\;,]/g,c=>'\\'+c);
+$('ic').onclick=()=>{const st=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,''),L=X.filter(x=>ut(x.d)>=today()),t=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//benri-toolbox//sonae//JA','CALSCALE:GREGORIAN',...L.flatMap((x,i)=>{const u=Math.max(today(),ut(x.d)-30*DAY);return['BEGIN:VEVENT',`UID:${st}-${i}-sonae@benri-toolbox`,'DTSTAMP:'+st,'DTSTART;VALUE=DATE:'+icsD(u),'DTEND;VALUE=DATE:'+icsD(u+DAY),'SUMMARY:'+icsT(`備えの入れかえ: ${x.n}（期限 ${jp(x.d)}）`),'TRANSP:TRANSPARENT','END:VEVENT']}),'END:VCALENDAR'].join('\r\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/calendar'}));a.download='sonae.ics';document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);$('xm').textContent=`${L.length}こ分の予定（期限の30日前）を保存しました。`};
+// ---- 設定 ----
+const by=()=>{$('bb').hidden=!val('pb')};IN.forEach(k=>$(k).addEventListener('input',()=>{by();save();draw()}));document.querySelectorAll('input[name=dd],input[name=st]').forEach(e=>e.addEventListener('change',()=>{save();draw()}));
+let ca=0;$('cl').onclick=()=>{if(!ca){ca=1;$('cl').textContent='もう一度押すと、全部消えます';setTimeout(()=>{ca=0;$('cl').textContent='入力を全部消す'},3000);return}ca=0;$('cl').textContent='入力を全部消す';H={};X=[];del=null;$('un').hidden=true;IN.forEach(k=>$(k).value='');try{localStorage.removeItem(KEY)}catch{}by();draw();dl()};
+by();draw();dl();window.addEventListener('load',()=>setTimeout(()=>{by();draw()},0));
+
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
