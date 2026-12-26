@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>株・投資信託のもうけと税金の計算｜平均の買い値（ナンピン）・配当利回り・NISAとのちがい | べんりツール箱</title>
+<meta name="description" content="株や投資信託を売ったもうけから、税金20.315%を引いた手取りを計算。NISAとの差、ナンピンしたときの平均取得単価、配当利回り、目標の売値もわかります！スマホで無料、登録なし。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.note{font-size:.85rem;color:var(--sub)}
+.opts>div{min-width:0}
+.opts h3{font-size:.95rem;margin:4px 0 0;display:flex;align-items:center;gap:6px}
+.md{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0 12px}
+.md.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.md label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-align:center;min-height:46px;padding:6px 4px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:700;font-size:.9rem;line-height:1.35;cursor:pointer}
+.md small{font-weight:500;font-size:.72rem;color:var(--sub)}
+.md input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0}
+.md label:has(input:checked){background:var(--accent);color:#fff;border-color:var(--accent)}
+.md label:has(input:checked) small{color:#dbeafe}
+.md label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts .md{margin:0}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g2>div{min-width:0}
+.tm{display:flex;align-items:center;gap:6px}
+.opts .tm input{width:100%;min-width:0;font-size:16px}
+.opts select{width:100%;font-size:16px}
+.tm span{flex:none;font-size:.9rem;white-space:nowrap}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.quick button{padding:6px 11px;font-size:.84rem;min-height:36px;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.7rem;font-weight:800;color:#1d4ed8;line-height:1.35;overflow-wrap:anywhere}
+.res .big small{font-size:.95rem;font-weight:600;color:var(--sub)}
+.res .sub{margin:6px 0 0;font-size:.92rem;line-height:1.8}
+.res svg{display:block;width:100%;height:auto;margin:10px 0 2px}
+.res ol,.res ul{margin:8px 0 0;padding-left:1.4em;line-height:1.8;font-size:.95rem}
+.warn{color:#b45309;font-weight:700;line-height:1.6;margin:6px 0 0;font-size:.92rem}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+.tw table{width:100%;border-collapse:collapse;font-size:.9rem}
+.tw th,.tw td{border-bottom:1px solid var(--line);padding:8px;text-align:right;white-space:nowrap}
+.tw th:first-child,.tw td:first-child{text-align:left}
+.tw th{background:#f8fafc;color:var(--sub);font-size:.8rem}
+.tw tr:last-child td{border-bottom:0}
+.tw tr.on td{background:#eff6ff;font-weight:700}
+.md.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g2{align-items:end}
+@media(max-width:350px){.md label{font-size:.8rem}.md small{font-size:.66rem}}
+.by{display:grid;grid-template-columns:3.200em minmax(0,1.200fr) minmax(0,1fr);gap:8px;align-items:center}.by b{font-size:.86rem}.sbtn{background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;font-weight:700;min-height:44px}.res .big.dn{color:#b91c1c}.res .sub .i{vertical-align:middle}[hidden]{display:none!important}
+.brs{display:grid;gap:10px;margin:8px 0 4px}.brs>div{display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:baseline}.brs span{font-weight:700;font-size:.9rem}.brs i{grid-column:1/-1;height:12px;border-radius:0 5px 5px 0;display:block}.al td{white-space:normal}.al td:last-child{white-space:nowrap}.al small{display:block;color:var(--sub);font-size:.76rem}
+@media(max-width:350px){.opts .tm input{padding:8px 6px}.tm span{font-size:.78rem}.lbl{font-size:.8rem}}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>株・投資信託のもうけと税金</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">売ったら、手元にいくら残る？税金を引いたもうけ、NISAとの差、平均の買い値、配当の利回りがすぐわかります！</p>
+<p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
+<div class="opts"><h3>何を計算する？ <button type="button" class="i" data-tip="知りたいことを選びます。入れた数字は、ほかを選んでも消えません。" aria-label="説明">i</button></h3><div class="md "><label><input type="radio" name="mode" id="m1" value="1" checked><span>売ったもうけ</span><small>税金を引いて</small></label><label><input type="radio" name="mode" id="m2" value="2"><span>平均の買い値</span><small>ナンピン</small></label><label><input type="radio" name="mode" id="m3" value="3"><span>配当の利回り</span><small>年いくらもらえる</small></label><label><input type="radio" name="mode" id="m4" value="4"><span>目標の値段</span><small>いくらで売る？</small></label></div><h3>どっち？ <button type="button" class="i" data-tip="株は1株の値段、投資信託は1万口あたりの値段（基準価額）で計算します。" aria-label="説明">i</button></h3><div class="md "><label><input type="radio" name="kd" id="ks" value="s" checked><span>株</span><small>1株の値段</small></label><label><input type="radio" name="kd" id="kf" value="f"><span>投資信託</span><small>1万口の値段</small></label></div></div><div class="opts" data-m="1"><h3>口座 <button type="button" class="i" data-tip="ふつうの口座（特定口座・一般口座）では、もうけに20.315%の税金がかかります。NISAの口座で買ったものなら、かかりません。" aria-label="説明">i</button></h3><div class="md "><label><input type="radio" name="ac" id="act" value="t" checked><span>ふつうの口座</span><small>特定・一般</small></label><label><input type="radio" name="ac" id="acn" value="n"><span>NISA</span><small>税金なし</small></label></div><div class="g2"><div id="d-bp"><div class="lbl"><label for="bp"><span data-u="買った値段/買った基準価額">買った値段</span></label> <button type="button" class="i" data-tip="何回かに分けて買ったときは、平均の買い値（証券会社の画面では「平均取得価額」など）を入れます。" aria-label="説明">i</button></div><div class="tm"><input id="bp" type="number" inputmode="decimal" step="any" min="0" placeholder="例: 1200"><span>円</span></div></div><div id="d-sp"><div class="lbl"><label for="sp"><span data-u="売る値段/売る基準価額">売る値段</span></label> <button type="button" class="i" data-tip="売った値段、またはいまの値段を入れます。" aria-label="説明">i</button></div><div class="tm"><input id="sp" type="number" inputmode="decimal" step="any" min="0" placeholder="例: 1500"><span>円</span></div></div></div><div id="d-n"><div class="lbl"><label for="n"><span data-u="株数/口数">株数</span></label> <button type="button" class="i" data-tip="売った数です。投資信託は「口数」を入れます。" aria-label="説明">i</button></div><div class="tm"><input id="n" type="number" inputmode="decimal" step="any" min="0" placeholder="例: 100"><span data-u="株/口">株</span></div></div><div class="g2"><div id="d-fb"><div class="lbl"><label for="fb">買ったときの手数料</label> <button type="button" class="i" data-tip="かからない証券会社もふえています。なければ空けておきます。" aria-label="説明">i</button></div><div class="tm"><input id="fb" type="number" inputmode="decimal" step="any" min="0" placeholder="例: 0"><span>円</span></div></div><div id="d-fs"><div class="lbl"><label for="fs">売ったときの手数料</label> <button type="button" class="i" data-tip="売るときの手数料です。投資信託の信託財産留保額も、ここに入れます。" aria-label="説明">i</button></div><div class="tm"><input id="fs" type="number" inputmode="decimal" step="any" min="0" placeholder="例: 0"><span>円</span></div></div></div><div id="d-ot"><div class="lbl"><label for="ot">同じ年のほかの損</label> <button type="button" class="i" data-tip="ふつうの口座で、同じ年にほかの株や投資信託を売って出た損です。前の年からくりこした損も入れられます（確定申告をした場合）。NISAの損は入れられません。" aria-label="説明">i</button></div><div class="tm"><input id="ot" type="number" inputmode="decimal" step="any" min="0" placeholder="例: 0"><span>万円</span></div></div></div><div class="opts" data-m="2"><h3>買った値段と数 <button type="button" class="i" data-tip="買った順に、1回ずつ入れます。8回まで入れられます。" aria-label="説明">i</button></h3><div class="by" id="r1"><b>1回目</b><div class="tm"><input id="p1" type="number" inputmode="decimal" step="any" min="0" aria-label="1回目の値段" placeholder="値段"><span>円</span></div><div class="tm"><input id="q1" type="number" inputmode="decimal" step="any" min="0" aria-label="1回目の数" placeholder="数"><span data-u="株/口">株</span></div></div><div class="by" id="r2"><b>2回目</b><div class="tm"><input id="p2" type="number" inputmode="decimal" step="any" min="0" aria-label="2回目の値段" placeholder="値段"><span>円</span></div><div class="tm"><input id="q2" type="number" inputmode="decimal" step="any" min="0" aria-label="2回目の数" placeholder="数"><span data-u="株/口">株</span></div></div><div class="by" id="r3"><b>3回目</b><div class="tm"><input id="p3" type="number" inputmode="decimal" step="any" min="0" aria-label="3回目の値段" placeholder="値段"><span>円</span></div><div class="tm"><input id="q3" type="number" inputmode="decimal" step="any" min="0" aria-label="3回目の数" placeholder="数"><span data-u="株/口">株</span></div></div><div class="by" id="r4"><b>4回目</b><div class="tm"><input id="p4" type="number" inputmode="decimal" step="any" min="0" aria-label="4回目の値段" placeholder="値段"><span>円</span></div><div class="tm"><input id="q4" type="number" inputmode="decimal" step="any" min="0" aria-label="4回目の数" placeholder="数"><span data-u="株/口">株</span></div></div><div class="by" id="r5"><b>5回目</b><div class="tm"><input id="p5" type="number" inputmode="decimal" step="any" min="0" aria-label="5回目の値段" placeholder="値段"><span>円</span></div><div class="tm"><input id="q5" type="number" inputmode="decimal" step="any" min="0" aria-label="5回目の数" placeholder="数"><span data-u="株/口">株</span></div></div><div class="by" id="r6"><b>6回目</b><div class="tm"><input id="p6" type="number" inputmode="decimal" step="any" min="0" aria-label="6回目の値段" placeholder="値段"><span>円</span></div><div class="tm"><input id="q6" type="number" inputmode="decimal" step="any" min="0" aria-label="6回目の数" placeholder="数"><span data-u="株/口">株</span></div></div><div class="by" id="r7"><b>7回目</b><div class="tm"><input id="p7" type="number" inputmode="decimal" step="any" min="0" aria-label="7回目の値段" placeholder="値段"><span>円</span></div><div class="tm"><input id="q7" type="number" inputmode="decimal" step="any" min="0" aria-label="7回目の数" placeholder="数"><span data-u="株/口">株</span></div></div><div class="by" id="r8"><b>8回目</b><div class="tm"><input id="p8" type="number" inputmode="decimal" step="any" min="0" aria-label="8回目の値段" placeholder="値段"><span>円</span></div><div class="tm"><input id="q8" type="number" inputmode="decimal" step="any" min="0" aria-label="8回目の数" placeholder="数"><span data-u="株/口">株</span></div></div><button type="button" id="add" class="sbtn">＋ もう1回分</button><div class="g2"><div id="d-now"><div class="lbl"><label for="now">いまの値段</label> <button type="button" class="i" data-tip="いまの値段です。入れると、いまの損得がわかります。" aria-label="説明">i</button></div><div class="tm"><input id="now" type="number" inputmode="decimal" step="any" min="0" placeholder="例: 900"><span>円</span></div></div><div id="d-np"><div class="lbl"><label for="np">これから買う値段</label> <button type="button" class="i" data-tip="買いたすときの値段です。空けておくと、「いまの値段」で計算します。" aria-label="説明">i</button></div><div class="tm"><input id="np" type="number" inputmode="decimal" step="any" min="0" placeholder="例: 900"><span>円</span></div></div></div><div id="d-nt"><div class="lbl"><label for="nt">平均をいくらにしたい？</label> <button type="button" class="i" data-tip="買いたして、平均の買い値をこの値段にするには、あといくつ必要かを計算します。使わないときは空けておきます。" aria-label="説明">i</button></div><div class="tm"><input id="nt" type="number" inputmode="decimal" step="any" min="0" placeholder="例: 1000"><span>円</span></div></div></div><div class="opts" data-m="3"><div class="g2"><div id="d-dp"><div class="lbl"><label for="dp"><span data-u="株価/基準価額">株価</span></label> <button type="button" class="i" data-tip="いまの値段、または自分が買った値段を入れます。" aria-label="説明">i</button></div><div class="tm"><input id="dp" type="number" inputmode="decimal" step="any" min="0" placeholder="例: 2000"><span>円</span></div></div><div id="d-dv"><div class="lbl"><label for="dv"><span data-u="1年の配当/1年の分配金">1年の配当</span></label> <button type="button" class="i" data-tip="株は1株あたり、投資信託は1万口あたりの1年分です。年に2回もらえるなら、2回分をたします。" aria-label="説明">i</button></div><div class="tm"><input id="dv" type="number" inputmode="decimal" step="any" min="0" placeholder="例: 60"><span>円</span></div></div><div id="d-dn"><div class="lbl"><label for="dn"><span data-u="株数/口数">株数</span></label> <button type="button" class="i" data-tip="持っている数、または買いたい数です。" aria-label="説明">i</button></div><div class="tm"><input id="dn" type="number" inputmode="decimal" step="any" min="0" placeholder="例: 100"><span data-u="株/口">株</span></div></div><div id="d-dw"><div class="lbl"><label for="dw">ほしい手取り（年）</label> <button type="button" class="i" data-tip="配当だけで1年にこの金額をもらうには、いくつ必要かを計算します。" aria-label="説明">i</button></div><div class="tm"><input id="dw" type="number" inputmode="decimal" step="any" min="0" placeholder="例: 12"><span>万円</span></div></div></div></div><div class="opts" data-m="4"><h3>口座 <button type="button" class="i" data-tip="ふつうの口座では、もうけに20.315%の税金がかかります。" aria-label="説明">i</button></h3><div class="md "><label><input type="radio" name="ac2" id="ac2t" value="t" checked><span>ふつうの口座</span><small>特定・一般</small></label><label><input type="radio" name="ac2" id="ac2n" value="n"><span>NISA</span><small>税金なし</small></label></div><div class="g2"><div id="d-gb"><div class="lbl"><label for="gb"><span data-u="買った値段/買った基準価額">買った値段</span></label> <button type="button" class="i" data-tip="買った値段です。何回かに分けて買ったときは、平均の買い値を入れます。" aria-label="説明">i</button></div><div class="tm"><input id="gb" type="number" inputmode="decimal" step="any" min="0" placeholder="例: 1200"><span>円</span></div></div><div id="d-gn"><div class="lbl"><label for="gn"><span data-u="株数/口数">株数</span></label> <button type="button" class="i" data-tip="売る数です。" aria-label="説明">i</button></div><div class="tm"><input id="gn" type="number" inputmode="decimal" step="any" min="0" placeholder="例: 100"><span data-u="株/口">株</span></div></div><div id="d-gw"><div class="lbl"><label for="gw">ほしいもうけ（手取り）</label> <button type="button" class="i" data-tip="税金を引いた後に、手元に残したい金額です。" aria-label="説明">i</button></div><div class="tm"><input id="gw" type="number" inputmode="decimal" step="any" min="0" placeholder="例: 3"><span>万円</span></div></div><div id="d-gd"><div class="lbl"><label for="gd">もし何%下がったら？</label> <button type="button" class="i" data-tip="下がった後、元の値段にもどるには何%上がればよいかを計算します。" aria-label="説明">i</button></div><div class="tm"><input id="gd" type="number" inputmode="decimal" step="any" min="0" placeholder="例: 50"><span>%</span></div></div></div></div><div class="res" id="out" aria-live="polite"></div><p class="note">このページは計算をするだけで、株や投資信託をすすめるものではありません。値段は上がることも下がることもあり、出したお金よりへることがあります。</p>
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>「3万円もうかった！」の、ほんとうの手取りは？</h2>
+<p>通学の電車でスマホを開いたら、はじめて買った株が上がっていた。うれしくて画面を何度も見てしまう、そんな瞬間があるかもしれません。でも、画面の「+30,000円」がそのまま手元に残るとはかぎりません。<b>ふつうの口座なら、もうけの20.315%が税金</b>になるからです。</p>
+<h3>もうけにかかる税金</h3>
+<div class="tw"><table class="al"><tr><th>税金</th><th>割合</th></tr><tr><td>所得税（復興特別所得税などをふくむ）</td><td>15.315%</td></tr><tr><td>住民税</td><td>5%</td></tr><tr><td><b>合計</b></td><td><b>20.315%</b></td></tr></table></div>
+<p><mark class="k">税金がかかるのは、売った金額ぜんぶではなく「もうけ」の分だけです。</mark>持っているだけで値上がりしている分（<mark class="t">含み益</mark>）には、売るまでかかりません。2027年からは防衛特別所得税（1%）が始まりますが、復興特別所得税が2.1%から1.1%に下がるので、<b>合計の20.315%は変わりません</b>。</p>
+<h3>計算の例</h3>
+<p>1,200円の株を100株買って、1,500円で売ったとします。もうけは（1,500−1,200）×100＝<b>30,000円</b>。所得税などは4,594円、住民税は1,500円なので、手元に残るのは<b>23,906円</b>です。NISAの口座なら30,000円がそのまま残ります。</p>
+<h3>ふつうの口座とNISA</h3>
+<div class="tw"><table class="al nw"><tr><th></th><th>ふつうの口座</th><th>NISA</th></tr><tr><td>もうけの税金</td><td>20.315%</td><td>なし</td></tr><tr><td>損したとき</td><td>ほかのもうけと合わせられる</td><td>合わせられない</td></tr><tr><td>1年に買える額</td><td>決まりなし</td><td>合計360万円まで</td></tr></table></div>
+<p>NISAは、もうけが出たときに強い口座です。そのかわり、損が出たときに<mark class="t">損益通算</mark>（ほかのもうけと損を合わせて税金をへらすこと）や、3年間のくりこしはできません。</p>
+<h3>平均の買い値とナンピン</h3>
+<p>1,000円で100株、800円で300株買ったら、平均は900円ではなく<b>850円</b>です。安いときに多く買ったので、800円に近くなります。下がったときに買いたして平均を下げることを<mark class="t">ナンピン</mark>と言います。<mark class="k">平均は下がりますが、持つ量がふえるので、さらに下がったときの損も大きくなります。</mark></p>
+<h3>配当利回りの見方</h3>
+<p><mark class="t">配当利回り</mark>＝1年の配当÷株価です。株価2,000円で配当が60円なら3%。株価が下がると、利回りは高く見えます。数字だけでなく、配当がこれからも続きそうかを会社の発表で確かめると安心です。</p>
+<h3>よくある質問</h3>
+<p><b>確定申告はいるの？</b><br>「特定口座（源泉徴収あり）」なら、証券会社が税金を引いて納めてくれるので、ふつうは必要ありません。損をくりこしたいときや、ほかの証券会社の損と合わせたいときは、申告が必要です。</p>
+<p><b>投資信託の「口数」はどこで見る？</b><br>証券会社の画面の「保有口数」です。基準価額は1万口あたりの値段なので、このページでは自動で1万で割っています。</p>
+<p><b>計算が証券会社と少しちがう</b><br>税金は1年分のもうけをまとめて計算し、端数の切りすて方もあるため、数円ちがうことがあります。外国の株は、為替と外国の税金もかかるので、このページの計算とは合いません。</p>
+<p class="note">税率とNISAの決まりは、国税庁のページで2026年12月に確認しました。</p>
+
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>「売ったもうけ」「平均の買い値」など、知りたいことを選びます。</li><li>株か投資信託かを選び、値段と数を入れます。</li><li>結果が下に出ます。口座をNISAに変えると、税金なしの金額になります。</li></ol>
+  <div class="tips">💡 「目標の値段」では、「手取りで3万円ほしい」から、売る値段を逆に計算できます。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+const $=id=>document.getElementById(id),num=i=>Math.max(0,parseFloat($(i).value)||0),yen=x=>(x<0?'−':'')+Math.abs(Math.round(x)).toLocaleString('ja-JP')+'円',pm=x=>(x>0?'+':'')+yen(x),r=(x,k=2)=>String(Math.round(x*10**k)/10**k).replace('-','−'),pp=x=>(x*100>0.005?'+':'')+r(x*100)+'%';
+const tip=(t,x)=>`${t} <button type="button" class="i" data-tip="${x}" aria-label="説明">i</button>`,ck=n=>document.querySelector(`input[name=${n}]:checked`).value;
+// 税率: 所得税15%×1.021（復興特別所得税。2027年からは復興1.1%＋防衛1%で、合計は同じ）＋住民税5%。2026年12月に国税庁のページで確認
+const P=x=>(Math.round(x*100)/100).toLocaleString('ja-JP'),mi=x=>x?'−'+yen(x):'0円';
+const T1=.15315,T2=.05,tax=g=>g>0?Math.floor(g*T1+1e-6)+Math.floor(g*T2+1e-6):0;
+const F=()=>ck('kd')==='f',U=()=>F()?1e4:1,uw=()=>F()?'口':'株',S=n=>n.toLocaleString('ja-JP',{maximumFractionDigits:4})+uw();
+let share='';const need=t=>`<p class="note" style="margin:0">${t}</p>`,row=(a,b,c='')=>`<tr${c}><td>${a}</td><td>${b}</td></tr>`,tb=(h,x)=>`<div class="tw"><table class="al">${h}${x}</table></div>`;
+function m1(){const b=num('bp'),s=num('sp'),n=num('n'),fb=num('fb'),fs=num('fs'),o=num('ot')*1e4,nisa=ck('ac')==='n',u=U();if(!n||$('bp').value===''||$('sp').value==='')return need(`買った値段・売る値段・${uw()}数を入れると、税金を引いたもうけが出ます。`);
+  const B=b*n/u+fb,A=s*n/u-fs,g=Math.round(A-B),t=tax(g-o),net=g-(nisa?0:t),be=(B+fs)/n*u;
+  let h=`<div class="lb">${tip(g>=0?'手元に残るもうけ':'損した金額',g>=0?'売った金額から、買った金額・手数料・税金を引いた残りです。':'売った金額から、買った金額と手数料を引いた金額です。損のときは、税金はかかりません。')}</div><div class="big ${net<0?'dn':''}">${pm(net)}<small>　${B?pp(net/B):''}</small></div>`;
+  h+=tb('',row('売った金額'+(fs?'（手数料を引いた後）':''),yen(A))+row('買った金額'+(fb?'（手数料をふくむ）':''),'−'+yen(B))+row('<b>税金を引く前</b>',`<b>${pm(g)}</b>`)+(g>0?nisa?row('税金（NISA）','0円'):(o?row('同じ年のほかの損を引く','−'+yen(Math.min(o,g)))+row('税金がかかる分',yen(Math.max(0,g-o))):'')+row('所得税など 15.315%',mi(g>o?Math.floor((g-o)*T1+1e-6):0))+row('住民税 5%',mi(g>o?Math.floor((g-o)*T2+1e-6):0)):'')+row('手元に残るもうけ',pm(net),' class="on"'));
+  if(g>0)h+=`<div class="lb" style="margin-top:10px">${tip('ふつうの口座とNISAのちがい','同じもうけでも、NISAの口座で買ったものなら税金がかかりません。')}</div><div class="brs">${[['ふつうの口座（特定・一般）',g-t,'#2563eb'],['NISA',g,'#059669']].map(x=>`<div><span>${x[0]}</span><b>${pm(x[1])}</b><i style="width:${Math.max(1,x[1]/g*100)}%;background:${x[2]}"></i></div>`).join('')}</div><p class="sub">差は<b>${yen(t)}</b>です。</p>`;
+  if(g<0)h+=nisa?'<p class="warn">NISAの損は、税金の計算では「なかったもの」になります。ほかの口座のもうけと合わせて税金を減らすことや、来年にくりこすことはできません。</p>':`<p class="sub">この損は、同じ年のほかの株・投資信託のもうけや、配当と合わせて、税金を減らすのに使えます。残った分は、確定申告をすれば<b>3年間</b>くりこせます。</p>`;
+  h+=`<p class="sub">${tip('損も得もない値段','この値段より高く売れれば、もうけが出ます。手数料もふくめて計算しています。')}: <b>${P(be)}円</b>${F()?'（1万口あたり）':''}</p>`;
+  share=`📈 ${F()?'投資信託':'株'} ${S(n)}\n買い ${P(b)}円 → 売り ${P(s)}円\n税金を引く前 ${pm(g)}\n手元に残る ${pm(net)}（${nisa?'NISA':'税金 '+yen(t)}）`;return h}
+const NR=8;
+function m2(){const u=U(),L=[];for(let i=1;i<=NR;i++){const p=num('p'+i),n=num('q'+i);if(p&&n)L.push([i,p,n])}
+  if(!L.length)return need(`買った値段と${uw()}数を、買った順に入れます。1回目だけでも計算できます。`);
+  let C=0,N=0;const R=L.map(([i,p,n])=>{C+=p*n;N+=n;return row(`${i}回目<small>${P(p)}円 × ${S(n)}</small>`,`${P(C/N)}円`)}),av=C/N,now=num('now'),nt=num('nt'),np=num('np')||now;
+  let h=`<div class="lb">${tip('平均の買い値','買った金額の合計を、'+uw()+'数の合計で割った値段です。株価の平均ではなく、多く買ったときの値段に近くなります。')}</div><div class="big">${P(av)}円</div><p class="sub">合計 <b>${S(N)}</b>・買った金額 <b>${yen(C/u)}</b></p>`;
+  if(now){const g=(now-av)*N/u;h+=`<p class="sub">いまの値段 ${P(now)}円だと <b>${pm(g)}</b>（${pp(now/av-1)}）${g<0?`。平均の買い値にもどるには、いまから <b>${pp(av/now-1)}</b> 上がる必要があります。`:''}</p>`}
+  h+=tb('<tr><th>買った回</th><th>ここまでの平均</th></tr>',R.join(''));
+  if(nt){h+=`<div class="lb">${tip('平均を目標の値段にするには','いまの平均と、これから買う値段の間の値段にだけできます。')}</div>`;const x=N*(av-nt)/(nt-np);
+    if(!np)h+=need('「いまの値段」か「これから買う値段」を入れてください。');else if(Math.abs(nt-av)<1e-9)h+=need('もうその平均になっています。');else if(nt===np||x<0||!isFinite(x))h+=`<p class="warn">${P(np)}円で買いたしても、平均は${P(nt)}円になりません。いまの平均 ${P(av)}円と ${P(np)}円の間の値段にしてください。</p>`;
+    else{const c=Math.ceil(x-1e-9),k=Math.ceil(c/100)*100,o=v=>`<b>${S(v)}</b>（${yen(v*np/u)}）で、平均 ${P((C+v*np)/(N+v))}円`;h+=`<ul><li>${P(np)}円であと${o(c)}</li>${!F()&&k!==c?`<li>100株ずつ買うなら ${o(k)}</li>`:''}</ul>`}
+    h+='<p class="note">下がったときに買いたすと平均は下がりますが、持つ量がふえるので、さらに下がったときの損は大きくなります。</p>'}
+  h+=`<p class="note">税金の計算では、ふつうの口座の平均は1円未満を切り上げます${F()?'':`（この場合 ${Math.ceil(av-1e-9).toLocaleString('ja-JP')}円）`}。</p>`;
+  share=`📊 平均の買い値 ${P(av)}円（${S(N)}・${yen(C/u)}）`;return h}
+function m3(){const p=num('dp'),d=num('dv'),n=num('dn'),w=num('dw')*1e4,u=U();if(!p||!d)return need(`${F()?'基準価額と1年の分配金':'株価と1年の配当'}を入れると、利回りが出ます。`);
+  const y=d/p,D=d*n/u,t=tax(D),a=1-T1-T2;let h=`<div class="lb">${tip(F()?'分配金利回り':'配当利回り','1年にもらえる金額が、買う値段の何%にあたるかです。会社の業績などで、来年はふえることも、へることもあります。')}</div><div class="big">${r(y*100)}%<small>　税金を引くと ${r(y*a*100)}%</small></div>`;
+  if(n)h+=tb('<tr><th>1年にもらえる金額</th><th></th></tr>',row(`税金を引く前<small>${P(d)}円 × ${S(n)}${F()?' ÷ 1万':''}</small>`,yen(D))+row('ふつうの口座<small>20.315%を引いた後</small>',yen(D-t),' class="on"')+row('NISA<small>税金なし</small>',yen(D)))+`<p class="sub">買うのに必要なお金: <b>${yen(p*n/u)}</b></p>`;
+  if(w){const f=k=>{const x=Math.ceil(w/(d*k)*u-1e-9);return`<b>${S(x)}</b>（${yen(x*p/u)}）`};h+=`<div class="lb" style="margin-top:8px">${tip('手取りで年'+r(w/1e4)+'万円もらうには','いまの配当がずっと同じだったとしたときの計算です。実際は変わります。')}</div><ul><li>ふつうの口座: ${f(a)}</li><li>NISA: ${f(1)}</li></ul>`}
+  h+=F()?'<p class="note">投資信託の「元本払戻金（特別分配金）」は、自分が出したお金がもどってきただけの分です。税金はかかりませんが、もうけでもありません。</p>':'<p class="note">NISAで配当を非課税にするには、証券会社の口座で受け取る「株式数比例配分方式」を選んでおく必要があります。</p>';
+  if(y>.06)h+='<p class="warn">利回りがとても高いときは、株価が大きく下がった後や、記念の配当で一度だけ多いときもあります。来年も続くかは、会社の発表で確かめてください。</p>';
+  share=`💴 利回り ${r(y*100)}%（税金を引くと ${r(y*a*100)}%）${n?`\n${S(n)}で 年${yen(D)}・税引き後 ${yen(D-t)}`:''}`;return h}
+function m4(){const b=num('gb'),n=num('gn'),w=num('gw')*1e4,dr=num('gd'),u=U(),ns=ck('ac2')==='n';let h='';
+  if(b&&n&&w){const net=s=>{const g=Math.round((s-b)*n/u);return g-(ns?0:tax(g))};let s=Math.max(b,Math.floor(b+(ns?w:w/(1-T1-T2))/n*u)-2);while(net(s)<w)s++;s=Math.ceil(s);h=`<div class="lb">${tip('この値段で売ると届く','税金を引いた後のもうけが、入れた金額以上になる、いちばん低い値段（1円きざみ）です。手数料はふくめていません。')}</div><div class="big">${s.toLocaleString('ja-JP')}円<small>　${pp(s/b-1)}</small></div><p class="sub">買った値段 ${P(b)}円から <b>${P(s-b)}円</b>上がると、手元に <b>${yen(net(s))}</b> 残ります${ns?'':`（税金 ${yen(tax(Math.round((s-b)*n/u)))}）`}。</p>`;
+    h+=tb('<tr><th>値段の動き</th><th>売る値段</th><th>手元に残る</th></tr>',[-.3,-.2,-.1,.1,.2,.3,.5].map(k=>`<tr><td>${pp(k)}</td><td>${P(b*(1+k))}円</td><td>${pm(net(b*(1+k)))}</td></tr>`).join(''));share=`🎯 ${S(n)}で手取り${yen(w)}のもうけ → ${s.toLocaleString('ja-JP')}円で売る（${pp(s/b-1)}）`}
+  else h=need(`買った値段・${uw()}数・ほしいもうけを入れると、いくらで売ればよいかがわかります。`);
+  if(dr)h+=`<div class="lb" style="margin-top:10px">${tip('下がった後、元にもどるには','下がった後は元になる金額が小さいので、下がった%より大きく上がらないと、もどりません。')}</div>`+(dr>=100?'<p class="warn">100%より小さい数を入れてください。</p>':`<p class="sub"><b>${r(dr)}%</b>下がると、元にもどるには <b>${pp(1/(1-dr/100)-1)}</b> 必要です。<br>100万円 → ${yen(1e6*(1-dr/100))} → 100万円</p>`);
+  return h}
+function calc(){const m=ck('mode'),f=F();document.querySelectorAll('[data-m]').forEach(e=>e.hidden=e.dataset.m!==m);document.querySelectorAll('[data-u]').forEach(e=>{const t=e.dataset.u.split('/')[+f];if(e.textContent!==t)e.textContent=t});
+  let last=0;for(let i=1;i<=NR;i++)if($('p'+i).value||$('q'+i).value)last=i;for(let i=1;i<=NR;i++)$('r'+i).hidden=i>Math.max(3,last,more);$('add').hidden=Math.max(3,last,more)>=NR;
+  share='';const h={m1,m2,m3,m4}['m'+m]();if($('out').dataset.h!==h){$('out').innerHTML=h;$('out').dataset.h=h}}
+let more=0;$('add').onclick=()=>{let v=0;for(let i=1;i<=NR;i++)if(!$('r'+i).hidden)v=i;more=v+1;calc()};
+['input','change'].forEach(t=>document.querySelector('main').addEventListener(t,calc));addEventListener('load',calc);calc();window.btShare=()=>share;
+
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
