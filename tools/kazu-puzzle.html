@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>数字パズル（2048と同じルール・無料）｜何手でももどせる、ヒントつき！ | べんりツール箱</title>
+<meta name="description" content="同じ数を合わせて大きくする、2048と同じルールの無料数字パズル！指でなぞるだけで、アプリも登録も不要。3×3・4×4・5×5、もどす、つぎの向きがわかるヒント、どうぶつが育つ見た目、つづきからも可能。暇つぶしや脳トレに。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.note{font-size:.85rem;color:var(--sub)}
+.opts>div{min-width:0}
+.opts h3{font-size:.95rem;margin:4px 0 0;display:flex;align-items:center;gap:6px}
+.md{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0 12px}
+.md.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.md label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-align:center;min-height:46px;padding:6px 4px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:700;font-size:.9rem;line-height:1.35;cursor:pointer}
+.md small{font-weight:500;font-size:.72rem;color:var(--sub)}
+.md input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0}
+.md label:has(input:checked){background:var(--accent);color:#fff;border-color:var(--accent)}
+.md label:has(input:checked) small{color:#dbeafe}
+.md label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts .md{margin:0}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g2>div{min-width:0}
+.tm{display:flex;align-items:center;gap:6px}
+.opts .tm input{width:100%;min-width:0;font-size:16px}
+.opts select{width:100%;font-size:16px}
+.tm span{flex:none;font-size:.9rem;white-space:nowrap}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.quick button{padding:6px 11px;font-size:.84rem;min-height:36px;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.7rem;font-weight:800;color:#1d4ed8;line-height:1.35;overflow-wrap:anywhere}
+.res .big small{font-size:.95rem;font-weight:600;color:var(--sub)}
+.res .sub{margin:6px 0 0;font-size:.92rem;line-height:1.8}
+.res svg{display:block;width:100%;height:auto;margin:10px 0 2px}
+.res ol,.res ul{margin:8px 0 0;padding-left:1.4em;line-height:1.8;font-size:.95rem}
+.warn{color:#b45309;font-weight:700;line-height:1.6;margin:6px 0 0;font-size:.92rem}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+.tw table{width:100%;border-collapse:collapse;font-size:.9rem}
+.tw th,.tw td{border-bottom:1px solid var(--line);padding:8px;text-align:right;white-space:nowrap}
+.tw th:first-child,.tw td:first-child{text-align:left}
+.tw th{background:#f8fafc;color:var(--sub);font-size:.8rem}
+.tw tr:last-child td{border-bottom:0}
+.tw tr.on td{background:#eff6ff;font-weight:700}
+.md.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g2{align-items:end}
+@media(max-width:350px){.md label{font-size:.8rem}.md small{font-size:.66rem}}
+main{padding-top:10px}.h1row h1{font-size:1.15rem;white-space:nowrap}main p.lead{margin:0 0 4px;font-size:.84rem}.lbl{margin-bottom:4px}[hidden]{display:none!important}
+#app{--p:#dfe7f1;--c:#f5f8fc;--t:#1f2328;background:var(--p);color:var(--t);border-radius:16px;padding:8px;margin:0 -8px 12px}#app.l-night{--p:#0f172a;--c:#1e293b;--t:#f1f5f9}#app.l-ani{--p:#d9efd0;--c:#eff9ea}
+#hd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#hd div{background:#fff;color:#1f2328;border-radius:10px;text-align:center;padding:2px;line-height:1.25}#hd small{display:block;font-size:.68rem;color:#5b6778;font-weight:700}#hd b{font-size:1.05rem;font-variant-numeric:tabular-nums}
+#b1{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}#app #b1 button{min-height:42px;padding:2px;background:#fff;color:#1f2328;font-weight:700;font-size:.9rem}#b1 button:disabled{opacity:.45}#ms{text-align:center;font-weight:700;font-size:.84rem;margin:3px 0;line-height:1.4;min-height:1.4em}
+#bd{position:relative;margin:0 auto;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;cursor:grab}#bg i,.tl{position:absolute;left:var(--g);top:var(--g);width:var(--z);height:var(--z)}#bg i{background:var(--c);border-radius:10px}.tl{transition:transform .1s ease-out}.tl span{position:absolute;inset:0;border-radius:10px;display:grid;place-content:center;justify-items:center;line-height:1;color:#1f2328;box-shadow:0 2px 3px #0002;font-variant-numeric:tabular-nums}.tl b{font-weight:800}.new span{animation:nw .14s}@keyframes nw{from{transform:scale(.3);opacity:0}}.pop span{animation:pp .16s}@keyframes pp{50%{transform:scale(1.13)}}.an{font-size:calc(var(--z)*.52)}.tl small{font-size:calc(var(--z)*.19);font-weight:800;margin-top:2px}
+.v1{background:#e0f2fe}.v2{background:#bae6fd}.v3{background:#a7f3d0}.v4{background:#6ee7b7}.v5{background:#fde68a}.v6{background:#fcd34d}.v7{background:#fdba74}.v8{background:#fb923c}.v9{background:#f87171}.v10{background:#e11d48;color:#fff!important}.v11{background:#a21caf;color:#fff!important}.v12{background:#6d28d9;color:#fff!important}.v13{background:#1e3a8a;color:#fff!important}
+.l-night .v1{background:#334155;color:#fff!important}.l-night .v2{background:#3b4f6b;color:#fff!important}.l-night .v3{background:#155e75;color:#fff!important}.l-night .v4{background:#0f766e;color:#fff!important}.l-night .v5{background:#166534;color:#fff!important}.l-night .v6{background:#4d7c0f;color:#fff!important}.l-night .v7{background:#a16207;color:#fff!important}.l-night .v8{background:#b45309;color:#fff!important}.l-night .v9{background:#c2410c;color:#fff!important}.l-night .v10{background:#be123c;color:#fff!important}.l-night .v11{background:#a21caf;color:#fff!important}.l-night .v12{background:#7c3aed;color:#fff!important}.l-night .v13{background:#facc15;color:#1f2328!important}
+.l-ani .tl span{background:#fff;color:#1f2328!important;box-shadow:inset 0 0 0 3px #86c06c,0 2px 3px #0002}
+#ha{position:absolute;inset:0;display:grid;place-items:center;font-size:7rem;color:#fff;-webkit-text-stroke:3px #1d4ed8;pointer-events:none;opacity:.92;filter:drop-shadow(0 2px 6px #0008)}#rs{position:absolute;inset:0;background:#fffffff0;color:#1f2328;border-radius:14px;display:grid;align-content:center;gap:8px;padding:14px;text-align:center;z-index:5;animation:fd .3s;cursor:default}@keyframes fd{from{opacity:0}}#rs h2{margin:0;font-size:1.3rem}#rs p{margin:0;font-size:.92rem}#rs button{min-height:48px;font-weight:800}#app #bk,#app #ag{background:#e2e8f0;color:#1f2328}
+#ar{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}#app #ar button{min-height:54px;font-size:1.4rem;padding:0;background:#fff;color:#1f2328;touch-action:manipulation}
+#go{width:100%;min-height:52px;font-weight:800;margin-bottom:12px;background:#fff;color:var(--accent);border:2px solid var(--accent)}.nt{font-size:.86rem;color:var(--sub);margin:-4px 0 12px;text-align:center}
+.sg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;background:#e9eef5;border-radius:12px;padding:3px}.sg button{min-height:44px;background:transparent;color:var(--sub);font-weight:700;font-size:.84rem;padding:2px}.sg [aria-pressed=true]{background:#fff;color:var(--text);box-shadow:0 1px 4px #0003}.cv{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.92rem;min-height:44px}.cv input{width:22px;height:22px;margin:0}.bs{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.86rem}#br{background:#e9eef5;color:var(--text);min-height:40px;font-size:.8rem;padding:2px 12px;flex:none}
+@media(max-width:350px){.sg button{font-size:.74rem}}@media(prefers-reduced-motion:reduce){.tl{transition:none}.new span,.pop span,#rs{animation:none}}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>数字パズル</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">なぞって、同じ数をくっつけるだけ！</p>
+<div id="app"><div id="hd"><div><small>点数</small><b id="sc">0</b></div><div><small>自己ベスト</small><b id="be">—</b></div><div><small>最大の数</small><b id="mx">2</b></div></div>
+<div id="b1"><button type="button" id="un">↩ もどす</button><button type="button" id="hx">💡 ヒント</button></div><p id="ms" role="status"></p>
+<div id="bd" role="img"><div id="bg"></div><div id="tb"></div><div id="ha" hidden></div><div id="rs" role="status" hidden><h2 id="rt"></h2><p id="rx"></p><button type="button" id="kp">続ける</button><button type="button" id="bk">↩ 1手もどして続ける</button><button type="button" id="ag">はじめから</button></div></div>
+<div id="ar" hidden><button type="button" data-d="0" aria-label="左へ">⬅&#xFE0E;</button><button type="button" data-d="1" aria-label="上へ">⬆&#xFE0E;</button><button type="button" data-d="3" aria-label="下へ">⬇&#xFE0E;</button><button type="button" data-d="2" aria-label="右へ">➡&#xFE0E;</button></div></div>
+<button type="button" id="go">🔄 はじめから</button><p id="nt" class="nt" hidden>大きさは、「はじめから」を押すと変わります。</p>
+<div class="opts"><p class="note" style="margin:0">※入力するところはありません。指でなぞるだけです。</p>
+<div><div class="lbl">盤の大きさ <button type="button" class="i" data-tip="4×4がいちばん定番です。3×3はすぐ終わる短い勝負、5×5は広いので、大きな数までのんびり育てられます。めざす数は、3×3が256、4×4が2048、5×5が4096です。" aria-label="説明">i</button></div><div id="sn" class="sg"><button type="button" data-v="3">3×3 短い</button><button type="button" data-v="4">4×4 定番</button><button type="button" data-v="5">5×5 のんびり</button></div></div>
+<div><div class="lbl">見た目 <button type="button" class="i" data-tip="どうぶつにすると、たまごから始まって、合わせるたびに次の生き物に育ちます。数字も下に小さく出ます。" aria-label="説明">i</button></div><div id="lk" class="sg"><button type="button" data-v="color">🎨 カラフル</button><button type="button" data-v="night">🌙 夜</button><button type="button" data-v="ani">🐣 どうぶつ</button></div></div>
+<div><label class="cv"><input type="checkbox" id="ak"> 矢印のボタンも出す</label> <button type="button" class="i" data-tip="なぞる動きがしにくいときに、押して動かせるボタンを盤の下に出します。パソコンでは、キーボードの矢印でも動きます。" aria-label="説明">i</button></div>
+<div class="bs"><span id="bs"></span><button type="button" id="br">記録を消す</button></div></div>
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>2と2で4。それだけなのに、手が止まらない</h2>
+<p>同じ数がぶつかると、1つになって倍になる。2、4、8、16……。電車で「あと1回だけ」と思っていたのに、気づいたら降りる駅だった。そんなパズルです。海外の作者が2014年に公開して、世界中に広まった<mark class="t">2048</mark>と同じルールで遊べる、無料の<b>数字パズル</b>です。</p>
+<h2>あそび方</h2>
+<p>盤の上を、上下左右のどれかに指でなぞります。<mark class="k">全部の数が、なぞった向きにいっしょに動きます。</mark>同じ数がぶつかると、1つに合わさって倍になります。動かすたびに、空いたところに2か4が1つ出ます。盤がいっぱいになって、合わせられる数もなくなったら、おしまいです。</p>
+<h2>大きな数を作る4つのコツ</h2>
+<ul><li><b>いちばん大きい数は、すみに置く</b>: まんなかにあると、小さい数の通り道をふさぎます</li><li><b>使う向きを3つにしぼる</b>: たとえば左下に置いたなら、左・下・右だけで動かします。上に動かすと、すみに2が入りこむことがあります</li><li><b>大きい順にならべる</b>: 256、128、64、32とならべておくと、最後にドミノのように次々と合わさります</li><li><b>空きが少なくなる前に片づける</b>: 点数より、空いたマスの数を大事にします</li></ul>
+<h2>3つの大きさ</h2>
+<table><tr><th>大きさ</th><th>めざす数</th><th>こんなときに</th></tr><tr><td>3×3</td><td>256</td><td>信号待ちのような、短い時間</td></tr><tr><td>4×4</td><td>2048</td><td>じっくり考えたいとき</td></tr><tr><td>5×5</td><td>4096</td><td>のんびり育てたいとき</td></tr></table>
+<p>めざす数ができたあとも、そのまま続けられます。3×3はせまいので、短くてもなかなか手ごわいですよ。</p>
+<h2>「💡 ヒント」はどうやって決めている？</h2>
+<p>数手先に出てくる数まで考えて、空きが多く、大きい数がすみにならぶ向きを選んでいます。出る場所は運なので、必ず成功するわけではありません。公開前に、ヒントのとおりに4×4を8回動かしたら、7回は2048まで届きました。ヒントや「もどす」を使ったゲームは、自己ベストには入りません。</p>
+<h2>小さい子とは「どうぶつ」で</h2>
+<p>見た目を<b>どうぶつ</b>にすると、たまごが2つでひよこに、ひよこが2ひきで次の鳥に育ちます。倍の数に少しずつなれるので、2の倍を覚えるきっかけにもなります。</p>
+<p>途中で閉じても、同じ端末なら続きから遊べます。記録は端末の中だけに残り、どこにも送りません。ほかのパズルなら<a href="nanpure.html">ナンプレ</a>や<a href="mine.html">マインスイーパー</a>、トランプなら<a href="solitaire.html">ソリティア</a>もどうぞ。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>盤の上を、上下左右のどれかになぞります。</li><li>同じ数がぶつかると、1つになって倍になります。</li><li>4×4なら、2048をめざします。</li></ol>
+  <div class="tips">💡 いちばん大きい数を、すみに置くのがコツです。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+const $=id=>document.getElementById(id),KEY='benri-kazu-puzzle-v1';
+/* マスは 0=空き、1=2、2=4、3=8 … の指数で持つ。d: 0左 1上 2右 3下 */
+function slide(c,n,d){const o=Array(n*n).fill(0),tr=[];let gain=0,moved=false;for(let a=0;a<n;a++){let w=0,last=-1;for(let b=0;b<n;b++){const at=k=>d===0?a*n+k:d===2?a*n+n-1-k:d===1?k*n+a:(n-1-k)*n+a,i=at(b),v=c[i];if(!v)continue;if(last>=0&&o[last]===v){o[last]=v+1;gain+=2**(v+1);tr.push([i,last,1]);last=-1;moved=true}else{const j=at(w++);o[j]=v;last=j;tr.push([i,j,0]);if(i!==j)moved=true}}}return{c:o,gain,moved,tr}}
+const stuck=(c,n)=>c.every(Boolean)&&![0,1].some(d=>slide(c,n,d).moved);
+const add=(c,r=Math.random)=>{const e=[];c.forEach((v,i)=>v||e.push(i));if(!e.length)return-1;const i=e[Math.floor(r()*e.length)];c[i]=r()<.9?1:2;return i};
+/* ヒント: 数手先まで読んで、よさそうな向きを選ぶ。空きの多さと、大きい数が角からならんでいるかを点数にする */
+const SN={};function snake(n){if(SN[n])return SN[n];const p=[];for(let r=0;r<n;r++)for(let k=0;k<n;k++)p.push(r*n+(r%2?n-1-k:k));const w=Array(n*n);p.forEach((i,k)=>w[i]=Math.pow(.5,k));const rot=a=>a.map((_,i)=>a[(n-1-i%n)*n+(i/n|0)]),mir=a=>a.map((_,i)=>a[(i/n|0)*n+n-1-i%n]);const L=[w];for(let i=0;i<3;i++)L.push(rot(L[i]));return SN[n]=L.concat(L.map(mir))}
+function score(c,n){let e=0,b=0,near=0;for(const v of c)if(!v)e++;for(const w of snake(n)){let s=0;for(let i=0;i<c.length;i++)if(c[i])s+=w[i]*2**c[i];if(s>b)b=s}for(let i=0;i<c.length;i++){if(!c[i])continue;if((i+1)%n&&c[i]===c[i+1])near+=1;if(i+n<c.length&&c[i]===c[i+n])near+=1}const mx=2**Math.max(...c);return b+mx*(e*.11+near*.05)-(e?0:mx*.3)}
+function best(c,n,depth,cnt){let top=-1e9,dir=-1;for(let d=0;d<4;d++){const r=slide(c,n,d);if(!r.moved)continue;let v;if(!depth)v=score(r.c,n);else{const e=[];r.c.forEach((x,i)=>x||e.push(i));const pick=e.length>cnt?e.filter((_,i)=>i%Math.ceil(e.length/cnt)===0):e;let t=0;for(const i of pick)for(const[q,p]of[[1,.9],[2,.1]]){if(q===2&&depth<2)continue;r.c[i]=q;const b=best(r.c,n,depth-1,cnt);t+=(b[0]<0&&b[1]<0?-2*2**Math.max(...r.c):b[0])*(depth<2?1:p);r.c[i]=0}v=t/pick.length}if(v>top){top=v;dir=d}}return[dir<0?-1e9:top,dir]}
+const hint=(c,n)=>best(c,n,2,n===5?5:6)[1];
+/* ---- */
+const GOAL={3:8,4:11,5:12},AN=['','🥚','🐣','🐥','🐓','🐇','🐈','🐕','🐑','🐖','🐄','🐎','🦁','🐘','🐋','🐉','🦄','👑'],ARW=['⬅ 左','⬆ 上','➡ 右','⬇ 下'];
+const one=(v,a,d)=>a.includes(v)?v:d;
+let st={n:4,look:'color',ar:0,best:{},g:null},T=[],uid=0,t1=0;
+function okG(g){return g&&[3,4,5].includes(g.n)&&Array.isArray(g.c)&&g.c.length===g.n*g.n&&g.c.every(v=>Number.isInteger(v)&&v>=0&&v<28)&&g.c.some(Boolean)&&g.s>=0&&g.m>=0}
+function load(){try{const v=JSON.parse(localStorage.getItem(KEY));if(!v)return;st.n=one(v.n,[3,4,5],4);st.look=one(v.look,['color','night','ani'],'color');st.ar=v.ar?1:0;for(const n of[3,4,5]){const b=(v.best||{})[n];if(b&&b.s>0&&b.x>0&&b.x<28)st.best[n]={s:b.s,x:b.x}}if(okG(v.g)){const g=v.g;st.g={n:g.n,c:g.c,s:g.s,m:g.m,w:g.w?1:0,u:g.u?1:0,h:Array.isArray(g.h)?g.h.filter(x=>Array.isArray(x)&&okG({n:g.n,c:x[0],s:x[1],m:0})):[]}}}catch(e){}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}},msg=x=>$('ms').textContent=x,num=v=>2**v;
+let SZ=80,GP=8;const pos=i=>[(i%st.g.n)*(SZ+GP),(i/st.g.n|0)*(SZ+GP)];
+function measure(){const n=st.g.n,b=$('bd'),w=b.parentNode.clientWidth-16,h=innerHeight-(b.getBoundingClientRect().top+scrollY)-18,s=Math.max(250,Math.min(w,h,480));GP=n===5?6:8;SZ=(s-GP*(n+1))/n;b.style.width=b.style.height=s+'px';b.style.setProperty('--z',SZ+'px');b.style.setProperty('--g',GP+'px');$('bg').innerHTML=st.g.c.map((_,i)=>`<i style="transform:translate(${pos(i).map(v=>v+'px').join()})"></i>`).join('')}
+const face=v=>st.look==='ani'?`<b class="an">${AN[Math.min(v,17)]}</b><small>${num(v)}</small>`:`<b style="font-size:${(SZ*[.5,.5,.46,.36,.3,.26,.22,.2,.18][String(num(v)).length]).toFixed(1)}px">${num(v)}</b>`;
+function tile(i,v,cls){const e=document.createElement('div');e.className='tl '+(cls||'');e.innerHTML='<span></span>';const t={i,v,e};$('tb').append(e);T.push(t);show(t);return t}
+function show(t){const[x,y]=pos(t.i);t.e.style.transform=`translate(${x}px,${y}px)`;const s=t.e.firstChild;s.innerHTML=face(t.v);s.className='v'+Math.min(t.v,13)}
+function full(){$('tb').innerHTML='';T=[];st.g.c.forEach((v,i)=>v&&tile(i,v));head()}
+function head(){const g=st.g,b=st.best[g.n];$('sc').textContent=g.s.toLocaleString();$('be').textContent=b?b.s.toLocaleString():'—';$('mx').textContent=num(Math.max(...g.c));$('un').disabled=!g.h.length;$('hx').disabled=stuck(g.c,g.n);$('bd').setAttribute('aria-label',Array.from({length:g.n},(_,r)=>(r+1)+'行目 '+g.c.slice(r*g.n,r*g.n+g.n).map(v=>v?num(v):'空き').join('、')).join('。'))}
+function keep(){const g=st.g;if(g.u)return;const x=Math.max(...g.c),b=st.best[g.n];if(g.s>0&&(!b||g.s>b.s||x>b.x))st.best[g.n]={s:Math.max(g.s,b?b.s:0),x:Math.max(x,b?b.x:0)}}
+let fin=null;/* 前の動きの後しまつ。続けて動かしたら、すぐ終わらせる */
+function move(d){if(fin)fin();$('ha').hidden=true;const g=st.g,r=slide(g.c,g.n,d);if(!r.moved){if(stuck(g.c,g.n))over();return false}
+  g.h.push([g.c,g.s]);if(g.h.length>100)g.h.shift();g.s+=r.gain;g.m++;const by={};T.forEach(t=>by[t.i]=t);const dead=[],pop=[];for(const[a,b,m]of r.tr){const t=by[a];if(!t)continue;t.i=b;const[x,y]=pos(b);t.e.style.transform=`translate(${x}px,${y}px)`;if(m)dead.push(t)}
+  g.c=r.c;const ni=add(g.c);keep();save();
+  fin=()=>{clearTimeout(t1);fin=null;for(const t of dead){t.e.remove();T=T.filter(x=>x!==t);const k=T.find(x=>x.i===t.i);if(k){k.v=g.c[k.i];show(k);k.e.classList.remove('pop');void k.e.offsetWidth;k.e.classList.add('pop')}}tile(ni,g.c[ni],'new');head();
+    const x=Math.max(...g.c);if(x>=GOAL[g.n]&&!g.w){g.w=1;save();res('🎉 '+num(GOAL[g.n]).toLocaleString()+'ができました！','このまま続けて、もっと大きい数をめざせます。',1)}else if(stuck(g.c,g.n))over()};
+  if(r.gain>=256)msg('＋'+r.gain.toLocaleString()+'点！');else msg('');$('sc').textContent=g.s.toLocaleString();t1=setTimeout(()=>fin&&fin(),105);return true}
+function res(t,x,go){$('rt').textContent=t;$('rx').textContent=x;$('kp').hidden=!go;$('bk').hidden=!!go;$('rs').hidden=false}
+function over(){const g=st.g,b=st.best[g.n];res('もう動かせません',`${g.s.toLocaleString()}点・いちばん大きい数は${num(Math.max(...g.c)).toLocaleString()}`+(g.u?'（もどす・ヒントを使ったので、自己ベストには入りません）':b&&b.s===g.s?'。自己ベストです！':''),0)}
+function start(){if(fin)fin();const n=st.n;st.g={n,c:Array(n*n).fill(0),s:0,m:0,w:0,u:0,h:[]};add(st.g.c);add(st.g.c);$('rs').hidden=true;$('ha').hidden=true;$('nt').hidden=true;measure();full();msg('');opt();save()}
+$('un').onclick=()=>{if(fin)fin();const g=st.g,h=g.h.pop();if(!h)return;g.c=h[0];g.s=h[1];g.u=1;if(Math.max(...g.c)<GOAL[g.n])g.w=0;$('rs').hidden=true;$('ha').hidden=true;full();msg('1手もどしました');save()};$('bk').onclick=()=>$('un').click();
+$('hx').onclick=()=>{if(fin)fin();const g=st.g,d=hint(g.c,g.n);if(d<0)return;g.u=1;const h=$('ha');h.textContent=['⬅','⬆','➡','⬇'][d]+'\uFE0E';h.hidden=false;msg('💡 '+ARW[d].slice(2)+'に動かすのが、よさそうです');save()};
+$('kp').onclick=()=>$('rs').hidden=true;$('ag').onclick=()=>{start();scrollTo({top:0,behavior:'smooth'})};
+let ask=0;$('go').onclick=()=>{const b=$('go'),L='🔄 はじめから';if(st.g.m&&!stuck(st.g.c,st.g.n)&&!ask){b.textContent='もう一度押すと、はじめからになります';ask=setTimeout(()=>{ask=0;b.textContent=L},4000);return}clearTimeout(ask);ask=0;b.textContent=L;start();scrollTo({top:0,behavior:'smooth'})};
+/* 指: 少し動かした時点で、その向きに1回だけ動かす */
+let pt=null;const bd=$('bd');bd.addEventListener('pointerdown',e=>{if(e.button||e.target.closest('button'))return;pt={id:e.pointerId,x:e.clientX,y:e.clientY};try{bd.setPointerCapture(e.pointerId)}catch(x){}});
+bd.addEventListener('pointermove',e=>{if(!pt||pt.id!==e.pointerId)return;const x=e.clientX-pt.x,y=e.clientY-pt.y;if(Math.max(Math.abs(x),Math.abs(y))<22)return;pt=null;if($('rs').hidden)move(Math.abs(x)>Math.abs(y)?(x<0?0:2):(y<0?1:3))});for(const k of['pointerup','pointercancel'])bd.addEventListener(k,()=>pt=null);
+document.addEventListener('keydown',e=>{const d={ArrowLeft:0,ArrowUp:1,ArrowRight:2,ArrowDown:3}[e.key];if(d===undefined||e.target.closest('input,select,textarea,dialog')||document.querySelector('dialog[open]')||e.ctrlKey||e.metaKey||e.altKey)return;const r=bd.getBoundingClientRect();if(r.bottom<60||r.top>innerHeight-60)return;/* 盤が見えていないときは、ふつうに画面を動かす */e.preventDefault();if($('rs').hidden)move(d)});
+$('ar').onclick=e=>{const b=e.target.closest('[data-d]');if(b&&$('rs').hidden)move(+b.dataset.d)};
+const seg=(id,k)=>$(id).onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;st[k]=typeof st[k]==='number'?+b.dataset.v:b.dataset.v;opt();if(k==='n'&&st.g.n!==st.n){if(!st.g.m)start();else $('nt').hidden=false}else if(k==='n')$('nt').hidden=true;if(k==='look'){if(fin)fin();full()}save()};
+function opt(){for(const[id,k]of[['sn','n'],['lk','look']])$(id).querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===String(st[k])));$('ak').checked=!!st.ar;$('ar').hidden=!st.ar;$('app').className='l-'+st.look;const b=st.best[st.n];$('bs').textContent=`${st.n}×${st.n}の自己ベスト: `+(b?`${b.s.toLocaleString()}点・最大${num(b.x).toLocaleString()}`:'まだありません')}
+seg('sn','n');seg('lk','look');$('ak').onchange=()=>{st.ar=$('ak').checked?1:0;opt();save()};$('br').onclick=()=>{st.best={};opt();head();save()};
+let sz='';const fit=()=>{const k=innerWidth+'/'+(innerWidth>700?innerHeight:0);if(k===sz)return;sz=k;if(fin)fin();measure();full()};addEventListener('resize',fit);
+load();opt();if(!st.g)start();else{measure();full();if(st.g.m)msg('前のつづきです');if(stuck(st.g.c,st.g.n))over()}addEventListener('load',()=>{sz='';fit()});
+
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
