@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>迷路（無料）｜スマホで遊べる・A4で印刷できる迷路を自動で作成！ | べんりツール箱</title>
+<meta name="description" content="指でなぞって遊べる無料の迷路！やさしい・ふつう・むずかしい・めいじんの4段階で、押すたびに新しい迷路を自動で作成。A4での印刷は答えつきで10枚まで可能。幼児や小学生のひまつぶし、教室のプリント、大人の脳トレに。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.note{font-size:.85rem;color:var(--sub)}
+.opts>div{min-width:0}
+.opts h3{font-size:.95rem;margin:4px 0 0;display:flex;align-items:center;gap:6px}
+.md{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0 12px}
+.md.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.md label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-align:center;min-height:46px;padding:6px 4px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:700;font-size:.9rem;line-height:1.35;cursor:pointer}
+.md small{font-weight:500;font-size:.72rem;color:var(--sub)}
+.md input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0}
+.md label:has(input:checked){background:var(--accent);color:#fff;border-color:var(--accent)}
+.md label:has(input:checked) small{color:#dbeafe}
+.md label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts .md{margin:0}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g2>div{min-width:0}
+.tm{display:flex;align-items:center;gap:6px}
+.opts .tm input{width:100%;min-width:0;font-size:16px}
+.opts select{width:100%;font-size:16px}
+.tm span{flex:none;font-size:.9rem;white-space:nowrap}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.quick button{padding:6px 11px;font-size:.84rem;min-height:36px;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.7rem;font-weight:800;color:#1d4ed8;line-height:1.35;overflow-wrap:anywhere}
+.res .big small{font-size:.95rem;font-weight:600;color:var(--sub)}
+.res .sub{margin:6px 0 0;font-size:.92rem;line-height:1.8}
+.res svg{display:block;width:100%;height:auto;margin:10px 0 2px}
+.res ol,.res ul{margin:8px 0 0;padding-left:1.4em;line-height:1.8;font-size:.95rem}
+.warn{color:#b45309;font-weight:700;line-height:1.6;margin:6px 0 0;font-size:.92rem}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+.tw table{width:100%;border-collapse:collapse;font-size:.9rem}
+.tw th,.tw td{border-bottom:1px solid var(--line);padding:8px;text-align:right;white-space:nowrap}
+.tw th:first-child,.tw td:first-child{text-align:left}
+.tw th{background:#f8fafc;color:var(--sub);font-size:.8rem}
+.tw tr:last-child td{border-bottom:0}
+.tw tr.on td{background:#eff6ff;font-weight:700}
+.md.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g2{align-items:end}
+@media(max-width:350px){.md label{font-size:.8rem}.md small{font-size:.66rem}}
+main{padding-top:10px}.h1row h1{font-size:1.3rem}main p.lead{margin:0 0 6px;font-size:.88rem}.lbl{margin-bottom:4px}[hidden]{display:none!important}
+#app{--p:#cfe8c5;--f:#fdf8e8;--w:#2f7d32;--t:#1f2328;--r:#fb923c;background:var(--p);color:var(--t);border-radius:16px;padding:8px;margin:0 -8px 8px}#app.l-simple{--p:#e2e8f0;--f:#fff;--w:#1f2937;--r:#60a5fa}#app.l-uchu{--p:#0f172a;--f:#1e1b4b;--w:#a5b4fc;--t:#f1f5f9;--r:#f472b6}
+#hd{display:grid;grid-template-columns:70px minmax(0,1fr) minmax(0,1fr);gap:6px}#hd>div{text-align:center;line-height:1.15}#hd small{display:block;font-size:.7rem;font-weight:700}#hd b{font-size:1.15rem;font-variant-numeric:tabular-nums}#app #hd button{min-height:42px;padding:2px;background:#fff;color:#1f2328;font-weight:700;font-size:.88rem}#hd button:disabled{opacity:.45}#ms{text-align:center;font-weight:700;font-size:.84rem;margin:3px 0;min-height:1.4em;line-height:1.4}
+#rs{background:#fff;color:#1f2328;border-radius:12px;padding:8px 12px;text-align:center;margin-bottom:8px}#rs h2{margin:0;font-size:1.25rem;border:0;padding:0}#rs p{margin:2px 0 6px;font-size:.94rem}#rs button{width:100%;min-height:50px;font-weight:800}
+#bd{margin:0 auto;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;cursor:pointer}#bd svg{display:block;width:100%;height:auto;overflow:visible}.fl{fill:var(--f)}.wl{fill:none;stroke:var(--w);stroke-linecap:round;stroke-linejoin:round}.tr,.hn,.an{fill:none;stroke-linecap:round;stroke-linejoin:round}.tr{stroke:var(--r);opacity:.6}.hn{stroke:#facc15}.an{stroke:#e11d48;opacity:.75}.em{text-anchor:middle;dominant-baseline:central}#me circle{fill:#fff;stroke:var(--r);stroke-width:2}
+#ar{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}#app #ar button{min-height:54px;font-size:1.4rem;padding:0;background:#fff;color:#1f2328;touch-action:manipulation}
+.nb{text-align:center;font-size:.88rem;color:var(--sub);margin:0 0 8px}.b2{display:grid;grid-template-columns:1.4fr 1fr;gap:8px;margin-bottom:12px}.b2 button{min-height:52px;font-weight:800;font-size:.94rem;padding:2px 6px}.b2 #as{background:#fff;color:var(--accent);border:2px solid var(--accent)}
+.sg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;background:#e9eef5;border-radius:12px;padding:3px}.sg button{min-height:44px;background:transparent;color:var(--sub);font-weight:700;font-size:.82rem;padding:2px;white-space:nowrap}.sg [aria-pressed=true]{background:#fff;color:var(--text);box-shadow:0 1px 4px #0003}.cv{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.92rem;min-height:44px}.cv input{width:22px;height:22px;margin:0}.pp{background:#f1f5f9;border-radius:12px;padding:10px}.s2{display:grid;grid-template-columns:3fr 2fr;gap:8px}.s2 label{font-size:.8rem;font-weight:700;display:block}.s2 select{width:100%;min-height:46px;margin:2px 0 0;font-size:16px}#pb{width:100%;min-height:50px;font-weight:800}
+.nr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.nr input{margin:0;min-height:46px;width:100%;box-sizing:border-box}.nr button{min-height:46px;font-size:.88rem;padding:2px 14px}.nt{font-size:.86rem;color:var(--sub);margin:4px 0 0}.nt:empty{display:none}.bs{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.84rem}#br{background:#e9eef5;color:var(--text);min-height:40px;font-size:.8rem;padding:2px 12px;flex:none}
+@media(max-width:350px){.sg button,#app #hd button{font-size:.72rem}}
+#pr{display:none}@media print{@page{size:A4 portrait;margin:12mm}body>*{display:none!important}body{background:#fff;margin:0;padding:0}#pr{display:block!important;color:#000}#pr p{margin:0 0 4mm;font-size:12pt}#pr .pg{break-after:page;height:270mm}#pr .pg:last-child{break-after:auto}#pr .pg svg{display:block;width:186mm;height:255mm}.pe{font-size:6.500px;text-anchor:middle;dominant-baseline:central}.sg4{display:grid;grid-template-columns:1fr 1fr;gap:6mm}.so{break-inside:avoid}#pr .so p{font-size:9pt;margin:0 0 1mm}.so svg{display:block;width:100%;height:118mm}}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>迷路</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">指でなぞって、ゴールまで！印刷も可能です。</p>
+<div id="app"><div id="hd"><div><small>時間</small><b id="tm">0:00</b></div><button type="button" id="rt">↩ さいしょから</button><button type="button" id="hi">💡 ヒント</button></div><p id="ms" role="status"></p>
+<div id="rs" hidden><h2>🎉 ゴール！</h2><p id="rx"></p><button type="button" id="nx">つぎの めいろへ</button></div>
+<div id="bd"></div>
+<div id="ar" hidden><button type="button" data-d="0" aria-label="左へ">⬅&#xFE0E;</button><button type="button" data-d="1" aria-label="上へ">⬆&#xFE0E;</button><button type="button" data-d="3" aria-label="下へ">⬇&#xFE0E;</button><button type="button" data-d="2" aria-label="右へ">➡&#xFE0E;</button></div></div>
+<p class="nb"><span id="zn"></span>　No.<b id="no"></b> <button type="button" class="i" data-tip="迷路の番号です。同じむずかしさと番号なら、だれの端末でも同じ迷路になります。友だちと時間をくらべるときに使えます。" aria-label="説明">i</button></p>
+<div class="b2"><button type="button" id="go">🔄 新しい迷路</button><button type="button" id="as">答えを見る</button></div>
+<div class="opts"><p class="note" style="margin:0">※入力しなくても、すぐ遊べます。</p>
+<div><div class="lbl">むずかしさ <button type="button" class="i" data-tip="やさしいは7×8マスで、3〜4さいくらいから。ふつうは11×12、むずかしいは16×18、めいじんは22×25マスです。" aria-label="説明">i</button></div><div id="sz" class="sg"><button type="button" data-v="1">やさしい</button><button type="button" data-v="2">ふつう</button><button type="button" data-v="3">むずかしい</button><button type="button" data-v="4">めいじん</button></div></div>
+<div><div class="lbl">見た目 <button type="button" class="i" data-tip="絵と色が変わります。印刷するときは、絵だけが変わり、かべは黒い線になります。" aria-label="説明">i</button></div><div id="lk" class="sg"><button type="button" data-v="mori">🐰 もり</button><button type="button" data-v="simple">🙂 シンプル</button><button type="button" data-v="uchu">🚀 うちゅう</button></div></div>
+<div><label class="cv"><input type="checkbox" id="ak"> 矢印のボタンも出す</label> <button type="button" class="i" data-tip="なぞる動きがしにくいときに使います。1回押すと、つぎの曲がり角か分かれ道まで進みます。パソコンでは、キーボードの矢印でも動きます。" aria-label="説明">i</button></div>
+<div class="pp"><div class="lbl">🖨 印刷する（A4） <button type="button" class="i" data-tip="いま出ている迷路から、選んだ枚数を印刷します。1枚に1つの迷路です。スマホでは、印刷の画面からPDFにして保存することもできます。" aria-label="説明">i</button></div>
+<div class="s2"><label for="pz">むずかしさ<select id="pz"><option value="">いまと同じ</option><option value="1">やさしい</option><option value="2">ふつう</option><option value="3">むずかしい</option><option value="4">めいじん</option><option value="5">とくだい（34×46）</option></select></label><label for="pn">枚数<select id="pn"><option value="1">1枚</option><option value="3">3枚</option><option value="5">5枚</option><option value="10">10枚</option></select></label></div>
+<label class="cv"><input type="checkbox" id="ps" checked> 答えのページもつける</label><button type="button" id="pb">印刷する</button></div>
+<div><div class="lbl"><label for="ni">番号をえらぶ</label> <button type="button" class="i" data-tip="1〜99999の番号を入れると、その番号の迷路が出ます。むずかしさは、上で選んだものになります。" aria-label="説明">i</button></div><div class="nr"><input id="ni" type="number" inputmode="numeric" min="1" max="99999" placeholder="例: 777"><button type="button" id="ng">この番号で遊ぶ</button></div><p id="nw" class="nt" role="status"></p></div>
+<div class="bs"><span id="be"></span><button type="button" id="br">記録を消す</button></div></div>
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>「あと1回だけ」が、10回になるやつ</h2>
+<p>病院の待合室で、子どもがそわそわしはじめる。絵本はもう3回読んだ。そんなとき、スマホの画面を指でなぞれば、すぐに始まる無料の<b>迷路</b>です。ボタンを押すたびに新しい迷路ができるので、なくなることはありません。気に入ったら、そのまま紙に印刷できます。</p>
+<h2>あそび方</h2>
+<ul><li><b>指でなぞる</b>: 左上のキャラクターから、道にそってゴールまでなぞります。かべは通りぬけられません</li><li><b>もどる</b>: 来た道をなぞり返すか、通った線の上を押すと、そこまでもどれます</li><li><b>とちゅうで指をはなしても大丈夫</b>: 続きから、またなぞれます</li></ul>
+<h2>むずかしさの目安</h2>
+<table><tr><th>むずかしさ</th><th>マスの数</th><th>こんな人に</th></tr><tr><td>やさしい</td><td>7×8</td><td>はじめて迷路をする小さい子</td></tr><tr><td>ふつう</td><td>11×12</td><td>小学生</td></tr><tr><td>むずかしい</td><td>16×18</td><td>大人のひと休みに</td></tr><tr><td>めいじん</td><td>22×25</td><td>じっくりなやみたい人</td></tr></table>
+<p>年齢は、だいたいのめやすです。印刷だけの<b>とくだい</b>（34×46マス）は、大人でも時間がかかります。</p>
+<h2>この迷路に「行けないゴール」はない</h2>
+<p><mark class="k">どの迷路も、スタートからゴールまでの道が必ず1本だけあります。</mark>ぐるっと回って元にもどる輪がないので、行き止まりに当たったら、最後の分かれ道までもどればいいのです。壁に片手をつけたまま歩く<mark class="t">右手法</mark>（みぎてほう）でも、必ずゴールに着けます。ためしてみてください。</p>
+<h2>早く解くコツ</h2>
+<ul><li><b>ゴールからさかのぼる</b>: ゴールの近くの道を先に見ておくと、まよう場所がへります</li><li><b>行き止まりを、目でつぶす</b>: 3方がかべのところを見つけたら、その道は通らないと決めます</li><li><b>小さい子とは、指さしで相談</b>: 「こっちと、こっち、どっちかな？」と聞くと、考える遊びになります</li></ul>
+<h2>印刷して使う</h2>
+<p>A4の紙に、1枚1つずつ印刷します。10枚までまとめて作れて、答えのページもつけられます。なまえを書くところがあるので、学童や教室、雨の日の工作の時間にもそのまま配れます。スマホからなら、印刷の画面でPDFにして保存し、コンビニのプリンターで出すこともできます。</p>
+<h2>同じ迷路で、友だちと勝負</h2>
+<p>迷路の下に出ている<b>No.</b>を教えれば、同じむずかしさ、同じ番号で、同じ迷路が出ます。どちらが早くゴールできるか、時間をくらべてみましょう。記録は端末の中だけに残り、どこにも送りません。</p>
+<p>頭を使う遊びなら<a href="nanpure.html">ナンプレ</a>や<a href="suijaku.html">神経衰弱</a>、お絵かきは<a href="oekaki.html">お絵かき・手書きメモ</a>、書く練習は<a href="nazori.html">なぞり書きプリント</a>もどうぞ。</p>
+</section>
+<div id="related"></div>
+</main>
+<div id="pr"></div>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>左上のキャラクターから、道を指でなぞります。</li><li>ゴールに着いたらクリアです。</li><li>下の「印刷する」で、紙でも遊べます。</li></ol>
+  <div class="tips">💡 行き止まりでは、来た道をなぞり返します。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+const $=id=>document.getElementById(id),KEY='benri-meiro-v1',NO=99999;
+const SZ={1:[7,8],2:[11,12],3:[16,18],4:[22,25],5:[34,46]},NM={1:'やさしい',2:'ふつう',3:'むずかしい',4:'めいじん',5:'とくだい'},CH={mori:['🐰','🥕'],simple:['🙂','🚩'],uchu:['🚀','🌍']};
+/* 迷路は 大きさと番号 で決まる。式を変えると、前の番号の迷路も変わる。道は1本の木（わっかがない）なので、答えは必ず1通り */
+function make(no,[W,H]){let a=(no*2654435761+W*7919)>>>0;const r=()=>{a=(a+0x6D2B79F5)|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296},N=W*H,p=Array(N).fill(-2),d=Array(N).fill(0),R=Array(N).fill(1),D=Array(N).fill(1),s=[0];p[0]=-1;
+  while(s.length){/* ときどき途中から枝を出すと、行き止まりがふえる */const k=r()<.12?Math.floor(r()*s.length):s.length-1,c=s[k],x=c%W,y=c/W|0,o=[];if(x&&p[c-1]===-2)o.push(c-1);if(x<W-1&&p[c+1]===-2)o.push(c+1);if(y&&p[c-W]===-2)o.push(c-W);if(y<H-1&&p[c+W]===-2)o.push(c+W);if(!o.length){s.splice(k,1);continue}const n=o[Math.floor(r()*o.length)];p[n]=c;d[n]=d[c]+1;if(n===c+1)R[c]=0;else if(n===c-1)R[n]=0;else if(n===c+W)D[c]=0;else D[n]=0;s.push(n)}
+  let g=N-1;for(let i=0;i<N;i++)if((i%W===W-1||i>=W*(H-1))&&d[i]>d[g])g=i;return{no,W,H,p,d,R,D,g}}
+const chain=(m,c)=>{const o=[];while(c>=0){o.push(c);c=m.p[c]}return o};
+/* 2つのマスの間の道のり */
+function dist(m,a,b){let n=0;while(a!==b){if(m.d[a]<m.d[b])b=m.p[b];else a=m.p[a];n++}return n}
+const steps=(m,a,b)=>{const A=[a],B=[b];while(A[A.length-1]!==B[B.length-1]){const x=A[A.length-1],y=B[B.length-1];if(m.d[x]<m.d[y])B.push(m.p[y]);else A.push(m.p[x])}return A.concat(B.slice(0,-1).reverse())};
+function walls(m,s){const{W,H,R,D}=m;let h='';for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x;if(x<W-1&&R[i]){let e=y;if(y&&R[i-W])continue;while(e<H&&R[e*W+x])e++;h+=`M${(x+1)*s} ${y*s}V${e*s}`}}for(let y=0;y<H-1;y++)for(let x=0;x<W;x++){const i=y*W+x;if(!D[i]||x&&D[i-1])continue;let e=x;while(e<W&&D[y*W+e])e++;h+=`M${x*s} ${(y+1)*s}H${e*s}`}return h+`M0 0H${W*s}V${H*s}H0Z`}
+const line=(m,c,s)=>c.map((i,k)=>(k?'L':'M')+((i%m.W+.5)*s)+' '+(((i/m.W|0)+.5)*s)).join('');
+/* ---- */
+const one=(v,a,d)=>a.includes(v)?v:d,rnd=()=>1+Math.floor(Math.random()*NO);
+let st={z:2,look:'mori',ar:0,best:{},n:0,g:null},M=null,S=30,t0=0,hint=[],ans=false;
+function load(){try{const v=JSON.parse(localStorage.getItem(KEY));if(!v)return;st.z=one(v.z,[1,2,3,4],2);st.look=one(v.look,['mori','simple','uchu'],'mori');st.ar=v.ar?1:0;st.n=v.n>0?Math.floor(v.n):0;for(const z of[1,2,3,4])if((v.best||{})[z]>0)st.best[z]=v.best[z];const g=v.g;if(g&&SZ[g.z]&&g.z<5&&Number.isInteger(g.no)&&g.no>=1&&g.no<=NO&&Number.isInteger(g.at)&&g.at>=0&&g.at<SZ[g.z][0]*SZ[g.z][1])st.g={z:g.z,no:g.no,at:g.at,ms:g.ms>0?g.ms:0,hi:g.hi?1:0,end:g.end?1:0}}catch(e){}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}},msg=x=>$('ms').textContent=x;
+const mmss=ms=>{const s=Math.floor(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')},sec=ms=>{const s=ms/1000;return s<60?s.toFixed(1)+'秒':Math.floor(s/60)+'分'+Math.floor(s%60)+'秒'},now=()=>st.g.ms+(t0?performance.now()-t0:0);
+const tick=()=>$('tm').textContent=mmss(now());setInterval(()=>t0&&tick(),500);const pause=()=>{if(t0){st.g.ms=now();t0=0}};document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();save()}else if(st.g.at&&!st.g.end)t0=performance.now()});addEventListener('pagehide',()=>{pause();save()});
+function board(){const g=st.g;$('rs').hidden=!g.end;M=make(g.no,SZ[g.z]);const b=$('bd'),w=b.parentNode.clientWidth-16,h=Math.max(300,Math.min(700,innerHeight-(b.getBoundingClientRect().top+scrollY)-18));S=Math.min(w/M.W,h/M.H,64);const PW=M.W*S,PH=M.H*S;b.style.width=PW+'px';const C=CH[st.look];
+  b.innerHTML=`<svg viewBox="-3 -3 ${PW+6} ${PH+6}" width="${PW}" role="img" aria-label="${NM[g.z]}の迷路 ${g.no}番"><path class="fl" d="M0 0H${PW}V${PH}H0Z"/><path id="an" class="an" style="stroke-width:${S*.22}"/><path id="hn" class="hn" style="stroke-width:${S*.34}"/><path id="tr" class="tr" style="stroke-width:${S*.4}"/><path class="wl" style="stroke-width:${Math.max(2,Math.min(6,S*.13))}" d="${walls(M,S)}"/><text id="gl" class="em" style="font-size:${S*.66}px" x="${(M.g%M.W+.5)*S}" y="${((M.g/M.W|0)+.5)*S}">${C[1]}</text><g id="me"><circle r="${S*.4}"/><text class="em" style="font-size:${S*.62}px">${C[0]}</text></g></svg>`;$('no').textContent=g.no;$('zn').textContent=NM[g.z];paint();tick()}
+function paint(){const g=st.g,c=chain(M,g.at);$('tr').setAttribute('d',c.length>1?line(M,c,S):'');$('me').setAttribute('transform',`translate(${(g.at%M.W+.5)*S} ${((g.at/M.W|0)+.5)*S})`);$('hn').setAttribute('d',hint.length>1?line(M,hint,S):'');$('an').setAttribute('d',ans?line(M,chain(M,M.g),S):'');$('as').textContent=ans?'答えをかくす':'答えを見る';$('rs').hidden=!g.end;$('hi').disabled=!!g.end}
+function to(c){const g=st.g;if(g.end||c===g.at)return;if(!t0){t0=performance.now()}g.at=c;hint=[];msg('');if(c===M.g)win();paint()}
+function win(){pause();const g=st.g;g.end=1;st.n++;let x='';if(!g.hi){const b=st.best[g.z];if(!b||g.ms<b){st.best[g.z]=g.ms;x=b?'<br><b>🎊 自己ベストを更新！</b>':'<br><b>はじめての記録です</b>'}}$('rx').innerHTML=sec(g.ms)+x+(g.hi?'<br>ヒントや答えを見たので、自己ベストには入りません':'');if(navigator.vibrate)navigator.vibrate(60);best();save();setTimeout(()=>$('rs').scrollIntoView({block:'nearest',behavior:'smooth'}),60)}
+function best(){const b=st.best[st.z];$('be').textContent=`${NM[st.z]}の自己ベスト: ${b?sec(b):'まだありません'}　ゴールした数: ${st.n}`}
+/* ---- なぞる。指のあるマスが、今の場所から道なりにすぐ近くなら進む（かべは通りぬけない） ---- */
+let on=null;const at=e=>{const r=$('bd').firstChild.getBoundingClientRect(),k=(M.W*S+6)/r.width;return[(e.clientX-r.left)*k-3,(e.clientY-r.top)*k-3]};
+const cell=(x,y)=>{const a=Math.floor(x/S),b=Math.floor(y/S);return a<0||b<0||a>=M.W||b>=M.H?-1:b*M.W+a};
+function feel(x,y){const c=cell(x,y),h=st.g.at;if(c<0||c===h)return;const m=Math.abs(c%M.W-h%M.W)+Math.abs((c/M.W|0)-(h/M.W|0));if(m<=6&&dist(M,h,c)<=m+2)to(c)}
+const bd=$('bd');bd.addEventListener('pointerdown',e=>{if(e.button||st.g.end)return;const[x,y]=at(e);on={id:e.pointerId,x,y};try{bd.setPointerCapture(e.pointerId)}catch(z){}const c=cell(x,y);if(c>=0&&chain(M,st.g.at).includes(c))to(c);else feel(x,y)});
+bd.addEventListener('pointermove',e=>{if(!on||on.id!==e.pointerId)return;const[x,y]=at(e),n=Math.max(1,Math.ceil(Math.hypot(x-on.x,y-on.y)/(S*.4)));for(let i=1;i<=n&&!st.g.end;i++)feel(on.x+(x-on.x)*i/n,on.y+(y-on.y)*i/n);on.x=x;on.y=y});for(const k of['pointerup','pointercancel'])bd.addEventListener(k,()=>{if(on){on=null;save()}});
+/* 矢印: ボタンは曲がり角や分かれ道まで、キーボードは1マスずつ */
+const nb=(c,d)=>{const{W,R,D}=M,x=c%W;if(d===0)return x&&!R[c-1]?c-1:-1;if(d===2)return x<W-1&&!R[c]?c+1:-1;if(d===1)return c>=W&&!D[c-W]?c-W:-1;return c+W<W*M.H&&!D[c]?c+W:-1};
+function step(d,far){let c=nb(st.g.at,d);if(c<0||st.g.end)return;if(far)for(;;){if(c===M.g||[0,1,2,3].filter(k=>nb(c,k)>=0).length!==2||nb(c,d)<0)break;c=nb(c,d)}to(c);save()}
+$('ar').onclick=e=>{const b=e.target.closest('[data-d]');if(b)step(+b.dataset.d,true)};
+document.addEventListener('keydown',e=>{const d={ArrowLeft:0,ArrowUp:1,ArrowRight:2,ArrowDown:3}[e.key];if(d===undefined||e.target.closest('input,select,textarea')||document.querySelector('dialog[open]')||e.ctrlKey||e.metaKey||e.altKey)return;const r=bd.getBoundingClientRect();if(r.bottom<60||r.top>innerHeight-60)return;e.preventDefault();step(d)});
+$('hi').onclick=()=>{const g=st.g;if(g.end)return;g.hi=1;hint=steps(M,g.at,M.g).slice(0,Math.max(4,Math.round(M.W*.6)));msg('💡 黄色い線のほうへ、すすんでみよう');paint();save()};
+$('as').onclick=()=>{ans=!ans;if(!st.g.end)st.g.hi=1;paint();save()};$('rt').onclick=()=>{pause();const g=st.g;Object.assign(g,{at:0,ms:0,hi:g.hi||g.end?1:0,end:0});hint=[];ans=false;msg('');paint();tick();save()};
+function start(no){pause();st.g={z:st.z,no:no||rnd(),at:0,ms:0,hi:0,end:0};hint=[];ans=false;msg('');board();best();save()}
+$('go').onclick=$('nx').onclick=()=>{start();scrollTo({top:0,behavior:'smooth'})};
+$('ng').onclick=()=>{const v=Math.floor(+$('ni').value);if(!(v>=1&&v<=NO)){$('nw').textContent='1〜99999の番号を入れてください';return}$('nw').textContent='';start(v);scrollTo({top:0,behavior:'smooth'})};
+/* ---- 印刷 ---- */
+function page(m,z,sol,name){const s=10,w=m.W*s,h=m.H*s,C=CH[st.look];return`<section class="${sol?'so':'pg'}"><p><b>めいろ</b>　${NM[z]}　No.${m.no}${sol?'　こたえ':name?'　　なまえ ＿＿＿＿＿＿＿＿＿＿':''}</p><svg viewBox="-2 -2 ${w+4} ${h+4}" preserveAspectRatio="xMidYMin meet">${sol?`<path d="${line(m,chain(m,m.g),s)}" fill="none" stroke="#e11d48" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`:''}<path d="${walls(m,s)}" fill="none" stroke="#000" stroke-width="${z<3?1:1.4}" stroke-linecap="square"/><text x="5" y="5.300" class="pe">${C[0]}</text><text x="${(m.g%m.W+.5)*s}" y="${((m.g/m.W|0)+.5)*s+.3}" class="pe">${C[1]}</text></svg></section>`}
+function sheets(){const z=+$('pz').value||st.g.z,n=+$('pn').value,L=[];for(let i=0;i<n;i++)L.push(make(i?(st.g.no+i*7919-1)%NO+1:st.g.no,SZ[z]));$('pr').innerHTML=L.map(m=>page(m,z,0,1)).join('')+($('ps').checked?'<div class="sg4">'+L.map(m=>page(m,z,1)).join('')+'</div>':'')}
+$('pb').onclick=()=>{sheets();setTimeout(()=>print(),80)};addEventListener('beforeprint',()=>{if(!$('pr').innerHTML)sheets()});addEventListener('afterprint',()=>$('pr').innerHTML='');
+/* ---- 設定 ---- */
+function opt(){for(const[id,k]of[['sz','z'],['lk','look']])$(id).querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===String(st[k])));$('ak').checked=!!st.ar;$('ar').hidden=!st.ar;$('app').className='l-'+st.look;best()}
+$('sz').onclick=e=>{const b=e.target.closest('[data-v]');if(!b||+b.dataset.v===st.g.z)return;st.z=+b.dataset.v;opt();start();scrollTo({top:0,behavior:'smooth'})};$('lk').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;st.look=b.dataset.v;opt();board();save()};
+$('ak').onchange=()=>{st.ar=$('ak').checked?1:0;opt();save()};$('br').onclick=()=>{st.best={};st.n=0;best();save()};
+let sz='';const fit=()=>{const k=innerWidth+'/'+(innerWidth>700?innerHeight:0);if(k!==sz){sz=k;board()}};addEventListener('resize',fit);
+load();opt();if(!st.g||st.g.end)start();else{st.z=st.g.z;opt();board();if(st.g.at)msg('前のつづきです')}addEventListener('load',()=>{sz='';fit()});
+
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
