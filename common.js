@@ -99,6 +99,7 @@
     ['shokuhi.html','自炊と外食の食費くらべ','外食・コンビニ・自炊の値段と回数から1か月・1年の食費、自炊にすると浮くお金、作る時間をふくめた時給換算','money','しょくひ 食費 じすい 自炊 外食 がいしょく コンビニ 中食 お弁当 弁当 節約 せつやく 一人暮らし ひとりぐらし 1か月 1年 浮く 時給換算 料理 学食 ランチ'],
     ['bonus.html','ボーナス（賞与）の手取り計算','ボーナスの額面と前月の給料・扶養の人数から、社会保険料と所得税（賞与の算出率の表）を引いた手取りのめやす','money','ぼーなす ボーナス 賞与 しょうよ 手取り てどり 冬のボーナス 夏のボーナス 所得税 社会保険料 算出率 源泉徴収 いくら引かれる 額面'],
     ['gasoline.html','ガソリン代・交通費の計算','距離・燃費・ガソリンの値段から往復のガソリン代、高速代・駐車場代を足して1人あたり、電車とのくらべ','money','がそりん ガソリン ガソリン代 がそりんだい 燃費 ねんぴ 交通費 こうつうひ 車 くるま ドライブ 高速代 駐車場 割り勘 帰省 旅行 往復 マイカー通勤 km'],
+    ['ido.html','夜行バス・新幹線・飛行機くらべ','料金と移動時間を「時給」でまとめてくらべて、どれが得かわかる！ 空港までの交通費・浮く宿代・JRの学割の計算も可能。','money univ','やこうばす 夜行バス 高速バス 新幹線 しんかんせん 飛行機 ひこうき 特急 フェリー 車 帰省 旅行 就活 交通費 移動 比較 学割 LCC 格安航空'],
     ['insatsu.html','印刷の枚数と料金の計算','ページ数と部数から、両面・2in1・4in1で紙は何枚？白黒・カラーの1枚の値段を入れて料金、印刷のしかたのくらべ表','other','いんさつ 印刷 プリント ぷりんと 枚数 両面 りょうめん 2in1 4in1 集約 割り付け コピー コンビニ 料金 白黒 カラー レジュメ 資料 論文 PDF 部数'],
     ['pfc.html','PFCバランスの計算','目標カロリーとたんぱく質・脂質・炭水化物の%から何gとればいいか、食事摂取基準とのくらべ、1食ごとの量、食べた量からPFCの%','health','ぴーえふしー pfc PFCバランス たんぱく質 タンパク質 プロテイン 脂質 炭水化物 糖質 マクロ栄養素 栄養 えいよう 何g カロリー ダイエット 減量 筋トレ 増量 食事'],
     ['fukushu.html','復習日のカレンダー','勉強した日から1・3・7・14・30日後の復習日を自動で計算、今日やる復習・遅れている復習、月のカレンダー、科目ごとの一覧、.ics','univ','ふくしゅう 復習 復習日 復習のタイミング 忘却曲線 ぼうきゃくきょくせん エビングハウス 分散学習 暗記 記憶 勉強 資格 受験 テスト カレンダー スケジュール'],
@@ -332,6 +333,7 @@
   'shokuhi.html':['#10b981',`<path d="M7 24h34a17 15 0 01-34 0z" fill="#fff"/><path d="M13 24c1-5 5-8 11-8s10 3 11 8" fill="#fde68a"/><path d="M18 12c0-2 2-2 2-4M24 12c0-2 2-2 2-4M30 12c0-2 2-2 2-4" stroke="#fff" stroke-width="2.2" stroke-linecap="round" fill="none"/><circle cx="38" cy="36" r="7" fill="#fde68a" stroke="#fff" stroke-width="2"/><path d="M35.5 33l2.5 3 2.5-3M38 36v4M36 37.5h4" stroke="#065f46" stroke-width="1.5" stroke-linecap="round" fill="none"/>`],
   'bonus.html':['#10b981',`<rect x="8" y="16" width="32" height="24" rx="3" fill="#fff"/><rect x="21" y="16" width="6" height="24" fill="#fde68a"/><rect x="6" y="12" width="36" height="7" rx="2" fill="#fff" stroke="#a7f3d0" stroke-width="1.5"/><rect x="21" y="12" width="6" height="7" fill="#fde68a"/><path d="M24 12c-3-5-9-6-9-2s6 2 9 2zM24 12c3-5 9-6 9-2s-6 2-9 2z" fill="#fde68a" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/><text x="14.5" y="33" font-size="10" font-weight="800" fill="#059669" text-anchor="middle" font-family="Arial">¥</text>`],
   'gasoline.html':['#10b981',`<path d="M6 31l4-9c1-2 2-3 4-3h14c2 0 3 1 4 3l4 9v6H6z" fill="#fff"/><path d="M13 22h17l2.5 7h-22z" fill="#a7f3d0"/><circle cx="13" cy="37" r="4" fill="#065f46" stroke="#fff" stroke-width="2"/><circle cx="30" cy="37" r="4" fill="#065f46" stroke="#fff" stroke-width="2"/><path d="M40 8c0 0-5 6-5 9.5a5 5 0 0010 0C45 14 40 8 40 8z" fill="#fde68a" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>`],
+  'ido.html':['#10b981',`<path d="M6 13h24a4 4 0 0 1 4 4v14H6z" fill="#fff"/><path d="M10 17h6v6h-6zM19 17h6v6h-6zM28 17h6v6h-6z" fill="#a7f3d0"/><circle cx="13" cy="32" r="3.6" fill="#065f46" stroke="#fff" stroke-width="2"/><circle cx="27" cy="32" r="3.6" fill="#065f46" stroke="#fff" stroke-width="2"/><path d="M6 41h36M42 41l-5-4M42 41l-5 4" stroke="#fde68a" stroke-width="3" stroke-linecap="round"/><path d="M40 7a6 6 0 1 0 3 8 5 5 0 0 1-3-8z" fill="#fde68a"/>`],
   'pfc.html':['#ec4899',`<circle cx="24" cy="24" r="16" fill="#fff"/><path d="M24 24V8a16 16 0 0115.2 11z" fill="#fbcfe8"/><path d="M24 24l15.2-5A16 16 0 0130 38.8z" fill="#fde68a"/><circle cx="24" cy="24" r="5" fill="#ec4899"/>`],
   'fukushu.html':['#3b82f6',`<rect x="8" y="11" width="32" height="29" rx="4" fill="#fff"/><path d="M8 19h32" stroke="#3b82f6" stroke-width="2.5"/><path d="M16 8v6M32 8v6" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M30 29a6 6 0 11-2-4.5" stroke="#3b82f6" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M29 21v4h-4" stroke="#3b82f6" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`],
   'iryohi.html':['#10b981',`<rect x="8" y="10" width="32" height="28" rx="4" fill="#fff"/><path d="M24 15v14M17 22h14" stroke="#10b981" stroke-width="4" stroke-linecap="round"/><circle cx="36" cy="36" r="8" fill="#fde68a" stroke="#fff" stroke-width="2"/><path d="M33 33l3 3 3-3M36 36v4M33.5 38h5" stroke="#b45309" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`],
@@ -438,7 +440,7 @@
   // [id, 名前, ひとこと, 代表のイラスト, [[小見出し, ツール], …]]
   const GENRE=[
     ['kyuryo','給料・バイト・税金','手取り、年収の壁、確定申告','nenshu-kabe',[['給料とバイト','tedori nenshu-kabe jikyu-gekkyu jisshitsu-jikyu kinmu-jikan bonus yukyu taishoku'],['税金','kakutei furusato juminzei iryohi']]],
-    ['kaimono','買い物・貯金・生活費','割引、割り勘、ローン','chokin',[['買い物','waribiki shohizei tanka tsuhan warikan gaika yubin'],['毎月のお金','kyuryobi seikatsuhi shokuhi denki subsc teiki gasoline hikkoshi'],['貯める・借りる','chokin tsumitate oshikatsu loan bunkatsu shogakukin'],['売る','furima nedan']]],
+    ['kaimono','買い物・貯金・生活費','割引、割り勘、ローン','chokin',[['買い物','waribiki shohizei tanka tsuhan warikan gaika yubin'],['毎月のお金','kyuryobi seikatsuhi shokuhi denki subsc teiki gasoline hikkoshi ido'],['貯める・借りる','chokin tsumitate oshikatsu loan bunkatsu shogakukin'],['売る','furima nedan']]],
     ['hoken','もしものお金','保険、年金、相続','kougaku',[['仕事を休む・やめる','shitsugyo shobyo'],['病院・出産','kougaku shussan'],['保険料をくらべる','kenpo-hikaku'],['相続','touki souzokubun']]],
     ['univ','大学・勉強・就活','単位、レポート、試験、理科','gpa',[['単位と出席','gpa sotsugyo-tani shusseki mokuhyo-ten jikanwari'],['レポート・発表','sankou bunsho-check speech eigo-words typing prompt'],['試験勉強','benkyo-keikaku shiken-jikan fukushu anki'],['就活','shukatsu rirekisho'],['理科','rika butsuri butsuri2 mol ohm']]],
     ['math','算数・数学','小1から高校・大学まで','sankakukansu',[]],
@@ -590,6 +592,7 @@
         'shokuhi.html':[['食費 しょくひ 自炊 じすい 外食 コンビニ 中食 お弁当 弁当 節約 食費を減らす 食費をへらす 1か月の食費 食費いくら 一人暮らし 学食 ランチ 料理 自炊は得 時給換算',3,'外食・コンビニ・自炊の食費と、自炊にすると浮くお金がわかります']],
         'bonus.html':[['ぼーなす ボーナス 賞与 しょうよ ボーナスの手取り 賞与の手取り 冬のボーナス 夏のボーナス ボーナスから引かれる 賞与の所得税 算出率 ボーナスの税金 ボーナス いくら引かれる',3,'ボーナスの額面から、社会保険料と所得税を引いた手取りがわかります']],
         'gasoline.html':[['がそりん ガソリン ガソリン代 燃費 ねんぴ 交通費 車 くるま ドライブ 高速代 高速料金 駐車場代 帰省 旅行 往復 何リットル 電車と車 マイカー通勤 1kmあたり',3,'距離と燃費から、ガソリン代と1人あたりの交通費がわかります']],
+        'ido.html':[['夜行バス 高速バス 新幹線 飛行機 帰省 移動手段 どれで行く 学割証 学割 lcc フェリー 特急料金 夜行 バスと新幹線',5,'お金と時間をまとめて、夜行バス・新幹線・飛行機のどれが得かくらべます']],
         'pfc.html':[['pfc PFC pfcバランス マクロ マクロ栄養素 たんぱく質 タンパク質 たんぱく質何g タンパク質何g プロテイン 脂質 炭水化物 糖質 栄養バランス 三大栄養素 何gとれば 筋トレの食事 減量の食事 増量 バルクアップ 食事管理',3,'目標カロリーから、たんぱく質・脂質・炭水化物を1日何gとればいいかがわかります'],
           ['ダイエット 食事 カロリー 栄養 えいよう',1,'目標カロリーとPFCバランスから1日の量がわかります']],
         'fukushu.html':[['復習 ふくしゅう 復習日 復習のタイミング 復習の間隔 いつ復習 何日後に復習 忘却曲線 エビングハウス 分散学習 間隔反復 スペースドリピティション 暗記 記憶 忘れない 覚え方 単語 英単語 資格勉強 受験勉強 テスト勉強',3,'勉強した日から、1・3・7・14・30日後などの復習日を自動で出し、今日やる復習がわかります'],
@@ -747,6 +750,7 @@
       const yens=t=>[...t.matchAll(/(\d[\d,]*(?:\.\d+)?)\s*(万)?\s*円(引)?/g)].map(m=>({v:Math.round(N(m[1])*(m[2]?10000:1)),off:!!m[3]}));
       const one=(t,re)=>{const m=t.match(re);return m?N(m[1]):null};
       const FILL={
+        'ido.html':t=>[],
         'typing.html':t=>[],
         'butsuri2.html':t=>{const L=[[/どっぷらー/,'m1','w2','ドップラー効果'],[/弦の|弦を/,'m1','w3','弦の振動'],[/気柱|閉管|開管|共鳴/,'m1','w4','気柱'],[/れんず|実像|虚像/,'m2','l1','レンズ'],[/屈折|全反射|臨界角/,'m2','l2','屈折'],[/やんぐ/,'m2','l3','ヤングの実験'],[/回折格子/,'m2','l4','回折格子'],[/融解熱|蒸発熱|氷をとか/,'m3','h3','氷・水'],[/熱力学|定積|定圧|断熱変化/,'m3','h4','気体の変化'],[/混ぜ|熱量の保存/,'m3','h2','混ぜたあとの温度'],[/比熱|熱量|熱容量/,'m3','h1','熱量'],[/くーろん|静電気/,'m4','e1','静電気の力'],[/こんでんさ|電気容量/,'m4','e2','コンデンサー'],[/電磁誘導|誘導起電力/,'m4','e4','電磁誘導'],[/磁場|磁束密度|それのいど/,'m4','e3','磁場'],[/りあくたんす|いんぴーだんす|共振|交流/,'m4','e5','交流'],[/波長|振動数/,'m1','w1','波']].find(x=>x[0].test(t));return L?[['tab',L[1],L[3]],['tab',L[2],'']]:[]},
         'inuneko.html':t=>{const c=/ねこ|猫|きゃっと/.test(t),d=/いぬ|犬|どっぐ/.test(t);if(!c&&!d)return[];const r=[],k=d&&!c?['tab','k2','犬']:['tab','k1','猫'],y=t.match(/(\d+)\s*(?:歳|才)/),w=t.match(/(\d+(?:\.\d+)?)\s*(?:kg|きろ)/);if(!w&&(y||/人間|年齢|何歳/.test(t)))return[['tab','m2','人間でいうと'],k].concat(y?[['ye',y[1],y[1]+'歳']]:[]);return[['tab','m1','ごはんの量'],k].concat(w?[['kg',w[1],w[1]+'kg']]:[])},
