@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>おこづかい帳（無料・登録なし）｜かんたん家計簿、今月の残りと1日に使える金額 | べんりツール箱</title>
+<meta name="description" content="金額と分類を選ぶだけの無料のおこづかい帳！今月の残りと「1日いくらまで」を自動で計算し、分類ごと・月ごとのグラフも表示。給料日はじまり、予算、くりこし、CSVに対応した、かんたん家計簿です。登録もアプリも不要です。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.note{font-size:.85rem;color:var(--sub)}
+.opts>div{min-width:0}
+.opts h3{font-size:.95rem;margin:4px 0 0;display:flex;align-items:center;gap:6px}
+.md{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0 12px}
+.md.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.md label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-align:center;min-height:46px;padding:6px 4px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:700;font-size:.9rem;line-height:1.35;cursor:pointer}
+.md small{font-weight:500;font-size:.72rem;color:var(--sub)}
+.md input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0}
+.md label:has(input:checked){background:var(--accent);color:#fff;border-color:var(--accent)}
+.md label:has(input:checked) small{color:#dbeafe}
+.md label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts .md{margin:0}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g2>div{min-width:0}
+.tm{display:flex;align-items:center;gap:6px}
+.opts .tm input{width:100%;min-width:0;font-size:16px}
+.opts select{width:100%;font-size:16px}
+.tm span{flex:none;font-size:.9rem;white-space:nowrap}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.quick button{padding:6px 11px;font-size:.84rem;min-height:36px;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.7rem;font-weight:800;color:#1d4ed8;line-height:1.35;overflow-wrap:anywhere}
+.res .big small{font-size:.95rem;font-weight:600;color:var(--sub)}
+.res .sub{margin:6px 0 0;font-size:.92rem;line-height:1.8}
+.res svg{display:block;width:100%;height:auto;margin:10px 0 2px}
+.res ol,.res ul{margin:8px 0 0;padding-left:1.4em;line-height:1.8;font-size:.95rem}
+.warn{color:#b45309;font-weight:700;line-height:1.6;margin:6px 0 0;font-size:.92rem}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+.tw table{width:100%;border-collapse:collapse;font-size:.9rem}
+.tw th,.tw td{border-bottom:1px solid var(--line);padding:8px;text-align:right;white-space:nowrap}
+.tw th:first-child,.tw td:first-child{text-align:left}
+.tw th{background:#f8fafc;color:var(--sub);font-size:.8rem}
+.tw tr:last-child td{border-bottom:0}
+.tw tr.on td{background:#eff6ff;font-weight:700}
+.md.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g2{align-items:end}
+@media(max-width:350px){.md label{font-size:.8rem}.md small{font-size:.66rem}}
+main{padding-top:10px}main p.lead{margin:0 0 8px;font-size:.92rem}.lb,.lbl{display:flex;align-items:center;gap:6px;font-size:.82rem;font-weight:700;color:var(--s)}.lbl{color:var(--sub);margin-bottom:4px}[hidden]{display:none!important}
+#app{--p:#fff;--t:#1f2328;--s:#5b6778;--n:#e2e8f0;--g:#f1f5f9;--a:#047857;--at:#fff;--m:#c81e1e;--u:#047857;background:var(--p);color:var(--t);border:1px solid var(--line);border-radius:18px;padding:8px 12px 12px;margin-bottom:14px}#app.l-note{--p:#fffdf5;--n:#d9e3ea;--g:#f3eedd;--s:#6b6350;--a:#1d4ed8;border-color:#e2d9bd}#app.l-dark{--p:#111827;--t:#f8fafc;--s:#a3b1c6;--n:#374151;--g:#1f2937;--a:#34d399;--at:#052e1b;--m:#fca5a5;--u:#6ee7b7;border-color:#111827}#app.l-dark .i{color:#93c5fd;border-color:#93c5fd}
+#app button:not(.i){background:var(--g);color:var(--t);border:0;border-radius:10px;min-height:44px;padding:4px 6px;font-weight:700}#app button:focus-visible{outline:3px solid #60a5fa;outline-offset:1px}
+.mh{display:flex;align-items:center;gap:6px}.mh b{flex:1;text-align:center;font-size:1rem}.mh button{width:46px;flex:none}#app #nn{width:auto;font-size:.8rem;padding:4px 10px}
+.top{text-align:center;margin:2px 0 8px}.top .lb{justify-content:center}#bv{display:block;font-size:2.1rem;line-height:1.2;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}#bv.mi{color:var(--m)}#bs{margin:0;font-size:.88rem;font-weight:700;color:var(--a)}#bd{display:flex;flex-wrap:wrap;justify-content:center;gap:0 12px;font-size:.8rem;color:var(--s)}#bd b{color:var(--t)}#pw{height:7px;border-radius:4px;background:var(--g);overflow:hidden;margin-top:6px}#pb{height:100%;background:var(--a);transition:width .3s}#pb.y{background:#f59e0b}#pb.r{background:#dc2626}
+.h1row h1{font-size:1.3rem}#ty{flex:none;width:136px;display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--g);border-radius:12px;padding:3px}#app #ty button{min-height:38px;background:transparent;color:var(--s)}#app #ty button[aria-pressed=true]{background:var(--p);color:var(--m);box-shadow:0 1px 4px #0003}#app #ty [data-t=i][aria-pressed=true]{color:var(--u)}
+.am{display:flex;align-items:center;gap:6px;margin:6px 0}#app #ty button{padding:2px;font-size:.9rem}#app input{height:44px;font-size:16px;background:var(--p);color:var(--t);border:1px solid var(--n);border-radius:10px;min-width:0;width:100%;padding:4px 10px;margin:0}#app #am{font-size:1.5rem;font-weight:800;height:50px;text-align:right}#app #am::placeholder{font-weight:500;font-size:1.1rem}#app.l-dark input{color-scheme:dark;background:#0b1220}
+#us{display:flex;gap:6px;overflow-x:auto;align-items:center;margin-top:8px;font-size:.76rem;color:var(--s)}#us span{flex:none}#app #us button{flex:none;min-height:38px;font-size:.8rem;padding:4px 12px;max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#cs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}#app #cs button{min-height:46px;padding:2px;font-size:.7rem;line-height:1.25;border:2px solid transparent;white-space:nowrap;overflow:hidden}#cs i{display:block;font-style:normal;font-size:1.1rem}#app #cs [aria-pressed=true]{border-color:var(--a);background:var(--p)}
+.dm{display:grid;grid-template-columns:minmax(0,1fr) 148px;gap:6px;margin:6px 0}#app #da{padding:4px 6px}#app #go{width:100%;min-height:50px;background:var(--a);color:var(--at);font-size:1.1rem}#ec{display:grid;grid-template-columns:2fr 1fr;gap:6px;margin-top:6px}#app .rd{color:var(--m)}
+#tb{display:grid;grid-template-columns:repeat(3,1fr);margin:14px 0 8px;border-bottom:1px solid var(--n)}#app #tb button{background:transparent;border-radius:0;color:var(--s);border-bottom:3px solid transparent}#app #tb [aria-pressed=true]{color:var(--t);border-color:var(--a)}
+.em{color:var(--s);text-align:center;margin:14px 4px;font-size:.92rem;line-height:1.8}.ht{font-size:.78rem;color:var(--s);text-align:center;margin:8px 0 0}.dh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:.82rem;color:var(--s);padding:10px 2px 2px}
+#app #vw .it,#app #vw .ct{background:transparent}#app .it{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;border-radius:0;border-bottom:1px solid var(--n);min-height:52px;padding:4px 2px}.it i{font-style:normal;font-size:1.3rem;flex:none}.it span{flex:1;min-width:0}.it b{display:block;overflow-wrap:anywhere;line-height:1.3}.it small{color:var(--s);font-weight:500;font-size:.74rem}.it em{font-style:normal;font-variant-numeric:tabular-nums;white-space:nowrap}.it em.i{all:unset;font-weight:700;color:var(--u);white-space:nowrap;font-variant-numeric:tabular-nums}#app #vw .it.on{background:var(--g)}.l-note .it{border-bottom-color:#9dbdd6!important}#app .fl{width:100%;font-size:.86rem}
+#app .ct{display:block;width:100%;background:transparent;text-align:left;padding:6px 2px}.c1{display:flex;justify-content:space-between;gap:8px}.c1 em{font-style:normal;font-variant-numeric:tabular-nums}.br{display:block;height:12px;border-radius:6px;background:var(--g);overflow:hidden;margin:3px 0}.br i{display:block;height:100%;border-radius:6px}.ct small{color:var(--s);font-weight:500;font-size:.78rem}
+.mb{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin-top:8px}#app .mb button{background:transparent;padding:4px 0}#app .mb .on{background:var(--g)}.mb span{display:flex;align-items:flex-end;justify-content:center;gap:3px;height:120px}.mb span i{width:32%;border-radius:4px 4px 0 0;min-height:1px}.mb small{font-size:.74rem;color:var(--s)}.bi{background:#10b981}.bo{background:#f97316}.lg{display:flex;justify-content:center;gap:16px;font-size:.8rem;margin:6px 0;color:var(--s)}.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.mt{width:100%;border-collapse:collapse;font-size:.88rem;font-variant-numeric:tabular-nums}.mt th,.mt td{text-align:right;padding:7px 4px;border-bottom:1px solid var(--n);background:transparent;color:inherit}.mt th:first-child,.mt td:first-child{text-align:left}.mt th{color:var(--s);font-size:.78rem}.mt .on td{font-weight:800}
+#looks,.b3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#looks button{background:#fff;color:var(--text);border:1px solid var(--line);min-height:44px;padding:4px 2px;font-size:.86rem}#looks button[aria-pressed=true]{border:2px solid var(--accent);font-weight:700}.opts #sd,.opts #bg,.opts #xn{min-height:46px;font-size:16px;margin:0}.cv{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.92rem;min-height:44px}.cv input{width:22px;height:22px;margin:0}
+#xf{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}#xn{width:100%;min-width:0}#xs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}#xs button{background:#fff;color:var(--text);border:1px solid var(--line);border-radius:999px;min-height:40px;padding:4px 12px;font-size:.86rem}
+.b3>*{min-height:46px;padding:4px;font-size:.86rem}.opts .fb{justify-content:center;border:1px solid var(--accent);color:var(--accent);border-radius:8px;cursor:pointer;position:relative;font-size:.86rem;display:flex;align-items:center}.fb input{position:absolute;inset:0;opacity:0;width:100%;height:100%}.fb:focus-within{outline:3px solid #93c5fd}
+@media(max-width:374px){#cs{grid-template-columns:repeat(4,minmax(0,1fr))}#ty{width:112px}}@media(max-width:350px){.dm{grid-template-columns:minmax(0,1fr) 138px}#app #cs button{font-size:.68rem}}@media(prefers-reduced-motion:reduce){#pb{transition:none}}
+#toast{position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));max-width:480px;margin:0 auto;background:#1f2328;color:#fff;border-radius:14px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;z-index:40;font-size:.92rem;font-weight:700;box-shadow:0 8px 24px #0005;min-height:52px}#toast button{background:transparent;color:#93c5fd;font-weight:700;white-space:nowrap;min-height:40px;padding:4px 6px}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>おこづかい帳</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">使った金額を入れるだけ！</p>
+<div id="app" class="l-simple"><div class="mh"><button type="button" id="pp" aria-label="前の月">◀</button><b id="pn"></b><button type="button" id="nn" hidden>今月へ</button><button type="button" id="pq" aria-label="次の月">▶</button></div>
+<div class="top"><div class="lb" id="bl"><span></span><button type="button" class="i" data-tip="入ったお金から使ったお金を引いた残りです（くりこしがあるときは足します）。下の設定で予算を入れると「予算の残り」に、使ったお金だけを記録しているときは「使ったお金」の合計に変わります。" aria-label="説明">i</button></div><b id="bv" role="status"></b><p id="bs"></p><div id="bd"></div><div id="pw"><div id="pb"></div></div></div>
+<form id="f" autocomplete="off"><div class="am"><div id="ty" role="group" aria-label="種類"><button type="button" data-t="o">使った</button><button type="button" data-t="i">入った</button></div><input type="text" id="am" inputmode="numeric" maxlength="13" placeholder="¥ 金額" aria-label="金額" enterkeyhint="done"><button type="button" class="i" data-tip="使った金額、または入った金額です。数字だけで大丈夫です。" aria-label="説明">i</button></div>
+<div id="cs" role="group" aria-label="分類"></div><div class="dm"><input type="text" id="me" maxlength="40" placeholder="メモ（なくてもOK）" aria-label="メモ"><input type="date" id="da" min="2000-01-01" max="2099-12-31" aria-label="日にち"></div>
+<button type="submit" id="go">記録する</button><div id="us" hidden></div><div id="ec" hidden><button type="button" class="rd" id="ed-x">🗑 この記録を消す</button><button type="button" id="ed-c">やめる</button></div></form>
+<div id="tb" role="group" aria-label="見るもの"><button type="button" data-v="list">きろく</button><button type="button" data-v="cat">分類</button><button type="button" data-v="mon">月ごと</button></div><div id="vw"></div></div>
+<div class="opts"><p class="note" style="margin:0">※入力しなかった項目は「0」として計算します。</p><div><div class="lbl">見た目 <button type="button" class="i" data-tip="おこづかい帳のデザインです。選んだものは、次に開いたときも同じです。" aria-label="説明">i</button></div><div id="looks"><button type="button" data-look="simple">⚪ シンプル</button><button type="button" data-look="note">📒 ノート</button><button type="button" data-look="dark">⚫ ダーク</button></div></div>
+<div class="g2"><div><div class="lbl"><label for="bg">1か月の予算</label> <button type="button" class="i" data-tip="1か月に使ってよい金額です。入れると、上の大きな数字が「予算の残り」になります。予算を使わないときは、空のままにしてください。" aria-label="説明">i</button></div><div class="tm"><input type="text" id="bg" inputmode="numeric" maxlength="13" placeholder="なし"><span>円</span></div></div>
+<div><div class="lbl"><label for="sd">月のはじまり</label> <button type="button" class="i" data-tip="給料日が25日の人は「25日」にすると、25日から次の月の24日までを1か月として数えます。" aria-label="説明">i</button></div><select id="sd"></select></div></div>
+<div><label class="cv"><input type="checkbox" id="cv"> 前の月の残りをくりこす</label> <button type="button" class="i" data-tip="前の月までに残ったお金（または足りなかったお金）を、次の月に足します。毎月0円から数えたいときは、チェックを外してください。" aria-label="説明">i</button></div>
+<div><div class="lbl"><label for="xn">分類を足す</label> <button type="button" class="i" data-tip="「推し活」「ペット」など、自分だけの分類を8こまで足せます。消すと、その分類の記録は「ほか」にうつります。" aria-label="説明">i</button></div><form id="xf" autocomplete="off"><input type="text" id="xn" maxlength="6" placeholder="推し活（6文字まで）" enterkeyhint="done"><button type="submit">足す</button></form><div id="xs"></div></div>
+<div><div class="lbl">バックアップ <button type="button" class="i" data-tip="記録はこの端末のブラウザの中だけにあります。「保存」でファイルにして、「読みこむ」で今の記録に足せます。「CSV」は、Excelなどで見るためのファイルです。" aria-label="説明">i</button></div><div class="b3"><button type="button" class="ghost" id="ex">⬇ 保存</button><label class="fb">⬆ 読みこむ<input type="file" id="im" accept=".json,application/json"></label><button type="button" class="ghost" id="cs2">CSV</button></div></div></div>
+<div id="toast" role="status" hidden><span id="tm"></span><button type="button" id="tu">元にもどす</button></div>
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>「あれ、もうお金がない」の正体</h2>
+<p>月末のレジ前、残高を見て手が止まる。大きな買い物をした覚えはないのに、なぜかさいふが軽い。犯人はたいてい、毎日のコーヒーやコンビニのおやつのような、思い出せない小さな出費です。このページは、使ったその場で金額を入れるだけの、無料の<mark class="t">おこづかい帳</mark>。続けていくと、自分のお金の行き先が見えてきます。</p>
+<h2>1回の記録は、3つの動きだけ</h2>
+<p>金額を入れて、分類を選んで、「記録する」。メモと日にちは、必要なときだけで大丈夫です。同じ内容を2回記録すると、次からは「いつもの」のボタンに出るので、金額を打つ手間もなくなります。まちがえたときは、記録を押せば直せます。</p>
+<h2>「あといくら使える？」を出すには</h2>
+<ul><li><b>さいふの中身から数える</b>。「入った」の「手持ち」で今あるお金を入れておくと、残りのお金が出ます。バイト代やおこづかいが入ったら、同じように「入った」で足してください。</li><li><b>予算を決める</b>。下の設定で「1か月の予算」を入れると、大きな数字が予算の残りに変わります。</li></ul>
+<p>どちらの場合も、「あと10日 → 1日 ¥1,200 まで」のように、<mark class="k">今月の残りを、残りの日数で割った金額</mark>が一緒に出ます。店の前で迷ったときの、小さなものさしになります。</p>
+<h2>給料日が25日の人へ</h2>
+<p>「月のはじまり」を25日にすると、25日から次の月の24日までを1か月として数えます。給料が入った日を1日目にできるので、残りの見え方がぐっと自然になります。前の月に残ったお金は<mark class="t">くりこし</mark>として次の月に足されます。毎月0円から数えたい人は、チェックを外してください。</p>
+<h2>続けるための、小さなコツ</h2>
+<ul><li><b>レジを出たらすぐ</b>。夜にまとめて思い出すより、その場の10秒のほうが楽です。</li><li><b>1円まで合わせない</b>。ぬけた日があっても、だいたいの流れが分かればじゅうぶん役に立ちます。</li><li><b>月末に「分類」を1回だけ見る</b>。いちばん長い棒を1つ選んで、来月は少しだけ短くしてみましょう。</li></ul>
+<h2>記録はどこにある？</h2>
+<p>この端末のブラウザの中だけに保存され、どこにも送りません。銀行やカードともつながりません。<mark class="k">ブラウザの履歴やデータを消したときや、iPhoneのSafariで長いあいだ開かなかったときは、記録が消えることがあります。</mark>月に1回は「保存」でファイルにしておくと安心です。家賃のような毎月同じ出費は、自動では入らないので、その月に1回記録してください。</p>
+<p>給料日までの1日の予算だけ知りたいときは<a href="kyuryobi.html">給料日まで1日いくら使える？</a>、毎月の固定費の見直しは<a href="subsc.html">サブスクの合計</a>、一人暮らしの予算づくりは<a href="seikatsuhi.html">生活費シミュレーション</a>もどうぞ。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>金額を入れて、分類を選びます。</li><li>「記録する」を押すと、今月の残りが変わります。</li><li>下の「分類」「月ごと」で、使い道を見られます。</li></ol>
+  <div class="tips">💡 はじめに「入った」の「手持ち」で、今のさいふの中身を入れておくのがおすすめです。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='benri-okozukai-v1',MAXE=20000,MAXX=8,WD='日月火水木金土';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,10);
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const dt=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const okD=s=>typeof s==='string'&&/^20\d\d-\d\d-\d\d$/.test(s)&&iso(dt(s))===s;
+const plus=(s,n)=>{const d=dt(s);d.setDate(d.getDate()+n);return iso(d)};
+const today=()=>iso(new Date());
+const md=s=>{const d=dt(s);return(d.getMonth()+1)+'月'+d.getDate()+'日'};
+const yen=n=>(n<0?'−':'')+'¥'+Math.abs(n).toLocaleString('ja-JP');
+/* 分類。o＝使った、i＝入った。id は保存データに入るので変えない */
+const CO=[['food','🍙','食費'],['out','☕','外食'],['train','🚃','交通'],['daily','🛒','日用品'],['wear','👕','服・美容'],['fun','🎮','趣味'],['meet','🎉','交際'],['study','📚','勉強'],['net','📱','通信'],['home','🏠','家・光熱'],['med','💊','医療'],['etc','📦','ほか']];
+const CI=[['pay','💰','給料'],['pocket','🎁','おこづかい'],['extra','💸','臨時'],['have','👛','手持ち']];
+const PAL=['#2563eb','#ea580c','#16a34a','#db2777','#7c3aed','#0891b2','#ca8a04','#dc2626','#4f46e5','#65a30d','#0d9488','#64748b'];
+let st={e:[],x:[],look:'simple',sd:1,bd:0,cv:1},p='',tab='list',ed='',flt='',ty='o',cat={o:'food',i:'pay'},undo=null;
+const cats=t=>t==='i'?CI:[...CO.slice(0,-1),...st.x.map(x=>[x.id,'🏷️',x.n]),CO[CO.length-1]];
+const catOf=e=>cats(e.t).find(c=>c[0]===e.c)||(e.t==='i'?CI[2]:CO[CO.length-1]);
+const num=s=>{const v=String(s).normalize('NFKC').replace(/[^\d.]/g,'');return v?Math.min(999999999,Math.round(+v)||0):0};
+const tidyX=a=>(Array.isArray(a)?a:[]).filter(x=>x&&typeof x.id==='string'&&/^x[a-z0-9]{1,12}$/.test(x.id)&&typeof x.n==='string'&&x.n.trim()).slice(0,MAXX).map(x=>({id:x.id,n:x.n.trim().slice(0,6)}));
+const tidy=a=>(Array.isArray(a)?a:[]).filter(x=>x&&okD(x.d)&&Number.isInteger(x.a)&&x.a>0&&x.a<=999999999).slice(0,MAXE).map(x=>({id:typeof x.id==='string'&&/^[a-z0-9]{1,12}$/.test(x.id)?x.id:uid(),d:x.d,t:x.t==='i'?'i':'o',c:typeof x.c==='string'&&/^[a-z0-9]{1,13}$/.test(x.c)?x.c:'etc',a:x.a,m:typeof x.m==='string'?x.m.slice(0,40):''}));
+const fix=v=>{st.e=tidy(v.e);st.x=tidyX(v.x);st.sd=Number.isInteger(v.sd)&&v.sd>=1&&v.sd<=28?v.sd:1;st.bd=Number.isInteger(v.bd)&&v.bd>0?Math.min(v.bd,999999999):0;st.cv=v.cv===0?0:1;st.look=['simple','note','dark'].includes(v.look)?v.look:'simple'};
+function load(){try{const v=JSON.parse(localStorage.getItem(KEY));if(v)fix(v)}catch(e){}}
+let failed=false;const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));failed=false}catch(e){if(!failed)toast('保存できませんでした。端末の空きか、プライベートモードを確認してください');failed=true}};
+/* 月のくぎり: はじまりの日が25日なら、12/25〜1/24 が「12月25日から」の1か月。p＝はじまりの年月 */
+const pOf=d=>{const[y,m,n]=d.split('-').map(Number);const x=new Date(y,m-1-(n<st.sd?1:0),1);return iso(x).slice(0,7)};
+const pAdd=(q,k)=>{const[y,m]=q.split('-').map(Number);return iso(new Date(y,m-1+k,1)).slice(0,7)};
+const pS=q=>q+'-'+String(st.sd).padStart(2,'0'),pE=q=>plus(pS(pAdd(q,1)),-1);
+const pN=(q,s)=>{const[y,m]=q.split('-').map(Number);return st.sd===1?(s?m+'月':y+'年'+m+'月'):(s?m+'/'+st.sd+'〜':y+'年 '+m+'/'+st.sd+'〜'+(m%12+1)+'/'+(st.sd-1))};
+function sum(q){const s=pS(q),e=pE(q),r={b:0,i:0,o:0,c:{},inc:false};for(const x of st.e){if(x.d>e)continue;if(x.t==='i')r.inc=true;if(x.d<s){if(st.cv)r.b+=x.t==='i'?x.a:-x.a;continue}r[x.t]+=x.a;if(x.t==='o'){const k=catOf(x)[0];r.c[k]=(r.c[k]||0)+x.a}}
+  r.w=r.b+r.i-r.o;r.m=st.bd?'b':r.inc?'w':'o';r.left=st.bd?st.bd-r.o:r.w;return r}
+let tm;function toast(s,b){undo=b||null;$('tm').textContent=s;$('tu').hidden=!b;$('toast').hidden=false;clearTimeout(tm);tm=setTimeout(()=>{$('toast').hidden=true;undo=null},b?7000:4000)}
+const mark=()=>JSON.stringify({e:st.e,x:st.x});
+$('tu').onclick=()=>{if(!undo)return;const v=JSON.parse(undo);st.e=v.e;st.x=v.x;$('toast').hidden=true;undo=null;stop();draw()};
+const TIP=t=>`<button type="button" class="i" data-tip="${t}" aria-label="説明">i</button>`;
+function chips(){$('cs').innerHTML=cats(ty).map(c=>`<button type="button" data-c="${c[0]}" aria-pressed="${cat[ty]===c[0]}"><i>${c[1]}</i>${esc(c[2])}</button>`).join('');document.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===ty));$('go').textContent=ed?'直す':'記録する';$('ec').hidden=!ed;
+  /* 同じ内容を2回以上入れたものを「いつもの」に出す */
+  const m=new Map();for(const x of st.e.slice(-300)){if(x.t!==ty)continue;const k=[x.c,x.a,x.m].join('\t'),v=m.get(k)||{n:0,x};v.n++;m.set(k,v)}
+  const u=[...m.values()].filter(v=>v.n>1).sort((a,b)=>b.n-a.n).slice(0,3);$('us').hidden=!u.length||!!ed;$('us').innerHTML=u.length?'<span>いつもの</span>'+u.map(v=>`<button type="button" data-u="${v.x.id}">${catOf(v.x)[1]} ${v.x.m?esc(v.x.m)+' ':''}${yen(v.x.a)}</button>`).join(''):''}
+function vList(){let L=st.e.map((x,i)=>[x,i]).filter(([x])=>x.d>=pS(p)&&x.d<=pE(p)&&(!flt||(x.t==='o'&&catOf(x)[0]===flt)));let h='';if(flt){const c=cats('o').find(c=>c[0]===flt)||CO[11];h=`<button type="button" class="fl" data-a="f">${c[1]} ${esc(c[2])}だけ表示中　✕ もどす</button>`}
+  if(!L.length)return h+'<p class="em">'+(st.e.length?'この月の記録はまだありません。':'金額を入れて「記録する」を押すと、ここにならびます。<br>さいふの中身を「入った」の「👛 手持ち」で入れておくと、残りのお金が分かります。')+'</p>';
+  L.sort((a,b)=>a[0].d<b[0].d?1:a[0].d>b[0].d?-1:b[1]-a[1]);let d='';for(const[x]of L){if(x.d!==d){d=x.d;const o=L.reduce((s,[y])=>s+(y.d===d&&y.t==='o'?y.a:0),0);h+=`<div class="dh"><b>${md(d)}（${WD[dt(d).getDay()]}）</b><span>${o?'使った '+yen(o):''}</span></div>`}
+    const c=catOf(x);h+=`<button type="button" class="it${x.id===ed?' on':''}" data-e="${x.id}"><i>${c[1]}</i><span><b>${esc(x.m||c[2])}</b>${x.m?`<small>${esc(c[2])}</small>`:''}</span><em class="${x.t}">${x.t==='i'?'+':''}${yen(x.a)}</em></button>`}return h+'<p class="ht">押すと、直したり消したりできます</p>'}
+function vCat(r){const v=sum(pAdd(p,-1)),K=cats('o').filter(c=>r.c[c[0]]||v.c[c[0]]).sort((a,b)=>(r.c[b[0]]||0)-(r.c[a[0]]||0));if(!K.length)return'<p class="em">この月に使ったお金の記録はまだありません。</p>';const M=Math.max(1,...K.map(c=>r.c[c[0]]||0));
+  return`<div class="lb">分類ごとの合計 ${TIP('この月に使ったお金を、分類ごとに合計しました。％は、使ったお金全体の中での割合です。「前の月」は、1つ前の月との差です。押すと、その分類の記録だけを見られます。')}</div>`+K.map(c=>{const a=r.c[c[0]]||0,q=v.c[c[0]]||0,df=a-q;return`<button type="button" class="ct" data-k="${c[0]}"><span class="c1"><b>${c[1]} ${esc(c[2])}</b><em>${yen(a)}</em></span><span class="br"><i style="width:${a/M*100}%;background:${PAL[Math.max(0,CO.findIndex(z=>z[0]===c[0]))]}"></i></span><small>${r.o?Math.round(a/r.o*100):0}%${v.o?'　前の月より '+(df>0?'+'+yen(df):df<0?yen(df):'±¥0'):''}</small></button>`}).join('')}
+function vMon(){const Q=[];for(let i=5;i>=0;i--)Q.push(pAdd(p,-i));const S=Q.map(sum),M=Math.max(1,...S.flatMap(r=>[r.i,r.o])),u=S.filter(r=>r.o);
+  return`<div class="lb">6か月のうつりかわり ${TIP('左の棒が入ったお金、右の棒が使ったお金です。棒を押すと、その月にうつります。')}</div><div class="mb">${Q.map((q,i)=>`<button type="button" data-q="${q}" class="${q===p?'on':''}" aria-label="${pN(q)} 入った ${yen(S[i].i)} 使った ${yen(S[i].o)}"><span><i class="bi" style="height:${S[i].i/M*100}%"></i><i class="bo" style="height:${S[i].o/M*100}%"></i></span><small>${pN(q,1)}</small></button>`).join('')}</div><p class="lg"><span><i class="bi"></i>入った</span><span><i class="bo"></i>使った</span></p>
+  <table class="mt"><tr><th>月</th><th>入った</th><th>使った</th></tr>${Q.map((q,i)=>`<tr${q===p?' class="on"':''}><td>${pN(q,1)}</td><td>${yen(S[i].i)}</td><td>${yen(S[i].o)}</td></tr>`).reverse().join('')}</table>${u.length>1?`<p class="ht">使ったお金の平均は、記録のある${u.length}か月で1か月 ${yen(Math.round(u.reduce((a,r)=>a+r.o,0)/u.length))}</p>`:''}`}
+function draw(){const T=today(),N=pOf(T),r=sum(p),now=p===N;$('pn').textContent=pN(p);$('nn').hidden=now;
+  $('bl').firstChild.textContent={b:'予算の残り ',w:now?'今月の残り ':'この月の残り ',o:now?'今月使ったお金 ':'この月に使ったお金 '}[r.m];const v=r.m==='o'?r.o:r.left;$('bv').textContent=yen(v);$('bv').className=v<0?'mi':'';
+  let s='';if(now&&r.m!=='o'){const n=Math.round((dt(pE(p))-dt(T))/864e5)+1;s=v>0?`あと${n}日 → 1日 ${yen(Math.floor(v/n))} まで`:v<0?(r.m==='b'?'予算をこえています':'使ったお金のほうが多くなっています'):'ちょうど使いきりました'}
+  $('bs').textContent=s;$('bs').hidden=!s;$('bd').innerHTML=(r.m==='b'?`<span>予算 <b>${yen(st.bd)}</b></span>`:st.cv&&r.b?`<span>くりこし <b>${yen(r.b)}</b></span>`:'')+`<span>入った <b>${yen(r.i)}</b></span><span>使った <b>${yen(r.o)}</b></span>`;
+  const A=r.m==='b'?st.bd:Math.max(0,r.b)+r.i,w=A>0?Math.min(100,r.o/A*100):0;$('pw').hidden=r.m==='o';$('pb').style.width=w+'%';$('pb').className=w>=100?'r':w>=80?'y':'';
+  chips();$('vw').innerHTML=tab==='list'?vList():tab==='cat'?vCat(r):vMon();document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===tab));
+  $('app').className='l-'+st.look;document.querySelectorAll('[data-look]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.look===st.look));$('sd').value=st.sd;$('cv').checked=!!st.cv;if(document.activeElement!==$('bg'))$('bg').value=st.bd?st.bd.toLocaleString('ja-JP'):'';
+  $('xs').innerHTML=st.x.map(x=>`<button type="button" data-x="${x.id}" aria-label="${esc(x.n)}を消す">${esc(x.n)} ✕</button>`).join('');save()}
+/* 書きかけの金額・メモは残す。直すのをやめたときだけ空にする */
+function stop(){if(ed){ed='';$('am').value=$('me').value='';$('da').value=today()}}
+$('f').onsubmit=e=>{e.preventDefault();const a=num($('am').value),d=$('da').value||today();if(!a){toast('金額を入れてください');$('am').focus();return}if(!okD(d)){toast('日にちを確認してください');return}
+  const v={d,t:ty,c:cat[ty],a,m:$('me').value.trim().slice(0,40)};if(ed){const x=st.e.find(x=>x.id===ed),bk=mark();if(x)Object.assign(x,v);stop();toast('直しました',bk)}else{if(st.e.length>=MAXE){toast('記録がいっぱいです。保存してから、古いものを消してください');return}const bk=mark();st.e.push({id:uid(),...v});toast(yen(a)+' を記録しました'+(d===today()?'':'（'+md(d)+'）'),bk)}
+  $('am').value=$('me').value='';flt='';p=pOf(d);draw();$('am').blur()};
+$('am').onblur=()=>{const n=num($('am').value);$('am').value=n?n.toLocaleString('ja-JP'):''};
+$('ty').onclick=e=>{const b=e.target.closest('[data-t]');if(b){ty=b.dataset.t;chips()}};
+$('cs').onclick=e=>{const b=e.target.closest('[data-c]');if(b){cat[ty]=b.dataset.c;chips();const x=document.querySelector('#cs [aria-pressed=true]');if(x)x.focus({preventScroll:true})}};
+$('us').onclick=e=>{const b=e.target.closest('[data-u]');if(!b)return;const x=st.e.find(x=>x.id===b.dataset.u);if(!x)return;cat[ty]=catOf(x)[0];$('am').value=x.a.toLocaleString('ja-JP');$('me').value=x.m;chips()};
+$('tb').onclick=e=>{const b=e.target.closest('[data-v]');if(b){tab=b.dataset.v;flt='';draw()}};
+$('vw').onclick=e=>{const b=e.target.closest('button');if(!b||b.classList.contains('i'))return;const D=b.dataset;
+  if(D.e){const x=st.e.find(x=>x.id===D.e);if(!x)return;ed=x.id;ty=x.t;cat[ty]=catOf(x)[0];$('am').value=x.a.toLocaleString('ja-JP');$('me').value=x.m;$('da').value=x.d;draw();$('f').scrollIntoView({block:'start'})}
+  else if(D.k){flt=D.k;tab='list';draw()}else if(D.a==='f'){flt='';draw()}else if(D.q){p=D.q;draw()}};
+$('ed-x').onclick=()=>{const bk=mark();st.e=st.e.filter(x=>x.id!==ed);stop();toast('消しました',bk);draw()};$('ed-c').onclick=()=>{stop();draw()};
+$('pp').onclick=()=>{p=pAdd(p,-1);flt='';draw()};$('pq').onclick=()=>{p=pAdd(p,1);flt='';draw()};$('nn').onclick=()=>{p=pOf(today());flt='';draw()};
+$('looks').onclick=e=>{const b=e.target.closest('[data-look]');if(b){st.look=b.dataset.look;draw()}};
+$('sd').innerHTML=Array.from({length:28},(_,i)=>`<option value="${i+1}">${i+1}日${i?'':'（ふつう）'}</option>`).join('');$('sd').onchange=()=>{st.sd=+$('sd').value;p=pOf(today());draw()};
+$('bg').oninput=()=>{st.bd=num($('bg').value);draw()};$('bg').onblur=()=>{$('bg').value=st.bd?st.bd.toLocaleString('ja-JP'):''};$('cv').onchange=()=>{st.cv=$('cv').checked?1:0;draw()};
+$('xf').onsubmit=e=>{e.preventDefault();const n=$('xn').value.trim().slice(0,6);if(!n)return;if(st.x.length>=MAXX){toast('足せる分類は'+MAXX+'こまでです');return}if(cats('o').some(c=>c[2]===n)){toast('同じ名前の分類があります');return}const id='x'+uid();st.x.push({id,n});cat.o=id;ty='o';$('xn').value='';toast('分類「'+n+'」を足しました');draw()};
+$('xs').onclick=e=>{const b=e.target.closest('[data-x]');if(!b)return;const bk=mark(),id=b.dataset.x,n=st.e.filter(x=>x.c===id).length;st.x=st.x.filter(x=>x.id!==id);st.e.forEach(x=>{if(x.c===id)x.c='etc'});if(cat.o===id)cat.o='etc';if(flt===id)flt='';toast('分類を消しました'+(n?'。'+n+'件は「ほか」にうつしました':''),bk);draw()};
+const dl=(n,s,t)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:t}));a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+$('ex').onclick=()=>{if(!st.e.length){toast('まだ記録がありません');return}dl('okozukai-'+today()+'.json',JSON.stringify({app:'benri-okozukai',...st}),'application/json')};
+$('cs2').onclick=()=>{if(!st.e.length){toast('まだ記録がありません');return}const q=s=>'"'+(/^[=+\-@\t]/.test(s)?"'":'')+s.replace(/"/g,'""')+'"';dl('okozukai-'+today()+'.csv','\ufeff'+['日にち,種類,分類,メモ,入った,使った',...st.e.slice().sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0).map(x=>[x.d,x.t==='i'?'入った':'使った',q(catOf(x)[2]),q(x.m),x.t==='i'?x.a:'',x.t==='o'?x.a:''].join(','))].join('\r\n'),'text/csv')};
+$('im').onchange=async()=>{const f=$('im').files[0];$('im').value='';if(!f)return;try{const v=JSON.parse(await f.text());if(v.app!=='benri-okozukai')throw 0;const bk=mark(),h=new Set(st.e.map(x=>x.id)),X=tidyX(v.x),empty=!st.e.length;let n=0;
+  const mv={};for(const x of X){if(st.x.some(y=>y.id===x.id))continue;const y=st.x.find(y=>y.n===x.n);if(y)mv[x.id]=y.id;else if(st.x.length<MAXX)st.x.push(x);else mv[x.id]='etc'}
+  for(const x of tidy(v.e))if(!h.has(x.id)&&st.e.length<MAXE){h.add(x.id);if(mv[x.c])x.c=mv[x.c];st.e.push(x);n++}
+  if(empty){const w=st.look,e=st.e,x=st.x;fix({...v,look:w});st.e=e;st.x=x;p=pOf(today())}toast(n+'件を読みこみました'+(n?'':'（もう入っている記録だけでした）'),bk);draw()}catch(e){toast('このファイルは読みこめません。「保存」で作ったファイルを選んでください')}};
+addEventListener('storage',e=>{if(e.key===KEY&&!ed){load();draw()}});
+let day='';const tick=()=>{const t=today();if(day&&day!==t){if(!ed&&$('da').value===day)$('da').value=t;if(p===pOf(day))p=pOf(t);draw()}day=t};document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});setInterval(tick,30000);
+load();p=pOf(today());$('da').value=today();draw();tick();
+
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
