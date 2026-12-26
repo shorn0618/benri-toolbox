@@ -203,7 +203,7 @@
     ['shichinarabe.html','七並べ','トランプの定番！コンピューター3人とすぐ対戦。強さ3段階、パスの回数、ヒント、つづきからの再開も可能。','other','しちならべ 七並べ 7並べ ななならべ トランプ カードゲーム ゲーム 対戦 コンピューター 暇つぶし 頭の体操 sevens'],
     ['daifugo.html','大富豪','トランプの定番！コンピューター3人とすぐ対戦。革命・8切り・階段・しばりなど、いつものルールに切りかえ可能。','other','だいふごう 大富豪 大貧民 だいひんみん ど貧民 トランプ カードゲーム ゲーム 対戦 コンピューター 革命 8切り ローカルルール 暇つぶし'],
     ['mine.html','マインスイーパー','考えれば必ず解ける「運だのみなし」の盤！長押しで旗、理由がわかるヒント、1手もどすつき。スマホで遊びやすい大きさです。','other','まいんすいーぱー マインスイーパ 地雷 爆弾 ばくだん ゲーム パズル 脳トレ 暇つぶし 論理 旗'],
-    ['kazu-puzzle.html','数字パズル','2048と同じルール！なぞって同じ数をくっつけるだけ。3つの大きさ、何手でももどす、ヒント、どうぶつが育つ見た目も。','other','すうじぱずる 数字を合わせる 2048 スライド パズル ゲーム 暇つぶし 脳トレ 子ども どうぶつ 倍'],
+    ['kazu-puzzle.html','数字パズル','2048と同じルール！なぞって同じ数をくっつけるだけ。3つの大きさ、何手でももどす、ヒント、どうぶつが育つ見た目も！','other','すうじぱずる 数字を合わせる 2048 スライド パズル ゲーム 暇つぶし 脳トレ 子ども どうぶつ 倍'],
     ['shiritori.html','しりとり','コンピューターとすぐ対戦！「ん」や同じ言葉は自動でチェック。強さ3段階、ヒント、みんなで回して遊ぶのも可能。','other','しりとり シリトリ 言葉遊び ことばあそび ゲーム 対戦 コンピューター 暇つぶし る ぬ から始まる言葉 一覧 語彙 子ども'],
     ['block.html','ブロックパズル','ならべて、そろえて、すっと消す！時間制限なし。3つとも置ける順番が必ずある問題だけ。もどす・ヒントも可能。','other','ぶろっくぱずる ブロック 積み木 ならべる 消す 8×8 列をそろえる パズル ゲーム 暇つぶし 脳トレ 子ども'],
     ['slide.html','スライドパズル','定番の15パズル！数字・絵・自分の写真で遊べます。必ずとけるならびだけ、ヒントと、といて見せる機能も可能。','other','すらいどぱずる 15パズル じゅうごぱずる 数字をならべる ずらす 写真パズル パズル ゲーム 暇つぶし 脳トレ 子ども'],
@@ -684,7 +684,7 @@
     ['moji','文字・文章','文字数、変換、差分','moji-count',[['書く','memo nikki moji-board oekaki shorui'],['数える・しらべる','moji-count haiku sabun yomiage'],['変換・整える','zenkaku seikei hyo romaji kigou morse tenji hangul jusho tsuzuri kansuji renban']]],
     ['health','健康・運動','体重、睡眠、カロリー','bmi',[['体と食事','bmi taiju kiso-taisha pfc enbun caffeine osake mizu'],['睡眠・暑さ','suimin kankyo atsusa'],['運動','hosuu pace shinpaku rm']]],
     ['kurashi','料理・家・手づくり','分量、部屋、ペット、編み物','ryori',[['料理','ryori reizouko kata coffee'],['家とペット','kaji kihaku sentaku sonae kabe-yuka curtain heya tv-size size-kansan nimotsu planter suisou inuneko'],['手づくり','amimono nuno resin']]],
-    ['asobi','ゲーム・スポーツ・趣味','麻雀、ボウリング、楽器','darts',[['ゲーム','gacha majan taikyoku saikoro hayaoshi sai-coin deck nanpure suijaku solitaire shichinarabe daifugo mine kazu-puzzle slide jigsaw block hebi kuzushi mogura meiro kotoba shiritori hayakuchi ban hannou'],['スポーツ','bowling tokuten darts golf yakyu giahi'],['音楽・写真','bpm capo chord gakufu piano oto roshutsu']]],
+    ['asobi','ゲーム・スポーツ・趣味','パズル、トランプ、楽器','darts',[['パズル','nanpure jigsaw slide kazu-puzzle block mine meiro kotoba'],['トランプ・対戦','solitaire daifugo shichinarabe suijaku ban shiritori'],['すばやさ・反射神経','hebi kuzushi mogura hannou hayakuchi'],['ゲームで使う道具・計算','hayaoshi sai-coin taikyoku saikoro majan gacha deck'],['スポーツ','bowling tokuten darts golf yakyu giahi'],['音楽・写真','bpm capo chord gakufu piano oto roshutsu']]],
     ['minna','くじ・集まり・旅行','抽選、幹事、対戦表','kuji',[['','kuji roulette wadai omikuji chusen kanji goshugi taisen counter mochimono shiori nafuda suitcase']]],
     ['sumaho','スマホ・画像・単位','QR、画像、ギガ、単位','qr',[['スマホと画像','qr barcode gazou kakou collage shoumei shashin-pdf password giga download mobile-battery iro insatsu houganshi yoshi'],['計算と変換','dentaku tani-henkan jougi kagami rokuon percent'],['相談','ai']]],
     // ここから下は「勉強」の中の科目（算数・数学は上）。ほかのジャンルと両方に入れたツールは、先に書いた上のジャンルが「いまの場所」になる
