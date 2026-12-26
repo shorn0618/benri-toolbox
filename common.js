@@ -25,6 +25,7 @@
     ['tsuzuri.html','英語のつづり・数字の伝え方','電話で名前やアドレスを伝える「A as in Alfa」、1億や日付・時刻の英語の読み方、発音記号の口の形。読み上げも可能。','moji univ','ふぉねてぃっくこーど フォネティックコード アルファ ブラボー 通話表 朝日のア 英語 数字 million billion 発音記号 電話 つづり スペル'],
     ['haiku.html','俳句・短歌の音の数チェック','五・七・五を1音ずつ自動で数えて、字あまり・字たらずを表示。季語さがしと、縦書きの短冊の画像作りも可能。','moji univ','はいく たんか せんりゅう 俳句 短歌 川柳 五七五 575 音数 文字数 字余り 字足らず 季語 短冊 国語'],
     ['morse.html','モールス信号の変換と練習','ひらがな・英字をモールス符号に変えて、音とランプで再生。符号の読みとり、打つ練習、聞きとりクイズも可能。','moji','もーるす モールス モールス符号 モールス信号 和文モールス 欧文モールス トンツー SOS 暗号 アマチュア無線 電信'],
+    ['tenji.html','点字の変換と読み方','かな・数字・英字を点字に変換！点を押して読み方を調べたり、五十音の一覧とクイズで覚えるのも可能。','text','てんじ 点字 点訳 ブレイル 六点 五十音 視覚障害 バリアフリー 福祉 自由研究 変換 クイズ'],
     ['chusen.html','ランダム抽選・くじ引き','名前を入れて当選者・順番・グループ分け','other','ちゅうせん くじ 抽選 ランダム グループ分け 順番'],
     ['kuji.html','くじ引きセット','名前抽選・あみだ・班分け・席替え・当たりはずれ・スマホでビンゴ大会','other','びんご ビンゴ くじびき くじ あみだくじ あみだ 班分け はんわけ 席替え せきがえ 当たりはずれ 抽選 ちゅうせん チーム分け'],
     ['prompt.html','AIプロンプト作成','レポート構成・ES添削・自己PR・面接練習など10場面、空欄をうめてChatGPT・Claude・Geminiにコピー','univ moji','ぷろんぷと プロンプト 例文 テンプレート てんぷれ chatgpt ちゃっとじーぴーてぃー claude くろーど gemini じぇみに 生成ai ai 頼み方 レポート es 自己pr 面接 就活 要約 メール'],
@@ -300,6 +301,7 @@
   'tsuzuri.html':['#8b5cf6',`<path d="M9 8h9l4 10-5 4c2 5 4 7 9 9l4-5 10 4v8c0 2-2 3-4 3C20 40 8 28 6 12c0-2 1-4 3-4z" fill="#fff"/><text x="25" y="18" font-size="14" font-weight="800" fill="#fde68a" font-family="Arial">ABC</text>`],
   'haiku.html':['#8b5cf6',`<rect x="15" y="6" width="18" height="36" rx="2" fill="#fff"/><path d="M28.500 12v14M24 15v16M19.500 18v13" stroke="#8b5cf6" stroke-width="2.600" stroke-linecap="round"/><circle cx="19.500" cy="36.500" r="2" fill="#f87171"/><path d="M36 8c4 4 5 9 3 15M10 40c-3-4-3-9 0-14" fill="none" stroke="#fde68a" stroke-width="2.400" stroke-linecap="round"/>`],
   'morse.html':['#8b5cf6',`<circle cx="11" cy="17" r="3.600" fill="#fff"/><circle cx="21" cy="17" r="3.600" fill="#fff"/><rect x="28" y="13.400" width="13" height="7.200" rx="3.600" fill="#fde68a"/><rect x="7" y="27.400" width="13" height="7.200" rx="3.600" fill="#fde68a"/><circle cx="27" cy="31" r="3.600" fill="#fff"/><circle cx="37" cy="31" r="3.600" fill="#fff"/>`],
+  'tenji.html':['#8b5cf6',`<rect x="6" y="6" width="36" height="36" rx="6" fill="#fff"/><circle cx="18" cy="14" r="4.200" fill="#8b5cf6"/><circle cx="18" cy="24" r="2" fill="#ddd6fe"/><circle cx="18" cy="34" r="4.200" fill="#8b5cf6"/><circle cx="30" cy="14" r="2" fill="#ddd6fe"/><circle cx="30" cy="24" r="4.200" fill="#8b5cf6"/><circle cx="30" cy="34" r="4.200" fill="#8b5cf6"/>`],
   'chusen.html':['#ec4899',`<rect x="7" y="16" width="22" height="22" rx="5" fill="#fff" transform="rotate(-12 18 27)"/><g fill="#ec4899" transform="rotate(-12 18 27)"><circle cx="13" cy="21" r="2"/><circle cx="18" cy="27" r="2"/><circle cx="23" cy="33" r="2"/></g><path d="M36 8l1.8 4.2L42 14l-4.2 1.8L36 20l-1.8-4.2L30 14l4.2-1.8z" fill="#fde68a"/><circle cx="38" cy="30" r="2.5" fill="#fde68a"/>`],
   'kuji.html':['#ec4899',`<rect x="6" y="6" width="36" height="36" rx="7" fill="#fff"/><g stroke="#ec4899" stroke-width="2.6" stroke-linecap="round"><path d="M15 12v24M24 12v24M33 12v24"/><path d="M15 17h9M24 23h9M15 29h9"/></g><path d="M24 23h9v13" fill="none" stroke="#facc15" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="33" cy="37" r="3" fill="#facc15"/>`],
   'prompt.html':['#8b5cf6',`<path d="M8 13a5 5 0 015-5h22a5 5 0 015 5v15a5 5 0 01-5 5H22l-8 7v-7h-1a5 5 0 01-5-5z" fill="#fff"/><path d="M14 16h20M14 26h9" stroke="#8b5cf6" stroke-width="2.4" stroke-linecap="round"/><rect x="14" y="19.2" width="13" height="4" rx="1.2" fill="#fde047"/><path d="M36 27l1.9 4.6 4.6 1.9-4.6 1.9L36 40l-1.9-4.6-4.6-1.9 4.6-1.9z" fill="#fde68a" stroke="#8b5cf6" stroke-width="1.6" stroke-linejoin="round"/>`],
@@ -529,7 +531,7 @@
     ['univ','大学・就活','単位、レポート、適性検査','gpa',[['単位と出席','gpa sotsugyo-tani shusseki mokuhyo-ten jikanwari'],['レポート・発表','sankou bunsho-check speech happyo eigo-words typing prompt mail-bun keigo'],['就活','shukatsu tekisei anzan rirekisho shoumei']]],
     ['math','算数・数学','小1から高校・大学まで','sankakukansu',[],'study'],
     ['date','日付・時間','何日後、和暦、タイマー','nissu',[['日付','nissu youbi wareki nenrei kinenbi hinode'],['時間','timer jikan-keisan jisa schedule ichinichi']]],
-    ['moji','文字・文章','文字数、変換、差分','moji-count',[['数える・しらべる','moji-count haiku sabun'],['変換・整える','zenkaku seikei hyo romaji morse jusho tsuzuri kansuji renban']]],
+    ['moji','文字・文章','文字数、変換、差分','moji-count',[['数える・しらべる','moji-count haiku sabun'],['変換・整える','zenkaku seikei hyo romaji morse tenji jusho tsuzuri kansuji renban']]],
     ['health','健康・運動','体重、睡眠、カロリー','bmi',[['体と食事','bmi kiso-taisha pfc enbun caffeine osake mizu'],['睡眠・暑さ','suimin atsusa'],['運動','hosuu pace shinpaku rm']]],
     ['kurashi','料理・家・手づくり','分量、部屋、ペット、編み物','ryori',[['料理','ryori kata coffee'],['家とペット','kihaku sentaku sonae kabe-yuka curtain tv-size size-kansan nimotsu planter suisou inuneko'],['手づくり','amimono nuno resin']]],
     ['asobi','ゲーム・スポーツ・趣味','麻雀、ボウリング、楽器','darts',[['ゲーム','gacha majan taikyoku saikoro deck nanpure hannou'],['スポーツ','bowling darts golf yakyu giahi'],['音楽・写真','bpm capo chord oto roshutsu']]],
@@ -613,6 +615,7 @@
         'tsuzuri.html':[['フォネティックコード フォネティック 通話表 和文通話表 朝日のア アルファ ブラボー つづりを伝える スペルを伝える 電話で名前 電話でアドレス 電話で英語 発音記号 英語の数字 数字の読み方 英語で読む 大きな数 million billion ミリオン ビリオン 英語の日付 英語の時刻 西暦の読み方',9,'名前やアドレスを「A as in Alfa」の形で伝えられ、英語の数字の読み方もわかります']],
         'haiku.html':[['俳句 はいく 短歌 川柳 五七五 五七五七七 575 57577 字余り 字あまり 字足らず 字たらず 季語 短冊 和歌 音の数 音数 モーラ サラリーマン川柳',9,'五・七・五を1音ずつ数えて、縦書きの短冊の画像にもできます']],
         'morse.html':[['モールス もーるす 和文モールス 欧文モールス トンツー トン・ツー sos エスオーエス 電信 アマチュア無線 cw 暗号 光で合図',9,'ことばをモールス符号に変えて、音とランプで流せます。打つ練習もできます']],
+        'tenji.html':[['点字 てんじ 点訳 ブレイル 点字変換 点字の読み方 点字一覧 点字表 六点 六つの点 バリアフリー 福祉の自由研究',9,'かなを点字に変えたり、点を押して読み方を調べたりできます']],
         'password.html':[['パスワード 暗証 pass セキュリティ ログイン アカウント 推測されない',3,'推測されにくいパスワードを作ったり、強さを確かめたりできます']],
         'qr.html':[['qr qrコード wi-fi wifi わいふぁい 連絡先 名刺 url 二次元コード',3,'URL・Wi-Fi・連絡先をQRコードにして、読み取ってもらえます']],
         'barcode.html':[['バーコード jan janコード isbn チェックデジット バーコード作成 本の番号 code128 code39 nw-7 ean 商品コード isbn変換 バーコード印刷',6,'バーコードやISBNの番号が正しいかを調べ、画像を作れます']],
@@ -883,6 +886,7 @@
       const yens=t=>[...t.matchAll(/(\d[\d,]*(?:\.\d+)?)\s*(万)?\s*円(引)?/g)].map(m=>({v:Math.round(N(m[1])*(m[2]?10000:1)),off:!!m[3]}));
       const one=(t,re)=>{const m=t.match(re);return m?N(m[1]):null};
       const FILL={
+        'tenji.html':t=>/一覧|表/.test(t)?[['tab','m4','一覧']]:/読み|よみ/.test(t)?[['tab','m2','点字を読む']]:/くいず|クイズ|練習|覚え/.test(t)?[['tab','m3','練習']]:[],
         'happyo.html':t=>[],
         'kyori.html':t=>{const a='札幌 仙台 東京 横浜 金沢 名古屋 京都 大阪 神戸 広島 福岡 長崎 鹿児島 那覇 富士山 北京 上海 台北 香港'.split(' ').concat([['ぱり','パリ'],['ろんどん','ロンドン'],['にゅーよーく','ニューヨーク'],['そうる','ソウル'],['ろさんぜるす','ロサンゼルス'],['しどにー','シドニー'],['ろーま','ローマ']]).map(x=>Array.isArray(x)?[t.indexOf(x[0]),x[1]]:[t.indexOf(x),x]).filter(x=>x[0]>=0).sort((x,y)=>x[0]-y[0]);return a.length>1?[['ha',a[0][1],a[0][1]],['hb',a[1][1],a[1][1]]]:a.length?[['ha',a[0][1],a[0][1]]]:[]},
         'kabu.html':t=>/ナンピン|なんぴん|平均|買い増/.test(t)?[['tab','m2','平均の買い値']]:/配当|分配|利回り/.test(t)?[['tab','m3','配当の利回り']]:/いくらで売|目標/.test(t)?[['tab','m4','目標の値段']]:[],
@@ -1276,7 +1280,7 @@
   // ほかの入力は共通の仕組みで覚えつつ、ツールが自分で別に保存している分（消すときだけ一緒に消す）
   const EXTRA={'nedan.html':'benri-nedan-zai','nenkin.html':'benri-nenkin3-step','nenkin-menjo.html':'benri-nenkin-step','kenpo-hikaku.html':'benri-hokenryo-step','shussan.html':'benri-shussan-step','shobyo.html':'benri-shobyo-step','kougaku.html':'benri-kougaku-step','shitsugyo.html':'benri-shitsugyo-step','touki.html':'benri-touki-step','souzokubun.html':'benri-souzokubun-v1','drill.html':'benri-drill-v1','iro.html':'benri-iro-kept','mizu.html':'benri-mizu-log','enbun.html':'benri-enbun-list','rirekisho.html':'benri-rireki-jobs','nissu.html':'benri-nissu-dl','jisa.html':'benri-jisa-cities','kinmu-jikan.html':'benri-kinmu-shift','qr.html':'benri-qr-tab','jikan-keisan.html':'benri-jikan-rows','gaika.html':'benri-gaika-v1','kinenbi.html':'benri-kinenbi-v1','furima.html':'benri-furima-ship','kuji.html':'benri-kuji-v1'};
   const main=document.querySelector('main'),head=main&&main.querySelector('.h1row');
-  if(isTool&&head&&me!=='ai.html'&&me!=='kanji.html'&&me!=='anki.html'&&me!=='sankou.html'&&me!=='prompt.html'&&me!=='mochimono.html'&&me!=='bowling.html'&&me!=='yakyu.html'&&me!=='darts.html'&&me!=='golf.html'&&me!=='taikyoku.html'&&me!=='taisen.html'&&me!=='typing.html'&&me!=='tekisei.html'&&me!=='anzan.html'&&me!=='nanpure.html'&&me!=='fukisoku.html'&&me!=='hannoushiki.html'&&me!=='happyo.html'&&me!=='hyo.html'&&me!=='yoji.html'&&me!=='hyakunin.html'&&me!=='sonae.html'&&me!=='nengo.html'&&me!=='sentaku.html'&&me!=='keigo.html'&&me!=='kobun.html'&&me!=='shuto.html'&&me!=='hannou.html'&&me!=='jobun.html'&&me!=='genso.html'&&me!=='mail-bun.html'){ // ツール箱AIは入力を保存しない。幹事ツールは自分で保存する（「入力を消す」で全イベントが消えないように）
+  if(isTool&&head&&me!=='ai.html'&&me!=='kanji.html'&&me!=='anki.html'&&me!=='sankou.html'&&me!=='prompt.html'&&me!=='mochimono.html'&&me!=='bowling.html'&&me!=='yakyu.html'&&me!=='darts.html'&&me!=='golf.html'&&me!=='taikyoku.html'&&me!=='taisen.html'&&me!=='typing.html'&&me!=='tekisei.html'&&me!=='anzan.html'&&me!=='nanpure.html'&&me!=='fukisoku.html'&&me!=='hannoushiki.html'&&me!=='tenji.html'&&me!=='happyo.html'&&me!=='hyo.html'&&me!=='yoji.html'&&me!=='hyakunin.html'&&me!=='sonae.html'&&me!=='nengo.html'&&me!=='sentaku.html'&&me!=='keigo.html'&&me!=='kobun.html'&&me!=='shuto.html'&&me!=='hannou.html'&&me!=='jobun.html'&&me!=='genso.html'&&me!=='mail-bun.html'){ // ツール箱AIは入力を保存しない。幹事ツールは自分で保存する（「入力を消す」で全イベントが消えないように）
     const KEY='bt-in:'+me,OFF='bt-memo-off';
     const off=()=>{try{return localStorage.getItem(OFF)==='1'}catch(e){return false}};
     const wipe=()=>{try{localStorage.removeItem(KEY);if(OWN[me])localStorage.removeItem(OWN[me]);if(EXTRA[me])localStorage.removeItem(EXTRA[me])}catch(e){}};
@@ -1325,7 +1329,7 @@
 
   // 結果を「コピー」「LINEで送る」（押したときだけ。文章はブラウザの中で作り、サイトからはどこにも送らない）
   // ツール側で window.btShare=()=>'文章' を決めればそれを使う。無ければ見えている .stat / .big の数字をまとめる
-  const NOSHARE=['happyo.html','hyo.html','hannoushiki.html','yoji.html','hyakunin.html','sonae.html','shoumei.html','shashin-pdf.html','mail-bun.html','gazou.html','mochimono.html','prompt.html','fukushu.html','shukatsu.html','jikanwari.html','renban.html','sankou.html','counter.html','password.html','qr.html','timer.html','zenkaku.html','seikei.html','ai.html','kanji.html','anki.html'];
+  const NOSHARE=['tenji.html','happyo.html','hyo.html','hannoushiki.html','yoji.html','hyakunin.html','sonae.html','shoumei.html','shashin-pdf.html','mail-bun.html','gazou.html','mochimono.html','prompt.html','fukushu.html','shukatsu.html','jikanwari.html','renban.html','sankou.html','counter.html','password.html','qr.html','timer.html','zenkaku.html','seikei.html','ai.html','kanji.html','anki.html'];
   const ad=main&&main.querySelector(':scope > .ad');
   if(isTool&&ad&&!NOSHARE.includes(me)){
     const vis=el=>!!(el&&el.getClientRects().length);
