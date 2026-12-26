@@ -133,7 +133,7 @@ function at(x,y){const r=kb.getBoundingClientRect(),u=(x-r.left)/r.width*NN;if(u
 const shine=(m,d)=>{const n=Math.max(0,(lit.get(m)||0)+d);lit.set(m,n);key(m).forEach(e=>e.classList.toggle('on',n>0))};
 function down(id,m){const v=sound(m);ON.set(id,{m,v});shine(m,1);log(m,1);if(LS&&!PL)hit(m)}
 function up(id){const o=ON.get(id);if(!o)return;ON.delete(id);if(o.v)hush(o.v);if(o.m!==null){shine(o.m,-1);log(o.m,0)}}
-kb.addEventListener('pointerdown',e=>{if(e.button)return;e.preventDefault();if(PL&&LS)halt();const m=at(e.clientX,e.clientY);if(m===null)return;try{kb.setPointerCapture(e.pointerId)}catch(x){}up(e.pointerId);down(e.pointerId,m)});
+/* すばやく動かした直後に、次のボタンの1回目が効かなくなるのを防ぐ */kb.addEventListener('touchstart',e=>e.preventDefault(),{passive:false});kb.addEventListener('pointerdown',e=>{if(e.button)return;e.preventDefault();if(PL&&LS)halt();const m=at(e.clientX,e.clientY);if(m===null)return;try{kb.setPointerCapture(e.pointerId)}catch(x){}up(e.pointerId);down(e.pointerId,m)});
 kb.addEventListener('pointermove',e=>{const o=ON.get(e.pointerId);if(!o)return;const m=at(e.clientX,e.clientY);if(m===null||m===o.m||LS)return;up(e.pointerId);down(e.pointerId,m)});
 for(const k of['pointerup','pointercancel','lostpointercapture'])kb.addEventListener(k,e=>{if(ac&&ac.state!=='running')ac.resume();up(e.pointerId)});kb.addEventListener('contextmenu',e=>e.preventDefault());
 /* パソコンのキー: A S D F…が白い鍵、W E T Y U…が黒い鍵 */

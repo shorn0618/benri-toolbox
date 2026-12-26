@@ -138,7 +138,7 @@ function best(){const b=st.best[st.z];$('be').textContent=`${NM[st.z]}の自己�
 let on=null;const at=e=>{const r=$('bd').firstChild.getBoundingClientRect(),k=(M.W*S+6)/r.width;return[(e.clientX-r.left)*k-3,(e.clientY-r.top)*k-3]};
 const cell=(x,y)=>{const a=Math.floor(x/S),b=Math.floor(y/S);return a<0||b<0||a>=M.W||b>=M.H?-1:b*M.W+a};
 function feel(x,y){const c=cell(x,y),h=st.g.at;if(c<0||c===h)return;const m=Math.abs(c%M.W-h%M.W)+Math.abs((c/M.W|0)-(h/M.W|0));if(m<=6&&dist(M,h,c)<=m+2)to(c)}
-const bd=$('bd');bd.addEventListener('pointerdown',e=>{if(e.button||st.g.end)return;const[x,y]=at(e);on={id:e.pointerId,x,y};try{bd.setPointerCapture(e.pointerId)}catch(z){}const c=cell(x,y);if(c>=0&&chain(M,st.g.at).includes(c))to(c);else feel(x,y)});
+const bd=$('bd');/* すばやくなぞった直後に、次のボタンの1回目が効かなくなるのを防ぐ */bd.addEventListener('touchstart',e=>{if(!e.target.closest('button'))e.preventDefault()},{passive:false});bd.addEventListener('pointerdown',e=>{if(e.button||st.g.end)return;const[x,y]=at(e);on={id:e.pointerId,x,y};try{bd.setPointerCapture(e.pointerId)}catch(z){}const c=cell(x,y);if(c>=0&&chain(M,st.g.at).includes(c))to(c);else feel(x,y)});
 bd.addEventListener('pointermove',e=>{if(!on||on.id!==e.pointerId)return;const[x,y]=at(e),n=Math.max(1,Math.ceil(Math.hypot(x-on.x,y-on.y)/(S*.4)));for(let i=1;i<=n&&!st.g.end;i++)feel(on.x+(x-on.x)*i/n,on.y+(y-on.y)*i/n);on.x=x;on.y=y});for(const k of['pointerup','pointercancel'])bd.addEventListener(k,()=>{if(on){on=null;save()}});
 /* 矢印: ボタンは曲がり角や分かれ道まで、キーボードは1マスずつ */
 const nb=(c,d)=>{const{W,R,D}=M,x=c%W;if(d===0)return x&&!R[c-1]?c-1:-1;if(d===2)return x<W-1&&!R[c]?c+1:-1;if(d===1)return c>=W&&!D[c-W]?c-W:-1;return c+W<W*M.H&&!D[c]?c+W:-1};
