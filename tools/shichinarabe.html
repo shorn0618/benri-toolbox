@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>七並べ（無料トランプゲーム）｜コンピューターと対戦、強さ3段階・ヒントつき！ | べんりツール箱</title>
+<meta name="description" content="アプリなしですぐ遊べる無料の七並べ！コンピューター3人と対戦でき、強さはよわい・ふつう・つよいの3段階。パスの回数の変更、ヒント、成績の記録、とちゅうからの再開も可能。ルールとコツもやさしく説明します。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.note{font-size:.85rem;color:var(--sub)}
+.opts>div{min-width:0}
+.opts h3{font-size:.95rem;margin:4px 0 0;display:flex;align-items:center;gap:6px}
+.md{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0 12px}
+.md.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.md label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-align:center;min-height:46px;padding:6px 4px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:700;font-size:.9rem;line-height:1.35;cursor:pointer}
+.md small{font-weight:500;font-size:.72rem;color:var(--sub)}
+.md input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0}
+.md label:has(input:checked){background:var(--accent);color:#fff;border-color:var(--accent)}
+.md label:has(input:checked) small{color:#dbeafe}
+.md label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts .md{margin:0}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g2>div{min-width:0}
+.tm{display:flex;align-items:center;gap:6px}
+.opts .tm input{width:100%;min-width:0;font-size:16px}
+.opts select{width:100%;font-size:16px}
+.tm span{flex:none;font-size:.9rem;white-space:nowrap}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.quick button{padding:6px 11px;font-size:.84rem;min-height:36px;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.7rem;font-weight:800;color:#1d4ed8;line-height:1.35;overflow-wrap:anywhere}
+.res .big small{font-size:.95rem;font-weight:600;color:var(--sub)}
+.res .sub{margin:6px 0 0;font-size:.92rem;line-height:1.8}
+.res svg{display:block;width:100%;height:auto;margin:10px 0 2px}
+.res ol,.res ul{margin:8px 0 0;padding-left:1.4em;line-height:1.8;font-size:.95rem}
+.warn{color:#b45309;font-weight:700;line-height:1.6;margin:6px 0 0;font-size:.92rem}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+.tw table{width:100%;border-collapse:collapse;font-size:.9rem}
+.tw th,.tw td{border-bottom:1px solid var(--line);padding:8px;text-align:right;white-space:nowrap}
+.tw th:first-child,.tw td:first-child{text-align:left}
+.tw th{background:#f8fafc;color:var(--sub);font-size:.8rem}
+.tw tr:last-child td{border-bottom:0}
+.tw tr.on td{background:#eff6ff;font-weight:700}
+.md.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g2{align-items:end}
+@media(max-width:350px){.md label{font-size:.8rem}.md small{font-size:.66rem}}
+main{padding-top:10px}.h1row h1{font-size:1.3rem}main p.lead{margin:0 0 4px;font-size:.84rem;line-height:1.4}.lbl{margin-bottom:4px}[hidden]{display:none!important}
+#app{--p:#1f6b45;--t:#fff;--e:#ffffff1c;--x:#ffffff66;--n:#fde047;background:var(--p);color:var(--t);border-radius:16px;padding:8px;margin:0 -10px 12px}#app.l-plain{--p:#e2e8f0;--t:#1f2328;--e:#ffffff99;--x:#94a3b8;--n:#2563eb}#app.l-night{--p:#0f172a;--e:#ffffff12;--x:#64748b}
+#pl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:6px}#pl>div{background:var(--e);border-radius:10px;padding:3px 8px;line-height:1.35;display:grid;grid-template-columns:auto 1fr;gap:0 6px;border:2px solid transparent;font-size:.8rem}#pl span{text-align:right;font-weight:700;white-space:nowrap}#pl small{opacity:.85}#pl em{font-style:normal;font-weight:800;text-align:right}#pl .now{border-color:var(--n)}#pl .out{opacity:.6}
+#bd{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:3px 2px}.c{height:38px;border-radius:5px;background:var(--e);color:var(--x);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;font-size:.8rem}.c b{font-size:.8rem;letter-spacing:-.04em}.c i{font-style:normal;font-size:.8rem}.c.on{background:#fff;color:#1f2328;box-shadow:0 1px 2px #0005}.c.on.s1,.c.on.s3,.k.s1,.k.s3{color:#d11a2a}.c.can{outline:2px dashed var(--n);outline-offset:-2px}.c.new{outline:3px solid var(--n);animation:po .35s ease-out}@keyframes po{from{transform:scale(1.7)}}
+#ms{text-align:center;font-weight:700;font-size:.86rem;margin:5px 0;min-height:1.4em;line-height:1.4}#hd{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;min-height:121px;align-content:start}#hd .k{height:58px;min-height:0;padding:0;background:#fff;color:#1f2328;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;box-shadow:0 1px 3px #0006;touch-action:manipulation}#hd .k.s1,#hd .k.s3{color:#d11a2a}.k b{font-size:1.15rem}.k i{font-style:normal;font-size:1.05rem}#hd .no{background:#cbd5e1;box-shadow:none}#hd .k.s1.no,#hd .k.s3.no{color:#a11220}#hd .ok{transform:translateY(-2px);outline:2px solid var(--n)}#hd .k.tip,#ps.tip{outline:4px solid #f97316}
+.b2{display:grid;grid-template-columns:1.6fr 1fr;gap:8px;margin-top:6px}#app .b2 button,#sk{min-height:46px;background:#fff;color:#1f2328;font-weight:800;font-size:.94rem;padding:2px 6px}#app .b2 button:disabled{opacity:.45}#sk{width:100%;margin-top:6px}
+#rs:not([hidden])~#hd,#rs:not([hidden])~.b2{display:none}#pl small{white-space:nowrap}#rs{background:#fff;color:#1f2328;border-radius:12px;padding:10px 12px;text-align:center;margin-bottom:8px}#rs h2{margin:0;font-size:1.2rem;border:0;padding:0}#rl{list-style:none;margin:6px 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;font-size:.92rem}#rl li{margin:0}#rl .me{font-weight:800;color:#1d4ed8}#rn{font-size:.82rem;margin:0 0 6px}#rn:empty{display:none}#nx,#go{width:100%;min-height:50px;font-weight:800}
+.sg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;background:#e9eef5;border-radius:12px;padding:3px}.sg button{min-height:44px;background:transparent;color:var(--sub);font-weight:700;font-size:.84rem;padding:2px}.sg [aria-pressed=true]{background:#fff;color:var(--text);box-shadow:0 1px 4px #0003}.cv{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.92rem;min-height:44px}.cv input{width:22px;height:22px;margin:0}.bs{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.84rem;line-height:1.6}#br{background:#e9eef5;color:var(--text);min-height:40px;font-size:.8rem;padding:2px 12px;flex:none}
+@media(min-width:620px){.c{height:52px;font-size:1rem}.c b,.c i{font-size:1rem}#hd{grid-template-columns:repeat(13,minmax(0,1fr));min-height:80px}#hd .k{height:76px}}
+@media(max-width:350px){.c{height:36px}.c b,.c i{font-size:.72rem}#pl>div{font-size:.68rem;padding:3px 4px;gap:0 3px}#hd .k{height:52px}#hd{min-height:109px}}@media(prefers-reduced-motion:reduce){.c.new{animation:none}}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>七並べ</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">トランプの定番！コンピューター3人と勝負。</p>
+<div id="app"><div id="pl"></div><div id="bd" aria-label="場に出ているカード"></div><p id="ms" role="status"></p>
+<div id="rs" hidden><h2 id="rt"></h2><ol id="rl"></ol><p id="rn"></p><button type="button" id="nx">もう1回</button></div>
+<div id="hd" aria-label="あなたの手札"></div>
+<div class="b2"><button type="button" id="ps">パス</button><button type="button" id="hi">💡 ヒント</button></div><button type="button" id="sk" hidden>⏩ 終わりまで進める</button></div>
+<div class="opts"><p class="note" style="margin:0">※入力しなくても、すぐ遊べます。</p>
+<button type="button" id="go">🔄 新しく配る</button>
+<div><div class="lbl">相手の強さ <button type="button" class="i" data-tip="よわいは、出せるカードを適当に出します。ふつうは、自分の続きが出せるカードをえらびます。つよいは、先まで考えて、わざとパスして止めることもあります。どの強さも、あなたの手札は見ていません。" aria-label="説明">i</button></div><div id="lv" class="sg" role="group" aria-label="相手の強さ"><button type="button" data-v="1">よわい</button><button type="button" data-v="2">ふつう</button><button type="button" data-v="3">つよい</button></div></div>
+<div><div class="lbl">パスできる回数 <button type="button" class="i" data-tip="この回数を使い切って、出せるカードもないと「脱落」です。手札が全部、場に出ます。よく遊ばれているのは3回です。" aria-label="説明">i</button></div><div id="lm" class="sg" role="group" aria-label="パスできる回数"><button type="button" data-v="1">1回</button><button type="button" data-v="3">3回</button><button type="button" data-v="5">5回</button></div></div>
+<div><div class="lbl">進む速さ <button type="button" class="i" data-tip="コンピューターがカードを出す速さです。" aria-label="説明">i</button></div><div id="sp" class="sg" role="group" aria-label="進む速さ"><button type="button" data-v="1">ゆっくり</button><button type="button" data-v="2">ふつう</button><button type="button" data-v="3">はやい</button></div></div>
+<div><label class="cv"><input type="checkbox" id="hl"> 出せるカードを明るくする</label> <button type="button" class="i" data-tip="自分の番のとき、出せるカードを明るく、出せないカードを暗くします。慣れてきたら外してみてください。" aria-label="説明">i</button></div>
+<div><div class="lbl">見た目 <button type="button" class="i" data-tip="テーブルの色です。いつでも変えられます。" aria-label="説明">i</button></div><div id="lk" class="sg" role="group" aria-label="見た目"><button type="button" data-v="mori">🟢 みどり</button><button type="button" data-v="plain">⬜ シンプル</button><button type="button" data-v="night">🌙 夜</button></div></div>
+<div class="bs"><span id="rc"></span><button type="button" id="br">成績を消す</button></div></div>
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>「だれだ、ハートの8を止めてるのは！」</h2>
+<p>お正月のこたつの上、みかんの皮をよけて広げたトランプ。だれかがにやにやしながらパスをする。<b>七並べ</b>のおもしろさは、あの「わかってて止めている」顔にあります。ここでは、コンピューター3人を相手に、1人でいつでも遊べます。登録もアプリもいらない、無料のゲームです。</p>
+<h2>ルール</h2>
+<ul><li>52枚を4人に配り、<b>7</b>は最初に全部、場に出します。ダイヤの7を持っていた人から始めます</li><li>順番に、場のカードの<b>となりの数字</b>を1枚ずつ出します。7から小さいほうはAまで、大きいほうはKまで</li><li>出せないとき、出したくないときは<b>パス</b>。回数には限りがあります</li><li>パスを使い切って、出せるカードもなくなると<mark class="t">脱落</mark>。手札が全部、場に出ます</li><li>手札が早くなくなった人の勝ちです</li></ul>
+<h2>勝つための、3つの考え方</h2>
+<ul><li><b>遠いカードの道を、先にあける</b>: AやKを持っていたら、そこまでの間のカードを早く出していきます。端のカードは、道がつながらないと出せません</li><li><b>止めているカードは、最後まで持つ</b>: 6や8を自分だけが持っていて、その先のカードがないなら、出さずにがまん。相手はそこから先に進めません</li><li><b>パスは「時間かせぎ」に使う</b>: <mark class="k">出せるカードがあっても、わざとパスして相手を困らせるのが七並べのだいご味です。</mark>ただし、使いすぎると自分が脱落します</li></ul>
+<h2>相手の強さ</h2>
+<table><tr><th>強さ</th><th>考え方</th></tr><tr><td>よわい</td><td>出せるカードから適当に出す。はじめての人に</td></tr><tr><td>ふつう</td><td>自分の続きが出せるカードをえらぶ</td></tr><tr><td>つよい</td><td>見えないカードを何通りも想像して、先まで考える。わざと止めることもある</td></tr></table>
+<p>どの強さでも、コンピューターは<b>あなたの手札を見ていません</b>。カードは毎回、かたよりが出ないように混ぜています。</p>
+<h2>このゲームのルールについて</h2>
+<p>七並べには、家や地域でちがうルールがたくさんあります。ここでは、ジョーカーなし、AとKはつながらない、パスは3回（1回・5回にも変えられます）という形にしています。成績と、とちゅうのゲームは端末の中だけに残ります。</p>
+<p>トランプなら<a href="solitaire.html">ソリティア</a>や<a href="suijaku.html">神経衰弱</a>、じっくり考えるなら<a href="ban.html">リバーシ・五目並べ</a>もどうぞ。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>場のカードの、となりの数字を出します。</li><li>出せないときは「パス」。3回までです。</li><li>手札が早くなくなった人の勝ちです。</li></ol>
+  <div class="tips">💡 AやKを持っていたら、そこまでの道を早めにあけましょう。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+/* カードは 0〜51（マーク*13＋数字-1）。o[c]=持っている人0〜3、場に出たら -1。n=残り枚数 p=パスした回数 fin=上がった順 out=脱落した順 t=番 */
+const rk=c=>c%13,can=(o,c)=>{const r=c%13;return o[c]>=0&&(r===6||(r<6?o[c+1]===-1:o[c-1]===-1))};
+const plays=(o,me)=>{const a=[];for(let c=0;c<52;c++)if(o[c]===me&&can(o,c))a.push(c);return a};
+/* 出すとよい度合い: 自分の続きが出せるようになるほど高く、人に道をあけるほど低い */
+function score(o,me,c){const r=c%13,d=r<6?-1:1,e=r<6?r:12-r;let mine=0,other=0,s=0;for(let k=1;k<=e;k++){const w=o[c+d*k];if(w===-1)continue;if(w===me){mine++;if(k===1)s+=1.5}else{other++;if(k===1)s-=1.5}}return s+mine*1.6-other*.8+(e===0?-.6:0)+(6-e)*.05}
+function pick(o,me,rnd){let b=-1,v=-1e9;for(let c=0;c<52;c++)if(o[c]===me&&can(o,c)){const s=score(o,me,c)+(rnd?rnd()*1.2:0);if(s>v){v=s;b=c}}return b}
+/* 1手進める。c=-1 はパス。パスを使い切っていたら脱落して、手札を全部場に出す */
+const live=(g,i)=>g.n[i]>0&&!g.out.includes(i);
+function move(g,c){const i=g.t;let ev='play';if(c>=0){g.o[c]=-1;if(--g.n[i]===0){g.fin.push(i);ev='fin'}}else if(g.p[i]<g.lim){g.p[i]++;ev='pass'}else{for(let k=0;k<52;k++)if(g.o[k]===i)g.o[k]=-1;g.out.push(i);ev='out'}
+  const a=[0,1,2,3].filter(k=>live(g,k));if(a.length<=1){if(a.length){g.last=a[0]}g.end=1}else{do g.t=(g.t+1)%4;while(!live(g,g.t))}return ev}
+const order=g=>[...g.fin,...(g.last>=0?[g.last]:[]),...[...g.out].reverse()];
+const copy=g=>({o:g.o.slice(),n:g.n.slice(),p:g.p.slice(),fin:g.fin.slice(),out:g.out.slice(),t:g.t,lim:g.lim,last:-1,end:0});
+/* つよいコンピューター: 見えないカードを何通りにも配ってみて、最後まで進めた平均の順位がいちばんよい手をえらぶ（人の手札は見ない） */
+function think(g,ms,rnd){const me=g.t,ops=plays(g.o,me);if(!ops.length)return-1;if(g.p[me]<g.lim)ops.push(-1);if(ops.length===1)return ops[0];const hid=[];for(let c=0;c<52;c++)if(g.o[c]>=0&&g.o[c]!==me)hid.push(c);const sum=ops.map(()=>0),T=Date.now();let N=0;while(N<160&&(N<12||Date.now()-T<ms)){const w=[];for(let k=0;k<4;k++)if(k!==me&&!g.out.includes(k))for(let j=0;j<g.n[k];j++)w.push(k);for(let i=w.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));const x=w[i];w[i]=w[j];w[j]=x}const o=g.o.slice();hid.forEach((c,i)=>o[c]=w[i]);ops.forEach((c,i)=>{const s=copy(g);s.o=o.slice();move(s,c);let z=0;while(!s.end&&live(s,me)&&z++<400)move(s,pick(s.o,s.t,rnd));let q;if(s.fin.includes(me))q=s.fin.indexOf(me);else if(s.out.includes(me))q=3-s.out.indexOf(me);else q=order(s).indexOf(me);sum[i]+=q});N++}let b=0;for(let i=1;i<ops.length;i++)if(sum[i]<sum[b]-1e-9)b=i;return ops[b]}
+function cpu(g,lv,rnd,ms=90){const a=plays(g.o,g.t);if(!a.length)return-1;if(lv===1)return a[Math.floor(rnd()*a.length)];if(lv===2)return pick(g.o,g.t,rnd);return think(g,ms,rnd)}
+/* 配る。7は最初に全部場に出し、ダイヤの7を持っていた人から始める */
+function deal(lim,rnd){const d=Array.from({length:52},(_,i)=>i);for(let i=51;i>0;i--){const j=Math.floor(rnd()*(i+1));[d[i],d[j]]=[d[j],d[i]]}const o=Array(52),n=[13,13,13,13];d.forEach((c,i)=>o[c]=i%4);const t=o[3*13+6];for(let s=0;s<4;s++){const c=s*13+6;n[o[c]]--;o[c]=-1}return{o,n,p:[0,0,0,0],fin:[],out:[],t,lim,last:-1,end:0}}
+/* ---- 画面 ---- */
+const $=id=>document.getElementById(id),KEY='benri-shichi-v1',SU=['♠\uFE0E','♥\uFE0E','♣\uFE0E','♦\uFE0E'],SN=['スペード','ハート','クラブ','ダイヤ'],RK=['A','2','3','4','5','6','7','8','9','10','J','Q','K'],NM=['あなた','ハル','ナツ','アキ'],LN={1:'よわい',2:'ふつう',3:'つよい'},SP={1:1100,2:600,3:220};
+const nm=c=>SU[c/13|0]+RK[c%13],rnd=()=>{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]/4294967296};
+let st={lv:2,lim:3,sp:2,look:'mori',hl:1,g:null,s:{}},T=0,last=-1,tip=-2,L=['','','',''];
+const sk=()=>st.lv,stat=()=>st.s[sk()]=st.s[sk()]||{n:0,r:[0,0,0,0],k:0,b:0};
+/* 保存がこわれていないか: 枚数が合っていて、順番の人がまだ遊んでいるときだけ続きから始める */
+function good(g){try{if(!g||g.o.length!==52||!g.o.every(x=>Number.isInteger(x)&&x>=-1&&x<4)||g.end)return false;for(let i=0;i<4;i++)if(g.o.filter(x=>x===i).length!==g.n[i]||!(g.p[i]>=0&&g.p[i]<=g.lim))return false;for(let s=0;s<4;s++)if(g.o[s*13+6]!==-1)return false;return[3,5,1].includes(g.lim)&&Array.isArray(g.fin)&&Array.isArray(g.out)&&[0,1,2,3].includes(g.t)&&live(g,g.t)}catch(e){return false}}
+try{const v=JSON.parse(localStorage.getItem(KEY));if(v){if([1,2,3].includes(v.lv))st.lv=v.lv;if([1,3,5].includes(v.lim))st.lim=v.lim;if([1,2,3].includes(v.sp))st.sp=v.sp;if(['mori','plain','night'].includes(v.look))st.look=v.look;st.hl=v.hl===0?0:1;if(good(v.g)){st.g=copy(v.g);st.g.lv=[1,2,3].includes(v.g.lv)?v.g.lv:2;st.g.hi=v.g.hi?1:0}for(const k of[1,2,3]){const s=v.s&&v.s[k];if(s&&Array.isArray(s.r)&&s.r.length===4&&s.r.every(x=>x>=0)&&s.n>=0)st.s[k]={n:s.n,r:s.r,k:s.k||0,b:s.b||0}}}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}},msg=x=>$('ms').textContent=x;
+$('bd').innerHTML=Array.from({length:52},(_,c)=>`<div class="c s${c/13|0}" data-c="${c}"><b>${RK[c%13]}</b><i>${SU[c/13|0]}</i></div>`).join('');const BD=[...$('bd').children];
+function draw(){const g=st.g,me=g.t===0&&!g.end&&live(g,0),ok=me?plays(g.o,0):[];BD.forEach((e,c)=>{e.classList.toggle('on',g.o[c]===-1);e.classList.toggle('new',c===last);e.classList.toggle('can',!!st.hl&&ok.includes(c))});
+  $('pl').innerHTML=[1,2,3].map(i=>{const f=g.fin.indexOf(i),x=g.out.includes(i);return`<div class="${g.t===i&&!g.end&&live(g,i)?'now':''}${x?' out':''}"><b>${NM[i]}</b><span>${f>=0?(f+1)+'位！':x?'脱落':'🂠\uFE0E '+g.n[i]+'枚'}</span><small>${f>=0||x?'':'パス '+g.p[i]+'/'+g.lim}</small><em>${L[i]}</em></div>`}).join('');
+  const H=[];for(let c=0;c<52;c++)if(g.o[c]===0)H.push(c);$('hd').innerHTML=H.map(c=>`<button type="button" class="k s${c/13|0}${me&&st.hl?(ok.includes(c)?' ok':' no'):''}${c===tip?' tip':''}" data-c="${c}" aria-label="${SN[c/13|0]}の${RK[c%13]}${ok.includes(c)?'（出せます）':''}"><b>${RK[c%13]}</b><i>${SU[c/13|0]}</i></button>`).join('');
+  const left=g.lim-g.p[0];$('ps').disabled=!me||(left<=0&&ok.length>0);$('ps').innerHTML=left>0?`パス（あと${left}回）`:ok.length?'もうパスできません':'降参（脱落）';$('ps').classList.toggle('tip',tip===-1);$('hi').disabled=!me;$('sk').hidden=g.end||live(g,0);$('rs').hidden=!g.end}
+const wait=()=>{const g=st.g;return live(g,0)?SP[st.sp]:Math.min(260,SP[st.sp])};
+function turn(){clearTimeout(T);const g=st.g;if(g.end)return over();draw();if(g.t===0){const a=plays(g.o,0);msg(a.length?'あなたの番です':g.p[0]<g.lim?'出せるカードがありません。パスしてください':'出せるカードも、パスもありません…');return}T=setTimeout(()=>{const c=cpu(g,g.lv,rnd);act(c)},wait())}
+function act(c){const g=st.g,i=g.t,e=move(g,c);tip=-2;L[i]=c>=0?nm(c):e==='pass'?'パス':'';last=c>=0?c:-1;save();turn();if(e==='out')msg(NM[i]+(i?'が脱落！':'は脱落です。')+' 手札が全部、場に出ました');else if(e==='fin')msg('🎉 '+NM[i]+(i?'が':'は')+(g.fin.length)+'位で上がり！');else if(i&&g.t!==0&&!g.end)msg(NM[i]+': '+L[i])}
+/* 自分が上がったあとは、残りを一気に進められる */
+$('sk').onclick=()=>{clearTimeout(T);const g=st.g;let z=0;while(!g.end&&!live(g,0)&&z++<400)move(g,pick(g.o,g.t,rnd));last=-1;save();turn()};
+function over(){const g=st.g,o=order(g),r=o.indexOf(0),s=st.s[g.lv]=st.s[g.lv]||{n:0,r:[0,0,0,0],k:0,b:0};if(!g.cnt){g.cnt=1;if(!g.hi){s.n++;s.r[r]++;s.k=r?0:s.k+1;s.b=Math.max(s.b,s.k)}save()}draw();$('rt').textContent=['🎉 1位！おめでとう！','😊 2位です','🙂 3位です','😢 4位…もう1回！'][r];$('rl').innerHTML=o.map((p,i)=>`<li class="${p?'':'me'}"><b>${i+1}位</b> ${NM[p]}${g.out.includes(p)?'<small>（脱落）</small>':''}</li>`).join('');$('rn').textContent=g.hi?'ヒントを使ったので、成績には入りません':'';msg('');rec();if(navigator.vibrate&&!r)navigator.vibrate(60);$('rs').scrollIntoView({block:'nearest',behavior:'smooth'})}
+$('hd').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;const g=st.g,c=+b.dataset.c;if(g.end)return;if(g.t!==0){msg('いまは '+NM[g.t]+' の番です');return}if(!can(g.o,c)){const r=c%13,n=r<6?c+1:c-1;msg(nm(c)+' は、'+nm(n)+' が出てから出せます');return}act(c)};
+$('ps').onclick=()=>{const g=st.g;if(g.t!==0||g.end)return;if(g.p[0]>=g.lim&&plays(g.o,0).length)return;act(-1)};
+$('hi').onclick=()=>{const g=st.g;if(g.t!==0||g.end)return;g.hi=1;const a=plays(g.o,0);tip=a.length?think(g,250,rnd):-1;draw();msg(tip>=0?'💡 '+nm(tip)+' がおすすめです':a.length?'💡 ここはパスして、待つのがおすすめです':g.p[0]<g.lim?'💡 出せないので、パスします':'💡 もう出せません…');save()};
+function start(){clearTimeout(T);st.g=deal(st.lim,rnd);st.g.lv=st.lv;st.g.hi=0;last=-1;tip=-2;L=['','','',''];save();draw();rec();msg('ダイヤの7を持っていた '+NM[st.g.t]+' からスタート！');T=setTimeout(turn,st.g.t?900:1200)}
+const top0=()=>scrollTo({top:0,behavior:'smooth'});$('nx').onclick=()=>{start();top0()};$('go').onclick=()=>{const g=st.g;if(!g.end&&g.n[0]<12&&!confirm('いまのゲームをやめて、新しく配りますか？'))return;start();top0()};
+const seg=(id,k,num,fn)=>$(id).onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;st[k]=num?+b.dataset.v:b.dataset.v;opt();save();if(fn)fn()},nxt=()=>{const g=st.g;if(!g.end&&g.fin.length+g.out.length===0&&g.n.reduce((a,b)=>a+b)>=44&&g.p[0]===0)start();else if(!g.end)msg('つぎに配るときから変わります');rec()};seg('lv','lv',1,nxt);seg('lm','lim',1,nxt);seg('sp','sp',1);seg('lk','look');$('hl').onchange=()=>{st.hl=$('hl').checked?1:0;save();draw()};
+function rec(){const s=stat();$('rc').innerHTML=`<b>${LN[st.lv]}</b>の成績: ${s.n}回　1位 ${s.r[0]}・2位 ${s.r[1]}・3位 ${s.r[2]}・4位 ${s.r[3]}`+(s.n?`<br>1位の割合 ${Math.round(s.r[0]/s.n*100)}%　1位の連続 いま${s.k}・最高${s.b}`:'')}
+$('br').onclick=()=>{if(confirm('成績を全部消しますか？')){st.s={};save();rec()}};
+function opt(){for(const[id,k]of[['lv','lv'],['lm','lim'],['sp','sp'],['lk','look']])$(id).querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===String(st[k])));for(const l of['mori','plain','night'])$('app').classList.toggle('l-'+l,st.look===l);$('hl').checked=!!st.hl}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTimeout(T);else if(st.g&&!st.g.end)turn()});opt();if(st.g){rec();turn()}else start();
+
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
