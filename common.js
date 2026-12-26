@@ -30,6 +30,7 @@
     ['wareki.html','西暦⇔和暦 変換・早見表','生年月日もそのまま変換、何行でもまとめて！','date','われき 和暦 西暦 せいれき 令和 平成 昭和'],
     ['waribiki.html','割引計算','〇%オフ・〇割引・2点目半額、税込の値段も！','money','わりびき 割引 オフ off セール 半額'],
     ['chokin.html','貯金シミュレーション','毎月いくら貯めればいつ届く？期限からの逆算・利息・グラフも！','money','ちょきん 貯金 貯める ためる 積立 つみたて 目標 nisa 利息'],
+    ['bukka.html','物価とお金のねうちの計算','物価が上がると10年後の値段はいくら？貯金や給料のねうちはどう変わる？グラフで表示。昔の値段から年に何%かの逆算も可能。','money','ぶっか 物価 インフレ 値上げ 値上がり 実質賃金 購買力 お金の価値 目減り 消費者物価指数 CPI デフレ'],
     ['bunkatsu.html','分割払い・リボ払いの手数料計算','毎月いくら？手数料の合計は？リボと分割も比べられる','money','ぶんかつ 分割払い りぼ リボ払い 手数料 てすうりょう クレジットカード クレカ 実質年率 ローン'],
     ['suimin.html','睡眠サイクル計算','寝る時刻から、起きやすい時間帯・起きづらい時間帯。何時に寝ればいいかの逆算も可能。','date health','起きやすい 起きづらい 寝られない 眠れない お酒を飲んだ日 すいみん 睡眠 ねる 寝る 起きる おきる 90分 さいくる 何時に寝る 目覚まし アラーム 仮眠 昼寝'],
     ['benkyo-keikaku.html','試験日までの勉強計画','残り日数から1日何ページ・何問？毎日の予定表も！','univ date','べんきょうけいかく 勉強計画 勉強 スケジュール 試験 しけん テスト 資格 ノルマ 逆算 ぎゃくさん 問題集 ページ'],
@@ -273,6 +274,7 @@
   'wareki.html':['#f97316',`<rect x="9" y="10" width="30" height="30" rx="4" fill="#fff"/><rect x="9" y="10" width="30" height="8" rx="4" fill="#ef4444"/><text x="24" y="35" font-size="15" font-weight="800" fill="#1f2328" text-anchor="middle" font-family="sans-serif">令和</text>`],
   'waribiki.html':['#10b981',`<path d="M8 10h15l17 17-13 13L10 23z" fill="#fff" stroke-linejoin="round"/><circle cx="15" cy="16" r="2.5" fill="#10b981"/><text x="27" y="31" font-size="10" font-weight="800" fill="#ef4444" text-anchor="middle" font-family="Arial" transform="rotate(45 27 28)">OFF</text>`],
   'chokin.html':['#10b981',`<ellipse cx="23" cy="28" rx="15" ry="11" fill="#fff"/><path d="M13 20l-2-7 7 4" fill="#fff"/><rect x="14" y="36" width="5" height="6" rx="1.5" fill="#fff"/><rect x="27" y="36" width="5" height="6" rx="1.5" fill="#fff"/><rect x="36" y="25" width="6" height="7" rx="2.5" fill="#fff"/><circle cx="37.5" cy="28.5" r=".9" fill="#10b981"/><circle cx="39.8" cy="28.5" r=".9" fill="#10b981"/><circle cx="31" cy="24" r="1.6" fill="#10b981"/><path d="M19 19h8" stroke="#10b981" stroke-width="2.4" stroke-linecap="round"/><circle cx="23" cy="9" r="5.5" fill="#fde68a" stroke="#fff" stroke-width="1.6"/><text x="23" y="12" font-size="7" font-weight="800" fill="#b45309" text-anchor="middle" font-family="Arial">¥</text>`],
+  'bukka.html':['#10b981',`<path d="M8 40h32" stroke="#fff" stroke-width="2.600" stroke-linecap="round"/><path d="M9 33l9-6 7 3 13-15" fill="none" stroke="#fde68a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M31 14h8v8" fill="none" stroke="#fde68a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="15" r="8" fill="#fff"/><path d="M12.500 10.500l3.500 4.500 3.500-4.500M16 15v5M13 15.500h6M13 18h6" fill="none" stroke="#10b981" stroke-width="1.700" stroke-linecap="round"/>`],
   'bunkatsu.html':['#10b981',`<rect x="5" y="11" width="30" height="20" rx="3.5" fill="#fff"/><rect x="5" y="15.5" width="30" height="4" fill="#6ee7b7"/><path d="M10 25h9" stroke="#a7f3d0" stroke-width="2.4" stroke-linecap="round"/><circle cx="35" cy="33" r="9.5" fill="#10b981" stroke="#fff" stroke-width="2.4"/><path d="M30.5 33a4.5 4.5 0 0 1 8-2.8M39.5 33a4.5 4.5 0 0 1-8 2.8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M38.8 27.6v2.9h-2.9M31.2 38.4v-2.9h2.9" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`],
   'suimin.html':['#ec4899',`<path d="M27 9a14 14 0 1 0 12 21A11 11 0 0 1 27 9z" fill="#fff"/><path d="M31 9h7l-7 8h7" fill="none" stroke="#fde68a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M38 19h4.5l-4.5 5h4.5" fill="none" stroke="#fde68a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18" cy="26" r="1.6" fill="#ec4899"/><path d="M13 31c2 2 6 2 8 0" fill="none" stroke="#ec4899" stroke-width="2" stroke-linecap="round"/>`],
   'benkyo-keikaku.html':['#3b82f6',`<path d="M8 12c5-2 10-2 16 1v27c-6-3-11-3-16-1z" fill="#fff"/><path d="M40 12c-5-2-10-2-16 1v27c6-3 11-3 16-1z" fill="#dbeafe"/><path d="M12 18h8M12 23h8M12 28h6" stroke="#93c5fd" stroke-width="2" stroke-linecap="round"/><circle cx="36" cy="33" r="8" fill="#fde68a" stroke="#fff" stroke-width="2.2"/><circle cx="36" cy="33" r="3.6" fill="none" stroke="#ef4444" stroke-width="2"/><circle cx="36" cy="33" r="1.2" fill="#ef4444"/><path d="M28 18l2.5 2.5 5-5" fill="none" stroke="#3b82f6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`],
@@ -458,7 +460,7 @@
   // [id, 名前, ひとこと, 代表のイラスト, [[小見出し, ツール], …]]
   const GENRE=[
     ['kyuryo','給料・バイト・税金','手取り、年収の壁、確定申告','nenshu-kabe',[['給料とバイト','tedori nenshu-kabe jikyu-gekkyu jisshitsu-jikyu kinmu-jikan bonus yukyu taishoku'],['税金','kakutei furusato juminzei iryohi']]],
-    ['kaimono','買い物・貯金・生活費','割引、割り勘、ローン','chokin',[['買い物','waribiki shohizei tanka tsuhan warikan gaika yubin'],['毎月のお金','kyuryobi seikatsuhi shokuhi denki subsc teiki gasoline hikkoshi ido'],['貯める・借りる','chokin tsumitate oshikatsu loan bunkatsu shogakukin'],['売る','furima nedan']]],
+    ['kaimono','買い物・貯金・生活費','割引、割り勘、ローン','chokin',[['買い物','waribiki shohizei tanka tsuhan warikan gaika yubin'],['毎月のお金','kyuryobi seikatsuhi shokuhi denki subsc teiki gasoline hikkoshi ido'],['貯める・借りる','chokin bukka tsumitate oshikatsu loan bunkatsu shogakukin'],['売る','furima nedan']]],
     ['hoken','もしものお金','保険、年金、相続','kougaku',[['仕事を休む・やめる','shitsugyo shobyo'],['病院・出産','kougaku shussan'],['保険料と年金','kenpo-hikaku nenkin-menjo'],['相続','touki souzokubun']]],
     ['univ','大学・勉強・就活','単位、レポート、試験、理科','gpa',[['単位と出席','gpa sotsugyo-tani shusseki mokuhyo-ten jikanwari'],['レポート・発表','sankou bunsho-check speech eigo-words typing prompt'],['試験勉強','benkyo-keikaku shiken-jikan fukushu anki'],['就活','shukatsu tekisei anzan rirekisho'],['理科','rika butsuri butsuri2 mol ohm']]],
     ['math','算数・数学','小1から高校・大学まで','sankakukansu',[]],
@@ -737,6 +739,7 @@
         'insatsu.html':[['いんさつ 印刷 プリント 印刷枚数 紙の枚数 両面印刷 両面 2in1 4in1 集約印刷 割り付け コピー代 印刷代 コンビニ印刷 白黒 カラー レジュメ 資料 論文 部数 何枚',3,'ページ数と部数から、紙の枚数と印刷の料金がわかります']],
         'kanji.html':[['幹事 かんじ 出欠 しゅっけつ 出席 参加者 参加者リスト 名簿 メンバー 人数集計 未回答 返事 旅行の計画 合宿 送別会 歓迎会 忘年会 新年会 bbq イベント 準備 段取り',3,'イベントごとに参加者と出欠をまとめて、参加人数や未回答の人を自動で数えます']],
         'chokin.html':[['貯金 ちょきん 貯める 貯めたい ためる 積立 積み立て つみたて 目標額 毎月いくら いつ貯まる 貯まる 留学費 nisa 利息 複利 へそくり',3,'毎月いくら貯めればいつ目標に届くか、期限から毎月の金額を逆算できます']],
+        'bukka.html':[['物価 インフレ デフレ 値上げ 値上がり 実質賃金 購買力 お金の価値 お金のねうち 貯金の価値 目減り 10年後の値段 将来の値段 消費者物価 物価上昇',9,'物価が上がったときの将来の値段と、貯金・給料のねうちがわかります']],
         'bunkatsu.html':[['分割 分割払い 分割手数料 リボ リボ払い リボルビング 手数料 実質年率 クレジットカード クレカ カード払い 何回払い 回払い 毎月の支払い ローン 金利',3,'カードの分割払い・リボ払いで、毎月の支払額と手数料の合計を出せます']],
         'suimin.html':[['睡眠 すいみん 寝る時間 寝る時刻 何時に寝 何時に起き 起きる時間 起きたい 早起き 寝坊 目覚め 目覚まし アラーム 90分 睡眠サイクル 仮眠 昼寝 夜ふかし 徹夜 眠い ねむい',3,'起きたい時刻から何時に寝ればいいか、寝る時刻から起きやすい時間帯がわかります'],
           ['起きやすい 起きづらい 起きにくい 起きられない 寝られない 寝れない 眠れない ねむれない レム睡眠 ノンレム 何時間寝 何時間眠 寝酒',4,'起きやすい時間帯・起きづらい時間帯がわかります。寝られない日やお酒を飲んだ日にも'],
@@ -777,6 +780,7 @@
       const yens=t=>[...t.matchAll(/(\d[\d,]*(?:\.\d+)?)\s*(万)?\s*円(引)?/g)].map(m=>({v:Math.round(N(m[1])*(m[2]?10000:1)),off:!!m[3]}));
       const one=(t,re)=>{const m=t.match(re);return m?N(m[1]):null};
       const FILL={
+        'bukka.html':t=>/賃金|給料|昇給/.test(t)?[['tab','m3','給料とくらべる']]:/貯金|価値|ねうち|目減り|購買力/.test(t)?[['tab','m2','貯金のねうち']]:/昔|何%/.test(t)?[['tab','m4','昔といま']]:[['tab','m1','物の値段']],
         'tsuzuri.html':t=>/発音記号/.test(t)?[['tab','m3','発音記号']]:/数字|大きな数|みりおん|びりおん|million|billion|日付|時刻|西暦/.test(t)?[['tab','m2','数字']]:[['tab','m1','つづり']],
         'anzan.html':t=>[],
         'jusho.html':t=>[],

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>物価上昇（インフレ）の計算｜10年後の値段・貯金のねうち・実質賃金 | べんりツール箱</title>
+<meta name="description" content="物の値段が年2%で上がると、10年後はいくら？いまの100万円のねうちは？物価と給料の上がり方をくらべて、グラフと表で表示。昔といまの値段から年に何%上がったかの逆算も可能。無料・登録なし。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.note{font-size:.85rem;color:var(--sub)}
+.opts>div{min-width:0}
+.opts h3{font-size:.95rem;margin:4px 0 0;display:flex;align-items:center;gap:6px}
+.md{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0 12px}
+.md.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.md label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-align:center;min-height:46px;padding:6px 4px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:700;font-size:.9rem;line-height:1.35;cursor:pointer}
+.md small{font-weight:500;font-size:.72rem;color:var(--sub)}
+.md input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0}
+.md label:has(input:checked){background:var(--accent);color:#fff;border-color:var(--accent)}
+.md label:has(input:checked) small{color:#dbeafe}
+.md label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts .md{margin:0}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g2>div{min-width:0}
+.tm{display:flex;align-items:center;gap:6px}
+.opts .tm input{width:100%;min-width:0;font-size:16px}
+.opts select{width:100%;font-size:16px}
+.tm span{flex:none;font-size:.9rem;white-space:nowrap}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.quick button{padding:6px 11px;font-size:.84rem;min-height:36px;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.7rem;font-weight:800;color:#1d4ed8;line-height:1.35;overflow-wrap:anywhere}
+.res .big small{font-size:.95rem;font-weight:600;color:var(--sub)}
+.res .sub{margin:6px 0 0;font-size:.92rem;line-height:1.8}
+.res svg{display:block;width:100%;height:auto;margin:10px 0 2px}
+.res ol,.res ul{margin:8px 0 0;padding-left:1.4em;line-height:1.8;font-size:.95rem}
+.warn{color:#b45309;font-weight:700;line-height:1.6;margin:6px 0 0;font-size:.92rem}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+.tw table{width:100%;border-collapse:collapse;font-size:.9rem}
+.tw th,.tw td{border-bottom:1px solid var(--line);padding:8px;text-align:right;white-space:nowrap}
+.tw th:first-child,.tw td:first-child{text-align:left}
+.tw th{background:#f8fafc;color:var(--sub);font-size:.8rem}
+.tw tr:last-child td{border-bottom:0}
+.tw tr.on td{background:#eff6ff;font-weight:700}
+.md.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g2{align-items:end}
+@media(max-width:350px){.md label{font-size:.8rem}.md small{font-size:.66rem}}
+.opts .quick button{min-height:38px}#q4+div{margin-top:2px}</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>物価とお金のねうちの計算</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">「このまま値上がりしたら、10年後はいくら？」がグラフでわかります。貯金や給料が物価に負けないかも、いっしょに見られます！</p>
+<p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
+<div class="md "><label><input type="radio" name="mode" id="m1" value="1" checked><span>物の値段</span><small>将来いくら？</small></label><label><input type="radio" name="mode" id="m2" value="2"><span>貯金のねうち</span><small>へる？ふえる？</small></label><label><input type="radio" name="mode" id="m3" value="3"><span>給料とくらべる</span><small>物価に勝てる？</small></label><label><input type="radio" name="mode" id="m4" value="4"><span>昔といま</span><small>年に何%？</small></label></div><div class="opts" style="margin-top:12px"><div id="q1"><div id="d-p"><div class="lbl"><label for="p">いまの値段</label> <button type="button" class="i" data-tip="いまの1個の値段や、1か月の生活費などを入れます。" aria-label="説明">i</button></div><div class="tm"><input id="p" type="number" inputmode="decimal" step="any" placeholder="例: 200"><span>円</span></div></div><div class="quick" data-to="p" style="margin-top:6px" id="e1"><button type="button" data-v="200">パン 200円</button><button type="button" data-v="1000">ランチ 1,000円</button><button type="button" data-v="150000">生活費 15万円</button></div></div><div id="q2" class="g2"><div id="d-s"><div class="lbl"><label for="s">いまの貯金</label> <button type="button" class="i" data-tip="ふやさず、そのまま置いておく金額です。毎月つみたてる計算は「貯金」「つみたて投資」のツールでできます。" aria-label="説明">i</button></div><div class="tm"><input id="s" type="number" inputmode="decimal" step="any" placeholder="例: 1000000"><span>円</span></div></div><div id="d-i"><div class="lbl"><label for="i">預金の金利（年）</label> <button type="button" class="i" data-tip="銀行のページに出ている、税金を引く前の年利です。利息にかかる20.315%の税金は、このツールが引きます。" aria-label="説明">i</button></div><div class="tm"><input id="i" type="number" inputmode="decimal" step="any" placeholder="例: 0.3"><span>%</span></div></div></div><div id="q3" class="g2"><div id="d-w"><div class="lbl"><label for="w">いまの給料（月）</label> <button type="button" class="i" data-tip="手取りでも、税金を引く前の額でもかまいません。バイト代でも使えます。" aria-label="説明">i</button></div><div class="tm"><input id="w" type="number" inputmode="decimal" step="any" placeholder="例: 250000"><span>円</span></div></div><div id="d-g"><div class="lbl"><label for="g">給料の上がり方（年）</label> <button type="button" class="i" data-tip="1年で何%上がりそうかです。25万円が25万5千円になるなら、2%です。下がるときは -1 のように入れます。" aria-label="説明">i</button></div><div class="tm"><input id="g" type="number" step="any" placeholder="例: 2"><span>%</span></div></div></div><div id="q4" class="g2"><div id="d-a"><div class="lbl"><label for="a">昔の値段</label> <button type="button" class="i" data-tip="前に買ったときの値段です。" aria-label="説明">i</button></div><div class="tm"><input id="a" type="number" inputmode="decimal" step="any" placeholder="例: 100"><span>円</span></div></div><div id="d-b"><div class="lbl"><label for="b">いまの値段</label> <button type="button" class="i" data-tip="同じ物の、いまの値段です。量がへっているときは、1gあたりの値段でくらべると正確です。" aria-label="説明">i</button></div><div class="tm"><input id="b" type="number" inputmode="decimal" step="any" placeholder="例: 130"><span>円</span></div></div></div><div id="d-r"><div class="lbl"><label for="r">物価の上がり方（年）</label> <button type="button" class="i" data-tip="物の値段が1年で平均何%上がるかです。下がるときは -1 のように入れます。先のことは誰にもわからないので、いくつか変えて見くらべてください。" aria-label="説明">i</button></div><div class="tm"><input id="r" type="number" step="any" placeholder="例: 2"><span>%</span></div></div><div class="quick" data-to="r" style="margin-top:6px" id="qr"><button type="button" data-v="1">1%</button><button type="button" data-v="2">2% 日銀の目標</button><button type="button" data-v="2.3">2.3% 最近5年の平均</button><button type="button" data-v="3.2">3.2% 2025年</button></div><div><div id="d-y"><div class="lbl"><label for="y">何年後</label> <button type="button" class="i" data-tip="これから何年たったときを見たいかです。100年まで入れられます。" aria-label="説明">i</button></div><div class="tm"><input id="y" type="number" inputmode="decimal" step="any" placeholder="例: 10"><span>年</span></div></div><div class="quick" data-to="y" style="margin-top:6px" id="qy"><button type="button" data-v="5">5年</button><button type="button" data-v="10">10年</button><button type="button" data-v="20">20年</button><button type="button" data-v="30">30年</button></div></div></div><div class="res" id="res" aria-live="polite"></div><details class="opts"><summary style="cursor:pointer;font-weight:700">最近の物価の上がり方（全国・1年の平均）</summary><div class="tw"><table><tr><th>年</th><th>前の年とくらべて</th></tr><tr><td>2020年</td><td>0.0%</td></tr><tr><td>2021年</td><td>−0.2%</td></tr><tr><td>2022年</td><td>＋2.5%</td></tr><tr><td>2023年</td><td>＋3.2%</td></tr><tr><td>2024年</td><td>＋2.7%</td></tr><tr><td>2025年</td><td>＋3.2%</td></tr></table></div><div class="note">総務省の消費者物価指数（総合）。2026年11月は、前の年の同じ月より＋2.5%（2026年12月18日発表）。</div></details>
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>100万円は、10年後も100万円のまま？</h2>
+<p>コンビニのおにぎりを手に取って、「あれ、前は100円くらいじゃなかった？」と思ったことはありませんか。物の値段が全体に上がっていくことを<mark class="t">インフレ</mark>といいます。通帳の数字は同じでも、買える物はじわじわへっていきます。<mark class="k">お金は「数字」と「買える量」の2つで見ると、本当のねうちがわかります。</mark></p>
+<h3>たとえば、年2%で上がると</h3>
+<p>いま1,000円のランチは、10年後に約<b>1,219円</b>。30年後には約<b>1,811円</b>です。逆に、金利0%で置いた100万円は、10年後には、いまの約<b>82万円分</b>しか買えなくなります。1年では小さな差でも、上がった値段にまた上がり分がかかる<mark class="t">複利</mark>の形なので、長くなるほど差が開きます。</p>
+<h3>給料は「明細」より「ねうち」で</h3>
+<p>給料が2%上がっても、物の値段が3%上がれば、暮らしは少し苦しくなります。この、物価の分をのぞいた給料を<mark class="t">実質賃金</mark>といいます。就活で会社をくらべるときも、初任給だけでなく「毎年どれくらい上がるか」を見ておくと、数年後の暮らしが想像しやすくなります。</p>
+<h3>何%を入れればいい？</h3>
+<p>迷ったら<b>2%</b>から始めてください。日本銀行が目標にしている数字です。2020年から2025年までの5年間は、平均すると年2.3%くらいでした。その前の日本は、ほとんど上がらない年が長く続いています。<b>1%・2%・3%の3つで見くらべる</b>と、幅がつかめます。</p>
+<h3>気をつけること</h3>
+<ul><li>これは予想ではなく、「もしこの割合で続いたら」の計算です</li><li>物によって上がり方はちがいます。家賃や食べ物など、自分がよく使うものの上がり方は「昔といま」で調べられます</li><li>投資をすすめるものではありません。すぐ使うお金は、ねうちが少しへっても預金に置くほうが安心です</li></ul>
+<h3>計算のしかた</h3>
+<p>将来の値段＝いまの値段×(1＋上がり方)を年数の分だけかけたもの。いまのお金でのねうち＝将来の金額÷同じ数です。物価の数字は総務省「消費者物価指数」（2025年＝100）、目標の2%は日本銀行のページで確かめました（2026年12月）。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>見たいもの（値段・貯金・給料・昔といま）を選びます。</li><li>金額を入れて、物価の上がり方と年数のボタンを押します。</li><li>大きな数字が答えです。下のグラフと表で、途中の年も見られます。</li></ol>
+  <div class="tips">💡 迷ったら、物価の上がり方は「2%」から。1%や3%に変えて、見くらべてみてください。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+const $=id=>document.getElementById(id);
+const nv=id=>{const v=parseFloat($(id).value);return isFinite(v)?v:0},num=id=>Math.max(0,nv(id));
+const rv=n=>document.querySelector('input[name='+n+']:checked').value;
+const f=(x,d=0)=>{const r=Math.round((x+Math.sign(x)*1e-9)*10**d)/10**d;return (r===0?0:r).toLocaleString('ja-JP',{maximumFractionDigits:d})};
+const tip=(t,x)=>`${t} <button type="button" class="i" data-tip="${x}" aria-label="説明">i</button>`;
+const yen=x=>{const a=Math.abs(x);return a>=1e12?f(x/1e12,2)+'兆円':a>=1e8?f(x/1e8,2)+'億円':a>=1e6?f(x/1e4,a<1e7?1:0)+'万円':f(x)+'円'};
+const TAX=.20315;let share='';
+// 折れ線グラフ。L=[[名前,色,関数,点線]]、Y=年数
+function graph(Y,L,unit){
+  const W=340,H=190,l=8,r=74,t=16,b=24,n=Math.min(60,Math.max(2,Math.ceil(Y))),xs=[...Array(n+1)].map((_,i)=>Y*i/n);
+  const all=L.flatMap(q=>xs.map(q[2])),mx=Math.max(...all),mn=Math.min(...all),pad=(mx-mn||mx*.1)*.12,lo=Math.max(0,mn-pad),hi=mx+pad;
+  const X=x=>l+(W-l-r)*x/Y,Z=v=>t+(H-t-b)*(1-(v-lo)/(hi-lo||1));
+  const ends=L.map((q,i)=>({i,y:Z(q[2](Y))})).sort((p,q)=>p.y-q.y);for(let i=1;i<ends.length;i++)if(ends[i].y-ends[i-1].y<30)ends[i].y=ends[i-1].y+30;
+  const over=ends.length?Math.max(0,ends[ends.length-1].y-(H-b-10)):0;ends.forEach(e=>e.y-=over);
+  let o=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${L.map(q=>q[0]+'は'+f(Y,1)+'年後に'+yen(q[2](Y))).join('、')}"><line x1="${l}" x2="${W-r}" y1="${H-b}" y2="${H-b}" stroke="#cbd5e1"/>`;
+  const st=Y<=5?1:Y<=12?2:Y<=30?5:Y<=60?10:20;for(let x=0;x<=Y+1e-9;x+=st)o+=`<text x="${X(x)}" y="${H-8}" font-size="10.5" fill="#6b7280" text-anchor="${x?'middle':'start'}">${x?x+'年':'いま'}</text>`;
+  L.forEach((q,i)=>{const e=ends.find(z=>z.i===i).y;o+=`<path d="M${xs.map(x=>X(x).toFixed(1)+' '+Z(q[2](x)).toFixed(1)).join('L')}" fill="none" stroke="${q[1]}" stroke-width="2.5"${q[3]?' stroke-dasharray="5 4"':''}/><circle cx="${X(Y)}" cy="${Z(q[2](Y))}" r="3.5" fill="${q[1]}"/><text x="${W-r+8}" y="${e}" font-size="11" fill="${q[1]}" font-weight="700">${q[0]}<tspan x="${W-r+8}" dy="13">${yen(q[2](Y))}</tspan></text>`});
+  return o+'</svg><div class="note">グラフの縦は、変化が見やすいように0から始めていません。</div>'}
+function table(Y,heads,row){
+  const s=Y<=10?1:Y<=30?5:10,a=[];for(let y=s;y<Y-1e-9;y+=s)a.push(y);a.push(Y);
+  return `<div class="tw"><table><tr><th></th>${heads.map(h=>'<th>'+h+'</th>').join('')}</tr>${a.map(y=>`<tr class="${y===Y?'on':''}"><td>${f(y,1)}年後</td>${row(y).map(v=>'<td>'+v+'</td>').join('')}</tr>`).join('')}</table></div>`}
+function calc(){
+  const m=rv('mode'),Y=num('y'),r=nv('r')/100,put=t=>$('res').innerHTML=t,ask=t=>put(`<div class="sub" style="margin:0">${t}</div>`);share='';
+  [1,2,3,4].forEach(i=>$('q'+i).hidden=m!==String(i));$('d-r').hidden=$('qr').hidden=m==='4';
+  document.querySelector('label[for=y]').textContent=m==='4'?'何年でそうなったか':'何年後';
+  if(m!=='4'&&(r<=-.5||r>.3))return put('<p class="warn" style="margin:0">上がり方は、-50%より大きく30%までの数字で入れてください。</p>');
+  if(Y>100)return put('<p class="warn" style="margin:0">年数は100年までで入れてください。</p>');
+  const P=y=>(1+r)**y,rt=f(r*100,2);
+  if(m==='1'){const p=num('p');if(!p||!Y)return ask('いまの値段と年数を入れると、将来の値段が出ます。');
+    const F=y=>p*P(y),e=F(Y),d=r>0?Math.log(2)/Math.log(1+r):0;
+    put(`<div class="lb">${tip(`${f(Y,1)}年後の値段`,'毎年同じ割合で上がりつづけるとして計算しています。去年上がった分にも、また上がり分がかかります。')}</div><div class="big">${yen(e)}</div><div class="sub">${r?`いま ${yen(p)} の物が、年${f(Math.abs(r)*100,2)}%で${r<0?'下がる':'上がる'}と、<b>${yen(Math.abs(e-p))} ${e<p?'安く':'高く'}</b>なります（${f(e/p,2)}倍）。`:'上がり方が0%なので、値段は変わりません。'}${d&&d<=200?`<br>値段が2倍になるまで、約 <b>${f(d)}年</b>です。`:''}</div>`+graph(Y,[['値段','#1d4ed8',F]])+table(Y,['値段','いまとの差'],y=>[yen(F(y)),(F(y)<p?'−':'＋')+yen(Math.abs(F(y)-p))]));
+    share=`いま${yen(p)}の物が、年${rt}%で変わると${f(Y,1)}年後は ${yen(e)}`}
+  if(m==='2'){const s=num('s'),i=num('i')/100;if(!s||!Y)return ask('いまの貯金と年数を入れると、将来のねうちが出ます。');
+    if(i>.5)return put('<p class="warn" style="margin:0">預金の金利は50%までで入れてください。</p>');
+    const N=y=>s*(1+i*(1-TAX))**y,R=y=>N(y)/P(y),e=R(Y),d=e-s;
+    put(`<div class="lb">${tip(`${f(Y,1)}年後のねうち（いまのお金で）`,'通帳の数字ではなく、「いまの値段の物で、どれくらい買えるか」に直した金額です。')}</div><div class="big">${yen(e)}<small> 分</small></div><div class="sub">通帳の数字は <b>${yen(N(Y))}</b>${i?'（税金を引いた利息ふくむ）':'のまま'}。${Math.abs(d)/s<5e-4?'買える物の量は、いまとほぼ同じです。':`${d<0?'でも':''}買える物の量は、いまより <b>${f(Math.abs(d)/s*100,1)}% ${d<0?'へります':'ふえます'}</b>。`}</div>`+graph(Y,[['通帳の数字','#64748b',N,1],['ねうち','#1d4ed8',R]])+(r>0?`<div class="sub">ねうちをへらさないために必要な金利は、年 <b>${f(r/(1-TAX)*100,2)}%</b>${tip('',`利息からは${f(TAX*100,3)}%の税金が引かれるので、物価の上がり方より少し高い金利が必要です。`)}</div>`:'')+table(Y,['通帳の数字','ねうち'],y=>[yen(N(y)),yen(R(y))]));
+    share=`貯金${yen(s)}は、物価が年${rt}%で変わると${f(Y,1)}年後に いまの ${yen(e)}分のねうち`}
+  if(m==='3'){const w=num('w'),g=nv('g')/100;if(!w||!Y)return ask('いまの給料と年数を入れると、物価を引いた「実質の給料」が出ます。');
+    if(g<=-.5||g>1)return put('<p class="warn" style="margin:0">給料の上がり方は、-50%より大きく100%までの数字で入れてください。</p>');
+    const N=y=>w*(1+g)**y,R=y=>N(y)/P(y),e=R(Y),d=e-w;
+    put(`<div class="lb">${tip(`${f(Y,1)}年後の給料のねうち（いまのお金で）`,'ニュースで聞く「実質賃金」と同じ考え方です。給料がふえた分から、物の値段が上がった分をのぞいて、買える量で見ます。')}</div><div class="big">${yen(e)}<small> 分</small></div><div class="sub">明細の数字は <b>${yen(N(Y))}</b>。${Math.abs(d)/w<5e-4?'物価と同じだけ上がるので、暮らしは変わりません。':`買える物の量は、いまより <b>${f(Math.abs(d)/w*100,1)}% ${d<0?'へります':'ふえます'}</b>。`}<br>いまと同じ暮らしに必要な給料は <b>${yen(w*P(Y))}</b> です。</div>`+graph(Y,[['明細の数字','#64748b',N,1],['ねうち','#1d4ed8',R]])+table(Y,['明細','ねうち'],y=>[yen(N(y)),yen(R(y))]));
+    share=`給料${yen(w)}が年${f(g*100,2)}%、物価が年${rt}%で変わると、${f(Y,1)}年後は いまの ${yen(e)}分のねうち`}
+  if(m==='4'){const a=num('a'),b=num('b');if(!a||!b||!Y)return ask('昔の値段・いまの値段・年数を入れると、1年あたり何%上がったかが出ます。');
+    const q=(b/a)**(1/Y)-1,F=y=>b*(1+q)**y;
+    put(`<div class="lb">${tip('1年あたりの上がり方','全体の上がり方を年数で割った数ではありません。「毎年同じ割合で上がった」として出した平均です。')}</div><div class="big">${q>5e-5?'＋':''}${f(q*100,2)}%<small> ／年</small></div><div class="sub">${f(Y,1)}年間の合計では <b>${b>=a?'＋':'−'}${f(Math.abs(b/a-1)*100,1)}%</b>（${f(b/a,2)}倍）。</div><div class="sub">この先も同じように変わると</div>${table(30,['値段'],y=>[yen(F(y))])}<div class="note">過去と同じように続くとはかぎりません。目安として見てください。</div>`);
+    share=`${yen(a)}→${yen(b)}（${f(Y,1)}年）は、1年あたり ${f(q*100,2)}%`}
+}
+document.querySelectorAll('.quick').forEach(q=>q.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=$(q.dataset.to);i.value=b.dataset.v;i.dispatchEvent(new Event('input',{bubbles:true}));i.dispatchEvent(new Event('change',{bubbles:true}))}));
+document.querySelector('main').addEventListener('input',calc);document.querySelector('main').addEventListener('change',calc);window.addEventListener('load',calc);calc();
+window.btShare=()=>share;
+
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
