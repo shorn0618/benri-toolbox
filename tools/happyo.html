@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>グループ発表の役割分担表・進捗表を作成｜ガントチャート、担当決め、しめきり管理 | べんりツール箱</title>
+<meta name="description" content="グループ発表・グループレポートの役割分担と予定表を自動で作成！本番の日と名前を入れるだけで、作業・担当・しめきりが決まり、おくれている所も色でわかります。リンク・画像・文字で共有可能。無料、登録なし。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.note{font-size:.85rem;color:var(--sub)}
+.opts>div{min-width:0}
+.opts h3{font-size:.95rem;margin:4px 0 0;display:flex;align-items:center;gap:6px}
+.md{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0 12px}
+.md.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.md label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-align:center;min-height:46px;padding:6px 4px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:700;font-size:.9rem;line-height:1.35;cursor:pointer}
+.md small{font-weight:500;font-size:.72rem;color:var(--sub)}
+.md input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0}
+.md label:has(input:checked){background:var(--accent);color:#fff;border-color:var(--accent)}
+.md label:has(input:checked) small{color:#dbeafe}
+.md label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts .md{margin:0}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g2>div{min-width:0}
+.tm{display:flex;align-items:center;gap:6px}
+.opts .tm input{width:100%;min-width:0;font-size:16px}
+.opts select{width:100%;font-size:16px}
+.tm span{flex:none;font-size:.9rem;white-space:nowrap}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.quick button{padding:6px 11px;font-size:.84rem;min-height:36px;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.7rem;font-weight:800;color:#1d4ed8;line-height:1.35;overflow-wrap:anywhere}
+.res .big small{font-size:.95rem;font-weight:600;color:var(--sub)}
+.res .sub{margin:6px 0 0;font-size:.92rem;line-height:1.8}
+.res svg{display:block;width:100%;height:auto;margin:10px 0 2px}
+.res ol,.res ul{margin:8px 0 0;padding-left:1.4em;line-height:1.8;font-size:.95rem}
+.warn{color:#b45309;font-weight:700;line-height:1.6;margin:6px 0 0;font-size:.92rem}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+.tw table{width:100%;border-collapse:collapse;font-size:.9rem}
+.tw th,.tw td{border-bottom:1px solid var(--line);padding:8px;text-align:right;white-space:nowrap}
+.tw th:first-child,.tw td:first-child{text-align:left}
+.tw th{background:#f8fafc;color:var(--sub);font-size:.8rem}
+.tw tr:last-child td{border-bottom:0}
+.tw tr.on td{background:#eff6ff;font-weight:700}
+.md.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g2{align-items:end}
+@media(max-width:350px){.md label{font-size:.8rem}.md small{font-size:.66rem}}
+[hidden]{display:none!important}.opts input[type=text],.opts input[type=date]{width:100%;min-width:0;font-size:16px;min-height:44px;-webkit-appearance:none;appearance:none}.sbtn{background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;font-weight:700;min-height:44px;width:100%}.ar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.quick button{min-height:42px}
+#mm{display:flex;flex-wrap:wrap;gap:6px}.mb{display:inline-flex;align-items:center;gap:2px;border:2px solid var(--c);border-radius:999px;padding:0 2px 0 12px;font-weight:700;font-size:.9rem}.mb button{background:none;color:var(--sub);border:0;padding:0;min-height:36px;width:34px;font-size:1.1rem}
+#ws{display:grid;gap:10px}.wk{border:1px solid var(--line);border-radius:12px;padding:8px;min-width:0}.hd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;width:100%;background:none;color:inherit;border:0;padding:4px;text-align:left;font-weight:500}.wn{font-weight:700;overflow-wrap:anywhere}.wp{font-size:.8rem;font-weight:700;color:var(--sub)}.wp.s1{color:#b45309}.wp.s2{color:#b91c1c}.hd small{grid-column:1/-1;color:var(--sub);font-size:.82rem}.ci{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+.pg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:4px}.pg button,.wc button{background:#fff;color:#334155;border:1px solid var(--line);border-radius:8px;padding:4px 2px;min-height:40px;font-size:.78rem;font-weight:700}.pg [aria-pressed=true],.wc [aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.ed{display:grid;gap:10px;margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}.ed label,.wl{font-size:.84rem;font-weight:700;color:var(--sub)}.wc{display:flex;flex-wrap:wrap;gap:6px}.wc button{padding:4px 14px;font-size:.88rem}.eb{display:grid;grid-template-columns:1fr 1fr;gap:8px}.eb .del{color:#b91c1c;border-color:#fecaca}
+.bar{height:12px;border-radius:6px;background:#e2e8f0;overflow:hidden}.bar i{display:block;height:100%;background:#2563eb}.sb{display:grid;gap:8px}#sx{width:100%;font-size:16px}#cl{margin:4px 0 12px}
+@media(max-width:350px){.pg button{font-size:.7rem}}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>グループ発表の役割と進みぐあい表</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">本番の日と名前を入れるだけ！作業・担当・しめきりを自動で決めて、おくれている所を色で知らせます。</p>
+<div class="res" id="gt" hidden><div class="lb">📩 受けとった予定表です</div><p class="note" id="gm"></p><div class="eb"><button type="button" class="sbtn" id="gn">見るのをやめる</button><button type="button" id="gy">この端末に保存</button></div></div><div class="opts"><h3>1. いつが本番？ <button type="button" class="i" data-tip="発表の日や、しめきりの日を入れます。始める日を空けておくと、今日からの予定を作ります。" aria-label="説明">i</button></h3><div><div class="lbl"><label for="t">発表・レポートの名前</label> <button type="button" class="i" data-tip="授業の名前やテーマなどです。画像や、送る文の見出しになります。空けておいてもだいじょうぶです。" aria-label="説明">i</button></div><input type="text" id="t" maxlength="40" autocomplete="off" placeholder="例: 社会学の発表"></div><div class="g2"><div><div class="lbl"><label for="a">始める日</label> <button type="button" class="i" data-tip="準備を始める日です。空けておくと今日になります。" aria-label="説明">i</button></div><input type="date" id="a"></div><div><div class="lbl"><label for="d">本番の日</label> <button type="button" class="i" data-tip="発表する日、または提出のしめきりです。作業は、この前の日までに終わるように作ります。" aria-label="説明">i</button></div><input type="date" id="d"></div></div><p class="warn" id="gh" style="margin:0"></p></div><div class="opts"><h3>2. だれとやる？ <button type="button" class="i" data-tip="名前を入れます。「あおい、はる、りん」のように、点や空白で区切ると、まとめて入ります。10人まで。" aria-label="説明">i</button></h3><div class="ar"><input type="text" id="mn" autocomplete="off" aria-label="メンバーの名前" placeholder="例: あおい、はる、りん"><button type="button" id="ma">入れる</button></div><div id="mm"></div><p class="warn" id="mg" style="margin:0"></p></div><div class="opts"><h3>3. 作業を自動で作る <button type="button" class="i" data-tip="えらぶと、よくある作業を本番までの日数に合わせてならべ、担当も日数がかたよらないように決めます。日数の分け方は、このサイトで決めためやすです。前に作った作業は入れかわります（「1つもどす」でもどせます）。" aria-label="説明">i</button></h3><div class="quick" id="tp"><button type="button" data-v="s">スライドの発表</button><button type="button" data-v="r">グループレポート</button><button type="button" data-v="p">ポスター発表</button></div><p class="note" id="tm" style="margin:0" aria-live="polite"></p><button type="button" class="sbtn" id="go" hidden>📊 予定表を見る</button></div><div class="opts"><div id="wn" hidden><h3>作業のリスト <button type="button" class="i" data-tip="進みぐあいのボタンを押すと、すぐ変わります。作業の名前を押すと、日にちや担当を直せます。" aria-label="説明">i</button></h3></div><div id="ws"></div><button type="button" class="sbtn" id="ad">＋ 作業を自分で足す</button><button type="button" class="sbtn" id="as" hidden>🎲 担当を決めなおす</button><button type="button" class="sbtn" id="un" hidden>↩ 1つもどす</button></div><div class="res" id="out"></div><div class="opts" id="sh" hidden><h3>メンバーに送る <button type="button" class="i" data-tip="リンクには、表の中身がそのまま入ります。このサイトには送られません。リンクを知っている人はだれでも見られるので、フルネームなどは入れないほうが安心です。だれかが直しても、ほかの人の表は変わりません。直したら、もう一度送ってください。" aria-label="説明">i</button></h3><div class="sb"><button type="button" id="s1">💬 文字で送る</button><button type="button" id="s2">🔗 リンクで送る</button><button type="button" id="s3">🖼 画像にする</button></div><p class="note" id="sm" style="margin:0" aria-live="polite"></p><textarea id="sx" hidden readonly rows="4" aria-label="送る文"></textarea></div><button type="button" class="sbtn" id="cl">全部消して、新しく作る</button>
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>「あれ、だれがやるんだっけ？」をなくそう</h2>
+<p>発表の3日前、夜のグループLINE。「スライドってどこまでできた？」「え、わたしじゃないよね？」。返事がこないまま、既読だけがふえていく。グループワークでいちばんこまるのは、作業の量よりも、<b>だれが・いつまでに・何をするか</b>があいまいなことかもしれません。</p>
+<p>このページは、本番の日とメンバーの名前を入れるだけで、作業と担当、しめきりを1枚の表にします。</p>
+<h3>予定表の読み方</h3>
+<p>横にのびた棒が、その作業をする期間です。このような表を<mark class="t">ガントチャート</mark>と言い、会社の仕事でもよく使われます。</p>
+<ul><li>こい色の部分: 終わった分</li><li>赤い点線: 今日</li><li>赤いわく: 期限がすぎた作業</li><li>オレンジのわく: 急いだほうがいい作業</li><li>黄色い帯: 本番の日</li></ul>
+<h3>うまく進めるコツ</h3>
+<ul><li><mark class="k">1つの作業に、担当を1人決める。</mark>2人で手伝うのはかまいませんが、「最後に確かめる人」は1人のほうが、もれがなくなります</li><li>しめきりは、本番の前の日より早くする。直す時間が残ります</li><li>最初の話し合いで、次に集まる日も決めておく</li><li>おくれている人を責めるより、「どこで止まってる？」と聞く。作業を小さく分けると進みやすくなります</li></ul>
+<h3>役割の例</h3>
+<div class="tw"><table class="al"><tr><th>役割</th><th>すること</th></tr><tr><td>まとめ役</td><td>日程を決める、進みぐあいを聞く</td></tr><tr><td>調べる係</td><td>本・論文・データを集め、出典を書きとめる</td></tr><tr><td>スライド係</td><td>見た目と文字の大きさをそろえる</td></tr><tr><td>発表係</td><td>原稿を読み、時間をはかる</td></tr><tr><td>質問係</td><td>聞かれそうなことと、答えを用意する</td></tr></table></div>
+<p>出典をあとから探すのは大変です。集めた人が、本の名前とページをその場で書いておくと、<mark class="t">参考文献</mark>のリストがすぐ作れます。</p>
+<h3>よくある質問</h3>
+<p><b>みんなで同時に直せる？</b><br>同時には直せません。まとめ役の人が1つの表を持ち、直したらリンクを送りなおすのがおすすめです。</p>
+<p><b>名前や予定は、どこかに送られる？</b><br>送られません。この端末の中だけに保存します。「リンクで送る」を使うと、リンクの中に表の中身が入ります。</p>
+<p><b>2つの授業で使いたい</b><br>保存できる表は1つです。もう1つは、「リンクで送る」で自分あてにリンクを残しておくと、あとから開けます。</p>
+
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>本番の日と、メンバーの名前を入れます。</li><li>「スライドの発表」などを押すと、作業と担当が自動で決まります。</li><li>進んだらボタンを押します。表は、文字・リンク・画像で送れます。</li></ol>
+  <div class="tips">💡 作業の名前を押すと、日にちや担当を直せます。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+const $=id=>document.getElementById(id),KEY='benri-happyo-v1',esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const memo=()=>{try{return localStorage.getItem('bt-memo-off')!=='1'}catch{return false}};
+const dn=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||'');return m?Date.UTC(+m[1],m[2]-1,+m[3])/864e5:null},ds=n=>new Date(n*864e5).toISOString().slice(0,10),md=n=>{const d=new Date(n*864e5);return`${d.getUTCMonth()+1}/${d.getUTCDate()}`},wd=n=>'日月火水木金土'[new Date(n*864e5).getUTCDay()],mw=n=>`${md(n)}(${wd(n)})`,today=()=>{const t=new Date();return Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())/864e5};
+const CO=['#2563eb','#c2410c','#047857','#be185d','#7c3aed','#0e7490','#854d0e','#475569','#4d7c0f','#a21caf'],PG=[['まだ',0],['少し',25],['半分',50],['ほぼ',75],['できた',100]];
+// 作業のひな形 [名前, 始まり, 終わり（期間に対する割合）, みんなでやるか]。割合はこのサイトで決めためやす
+const TP={s:[['テーマを決める',0,.12,1],['資料・データを集める',.1,.42],['話の流れを決める',.34,.5,1],['スライドを作る（前半）',.46,.76],['スライドを作る（後半）',.46,.76],['読む原稿を書く',.56,.84],['質問の答えを準備する',.74,.92],['通しで練習する',.86,1,1]],
+r:[['テーマを決める',0,.1,1],['本・論文を集める',.08,.35],['章の組み立てを決める',.28,.4,1],['はじめに・前半を書く',.38,.74],['後半・まとめを書く',.38,.74],['つなげて言葉をそろえる',.72,.88],['参考文献・誤字を確かめる',.84,.95],['全員で読んで提出する',.92,1,1]],
+p:[['テーマを決める',0,.12,1],['調べる・データを集める',.1,.42],['ならべ方を決める',.36,.5,1],['文を書く',.46,.74],['図・グラフを作る',.46,.76],['1枚にまとめる',.7,.86],['印刷する',.84,.94],['説明の練習をする',.88,1,1]]};
+let S={t:'',a:'',d:'',m:[],w:[]},open=-1,got=null,undo=null; // w: {n,s,e,p,h: 'a'=みんな か メンバー番号の配列}
+const clean=o=>{const D=x=>dn(x)!=null?x:'',m=(Array.isArray(o.m)?o.m:[]).slice(0,10).map(x=>String(x).slice(0,12)).filter(Boolean);return{t:String(o.t||'').slice(0,40),a:D(o.a),d:D(o.d),m,w:(Array.isArray(o.w)?o.w:[]).slice(0,30).map(w=>({n:String(w.n||'').slice(0,30),s:D(w.s),e:D(w.e),p:[0,25,50,75,100].includes(w.p)?w.p:0,h:w.h==='a'?'a':(Array.isArray(w.h)?w.h:[]).filter(i=>Number.isInteger(i)&&i>=0&&i<m.length)}))}};
+const save=()=>{if(got||!memo())return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const who=w=>w.h==='a'?'みんな':w.h.length?w.h.map(i=>S.m[i]).join('・'):'担当なし',col=w=>w.h==='a'||w.h.length>1?'#475569':w.h.length?CO[w.h[0]]:'#94a3b8';
+const rng=w=>{const s=dn(w.s),e=dn(w.e);return s==null&&e==null?null:[s??e,Math.max(e??s,s??e)]};
+// 0=ふつう 1=いそぐ（日にちの進みより35ポイント以上おくれ） 2=期限切れ
+const st=w=>{const r=rng(w),t=today();if(!r||w.p===100)return 0;if(t>r[1])return 2;return t>=r[0]&&(t-r[0])/(r[1]-r[0]+1)*100-w.p>=35?1:0};
+const sort=()=>{S.w.sort((a,b)=>{const x=rng(a),y=rng(b);return!x?1:!y?-1:x[0]-y[0]||x[1]-y[1]})};
+const tot=()=>{let a=0,b=0;S.w.forEach(w=>{const r=rng(w),k=r?r[1]-r[0]+1:1;a+=k*w.p;b+=k});return b?Math.round(a/b):0};
+function gantt(png){const L=S.w.filter(rng);if(!L.length)return'';const D=dn(S.d),t=today(),R=L.map(rng),a=Math.min(...R.map(r=>r[0]),dn(S.a)??1e9),b=Math.max(...R.map(r=>r[1]),D??0)+1,n=b-a,X=d=>8+(d-a)/n*324,top=png?58:26,H=top+L.length*36+8;
+  let g='';if(n<=45)for(let d=a;d<b;d++){const k=(d+4)%7;if(k===0||k===6)g+=`<rect x="${X(d).toFixed(1)}" y="${top-4}" width="${(324/n).toFixed(1)}" height="${H-top}" fill="${k?'#eff6ff':'#fef2f2'}"/>`}
+  const sp=[1,2,3,7,14,28,56,112].find(k=>n/k<=9)||200;for(let d=a;d<b;d+=sp)if(D==null||D<a||X(d)<262)g+=`<path d="M${X(d).toFixed(1)} ${top-4}V${H-6}" stroke="#e2e8f0"/><text x="${(X(d)+1).toFixed(1)}" y="${top-9}" fill="#64748b" font-size="9.500">${md(d)}</text>`;
+  if(t>=a&&t<b){const x=X(t+.5).toFixed(1);g+=`<path d="M${x} ${top-4}V${H-6}" stroke="#dc2626" stroke-width="1.500" stroke-dasharray="4 3"/>`}
+  if(D!=null&&D>=a){const x=X(D);g+=`<rect x="${x.toFixed(1)}" y="${top-4}" width="${Math.max(3,324/n).toFixed(1)}" height="${H-top-2}" fill="#fbbf24" opacity=".45"/><text x="332" y="${top-9}" text-anchor="end" font-size="10" font-weight="700" fill="#b45309">${md(D)} 本番</text>`}
+  L.forEach((w,i)=>{const r=R[i],y=top+i*36,x=X(r[0]),W=Math.max(5,X(r[1]+1)-x),c=col(w),s=st(w),nmx=w.n||'（作業の名前なし）',sh=nmx.length>15?nmx.slice(0,14)+'…':nmx,wh=who(w),lab=sh+'　'+(wh.length>12?wh.slice(0,11)+'…':wh),len=[...lab].reduce((q,ch)=>q+(ch.charCodeAt(0)<256?6:10.5),0),tx=Math.max(8,Math.min(x,332-len));
+    g+=`<text x="${tx.toFixed(1)}" y="${y+11}" paint-order="stroke" stroke="#fff" stroke-width="2.500" stroke-linejoin="round" font-size="10.500" font-weight="700" fill="${s===2?'#b91c1c':'#1f2937'}">${esc(sh)}<tspan fill="${c}" dx="6">${esc(wh.length>12?wh.slice(0,11)+'…':wh)}</tspan></text><rect x="${x.toFixed(1)}" y="${y+15}" width="${W.toFixed(1)}" height="13" rx="4" fill="${c}" opacity=".25"/><rect x="${x.toFixed(1)}" y="${y+15}" width="${(W*w.p/100).toFixed(1)}" height="13" rx="4" fill="${c}"/>${s?`<rect x="${x.toFixed(1)}" y="${y+15}" width="${W.toFixed(1)}" height="13" rx="4" fill="none" stroke="${s===2?'#dc2626':'#f59e0b'}" stroke-width="2"/>`:''}${w.p===100&&W>14?`<path d="M${(x+W/2-4).toFixed(1)} ${y+21.5}l3 3 5-6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>`:''}`});
+  return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 ${H}" ${png?`width="1020" height="${H*3}"`:''} role="img" aria-label="作業の予定表" font-family="-apple-system,'Hiragino Sans','Noto Sans CJK JP','Noto Sans JP',sans-serif">${png?`<rect width="340" height="${H}" fill="#fff"/><text x="8" y="20" font-size="13" font-weight="700" fill="#111827">${esc(S.t||'グループ発表の予定')}</text><text x="8" y="35" font-size="9.500" fill="#475569">${mw(t)} の時点・全体の ${tot()}% まで進んだ</text>`:''}${g}</svg>`}
+const tip=(t,x)=>`${t} <button type="button" class="i" data-tip="${x}" aria-label="説明">i</button>`;
+function view(){const D=dn(S.d),t=today(),W=S.w;$('out').hidden=$('go').hidden=!W.length;$('sh').hidden=!W.length;$('as').hidden=!(W.length&&S.m.length);
+  if(W.length){const p=tot(),l=W.filter(w=>st(w)===2),q=W.filter(w=>st(w)===1),nx=W.filter(w=>{const r=rng(w);return r&&w.p<100&&!st(w)&&r[1]-t<=3&&r[1]>=t}),k=D==null?null:D-t,li=w=>`<li><b>${esc(w.n||'（作業の名前なし）')}</b>（${esc(who(w))}・${md(rng(w)[1])}まで）</li>`;
+    $('out').innerHTML=`<div class="lb">${tip('全体の進みぐあい','作業ごとの進みぐあいを、かかる日数の長さで重みをつけて平均しています。')}</div><div class="big">${p}%<small>　${k==null?'':k>0?`本番まであと${k}日`:k===0?'今日が本番です！':'本番は終わりました'}</small></div><div class="bar"><i style="width:${p}%"></i></div>${l.length?`<div class="lb" style="margin-top:8px;color:#b91c1c">期限がすぎた作業</div><ul>${l.map(li).join('')}</ul>`:''}${q.length?`<div class="lb" style="margin-top:8px;color:#b45309">${tip('急いだほうがいい作業','期間の半分がすぎたのに手がついていないなど、日にちの進みより35ポイント以上おくれている作業です。')}</div><ul>${q.map(li).join('')}</ul>`:''}${nx.length?`<div class="lb" style="margin-top:8px">3日以内に期限がくる作業</div><ul>${nx.slice(0,4).map(li).join('')}${nx.length>4?`<li>ほか${nx.length-4}つ</li>`:''}</ul>`:''}<div class="lb" style="margin-top:12px">${tip('予定表','横の棒が、その作業をする期間です。こい色が終わった分。赤いわくは期限がすぎた作業、オレンジのわくは急いだほうがいい作業。赤い点線が今日です。')}</div>${gantt()||'<p class="note">作業に日にちを入れると、予定表が出ます。</p>'}${S.m.length?`<div class="lb" style="margin-top:8px">${tip('1人ずつの分担','「みんな」の作業は数えていません。日数は、担当する作業の期間をたしたものです。2人で担当するときは、半分ずつで数えます。')}</div><div class="tw"><table><tr><th>名前</th><th>作業</th><th>日数</th><th>進み</th></tr>${S.m.map((n,i)=>{const A=W.filter(w=>w.h!=='a'&&w.h.includes(i)),dd=A.reduce((s,w)=>{const r=rng(w);return s+(r?(r[1]-r[0]+1)/w.h.length:0)},0);return`<tr><td><i class="ci" style="background:${CO[i]}"></i>${esc(n)}</td><td>${A.length}つ</td><td>${Math.round(dd*10)/10}日</td><td>${A.length?Math.round(A.reduce((s,w)=>s+w.p,0)/A.length)+'%':'−'}</td></tr>`}).join('')}</table></div>`:''}`}
+  $('gh').textContent=D!=null&&dn(S.a)!=null&&dn(S.a)>=D?'始める日は、本番より前にしてください。':'';save()}
+const line=w=>{const r=rng(w);return`<span class="wn">${esc(w.n||'（作業の名前なし）')}</span><span class="wp ${['','s1','s2'][st(w)]}">${PG.find(x=>x[1]===w.p)[0]}</span><small><i class="ci" style="background:${col(w)}"></i>${esc(who(w))}　${r?`${r[0]===r[1]?'':md(r[0])+'〜'}${mw(r[1])}`:'日にちなし'}</small>`};
+const prog=(w,i)=>`<div class="pg" role="group" aria-label="進みぐあい">${PG.map(x=>`<button type="button" data-p="${x[1]}" aria-pressed="${w.p===x[1]}">${x[0]}</button>`).join('')}</div>`;
+function list(){$('mm').innerHTML=S.m.map((n,i)=>`<span class="mb" style="--c:${CO[i]}">${esc(n)}<button type="button" data-x="${i}" aria-label="${esc(n)}を消す">×</button></span>`).join('')||'<span class="note">まだいません。</span>';
+  $('ws').innerHTML=S.w.map((w,i)=>`<div class="wk" data-i="${i}"><button type="button" class="hd" aria-expanded="${open===i}">${line(w)}</button>${prog(w,i)}${open===i?`<div class="ed"><label>作業の名前<input type="text" data-f="n" maxlength="30" value="${esc(w.n)}"></label><div class="g2"><label>始める日<input type="date" data-f="s" value="${w.s}"></label><label>終わる日<input type="date" data-f="e" value="${w.e}"></label></div><div class="wl">だれがやる？</div><div class="wc"><button type="button" data-w="a" aria-pressed="${w.h==='a'}">みんな</button>${S.m.map((n,k)=>`<button type="button" data-w="${k}" aria-pressed="${w.h!=='a'&&w.h.includes(k)}">${esc(n)}</button>`).join('')}</div><div class="eb"><button type="button" class="sbtn del">この作業を消す</button><button type="button" class="cl2">とじる</button></div></div>`:''}</div>`).join('');
+  $('wn').hidden=!S.w.length;$('ad').disabled=S.w.length>=30;$('un').hidden=!undo;view()}
+const top3=()=>{$('t').value=S.t;$('a').value=S.a;$('d').value=S.d};
+$('ws').addEventListener('click',e=>{const k=e.target.closest('.wk');if(!k)return;const i=+k.dataset.i,w=S.w[i],b=e.target.closest('button');if(!b)return;
+  if(b.dataset.p!=null){w.p=+b.dataset.p;k.querySelectorAll('[data-p]').forEach(x=>x.setAttribute('aria-pressed',x===b));k.querySelector('.hd').innerHTML=line(w);view()}
+  else if(b.dataset.w){if(b.dataset.w==='a')w.h=w.h==='a'?[]:'a';else{const n=+b.dataset.w,h=w.h==='a'?[]:w.h;w.h=h.includes(n)?h.filter(x=>x!==n):[...h,n].sort()}k.querySelectorAll('[data-w]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.w==='a'?w.h==='a':w.h!=='a'&&w.h.includes(+x.dataset.w)));k.querySelector('.hd').innerHTML=line(w);view()}
+  else if(b.classList.contains('del')){undo=JSON.stringify(S);S.w.splice(i,1);open=-1;list()}
+  else{const x=open===i?null:w;sort();open=x?S.w.indexOf(x):-1;list()}});
+$('ws').addEventListener('input',e=>{const f=e.target.dataset.f;if(!f)return;const k=e.target.closest('.wk'),w=S.w[+k.dataset.i];w[f]=e.target.value;if(f==='s'&&w.s&&w.e&&w.e<w.s){w.e=w.s;k.querySelector('[data-f=e]').value=w.e}if(f==='e'&&w.s&&w.e&&w.e<w.s){w.s=w.e;k.querySelector('[data-f=s]').value=w.s}k.querySelector('.hd').innerHTML=line(w);view()});
+['t','a','d'].forEach(i=>$(i).addEventListener('input',()=>{S[i]=$(i).value;view()}));
+const addM=()=>{const v0=$('mn').value.split(/[、,\s　]+/).map(x=>x.trim().slice(0,12)).filter(Boolean),z=v0.filter((x,i)=>!S.m.includes(x)&&v0.indexOf(x)===i),v=z;$('mg').textContent=S.m.length+v.length>10?'メンバーは10人までです。':v.length<v0.length?'同じ名前は1人分だけ入れました。同じ名前の人がいるときは、「はるA」「はるB」のように分けてください。':'';S.m=[...S.m,...v].slice(0,10);$('mn').value='';list()};
+$('ma').onclick=addM;$('mn').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();addM()}});
+$('mm').onclick=e=>{const b=e.target.closest('[data-x]');if(!b)return;undo=JSON.stringify(S);const i=+b.dataset.x;S.m.splice(i,1);S.w.forEach(w=>{if(w.h!=='a')w.h=w.h.filter(x=>x!==i).map(x=>x>i?x-1:x)});list()};
+// 日数の合計がかたよらないように、長い作業から、いま少ない人へ
+function assign(){const L=S.m.map(()=>0),o=S.m.map((_,i)=>i).sort(()=>Math.random()-.5);S.w.filter(w=>w.h!=='a').sort((a,b)=>{const l=w=>{const r=rng(w);return r?r[1]-r[0]+1:1};return l(b)-l(a)}).forEach(w=>{const r=rng(w),i=o.reduce((x,y)=>L[y]<L[x]?y:x);L[i]+=r?r[1]-r[0]+1:1;w.h=[i]})}
+$('tp').onclick=e=>{const b=e.target.closest('button');if(!b)return;const D=dn(S.d);if(D==null){$('tm').textContent='先に「本番の日」を入れてください。';$('d').focus();return}if(!S.a){S.a=ds(Math.min(today(),D-1));top3()}const A=dn(S.a),n=D-A;if(n<1){$('tm').textContent='始める日を、本番より前にしてください。';return}
+  if(S.w.length)undo=JSON.stringify(S);S.w=TP[b.dataset.v].map(([nm,x,y,all])=>{const s=A+Math.min(n-1,Math.floor(x*n)),e=Math.max(s,A+Math.min(n-1,Math.ceil(y*n)-1));return{n:nm,s:ds(s),e:ds(e),p:0,h:all?'a':[]}});if(S.m.length)assign();sort();open=-1;$('tm').textContent=`${S.w.length}つの作業を作りました。名前や日にちは、押すと直せます。`+(n<5?'日数が短いので、同じ日に重なる作業があります。':'')+(S.m.length?'':'メンバーを入れると、担当も決められます。');list()};
+$('as').onclick=()=>{undo=JSON.stringify(S);assign();list()};
+$('ad').onclick=()=>{S.w.push({n:'',s:'',e:'',p:0,h:[]});open=S.w.length-1;list();const x=$('ws').querySelector('[data-f=n]');if(x)x.focus()};
+$('un').onclick=()=>{if(undo){S=clean(JSON.parse(undo));undo=null;open=-1;top3();list()}};
+$('go').onclick=()=>$('out').scrollIntoView({behavior:'smooth',block:'start'});
+let ca=0;$('cl').onclick=()=>{if(!ca){ca=1;$('cl').textContent='もう一度押すと、全部消えます';setTimeout(()=>{ca=0;$('cl').textContent='全部消して、新しく作る'},3000);return}ca=0;$('cl').textContent='全部消して、新しく作る';undo=JSON.stringify(S);S=clean({});open=-1;$('tm').textContent='';top3();list()};
+// ---- 送る ----
+const text=()=>{const D=dn(S.d),L=w=>{const r=rng(w);return`・${w.n||'（名前なし）'}${r?`（${mw(r[1])}まで）`:''}${w.p===100?' ✅':w.p?` ${w.p}%`:''}${st(w)===2?' ⚠️期限すぎ':''}`},o=[`📋 ${S.t||'グループ発表'}${D!=null?`\n本番 ${mw(D)}${D>today()?`（あと${D-today()}日）`:''}`:''}\n全体の進み ${tot()}%`],A=S.w.filter(w=>w.h==='a');if(A.length)o.push('【みんな】\n'+A.map(L).join('\n'));S.m.forEach((n,i)=>{const B=S.w.filter(w=>w.h!=='a'&&w.h.includes(i));if(B.length)o.push(`【${n}】\n`+B.map(L).join('\n'))});const N=S.w.filter(w=>w.h!=='a'&&!w.h.length);if(N.length)o.push('【担当がまだ】\n'+N.map(L).join('\n'));return o.join('\n\n')};
+const msg=t=>{$('sm').textContent=t},copy=async(t,ok)=>{try{await navigator.clipboard.writeText(t);msg(ok)}catch{$('sx').hidden=false;$('sx').value=t;$('sx').select();msg('下の文を長押しして、コピーしてください。')}},send=async(o,ok)=>{if(/iP|Android/.test(navigator.userAgent)&&navigator.share){try{await navigator.share(o);return}catch(e){if(e.name==='AbortError')return}}copy([o.text,o.url].filter(Boolean).join('\n'),ok)};
+$('s1').onclick=()=>send({text:text()},'文字でコピーしました。LINEなどにはりつけられます。');
+$('s2').onclick=()=>{const b=btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(S)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');send({text:`${S.t||'グループ発表'}の予定表`,url:location.href.split(/[?#]/)[0]+'#l='+b},'リンクをコピーしました。開いた人は、同じ表を見られます。')};
+$('s3').onclick=()=>{const s=gantt(1);if(!s){msg('作業に日にちを入れると、画像を作れます。');return}const m=new Image();m.onload=()=>{const c=document.createElement('canvas');c.width=m.width;c.height=m.height;c.getContext('2d').drawImage(m,0,0);c.toBlob(async b=>{const f=new File([b],'yotei.png',{type:'image/png'});if(/iP|Android/.test(navigator.userAgent)&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]})}catch{}return}const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='yotei.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9e3);msg('画像を保存しました。')})};m.onerror=()=>msg('画像を作れませんでした。');m.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s)};
+// ---- はじめ ----
+let mine=null;try{const o=memo()&&JSON.parse(localStorage.getItem(KEY));if(o)mine=clean(o)}catch{}if(mine)S=mine;
+function hash(){const h=/^#l=([\w-]+)$/.exec(location.hash);if(!h)return;try{got=clean(JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(h[1].replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)))));S=got;$('gt').hidden=false;$('gm').textContent=mine&&mine.w.length?'この端末には、前に作った表があります。保存すると、その表は受けとった表に入れかわります。':'まだこの端末には保存していません。'}catch{got=null;$('tm').textContent='リンクがとちゅうで切れているようです。もう一度送ってもらってください。'}open=-1;top3();list()}
+$('gy').onclick=()=>{got=null;mine=S;$('gt').hidden=true;history.replaceState(null,'',location.pathname);save()};$('gn').onclick=()=>{got=null;S=mine||clean({});$('gt').hidden=true;history.replaceState(null,'',location.pathname);open=-1;top3();list()};
+addEventListener('hashchange',hash);top3();list();hash();
+
+</script>
+<script src="../common.js"></script>
+</body>
+</html>

@@ -58,6 +58,7 @@
     ['kiso-taisha.html','基礎代謝・消費カロリー計算','基礎代謝と1日の消費カロリー、目標体重までの1日の目安カロリーも！','health','きそたいしゃ 基礎代謝 代謝 たいしゃ 消費カロリー しょうひかろりー カロリー かろりー kcal ダイエット 痩せる やせる 減量 摂取カロリー 運動 メッツ'],
     ['seikatsuhi.html','一人暮らしの生活費シミュレーション','家賃・食費・光熱費などの1か月の予算と、手取りに対する割合・毎月の残り','money univ','せいかつひ 生活費 一人暮らし ひとりぐらし 家計 かけい 予算 よさん 家賃 やちん 食費 しょくひ 光熱費 仕送り しおくり 新生活 家計簿 節約 せつやく'],
     ['speech.html','スピーチ・発表の時間計算','原稿は何分？〇分で何文字？1分300字のめやす、段落ごとの時間も！','date univ','すぴーち スピーチ 発表 はっぴょう プレゼン ぷれぜん 原稿 げんこう 読み上げ よみあげ 何分 何文字 1分300字 自己紹介 じこしょうかい 面接 めんせつ ゼミ 時間配分'],
+    ['happyo.html','グループ発表の役割と進みぐあい表','本番の日と名前を入れるだけ！作業・担当・しめきりを自動で決めて、予定表に。リンクや画像で共有も可能。','univ','ぐるーぷ グループ発表 グループワーク 役割分担 担当 プレゼン 進捗 ガントチャート スケジュール ゼミ 共同レポート'],
     ['keigo.html','敬語の言いかえとチェック','「言う」「行く」などを尊敬語・謙譲語に言いかえ。文を入れると二重敬語やバイト敬語を見つけて直します！場面のクイズつき。','univ moji','けいご 敬語 尊敬語 謙譲語 丁寧語 二重敬語 バイト敬語 言い換え ビジネス 就活 面接 電話 メール させていただく'],
     ['jikan-keisan.html','時間の計算（足し算・引き算）','〇時間〇分の合計・差、〇時の〇分後は何時？、〇時から〇時までは何時間？','date sansu','じかんけいさん 時間 じかん 足し算 たしざん 引き算 ひきざん 合計 ごうけい 何時間 何分後 なんぷんご 時刻 じこく 60進法 小数の時間 動画の長さ 小2 小3 算数'],
     ['teiki.html','定期券は得？比較','定期とICの毎回払いはどちらが安い？何日以上通えば定期が得か','money univ','ていき 定期 定期券 ていきけん 通学定期 通勤定期 ic ICカード 運賃 うんちん 交通費 こうつうひ 電車 でんしゃ バス 損益分岐 何日 週3 3か月定期 6か月定期 お得'],
@@ -332,6 +333,7 @@
   'kiso-taisha.html':['#ec4899',`<path d="M24 6c2 7 11 11 11 22a11 11 0 01-22 0c0-6 3-9 5-12 1 4 3 5 4 5 0-6-1-10 2-15z" fill="#fff"/><path d="M24 26c1 3 5 5 5 9a5 5 0 01-10 0c0-3 2-5 3-7 .5 1.5 1.5 2 2 2z" fill="#fde68a"/>`],
   'seikatsuhi.html':['#10b981',`<path d="M8 22L24 9l16 13" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 20v19h24V20" fill="#fff"/><circle cx="24" cy="30" r="7" fill="#a7f3d0"/><path d="M24 30V23a7 7 0 016.6 9.3z" fill="#fde68a"/>`],
   'speech.html':['#f97316',`<rect x="12" y="6" width="12" height="20" rx="6" fill="#fff"/><path d="M8 20a10 10 0 0020 0M18 30v7M12 38h12" ${S}/><circle cx="35" cy="33" r="9" fill="#fde68a" stroke="#fff" stroke-width="2.4"/><path d="M35 28v5l3 2" fill="none" stroke="#c2410c" stroke-width="2.2" stroke-linecap="round"/>`],
+  'happyo.html':['#3b82f6',`<rect x="6" y="7" width="36" height="34" rx="4" fill="#fff"/><path d="M15 7v34M24 7v34M33 7v34" stroke="#dbeafe" stroke-width="1.500"/><rect x="9" y="13" width="14" height="5" rx="2.500" fill="#60a5fa"/><rect x="16" y="21.500" width="15" height="5" rx="2.500" fill="#f59e0b"/><rect x="25" y="30" width="14" height="5" rx="2.500" fill="#34d399"/><path d="M28 10v28" stroke="#dc2626" stroke-width="1.800" stroke-dasharray="3 2.500"/>`],
   'keigo.html':['#3b82f6',`<path d="M7 10h24a4 4 0 014 4v11a4 4 0 01-4 4H18l-7 6v-6H7a4 4 0 01-4-4V14a4 4 0 014-4z" fill="#fff"/><path d="M9 17h20M9 22h13" stroke="#93c5fd" stroke-width="2.600" stroke-linecap="round"/><circle cx="36" cy="33" r="9" fill="#fde68a"/><path d="M32 33l3 3 5.500-6" stroke="#b45309" stroke-width="2.600" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`],
   'jikan-keisan.html':['#f97316',`<circle cx="20" cy="24" r="14" fill="#fff"/><path d="M20 15v9l6 4" fill="none" stroke="#f97316" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="36" cy="34" r="8" fill="#fde68a" stroke="#fff" stroke-width="2.4"/><path d="M36 30v8M32 34h8" stroke="#c2410c" stroke-width="2.6" stroke-linecap="round"/>`],
   'teiki.html':['#10b981',`<rect x="6" y="12" width="36" height="24" rx="4" fill="#fff"/><rect x="6" y="17" width="36" height="5" fill="#a7f3d0"/><path d="M12 30h10" stroke="#10b981" stroke-width="2.6" stroke-linecap="round"/><circle cx="34" cy="30" r="6" fill="#fde68a" stroke="#fff" stroke-width="2"/><path d="M31.5 30l2 2 3.5-3.5" fill="none" stroke="#047857" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`],
@@ -524,7 +526,7 @@
     ['kaimono','買い物・貯金・生活費','割引、割り勘、ローン','chokin',[['買い物','waribiki shohizei tanka tsuhan warikan gaika yubin'],['毎月のお金','kyuryobi seikatsuhi shokuhi denki subsc teiki gasoline kuruma hikkoshi ido'],['貯める・借りる','chokin bukka tsumitate kabu oshikatsu loan bunkatsu shogakukin'],['売る','furima nedan']]],
     ['hoken','もしものお金','保険、年金、相続','kougaku',[['仕事を休む・やめる','shitsugyo shobyo'],['病院・出産','kougaku shussan'],['保険料と年金','kenpo-hikaku nenkin-menjo nenkin'],['相続','touki souzokubun']]],
     ['study','勉強','数学、理科、国語、社会、英語','benkyo-keikaku',[]],
-    ['univ','大学・就活','単位、レポート、適性検査','gpa',[['単位と出席','gpa sotsugyo-tani shusseki mokuhyo-ten jikanwari'],['レポート・発表','sankou bunsho-check speech eigo-words typing prompt mail-bun keigo'],['就活','shukatsu tekisei anzan rirekisho shoumei']]],
+    ['univ','大学・就活','単位、レポート、適性検査','gpa',[['単位と出席','gpa sotsugyo-tani shusseki mokuhyo-ten jikanwari'],['レポート・発表','sankou bunsho-check speech happyo eigo-words typing prompt mail-bun keigo'],['就活','shukatsu tekisei anzan rirekisho shoumei']]],
     ['math','算数・数学','小1から高校・大学まで','sankakukansu',[],'study'],
     ['date','日付・時間','何日後、和暦、タイマー','nissu',[['日付','nissu youbi wareki nenrei kinenbi hinode'],['時間','timer jikan-keisan jisa schedule ichinichi']]],
     ['moji','文字・文章','文字数、変換、差分','moji-count',[['数える・しらべる','moji-count haiku sabun'],['変換・整える','zenkaku seikei hyo romaji morse jusho tsuzuri kansuji renban']]],
@@ -859,6 +861,7 @@
         'kiso-taisha.html':[['基礎代謝 代謝 消費カロリー カロリー kcal キロカロリー 摂取カロリー 1日の 何キロカロリー ダイエット 減量 痩せたい やせたい 痩せる 太りたい 増量 目標体重 運動 消費 ジョギング ウォーキング メッツ',3,'基礎代謝と1日の消費カロリー、目標体重までに1日何kcal食べればいいかがわかります']],
         'seikatsuhi.html':[['生活費 一人暮らし ひとり暮らし 家計 家計簿 予算 やりくり 仕送り 食費 光熱費 水道光熱費 通信費 固定費 節約 毎月いくら 月いくら 赤字 新生活 上京 生活できる',3,'家賃・食費・光熱費などの1か月の予算と、手取りに対する割合・毎月の残りがわかります']],
         'speech.html':[['スピーチ 発表 プレゼン 原稿 読み上げ 読む時間 何分 何文字 文字数 分スピーチ 1分 3分 5分 自己紹介 面接 ゼミ 卒論発表 朗読 あいさつ 挨拶 結婚式 時間配分 話す速さ 早口',3,'原稿を読むと何分かかるか、〇分のスピーチなら何文字書けばいいかがわかります']],
+        'happyo.html':[['グループ発表 グループワーク 役割分担 分担表 役割決め 担当決め ガントチャート 進捗 進捗管理 進みぐあい 共同発表 グループレポート ゼミ発表 プレゼンの準備 発表の準備 だれがやる',8,'作業・担当・しめきりを自動で決めて、進みぐあいを表にできます']],
         'keigo.html':[['敬語 けいご 尊敬語 謙譲語 丁寧語 二重敬語 バイト敬語 させていただく 言葉づかい 言葉遣い ビジネス用語 召し上がる 伺う いらっしゃる おっしゃる 拝見 ご覧になる',9,'敬語への言いかえと、二重敬語などのチェックができます']],
         'jikan-keisan.html':[['後は何時 分後は 時間後は 分後は何時 何時何分 時間の計算 時間の足し算 時間の引き算 時間の合計 合計時間 何時間何分 何分後 何時間後 何時になる 何時に 分後 時間後 時刻 経過時間 かかる時間 動画の長さ 再生時間 曲の長さ 60進法 小数 7.5時間 勉強時間の合計',3,'〇時間〇分の合計や差、〇時の〇分後は何時か、〇時から〇時までの時間がわかります']],
         'teiki.html':[['定期 定期券 通学定期 通勤定期 定期代 ic icカード suica pasmo 毎回払い 運賃 片道 往復 交通費 電車代 バス代 定期は得 定期と 何日以上 週3 週4 3か月定期 6か月定期 元が取れる 損益分岐',3,'片道の運賃と通う日数から、定期券とICのどちらが安いか、何日以上通えば定期が得かがわかります']],
@@ -880,6 +883,7 @@
       const yens=t=>[...t.matchAll(/(\d[\d,]*(?:\.\d+)?)\s*(万)?\s*円(引)?/g)].map(m=>({v:Math.round(N(m[1])*(m[2]?10000:1)),off:!!m[3]}));
       const one=(t,re)=>{const m=t.match(re);return m?N(m[1]):null};
       const FILL={
+        'happyo.html':t=>[],
         'kyori.html':t=>{const a='札幌 仙台 東京 横浜 金沢 名古屋 京都 大阪 神戸 広島 福岡 長崎 鹿児島 那覇 富士山 北京 上海 台北 香港'.split(' ').concat([['ぱり','パリ'],['ろんどん','ロンドン'],['にゅーよーく','ニューヨーク'],['そうる','ソウル'],['ろさんぜるす','ロサンゼルス'],['しどにー','シドニー'],['ろーま','ローマ']]).map(x=>Array.isArray(x)?[t.indexOf(x[0]),x[1]]:[t.indexOf(x),x]).filter(x=>x[0]>=0).sort((x,y)=>x[0]-y[0]);return a.length>1?[['ha',a[0][1],a[0][1]],['hb',a[1][1],a[1][1]]]:a.length?[['ha',a[0][1],a[0][1]]]:[]},
         'kabu.html':t=>/ナンピン|なんぴん|平均|買い増/.test(t)?[['tab','m2','平均の買い値']]:/配当|分配|利回り/.test(t)?[['tab','m3','配当の利回り']]:/いくらで売|目標/.test(t)?[['tab','m4','目標の値段']]:[],
         'hyo.html':t=>{const k=/まーくだうん|マークダウン|markdown/.test(t)?['f3','Markdown']:/latex|てふ/.test(t)?['f7','LaTeX']:/json/.test(t)?['f8','JSON']:/html/.test(t)?['f5','HTML']:/らいん|line/.test(t)?['f6','LINE向けの文']:/csv/.test(t)?['f1','CSV']:0;return k?[['tab',...k]]:[]},
@@ -1272,7 +1276,7 @@
   // ほかの入力は共通の仕組みで覚えつつ、ツールが自分で別に保存している分（消すときだけ一緒に消す）
   const EXTRA={'nedan.html':'benri-nedan-zai','nenkin.html':'benri-nenkin3-step','nenkin-menjo.html':'benri-nenkin-step','kenpo-hikaku.html':'benri-hokenryo-step','shussan.html':'benri-shussan-step','shobyo.html':'benri-shobyo-step','kougaku.html':'benri-kougaku-step','shitsugyo.html':'benri-shitsugyo-step','touki.html':'benri-touki-step','souzokubun.html':'benri-souzokubun-v1','drill.html':'benri-drill-v1','iro.html':'benri-iro-kept','mizu.html':'benri-mizu-log','enbun.html':'benri-enbun-list','rirekisho.html':'benri-rireki-jobs','nissu.html':'benri-nissu-dl','jisa.html':'benri-jisa-cities','kinmu-jikan.html':'benri-kinmu-shift','qr.html':'benri-qr-tab','jikan-keisan.html':'benri-jikan-rows','gaika.html':'benri-gaika-v1','kinenbi.html':'benri-kinenbi-v1','furima.html':'benri-furima-ship','kuji.html':'benri-kuji-v1'};
   const main=document.querySelector('main'),head=main&&main.querySelector('.h1row');
-  if(isTool&&head&&me!=='ai.html'&&me!=='kanji.html'&&me!=='anki.html'&&me!=='sankou.html'&&me!=='prompt.html'&&me!=='mochimono.html'&&me!=='bowling.html'&&me!=='yakyu.html'&&me!=='darts.html'&&me!=='golf.html'&&me!=='taikyoku.html'&&me!=='taisen.html'&&me!=='typing.html'&&me!=='tekisei.html'&&me!=='anzan.html'&&me!=='nanpure.html'&&me!=='fukisoku.html'&&me!=='hannoushiki.html'&&me!=='hyo.html'&&me!=='yoji.html'&&me!=='hyakunin.html'&&me!=='sonae.html'&&me!=='nengo.html'&&me!=='sentaku.html'&&me!=='keigo.html'&&me!=='kobun.html'&&me!=='shuto.html'&&me!=='hannou.html'&&me!=='jobun.html'&&me!=='genso.html'&&me!=='mail-bun.html'){ // ツール箱AIは入力を保存しない。幹事ツールは自分で保存する（「入力を消す」で全イベントが消えないように）
+  if(isTool&&head&&me!=='ai.html'&&me!=='kanji.html'&&me!=='anki.html'&&me!=='sankou.html'&&me!=='prompt.html'&&me!=='mochimono.html'&&me!=='bowling.html'&&me!=='yakyu.html'&&me!=='darts.html'&&me!=='golf.html'&&me!=='taikyoku.html'&&me!=='taisen.html'&&me!=='typing.html'&&me!=='tekisei.html'&&me!=='anzan.html'&&me!=='nanpure.html'&&me!=='fukisoku.html'&&me!=='hannoushiki.html'&&me!=='happyo.html'&&me!=='hyo.html'&&me!=='yoji.html'&&me!=='hyakunin.html'&&me!=='sonae.html'&&me!=='nengo.html'&&me!=='sentaku.html'&&me!=='keigo.html'&&me!=='kobun.html'&&me!=='shuto.html'&&me!=='hannou.html'&&me!=='jobun.html'&&me!=='genso.html'&&me!=='mail-bun.html'){ // ツール箱AIは入力を保存しない。幹事ツールは自分で保存する（「入力を消す」で全イベントが消えないように）
     const KEY='bt-in:'+me,OFF='bt-memo-off';
     const off=()=>{try{return localStorage.getItem(OFF)==='1'}catch(e){return false}};
     const wipe=()=>{try{localStorage.removeItem(KEY);if(OWN[me])localStorage.removeItem(OWN[me]);if(EXTRA[me])localStorage.removeItem(EXTRA[me])}catch(e){}};
@@ -1321,7 +1325,7 @@
 
   // 結果を「コピー」「LINEで送る」（押したときだけ。文章はブラウザの中で作り、サイトからはどこにも送らない）
   // ツール側で window.btShare=()=>'文章' を決めればそれを使う。無ければ見えている .stat / .big の数字をまとめる
-  const NOSHARE=['hyo.html','hannoushiki.html','yoji.html','hyakunin.html','sonae.html','shoumei.html','shashin-pdf.html','mail-bun.html','gazou.html','mochimono.html','prompt.html','fukushu.html','shukatsu.html','jikanwari.html','renban.html','sankou.html','counter.html','password.html','qr.html','timer.html','zenkaku.html','seikei.html','ai.html','kanji.html','anki.html'];
+  const NOSHARE=['happyo.html','hyo.html','hannoushiki.html','yoji.html','hyakunin.html','sonae.html','shoumei.html','shashin-pdf.html','mail-bun.html','gazou.html','mochimono.html','prompt.html','fukushu.html','shukatsu.html','jikanwari.html','renban.html','sankou.html','counter.html','password.html','qr.html','timer.html','zenkaku.html','seikei.html','ai.html','kanji.html','anki.html'];
   const ad=main&&main.querySelector(':scope > .ad');
   if(isTool&&ad&&!NOSHARE.includes(me)){
     const vis=el=>!!(el&&el.getClientRects().length);
