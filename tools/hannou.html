@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>反応速度テスト・記憶力テスト｜ミリ秒で測ってグラフに残る | べんりツール箱</title>
+<meta name="description" content="反応速度（反射神経）をミリ秒で測定。光ったら押す、左右を選ぶ、数字の順唱・逆唱、光った位置の記憶、数字の場所の記憶の6種類。自己ベストとグラフで、前の自分とくらべるのも可能。スマホでもパソコンでも、無料・登録なし。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.note{font-size:.85rem;color:var(--sub)}
+.opts>div{min-width:0}
+.opts h3{font-size:.95rem;margin:4px 0 0;display:flex;align-items:center;gap:6px}
+.md{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0 12px}
+.md.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.md label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-align:center;min-height:46px;padding:6px 4px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:700;font-size:.9rem;line-height:1.35;cursor:pointer}
+.md small{font-weight:500;font-size:.72rem;color:var(--sub)}
+.md input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0}
+.md label:has(input:checked){background:var(--accent);color:#fff;border-color:var(--accent)}
+.md label:has(input:checked) small{color:#dbeafe}
+.md label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts .md{margin:0}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g2>div{min-width:0}
+.tm{display:flex;align-items:center;gap:6px}
+.opts .tm input{width:100%;min-width:0;font-size:16px}
+.opts select{width:100%;font-size:16px}
+.tm span{flex:none;font-size:.9rem;white-space:nowrap}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.quick button{padding:6px 11px;font-size:.84rem;min-height:36px;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.7rem;font-weight:800;color:#1d4ed8;line-height:1.35;overflow-wrap:anywhere}
+.res .big small{font-size:.95rem;font-weight:600;color:var(--sub)}
+.res .sub{margin:6px 0 0;font-size:.92rem;line-height:1.8}
+.res svg{display:block;width:100%;height:auto;margin:10px 0 2px}
+.res ol,.res ul{margin:8px 0 0;padding-left:1.4em;line-height:1.8;font-size:.95rem}
+.warn{color:#b45309;font-weight:700;line-height:1.6;margin:6px 0 0;font-size:.92rem}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+.tw table{width:100%;border-collapse:collapse;font-size:.9rem}
+.tw th,.tw td{border-bottom:1px solid var(--line);padding:8px;text-align:right;white-space:nowrap}
+.tw th:first-child,.tw td:first-child{text-align:left}
+.tw th{background:#f8fafc;color:var(--sub);font-size:.8rem}
+.tw tr:last-child td{border-bottom:0}
+.tw tr.on td{background:#eff6ff;font-weight:700}
+.md.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g2{align-items:end}
+@media(max-width:350px){.md label{font-size:.8rem}.md small{font-size:.66rem}}
+main [hidden]{display:none!important}.md.n4 label{padding:8px 1px}#ex{line-height:1.7;margin:0}#go{width:100%;min-height:54px;font-size:1.1rem;font-weight:800}#play{scroll-margin-top:8px}.hd{display:flex;align-items:center;gap:12px}.hd b{font-size:1.1rem}.hd span{color:var(--sub);font-size:.92rem}#qt{margin-left:auto;background:#fff;color:#334155;border:1px solid #cbd5e1;min-height:40px;padding:6px 14px}#ms{margin:0;min-height:3.2em;line-height:1.6}
+#bd{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}#bd button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.rb{width:100%;height:300px;border:0;border-radius:16px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:2.4rem;font-weight:800;text-align:center;transition:none}.rb b small{display:block;font-size:1rem;font-weight:600}.rb.wt{background:#b91c1c}.rb.go{background:#15803d}.rb.ok{background:#1d4ed8}.rb.ng{background:#475569}div.rb{height:190px;font-size:3.6rem}div.rb.wt,div.rb.ng{font-size:2rem}.lr{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.lr button{min-height:110px;font-size:2.4rem;border-radius:16px}
+.sd{height:300px;display:flex;align-items:center;justify-content:center;font-size:6rem;font-weight:800;color:#1d4ed8}.an{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;min-height:52px;margin-bottom:12px}.an i{font-style:normal;width:32px;height:44px;border-bottom:3px solid #94a3b8;font-size:1.7rem;font-weight:800;text-align:center;line-height:44px}.an.ok i{border-color:#15803d;color:#15803d}.an.ng i{border-color:#dc2626;color:#dc2626}
+.pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.pad button{min-height:56px;border:1px solid #cbd5e1;border-radius:12px;background:#fff;color:#1f2937;font-size:1.5rem;font-weight:700}.pad .kk{background:#2563eb;color:#fff;font-size:1.05rem}
+.g9{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:330px;margin:auto}.g9 button{aspect-ratio:1;border-radius:14px;background:#dbeafe;border:1px solid #bfdbfe;transition:none;padding:0}.g9 .lt{background:#f59e0b;border-color:#b45309}.g9 .ng,.g24 .ng{background:#dc2626!important;color:#fff!important}
+.g24{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;max-width:330px;margin:auto}.g24>*{aspect-ratio:1.25;padding:0}.g24 button{background:#fff;color:#1d4ed8;border:2px solid #60a5fa;border-radius:10px;font-size:1.6rem;font-weight:800;transition:none}.g24 .hd{background:#60a5fa;display:block}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.kv div{background:#eff6ff;color:#1f2937;border-radius:10px;padding:8px 10px}.kv small{display:block;color:#475569}.kv b{font-size:1.15rem}.okk{color:#047857;font-weight:700;margin:4px 0}.wy{line-height:1.7}.bt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.bt button{min-height:50px;font-weight:700}#his svg{width:100%;height:auto;display:block}.ax{display:flex;justify-content:space-between;font-size:.8rem;color:var(--sub);margin-bottom:10px}#cl{width:100%}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>反応速度・記憶力テスト</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">光ったら押す！あなたの反応は何ミリ秒？数字や場所をおぼえるテストも入れて6種類。前の自分とくらべられます！</p>
+<div id="set"><div class="md n4"><label><input type="radio" name="mode" id="m1" value="1" checked><span>反応</span><small>光ったら押す</small></label><label><input type="radio" name="mode" id="m2" value="2"><span>数字</span><small>順番を記憶</small></label><label><input type="radio" name="mode" id="m3" value="3"><span>位置</span><small>光った所</small></label><label><input type="radio" name="mode" id="m4" value="4"><span>場所</span><small>1から順に</small></label></div><div class="opts"><div id="o1"><div class="lbl">反応の種類 <button type="button" class="i" data-tip="「光ったら押す」は、いちばんかんたんな反応です。「左右を選ぶ」は、見て、考えて、選ぶ時間が入るので、少し長くなります。" aria-label="説明">i</button></div><div class="md "><label><input type="radio" name="rk" id="r1" value="1" checked><span>光ったら押す</span></label><label><input type="radio" name="rk" id="r2" value="2"><span>左右を選ぶ</span></label></div></div><div id="o2"><div class="lbl">答える順番 <button type="button" class="i" data-tip="「逆から」は、頭の中で並べかえながらおぼえるので、「そのまま」よりむずかしくなります。" aria-label="説明">i</button></div><div class="md "><label><input type="radio" name="dk" id="k1" value="1" checked><span>そのまま</span></label><label><input type="radio" name="dk" id="k2" value="2"><span>逆から</span></label></div></div><p id="ex"></p><p class="warn" id="nt" hidden>画面が切りかわったので、とちゅうで止めました。</p><button type="button" id="go">▶ はじめる</button></div></div><div id="play" class="opts" hidden><div class="hd"><b id="s1"></b><span id="s2"></span><button type="button" id="qt">やめる</button></div><p id="ms" role="status"></p><div id="bd"></div></div><div class="res" id="out" hidden></div><div class="res" id="his"></div>
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>光った！と思ってから指が動くまで、何秒？</h2>
+<p>赤い画面をじっと見つめて、緑に変わった瞬間に指を落とす。その間にかかる時間を「<mark class="t">反応時間</mark>」といいます。目で見て、頭で判断して、指に命令が届くまでの時間です。このページでは、反応の速さと、短い時間だけおぼえておく力を、4つのテストで測れます。寝起き、勉強のあと、ゲームの前。時間を変えて試すと、自分のちがいが見えてきます。</p>
+<h3>4つのテスト</h3>
+<ul><li><b>反応</b>: 光ったら押す。「左右を選ぶ」は、選ぶ分だけ時間がのびます</li><li><b>数字</b>: 1つずつ出る数字をおぼえます。「逆から」は、おぼえながら並べかえる力（<mark class="t">ワーキングメモリ</mark>）を使います</li><li><b>位置</b>: 光った場所と順番をおぼえます</li><li><b>場所</b>: 数字がかくれる前に、並びを丸ごとおぼえます</li></ul>
+<h3>msって何？</h3>
+<p>1ms（ミリ秒）は、1000分の1秒です。250msなら0.25秒。光ったら押すだけの反応は、<b>200〜300msくらい</b>の人が多いといわれます。<mark class="k">ただし、スマホの画面が光るまでと、指を感じ取るまでの遅れも、この数字に入ります。</mark>機種によって数十msのちがいが出るので、友だちとくらべるときは、同じ端末を回して使うのが公平です。</p>
+<h3>数字を長くおぼえるコツ</h3>
+<p>「4・9・2・7・1・5」を1つずつ追いかけると、すぐにあふれます。「492」「715」と<b>3つずつのかたまり</b>にして、頭の中で声に出してみてください。電話番号が「-」で区切られているのも、同じ理由でおぼえやすいからです。</p>
+<h3>記録をくらべるときは</h3>
+<p>1回だけだと、たまたまの分が大きく出ます。同じ時間帯に何回か測って、平均やグラフの流れを見るのがおすすめです。眠いときや疲れているときは、遅くなりやすいことが知られています。</p>
+<p class="note">遊びと練習のためのテストです。病気や、車の運転ができるかどうかを調べるものではありません。もの忘れなどで心配なことがあるときは、医師に相談してください。記録はこの端末の中だけに残り、送信はしません。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>テストを選んで「はじめる」を押します。</li><li>画面の説明のとおりに、できるだけ速く、正しく押します。</li><li>結果がグラフに残ります。何回か測ってくらべてみてください。</li></ol>
+  <div class="tips">💡 パソコンでは、スペースキー・矢印キー・数字キーも使えます。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+const $=id=>document.getElementById(id),rv=n=>document.querySelector('input[name='+n+']:checked').value;
+const tip=(t,x)=>`${t} <button type="button" class="i" data-tip="${x}" aria-label="説明">i</button>`;
+const rnd=n=>Math.random()*n|0,avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+// ---- 記録 h[種類]=[[日にち, 値], …]（新しいものが後ろ。30回まで） ----
+const KEY='benri-hannou-v1';let D={h:{}};try{const a=JSON.parse(localStorage.getItem(KEY));if(a&&a.h)D=a}catch{}
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch{}};
+const K={r1:['反応（光ったら押す）','ms',1],r2:['反応（左右を選ぶ）','ms',1],d1:['数字（そのまま）','けた',0],d2:['数字（逆から）','けた',0],p:['位置の順番','こ',0],t:['数字の場所','こ',0]};
+const kind=()=>{const m=rv('mode');return m==='1'?(rv('rk')==='1'?'r1':'r2'):m==='2'?(rv('dk')==='1'?'d1':'d2'):m==='3'?'p':'t'};
+const best=k=>{const a=(D.h[k]||[]).map(x=>x[1]);return a.length?(K[k][2]?Math.min(...a):Math.max(...a)):null};
+// ---- 遊ぶ所（とちゅうでやめたら、前のタイマーは全部むだにする） ----
+let G=null,no=0,tm=[];
+const later=(f,ms)=>{const n=no;tm.push(setTimeout(()=>{if(n===no)f()},ms))};
+const stop=()=>{no++;tm.forEach(clearTimeout);tm=[];G=null};
+const st=(a,b)=>{$('s1').textContent=a;$('s2').textContent=b||''};
+const say=t=>{$('ms').textContent=t};
+function begin(){stop();G={k:kind()};$('set').hidden=true;$('out').hidden=true;$('his').hidden=true;$('play').hidden=false;
+  if(G.k[0]==='r'){G.t=[];G.miss=0;round()}else{G.n=G.k==='d1'||G.k==='t'?4:3;G.life=2;G.top=0;G.k[0]==='d'?digits():G.k==='p'?spots():touch()}
+  $('play').scrollIntoView({block:'start'})}
+function back(){stop();$('play').hidden=true;$('set').hidden=false;$('his').hidden=false;hist()}
+// ---- 反応 ----
+const N=()=>G.k==='r1'?5:10;
+function round(){G.on=0;G.d=0;const two=G.k==='r2';st(`${G.t.length+1} / ${N()}回目`,G.t.length?`前の回 ${Math.round(G.t[G.t.length-1])}ms`:'');say(two?'矢印が出たら、同じ向きのボタンを押します。':'緑になったら、すぐに押します。');
+  $('bd').innerHTML=two?`<div class="rb wt" id="rb"><b id="rt">待って…</b></div><div class="lr"><button type="button" data-d="L" aria-label="左">◀</button><button type="button" data-d="R" aria-label="右">▶</button></div>`:`<button type="button" class="rb wt" id="rb"><b id="rt">待って…</b></button>`;
+  later(()=>requestAnimationFrame(()=>{if(!G)return;G.d=Math.random()<.5?'L':'R';$('rb').className='rb go';$('rt').textContent=two?(G.d==='L'?'◀':'▶'):'押す！';G.on=performance.now()}),1300+Math.random()*2700)}
+function hit(e,d){if(!G||G.k[0]!=='r'||G.rest)return;const t=e.timeStamp&&Math.abs(e.timeStamp-performance.now())<5000?e.timeStamp:performance.now(),ms=t-G.on;
+  const rest=(cls,txt,f,w)=>{G.rest=1;no++;tm.forEach(clearTimeout);tm=[];$('rb').className='rb '+cls;$('rt').innerHTML=txt;later(()=>{G.rest=0;f()},w)};
+  if(!G.on||ms<80){G.miss++;return rest('ng','早すぎ！<small>この回はやりなおし</small>',round,1100)}
+  if(G.k==='r2'&&d!==G.d){G.miss++;return rest('ng','反対！<small>この回はやりなおし</small>',round,1100)}
+  G.t.push(ms);rest('ok',`${Math.round(ms)}<small>ms</small>`,G.t.length>=N()?()=>finish(Math.round(avg(G.t))):round,800)}
+// ---- 数字 ----
+function digits(){st(`${G.n}けた`,'のこり '+'♥'.repeat(G.life));say('数字をおぼえてください。');const a=[];while(a.length<G.n){const x=rnd(10);if(x!==a[a.length-1])a.push(x)}G.a=a;G.in=[];
+  $('bd').innerHTML='<div class="sd" id="sd" aria-live="off"></div>';let i=0;const nx=()=>{if(i>=a.length){$('sd').textContent='';return later(ask,350)}$('sd').textContent=a[i++];later(()=>{$('sd').textContent='';later(nx,200)},750)};later(nx,700)}
+function ask(){say(G.k==='d1'?'出てきた順に打ってください。':'後ろから逆の順に打ってください。');
+  $('bd').innerHTML=`<div class="an" id="an"></div><div class="pad">${[7,8,9,4,5,6,1,2,3].map(x=>`<button type="button" data-k="${x}">${x}</button>`).join('')}<button type="button" data-k="B" aria-label="1文字消す">⌫</button><button type="button" data-k="0">0</button><button type="button" data-k="K" class="kk">決定</button></div>`;G.ask=1;draw()}
+const draw=()=>{$('an').innerHTML=Array.from({length:G.n},(_,i)=>`<i>${G.in[i]??''}</i>`).join('')};
+function key(k){if(!G||!G.ask)return;if(k==='B')G.in.pop();else if(k==='K'){if(G.in.length<G.n){say(`あと${G.n-G.in.length}けたです。わからない所は、勘で大丈夫です。`);return}G.ask=0;const w=G.k==='d1'?G.a:[...G.a].reverse(),ok=w.every((x,i)=>x===G.in[i]);$('an').classList.add(ok?'ok':'ng');return judge(ok,ok?'正解！':`答えは ${w.join(' ')}`,digits)}else if(G.in.length<G.n)G.in.push(+k);draw()}
+function judge(ok,t,f){say(t);if(ok){G.top=G.n;G.n++}else G.life--;st(`${ok?G.n-1:G.n}${K[G.k][1]}`,'のこり '+('♥'.repeat(G.life)||'なし'));const end=!G.life||G.n>(G.k==='t'?20:G.k==='p'?20:15);later(()=>end?finish(G.top):f(),ok?900:2200)}
+// ---- 位置の順番 ----
+function spots(){st(`${G.n}こ`,'のこり '+'♥'.repeat(G.life));say('光る順番をおぼえてください。');G.a=[];while(G.a.length<G.n){const x=rnd(9);if(x!==G.a[G.a.length-1])G.a.push(x)}G.i=0;G.ask=0;
+  $('bd').innerHTML=`<div class="g9">${Array.from({length:9},(_,i)=>`<button type="button" data-p="${i}" aria-label="${(i/3|0)+1}段目の${i%3+1}番目"></button>`).join('')}</div>`;const B=[...document.querySelectorAll('[data-p]')];let i=0;
+  const nx=()=>{if(i>=G.a.length){say('同じ順番で押してください。');G.ask=1;return}const b=B[G.a[i++]];b.classList.add('lt');later(()=>{b.classList.remove('lt');later(nx,180)},480)};later(nx,800)}
+function spot(b){if(!G||!G.ask)return;const p=+b.dataset.p,ok=p===G.a[G.i];b.classList.add(ok?'lt':'ng');if(ok)later(()=>b.classList.remove('lt'),160);
+  if(!ok){G.ask=0;const c=document.querySelector(`[data-p="${G.a[G.i]}"]`);later(()=>c.classList.add('lt'),250);return judge(false,`${G.i+1}番目は、光っている所でした。`,spots)}
+  if(++G.i===G.a.length){G.ask=0;judge(true,'正解！',spots)}}
+// ---- 数字の場所 ----
+function touch(){st(`${G.n}こ`,'のこり '+'♥'.repeat(G.life));say('1から順に押します。1を押すと、ほかの数字がかくれます。');G.i=1;G.ask=1;const c=shuf([...Array(24).keys()]).slice(0,G.n),m={};c.forEach((x,i)=>m[x]=i+1);
+  $('bd').innerHTML=`<div class="g24">${Array.from({length:24},(_,i)=>m[i]?`<button type="button" data-n="${m[i]}">${m[i]}</button>`:'<span></span>').join('')}</div>`}
+function tch(b){if(!G||!G.ask)return;const n=+b.dataset.n;if(n!==G.i){G.ask=0;document.querySelectorAll('[data-n]').forEach(x=>{x.textContent=x.dataset.n;x.classList.remove('hd')});b.classList.add('ng');return judge(false,`次は ${G.i} でした。`,touch)}
+  if(n===1)document.querySelectorAll('[data-n]').forEach(x=>{if(x!==b){x.textContent='';x.classList.add('hd')}});b.style.visibility='hidden';if(++G.i>G.n){G.ask=0;judge(true,'正解！',touch)}}
+// ---- 押す（指をはなすのを待たずに、ふれた瞬間に受ける） ----
+$('bd').addEventListener('pointerdown',e=>{if(e.button>0)return;const b=e.target.closest('button');if(!b)return;if(b.id==='rb'){e.preventDefault();hit(e)}else if(b.dataset.d){e.preventDefault();hit(e,b.dataset.d)}else if(b.dataset.p)spot(b);else if(b.dataset.n)tch(b);else if(b.dataset.k)key(b.dataset.k)});
+// キーボード（パソコン用）
+document.addEventListener('keydown',e=>{if(!G||e.repeat||document.querySelector('dialog[open]'))return;const k=e.key;
+  if(G.k==='r1'&&(k===' '||k==='Enter')&&e.target.id!=='qt'){e.preventDefault();hit(e)}else if(G.k==='r2'&&/^Arrow(Left|Right)$/.test(k)){e.preventDefault();hit(e,k==='ArrowLeft'?'L':'R')}
+  else if(G.k[0]==='d'&&G.ask&&e.target.id!=='qt'){if(/^\d$/.test(k))key(k);else if(k==='Backspace'){e.preventDefault();key('B')}else if(k==='Enter'){e.preventDefault();key('K')}}
+  else if((G.k==='p'||G.k==='t')&&(k==='Enter'||k===' ')&&$('bd').contains(e.target)){const b=e.target;e.preventDefault();b.dataset.p?spot(b):b.dataset.n&&tch(b)}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&G){back();$('nt').hidden=false}});
+// ---- 結果 ----
+const day=()=>{const d=new Date;return`${d.getMonth()+1}/${d.getDate()}`};
+function finish(v){const g=G,k=g.k,b=best(k),[nm,u,low]=K[k];stop();if(v>0){(D.h[k]=D.h[k]||[]).push([day(),v]);D.h[k]=D.h[k].slice(-30);keep()}
+  const nw=v>0&&b!==null&&(low?v<b:v>b),t=g.t;let x;
+  if(t)x=`<div class="kv"><div><small>いちばん速い</small><b>${Math.round(Math.min(...t))}ms</b></div><div><small>いちばん遅い</small><b>${Math.round(Math.max(...t))}ms</b></div></div><p class="sub">${t.map(a=>Math.round(a)).join('・')} ms${g.miss?`／やりなおし ${g.miss}回`:''}</p><p class="wy">${Math.round(v)}msは、時速40kmの車が約${(v/1000*40/3.6).toFixed(1)}m進む時間です。</p>`;
+  else x=`<p class="wy">${v?(k==='d1'&&v>=11?'電話番号（11けた）を、1回でおぼえられる長さです。':k==='d1'&&v>=7?'郵便番号（7けた）を、1回でおぼえられる長さです。':`${v}${u}まで、まちがえずにできました。`):'今回は記録なしでした。もう一度やってみてください。'}</p>`;
+  $('play').hidden=true;$('out').hidden=false;$('out').innerHTML=`<div class="lb">${tip(nm,t?'全部の回の平均です。短いほど速い反応です。':'まちがえずにできた、いちばん長い数です。2回まちがえると終わります。')}</div><div class="big">${v}<small>${u}${t?'（平均）':''}</small></div>${nw?'<p class="okk">🎉 自己ベスト！</p>':b!==null?`<p class="sub">これまでの最高: ${b}${u}</p>`:''}${x}<div class="bt"><button type="button" id="ag">もう一度</button><button type="button" class="ghost" id="bk">ほかのテスト</button></div>`;
+  $('ag').onclick=begin;$('bk').onclick=()=>{$('out').hidden=true;back();$('set').scrollIntoView({block:'nearest'})};$('his').hidden=false;hist()}
+function hist(){const k=kind(),h=D.h[k]||[],[nm,u,low]=K[k];if(!h.length){$('his').innerHTML=`<div class="lb">${tip('これまでの記録','この端末の中だけに、テストごとに30回分まで残ります。')}</div><p class="note">「${nm}」の記録は、まだありません。</p>`;return}
+  const v=h.map(x=>x[1]),mn=Math.min(...v),mx=Math.max(...v),r=mx-mn||1,W=320,X=i=>h.length<2?W/2:18+i*(W-36)/(h.length-1),Y=a=>mx===mn?50:22+(low?a-mn:mx-a)/r*56;
+  $('his').innerHTML=`<div class="lb">${tip('これまでの記録','この端末の中だけに、テストごとに30回分まで残ります。グラフは、上にあるほどよい記録です。')}</div><p class="sub">${nm}: ${h.length}回・最高 <b>${best(k)}${u}</b>・平均 ${low?Math.round(avg(v)):avg(v).toFixed(1)}${u}</p>${h.length<2?'<p class="note">2回目から、グラフが出ます。</p>':`<svg viewBox="0 0 ${W} 100" role="img" aria-label="記録のうつり変わり"><path d="M10 92H310" stroke="#cbd5e1"/><polyline points="${v.map((a,i)=>X(i).toFixed(1)+','+Y(a).toFixed(1)).join(' ')}" fill="none" stroke="#2563eb" stroke-width="2"/>${v.map((a,i)=>`<circle cx="${X(i).toFixed(1)}" cy="${Y(a).toFixed(1)}" r="${a===best(k)?5:3}" fill="${a===best(k)?'#f59e0b':'#2563eb'}"/>`).join('')}</svg><div class="ax"><span>${h[0][0]}</span><span>${h[h.length-1][0]}</span></div>`}<button type="button" class="ghost" id="cl">このテストの記録を消す</button>`;
+  let c=0;$('cl').onclick=()=>{if(!c++){$('cl').textContent='もう一度押すと消えます';setTimeout(()=>{if($('cl'))$('cl').textContent='このテストの記録を消す';c=0},3000);return}delete D.h[k];keep();hist()}}
+function mode(){const m=rv('mode');$('o1').hidden=m!=='1';$('o2').hidden=m!=='2';$('nt').hidden=true;$('ex').textContent={r1:'赤い画面が緑に変わったら、すぐに押します。5回の平均を出します。',r2:'◀か▶が出ます。同じ向きのボタンを押します。10回の平均を出します。',d1:'数字が1つずつ出ます。全部出たら、出てきた順に打ちます。できると1けた増えます。',d2:'数字が1つずつ出ます。全部出たら、後ろから逆の順に打ちます。できると1けた増えます。',p:'9つのマスが順番に光ります。同じ順番で押します。できると1つ増えます。',t:'ばらばらに並んだ数字を、1から順に押します。1を押すと、ほかの数字がかくれます。'}[kind()];$('out').hidden=true;hist()}
+document.querySelectorAll('input[type=radio]').forEach(r=>r.addEventListener('change',mode));$('go').onclick=begin;$('qt').onclick=back;
+mode();
+
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
