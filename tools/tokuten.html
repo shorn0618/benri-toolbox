@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>得点板・スコアボード（無料）｜卓球・バレー・バドミントン・バスケの点数をスマホで | べんりツール箱</title>
+<meta name="description" content="押すだけで点が入る無料の得点板！卓球・バレー・バドミントン（15点・21点）は、デュース、セット数、サーブの順番まで自動。バスケ・サッカーは時計つき。横向きの全画面で、はなれた所からも見やすく表示できます。登録・アプリ不要。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.note{font-size:.85rem;color:var(--sub)}
+.opts>div{min-width:0}
+.opts h3{font-size:.95rem;margin:4px 0 0;display:flex;align-items:center;gap:6px}
+.md{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0 12px}
+.md.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.md label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-align:center;min-height:46px;padding:6px 4px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:700;font-size:.9rem;line-height:1.35;cursor:pointer}
+.md small{font-weight:500;font-size:.72rem;color:var(--sub)}
+.md input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0}
+.md label:has(input:checked){background:var(--accent);color:#fff;border-color:var(--accent)}
+.md label:has(input:checked) small{color:#dbeafe}
+.md label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts .md{margin:0}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g2>div{min-width:0}
+.tm{display:flex;align-items:center;gap:6px}
+.opts .tm input{width:100%;min-width:0;font-size:16px}
+.opts select{width:100%;font-size:16px}
+.tm span{flex:none;font-size:.9rem;white-space:nowrap}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.quick button{padding:6px 11px;font-size:.84rem;min-height:36px;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.7rem;font-weight:800;color:#1d4ed8;line-height:1.35;overflow-wrap:anywhere}
+.res .big small{font-size:.95rem;font-weight:600;color:var(--sub)}
+.res .sub{margin:6px 0 0;font-size:.92rem;line-height:1.8}
+.res svg{display:block;width:100%;height:auto;margin:10px 0 2px}
+.res ol,.res ul{margin:8px 0 0;padding-left:1.4em;line-height:1.8;font-size:.95rem}
+.warn{color:#b45309;font-weight:700;line-height:1.6;margin:6px 0 0;font-size:.92rem}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+.tw table{width:100%;border-collapse:collapse;font-size:.9rem}
+.tw th,.tw td{border-bottom:1px solid var(--line);padding:8px;text-align:right;white-space:nowrap}
+.tw th:first-child,.tw td:first-child{text-align:left}
+.tw th{background:#f8fafc;color:var(--sub);font-size:.8rem}
+.tw tr:last-child td{border-bottom:0}
+.tw tr.on td{background:#eff6ff;font-weight:700}
+.md.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g2{align-items:end}
+@media(max-width:350px){.md label{font-size:.8rem}.md small{font-size:.66rem}}
+main{padding-top:10px}main p.lead{margin:0 0 8px;font-size:.92rem}.lbl{display:flex;align-items:center;gap:6px;font-size:.8rem;font-weight:700;color:var(--sub);margin-bottom:4px}
+#gs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}#gs button{flex:none;background:#fff;color:var(--text);border:1px solid var(--line);border-radius:999px;min-height:40px;padding:4px 12px;font-size:.86rem;white-space:nowrap}#gs button[aria-pressed=true]{border:2px solid var(--accent);font-weight:700}
+#app{--p:#fff;--t:#1f2328;--g:#f1f5f9;--r:#dc2626;--b:#2563eb;--rn:#fff;--bn:#fff;background:var(--p);color:var(--t);border:1px solid var(--line);border-radius:18px;padding:8px;margin-bottom:12px}#app.l-flip{--p:#14532d;--t:#f0fdf4;--g:#166534;--r:#14532d;--b:#14532d;--rn:#b91c1c;--bn:#1d4ed8}#app.l-led{--p:#09090b;--t:#e4e4e7;--g:#27272a;--r:#18181b;--b:#18181b;--rn:#ff5a4f;--bn:#4cc9ff}
+.tp{display:flex;align-items:center;gap:8px;min-height:36px;margin-bottom:6px}#ps{flex:1;font-weight:800;font-size:.95rem;padding-left:6px}.l-panel #ps{color:#b45309}#fl{background:transparent;color:var(--t);border:1px solid currentColor;border-radius:999px;min-height:34px;padding:2px 12px;font-size:.8rem;opacity:.85}
+.bw{position:relative}#bd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;height:270px}.pn{display:flex;flex-direction:column;border-radius:14px;overflow:hidden;min-width:0;min-height:0;color:#fff}.p0{background:var(--r)}.p1{background:var(--b)}.l-flip .pn,.l-led .pn{border:1px solid #ffffff2e}
+.nh{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 6px 0;min-height:62px}.nh b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:1.05rem;line-height:1.3}.sv{background:transparent;color:#fff;opacity:.6;padding:0 8px;min-height:28px;font-size:.8rem;border-radius:999px}.sv.on{background:#fde047;color:#422006;opacity:1;font-weight:800}
+.nu{flex:1;min-height:0;background:transparent;padding:0;border-radius:0;display:grid;place-items:center;container-type:size;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;overflow:hidden}.nu span{font-size:6rem;font-size:min(68cqw,88cqh);line-height:1;font-weight:800;font-variant-numeric:tabular-nums;color:#fff;display:block}.nu.n3 span{font-size:4rem;font-size:min(48cqw,88cqh)}.p0 .nu span{color:var(--rn)}.p1 .nu span{color:var(--bn)}
+.l-flip .nu span{background:linear-gradient(#fff 0 49.500%,#a8a29e 49.500% 50.500%,#f5f5f4 50.500%);border-radius:.08em;padding:.02em .1em;font-size:min(58cqw,82cqh);box-shadow:0 4px 0 #0005}.l-flip .nu.n3 span{font-size:min(42cqw,80cqh)}.l-led .nu span{font-family:ui-monospace,Menlo,Consolas,monospace;text-shadow:0 0 .12em currentColor}.nu span.fl{animation:fl .18s}@keyframes fl{from{transform:scale(1.12)}}
+.nb{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;padding:4px 6px 6px}.nb button{background:#0003;color:#fff;min-height:40px;padding:0;font-weight:700;border:1px solid #ffffff45;touch-action:manipulation}
+#md{position:absolute;left:50%;top:10px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;z-index:1;pointer-events:none}.ss{background:#0f172a;color:#fff;border-radius:10px;padding:2px 10px;font-size:1.250rem;line-height:1.4;font-variant-numeric:tabular-nums;white-space:nowrap;box-shadow:0 0 0 2px #fff}.ss i{font-style:normal;opacity:.6;margin:0 3px}#md small{font-size:.68rem;font-weight:700;color:#fff;background:#0f172a;border-radius:0 0 6px 6px;padding:0 6px}#pe{pointer-events:auto;background:#0f172a;color:#fff;border:2px solid #fff;border-radius:999px;min-height:36px;padding:2px 10px;font-weight:800;font-size:.84rem;white-space:nowrap}
+#en{position:absolute;inset:0;z-index:2;background:#0f172af0;color:#fff;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:10px;text-align:center}#en b{font-size:1.2rem;overflow-wrap:anywhere}#en span{font-size:2.2rem;font-weight:800;line-height:1.1}#en div{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}#en button{min-height:48px;font-weight:800;padding:6px 18px;background:#fde047;color:#422006}#en .gh{background:transparent;color:#fff;border:1px solid #fff}
+#sl{display:flex;flex-wrap:wrap;gap:2px 12px;justify-content:center;font-size:.84rem;font-weight:700;margin-top:6px;font-variant-numeric:tabular-nums}#sl:empty{display:none}
+#tb{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px;align-items:center;margin-top:8px}#tv{font-size:1.9rem;font-weight:800;line-height:1.2;text-align:center;font-variant-numeric:tabular-nums}#tb.z #tv{color:#ef4444}#tb button,.ac button{background:var(--g);color:var(--t);min-height:44px;font-weight:700;font-size:.86rem;padding:4px 10px;touch-action:manipulation}
+.ac{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.ac button{flex:1 1 40%;white-space:nowrap}.ac button:disabled{opacity:.4}#ms{margin:0;font-size:.84rem;font-weight:700;text-align:center}#ms:not(:empty){margin-top:6px}
+#app.full{position:fixed;inset:0;z-index:35;border:0;border-radius:0;margin:0;display:flex;flex-direction:column;padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}.full .bw{flex:1;min-height:0}.full #bd{height:100%}.full #rs,.full #es{display:none}.full .nh b{font-size:1.35rem}.full .ss{font-size:1.7rem}
+@media(orientation:portrait){.full #bd{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr)}.full #md{left:auto;right:10px;top:50%;transform:translateY(-50%)}.full .p1,.full .p0{padding-bottom:0}}
+@media(orientation:landscape) and (max-height:500px){.full .tp{min-height:30px;margin-bottom:4px}.full .nh{min-height:52px;padding-top:4px}.full #sl{position:absolute;left:0;right:120px;top:12px;margin:0}.full #ps{position:relative;z-index:1}.full #tb{align-self:flex-start;grid-template-columns:5.5em auto auto;margin-top:4px}.full .ac{position:absolute;right:max(8px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom));margin:0}.full .ac button{flex:0 0 auto}.full #tb button,.full .ac button{min-height:40px}.full .nb button{min-height:36px}.full #ms{position:absolute;left:50%;bottom:60px;transform:translateX(-50%);background:var(--p);padding:2px 10px;border-radius:8px}}
+.tl{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;font-size:.8rem;color:var(--sub);font-weight:700;margin:0 0 12px}.tl span{display:inline-flex;align-items:center;gap:5px}
+.opts>div{min-width:0}.s2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:end}.opts .s2 input:not([type=checkbox]){width:100%;min-height:46px;font-size:16px}.ck{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}.ck label{min-height:42px}#looks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#looks button{background:#fff;color:var(--text);border:1px solid var(--line);min-height:46px;padding:4px 2px;font-size:.84rem}#looks button[aria-pressed=true]{border:2px solid var(--accent);font-weight:700}#cp{min-height:46px}
+@media not all and (orientation:portrait){.hs .pn:first-child .nh{padding-right:46px}.hs .pn:last-child .nh{padding-left:46px}}#app.hs:not(.full) .pn:first-child .nh{padding-right:38px}#app.hs:not(.full) .pn:last-child .nh{padding-left:38px}
+@media(prefers-reduced-motion:reduce){.nu span.fl{animation:none}}.guide table{border-collapse:collapse;width:100%;font-size:.86rem}.guide td,.guide th{border:1px solid var(--line);padding:6px;text-align:left}.guide th{background:#f8fafc}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>得点板</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">点が入った側の数字を押すだけ！</p>
+<div id="gs" role="group" aria-label="種目"></div>
+<div id="app" class="l-panel"><div class="tp"><span id="ps" role="status"></span><button type="button" id="fl">⛶ 大きく</button></div>
+<div class="bw"><div id="bd"></div><div id="md"></div><div id="en" role="status" hidden></div></div>
+<div id="sl"></div>
+<div id="tb"><span id="tv">0:00</span><button type="button" id="tg">▶ 始める</button><button type="button" id="tr" aria-label="時計を始めにもどす">⟲ 時計</button></div>
+<div class="ac"><button type="button" id="un">↩ もどす</button><button type="button" id="sw">⇄ 左右を入れかえ</button><button type="button" id="es">セットを終える</button><button type="button" id="rs">🔄 はじめから</button></div><p id="ms" aria-live="polite"></p></div>
+<div class="tl"><span>↩ もどす <button type="button" class="i" data-tip="最後にしたことを取り消します。押しまちがい、セットの終わり、「はじめから」も、300回前までもどせます。" aria-label="説明">i</button></span><span>● サーブ <button type="button" class="i" data-tip="いまサーブする側です。卓球は2本ごと（10−10からは1本ごと）、バレーとバドミントンは点を取った側に自動で変わります。○を押すと、自分で変えられます。" aria-label="説明">i</button></span><span>時計 <button type="button" class="i" data-tip="決めた時間からへっていき、0になったら止まります。設定の「時間」が空らん（0分）のときは、0からふえていきます。" aria-label="説明">i</button></span></div>
+<div class="opts"><div class="s2"><div><div class="lbl"><label for="n0">赤の名前</label> <button type="button" class="i" data-tip="チームや人の名前です。16文字まで。空らんなら「赤」と出ます。" aria-label="説明">i</button></div><input type="text" id="n0" maxlength="16" placeholder="赤" data-nosave></div><div><div class="lbl"><label for="n1">青の名前</label> <button type="button" class="i" data-tip="チームや人の名前です。16文字まで。空らんなら「青」と出ます。" aria-label="説明">i</button></div><input type="text" id="n1" maxlength="16" placeholder="青" data-nosave></div></div>
+<p class="note" style="margin:0">※入力しなかった項目は「0」（なし）として動きます。種目を選ぶと、ルールが自動で入ります。</p>
+<div class="s2"><div><div class="lbl"><label for="c-pt">何点でセットを取る</label> <button type="button" class="i" data-tip="この点に先にとどいた側が、セットを取ります。空らんのときは、自動では終わりません。" aria-label="説明">i</button></div><input type="number" inputmode="numeric" id="c-pt" min="0" max="99" placeholder="なし" data-nosave></div><div><div class="lbl"><label for="c-win">何セット先に取る</label> <button type="button" class="i" data-tip="この数のセットを先に取った側の勝ちです。3なら、5セットのうち3つ取れば勝ちです。" aria-label="説明">i</button></div><input type="number" inputmode="numeric" id="c-win" min="0" max="99" placeholder="なし" data-nosave></div><div><div class="lbl"><label for="c-la">最後のセットの点</label> <button type="button" class="i" data-tip="どちらもあと1セットで勝ちになったときの、最後のセットの点です。バレーの5セット目は15点です。空らんなら、ほかのセットと同じです。" aria-label="説明">i</button></div><input type="number" inputmode="numeric" id="c-la" min="0" max="99" placeholder="同じ" data-nosave></div><div><div class="lbl"><label for="c-cap">点の上限</label> <button type="button" class="i" data-tip="2点差がつかなくても、この点にとどいたら終わりです。21点のバドミントンは30点、15点のバドミントンは21点です。" aria-label="説明">i</button></div><input type="number" inputmode="numeric" id="c-cap" min="0" max="99" placeholder="なし" data-nosave></div><div><div class="lbl"><label for="c-mi">時間（分）</label> <button type="button" class="i" data-tip="時計の長さです。空らんなら、0からふえていく時計になります。変えると、時計は始めにもどります。" aria-label="説明">i</button></div><input type="number" inputmode="numeric" id="c-mi" min="0" max="99" placeholder="0" data-nosave></div><div class="ck c1"><label><input type="checkbox" id="c-di" data-nosave> 2点差が必要</label> <button type="button" class="i" data-tip="オンにすると、10−10のようにならんだあと、2点差がつくまで続きます（デュース）。" aria-label="説明">i</button></div></div>
+<div class="ck"><label><input type="checkbox" id="as"> セットごとに左右を入れかえ</label> <button type="button" class="i" data-tip="コートチェンジに合わせて、次のセットで赤と青の場所を自動で入れかえます。" aria-label="説明">i</button><label><input type="checkbox" id="snd"> 音</label> <button type="button" class="i" data-tip="点が入ったとき、セットが終わったとき、時間になったときに音が鳴ります。マナーモードのときは鳴らないことがあります。" aria-label="説明">i</button></div>
+<div><div class="lbl">見た目 <button type="button" class="i" data-tip="得点板のデザインです。選んだものは、次に開いたときも同じです。" aria-label="説明">i</button></div><div id="looks"><button type="button" data-v="panel">🟥🟦 パネル</button><button type="button" data-v="flip">🔲 めくり式</button><button type="button" data-v="led">💡 電光</button></div></div>
+<button type="button" class="ghost" id="cp">📋 結果をコピー</button></div>
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>体育館のすみで「いま何対何？」とならないように</h2>
+<p>打ち合いに夢中になって、気づけばどちらの点もあやふやに。「8−7だっけ、9−7だっけ」。得点板がない体育館や公園でも、スマホを1台ベンチに置いておけば大丈夫です。<b>点が入った側の数字を押すだけ</b>で1点ふえる、無料の<mark class="t">得点板（スコアボード）</mark>です。「大きく」を押してスマホを横にすると、はなれた所からも見えます。</p>
+<h2>種目を選ぶと、ルールが自動で入ります</h2>
+<table><tr><th>種目</th><th>1セット</th><th>勝ち</th></tr><tr><td>卓球</td><td>11点（10−10から2点差）</td><td>3セット先に取る</td></tr><tr><td>バレー</td><td>25点・5セット目は15点（2点差）</td><td>3セット先に取る</td></tr><tr><td>バドミントン（15点）</td><td>15点（2点差・21点で終わり）</td><td>2ゲーム先に取る</td></tr><tr><td>バドミントン（21点）</td><td>21点（2点差・30点で終わり）</td><td>2ゲーム先に取る</td></tr></table>
+<p><mark class="k">バドミントンは、2027年1月4日から国際大会が15点の新しいルールに変わります。</mark>国内の大会では切りかえの時期がちがうことがあるので、大会の案内を見て「15点」か「21点」を選んでください。卓球を4セット先に取る試合や、時間のない日の短い試合は、下の設定で数を変えられます。</p>
+<h2>サーブの順番も、おまかせ</h2>
+<p>黄色の<b>● サーブ</b>が、いま<mark class="t">サーブ</mark>をする側です。卓球は2本ごと、10−10からは1本ごとに変わります。バレーとバドミントンは、点を取った側に移ります。試合の最初や、最後のセットをじゃんけんで決めたときは、反対側の○を押して合わせてください。バドミントンやバレーの、選手の立つ場所までは出ません。</p>
+<h2>バスケ・サッカーは時計つき</h2>
+<p>バスケットボールは＋1・＋2・＋3のボタン、サッカーとフットサルは前半・後半の切りかえが出ます。時計は、ミニバスや中学の試合に合わせて「時間（分）」を変えてください。反則の数や、公式の記録用紙の代わりにはなりません。</p>
+<h2>押しまちがえたら「もどす」</h2>
+<p>点だけでなく、セットの終わりや「はじめから」も、<b>↩ もどす</b>で取り消せます。点は自動で保存されるので、途中でLINEを見たり、画面を閉じたりしても続きから始められます。終わったら「結果をコピー」で、チームのグループに送れます。入力した内容は、どこにも送りません。</p>
+<p>パソコンでは、<b>←</b>と<b>→</b>のキーで点を入れて、<b>Backspace</b>でもどせます。</p>
+<p>総当たりやトーナメントの表は<a href="taisen.html">対戦表</a>、人数を数えるなら<a href="counter.html">カウンター</a>、チーム分けは<a href="kuji.html">くじ引きセット</a>もどうぞ。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>上から種目を選びます。</li><li>点が入った側の大きな数字を押します。まちがえたら「↩ もどす」。</li><li>「大きく」を押してスマホを横にすると、画面いっぱいになります。</li></ol>
+  <div class="tips">💡 名前や、何点で終わるかは、下の設定で変えられます。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='benri-tokuten-v1';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* 競技: pt＝1セットの点 di＝2点差がいるか cap＝上限（0はなし） win＝先に取るセット数 la＝最後のセットの点 sv＝サーブ(tt＝2本ずつ・ra＝取った側・rb＝取った側＋次のセットは勝った側) st＝点のボタン mi＝時間(分) pe＝区切りの名前 */
+const G={free:['🔢 自由',{pt:0,di:0,cap:0,win:0,la:0,sv:'',st:[1],mi:0,pe:[]}],
+ takkyu:['🏓 卓球',{pt:11,di:1,cap:0,win:3,la:0,sv:'tt',st:[1],mi:0,pe:[]}],
+ volley:['🏐 バレー',{pt:25,di:1,cap:0,win:3,la:15,sv:'ra',st:[1],mi:0,pe:[]}],
+ bad15:['🏸 バド15点',{pt:15,di:1,cap:21,win:2,la:0,sv:'rb',st:[1],mi:0,pe:[]}],
+ bad21:['🏸 バド21点',{pt:21,di:1,cap:30,win:2,la:0,sv:'rb',st:[1],mi:0,pe:[]}],
+ basket:['🏀 バスケ',{pt:0,di:0,cap:0,win:0,la:0,sv:'',st:[1,2,3],mi:10,pe:['第1Q','第2Q','第3Q','第4Q','延長']}],
+ soccer:['⚽ サッカー',{pt:0,di:0,cap:0,win:0,la:0,sv:'',st:[1],mi:45,pe:['前半','後半','延長前半','延長後半','PK']}],
+ futsal:['🥅 フットサル',{pt:0,di:0,cap:0,win:0,la:0,sv:'',st:[1],mi:20,pe:['前半','後半','延長前半','延長後半','PK']}]};
+const zero=()=>({p:[0,0],s:[0,0],sets:[],base:0,srv:0,pe:0,end:null,over:-1}); // end＝セットが終わって確認待ち {w}
+let st={g:'free',cf:{...G.free[1]},n:['',''],sw:false,as:false,look:'panel',snd:false,m:zero(),t:{on:0,left:0,done:0}},H=[],full=false;
+const I=(v,a,b)=>{v=Math.trunc(+v||0);return Math.max(a,Math.min(b,v))};
+try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&G[v.g]&&v.m&&Array.isArray(v.m.p)&&Array.isArray(v.m.sets)&&v.cf&&v.t){st=Object.assign(st,v);st.cf={...G[v.g][1],...v.cf,st:G[v.g][1].st,pe:G[v.g][1].pe,sv:G[v.g][1].sv}}else st.t.left=0}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const nm=i=>st.n[i].trim()||['赤','青'][i];
+const M=()=>st.m,C=()=>st.cf;
+const lastSet=()=>C().win>1&&M().s[0]+M().s[1]===2*C().win-2;
+const goal=()=>!C().pt?0:lastSet()&&C().la?C().la:C().pt;
+function winner(p){const g=goal(),c=C();if(!g)return-1;const w=p[0]>p[1]?0:1,a=p[w],b=p[1-w];if(a===b)return-1;if(c.cap>g&&a>=c.cap)return w;return a>=g&&a-b>=(c.di?2:1)?w:-1}
+/* いまサーブする側 */
+function server(){const c=C(),m=M();if(!c.sv||m.over>=0)return-1;if(c.sv!=='tt')return m.srv;const t=m.p[0]+m.p[1],d=2*(goal()-1),k=t<d?Math.floor(t/2):goal()-1+(t-d);return m.base^(k&1)}
+const push=()=>{H.push(JSON.stringify(st.m)+'|'+st.sw);if(H.length>300)H.shift()};
+function add(i,v){const m=M();if(m.over>=0||m.end)return;const n=Math.max(0,Math.min(999,m.p[i]+v));if(n===m.p[i])return;push();m.p[i]=n;if(v>0&&C().sv&&C().sv!=='tt')m.srv=i;
+  const w=v>0?winner(m.p):-1;if(w>=0){m.end={w};beep([880,1175],.2)}else if(v>0)beep([1000],.04);
+  flash(i);draw()}
+function next(w){const m=M(),c=C();push();m.end=null;m.sets.push([...m.p]);m.s[w]++;
+  if(c.win&&m.s[w]>=c.win){m.over=w;beep([660,880,1100],.25)}else{m.p=[0,0];m.base^=1;m.srv=c.sv==='rb'?w:m.base;if(st.as)st.sw=!st.sw}
+  draw()}
+function undo(){if(!H.length)return;const[a,b]=H.pop().split(/\|(?=true$|false$)/);st.m=JSON.parse(a);st.sw=b==='true';draw()}
+/* 画面 */
+function side(i){const m=M(),v=server()===i;return`<div class="pn p${i}" data-i="${i}"><div class="nh"><b>${esc(nm(i))}</b>${C().sv?`<button type="button" class="sv${v?' on':''}" data-a="sv" aria-label="${v?'サーブ中':'サーブをこちらにする'}">${v?'● サーブ':'○ サーブ'}</button>`:''}</div><button type="button" class="nu${m.p[i]>99?' n3':''}" data-a="up" aria-label="${esc(nm(i))} ${m.p[i]}点。押すと1点ふえます"><span>${m.p[i]}</span></button><div class="nb"><button type="button" data-a="dn" aria-label="1点へらす">−1</button>${C().st.filter(x=>x>1||C().st.length>1).map(x=>`<button type="button" data-a="ad" data-v="${x}">＋${x}</button>`).join('')}</div></div>`}
+const point=()=>{const m=M(),c=C(),g=goal();if(!g||m.over>=0||m.end)return'';for(const i of[0,1]){const p=[...m.p];p[i]++;if(winner(p)===i)return nm(i)+'の'+(c.win&&m.s[i]===c.win-1?'マッチポイント':'セットポイント')}return c.di&&m.p[0]===m.p[1]&&m.p[0]>=g-1?'デュース':''};
+function draw(){
+  const m=M(),c=C(),o=st.sw?[1,0]:[0,1],S=c.win||m.sets.length;
+  $('bd').innerHTML=side(o[0])+side(o[1]);
+  $('md').innerHTML=(S?`<b class="ss">${m.s[o[0]]}<i>−</i>${m.s[o[1]]}</b><small>セット</small>`:'')+(c.pe.length?`<button type="button" id="pe">${c.pe[m.pe]} ▸</button>`:'');
+  $('sl').innerHTML=m.sets.map((x,k)=>`<span>${k+1}. ${x[o[0]]}−${x[o[1]]}</span>`).join('');
+  $('ps').textContent=point();
+  const e=$('en');e.hidden=!m.end&&m.over<0;
+  if(m.over>=0)e.innerHTML=`<b>🎉 ${esc(nm(m.over))}の勝ち！</b><span>${m.s[m.over]}−${m.s[1-m.over]}</span><div><button type="button" data-e="un" class="gh">↩ もどす</button><button type="button" data-e="new">次の試合へ</button></div>`;
+  else if(m.end){const w=m.end.w,f=c.win&&m.s[w]+1>=c.win;e.innerHTML=`<b>${esc(nm(w))}がセットを取りました</b><span>${m.p[w]}−${m.p[1-w]}</span><div><button type="button" data-e="un" class="gh">↩ もどす</button><button type="button" data-e="nx">${f?'試合を終える':'次のセットへ'}</button></div>`}
+  $('un').disabled=!H.length;$('es').hidden=!!c.pt||c.pe.length>0;
+  $('app').className='l-'+st.look+(full?' full':'')+(S||c.pe.length?' hs':'');
+  document.querySelectorAll('#gs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===st.g));document.querySelectorAll('#looks button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===st.look));
+  time();save()}
+function flash(i){requestAnimationFrame(()=>{const e=document.querySelector(`.p${i} .nu span`);if(e)e.classList.add('fl')})}
+/* 押したとき。画面を動かしただけでは数えない。2人が同時に押しても数える */
+const pts=new Map();let tch=0;
+$('bd').addEventListener('pointerdown',e=>{const b=e.target.closest('.nu');if(b&&!(e.button>0))pts.set(e.pointerId,[+b.closest('.pn').dataset.i,e.clientX,e.clientY])});
+addEventListener('pointerup',e=>{const p=pts.get(e.pointerId);if(!p)return;pts.delete(e.pointerId);tch=Date.now();if(Math.hypot(e.clientX-p[1],e.clientY-p[2])<=24){audio();add(p[0],1)}});addEventListener('pointercancel',e=>pts.delete(e.pointerId));
+$('bd').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const i=+b.closest('.pn').dataset.i,a=b.dataset.a;audio();
+  if(a==='up'){if(Date.now()-tch>500)add(i,1)}else if(a==='dn')add(i,-1);else if(a==='ad')add(i,+b.dataset.v);
+  else if(a==='sv'&&server()!==i&&M().over<0&&!M().end){push();if(C().sv==='tt')M().base^=1;else{M().srv=i;if(!M().p[0]&&!M().p[1])M().base=i}draw()}});
+$('en').onclick=e=>{const b=e.target.closest('[data-e]');if(!b)return;const a=b.dataset.e;if(a==='un')undo();else if(a==='nx'&&M().end)next(M().end.w);else if(a==='new')fresh()};
+$('md').onclick=e=>{if(!e.target.closest('#pe'))return;push();const m=M();m.pe=(m.pe+1)%C().pe.length;setT(C().mi*6e4);draw()};
+$('un').onclick=undo;$('sw').onclick=()=>{push();st.sw=!st.sw;draw()};
+$('es').onclick=()=>{const m=M();if(m.p[0]===m.p[1]){say('同じ点なので、セットを終えられません');return}next(m.p[0]>m.p[1]?0:1)};
+function fresh(){push();const b=M().base;st.m=zero();setT(C().mi*6e4);draw()}
+let arm=0;$('rs').onclick=()=>{if(!arm){$('rs').textContent='もう一度で0に';arm=setTimeout(()=>{arm=0;$('rs').textContent='🔄 はじめから'},3000);return}clearTimeout(arm);arm=0;$('rs').textContent='🔄 はじめから';fresh();say('はじめからにしました。「もどす」で元の点にもどせます')};
+let sm;function say(s){$('ms').textContent=s;clearTimeout(sm);sm=setTimeout(()=>$('ms').textContent='',4500)}
+/* 時計: 止まる時刻で数えるので、画面を閉じてもずれない。0分のときは進む時計 */
+const up=()=>!C().mi;
+const now=()=>{const t=st.t;return t.on?(up()?t.left+Date.now()-t.on:Math.max(0,t.left-(Date.now()-t.on))):t.left};
+function setT(ms){st.t={on:0,left:ms,done:0};time()}
+function time(){const t=st.t,v=now(),s=up()?Math.floor(v/1000):Math.ceil(v/1000);$('tv').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');$('tg').textContent=t.on?'⏸ 止める':'▶ 始める';$('tb').classList.toggle('z',!up()&&v===0&&!!t.done);
+  if(t.on&&!up()&&v===0){st.t={on:0,left:0,done:1};beep([440,440,440],.5);say('時間になりました');time();save()}}
+setInterval(()=>{if(st.t.on)time()},200);
+$('tg').onclick=()=>{audio();const t=st.t;if(t.on)st.t={on:0,left:now(),done:0};else{if(!up()&&t.left<=0)st.t.left=C().mi*6e4;st.t={on:Date.now(),left:st.t.left,done:0}}time();save()};
+$('tr').onclick=()=>{setT(C().mi*6e4);save()};
+let AC;function audio(){if(!st.snd)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state!=='running')AC.resume()}catch(e){}}
+function beep(F,l){if(!st.snd||!AC)return;F.forEach((f,i)=>{try{const t=AC.currentTime+i*l*1.15,o=AC.createOscillator(),g=AC.createGain();o.type='square';o.frequency.value=f;g.gain.setValueAtTime(.08,t);g.gain.exponentialRampToValueAtTime(.001,t+l);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+l+.01)}catch(e){}})}
+/* 設定 */
+function form(){const c=C();$('n0').value=st.n[0];$('n1').value=st.n[1];$('c-pt').value=c.pt||'';$('c-win').value=c.win||'';$('c-la').value=c.la||'';$('c-cap').value=c.cap||'';$('c-mi').value=c.mi||'';$('c-di').checked=!!c.di}
+$('gs').onclick=e=>{const b=e.target.closest('[data-v]');if(!b||b.dataset.v===st.g)return;const m=M(),u=m.p[0]||m.p[1]||m.sets.length;H=[];st.g=b.dataset.v;st.cf={...G[st.g][1]};st.m=zero();setT(C().mi*6e4);form();draw();b.scrollIntoView({block:'nearest',inline:'center'});if(u)say('種目を変えたので、0点から始めます')};
+for(const i of[0,1])$('n'+i).oninput=()=>{st.n[i]=$('n'+i).value.slice(0,16);draw()};
+const LIM={pt:99,win:9,la:99,cap:99,mi:99};
+for(const k in LIM)$('c-'+k).oninput=()=>{const v=I($('c-'+k).value,0,LIM[k]);C()[k]=v;if(k==='mi'&&!st.t.on)setT(v*6e4);else if(k==='mi')setT(v*6e4);draw()};
+$('c-di').onchange=()=>{C().di=$('c-di').checked?1:0;draw()};
+for(const k of['as','snd']){$(k).checked=!!st[k];$(k).onchange=()=>{st[k]=$(k).checked;audio();beep([1000],.05);save()}}
+$('looks').onclick=e=>{const b=e.target.closest('[data-v]');if(b){st.look=b.dataset.v;draw()}};
+$('cp').onclick=async()=>{const m=M(),L=m.sets.map(x=>x.join('−')),n=m.p[0]||m.p[1];if(n&&m.over<0)L.push(m.p.join('−')+(m.sets.length||C().win?'（途中）':''));const t=G[st.g][0].replace(/^\S+ /,'').replace('自由','試合')+'\n'+nm(0)+' vs '+nm(1)+(m.sets.length?'\nセット '+m.s.join('−'):'')+(L.length?'\n'+L.join(', '):'')+(m.over>=0?'\n'+nm(m.over)+'の勝ち':'');
+  try{await navigator.clipboard.writeText(t)}catch(e){const x=document.createElement('textarea');x.value=t;document.body.append(x);x.select();document.execCommand('copy');x.remove()}say('結果をコピーしました')};
+/* 大きく表示・画面を消さない */
+let lock=null;async function wake(){try{if(full&&document.visibilityState==='visible'&&navigator.wakeLock&&!lock){lock=await navigator.wakeLock.request('screen');lock.addEventListener('release',()=>lock=null);if(!full&&lock)lock.release()}else if(!full&&lock)await lock.release()}catch(e){}}
+function big(on){full=on;document.body.style.overflow=on?'hidden':'';$('fl').textContent=on?'✕ もどる':'⛶ 大きく';draw();wake()}
+$('fl').onclick=()=>big(!full);document.addEventListener('visibilitychange',()=>{wake();time()});
+addEventListener('keydown',e=>{if(/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName)||e.ctrlKey||e.metaKey||e.altKey||e.repeat||document.querySelector('dialog[open]'))return;const o=st.sw?[1,0]:[0,1];
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();audio();add(o[+(e.key==='ArrowRight')],e.shiftKey?-1:1)}else if(e.key==='Backspace'){e.preventDefault();undo()}else if(e.key==='Escape'&&full)big(false)});
+$('gs').innerHTML=Object.entries(G).map(([k,v])=>`<button type="button" data-v="${k}">${v[0]}</button>`).join('');
+form();draw();
+
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
