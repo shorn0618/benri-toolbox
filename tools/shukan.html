@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>習慣チェック（習慣トラッカー・無料）｜毎日の〇をカレンダーに、連続日数も自動 | べんりツール箱</title>
+<meta name="description" content="できた日に丸を押すだけの無料の習慣チェック！連続の日数、1か月のカレンダー、できた割合を自動で表示。曜日ごと・週に〇回にも対応し、休みの日があっても記録がとぎれません。勉強・運動・読書・早寝に。登録もアプリも不要です。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.note{font-size:.85rem;color:var(--sub)}
+.opts>div{min-width:0}
+.opts h3{font-size:.95rem;margin:4px 0 0;display:flex;align-items:center;gap:6px}
+.md{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0 12px}
+.md.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.md label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-align:center;min-height:46px;padding:6px 4px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:700;font-size:.9rem;line-height:1.35;cursor:pointer}
+.md small{font-weight:500;font-size:.72rem;color:var(--sub)}
+.md input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0}
+.md label:has(input:checked){background:var(--accent);color:#fff;border-color:var(--accent)}
+.md label:has(input:checked) small{color:#dbeafe}
+.md label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts .md{margin:0}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g2>div{min-width:0}
+.tm{display:flex;align-items:center;gap:6px}
+.opts .tm input{width:100%;min-width:0;font-size:16px}
+.opts select{width:100%;font-size:16px}
+.tm span{flex:none;font-size:.9rem;white-space:nowrap}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.quick button{padding:6px 11px;font-size:.84rem;min-height:36px;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.7rem;font-weight:800;color:#1d4ed8;line-height:1.35;overflow-wrap:anywhere}
+.res .big small{font-size:.95rem;font-weight:600;color:var(--sub)}
+.res .sub{margin:6px 0 0;font-size:.92rem;line-height:1.8}
+.res svg{display:block;width:100%;height:auto;margin:10px 0 2px}
+.res ol,.res ul{margin:8px 0 0;padding-left:1.4em;line-height:1.8;font-size:.95rem}
+.warn{color:#b45309;font-weight:700;line-height:1.6;margin:6px 0 0;font-size:.92rem}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+.tw table{width:100%;border-collapse:collapse;font-size:.9rem}
+.tw th,.tw td{border-bottom:1px solid var(--line);padding:8px;text-align:right;white-space:nowrap}
+.tw th:first-child,.tw td:first-child{text-align:left}
+.tw th{background:#f8fafc;color:var(--sub);font-size:.8rem}
+.tw tr:last-child td{border-bottom:0}
+.tw tr.on td{background:#eff6ff;font-weight:700}
+.md.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g2{align-items:end}
+@media(max-width:350px){.md label{font-size:.8rem}.md small{font-size:.66rem}}
+main{padding-top:10px}main p.lead{margin:0 0 8px;font-size:.92rem}.lb,.lbl{display:flex;align-items:center;gap:6px;font-size:.82rem;font-weight:700;color:var(--s)}.lbl{color:var(--sub);margin-bottom:4px}
+#app{--p:#fff;--t:#1f2328;--s:#64748b;--n:#e2e8f0;--g:#f1f5f9;--a:#2563eb;--at:#fff;background:var(--p);color:var(--t);border:1px solid var(--line);border-radius:18px;padding:12px;margin-bottom:14px}#app.l-stamp{--p:#fff8e7;--n:#ead9b0;--g:#f7ebca;--s:#77633c;--a:#c2410c;border-color:#ead9b0}#app.l-dark{--p:#111827;--t:#f8fafc;--s:#a3b1c6;--n:#374151;--g:#1f2937;--a:#34d399;--at:#052e1b;border-color:#111827}#app.l-dark .i{color:#93c5fd;border-color:#93c5fd}
+.hd{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 10px}.hd b{font-size:1.15rem}#tp{font-size:.88rem;font-weight:700;color:var(--s)}#pw{height:8px;border-radius:4px;background:var(--g);overflow:hidden;margin:8px 0 10px}#pb{height:100%;background:var(--a);border-radius:4px;transition:width .3s}#em{text-align:center;color:var(--s);margin:12px 4px}
+#ls{list-style:none;margin:0;padding:0}#ls li{border:1px solid var(--n);border-radius:14px;margin-bottom:8px;overflow:hidden}#ls li.no .ln{opacity:.62}.ln{display:flex;align-items:center;gap:2px;padding:4px 8px 0 4px}#ls button:not(.i){background:transparent;color:var(--t);padding:0}
+.ck{width:64px;height:62px;flex:none;display:grid;place-items:center;touch-action:manipulation}.ck span{width:46px;height:46px;border-radius:50%;border:3px solid var(--c);display:grid;place-items:center;font-size:1.5rem;font-weight:800;line-height:1}.ck.v1 span{background:var(--c);color:#fff}#ls .pop span{animation:po .25s}.ck.v1 span::after{content:"✓"}.ck.v2 span::after{content:"休";font-size:1rem;color:var(--s)}.ck.v2 span{border-style:dashed}@keyframes po{from{transform:scale(.6)}60%{transform:scale(1.12)}}
+.l-stamp .ck.v1 span,.l-stamp .v1 i{background:transparent!important;color:var(--c);border:3px double var(--c)!important;transform:rotate(-10deg)}.l-stamp .ck.v1 span::after{content:"済";font-family:"Hiragino Mincho ProN","Noto Serif JP",serif;font-size:1.35rem}
+.tx{flex:1;min-width:0;min-height:56px;text-align:left}.tx b{display:block;font-size:1.05rem;overflow-wrap:anywhere;line-height:1.35}.tx small{color:var(--s);font-size:.78rem}.fr{text-align:center;flex:none;min-width:54px;line-height:1.15}.fr b{display:block;font-size:1.5rem;color:var(--c);font-variant-numeric:tabular-nums}.l-dark .fr b{color:#fbbf24}.fr small{font-size:.7rem;color:var(--s);font-weight:700}.fr.z b{color:var(--s);opacity:.5}
+.wkb{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));padding:0 6px 6px}.dy{min-height:46px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:8px}.dy small{font-size:.7rem;color:var(--s);line-height:1.2}.dy i,.cd i{display:grid;place-items:center;font-style:normal;border-radius:50%}.dy i{width:20px;height:20px;border:2px solid var(--n)}.dy.v1 i{background:var(--c);border-color:var(--c)}.v2 i{border:2px dashed var(--s)!important}.off i{border-style:dotted;opacity:.6}.tdy{background:var(--g)!important}
+.ed{display:grid;gap:12px;padding:6px 12px 12px}.ed>div{min-width:0}.mh{display:grid;grid-template-columns:46px 1fr auto 46px;align-items:center;gap:6px;text-align:center}.mh button{min-height:42px;border-radius:8px;background:var(--g)!important}.mh button:disabled{opacity:.3}.mh span{font-size:.85rem;color:var(--s);font-weight:700}.cg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;text-align:center}.cg em{font-style:normal;font-size:.72rem;color:var(--s)}.cd{position:relative;height:44px;font-size:.88rem;border-radius:8px;z-index:0}.cd i{position:absolute;inset:0;margin:auto;width:34px;height:34px;z-index:-1}#ls .cd.v1{color:#fff;font-weight:800}.cd.v1 i{background:var(--c)}#app.l-stamp .cd.v1{color:var(--c)}.cd:disabled{opacity:.3}.cd.off:not(.v1):not(.v2){color:var(--s)!important;opacity:.55}.ht{font-size:.78rem;color:var(--s);margin:0;display:flex;align-items:center;justify-content:center;gap:6px}
+.sg3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;text-align:center}.sg3>div{background:var(--g);border-radius:10px;padding:8px 2px}.sg3 b{display:block;font-size:1.25rem}.sg3 small{font-size:.7rem;color:var(--s);display:inline-flex;align-items:center;gap:3px;font-weight:700}
+#app input,#app select{width:100%;height:46px;font-size:16px;background:var(--p);color:var(--t);border:1px solid var(--n);min-width:0}#app.l-dark input,#app.l-dark select{color-scheme:dark;background:#0b1220}.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:6px}#ls .wk button{min-height:42px;border:1px solid var(--n);border-radius:8px;font-size:.88rem}#ls .wk button[aria-pressed=true]{background:var(--c);color:#fff;font-weight:800;border-color:var(--c)}
+.cl{display:flex;align-items:center;gap:8px;flex-wrap:wrap}#ls .cl button:not(.i){width:34px;height:34px;border-radius:50%;border:3px solid transparent}#ls .cl button[aria-pressed=true]{border-color:var(--p);box-shadow:0 0 0 2px var(--t)}
+#ls .cl button[data-i="0"]{background:#2563eb}#ls .cl button[data-i="1"]{background:#16a34a}#ls .cl button[data-i="2"]{background:#ea580c}#ls .cl button[data-i="3"]{background:#db2777}#ls .cl button[data-i="4"]{background:#7c3aed}#ls .cl button[data-i="5"]{background:#0891b2}
+.eb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}#ls .eb button{min-height:44px;background:var(--a);color:var(--at);font-size:.82rem;font-weight:700}#ls .eb .gy{background:var(--g);color:var(--t)}#ls .eb .rd{color:#dc2626}.l-dark#app #ls .eb .rd{color:#fca5a5}
+#af{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:10px}#af button{background:var(--a);color:var(--at);font-weight:700}#pr{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}#pr button{background:var(--g);color:var(--t);border-radius:999px;min-height:40px;padding:4px 12px;font-size:.86rem}
+#looks,.b3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#looks button{background:#fff;color:var(--text);border:1px solid var(--line);min-height:44px;padding:4px 2px;font-size:.86rem}#looks button[aria-pressed=true]{border:2px solid var(--accent);font-weight:700}#cut{width:100%;min-height:46px;font-size:16px}.opts>div{min-width:0}.b3>*{min-height:46px;padding:4px;font-size:.86rem}.opts .fb{justify-content:center;border:1px solid var(--accent);color:var(--accent);border-radius:8px;cursor:pointer;position:relative;font-size:.86rem}.fb input{position:absolute;inset:0;opacity:0;width:100%;height:100%}.fb:focus-within{outline:3px solid #93c5fd}
+@media(prefers-reduced-motion:reduce){#ls .pop span{animation:none}#pb{transition:none}}
+#toast{position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));max-width:480px;margin:0 auto;background:#1f2328;color:#fff;border-radius:14px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;z-index:40;font-size:.92rem;font-weight:700;box-shadow:0 8px 24px #0005;min-height:52px}#toast button{background:transparent;color:#93c5fd;font-weight:700;white-space:nowrap;min-height:40px;padding:4px 6px}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>習慣チェック</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">できた日に、丸を押すだけ！</p>
+<div id="app" class="l-simple"><div class="hd"><b id="td"></b><span id="tp" role="status"></span></div><div id="pw"><div id="pb"></div></div>
+<p id="em">続けたいことを、下から1つ選んでみましょう。自分で書いても大丈夫です。</p><ul id="ls"></ul>
+<form id="af" autocomplete="off"><input type="text" id="at" maxlength="30" placeholder="続けたいことを書く" aria-label="続けたいこと" enterkeyhint="done"><button type="submit">追加</button></form><div id="pr"></div></div>
+<div class="opts"><div><div class="lbl">見た目 <button type="button" class="i" data-tip="カードのデザインです。選んだものは、次に開いたときも同じです。" aria-label="説明">i</button></div><div id="looks"><button type="button" data-look="simple">⚪ シンプル</button><button type="button" data-look="stamp">💮 スタンプ</button><button type="button" data-look="dark">⚫ ダーク</button></div></div>
+<div><div class="lbl"><label for="cut">1日の切りかえ</label> <button type="button" class="i" data-tip="夜ふかしの人向けです。「朝3時」にすると、夜中の2時にチェックしても、前の日の分になります。" aria-label="説明">i</button></div><select id="cut"><option value="0">夜の0時（ふつう）</option><option value="2">夜中の2時</option><option value="3">朝の3時</option><option value="4">朝の4時</option><option value="5">朝の5時</option></select></div>
+<div><div class="lbl">バックアップ <button type="button" class="i" data-tip="記録はこの端末のブラウザの中だけにあります。「保存」でファイルにして、「読みこむ」で今の記録に足せます。「CSV」は、Excelなどで見るためのファイルです。" aria-label="説明">i</button></div><div class="b3"><button type="button" class="ghost" id="ex">⬇ 保存</button><label class="fb">⬆ 読みこむ<input type="file" id="im" accept=".json,application/json"></label><button type="button" class="ghost" id="cv">CSV</button></div></div></div>
+<div id="toast" role="status" hidden><span id="tm"></span><button type="button" id="tu">元にもどす</button></div>
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>3日ぼうずは、だれのせいでもない</h2>
+<p>新しいノートの1ページ目に「毎日30分勉強する」と書いた夜。4日目に飲み会があって、そのまま白いページだけが残る。続かないのは、やる気がないからというより、<b>続いているのが見えない</b>からかもしれません。このページは、できた日に丸を押すだけの、無料の<mark class="t">習慣トラッカー</mark>です。丸がならんでいくと、「せっかくだから今日も」という気持ちが少しずつ育ちます。</p>
+<h2>使い方は、丸を押すだけ</h2>
+<p>続けたいことを選んで、できたら左の丸を押します。右の数字は、いま何日続いているかを表す<mark class="t">連続の日数</mark>です。下の1週間のならびからは、きのうのつけ忘れも直せます。名前を押すと、1か月のカレンダーと、これまでの記録が開きます。</p>
+<h2>休んでも、とぎれない</h2>
+<p>熱が出た日や旅行の日は、カレンダーの日にちを2回押して<b>休</b>にしてください。<mark class="k">休みの日とやらない曜日はとばして数えるので、連続の日数は0にもどりません。</mark>「月・水・金だけ」のように曜日を選ぶことも、「週に3回」のように回数で決めることもできます。</p>
+<h2>続けるための、小さなコツ</h2>
+<ul><li><b>ばかばかしいほど小さく始める</b>。「30分勉強」ではなく「参考書を開く」。始めてしまえば、たいてい続きます。</li><li><b>もうしている習慣にくっつける</b>。「歯をみがいたらストレッチ」のように、合図を決めておくと忘れにくくなります。</li><li><b>最初は2つか3つまで</b>。全部いっぺんに変えようとすると、1つつまずいたときに全部やめたくなります。</li><li><b>2日続けて休まない</b>。1日できなくても気にせず、次の日にもどればじゅうぶんです。</li></ul>
+<h2>何日で習慣になる？</h2>
+<p>「21日で身につく」とよく言われますが、決まった日数があるわけではありません。ロンドン大学（UCL）の研究者たちが2009年に発表した調査では、考えなくてもできるようになるまで平均で約66日、人によって18日から254日と、大きな差がありました。そして、1日できなかったくらいでは、習慣づくりにほとんど影響がなかったそうです。あせらず、自分のペースでどうぞ。</p>
+<h2>記録はどこにある？</h2>
+<p>この端末のブラウザの中だけに保存され、どこにも送りません。<mark class="k">ブラウザの履歴やデータを消したときや、iPhoneのSafariで長いあいだ開かなかったときは、記録が消えることがあります。</mark>長く続いてきたら、ときどき「保存」でファイルにしておくと安心です。お知らせの通知は出ないので、忘れやすい人はスマホのアラームも一緒に使ってください。</p>
+<p>その日だけの用事は<a href="todo.html">やることリスト</a>、勉強の計画は<a href="benkyo-keikaku.html">勉強計画</a>、早寝の時間を決めるなら<a href="suimin.html">睡眠サイクルの計算</a>もどうぞ。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>続けたいことを選ぶか、自分で書いて「追加」を押します。</li><li>できたら、左の丸を押します。</li><li>名前を押すと、カレンダーと曜日の設定が開きます。</li></ol>
+  <div class="tips">💡 つけ忘れた日は、下にならぶ1週間の丸を押すと直せます。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='benri-shukan-v1',MAXH=20,WD='日月火水木金土';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,10);
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const dt=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const okD=s=>/^\d{4}-\d\d-\d\d$/.test(s)&&iso(dt(s))===s;
+const plus=(s,n)=>{const d=dt(s);d.setDate(d.getDate()+n);return iso(d)};
+const wd=s=>dt(s).getDay(),mon=s=>plus(s,-((wd(s)+6)%7)); // その週の月曜
+const COL=['#2563eb','#16a34a','#ea580c','#db2777','#7c3aed','#0891b2'];
+const PRE=['💧 水を飲む','📖 読書','🏃 運動','📝 勉強','🧘 ストレッチ','🌙 早くねる','🌞 早おき','✏️ 日記','🧹 かたづけ','📵 スマホをへらす'];
+let st={h:[],look:'simple',cut:0},open='',ym='',undo=null;
+const tidy=a=>(Array.isArray(a)?a:[]).filter(x=>x&&typeof x.n==='string'&&x.n.trim()).slice(0,MAXH).map((x,i)=>{const d={};if(x.d&&typeof x.d==='object')for(const k in x.d)if(okD(k)&&(x.d[k]===1||x.d[k]===2))d[k]=x.d[k];
+  const w=Array.isArray(x.w)?[...new Set(x.w.filter(n=>Number.isInteger(n)&&n>=0&&n<7))]:[];return{id:typeof x.id==='string'&&/^[a-z0-9]{1,12}$/.test(x.id)?x.id:uid(),n:x.n.slice(0,30),c:COL.includes(x.c)?x.c:COL[i%COL.length],f:x.f==='w'?'w':'d',w:w.length?w:[0,1,2,3,4,5,6],k:Math.max(1,Math.min(7,Math.trunc(+x.k)||3)),s:okD(x.s)?x.s:today(),d}});
+/* 1日の切りかえ: 3時にすると、夜中の2時はまだ前の日 */
+const today=()=>iso(new Date(Date.now()-(+st.cut||0)*36e5));
+function load(){try{const v=JSON.parse(localStorage.getItem(KEY));if(v){st=Object.assign(st,v);if(![0,2,3,4,5].includes(st.cut))st.cut=0;if(!['simple','stamp','dark'].includes(st.look))st.look='simple';st.h=tidy(v.h)}}catch(e){}}
+let failed=false;const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));failed=false}catch(e){if(!failed)toast('保存できませんでした。端末の空きか、プライベートモードを確認してください');failed=true}};
+const first=h=>Object.keys(h.d).reduce((a,k)=>k<a?k:a,h.s);
+const cntW=(h,m)=>{let n=0;for(let i=0;i<7;i++)if(h.d[plus(m,i)]===1)n++;return n};
+/* 連続: やる日にできたら＋1。やらない曜日と「休み」はとばす（とぎれない）。今日まだのときは、きのうまでで数える */
+function stats(h){const T=today(),F=first(h);let best=0,cur=0,all=0;for(const k in h.d)if(h.d[k]===1&&k<=T)all++;
+  if(h.f==='w'){let r=0;const W=mon(T);for(let m=mon(F);m<=W;m=plus(m,7)){const ok=cntW(h,m)>=h.k;if(ok)r++;else if(m!==W)r=0;best=Math.max(best,r)}
+    cur=r;let g=0,t=0;for(let m=W,i=0;i<8&&m>=mon(F);m=plus(m,-7),i++){const ok=cntW(h,m)>=h.k;if(m===W&&!ok)continue;t++;if(ok)g++}return{cur,best,all,u:'週',rate:t?Math.round(g/t*100):null,rl:'この8週'}}
+  let r=0;for(let d=F;d<=T;d=plus(d,1)){const v=h.d[d];if(v===1)r++;else if(v===2||!h.w.includes(wd(d))||d===T)continue;else r=0;best=Math.max(best,r)}
+  cur=r;let g=0,t=0;for(let i=0,d=T;i<30&&d>=F;i++,d=plus(d,-1)){const v=h.d[d],w=h.w.includes(wd(d));if(v===2||!w||(d===T&&v!==1))continue;t++;if(v===1)g++}
+  return{cur,best,all,u:'日',rate:t?Math.round(g/t*100):null,rl:'この30日'}}
+/* 今日やるもの: 曜日で決めたもの、または 週〇回でまだ足りないもの */
+const due=(h,T)=>h.f==='w'?h.d[T]===1||cntW(h,mon(T))<h.k:h.w.includes(wd(T));
+const freq=h=>h.f==='w'?'週に'+h.k+'回':h.w.length===7?'毎日':h.w.slice().sort((a,b)=>(a+6)%7-(b+6)%7).map(i=>WD[i]).join('・');
+const mark=()=>JSON.stringify(st.h);
+let tm;function toast(s,b){undo=b||null;$('tm').textContent=s;$('tu').hidden=!b;$('toast').hidden=false;clearTimeout(tm);tm=setTimeout(()=>{$('toast').hidden=true;undo=null},b?7000:4000)}
+$('tu').onclick=()=>{if(!undo)return;st.h=tidy(JSON.parse(undo));$('toast').hidden=true;undo=null;draw()};
+const lab=v=>v===1?'できた':v===2?'休み':'まだ';
+const TIP=t=>`<button type="button" class="i" data-tip="${t}" aria-label="説明">i</button>`;
+function cal(h){const T=today(),[Y,Mo]=ym.split('-').map(Number),n=new Date(Y,Mo,0).getDate(),o=(new Date(Y,Mo-1,1).getDay()+6)%7;let c='',g=0;
+  for(let i=0;i<o;i++)c+='<span></span>';for(let i=1;i<=n;i++){const d=ym+'-'+String(i).padStart(2,'0'),v=h.d[d]||0;if(v===1&&d<=T)g++;c+=`<button type="button" class="cd v${v}${d===T?' tdy':''}${h.f==='d'&&!h.w.includes(wd(d))?' off':''}" data-a="d" data-d="${d}"${d>T?' disabled':''} aria-label="${Mo}月${i}日 ${lab(v)}">${i}<i></i></button>`}
+  return`<div class="mh"><button type="button" data-a="mp" aria-label="前の月">◀</button><b>${Y}年${Mo}月</b><span>${g}回</span><button type="button" data-a="mn" aria-label="次の月"${ym>=T.slice(0,7)?' disabled':''}>▶</button></div><div class="cg"><em>月</em><em>火</em><em>水</em><em>木</em><em>金</em><em>土</em><em>日</em>${c}</div><p class="ht">押すと 〇 → 休 → なし と変わります ${TIP('前の日のつけ忘れも、ここで直せます。「休」は、体調が悪い日や旅行の日に。連続の日数は、休みの日をとばして数えるので、とぎれません。')}</p>`}
+function edit(h){const s=stats(h);return`<div class="ed">${cal(h)}
+<div class="sg3"><div><b>${s.cur}${s.u}</b><small>いまの連続 ${TIP(h.f==='w'?'決めた回数できた週が、何週続いているかです。今週がまだのときは、先週までで数えます。':'やる日にできた日が、何日続いているかです。やらない曜日と休みの日はとばします。今日がまだのときは、きのうまでで数えます。')}</small></div><div><b>${s.best}${s.u}</b><small>いちばん長い ${TIP('これまででいちばん長く続いた記録です。')}</small></div><div><b>${s.rate===null?'—':s.rate+'%'}</b><small>${s.rl} ${TIP(h.f==='w'?'この8週のうち、決めた回数できた週の割合です。始める前の週は入れません。':'この30日のやる日のうち、できた日の割合です。始める前の日と、休みの日は入れません。')}</small></div></div>
+<div><div class="lb"><label for="e-n">名前</label> ${TIP('習慣の名前です。頭に絵文字を入れると、見分けやすくなります。30文字まで。')}</div><input type="text" id="e-n" maxlength="30" value="${esc(h.n)}"></div>
+<div><div class="lb"><label for="e-f">いつやる</label> ${TIP('曜日で決めるか、「週に3回」のように回数で決めるかを選びます。')}</div><select id="e-f"><option value="d"${h.f==='d'?' selected':''}>曜日で決める</option><option value="w"${h.f==='w'?' selected':''}>週の回数で決める（月〜日）</option></select>
+${h.f==='d'?`<div class="wk" role="group" aria-label="やる曜日">${[1,2,3,4,5,6,0].map(i=>`<button type="button" data-a="wd" data-i="${i}" aria-pressed="${h.w.includes(i)}">${WD[i]}</button>`).join('')}</div>`:`<div class="wk" role="group" aria-label="週に何回">${[1,2,3,4,5,6,7].map(i=>`<button type="button" data-a="k" data-i="${i}" aria-pressed="${h.k===i}">${i}回</button>`).join('')}</div>`}</div>
+<div class="cl"><span class="lb">色 ${TIP('カレンダーの〇の色です。')}</span>${COL.map((c,i)=>`<button type="button" data-a="c" data-i="${i}" style="background:${c}" aria-pressed="${h.c===c}" aria-label="色${i+1}"></button>`).join('')}</div>
+<div class="eb"><button type="button" class="gy" data-a="u">↑ 上へ</button><button type="button" class="gy" data-a="n">↓ 下へ</button><button type="button" class="gy rd" data-a="x">🗑 消す</button><button type="button" data-a="o">閉じる</button></div></div>`}
+function draw(){const T=today(),d=dt(T),D=st.h.filter(h=>due(h,T)&&h.d[T]!==2),n=D.filter(h=>h.d[T]===1).length;
+  $('td').textContent=(d.getMonth()+1)+'月'+d.getDate()+'日（'+WD[d.getDay()]+'）';$('tp').textContent=!st.h.length?'':!D.length?'今日はお休みです':n===D.length?'🎉 今日の分は全部できました！':'できた '+n+' / '+D.length;$('pb').style.width=(D.length?n/D.length*100:0)+'%';$('pw').hidden=!st.h.length;
+  $('ls').innerHTML=st.h.map(h=>{const s=stats(h),v=h.d[T]||0,on=open===h.id,w=h.f==='w'?`・今週 ${cntW(h,mon(T))}/${h.k}`:'';let b='';for(let i=6;i>=0;i--){const x=plus(T,-i),q=h.d[x]||0;b+=`<button type="button" class="dy v${q}${h.f==='d'&&!h.w.includes(wd(x))?' off':''}${i?'':' tdy'}" data-a="d" data-d="${x}" aria-label="${dt(x).getMonth()+1}月${dt(x).getDate()}日 ${lab(q)}"><small>${WD[wd(x)]}</small><i></i></button>`}
+    return`<li data-id="${h.id}" style="--c:${h.c}" class="${on?'op':''}${due(h,T)?'':' no'}"><div class="ln"><button type="button" class="ck v${v}" data-a="t" aria-pressed="${v===1}" aria-label="${esc(h.n)} 今日 ${lab(v)}"><span></span></button><button type="button" class="tx" data-a="o" aria-expanded="${on}"><b>${esc(h.n)}</b><small>${freq(h)}${w}</small></button><div class="fr${s.cur?'':' z'}"><b>${s.cur}</b><small>${s.u}連続</small></div></div>${on?edit(h):`<div class="wkb">${b}</div>`}</li>`}).join('');
+  $('em').hidden=!!st.h.length;$('app').className='l-'+st.look;document.querySelectorAll('[data-look]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.look===st.look));$('cut').value=st.cut;
+  const has=new Set(st.h.map(h=>h.n));$('pr').innerHTML=PRE.map((p,i)=>has.has(p)?'':`<button type="button" data-p="${i}">${p}</button>`).join('');save()}
+function add(n){n=n.trim().slice(0,30);if(!n)return;if(st.h.length>=MAXH){toast('習慣は'+MAXH+'こまでです');return}st.h.push(...tidy([{n,c:COL[st.h.length%COL.length]}]));toast('「'+n+'」を追加しました。名前を押すと、曜日を変えられます');draw()}
+$('af').onsubmit=e=>{e.preventDefault();add($('at').value);$('at').value=''};
+$('pr').onclick=e=>{const b=e.target.closest('[data-p]');if(b)add(PRE[b.dataset.p])};
+$('ls').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const id=b.closest('li').dataset.id,i=st.h.findIndex(x=>x.id===id),h=st.h[i],a=b.dataset.a,T=today();if(!h)return;let fo='';
+  const step=()=>{const [y,m]=ym.split('-').map(Number);return(k)=>{const d=new Date(y,m-1+k,1);ym=iso(d).slice(0,7)}};
+  if(a==='t'){if(h.d[T]===1)delete h.d[T];else{h.d[T]=1;const s=stats(h),D=st.h.filter(x=>due(x,T)&&x.d[T]!==2);if(s.u==='日'&&[3,7,14,21,30,50,100,200,300,365,500,1000].includes(s.cur))toast('🎉 '+s.cur+'日続きました！');else if(D.length&&D.every(x=>x.d[T]===1))toast('🎉 今日の分は全部できました！')}}
+  else if(a==='d'){const d=b.dataset.d,v=h.d[d]||0;if(d>T)return;if(v===0)h.d[d]=1;else if(v===1)h.d[d]=2;else delete h.d[d];fo=`[data-d="${d}"]`}
+  else if(a==='o'){open=open===id?'':id;ym=T.slice(0,7);fo='.tx'}
+  else if(a==='mp'){step()(-1);fo='[data-a=mp]'}else if(a==='mn'){if(ym<T.slice(0,7))step()(1);fo='[data-a=mn]'}
+  else if(a==='wd'){const k=+b.dataset.i;if(h.w.includes(k)){if(h.w.length===1){toast('曜日は1つ以上いります');return}h.w=h.w.filter(x=>x!==k)}else h.w.push(k);fo=`[data-a=wd][data-i="${k}"]`}
+  else if(a==='k'){h.k=+b.dataset.i;fo=`[data-a=k][data-i="${h.k}"]`}else if(a==='c'){h.c=COL[b.dataset.i];fo=`[data-a=c][data-i="${b.dataset.i}"]`}
+  else if(a==='u'&&i>0){st.h.splice(i,1);st.h.splice(i-1,0,h)}else if(a==='n'&&i<st.h.length-1){st.h.splice(i,1);st.h.splice(i+1,0,h)}
+  else if(a==='x'){const bk=mark();st.h.splice(i,1);open='';toast('消しました',bk)}
+  draw();if(a==='t'){const x=document.querySelector(`li[data-id="${id}"] .ck`);if(x&&h.d[T]===1)x.classList.add('pop')}if(fo){const x=document.querySelector(`li[data-id="${id}"] ${fo}`);if(x)x.focus({preventScroll:true})}if(a==='u'||a==='n'){const x=document.querySelector(`li[data-id="${id}"]`);if(x)x.scrollIntoView({block:'nearest'})}};
+$('ls').addEventListener('input',e=>{if(e.target.id!=='e-n')return;const li=e.target.closest('li'),h=st.h.find(x=>x.id===li.dataset.id);if(e.target.value.trim()){h.n=e.target.value;li.querySelector('.tx b').textContent=h.n;save()}});
+$('ls').addEventListener('change',e=>{if(e.target.id!=='e-f')return;const h=st.h.find(x=>x.id===e.target.closest('li').dataset.id);h.f=e.target.value;draw()});
+$('looks').onclick=e=>{const b=e.target.closest('[data-look]');if(b){st.look=b.dataset.look;draw()}};
+$('cut').onchange=()=>{st.cut=+$('cut').value;draw()};
+const dl=(n,s,t)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:t}));a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+$('ex').onclick=()=>{if(!st.h.length){toast('まだ習慣がありません');return}dl('shukan-'+today()+'.json',JSON.stringify({app:'benri-shukan',h:st.h}),'application/json')};
+$('cv').onclick=()=>{const D=[...new Set(st.h.flatMap(h=>Object.keys(h.d)))].sort();if(!D.length){toast('まだ記録がありません');return}const q=s=>'"'+(/^[=+\-@\t]/.test(s)?"'":'')+s.replace(/"/g,'""')+'"';dl('shukan-'+today()+'.csv','\ufeff'+[['日にち',...st.h.map(h=>h.n)].map(q).join(','),...D.map(d=>[d,...st.h.map(h=>h.d[d]===1?'〇':h.d[d]===2?'休':'')].join(','))].join('\r\n'),'text/csv')};
+$('im').onchange=async()=>{const f=$('im').files[0];$('im').value='';if(!f)return;try{const v=JSON.parse(await f.text());if(v.app!=='benri-shukan')throw 0;const bk=mark();let n=0,over=0;for(const x of tidy(v.h)){const y=st.h.find(z=>z.id===x.id);if(y)y.d={...x.d,...y.d};else if(st.h.length<MAXH)st.h.push(x);else{over++;continue}n++}toast(n+'この習慣を読みこみました'+(over?'（'+over+'こは、20こをこえるので入りませんでした）':''),bk);draw()}catch(e){toast('このファイルは読みこめません。「保存」で作ったファイルを選んでください')}};
+addEventListener('storage',e=>{if(e.key===KEY&&!open){load();draw()}});
+let day='';const tick=()=>{const t=today();if(day&&day!==t)draw();day=t};document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});setInterval(tick,30000);
+load();draw();tick();
+
+</script>
+<script src="../common.js"></script>
+</body>
+</html>

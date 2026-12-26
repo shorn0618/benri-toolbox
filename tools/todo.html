@@ -123,7 +123,7 @@ const gap=s=>Math.round((dt(s)-dt(today()))/864e5);
 const REP={'':'くり返さない',d:'毎日',wd:'平日（月〜金）',w:'毎週',m:'毎月'};
 let st={items:[],tab:'all',sort:'man',look:'simple',fold:true},open='',undo=null,when='';
 /* 読みこみ: 形のおかしいデータは直すか捨てる（バックアップの読みこみでも使う） */
-const tidy=a=>(Array.isArray(a)?a:[]).filter(x=>x&&typeof x.t==='string'&&x.t.trim()).slice(0,MAX+MAXD).map(x=>({id:/^[a-z0-9]{1,12}$/.test(x.id)?x.id:uid(),t:x.t.slice(0,100),due:okD(x.due)?x.due:'',star:x.star?1:0,rep:x.rep&&REP[x.rep]?x.rep:'',rd:+x.rd||0,memo:String(x.memo||'').slice(0,500),done:+x.done||0,ch:/^[a-z0-9]{1,12}$/.test(x.ch)?x.ch:'',pr:x.pr&&REP[x.pr]?x.pr:''}));
+const tidy=a=>(Array.isArray(a)?a:[]).filter(x=>x&&typeof x.t==='string'&&x.t.trim()).slice(0,MAX+MAXD).map(x=>({id:typeof x.id==='string'&&/^[a-z0-9]{1,12}$/.test(x.id)?x.id:uid(),t:x.t.slice(0,100),due:okD(x.due)?x.due:'',star:x.star?1:0,rep:x.rep&&REP[x.rep]?x.rep:'',rd:+x.rd||0,memo:String(x.memo||'').slice(0,500),done:+x.done||0,ch:/^[a-z0-9]{1,12}$/.test(x.ch)?x.ch:'',pr:x.pr&&REP[x.pr]?x.pr:''}));
 function load(){try{const v=JSON.parse(localStorage.getItem(KEY));if(v){st=Object.assign(st,v);st.items=tidy(v.items);if(!['simple','note','dark'].includes(st.look))st.look='simple';if(!['all','today','star'].includes(st.tab))st.tab='all'}}catch(e){}}
 let failed=false;
 function save(){try{localStorage.setItem(KEY,JSON.stringify(st));failed=false}catch(e){if(!failed)toast('保存できませんでした。端末の空きか、プライベートモードを確認してください');failed=true}}

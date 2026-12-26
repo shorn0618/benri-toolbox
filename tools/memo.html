@@ -118,7 +118,7 @@ const ta=$('ta');
 /* 保存の形: {m:[{id,t,u(変えた時刻),p(ピン)}], x:[消したメモ], cur, o:{sz,ff,look}}。
    ほかのタブで開いていても消し合わないように、毎回いまの保存分を読みなおしてから、変えたメモだけを書きかえる */
 const LOOK=['white','line','dark'],SZ=['16','18','21','26'],FF=['g','m','t'];
-const tidyM=a=>(Array.isArray(a)?a:[]).filter(x=>x&&typeof x.t==='string'&&x.t).map(x=>({id:/^[a-z0-9]{1,20}$/.test(x.id)?x.id:uid(),t:x.t.slice(0,MAXC),u:+x.u||Date.now(),p:x.p?1:0}));
+const tidyM=a=>(Array.isArray(a)?a:[]).filter(x=>x&&typeof x.t==='string'&&x.t).map(x=>({id:typeof x.id==='string'&&/^[a-z0-9]{1,20}$/.test(x.id)?x.id:uid(),t:x.t.slice(0,MAXC),u:+x.u||Date.now(),p:x.p?1:0}));
 let db={m:[],x:[],cur:'',o:{}},cur='',bad=false,blocked=false;
 function read(){try{const s=localStorage.getItem(KEY);if(s===null){if(!bad)db={m:[],x:[],cur:'',o:db.o||{}};return}const v=JSON.parse(s);db={m:tidyM(v.m),x:tidyM(v.x),cur:String(v.cur||''),o:v.o||{}}}catch(e){}
   const o=db.o;if(!LOOK.includes(o.look))o.look='white';if(!SZ.includes(o.sz))o.sz='18';if(!FF.includes(o.ff))o.ff='g'}
