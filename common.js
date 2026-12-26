@@ -53,6 +53,7 @@
     ['denki.html','電気代計算','家電のW数と使う時間から1日・1か月・1年の電気代、早見表も！','money','でんきだい 電気代 電気料金 でんき 家電 エアコン ドライヤー こたつ 電子レンジ ワット w kwh 節約 せつやく 一人暮らし'],
     ['jisa.html','時差計算・世界時計','日本時間⇔海外の時間、サマータイム対応、会議の時間合わせ表も！','date','じさ 時差 世界時計 せかいどけい 海外 かいがい 日本時間 現地時間 げんちじかん サマータイム 夏時間 留学 りゅうがく 海外旅行 ニューヨーク ロンドン 会議'],
     ['hinode.html','日の出・日の入りと月の満ち欠け','今日の日の出・日の入り、月の出と月齢、次の満月がすぐわかる！ 月のカレンダーや、1年の昼の長さを見るのも可能。','date','ひので 日の出 日の入り ひのいり 日没 月齢 満月 まんげつ 新月 上弦 下弦 三日月 月の出 月の入り 昼の長さ 夏至 冬至 薄明 ゴールデンアワー 初日の出 天体 星空'],
+    ['hoshizora.html','今夜の星空（星座早見）','「あの明るい星は何？」がわかる！場所と時刻から、星座と惑星の見える方角を表示。流星群の日つき。','date other','ほしぞら 星空 星座 星座早見 星座早見盤 星座早見表 惑星 木星 金星 火星 土星 流星群 天体観測 夏の大三角 冬の大三角 オリオン座 北斗七星 理科 小4 自由研究'],
     ['seikei.html','文字の整形','改行・空白の削除、文字の置きかえ、PDFからコピーした文のつなぎ直し','moji univ','もじのせいけい 整形 せいけい 改行 かいぎょう 削除 空白 くうはく スペース 置換 ちかん 置き換え おきかえ pdf コピー つなぐ 句読点 レポート es'],
     ['hyo.html','表の変換（Excel→Markdown・CSVなど）','マスに入れるか、Excelの表を貼るだけで、CSV・Markdown・HTMLなどに変換。行と列の入れかえ、並べかえ、合計も！表は送信しません。','moji','ひょう 表 変換 excel エクセル スプレッドシート csv tsv markdown マークダウン html latex json 行列入れ替え 転置 並べ替え 文字化け 表計算'],
     ['hikkoshi.html','引っ越し初期費用の計算','家賃から敷金・礼金・仲介手数料・日割り家賃などの合計、家賃の何か月分か','money','ひっこし 引っ越し 引越し 初期費用 しょきひよう 賃貸 ちんたい 家賃 やちん 敷金 しききん 礼金 れいきん 仲介手数料 日割り 前家賃 一人暮らし 新生活 部屋探し'],
@@ -353,6 +354,7 @@
   'denki.html':['#10b981',`<path d="M27 5L13 27h10l-3 16 15-23H25z" fill="#fff" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/><circle cx="36" cy="36" r="8" fill="#fde68a"/><text x="36" y="40" font-size="10" font-weight="700" text-anchor="middle" fill="#047857" font-family="sans-serif">¥</text>`],
   'jisa.html':['#f97316',`<circle cx="22" cy="24" r="15" fill="#fff"/><path d="M7 24h30M22 9c-5 4-7 9-7 15s2 11 7 15M22 9c5 4 7 9 7 15s-2 11-7 15" fill="none" stroke="#fdba74" stroke-width="2"/><circle cx="35" cy="35" r="9" fill="#fff" stroke="#f97316" stroke-width="2"/><path d="M35 30v5l3 2" fill="none" stroke="#f97316" stroke-width="2.2" stroke-linecap="round"/>`],
   'hinode.html':['#f97316',`<path d="M6 33a12 12 0 0 1 24 0z" fill="#fde68a"/><path d="M4 33h28M8 39h20" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M18 12v5M5 19l3.500 3.500M31 19l-3.500 3.500" stroke="#fde68a" stroke-width="3" stroke-linecap="round"/><path d="M41 8a9 9 0 1 0 4 13 8 8 0 0 1-4-13z" fill="#fff"/>`],
+  'hoshizora.html':['#f59e0b',`<rect x="5" y="5" width="38" height="38" rx="8" fill="#1e293b"/><path d="M13 31l5-13 9 4 8-9M27 22l6 12" stroke="#93c5fd" stroke-width="1.800" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="13" cy="31" r="2.600" fill="#fff"/><circle cx="18" cy="18" r="3" fill="#fde68a"/><circle cx="27" cy="22" r="2.300" fill="#fff"/><circle cx="35" cy="13" r="3.300" fill="#fb923c"/><circle cx="33" cy="34" r="2.600" fill="#fff"/>`],
   'seikei.html':['#8b5cf6',`<rect x="7" y="8" width="24" height="30" rx="3" fill="#fff"/><path d="M12 15h14M12 21h9M12 27h12" stroke="#c4b5fd" stroke-width="2.4" stroke-linecap="round"/><path d="M33 12l4 4-14 14-5 1 1-5z" fill="#fde68a" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M30 34h11M30 39h8" ${S}/>`],
   'hyo.html':['#8b5cf6',`<rect x="5" y="8" width="24" height="22" rx="2.500" fill="#fff"/><path d="M5 15h24M5 22.500h24M13 8v22M21 8v22" stroke="#a78bfa" stroke-width="1.800"/><rect x="5" y="8" width="24" height="7" rx="2.500" fill="#fde68a"/><path d="M33 14h5a4 4 0 0 1 4 4v3M38.500 18l3.500 3.500 3.500-3.500" stroke="#fff" stroke-width="2.400" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="20" y="28" width="23" height="14" rx="2.500" fill="#fff" stroke="#8b5cf6" stroke-width="2"/><path d="M26 32v6M31.500 32v6M37 32v6" stroke="#6d28d9" stroke-width="2.200" stroke-linecap="round"/>`],
   'hikkoshi.html':['#10b981',`<path d="M9 23L24 10l15 13" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 21v18h22V21" fill="#fff"/><rect x="20" y="28" width="8" height="11" rx="1.5" fill="#a7f3d0"/><circle cx="36" cy="35" r="8" fill="#fde68a" stroke="#fff" stroke-width="2.2"/><text x="36" y="39" font-size="10" font-weight="800" fill="#b45309" text-anchor="middle" font-family="Arial">¥</text>`],
@@ -578,7 +580,7 @@
     ['study','勉強','数学、理科、国語、社会、英語','benkyo-keikaku',[]],
     ['univ','大学・就活','単位、レポート、適性検査','gpa',[['単位と出席','gpa sotsugyo-tani shusseki mokuhyo-ten jikanwari'],['レポート・発表','sankou bunsho-check speech happyo eigo-words typing prompt mail-bun nenga keigo'],['就活','shukatsu mensetsu tekisei anzan rirekisho shoumei']]],
     ['math','算数・数学','小1から高校・大学まで','sankakukansu',[],'study'],
-    ['date','日付・時間','何日後、和暦、タイマー','nissu',[['日付','nissu youbi wareki nenrei kinenbi hinode'],['時間','timer jikan-keisan jisa schedule ichinichi']]],
+    ['date','日付・時間','何日後、和暦、タイマー','nissu',[['日付','nissu youbi wareki nenrei kinenbi hinode hoshizora'],['時間','timer jikan-keisan jisa schedule ichinichi']]],
     ['moji','文字・文章','文字数、変換、差分','moji-count',[['数える・しらべる','moji-count haiku sabun'],['変換・整える','zenkaku seikei hyo romaji morse tenji hangul jusho tsuzuri kansuji renban']]],
     ['health','健康・運動','体重、睡眠、カロリー','bmi',[['体と食事','bmi kiso-taisha pfc enbun caffeine osake mizu'],['睡眠・暑さ','suimin atsusa'],['運動','hosuu pace shinpaku rm']]],
     ['kurashi','料理・家・手づくり','分量、部屋、ペット、編み物','ryori',[['料理','ryori reizouko kata coffee'],['家とペット','kaji kihaku sentaku sonae kabe-yuka curtain heya tv-size size-kansan nimotsu planter suisou inuneko'],['手づくり','amimono nuno resin']]],
@@ -586,7 +588,7 @@
     ['minna','くじ・集まり・旅行','抽選、幹事、対戦表','kuji',[['','kuji chusen kanji goshugi taisen counter mochimono shiori suitcase']]],
     ['sumaho','スマホ・画像・単位','QR、画像、ギガ、単位','qr',[['スマホと画像','qr barcode gazou shoumei shashin-pdf password giga download mobile-battery iro insatsu yoshi'],['計算と変換','tani-henkan percent'],['相談','ai']]],
     // ここから下は「勉強」の中の科目（算数・数学は上）。ほかのジャンルと両方に入れたツールは、先に書いた上のジャンルが「いまの場所」になる
-    ['rika','理科','物理、化学、遺伝','rika',[['中学の理科','rika'],['物理','butsuri butsuri2 ohm oto'],['化学','mol hannoushiki genso'],['生物','iden'],['天気・太陽と月','tenkizu hinode']],'study'],
+    ['rika','理科','物理、化学、遺伝','rika',[['中学の理科','rika'],['物理','butsuri butsuri2 ohm oto'],['化学','mol hannoushiki genso'],['生物','iden'],['天気・星・太陽と月','tenkizu hoshizora hinode']],'study'],
     ['kokugo','国語','古文、俳句、敬語、漢数字','kobun',[['古文・俳句','kobun kanbun hyakunin haiku'],['ことば・作文','keigo yoji doon nandoku kazoekata kansuji moji-count romaji']],'study'],
     ['shakai','社会','地理、歴史、法律','shuto',[['地理','shuto kokki chizu kyori jisa'],['歴史','nengo wareki'],['法律・経済','jobun bukka']],'study'],
     ['eigo','英語・韓国語','文法、不規則動詞、前置詞、ハングル','fukisoku',[['英語','eibunpou fukisoku zenchishi tsuzuri eigo-words'],['韓国語','hangul']],'study'],
@@ -927,6 +929,7 @@
         'denki.html':[['電気代 でんきだい 電気料金 電気 でんき 光熱費 家電 エアコン クーラー 暖房 冷房 ドライヤー こたつ 電子レンジ ストーブ ホットカーペット 電気毛布 冷蔵庫 ワット w kwh 節電 つけっぱなし',3,'家電のW数と使う時間から、1日・1か月・1年の電気代がわかります']],
         'jisa.html':[['今何時 いま何時 現地は何時 時差 じさ 世界時計 海外 日本時間 現地時間 現地 サマータイム 夏時間 留学 海外旅行 フライト 到着 ニューヨーク ロンドン パリ ハワイ ロサンゼルス シドニー ソウル 国際電話 海外の会議 オンライン会議 配信 時間帯',3,'日本時間と海外の時間を、サマータイムもふくめて変換できます']],
         'hinode.html':[['日の出 日の入り 日没 初日の出 夕日 夕焼け 月齢 満月 新月 上弦 下弦 三日月 月の形 月の満ち欠け 月の出 夏至 冬至 昼の長さ 暗くなる 明るくなる ゴールデンアワー',6,'日の出・日の入りの時刻と、月の形・次の満月がわかります']],
+        'hoshizora.html':[['星空 ほしぞら 星座 星座早見 今夜の星 今日の星空 明るい星 惑星 流星群 流れ星 天体観測 大三角 オリオン座 北斗七星 天の川',9,'場所と時刻から、星座と惑星の見える方角がわかります']],
         'seikei.html':[['改行 かいぎょう 改行を消 改行削除 空白 スペース 空白を消 置換 置き換え 置きかえ 一括 pdf pdfからコピー コピペ 貼り付け 整形 整える 句読点 、。 ，． 表記ゆれ 1行に',3,'改行や空白をまとめて消したり、PDFからコピーした文をつなぎ直したり、文字を置きかえたりできます']],
         'hyo.html':[['表の変換 表を変換 表をコピー エクセルの表 excel エクセル csv tsv markdown マークダウン latex json スプレッドシート 行と列 転置 csvの文字化け',9,'Excelの表を、Markdown・CSV・HTMLなどに変えられます']],
         'youbi.html':[['成人の日 海の日 敬老の日 スポーツの日 春分の日 秋分の日 ハッピーマンデー',9,'祝日が何曜日かと、連休がカレンダーでわかります'],['曜日 何曜日 なんようび 何曜 カレンダー 祝日 休日 振替休日 祝日一覧 連休 3連休 ゴールデンウィーク gw シルバーウィーク 第1 第2 第3 第4 第5 第何 毎月第 定休日 ゴミの日 万年カレンダー',3,'日付から曜日がわかり、第〇曜日の一覧や祝日・連休つきのカレンダーも見られます']],
@@ -958,6 +961,7 @@
       const yens=t=>[...t.matchAll(/(\d[\d,]*(?:\.\d+)?)\s*(万)?\s*円(引)?/g)].map(m=>({v:Math.round(N(m[1])*(m[2]?10000:1)),off:!!m[3]}));
       const one=(t,re)=>{const m=t.match(re);return m?N(m[1]):null};
       const FILL={
+        'hoshizora.html':t=>[],
         'kokki.html':t=>/どこの国|さが|検索|一覧|色/.test(t)?[['tab','m4','旗をさがす']]:/似|にて|見分け|違い/.test(t)?[['tab','m3','似ている旗']]:[],
         'kaji.html':t=>[],
         'nandoku.html':t=>/一覧|読み方/.test(t)&&!/くいず|クイズ/.test(t)?[['tab','m3','一覧']]:/地名|駅名/.test(t)?[['tab','c5','地名']]:/魚/.test(t)?[['tab','c1','魚・海']]:[],
