@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>色けしパズル（無料）｜同じ色をまとめて消す定番ゲーム、必ず全部消せる！ | べんりツール箱</title>
+<meta name="description" content="同じ色のかたまりを押して消す、無料の定番パズル（さめがめ・SameGameと同じルール）！どの盤も全部消せる順番が必ずあります。むずかしさ3段階、何手でももどす、ヒント、つづきからの再開も可能。アプリも登録も不要。全部消すコツも説明します。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.note{font-size:.85rem;color:var(--sub)}
+.opts>div{min-width:0}
+.opts h3{font-size:.95rem;margin:4px 0 0;display:flex;align-items:center;gap:6px}
+.md{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0 12px}
+.md.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.md label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-align:center;min-height:46px;padding:6px 4px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:700;font-size:.9rem;line-height:1.35;cursor:pointer}
+.md small{font-weight:500;font-size:.72rem;color:var(--sub)}
+.md input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0}
+.md label:has(input:checked){background:var(--accent);color:#fff;border-color:var(--accent)}
+.md label:has(input:checked) small{color:#dbeafe}
+.md label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts .md{margin:0}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g2>div{min-width:0}
+.tm{display:flex;align-items:center;gap:6px}
+.opts .tm input{width:100%;min-width:0;font-size:16px}
+.opts select{width:100%;font-size:16px}
+.tm span{flex:none;font-size:.9rem;white-space:nowrap}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.quick button{padding:6px 11px;font-size:.84rem;min-height:36px;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.7rem;font-weight:800;color:#1d4ed8;line-height:1.35;overflow-wrap:anywhere}
+.res .big small{font-size:.95rem;font-weight:600;color:var(--sub)}
+.res .sub{margin:6px 0 0;font-size:.92rem;line-height:1.8}
+.res svg{display:block;width:100%;height:auto;margin:10px 0 2px}
+.res ol,.res ul{margin:8px 0 0;padding-left:1.4em;line-height:1.8;font-size:.95rem}
+.warn{color:#b45309;font-weight:700;line-height:1.6;margin:6px 0 0;font-size:.92rem}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+.tw table{width:100%;border-collapse:collapse;font-size:.9rem}
+.tw th,.tw td{border-bottom:1px solid var(--line);padding:8px;text-align:right;white-space:nowrap}
+.tw th:first-child,.tw td:first-child{text-align:left}
+.tw th{background:#f8fafc;color:var(--sub);font-size:.8rem}
+.tw tr:last-child td{border-bottom:0}
+.tw tr.on td{background:#eff6ff;font-weight:700}
+.md.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g2{align-items:end}
+@media(max-width:350px){.md label{font-size:.8rem}.md small{font-size:.66rem}}
+main{padding-top:10px}.h1row h1{font-size:1.1rem;white-space:nowrap}main p.lead{margin:0 0 4px;font-size:.84rem}.lbl{margin-bottom:4px}[hidden]{display:none!important}
+#app{--p:#fde7ef;--c:#fff7fa;--t:#1f2328;background:var(--p);color:var(--t);border-radius:16px;padding:8px;margin:0 -8px 12px}#app.l-animal{--p:#dcefd2;--c:#f5fbf0}#app.l-night{--p:#131a36;--c:#1c2547;--t:#f1f5f9}
+#hd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#hd div{background:#fff;color:#1f2328;border-radius:10px;text-align:center;padding:2px;line-height:1.25}#hd small{display:block;font-size:.68rem;color:#5b6778;font-weight:700}#hd b{font-size:1.05rem;font-variant-numeric:tabular-nums}#ms{text-align:center;font-weight:700;font-size:.8rem;margin:3px 0;line-height:1.4;min-height:1.4em}
+#bd{position:relative;margin:0 auto;background:var(--c);border-radius:8px;overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;cursor:pointer}
+.tl{position:absolute;left:0;top:0;transition:transform .22s cubic-bezier(.4,0,.7,1.25),opacity .15s;pointer-events:none}.tl span{position:absolute;inset:1.5px;border-radius:26%;display:grid;place-items:center;background:var(--k);box-shadow:inset 0 2px 0 #ffffff70,inset 0 -3px 0 #0000002b;font-size:var(--f);line-height:1}.tl svg{width:100%;height:100%;fill:#fff}.tl.go{opacity:0}.tl.on span{box-shadow:0 0 0 3px #1f2328,inset 0 0 0 3px #fff;z-index:2}.tl.on{z-index:3}.l-night .tl.on span{box-shadow:0 0 0 3px #fff}
+.c0{--k:#e5484d}.c1{--k:#2f7de1}.c2{--k:#e0a100}.c3{--k:#2f9e58}.c4{--k:#8e4ec6}.l-animal .c0{--k:#ffd3b0}.l-animal .c1{--k:#a8dcff}.l-animal .c2{--k:#ffe98a}.l-animal .c3{--k:#ffc2dc}.l-animal .c4{--k:#cdb9f5}.l-night .c0{--k:#b4233a}.l-night .c1{--k:#1d4fa8}.l-night .c2{--k:#8f6a00}.l-night .c3{--k:#1a6b45}.l-night .c4{--k:#6b34a3}.l-night .tl svg{fill:#fde68a}
+.pp{position:absolute;transform:translate(-50%,-50%);font-size:1.3rem;font-weight:900;color:#1f2328;-webkit-text-stroke:5px #fff;paint-order:stroke;pointer-events:none;z-index:5;animation:pp .8s ease-out forwards}@keyframes pp{to{opacity:0;margin-top:-30px}}
+#rs{position:absolute;left:8px;right:8px;top:8px;z-index:6;border-radius:12px;background:#fffffff2;color:#1f2328;display:grid;gap:6px;padding:12px;text-align:center;box-shadow:0 2px 12px #0003;cursor:default}#rs h2{margin:0;font-size:1.15rem}#rs p{margin:0;font-size:.88rem;line-height:1.6}#rs button{min-height:46px;font-weight:800;padding:2px}.r2{display:grid;grid-template-columns:1fr 1fr;gap:6px}#app .r2 button{background:#e2e8f0;color:#1f2328;font-size:.86rem}
+#b2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}#app #b2 button{min-height:48px;padding:2px;background:#fff;color:#1f2328;font-weight:800;font-size:.88rem}#b2 button:disabled{opacity:.45}.nt{font-size:.86rem;color:#b42318;font-weight:700;margin:-4px 0 12px;text-align:center}
+.sg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;background:#e9eef5;border-radius:12px;padding:3px}.sg button{min-height:44px;background:transparent;color:var(--sub);font-weight:700;font-size:.84rem;padding:2px}.sg [aria-pressed=true]{background:#fff;color:var(--text);box-shadow:0 1px 4px #0003}.bs{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.86rem}#br{background:#e9eef5;color:var(--text);min-height:40px;font-size:.8rem;padding:2px 12px;flex:none}
+@media(max-width:350px){.sg button{font-size:.74rem}.h1row h1{font-size:1rem}}@media(prefers-reduced-motion:reduce){.tl{transition:none}.pp{animation-duration:.01s}}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>色けしパズル</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">同じ色を、まとめてポン！</p>
+<div id="app"><div id="hd"><div><small>点数</small><b id="sc">0</b></div><div><small>のこり</small><b id="nk">—</b></div><div><small>自己ベスト</small><b id="be">—</b></div></div><p id="ms" role="status"></p>
+<div id="bd" role="img"><div id="tb"></div><div id="rs" hidden><h2 id="rt" role="status"></h2><p id="rx"></p><button type="button" id="nw">新しい盤</button><div class="r2"><button type="button" id="ub">↶ 1手もどす</button><button type="button" id="sm">同じ盤をもう一度</button></div></div></div>
+<div id="b2"><button type="button" id="un">↶ もどす</button><button type="button" id="hx">💡 ヒント</button><button type="button" id="go">🔀 新しく</button></div></div>
+<p id="nt" class="nt" hidden>変えたむずかしさは、「新しく」を押すと使われます。</p>
+<div class="opts"><p class="note" style="margin:0">※入力するところはありません。同じ色を押すだけです。</p><div><div class="lbl">むずかしさ <button type="button" class="i" data-tip="やさしいは3色で8×8、ふつうは4色で9×10、むずかしいは5色で10×11です。色がふえるほど、全部消すのがむずかしくなります。どれも、全部消せる順番がかならずあります。" aria-label="説明">i</button></div><div id="sv" class="sg " role="group"><button type="button" data-v="0">やさしい</button><button type="button" data-v="1">ふつう</button><button type="button" data-v="2">むずかしい</button></div></div><div><div class="lbl">見た目 <button type="button" class="i" data-tip="どの見た目でも、色だけでなく形でも見分けられます。" aria-label="説明">i</button></div><div id="lk" class="sg " role="group"><button type="button" data-v="candy">🍬 キャンディ</button><button type="button" data-v="animal">🐱 どうぶつ</button><button type="button" data-v="night">🌙 夜</button></div></div><div><div class="lbl">消し方 <button type="button" class="i" data-tip="「2回押す」にすると、1回目でまとまりが光って点数が出て、もう一度押すと消えます。押しまちがいをへらせます。" aria-label="説明">i</button></div><div id="tw" class="sg " role="group"><button type="button" data-v="0">1回押す</button><button type="button" data-v="1">2回押す</button></div></div><div><div class="lbl">音 <button type="button" class="i" data-tip="消したときに音が鳴ります。電車や教室では「なし」のままがおすすめです。" aria-label="説明">i</button></div><div id="so" class="sg " role="group"><button type="button" data-v="0">🔇 なし</button><button type="button" data-v="1">🔊 あり</button></div></div><div class="bs"><span id="bs"></span><button type="button" id="br">記録を消す</button></div></div>
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>あと1こ。さっき、あっちを先に消していれば</h2>
+<p>ぽん、と押すと、同じ色のかたまりがすっと消えて、上のコマが落ちてくる。ねらいどおりに大きなかたまりができた瞬間は、思わず声が出ます。そして最後に、1こだけ残った赤いコマ。この「おしい！」がくせになるのが、昔から人気の<b>色けしパズル</b>です。「さめがめ」「SameGame」の名前で遊んだことがある方もいるかもしれません。時間制限なしで、のんびり遊べます。</p>
+<h2>ルールは3つだけ</h2>
+<ul><li>上下左右に<b>2こ以上</b>つながった同じ色を押すと、まとめて消えます</li><li>上のコマは下に落ち、空になった列は左につまります</li><li>消せる所がなくなったら終わりです</li></ul>
+<h2>かならず「全部消せる」盤です</h2>
+<p>でたらめにコマをならべると、はじめから全部は消せない盤ができることがあります。ここでは、空の盤から逆の順番でコマを入れて作っているので、<mark class="k">どの盤にも、全部消せる順番がかならずあります。</mark>残ってしまったら、「もどす」で何手でももどって、べつの順番をためしてみてください。</p>
+<h2>点数のしくみ</h2>
+<table><tr><th>一度に消した数</th><th>点数</th></tr><tr><td>2こ</td><td>1点</td></tr><tr><td>5こ</td><td>16点</td></tr><tr><td>10こ</td><td>81点</td></tr><tr><td>15こ</td><td>196点</td></tr><tr><td>全部消す</td><td>おまけ 100・200・300点（むずかしさの順）</td></tr></table>
+<p>点数は<mark class="t">（消した数−1）×（消した数−1）</mark>です。小さく何回も消すより、大きなかたまりを1回で消すほうが、ずっと高い点になります。</p>
+<h2>全部消すコツ</h2>
+<ul><li><b>1色を最後までとっておく</b>: いちばん多い色は消さずに残し、ほかの色を先に消します。間がなくなると、残した色が大きくつながります</li><li><b>上から消す</b>: 上のほうを消しても下はくずれません。先の形を考えやすくなります</li><li><b>はなれた1こに気をつける</b>: 同じ色が残り1こになると、もう全部は消せません。数が少ない色から先に片づけます</li><li><b>列をまるごと空ける</b>: 列がなくなると左右がくっつき、はなれていた色がとなりどうしになります</li></ul>
+<h2>色が見分けにくい方へ</h2>
+<p>コマには、色ごとに丸・四角・三角・星・ハートの形をつけています。「どうぶつ」にすると、顔でも見分けられます。</p>
+<p>「ヒント」は、いまの盤から全部消せる順番をさがして、次に押す所を光らせます（その盤は記録に入りません）。とちゅうで閉じても、同じ端末ならつづきから遊べます。記録は端末の中だけに残り、どこにも送りません。</p>
+<p>数字を合わせる<a href="kazu-puzzle.html">数字パズル</a>、ならべて消す<a href="block.html">ブロックパズル</a>、<a href="mine.html">マインスイーパー</a>もどうぞ。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>2こ以上つながった同じ色を押すと、消えます。</li><li>上のコマが落ちて、空いた列は左につまります。</li><li>全部消えたら、大成功です。</li></ol>
+  <div class="tips">💡 多い色を最後に残すと、全部消しやすくなります。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+const $=id=>document.getElementById(id),KEY='benri-irokeshi-v1';
+/* 盤 b[列]=[下から順の [番号,色]]。空になった列は配列から外れて、右の列が左へよる */
+const LV=[{w:8,h:8,k:3},{w:9,h:10,k:4},{w:10,h:11,k:5}],pts=n=>(n-1)*(n-1);
+function group(b,c,r){if(!b[c]||!b[c][r])return[];const k=b[c][r][1],S=new Set([c*100+r]),Q=[[c,r]],o=[];while(Q.length){const[x,y]=Q.pop();o.push([x,y]);for(const[u,v]of[[x+1,y],[x-1,y],[x,y+1],[x,y-1]])if(b[u]&&b[u][v]&&b[u][v][1]===k&&!S.has(u*100+v)){S.add(u*100+v);Q.push([u,v])}}return o}
+const remove=(b,G)=>{const S=new Set(G.map(([c,r])=>c*100+r));return b.map((l,c)=>l.filter((_,r)=>!S.has(c*100+r))).filter(l=>l.length)};
+function groups(b){const S=new Set(),o=[];b.forEach((l,c)=>l.forEach((_,r)=>{if(S.has(c*100+r))return;const G=group(b,c,r);G.forEach(([x,y])=>S.add(x*100+y));if(G.length>1)o.push(G)}));return o}
+/* 空の盤から、消すときの逆の順に組を入れていく。だから、かならず全部消せる */
+function make(L,R=Math.random){const{w,h,k}=L,ri=n=>Math.floor(R()*n);for(;;){let b=[],bad=0;while(bad<150){const full=b.length===w&&b.every(l=>l.length===h);if(full)return b.map((l,c)=>l.map((x,r)=>[c*h+r,x[1]]));
+  const n=2+(R()<.45?1:0)+(R()<.2?1:0),v=[0,ri(k)],t=b.map(l=>l.slice());let G=[],ok=true;
+  if(b.length<w&&R()<(b.length?.25:1)){const c=ri(b.length+1);t.splice(c,0,Array.from({length:Math.min(n,h)},()=>v));for(let i=0;i<t[c].length;i++)G.push([c,i])}
+  else if(R()<.5||b.length<2){const c=ri(b.length);if(t[c].length+n>h){bad++;continue}const r=ri(t[c].length+1);t[c].splice(r,0,...Array(n).fill(v));for(let i=0;i<n;i++)G.push([c,r+i])}
+  else{const m=Math.min(n,b.length),c=ri(b.length-m+1),r=ri(Math.min(...t.slice(c,c+m).map(l=>l.length))+1);for(let i=0;i<m;i++){if(t[c+i].length>=h)ok=false;t[c+i].splice(r,0,v);G.push([c+i,r])}}
+  /* 入れた組が、まわりの同じ色とくっつかないこと */
+  if(!ok||group(t,...G[0]).length!==G.length){bad++;continue}b=t;bad=Math.max(0,bad-20)}}}
+/* 全部消す手順を、時間のかぎりさがす。多い色をのこし、少ない色から消していく */
+function solve(b,ms=350,R=Math.random){const key=b=>b.map(l=>l.map(x=>x[1]).join('')).join('/'),dead=b=>{const n={};b.forEach(l=>l.forEach(x=>n[x[1]]=(n[x[1]]||0)+1));return Object.values(n).some(v=>v===1)},t0=Date.now(),seen=new Set();if(!b.length)return[];
+  const rec=(b,d,lim)=>{if(!b.length)return[];if(Date.now()-t0>ms||lim.n--<0)return null;const q=key(b);if(seen.has(q)||dead(b))return null;let L=groups(b);if(!L.length){seen.add(q);return null}const n={};b.forEach(l=>l.forEach(x=>n[x[1]]=(n[x[1]]||0)+1));
+    L=L.map(G=>{const t=remove(b,G);let s=0;t.forEach((l,c)=>l.forEach((x,r)=>{if((t[c+1]&&t[c+1][r]&&t[c+1][r][1]===x[1])||(l[r+1]&&l[r+1][1]===x[1]))s++}));return{G,t,s:s*2-groups(t).length*.5+(n[b[G[0][0]][G[0][1]][1]]===G.length?6:0)+R()*4}}).sort((x,y)=>y.s-x.s).slice(0,6);
+    for(const e of L){const o=rec(e.t,d+1,lim);if(o)return[e.G[0],...o];if(lim.n<0||Date.now()-t0>ms)return null}seen.add(q);return null};
+  while(Date.now()-t0<ms){const o=rec(b,0,{n:400});if(o)return o}return null}
+/* ---- */
+const one=(v,a,d)=>a.includes(v)?v:d,LK=['candy','animal','night'];let st={lv:0,look:'candy',tw:0,snd:0,best:{},clr:{},g:null},B=[],E=[],sc=0,CS=38,sel=null,AC=null,lock=0;
+const seq=(g,n=g.mv.length)=>{let b=g.b,s=0;for(let i=0;i<n;i++){const G=group(b,...g.mv[i]);if(G.length<2)throw 0;s+=pts(G.length);b=remove(b,G)}return[b,s]},bonus=l=>[100,200,300][l];
+function okG(g){try{if(![0,1,2].includes(g.lv))return false;const L=LV[g.lv];if(g.b.length!==L.w||g.b.some((l,c)=>l.length!==L.h||l.some((x,r)=>x[0]!==c*L.h+r||!Number.isInteger(x[1])||x[1]<0||x[1]>=L.k)))return false;seq(g);return true}catch(e){return false}}
+try{const v=JSON.parse(localStorage.getItem(KEY));if(v){st.lv=one(v.lv,[0,1,2],0);st.look=one(v.look,LK,'candy');st.tw=v.tw?1:0;st.snd=v.snd?1:0;for(const k of[0,1,2]){if(v.best&&v.best[k]>0)st.best[k]=v.best[k]|0;if(v.clr&&v.clr[k]>0)st.clr[k]=v.clr[k]|0}if(v.g&&okG(v.g))st.g={lv:v.g.lv,b:v.g.b,mv:v.g.mv,u:v.g.u?1:0,d:v.g.d?1:0}}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}},msg=x=>$('ms').textContent=x,over=()=>!groups(B).length,cnt=()=>B.reduce((s,l)=>s+l.length,0);
+const SH=['<circle cx="20" cy="20" r="10"/>','<rect x="10.500" y="10.500" width="19" height="19" rx="2"/>','<path d="M20 8.500l11.500 20.500h-23z"/>','<path d="M20 7l4 8.700 9.300 1.100-6.900 6.500 1.800 9.400-8.200-4.600-8.200 4.600 1.800-9.400-6.900-6.500 9.300-1.100z"/>','<path d="M20 32C6 22 8 10 15 10c3 0 5 3 5 4.500C20 13 22 10 25 10c7 0 9 12-5 22z"/>'],AN=['🐱','🐸','🐥','🐰','🐻'],CN=['赤','青','黄','緑','むらさき'];
+function beep(f,t=.08,v=.06,d=0){if(!st.snd)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const o=AC.createOscillator(),a=AC.createGain(),n=AC.currentTime+d;o.type='triangle';o.frequency.value=f;a.gain.setValueAtTime(v,n);a.gain.exponentialRampToValueAtTime(.0001,n+t);o.connect(a).connect(AC.destination);o.start(n);o.stop(n+t)}catch(e){}}
+function measure(){const L=LV[st.g.lv],p=$('bd'),w=p.parentNode.clientWidth-16,h=innerHeight-(p.getBoundingClientRect().top+scrollY)-76;CS=Math.floor(Math.max(28,Math.min(w/L.w,h/L.h,52)));p.style.width=CS*L.w+'px';p.style.height=CS*L.h+'px'}
+function build(){const g=st.g;E=[];$('tb').innerHTML='';g.b.forEach((l,c)=>l.forEach(([i,k],r)=>{const e=document.createElement('div');e.className='tl c'+k;e.style.width=e.style.height=CS+'px';e.innerHTML=`<span>${st.look==='animal'?AN[k]:`<svg viewBox="0 0 40 40">${SH[k]}</svg>`}</span>`;e.style.setProperty('--f',Math.round(CS*.62)+'px');$('tb').append(e);E[i]=e}));place()}
+function place(){const L=LV[st.g.lv],on=new Set;B.forEach((l,c)=>l.forEach(([i],r)=>{on.add(i);E[i].style.transform=`translate(${c*CS}px,${(L.h-1-r)*CS}px)`}));E.forEach((e,i)=>e.classList.toggle('go',!on.has(i)));mark(null);head()}
+function mark(G){sel=G;E.forEach(e=>e.classList.remove('on'));if(G)G.forEach(([c,r])=>E[B[c][r][0]].classList.add('on'))}
+function head(){const g=st.g;$('sc').textContent=sc;$('nk').textContent=cnt();$('be').textContent=st.best[g.lv]||'—';$('un').disabled=!g.mv.length;$('hx').disabled=over();$('bd').setAttribute('aria-label','上から '+Array.from({length:LV[g.lv].h},(_,y)=>B.map(l=>{const x=l[LV[g.lv].h-1-y];return x?CN[x[1]]:'空'}).join('')).join('、'))}
+function pop(c,r,t){const e=document.createElement('b');e.className='pp';e.textContent=t;e.style.left=Math.max(24,Math.min(LV[st.g.lv].w*CS-24,(c+.5)*CS))+'px';e.style.top=Math.max(14,(LV[st.g.lv].h-1-r)*CS)+'px';$('bd').append(e);setTimeout(()=>e.remove(),800)}
+function press(c,r){if(!$('rs').hidden)return;const G=group(B,c,r);if(!G.length){mark(null);return}if(G.length<2){mark(null);msg('1こだけでは消せません。となりに同じ色がいるときに消えます');return}
+  if(st.tw&&!(sel&&sel.some(([x,y])=>x===c&&y===r))){mark(G);msg(`${G.length}こで ${pts(G.length)}点。もう一度押すと消えます`);return}
+  const g=st.g;g.mv.push([c,r]);const p=pts(G.length);sc+=p;B=remove(B,G);place();pop(c,r,'+'+p);beep(420+Math.min(G.length,14)*45,.1);msg(G.length>=8?`${G.length}こ まとめて！ ${p}点`:`${G.length}こで ${p}点`);if(over())setTimeout(end,350);save()}
+function end(){if(!over())return;const g=st.g,n=cnt(),f=!n,t=sc+(f?bonus(g.lv):0),first=!g.d;let r='';$('sc').textContent=t;if(first&&!g.u){g.d=1;if(f)st.clr[g.lv]=(st.clr[g.lv]||0)+1;if(t>(st.best[g.lv]||0)){r=st.best[g.lv]?'自己ベストです！':'はじめての記録です。';st.best[g.lv]=t}}else r=g.u?'ヒントを使ったので、記録には入りません。':'記録に入るのは、同じ盤では1回目だけです。';
+  $('rt').textContent=f?'🎉 全部消えた！':n<=5?`おしい！ のこり${n}こ`:`のこり${n}こ`;$('rx').textContent=`${t}点`+(f?`（全部消しの ${bonus(g.lv)}点つき）`:'')+`。${r}`+(f?'':'かならず全部消せる盤です。もどして、べつの順番もためせます。');$('rs').hidden=false;$('be').textContent=st.best[g.lv]||'—';if(f)[523,659,784,1047].forEach((x,i)=>beep(x,.2,.07,i*.12));opt();save()}
+function start(b){st.g={lv:b?st.g.lv:st.lv,b:b||make(LV[st.lv]),mv:[],u:b?st.g.u:0,d:b?st.g.d:0};B=st.g.b;sc=0;$('rs').hidden=true;measure();build();msg('同じ色がならんだ所を押すと、消えます');opt();save()}
+$('bd').addEventListener('click',e=>{if(e.target.closest('#rs'))return;const r=$('bd').getBoundingClientRect(),L=LV[st.g.lv];press(Math.floor((e.clientX-r.left)/CS),L.h-1-Math.floor((e.clientY-r.top)/CS))});
+$('un').onclick=()=>{const g=st.g;if(!g.mv.length)return;g.mv.pop();[B,sc]=seq(g);$('rs').hidden=true;place();msg('1手もどしました');save()};$('ub').onclick=()=>$('un').onclick();
+$('hx').onclick=()=>{if(over())return;st.g.u=1;const o=solve(B,900);if(o){mark(group(B,...o[0]));msg('💡 ここから消すと、全部消せます')}else{const G=groups(B).sort((a,b)=>a.length-b.length)[0];mark(G);msg('💡 全部消す順番は見つかりませんでした。「もどす」でためせます')}save()};
+let ask=0;$('go').onclick=()=>{const b=$('go'),L='🔀 新しく';if(st.g.mv.length&&!over()&&!ask){b.textContent='もう一度押す';msg('もう一度押すと、新しい盤になります');ask=setTimeout(()=>{ask=0;b.textContent=L},4000);return}clearTimeout(ask);ask=0;b.textContent=L;start()};$('nw').onclick=()=>start();$('sm').onclick=()=>start(st.g.b);
+const seg=(id,k)=>$(id).onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;st[k]=k==='look'?b.dataset.v:+b.dataset.v;if(k==='lv'){const p=st.g.mv.length&&!over();$('nt').hidden=!p||st.g.lv===st.lv;if(!p&&st.g.lv!==st.lv)start()}if(k==='look')build();if(k==='tw')mark(null);if(k==='snd')beep(660,.15);opt();save()};
+seg('sv','lv');seg('lk','look');seg('tw','tw');seg('so','snd');
+$('br').onclick=()=>{const b=$('br');if(b._a){clearTimeout(b._a);b._a=0;b.textContent='記録を消す';st.best={};st.clr={};opt();head();save();return}b.textContent='もう一度押すと消えます';b._a=setTimeout(()=>{b._a=0;b.textContent='記録を消す'},3500)};
+function opt(){for(const[id,k]of[['sv','lv'],['lk','look'],['tw','tw'],['so','snd']])$(id).querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===String(st[k])));$('app').className='l-'+st.look;if(st.g&&st.g.lv===st.lv)$('nt').hidden=true;$('bs').textContent=`自己ベスト ${st.best[st.lv]?st.best[st.lv]+'点':'なし'}・全部消した ${st.clr[st.lv]||0}回`}
+let sz='';const fit=()=>{const k=innerWidth+'/'+(innerWidth>700?innerHeight:0);if(k===sz)return;sz=k;measure();build()};addEventListener('resize',fit);
+if(st.g){[B,sc]=seq(st.g);opt();fit();msg('前のつづきです');if(over())end();$('nt').hidden=st.g.lv===st.lv}else{start();sz=innerWidth+'/'+(innerWidth>700?innerHeight:0)}addEventListener('load',()=>{sz='';fit()});
+
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
