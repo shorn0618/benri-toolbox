@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>テレビ・モニターのサイズ計算｜インチから横・高さcm、見る距離、部屋に合う大きさ | べんりツール箱</title>
+<meta name="description" content="テレビの型（インチ）から横と高さをcmで計算する無料ツール。32型・43型・55型などの大きさを図でくらべられ、4K・フルHDの見る距離、置き場所に入るサイズ、モニターのppiと2台ならべたときの幅もわかります。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.note{font-size:.85rem;color:var(--sub)}
+.opts>div{min-width:0}
+.opts h3{font-size:.95rem;margin:4px 0 0;display:flex;align-items:center;gap:6px}
+.md{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0 12px}
+.md.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.md label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-align:center;min-height:46px;padding:6px 4px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:700;font-size:.9rem;line-height:1.35;cursor:pointer}
+.md small{font-weight:500;font-size:.72rem;color:var(--sub)}
+.md input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0}
+.md label:has(input:checked){background:var(--accent);color:#fff;border-color:var(--accent)}
+.md label:has(input:checked) small{color:#dbeafe}
+.md label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts .md{margin:0}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g2>div{min-width:0}
+.tm{display:flex;align-items:center;gap:6px}
+.opts .tm input{width:100%;min-width:0;font-size:16px}
+.opts select{width:100%;font-size:16px}
+.tm span{flex:none;font-size:.9rem;white-space:nowrap}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.quick button{padding:6px 11px;font-size:.84rem;min-height:36px;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.7rem;font-weight:800;color:#1d4ed8;line-height:1.35;overflow-wrap:anywhere}
+.res .big small{font-size:.95rem;font-weight:600;color:var(--sub)}
+.res .sub{margin:6px 0 0;font-size:.92rem;line-height:1.8}
+.res svg{display:block;width:100%;height:auto;margin:10px 0 2px}
+.res ol,.res ul{margin:8px 0 0;padding-left:1.4em;line-height:1.8;font-size:.95rem}
+.warn{color:#b45309;font-weight:700;line-height:1.6;margin:6px 0 0;font-size:.92rem}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+.tw table{width:100%;border-collapse:collapse;font-size:.9rem}
+.tw th,.tw td{border-bottom:1px solid var(--line);padding:8px;text-align:right;white-space:nowrap}
+.tw th:first-child,.tw td:first-child{text-align:left}
+.tw th{background:#f8fafc;color:var(--sub);font-size:.8rem}
+.tw tr:last-child td{border-bottom:0}
+.tw tr.on td{background:#eff6ff;font-weight:700}
+.md.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g2{align-items:end}
+@media(max-width:350px){.md label{font-size:.8rem}.md small{font-size:.66rem}}
+main [hidden]{display:none!important}.bx{display:grid;gap:10px}.kv{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.kv div{background:#eff6ff;border-radius:10px;padding:8px 10px;min-width:0}.kv span{display:block;font-size:.8rem;color:var(--sub);font-weight:700}.kv b{font-size:1.2rem;color:#1d4ed8}.res summary{cursor:pointer;font-weight:700;padding:6px 0}.ng{color:#b45309;font-weight:700}
+@media(max-width:350px){.tw th,.tw td{padding:8px 5px}.kv b{font-size:1.05rem}}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>テレビ・モニターのサイズ計算</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">「43型って何cm？」がすぐわかる！ 見る距離に合う大きさや、置き場所に入るかの確認も可能。</p>
+<p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
+<div class="opts"><h3>知りたいこと <button type="button" class="i" data-tip="「大きさ」はインチから横と高さ、「見る距離」は合う大きさや離れる長さ、「置けるか」は置き場所に入る大きさ、「モニター」は文字の細かさとならべたときの幅がわかります。" aria-label="説明">i</button></h3><div class="md "><label><input type="radio" name="mode" id="m1" value="1" checked><span>大きさ</span><small>インチ→cm</small></label><label><input type="radio" name="mode" id="m2" value="2"><span>見る距離</span><small>部屋に合う大きさ</small></label><label><input type="radio" name="mode" id="m3" value="3"><span>置けるか</span><small>置き場所から</small></label><label><input type="radio" name="mode" id="m4" value="4"><span>モニター</span><small>細かさ・2台ならべ</small></label></div>
+<div id="b1" class="bx"><div class="g2"><div id="d-i1"><div class="lbl"><label for="i1">サイズ</label> <button type="button" class="i" data-tip="画面のななめの長さです。「43型」「43V型」「43インチ」は同じ意味で使われます。" aria-label="説明">i</button></div><div class="tm"><input id="i1" type="number" inputmode="decimal" step="any" min="0" placeholder="例: 43"><span>型</span></div></div><div id="d-i2"><div class="lbl"><label for="i2">くらべる型</label> <button type="button" class="i" data-tip="もう1つの大きさとならべて見たいときに入れます。空欄でもかまいません。" aria-label="説明">i</button></div><div class="tm"><input id="i2" type="number" inputmode="decimal" step="any" min="0" placeholder="例: 32"><span>型</span></div></div></div><div class="quick" id="q1"><button type="button" data-v="24">24型</button><button type="button" data-v="32">32型</button><button type="button" data-v="43">43型</button><button type="button" data-v="50">50型</button><button type="button" data-v="55">55型</button><button type="button" data-v="65">65型</button><button type="button" data-v="75">75型</button></div><div id="d-a1"><div class="lbl"><label for="a1">縦横の比</label> <button type="button" class="i" data-tip="画面の横と縦の割合です。今のテレビはほとんど16:9です。同じ型でも、横長の画面は高さが低くなります。" aria-label="説明">i</button></div><select id="a1"><option value="16:9">16:9（ふつうのテレビ）</option><option value="16:10">16:10（ノートPC）</option><option value="21:9">21:9（横長）</option><option value="32:9">32:9（とても横長）</option><option value="4:3">4:3（昔のテレビ）</option></select></div></div>
+<div id="b2" class="bx"><div class="md "><label><input type="radio" name="di" id="di1" value="d" checked><span>距離から</span><small>合うサイズは？</small></label><label><input type="radio" name="di" id="di2" value="i"><span>サイズから</span><small>何m離れる？</small></label></div><div class="g2"><div id="d-ds"><div class="lbl"><label for="ds">目から画面まで</label> <button type="button" class="i" data-tip="ソファやいすにすわったときの、目から画面までの長さです。部屋の長さではなく、すわる場所から測ります。" aria-label="説明">i</button></div><div class="tm"><input id="ds" type="number" inputmode="decimal" step="any" min="0" placeholder="例: 180"><span>cm</span></div></div><div id="d-i3"><div class="lbl"><label for="i3">サイズ</label> <button type="button" class="i" data-tip="画面のななめの長さです。" aria-label="説明">i</button></div><div class="tm"><input id="i3" type="number" inputmode="decimal" step="any" min="0" placeholder="例: 50"><span>型</span></div></div></div><div class="quick" id="q3"><button type="button" data-v="24">24型</button><button type="button" data-v="32">32型</button><button type="button" data-v="43">43型</button><button type="button" data-v="50">50型</button><button type="button" data-v="55">55型</button><button type="button" data-v="65">65型</button><button type="button" data-v="75">75型</button></div></div>
+<div id="b3" class="bx"><div class="g2"><div id="d-wd"><div class="lbl"><label for="wd">置ける横はば</label> <button type="button" class="i" data-tip="テレビ台やかべの、使ってよい横の長さです。" aria-label="説明">i</button></div><div class="tm"><input id="wd" type="number" inputmode="decimal" step="any" min="0" placeholder="例: 120"><span>cm</span></div></div><div id="d-ht"><div class="lbl"><label for="ht">置ける高さ</label> <button type="button" class="i" data-tip="台の上から、上のたなや窓までの高さです。上に何もなければ空欄でかまいません。" aria-label="説明">i</button></div><div class="tm"><input id="ht" type="number" inputmode="decimal" step="any" min="0" placeholder="空欄は制限なし"><span>cm</span></div></div><div id="d-fr"><div class="lbl"><label for="fr">わくの幅の合計</label> <button type="button" class="i" data-tip="画面の外側のわくの、左右を合わせた長さです。今のテレビは1〜3cmくらいのものが多いです。わからなければ2と入れてみてください。" aria-label="説明">i</button></div><div class="tm"><input id="fr" type="number" inputmode="decimal" step="any" min="0" placeholder="例: 2"><span>cm</span></div></div><div id="d-lg"><div class="lbl"><label for="lg">足の高さ</label> <button type="button" class="i" data-tip="台の上から、画面の下のはしまでの高さです。小さい足で5〜10cmくらいです。" aria-label="説明">i</button></div><div class="tm"><input id="lg" type="number" inputmode="decimal" step="any" min="0" placeholder="例: 7"><span>cm</span></div></div><div id="d-ds3"><div class="lbl"><label for="ds3">目から画面まで</label> <button type="button" class="i" data-tip="入れると、見る距離にも合うかをいっしょに確かめます。空欄でもかまいません。" aria-label="説明">i</button></div><div class="tm"><input id="ds3" type="number" inputmode="decimal" step="any" min="0" placeholder="例: 180"><span>cm</span></div></div></div></div>
+<div id="b4" class="bx"><div class="g2"><div id="d-i4"><div class="lbl"><label for="i4">サイズ</label> <button type="button" class="i" data-tip="画面のななめの長さです。" aria-label="説明">i</button></div><div class="tm"><input id="i4" type="number" inputmode="decimal" step="any" min="0" placeholder="例: 27"><span>型</span></div></div><div id="d-rs"><div class="lbl"><label for="rs">解像度</label> <button type="button" class="i" data-tip="画面にならぶ点（ピクセル）の数です。多いほど、細かくきれいに映ります。" aria-label="説明">i</button></div><select id="rs"><option value="1920x1080">フルHD 1920×1080</option><option value="1920x1200">WUXGA 1920×1200</option><option value="2560x1440">WQHD 2560×1440</option><option value="2560x1600">WQXGA 2560×1600</option><option value="3840x2160">4K 3840×2160</option><option value="2560x1080">横長 2560×1080</option><option value="3440x1440">横長 3440×1440</option><option value="5120x1440">横長 5120×1440</option><option value="5120x2880">5K 5120×2880</option><option value="7680x4320">8K 7680×4320</option></select></div></div><div class="quick" id="q4"><button type="button" data-v="21.5">21.5</button><button type="button" data-v="23.8">23.8</button><button type="button" data-v="27">27</button><button type="button" data-v="31.5">31.5</button><button type="button" data-v="34">34</button></div><div class="g2"><div id="d-nn"><div class="lbl"><label for="nn">ならべる台数</label> <button type="button" class="i" data-tip="同じモニターを横にならべたときの幅を計算します。" aria-label="説明">i</button></div><select id="nn"><option value="1">1台</option><option value="2">2台</option><option value="3">3台</option></select></div><div id="d-dk"><div class="lbl"><label for="dk">机の横はば</label> <button type="button" class="i" data-tip="入れると、机にのるかを確かめます。" aria-label="説明">i</button></div><div class="tm"><input id="dk" type="number" inputmode="decimal" step="any" min="0" placeholder="例: 120"><span>cm</span></div></div></div></div>
+</div><div class="res" id="out" aria-live="polite"></div><div class="res" id="tb"></div>
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>テレビのサイズは「ななめの長さ」</h2>
+<p>テレビの<mark class="t">43型</mark>や<b>43インチ</b>は、画面の左下から右上までのななめの長さです。1インチは<b>2.54cm</b>なので、43型はななめが約109cm。横はばではないので、置いてみたら思ったより大きい・小さい、ということが起こります。このツールは、型の数字から横と高さをcmで出します。</p>
+<h3>同じ型でも、形で大きさが変わる</h3>
+<p>今のテレビは、横と縦の比が<b>16:9</b>です。横長の21:9のモニターは、同じ型でも高さが低くなります。<mark class="k">買いかえるときは、型の数字ではなく高さをくらべると、大きくなった感じがつかめます。</mark></p>
+<h3>見る距離のめやす</h3>
+<ul><li><mark class="t">4K</mark>テレビ: 画面の高さの<b>1.5倍</b></li><li><mark class="t">フルハイビジョン</mark>: 画面の高さの<b>3倍</b></li></ul>
+<p>4Kは画面の点がとても細かいので、近くで見てもあらさが目立ちません。たとえば55型の高さは約68cmなので、4Kなら約1.0m、フルハイビジョンなら約2.1mです。地デジの番組はフルハイビジョンより細かくないので、よく見るのが地デジなら、少し長めにとると見やすくなります。</p>
+<h3>置く前に測る場所</h3>
+<ul><li>台の横はばと、上のたなまでの高さ</li><li>台の奥行きと、テレビの足の幅</li><li>げんかん・ろうか・階段（箱はテレビより大きいです）</li></ul>
+<p><mark class="k">最後は、カタログの「本体の幅・高さ・奥行き」で確かめてください。</mark>このツールの大きさは、画面の部分だけの計算です。</p>
+<h3>モニターは「細かさ」も大事</h3>
+<p>パソコンのモニターは、<mark class="t">ppi</mark>（1インチにならぶ点の数）で文字の見え方が変わります。約90〜110なら、そのままの設定で見やすい細かさです。27型の4Kは約163で、きれいなかわりに文字が小さいので、150〜175%くらいに拡大して使うのがふつうです。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>知りたいことをえらびます。</li><li>サイズや、置き場所の長さを入れます。</li><li>横と高さのcm、図、早見表が出ます。</li></ol>
+  <div class="tips">💡 2つのサイズを入れると、図を重ねてくらべられます。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+
+const $=i=>document.getElementById(i),rv=n=>document.querySelector(`input[name=${n}]:checked`).value,nu=i=>Math.max(0,parseFloat($(i).value)||0),r1=x=>(Math.round(x*10)/10).toFixed(1).replace(/\.0$/,''),tip=(l,x)=>`${l} <button type="button" class="i" data-tip="${x}" aria-label="説明">i</button>`;
+const IN=2.54,SZ=[24,32,40,43,50,55,65,75,85,100];
+const wh=(inch,a=16,b=9)=>{const k=inch*IN/Math.hypot(a,b);return{w:a*k,h:b*k}};
+const mt=cm=>cm<100?`約${Math.round(cm)}cm`:`約${(cm/100).toFixed(1)}m`;
+const iOf=(h,a=16,b=9)=>h*Math.hypot(a,b)/b/IN; // 高さcm → 型
+// 図: ますめ10cm。A4の紙を大きさの見本に置く
+function fig(L){const W=Math.max(...L.map(x=>x.w))+30,H=Math.max(...L.map(x=>x.h),30)+6,s=340/W,X=x=>(x*s).toFixed(1);let g='';for(let x=0;x<=W;x+=10)g+=`<path d="M${X(x)} 0V${X(H)}" stroke="#e5e7eb"/>`;for(let y=0;y<=H;y+=10)g+=`<path d="M0 ${X(H-y)}H340" stroke="#e5e7eb"/>`;
+  L.slice().sort((a,b)=>b.w-a.w).forEach((o,i)=>{const c=i?'#ea580c':'#2563eb';g+=`<rect x="1" y="${X(H-o.h)}" width="${X(o.w)}" height="${X(o.h)}" fill="${i?'#ffedd5':'#dbeafe'}" fill-opacity=".85" stroke="${c}" stroke-width="2.5" rx="2"/><text x="${X(o.w)-6}" y="${+X(H-o.h)+17}" text-anchor="end" font-size="14" font-weight="800" fill="${c}">${o.n}型</text>`});
+  const px=W-25;g+=`<rect x="${X(px)}" y="${X(H-29.7)}" width="${X(21)}" height="${X(29.7)}" fill="#fff" stroke="#64748b" stroke-width="1.5"/><text x="${X(px+10.5)}" y="${+X(H-14.85)+5}" text-anchor="middle" font-size="${Math.max(9,Math.min(14,9*s))}" font-weight="700" fill="#475569">A4</text>`;
+  return`<svg viewBox="0 0 342 ${X(H+.5)}" role="img" aria-label="画面の大きさの図。A4の紙とくらべています">${g}</svg><p class="note" style="margin:4px 0 0">1ますは10cm。右の白い紙はA4（21×29.7cm）です。</p>`}
+const st=(a)=>`<div class="kv">${a.map(([l,v])=>`<div><span>${l}</span><b>${v}</b></div>`).join('')}</div>`;
+const none=t=>`<div class="sub" style="margin:0">${t}</div>`;
+let txt='';
+function m1(){const i=nu('i1'),j=nu('i2'),[a,b]=$('a1').value.split(':').map(Number);if(!i)return none('サイズを入れると、横と高さが出ます。');if(i>500||j>500)return none('500型までで入れてください。');const o={...wh(i,a,b),n:i},L=[o];let c='';
+  if(j&&j!==i){const p={...wh(j,a,b),n:j};L.push(p);const B=i>j?[o,p]:[p,o];c=`<div class="sub"><b>${B[0].n}型は、${B[1].n}型より</b> 横が${r1(B[0].w-B[1].w)}cm、高さが${r1(B[0].h-B[1].h)}cm 大きく、画面の広さは<b>${(B[0].w*B[0].h/B[1].w/B[1].h).toFixed(1)}倍</b>です。</div>`}
+  txt=`📺 ${i}型（${a}:${b}）: 横${r1(o.w)}cm × 高さ${r1(o.h)}cm`+(L[1]?`\n${j}型: 横${r1(L[1].w)}cm × 高さ${r1(L[1].h)}cm`:'');
+  return`<div class="lb">${tip(`${i}型（${a}:${b}）の画面`,'映る部分だけの大きさです。わくや足の分だけ、本体はもう少し大きくなります。')}</div>${st([['横',r1(o.w)+' cm'],['高さ',r1(o.h)+' cm']])}${L[1]?`<div class="lb" style="margin-top:8px">${j}型の画面</div>${st([['横',r1(L[1].w)+' cm'],['高さ',r1(L[1].h)+' cm']])}`:''}${c}${fig(L)}
+  <details><summary>計算のしかた</summary><ol><li>ななめの長さ: ${i} × 2.54 ＝ ${r1(i*IN)}cm</li><li>三平方の定理で、横${a}・縦${b}のときのななめは √(${a}²＋${b}²) ≒ ${Math.hypot(a,b).toFixed(2)}</li><li>横 ＝ ${r1(i*IN)} × ${a} ÷ ${Math.hypot(a,b).toFixed(2)} ≒ <b>${r1(o.w)}cm</b></li><li>高さ ＝ ${r1(i*IN)} × ${b} ÷ ${Math.hypot(a,b).toFixed(2)} ≒ <b>${r1(o.h)}cm</b></li></ol></details>`}
+const ang=(w,d)=>Math.round(2*Math.atan(w/2/d)*180/Math.PI);
+const near=x=>SZ.filter(s=>s<=x+.5).pop();
+function m2(){const E='<p class="note">「高さの1.5倍・3倍」は、画面の点が目立たない近さのめやすです。これより遠くてもふつうに見られます。目が疲れるときや、小さい子が見るときは、もっと離れてください。</p>';
+  if(rv('di')==='i'){const i=nu('i3');if(!i)return none('サイズを入れると、どれくらい離れるとよいかが出ます。');const o=wh(i);txt=`📺 ${i}型を見る距離のめやす: 4K ${mt(o.h*1.5)}、フルHD ${mt(o.h*3)}`;return`<div class="lb">${tip(`${i}型を見る距離`,'画面の高さの何倍か、で計算します。4Kは1.5倍、フルハイビジョンは3倍がめやすです。')}</div>${st([['4Kテレビ',mt(o.h*1.5)+'から'],['フルHD・地デジ',mt(o.h*3)+'から']])}<div class="sub">画面の高さは ${r1(o.h)}cm。4Kは ${r1(o.h)}×1.5、フルHDは ${r1(o.h)}×3 で計算しています。</div>${E}`}
+  const d=nu('ds');if(!d)return none('目から画面までの長さを入れると、合うサイズが出ます。');const k=iOf(d/1.5),f=iOf(d/3),kk=near(k),ff=near(f);txt=`📺 ${d}cm離れて見るときのめやす: ${ff?ff+'型':'24型より小さめ'}〜${kk?kk+'型':'24型より小さめ'}`;
+  return`<div class="lb">${tip(`${mt(d)}離れて見るとき`,'小さいほうはフルハイビジョンでも点が目立ちにくい大きさ、大きいほうは4Kで迫力が出る大きさです。')}</div><div class="big">${!kk?'24型より小さめ':!ff?`〜 ${kk}型`:ff===kk?`${kk}型`:`${ff}〜${kk}型`}</div><div class="sub">・フルHDや地デジを中心に見る: <b>${Math.floor(f)}型くらい</b>まで<br>・4Kの映画やゲームを大きく見たい: <b>${Math.floor(k)}型くらい</b>まで</div><div class="tw"><table><tr><th>サイズ</th><th>横×高さ</th><th>見える広さ</th></tr>${SZ.filter(s=>s>=f*.7&&s<=k*1.15||s===ff||s===kk).map(s=>{const o=wh(s);return`<tr class="${s>=(ff||0)&&s<=(kk||0)?'on':''}"><td>${s}型</td><td>${Math.round(o.w)}×${Math.round(o.h)}cm</td><td>${ang(o.w,d)}°</td></tr>`}).join('')}</table></div><p class="note">「見える広さ」は、目から見た画面の左右の角度です。大きいほど迫力が出ます。</p>${E}`}
+function m3(){const W=nu('wd'),H=nu('ht'),f=nu('fr'),l=nu('lg'),d=nu('ds3');if(!W)return none('置ける横はばを入れると、入るサイズが出ます。');const a=(W-f)*Math.hypot(16,9)/16/IN,b=H?iOf(H-f-l):1e9,m=Math.min(a,b);if(m<=0)return'<p class="warn" style="margin:0">わくや足を引くと、置ける場所が残りません。数字を確かめてください。</p>';const s=near(m-.5),o=s?wh(s):null;txt=`📺 横${W}cm${H?`・高さ${H}cm`:''}に置けるのは ${Math.floor(m)}型くらいまで`;let c='';if(d){const g=Math.floor(iOf(d/1.5));c=`<div class="sub">見る距離${mt(d)}に合うのは${g}型くらいまでなので、`+(s&&s<=g?`<b>${s}型はちょうどよい大きさ</b>です。`:`置ける大きさより<b>${near(g)?near(g)+'型くらい':'小さめ'}</b>のほうが見やすいです（4Kの場合）。`)+'</div>'}
+  return`<div class="lb">${tip('入る大きさ','画面を16:9として、わくと足を引いた広さに入る、いちばん大きいサイズです。')}</div><div class="big">${m>300?'300型以上':Math.floor(m)+'型まで'} <small>${s?`売り場でよくあるサイズなら ${s}型`:'小さめの画面をさがしましょう'}</small></div>${o?st([['本体の横',`約${r1(o.w+f)} cm`],['本体の高さ',`約${r1(o.h+f+l)} cm`]]):''}<div class="sub">${H&&b<a?'高さのほうが先にいっぱいになります。足の低いものや、かべかけだともう少し大きくできます。':'横はばで決まる大きさです。'}${o?`左右に合わせて ${r1(W-o.w-f)}cm の余りが出ます。`:''}</div>${c}<p class="note">上と左右に、熱を逃がすすき間が必要です（説明書に書かれています）。足の幅と奥行きも、台にのるかカタログで確かめてください。</p>`}
+function m4(){const i=nu('i4'),[x,y]=$('rs').value.split('x').map(Number),n=+$('nn').value,d=nu('dk');if(!i)return none('サイズを入れると、文字の細かさが出ます。');const p=Math.hypot(x,y)/i,o=wh(i,x,y),z=Math.max(100,Math.min(300,Math.round(p/96*4)*25)),T=o.w*n;txt=`🖥 ${i}型 ${x}×${y}: ${Math.round(p)}ppi・横${r1(o.w)}cm${n>1?`・${n}台で${r1(T)}cm`:''}`;
+  const c=p<80?'点が少しあらく見えます。離れて見る使い方に向いています。':p<=115?'拡大しなくても、文字がちょうどよい大きさで見える細かさです。':p<=150?'きれいですが、文字は小さめです。拡大して使う人が多い細かさです。':'とても細かくてきれいです。文字は拡大して使います。';
+  return`<div class="lb">${tip('画面の細かさ','ppi は、1インチ（2.54cm）の中にならぶ点の数です。大きいほど細かく、同じ設定なら文字は小さくなります。')}</div><div class="big">${Math.round(p)} <small>ppi</small></div><div class="sub">${c}</div>${st([['画面の横',r1(o.w)+' cm'],['画面の高さ',r1(o.h)+' cm'],['拡大のめやす',z+'%'],['使える広さ',`${Math.round(x/z*100)}×${Math.round(y/z*100)}`]])}<p class="note">「拡大のめやす」は、Windowsの標準（96ppi）と同じ文字の大きさにしたときの設定です。「使える広さ」は、その設定で画面に入る量です。</p>${n>1||d?`<div class="sub">${n>1?`${n}台を横にならべると、画面だけで <b>${r1(T)}cm</b>。わくの分で、あと${n*2}cmくらい見ておくと安心です。`:''}${d?(T+n*2<=d?`<br>机の横はば${d}cmに<b>のります</b>（余り 約${r1(d-T-n*2)}cm）。`:`<br><span class="ng">机の横はば${d}cmには、のりきりません</span>（約${r1(T+n*2-d)}cm はみ出します）。`):''}</div>`:''}`}
+function table(){const m=rv('mode');$('tb').hidden=m==='4';const c=m==='1'?nu('i1'):m==='2'&&rv('di')==='i'?nu('i3'):0;$('tb').innerHTML=`<div class="lb">${tip('サイズの早見表（16:9）','画面だけの大きさです。4KとフルHDは、見る距離のめやすです。')}</div><div class="tw"><table><tr><th>型</th><th>横cm</th><th>高さcm</th><th>4K</th><th>フルHD</th></tr>${SZ.map(s=>{const o=wh(s);return`<tr class="${s===c?'on':''}"><td>${s}</td><td>${r1(o.w)}</td><td>${r1(o.h)}</td><td>${(o.h*.015).toFixed(1)}m</td><td>${(o.h*.03).toFixed(1)}m</td></tr>`}).join('')}</table></div>`}
+function calc(){const m=rv('mode');for(let k=1;k<5;k++)$('b'+k).hidden=m!==String(k);const di=rv('di');$('d-ds').hidden=di!=='d';$('d-i3').hidden=$('q3').hidden=di!=='i';txt='';$('out').innerHTML=[m1,m2,m3,m4][m-1]();table()}
+[['q1','i1'],['q3','i3'],['q4','i4']].forEach(([q,i])=>$(q).addEventListener('click',e=>{const b=e.target.closest('button');if(b){$(i).value=b.dataset.v;$(i).dispatchEvent(new Event('input',{bubbles:true}))}}));
+['input','change'].forEach(t=>document.querySelector('main').addEventListener(t,e=>{if(e.target.closest('.opts'))calc()}));
+window.btShare=()=>txt;calc();
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
