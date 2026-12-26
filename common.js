@@ -135,6 +135,7 @@
     ['nuno.html','布の用尺（必要な長さ）の計算','トートバッグ・巾着・クッションカバー・カーテンなどに必要な布の長さを、できあがりの大きさから計算。縫い代こみの寸法と切り方の図、柄合わせ、布代の計算も可能。','other','ぬの 布 ようじゃく 用尺 生地 きじ 手芸 裁縫 さいほう ミシン トートバッグ 巾着 きんちゃく クッションカバー ランチョンマット カーテン 縫い代 ぬいしろ 裁ち方 何センチ 何メートル 布幅 リピート ハンドメイド 手作り 入園 入学'],
     ['size-kansan.html','靴・指輪・服のサイズ換算','靴のcmと海外サイズ（US・UK・EU）、指輪の号数と内周・直径・海外サイズ、体の寸法からわかる服のサイズを換算。足まわりから靴のはば（E・EE・EEE）を調べることも可能。','other','さいず サイズ 換算 靴 くつ スニーカー 海外サイズ US UK EU cm インチ 足長 足囲 ワイズ 2E 3E 指輪 リング 号数 内周 ピンキーリング 婚約指輪 プレゼント 服 S M L LL 号 バスト ウエスト ヒップ 子ども服 キッズ ベビー 海外通販 個人輸入 サイズ表'],
     ['kabe-yuka.html','ペンキ・壁紙・床材の必要量','部屋の大きさから、壁のペンキは何缶、壁紙は何m、クッションフロアやタイルは何枚いるかを計算。窓とドアの引き算、重ね塗り、柄合わせ、費用の計算も可能。','other','ぺんき ペンキ 塗料 塗装 何缶 何リットル 壁紙 かべがみ クロス 何メートル 床材 ゆか クッションフロア フロアタイル タイルカーペット 何枚 部屋 6畳 DIY リフォーム 模様替え 壁 天井 塗り面積'],
+    ['curtain.html','カーテンのサイズ選び','レールの長さと高さから、買うカーテンの幅・丈・枚数がわかる！ 引っ越し先で、今のカーテンが使えるかの確認も可能。','other','かーてん カーテン レース サイズ 測り方 幅 丈 掃き出し窓 腰高窓 出窓 カーテンレール 既製品 オーダー 引っ越し 一人暮らし 100×178'],
     ['roshutsu.html','写真の露出と写る範囲の計算','写真の明るさを変えずに、絞り・シャッター速度・ISOを組みかえ。NDフィルターの秒数、星が点に写る秒数、写る範囲とピントが合う範囲の計算も可能。','other','ろしゅつ 露出 写真 カメラ 一眼 絞り しぼり f値 シャッター速度 シャッタースピード iso感度 ndフィルター 長時間露光 バルブ 星空 星景 500ルール npf 画角 焦点距離 35mm換算 被写界深度 ボケ レンズ'],
     ['mobile-battery.html','モバイルバッテリーの計算','モバイルバッテリーでスマホを何回充電できるかを、減る分も考えて計算。mAhとWhの換算、飛行機に持ちこめるかのチェック、旅行に必要な容量の計算も可能。','other','もばいるばってりー モバイルバッテリー 充電 何回 mah wh ワット時 ミリアンペア スマホ 電池 容量 飛行機 機内持ち込み 手荷物 旅行 防災 定格容量'],
     ['iro.html','色のコード変換・配色','カラーコードHEX⇔RGB⇔HSL⇔CMYKの変換、反対の色・似た色の配色、文字と背景のコントラスト比（読みやすさ）チェック','other','いろ 色 カラーコード からーこーど カラー hex rgb hsl hsv cmyk 16進数 配色 はいしょく 補色 反対色 類似色 コントラスト比 スライド パワポ デザイン ポスター'],
@@ -424,6 +425,7 @@
   'nuno.html':['#64748b',`<path d="M6 12h30v24H6z" fill="#fbcfe8"/><path d="M36 12a5 5 0 0 1 6 5v19a5 5 0 0 1-6-5z" fill="#fff"/><path d="M12 18h9v12h-9z" fill="none" stroke="#fff" stroke-width="2.400" stroke-dasharray="3 2.400"/><circle cx="29" cy="19" r="2" fill="#fff"/><circle cx="29" cy="29" r="2" fill="#fff"/><path d="M8 42L26 33M8 34l18 9" stroke="#334155" stroke-width="2.600" stroke-linecap="round"/><circle cx="7" cy="43" r="3" fill="none" stroke="#fde68a" stroke-width="2.400"/><circle cx="7" cy="33" r="3" fill="none" stroke="#fde68a" stroke-width="2.400"/>`],
   'size-kansan.html':['#64748b',`<path d="M5 24c4 2 7 1 9-3l10 7c3 2 7 2 9 4 2 2 1 5-1 5H7c-2 0-3-1-3-3z" fill="#fff"/><path d="M4 33.500h29" stroke="#ef4444" stroke-width="2.600"/><path d="M17 23l-2 3M21 26l-2 3" stroke="#64748b" stroke-width="2" stroke-linecap="round"/><circle cx="36" cy="17" r="7" fill="none" stroke="#fde68a" stroke-width="3.400"/><path d="M32.500 5h7l2 2.500L36 12l-5.500-4.500z" fill="#bae6fd"/><path d="M6 42h36M9 39.500V42M16 39.500V42M23 39.500V42M30 39.500V42M37 39.500V42" stroke="#fff" stroke-width="2" stroke-linecap="round"/>`],
   'kabe-yuka.html':['#64748b',`<rect x="8" y="7" width="27" height="11" rx="3" fill="#fff"/><path d="M35 12h6v10H24v6" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><rect x="20.500" y="27" width="7" height="15" rx="2.500" fill="#fbbf24"/><path d="M8 21h12v7a2 2 0 0 1-4 0v-2a2 2 0 0 0-4 0v6a2 2 0 0 1-4 0z" fill="#7dd3fc"/>`],
+  'curtain.html':['#64748b',`<path d="M6 9h36" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/><rect x="13" y="12" width="22" height="26" fill="#bae6fd"/><path d="M9 11h12c0 12-3 20-6 29H9zM39 11H27c0 12 3 20 6 29h6z" fill="#fff"/><path d="M13 13v25M35 13v25" stroke="#cbd5e1" stroke-width="2"/>`],
   'roshutsu.html':['#64748b',`<path d="M16 12l3-5h10l3 5h7a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V16a4 4 0 0 1 4-4z" fill="#fff"/><circle cx="24" cy="26" r="10" fill="#334155"/><path d="M24 16l5 8.500M34 26l-9.500 1M29 34.700l-5-8M19 34.700l4.500-8.500M14 26l9.500-1M19 17.300l5 8.500" stroke="#94a3b8" stroke-width="1.800"/><circle cx="24" cy="26" r="3.500" fill="#7dd3fc"/><circle cx="38" cy="17" r="1.800" fill="#fbbf24"/>`],
   'mobile-battery.html':['#64748b',`<rect x="7" y="9" width="21" height="32" rx="4" fill="#fff"/><path d="M18.500 14l-7 12h5.500l-1.500 9 8-13h-5.500z" fill="#fbbf24"/><path d="M28 34h4a4 4 0 0 0 4-4v-9" fill="none" stroke="#fde68a" stroke-width="2.800" stroke-linecap="round"/><path d="M31 13h10v5a3 3 0 0 1-3 3h-4a3 3 0 0 1-3-3z" fill="#fff"/><path d="M33.500 13V8M38.500 13V8" stroke="#fff" stroke-width="2.800" stroke-linecap="round"/>`],
   'iro.html':['#64748b',`<path d="M24 8a16 16 0 100 32c3 0 4-2 3.2-4.4-.9-2.6.8-4.6 3.5-4.6H35a5 5 0 005-5C40 15.5 33 8 24 8z" fill="#fff"/><circle cx="16" cy="22" r="2.8" fill="#f87171"/><circle cx="21" cy="15.5" r="2.8" fill="#fbbf24"/><circle cx="29" cy="15.5" r="2.8" fill="#34d399"/><circle cx="34" cy="22" r="2.8" fill="#60a5fa"/>`],
@@ -453,7 +455,7 @@
     ['date','日付・時間','何日後、和暦、タイマー','nissu',[['日付','nissu youbi wareki nenrei kinenbi hinode'],['時間','timer jikan-keisan jisa schedule']]],
     ['moji','文字・文章','文字数、変換、差分','moji-count',[['数える・しらべる','moji-count sabun'],['変換・整える','zenkaku seikei romaji kansuji renban']]],
     ['health','健康・運動','体重、睡眠、カロリー','bmi',[['体と食事','bmi kiso-taisha pfc enbun caffeine osake mizu'],['睡眠・暑さ','suimin atsusa'],['運動','hosuu pace shinpaku rm']]],
-    ['kurashi','料理・家・手づくり','分量、部屋、ペット、編み物','ryori',[['料理','ryori kata coffee'],['家とペット','kihaku kabe-yuka tv-size size-kansan nimotsu planter suisou inuneko'],['手づくり','amimono nuno resin']]],
+    ['kurashi','料理・家・手づくり','分量、部屋、ペット、編み物','ryori',[['料理','ryori kata coffee'],['家とペット','kihaku kabe-yuka curtain tv-size size-kansan nimotsu planter suisou inuneko'],['手づくり','amimono nuno resin']]],
     ['asobi','ゲーム・スポーツ・趣味','麻雀、ボウリング、楽器','darts',[['ゲーム','gacha majan taikyoku saikoro deck'],['スポーツ','bowling darts golf yakyu giahi'],['音楽・写真','bpm capo roshutsu']]],
     ['minna','くじ・集まり・旅行','抽選、幹事、対戦表','kuji',[['','kuji chusen kanji taisen counter mochimono suitcase']]],
     ['sumaho','スマホ・画像・単位','QR、画像、ギガ、単位','qr',[['スマホと画像','qr gazou password giga download mobile-battery iro insatsu'],['計算と変換','tani-henkan percent'],['相談','ai']]]
@@ -710,6 +712,7 @@
         'nuno.html':[['用尺 布の長さ 布は何 必要な布 生地の長さ 生地は何 トートバッグ 巾着 クッションカバー ランチョンマット カーテン 縫い代 ぬいしろ 布幅 裁ち方',5,'必要な布の長さと、縫い代こみの寸法、切り方の図がわかります']],
         'size-kansan.html':[['靴のサイズ くつのサイズ スニーカー 足囲 足長 ワイズ 指輪 リングサイズ 服のサイズ 子ども服 子供服 海外サイズ 海外のサイズ usサイズ ukサイズ euサイズ サイズ換算 サイズ表',6,'靴・指輪・服のサイズを、海外サイズや号数に直せます']],
         'kabe-yuka.html':[['ペンキ 塗料 壁を塗 壁紙 クロスを貼 クッションフロア フロアタイル タイルカーペット 床材 床を貼 塗り面積',5,'部屋の大きさから、買う量（何缶・何m・何枚）と費用がわかります']],
+        'curtain.html':[['カーテン カーテンレール 掃き出し窓 腰高窓 出窓 腰窓 レースカーテン',6,'レールの長さと高さから、買うカーテンの幅・丈・枚数がわかります']],
         'roshutsu.html':[['シャッター速度 シャッタースピード 絞り f値 iso感度 ndフィルター 長時間露光 露出 星空 星景 星の写真 500ルール 被写界深度 画角 焦点距離 一眼 カメラの設定',5,'同じ明るさになる設定や、星の秒数、写る範囲がわかります']],
         'mobile-battery.html':[['モバイルバッテリー モバブ 定格容量 mah ワット時 バッテリー容量 何回充電',5,'スマホを何回充電できるか、飛行機に持ちこめるかがわかります']],
         'nedan.html':[['ハンドメイド 手作り品 手作りアクセ 値段設定 価格設定 値付け 値段を決め 値段のつけ方 原価計算 作品の値段 作品を売 minne ミンネ creema クリーマ 委託販売 出店料 デザフェス ハンドメイド作家',4,'材料費・作る時間・手数料から、赤字にならない値段と時給も出る値段がわかります']],
@@ -759,6 +762,7 @@
       const yens=t=>[...t.matchAll(/(\d[\d,]*(?:\.\d+)?)\s*(万)?\s*円(引)?/g)].map(m=>({v:Math.round(N(m[1])*(m[2]?10000:1)),off:!!m[3]}));
       const one=(t,re)=>{const m=t.match(re);return m?N(m[1]):null};
       const FILL={
+        'curtain.html':t=>/合う|使え|引っ越し|今の/.test(t)?[['tab','m2','今のカーテン']]:[['tab','m1','買うサイズ']],
         'suitcase.html':t=>{const s=t.match(/(\d+(?:\.\d+)?)\s*[x×*]\s*(\d+(?:\.\d+)?)\s*[x×*]\s*(\d+(?:\.\d+)?)/),d=t.match(/(\d+)\s*泊/);if(s)return[['tab','m1','持ちこめる？'],['x1',s[1],s[0]+'cm'],['x2',s[2],''],['x3',s[3],'']];if(d||/何りっとる|容量/.test(t))return[['tab','m2','何L必要？']].concat(d?[['nn',d[1],d[1]+'泊']]:[]);return[['tab','m1','持ちこめる？']]},
         'hinode.html':t=>{const i='北海道 青森 岩手 宮城 秋田 山形 福島 茨城 栃木 群馬 埼玉 千葉 東京 神奈川 新潟 富山 石川 福井 山梨 長野 岐阜 静岡 愛知 三重 滋賀 京都 大阪 兵庫 奈良 和歌山 鳥取 島根 岡山 広島 山口 徳島 香川 愛媛 高知 福岡 佐賀 長崎 熊本 大分 宮崎 鹿児島 沖縄'.split(' ').findIndex(k=>t.includes(k)),m=/かれんだー|今月/.test(t)?['tab','m2','1か月']:/昼の長さ|夏至|冬至/.test(t)?['tab','m3','1年']:['tab','m1','1日'];return i>=0?[m,['pf',i+1,'']]:[m]},
         'ido.html':t=>[],

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>カーテンのサイズ計算｜レールの長さと高さから、幅・丈・枚数と既製サイズがわかる | べんりツール箱</title>
+<meta name="description" content="カーテンレールの長さと高さを入れるだけで、買うカーテンの幅・丈・枚数がわかる無料ツール。掃き出し窓・腰高窓・出窓、レースの丈に対応。既製品（100×178など）で足りるか、引っ越し先で今のカーテンが使えるかも判定します。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.note{font-size:.85rem;color:var(--sub)}
+.opts>div{min-width:0}
+.opts h3{font-size:.95rem;margin:4px 0 0;display:flex;align-items:center;gap:6px}
+.md{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0 12px}
+.md.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.md label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-align:center;min-height:46px;padding:6px 4px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:700;font-size:.9rem;line-height:1.35;cursor:pointer}
+.md small{font-weight:500;font-size:.72rem;color:var(--sub)}
+.md input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0}
+.md label:has(input:checked){background:var(--accent);color:#fff;border-color:var(--accent)}
+.md label:has(input:checked) small{color:#dbeafe}
+.md label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts .md{margin:0}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g2>div{min-width:0}
+.tm{display:flex;align-items:center;gap:6px}
+.opts .tm input{width:100%;min-width:0;font-size:16px}
+.opts select{width:100%;font-size:16px}
+.tm span{flex:none;font-size:.9rem;white-space:nowrap}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.quick button{padding:6px 11px;font-size:.84rem;min-height:36px;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.7rem;font-weight:800;color:#1d4ed8;line-height:1.35;overflow-wrap:anywhere}
+.res .big small{font-size:.95rem;font-weight:600;color:var(--sub)}
+.res .sub{margin:6px 0 0;font-size:.92rem;line-height:1.8}
+.res svg{display:block;width:100%;height:auto;margin:10px 0 2px}
+.res ol,.res ul{margin:8px 0 0;padding-left:1.4em;line-height:1.8;font-size:.95rem}
+.warn{color:#b45309;font-weight:700;line-height:1.6;margin:6px 0 0;font-size:.92rem}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+.tw table{width:100%;border-collapse:collapse;font-size:.9rem}
+.tw th,.tw td{border-bottom:1px solid var(--line);padding:8px;text-align:right;white-space:nowrap}
+.tw th:first-child,.tw td:first-child{text-align:left}
+.tw th{background:#f8fafc;color:var(--sub);font-size:.8rem}
+.tw tr:last-child td{border-bottom:0}
+.tw tr.on td{background:#eff6ff;font-weight:700}
+.md.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g2{align-items:end}
+@media(max-width:350px){.md label{font-size:.8rem}.md small{font-size:.66rem}}
+main [hidden]{display:none!important}.bx{display:grid;gap:10px}.bx h3{margin:0}.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:end}.g3 .lbl{font-size:.85rem}.g3 input{padding-left:8px;padding-right:2px;appearance:textfield;-moz-appearance:textfield}.g3 input::-webkit-inner-spin-button{display:none}.kv{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.kv div{background:#eff6ff;border-radius:10px;padding:8px 10px;min-width:0}.kv span{display:block;font-size:.8rem;color:var(--sub);font-weight:700}.kv b{font-size:1.1rem;color:#1d4ed8}.big{line-height:1.35}.pk{background:#fffbeb;border:1px solid #fcd34d;border-radius:10px;padding:10px;margin:6px 0;font-size:1.08rem}.pk span{display:block;font-size:.9rem;margin-top:4px}.ok{color:#15803d}.mid{color:#b45309}.ng{color:#b91c1c}.al td{white-space:normal;text-align:left}.al td:first-child{width:3em;font-weight:700}.res summary{cursor:pointer;font-weight:700;padding:8px 0}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>カーテンのサイズ選び</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">レールを測って入れるだけで、買うサイズと枚数がわかる！ 引っ越し先で、今のカーテンが使えるかの確認も可能。</p>
+<p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
+<div class="md "><label><input type="radio" name="mode" id="m1" value="1" checked><span>買うサイズを知る</span><small>既製品かオーダーか</small></label><label><input type="radio" name="mode" id="m2" value="2"><span>今のカーテンが合う？</span><small>引っ越しのとき</small></label></div><div class="opts bx"><h3>窓とレール <button type="button" class="i" data-tip="窓ではなく、カーテンレールを測ります。金属のメジャーが測りやすいです。" aria-label="説明">i</button></h3><div class="g2"><div id="d-wt"><div class="lbl"><label for="wt">窓の種類</label> <button type="button" class="i" data-tip="床まである窓が掃き出し窓、床まで届かない窓が腰高窓、外に出っぱっている窓が出窓です。" aria-label="説明">i</button></div><select id="wt"><option value="h">掃き出し窓（床まで）</option><option value="k">腰高窓（床に届かない）</option><option value="d">出窓（出っぱりの中）</option></select></div><div id="d-op"><div class="lbl"><label for="op">開け方</label> <button type="button" class="i" data-tip="左右に分かれて開くのが両開き（2枚）、片方だけに寄せるのが片開き（1枚）です。小さい窓は片開きにもできます。" aria-label="説明">i</button></div><select id="op"><option value="2">両開き（2枚）</option><option value="1">片開き（1枚）</option></select></div><div id="d-rw"><div class="lbl"><label for="rw">レールの長さ</label> <button type="button" class="i" data-tip="両はしにある、動かない丸い輪（固定ランナー）の、中心から中心までの長さです。かざりレールは、両はしのキャップの内側を測ります。" aria-label="説明">i</button></div><div class="tm"><input id="rw" type="number" inputmode="decimal" step="any" min="0" placeholder="例: 180"><span>cm</span></div></div><div id="d-rh"><div class="lbl"><label for="rh">高さ</label> <button type="button" class="i" data-tip="ランナー（カーテンのフックをかける輪）の下から、掃き出し窓は床まで、腰高窓は窓枠の下まで、出窓は台までの長さです。" aria-label="説明">i</button></div><div class="tm"><input id="rh" type="number" inputmode="decimal" step="any" min="0" placeholder="例: 179"><span>cm</span></div></div></div></div><div class="opts bx" id="b2"><h3>いま持っているカーテン <button type="button" class="i" data-tip="カーテンのうらのタグや、買ったときの袋に書いてある「幅×丈」です。" aria-label="説明">i</button></h3><div class="g3"><div id="d-cw"><div class="lbl"><label for="cw">1枚の幅</label> <button type="button" class="i" data-tip="1枚の幅です。ひだをとった、仕上がりの幅です。" aria-label="説明">i</button></div><div class="tm"><input id="cw" type="number" inputmode="decimal" step="any" min="0" placeholder="例: 100"><span>cm</span></div></div><div id="d-ch"><div class="lbl"><label for="ch">丈</label> <button type="button" class="i" data-tip="いちばん上のフックのあたりから、すそまでの長さです。" aria-label="説明">i</button></div><div class="tm"><input id="ch" type="number" inputmode="decimal" step="any" min="0" placeholder="例: 178"><span>cm</span></div></div><div id="d-cn"><div class="lbl"><label for="cn">枚数</label> <button type="button" class="i" data-tip="厚いカーテンの枚数です。レースは別に数えます。" aria-label="説明">i</button></div><div class="tm"><input id="cn" type="number" inputmode="decimal" step="any" min="0" placeholder="例: 2"><span>枚</span></div></div></div></div><div class="res" id="out" aria-live="polite"></div>
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>カーテンは「窓」ではなく「レール」を測る</h2>
+<p>レールの長さと高さを入れるだけで、<b>買うカーテンの幅と丈、枚数</b>がわかるツールです。お店でよくある既製品で足りるか、オーダーが必要かもわかります。引っ越しのときは、いま持っているカーテンが新しい部屋で使えるかを確かめられます。</p>
+<h3>測る場所は2つだけ</h3>
+<ul><li><b>幅</b>: レールの両はしにある、動かない輪（<mark class="t">固定ランナー</mark>）の中心から中心まで</li><li><b>高さ</b>: ランナーの輪の下から、床（または窓枠・台）まで</li></ul>
+<p>左・まん中・右の3か所で高さを測って、いちばん短い数字を使うと、床にすれる失敗がへります。</p>
+<h3>幅は1.05倍、丈は窓の種類で変わる</h3>
+<p>幅は、レールぴったりだとまん中にすき間ができるので、<b>1.05倍</b>のゆとりを足します。丈の決め方は次のとおりです。</p>
+<ul><li><mark class="t">掃き出し窓</mark>: 床まで−1cm。床にすれると、ほこりがつきます</li><li><mark class="t">腰高窓</mark>: 窓枠の下まで＋15〜20cm。短いと、下から光がもれます</li><li><mark class="t">出窓</mark>: 台まで−1cm</li><li>レース: 厚いカーテンより1〜2cm短く</li></ul>
+<p>出窓でも、レールが部屋側にまっすぐ付いているときは、腰高窓と同じ決め方にします。</p>
+<h3>AフックとBフック</h3>
+<p><mark class="t">Aフック</mark>はレールが見える付け方、<mark class="t">Bフック</mark>はカーテンの上がレールをかくす付け方です。Bフックは上に約4cm出るので、天井に付いたレールでは当たって使えないことがあります。<mark class="k">既製品はAフックが多く、フックの高さを動かして数cmなら丈を直せます。</mark></p>
+<h3>引っ越しの前に見ておくこと</h3>
+<p>お店でよく売られている掃き出し窓用の丈は178cmと200cmですが、それより高い窓の部屋もあります。丈が20cm足りないと、床との間に大きなすき間ができてしまいます。内見のときに、<mark class="k">レールの幅と高さをメモしておくと、入居した日から困りません。</mark>夜に外から見えるので、カーテンは入居日までに用意しておきましょう。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>レールの長さと、ランナーから床（窓枠）までの高さを測ります。</li><li>窓の種類と開け方を選んで、数字を入れます。</li><li>ちょうどよいサイズと、お店の既製品で合うものが出ます。</li></ol>
+  <div class="tips">💡 窓ではなく、カーテンレールを測ってください。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+
+const $=i=>document.getElementById(i),rv=n=>document.querySelector(`input[name=${n}]:checked`).value,n=i=>Math.max(0,parseFloat($(i).value)||0),r1=x=>String(Math.round(x*10)/10),tip=(l,x)=>`${l} <button type="button" class="i" data-tip="${x}" aria-label="説明">i</button>`;
+// お店によくある既製サイズ（ニトリ・無印良品のページで確認した丈をまとめたもの）
+const LEN=[105,110,135,178,190,200,210,220,230],WID=[100,150];
+const GO={h:[-1,-1],k:[15,20],d:[-1,-1]}; // 高さに足す長さ
+let txt='';
+function pic(t,W,H,cw,cl){const s=Math.min(250/W,150/(H+(t==='k'?70:6))),w=W*s,x=(340-w)/2,y=22,fl=y+(H+(t==='k'?70:0))*s,win=y+H*s;let g=`<path d="M10 ${fl}H330" stroke="#94a3b8" stroke-width="3"/>`+(t==='d'?`<path d="M${x-14} ${win}h${w+28}" stroke="#a16207" stroke-width="6"/>`:'')+`<rect x="${x+5}" y="${y+5}" width="${w-10}" height="${win-y-5}" fill="#e0f2fe" stroke="#64748b" stroke-width="3"/><path d="M${x+w/2} ${y+5}V${win}" stroke="#64748b" stroke-width="2"/>`;const L=cl*s,p=w*(+$('op').value===2?.27:.4),one=(a)=>{let d='';for(let i=0;i<4;i++)d+=`<path d="M${a+p*(i+.5)/4} ${y+4}V${y+L-3}" stroke="#d97706" stroke-width="1.5" opacity=".6"/>`;return`<rect x="${a}" y="${y}" width="${p}" height="${L}" fill="#fcd34d" opacity=".88"/>`+d};g+=one(x)+(+$('op').value===2?one(x+w-p):'')+`<path d="M${x-8} ${y}H${x+w+8}" stroke="#334155" stroke-width="5" stroke-linecap="round"/><g font-size="12" fill="#1f2937"><text x="170" y="13" text-anchor="middle">レール ${r1(W)}cm</text><text x="${x+p+6}" y="${y+L/2}" font-weight="700" fill="#b45309">丈 ${r1(cl)}cm</text></g>`;return`<svg viewBox="0 0 340 ${(Math.max(fl,y+L)+8).toFixed(0)}" role="img" aria-label="窓とカーテンの図">${g}</svg>`}
+// 丈のくらべ方。d＝商品の丈−ちょうどよい丈（長すぎが＋）
+function judge(t,H,L){const e=L-H;if(t==='k'){if(e>=15&&e<=20)return[2,'ちょうどよい'];if(e>=10&&e<=25)return[1,e<15?'少し短め':'少し長め'];return[0,e<10?`窓枠の下から${r1(e)}cmしか出ない`.replace(/から-([\d.]+)cmしか出ない/,'まで$1cm足りない').replace('から0cmしか出ない','でちょうど切れる'):`窓枠の下に${r1(e)}cm出る`]}
+  const o=e+1,g=t==='d'?'台':'床';if(o>=-1.01&&o<=.01)return[2,'ちょうどよい'];if(o>.01&&o<=4)return[1,`${r1(o)}cm長い。フックで上げれば使える`];if(o<-1&&o>=-5)return[1,`${g}から${r1(-e)}cmあく。フックで少し下げられる`];return[0,o>0?`${r1(e)}cm長すぎて、${g}につく`:`${g}から${r1(-e)}cmもあく`]}
+const MK=['<b class="ng">×</b>','<b class="mid">△</b>','<b class="ok">○</b>'];
+function calc(){const m=rv('mode'),t=$('wt').value,op=+$('op').value,W=n('rw'),H=n('rh'),o=$('out');$('b2').hidden=m!=='2';txt='';if(!W||!H){o.innerHTML='<div class="sub" style="margin:0">レールの長さと、ランナーからの高さを入れると、合うサイズが出ます。</div>';return}if(W>1000||H>500){o.innerHTML='<p class="warn" style="margin:0">単位はcmです。数字を確かめてください。</p>';return}
+  const need=W*1.05,one=Math.ceil(need/op-1e-9),a=H+GO[t][0],b=H+GO[t][1],D=a===b?r1(a):`${r1(a)}〜${r1(b)}`,la=a-2,lb=a===b?a-1:b-1,G=`${r1(la)}〜${r1(lb)}`,nm={h:'掃き出し窓',k:'腰高窓',d:'出窓'}[t];
+  if(m==='2'){const cw=n('cw'),ch=n('ch'),cn=Math.floor(n('cn'));if(!cw||!ch||!cn){o.innerHTML='<div class="sub" style="margin:0">いま持っているカーテンの、幅・丈・枚数を入れてください。</div>';return}const tw=cw*cn,wk=tw>=need-.05?2:tw>=W?1:0,wt=wk===2?`合計${r1(tw)}cmで、レールより${r1(tw-W)}cm大きい`:wk===1?`合計${r1(tw)}cm。レールぎりぎりで、すき間ができやすい`:`合計${r1(tw)}cm。レールより${r1(W-tw)}cm足りない`,[lk,lt]=judge(t,H,ch),k=Math.min(wk,lk);txt=`🪟 ${r1(cw)}×${r1(ch)}cm ${cn}枚は、${nm}（レール${r1(W)}×高さ${r1(H)}cm）に${['合いません','なんとか使えます','ぴったりです'][k]}`;
+    const tips=[];if(wk<2)tips.push(`幅: あと${Math.ceil((need-tw)/cw)}枚足すと閉まります（同じ商品がなければ、買いかえ）。`);if(!lk)tips.push(ch>b?`丈: 長い分（${r1(ch-b)}cm）は、すそ上げテープで短くできます。`:`丈: 短いカーテンは長くできないので、買いかえがおすすめです。${t==='h'?'寝室なら光がもれ、冬は足もとが冷えやすくなります。':''}`);
+    o.innerHTML=`<div class="lb">${tip('いまのカーテンは','幅と丈の両方で確かめます。幅は、レールの長さの1.05倍あると安心です。')}</div><div class="big">${['合いません','なんとか使えます','ぴったりです'][k]}</div><div class="tw"><table class="al"><tr><td>幅</td><td>${MK[wk]} ${wt}</td></tr><tr><td>丈</td><td>${MK[lk]} ${lt}</td></tr></table></div>${pic(t,W,H,cw,ch)}${tips.map(x=>`<div class="sub">${x}</div>`).join('')}<div class="sub">この窓にちょうどよいのは、<b>幅 ${one}cm以上×丈 ${D}cm</b> を${op}枚です。</div>`;return}
+  // 既製品のさがし方
+  const P=WID.map(w=>({w,k:Math.max(op,Math.ceil(need/w-1e-9))})).filter(x=>op===2||x.k===1).sort((x,y)=>x.w*x.k-y.w*y.k||x.k-y.k),p=P[0],big=p&&p.w*p.k>need*1.6,Ls=LEN.map(L=>[L,...judge(t,H,L)]).filter(x=>x[1]).sort((x,y)=>y[1]-x[1]||Math.abs(x[0]-(a+b)/2)-Math.abs(y[0]-(a+b)/2)),l=Ls[0];
+  txt=`🪟 ${nm} レール${r1(W)}cm×高さ${r1(H)}cm\nカーテン: 1枚 幅${one}cm以上×丈${D}cm を${op}枚`+(p&&l?`\n既製品なら ${p.w}×${l[0]}cm を${p.k}枚`:'');
+  o.innerHTML=`<div class="lb">${tip('ちょうどよいサイズ（1枚）','オーダーのときは、この数字がそのまま注文のめやすです。幅は、レールの長さの1.05倍を枚数でわったものです。')}</div><div class="big">幅 ${one}cm × 丈 ${D}cm <small>を${op}枚</small></div><div class="kv"><div><span>${tip('レースの丈','厚いカーテンのすそから見えないように、1〜2cm短くします。')}</span><b>${G}cm</b></div><div><span>必要な幅の合計</span><b>${r1(need)}cm</b></div></div>${pic(t,W,H,one,(a+b)/2)}
+  <div class="lb">${tip('お店の既製品なら','ニトリや無印良品などでよくある、幅100・150cm、丈105〜230cmの中からさがしています。お店によって、置いているサイズはちがいます。')}</div>${p&&l?`<div class="pk"><b>幅${p.w}cm × 丈${l[0]}cm</b> を <b>${p.k}枚</b><span>${MK[l[1]]} 丈: ${l[2]}</span></div>`:`<div class="sub"><b>既製品だと合いにくいサイズです。</b>${!l?'丈の近いものがありません。':'片開きでは幅が足りません。両開きにするか、オーダーにしましょう。'}</div>`}${big?`<p class="note">必要な幅よりかなり大きくなります。${op===2?'片開きにすると、1枚ですむことがあります。':'ひだがふえて、開けたときに厚くなります。'}</p>`:''}${p&&p.k>2?`<p class="note">2枚で足りない大きさなので、枚数を足しています。オーダーなら${op}枚でぴったりにできます。</p>`:''}${Ls.length>1?`<div class="sub">ほかの丈: ${Ls.slice(1).map(x=>`${x[0]}cm（${x[2]}）`).join('、')}</div>`:''}
+  <details><summary>計算のしかた</summary><ol><li>幅: ${r1(W)} × 1.05 ＝ ${r1(need)}cm。${op===2?`2枚でわって、1枚 ${one}cm以上`:'1枚でこの幅が必要'}</li><li>丈: ${t==='k'?`${r1(H)} ＋ 15〜20 ＝ ${D}cm（下から光がもれないように長くする）`:`${r1(H)} − 1 ＝ ${D}cm（${t==='h'?'床':'台'}にすれないように短くする）`}</li></ol></details>`}
+['input','change'].forEach(t=>document.querySelector('main').addEventListener(t,calc));window.btShare=()=>txt;calc();
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
