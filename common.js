@@ -149,6 +149,7 @@
     ['kuruma.html','車の維持費くらべ','税金・車検・保険・駐車場・ガソリンで年いくら？カーシェアやレンタカーとくらべて、月に何回で買うほうが得かも表示！','money','くるま 車 維持費 自動車税 軽自動車税 重量税 自賠責 車検 任意保険 駐車場 カーシェア レンタカー マイカー 買う 比較'],
     ['ido.html','夜行バス・新幹線・飛行機くらべ','料金と移動時間を「時給」でまとめてくらべて、どれが得かわかる！ 空港までの交通費・浮く宿代・JRの学割の計算も可能。','money univ','やこうばす 夜行バス 高速バス 新幹線 しんかんせん 飛行機 ひこうき 特急 フェリー 車 帰省 旅行 就活 交通費 移動 比較 学割 LCC 格安航空'],
     ['insatsu.html','印刷の枚数と料金の計算','ページ数と部数から、両面・2in1・4in1で紙は何枚？白黒・カラーの1枚の値段を入れて料金、印刷のしかたのくらべ表','other','いんさつ 印刷 プリント ぷりんと 枚数 両面 りょうめん 2in1 4in1 集約 割り付け コピー コンビニ 料金 白黒 カラー レジュメ 資料 論文 PDF 部数'],
+    ['houganshi.html','方眼紙・罫線・五線紙の印刷','方眼・ドット・罫線・五線・英語4線・コーネル式！大きさと色をえらんで、PDF・画像・印刷が可能。','other univ','ほうがんし 方眼紙 グラフ用紙 罫線 けいせん 五線紙 五線譜 ドット方眼 英語 4線 ノート テンプレート コーネル 漢字練習 印刷 pdf 無料 a4 レポート用紙'],
     ['yoshi.html','用紙サイズとピクセルの計算','A4やはがきは何ピクセル？写真はどこまで大きく印刷できる？A4→A3のコピーは何%？を、すぐに計算。','other','ようし 用紙 サイズ 大きさ 紙 a4 a3 b4 b5 はがき 名刺 L判 ピクセル px 解像度 dpi 印刷 塗り足し 封筒 コピー 倍率 拡大 縮小'],
     ['pfc.html','PFCバランスの計算','目標カロリーとたんぱく質・脂質・炭水化物の%から何gとればいいか、食事摂取基準とのくらべ、1食ごとの量、食べた量からPFCの%','health','ぴーえふしー pfc PFCバランス たんぱく質 タンパク質 プロテイン 脂質 炭水化物 糖質 マクロ栄養素 栄養 えいよう 何g カロリー ダイエット 減量 筋トレ 増量 食事'],
     ['fukushu.html','復習日のカレンダー','勉強した日から1・3・7・14・30日後の復習日を自動で計算、今日やる復習・遅れている復習、月のカレンダー、科目ごとの一覧、.ics','univ','ふくしゅう 復習 復習日 復習のタイミング 忘却曲線 ぼうきゃくきょくせん エビングハウス 分散学習 暗記 記憶 勉強 資格 受験 テスト カレンダー スケジュール'],
@@ -557,6 +558,7 @@
   'toukei.html':['#3b82f6',`<path d="M8 39h32" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><rect x="9" y="29" width="5" height="8" rx="1" fill="#fff"/><rect x="15.5" y="21" width="5" height="16" rx="1" fill="#fff"/><rect x="22" y="15" width="5" height="22" rx="1" fill="#fff"/><rect x="28.5" y="22" width="5" height="15" rx="1" fill="#fff"/><rect x="35" y="30" width="5" height="7" rx="1" fill="#fff"/><path d="M7 32c9-1 10-22 17.5-22S33 31 42 32" stroke="#fde68a" stroke-width="2.6" fill="none" stroke-linecap="round"/>`],
   'rm.html':['#ec4899',`<path d="M14 24h20" stroke="#fff" stroke-width="4"/><rect x="10" y="12" width="6" height="24" rx="2" fill="#fff"/><rect x="32" y="12" width="6" height="24" rx="2" fill="#fff"/><rect x="5" y="17" width="4" height="14" rx="1.5" fill="#fbcfe8"/><rect x="39" y="17" width="4" height="14" rx="1.5" fill="#fbcfe8"/>`],
   'insatsu.html':['#64748b',`<rect x="14" y="7" width="20" height="12" rx="1.5" fill="#fff"/><rect x="6" y="17" width="36" height="16" rx="4" fill="#fff"/><circle cx="36" cy="23" r="2" fill="#a7f3d0"/><rect x="13" y="28" width="22" height="14" rx="1.5" fill="#fde68a" stroke="#fff" stroke-width="2"/><path d="M17 33h14M17 37h9" stroke="#b45309" stroke-width="2" stroke-linecap="round"/>`],
+  'houganshi.html':['#64748b',`<rect x="9" y="5" width="30" height="38" rx="3" fill="#fff"/><path d="M15 5v38M21 5v38M27 5v38M33 5v38M9 12h30M9 18h30M9 24h30M9 30h30M9 36h30" stroke="#93c5fd" stroke-width="1.300"/><path d="M13 34l8-9 6 4 9-14" stroke="#ef4444" stroke-width="2.600" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`],
   'yoshi.html':['#64748b',`<rect x="6" y="6" width="26" height="36" rx="2" fill="#fff"/><rect x="6" y="17" width="18" height="25" rx="2" fill="#bfdbfe"/><rect x="6" y="28" width="10" height="14" rx="1.500" fill="#60a5fa"/><path d="M38 7v34M35 10l3-3 3 3M35 38l3 3 3-3" stroke="#fde68a" stroke-width="2.400" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`],
   'kanji.html':['#f97316',`<rect x="10" y="9" width="28" height="33" rx="4" fill="#fff"/><rect x="17" y="5" width="14" height="7" rx="2.5" fill="#fed7aa" stroke="#fff" stroke-width="2"/><path d="M15 21l2.5 2.5 4.5-4.5M15 30l2.5 2.5 4.5-4.5" fill="none" stroke="#10b981" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 21h8M25 30h8" stroke="#fdba74" stroke-width="2.4" stroke-linecap="round"/><path d="M37 30v13M37 31h8l-2.5 3 2.5 3h-8" fill="#fde68a" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>`],
   'ai.html':['#64748b',`<path d="M8 12a5 5 0 015-5h18a5 5 0 015 5v12a5 5 0 01-5 5H19l-7 6v-6h0a5 5 0 01-4-5z" fill="#fff"/><circle cx="16" cy="18" r="2" fill="#64748b"/><circle cx="22" cy="18" r="2" fill="#64748b"/><circle cx="28" cy="18" r="2" fill="#64748b"/><path d="M38 26l1.6 3.6L43 31l-3.4 1.6L38 36l-1.6-3.4L33 31l3.4-1.4z" fill="#fde68a"/><path d="M33 37l.9 1.9 1.9.9-1.9.9-.9 1.9-.9-1.9-1.9-.9 1.9-.9z" fill="#fde68a"/>`],
@@ -586,7 +588,7 @@
     ['kurashi','料理・家・手づくり','分量、部屋、ペット、編み物','ryori',[['料理','ryori reizouko kata coffee'],['家とペット','kaji kihaku sentaku sonae kabe-yuka curtain heya tv-size size-kansan nimotsu planter suisou inuneko'],['手づくり','amimono nuno resin']]],
     ['asobi','ゲーム・スポーツ・趣味','麻雀、ボウリング、楽器','darts',[['ゲーム','gacha majan taikyoku saikoro deck nanpure ban hannou'],['スポーツ','bowling darts golf yakyu giahi'],['音楽・写真','bpm capo chord gakufu oto roshutsu']]],
     ['minna','くじ・集まり・旅行','抽選、幹事、対戦表','kuji',[['','kuji chusen kanji goshugi taisen counter mochimono shiori suitcase']]],
-    ['sumaho','スマホ・画像・単位','QR、画像、ギガ、単位','qr',[['スマホと画像','qr barcode gazou shoumei shashin-pdf password giga download mobile-battery iro insatsu yoshi'],['計算と変換','tani-henkan percent'],['相談','ai']]],
+    ['sumaho','スマホ・画像・単位','QR、画像、ギガ、単位','qr',[['スマホと画像','qr barcode gazou shoumei shashin-pdf password giga download mobile-battery iro insatsu houganshi yoshi'],['計算と変換','tani-henkan percent'],['相談','ai']]],
     // ここから下は「勉強」の中の科目（算数・数学は上）。ほかのジャンルと両方に入れたツールは、先に書いた上のジャンルが「いまの場所」になる
     ['rika','理科','物理、化学、遺伝','rika',[['中学の理科','rika'],['物理','butsuri butsuri2 ohm oto'],['化学','mol hannoushiki genso'],['生物','iden'],['天気・星・太陽と月','tenkizu hoshizora hinode']],'study'],
     ['kokugo','国語','古文、俳句、敬語、漢数字','kobun',[['古文・俳句','kobun kanbun hyakunin haiku'],['ことば・作文','keigo yoji doon nandoku kazoekata kansuji moji-count romaji']],'study'],
@@ -908,6 +910,7 @@
         'juminzei.html':[['住民税 じゅうみんぜい 住民税いくら 住民税の計算 市民税 県民税 区民税 特別徴収 普通徴収 天引き 6月から 住民税が引かれる 新社会人 2年目 手取りが減る 住民税 非課税 住民税がかからない 110万 119万 均等割 所得割 森林環境税 住民税決定通知書 納付書',3,'前の年の年収から、住民税の1年の金額と毎月の天引きがわかります'],
           ['税金 手取り 給料 新社会人',1,'住民税の毎月の天引きと、2年目にいくら引かれるかがわかります']],
         'insatsu.html':[['いんさつ 印刷 プリント 印刷枚数 紙の枚数 両面印刷 両面 2in1 4in1 集約印刷 割り付け コピー代 印刷代 コンビニ印刷 白黒 カラー レジュメ 資料 論文 部数 何枚',3,'ページ数と部数から、紙の枚数と印刷の料金がわかります']],
+        'houganshi.html':[['方眼紙 ほうがんし グラフ用紙 罫線 五線紙 五線譜 ドット方眼 英語ノート 4線 コーネル式 漢字練習帳 レポート用紙 ノートのテンプレート 用紙の印刷',9,'ますの大きさをえらんで、PDFや画像で作れます']],
         'yoshi.html':[['用紙サイズ 用紙の大きさ 紙のサイズ 紙の大きさ 何ピクセル ピクセル数 解像度 dpi a4 a3 b4 b5 はがきサイズ 名刺サイズ l判 2l 塗り足し 封筒 長3 角2 長形 角形 コピーの倍率 拡大コピー 縮小コピー 拡大率 縮小率',5,'用紙に合うピクセル、写真がきれいに印刷できる大きさ、コピーの倍率がわかります']],
         'kanji.html':[['幹事 かんじ 出欠 しゅっけつ 出席 参加者 参加者リスト 名簿 メンバー 人数集計 未回答 返事 旅行の計画 合宿 送別会 歓迎会 忘年会 新年会 bbq イベント 準備 段取り',3,'イベントごとに参加者と出欠をまとめて、参加人数や未回答の人を自動で数えます']],
         'chokin.html':[['貯金 ちょきん 貯める 貯めたい ためる 積立 積み立て つみたて 目標額 毎月いくら いつ貯まる 貯まる 留学費 nisa 利息 複利 へそくり',3,'毎月いくら貯めればいつ目標に届くか、期限から毎月の金額を逆算できます']],
@@ -961,6 +964,7 @@
       const yens=t=>[...t.matchAll(/(\d[\d,]*(?:\.\d+)?)\s*(万)?\s*円(引)?/g)].map(m=>({v:Math.round(N(m[1])*(m[2]?10000:1)),off:!!m[3]}));
       const one=(t,re)=>{const m=t.match(re);return m?N(m[1]):null};
       const FILL={
+        'houganshi.html':t=>{const m=/五線|楽譜/.test(t)?['t4','五線']:/罫線|けいせん|レポート用紙/.test(t)?['t3','罫線']:/ドット/.test(t)?['t2','ドット']:/4線|英語/.test(t)?['t5','英語4線']:/コーネル/.test(t)?['t6','コーネル']:/漢字/.test(t)?['t8','漢字練習']:null;return m?[['tab',...m]]:[]},
         'hoshizora.html':t=>[],
         'kokki.html':t=>/どこの国|さが|検索|一覧|色/.test(t)?[['tab','m4','旗をさがす']]:/似|にて|見分け|違い/.test(t)?[['tab','m3','似ている旗']]:[],
         'kaji.html':t=>[],
