@@ -108,6 +108,7 @@
     ['furima.html','フリマの手数料と利益計算','販売価格・手数料・送料・仕入れ値から手元に残るお金と利益率、ほしい利益から値段を逆算','money','ふりま フリマ フリマアプリ めるかり メルカリ らくま ラクマ ヤフーフリマ 手数料 てすうりょう 販売手数料 送料 そうりょう 利益 りえき 利益率 仕入れ せどり 転売 出品 値下げ 売上金 いくら残る'],
     ['nedan.html','ハンドメイドの値段決め','材料費・作る時間・手数料・送料から、赤字にならない値段と自分の時給も出る値段を計算。考えている値段の時給チェックや、月の目標に必要な個数の計算も可能。','money','はんどめいど ハンドメイド 手作り 値段 ねだん 値段設定 価格設定 値付け 原価 げんか 原価計算 材料費 作家 アクセサリー ピアス ミンネ minne クリーマ creema 委託 委託販売 イベント出店 デザフェス 手芸 副業 時給'],
     ['soneki.html','損益分岐点の計算','何個売れば黒字になる？値段・材料費・固定費から計算。グラフ、値下げの影響、目標のもうけに必要な数もわかる！','money','そんえきぶんきてん 損益分岐点 黒字 赤字 固定費 変動費 限界利益 起業 副業 開業 お店 カフェ 屋台 学園祭 事業計画 売上 利益 bep'],
+    ['kinshu.html','金種計算（お札と硬貨の枚数）','枚数から合計、金額から必要な枚数を計算！レジ締めの過不足や、小銭がへる払い方もわかる。','money','きんしゅけいさん 金種計算 金種 硬貨 小銭 こぜに お札 枚数 レジ締め 両替 おつり 釣り銭 集金 文化祭 会計 貯金箱 金種表'],
     ['oshikatsu.html','推し活の予算と貯金の計画','ライブや遠征の費用と日にちから、毎月いくら貯めれば間に合うかを計算。足りなくなるイベント、次の現場までの日数、1年でいくら使うかの表示も可能。','money','おしかつ 推し活 推し オタ活 ライブ コンサート 舞台 遠征 えんせい 現場 チケット グッズ 予算 貯金 カウントダウン あと何日 ツアー フェス アイドル 声優 ホテル代 交通費'],
     ['jikanwari.html','時間割メーカー','マスを押して授業名・教室・単位を入れるだけ。色分け・単位とコマ数の合計・全休の日、画像で保存、前期・後期','univ','じかんわり 時間割 時間わり 授業 じゅぎょう 履修 りしゅう 履修登録 コマ 限 時限 教室 単位 前期 後期 大学 画像 壁紙 ロック画面'],
     ['shukatsu.html','就活のエントリー・締め切り管理','ES・Webテスト・面接の日程を会社ごとに。全社の締め切りを近い順に「あと〇日」、選考の段階、カレンダー登録','univ date','しゅうかつ 就活 就職活動 えんとりー エントリー es エントリーシート webテスト spi 適性検査 面接 めんせつ 説明会 インターン 締め切り しめきり 選考 内定 ないてい 志望度 マイページ カレンダー スケジュール 管理'],
@@ -393,6 +394,7 @@
   'furima.html':['#10b981',`<path d="M8 20l16-8 16 8v16l-16 8-16-8z" fill="#fff"/><path d="M8 20l16 8 16-8M24 28v16" fill="none" stroke="#a7f3d0" stroke-width="2.4" stroke-linejoin="round"/><path d="M27 4h12l5 5v12L31 34l-17-17z" fill="#fde68a" stroke="#fff" stroke-width="2"/><circle cx="37.5" cy="10.5" r="2.4" fill="#10b981"/><path d="M26.5 13l3.5 4.5 3.5-4.5M30 17.5v7M26.8 19h6.4M26.8 22h6.4" fill="none" stroke="#047857" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`],
   'nedan.html':['#10b981',`<path d="M7 23L24 6h14a3 3 0 0 1 3 3v14L24 40a3 3 0 0 1-4 0L7 27a3 3 0 0 1 0-4z" fill="#fff"/><circle cx="34" cy="13" r="3" fill="#10b981"/><path d="M22 30c-6-4-7-6.500-6-8.500 1.200-2.200 4-2 5.500.500 2-2.200 5-1.700 5.500.700.500 2.300-1.500 4.500-5 7.300z" fill="#fb7185"/><path d="M33 41l9-9M37 43l6-6" stroke="#fde68a" stroke-width="2.6" stroke-linecap="round"/>`],
   'soneki.html':['#10b981',`<path d="M8 7v33h33" stroke="#fff" stroke-width="2.600" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 39L38 10" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M9 29L38 18" stroke="#fde68a" stroke-width="3" stroke-linecap="round"/><circle cx="25.100" cy="22.900" r="4.500" fill="#fff" stroke="#10b981" stroke-width="2"/>`],
+  'kinshu.html':['#10b981',`<rect x="6" y="10" width="30" height="17" rx="3" fill="#fff"/><circle cx="21" cy="18.500" r="4.500" fill="none" stroke="#10b981" stroke-width="2.200"/><circle cx="31" cy="32" r="8" fill="#fde68a" stroke="#fff" stroke-width="2"/><path d="M28 28.500l3 3.500 3-3.500M31 32v4.500M28 33.500h6" stroke="#b45309" stroke-width="1.700" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="14" cy="34" r="5.500" fill="#e2e8f0" stroke="#fff" stroke-width="2"/>`],
   'oshikatsu.html':['#10b981',`<path d="M20 22l9-9 8 8-9 9z" fill="#fff"/><rect x="8" y="27" width="17" height="8" rx="3" transform="rotate(-45 16.500 31)" fill="#a7f3d0"/><path d="M31 6c-2.500-2.500-6 0-4 3l4 4 4-4c2-3-1.500-5.500-4-3z" fill="#fb7185"/><path d="M40 13l2.500-2.500M41 20h3.500M38 28l2.500 2.500" stroke="#fde68a" stroke-width="2.6" stroke-linecap="round"/><circle cx="34" cy="37" r="6.500" fill="#fde68a" stroke="#fff" stroke-width="2"/><path d="M31.800 34l2.200 3 2.200-3M34 37v3.500M31.800 38h4.400" fill="none" stroke="#b45309" stroke-width="1.500" stroke-linecap="round"/>`],
   'jikanwari.html':['#3b82f6',`<rect x="6" y="8" width="36" height="33" rx="4" fill="#fff"/><path d="M6 16h36" stroke="#bfdbfe" stroke-width="2.4"/><rect x="10" y="20" width="8" height="6" rx="1.5" fill="#fde68a"/><rect x="20" y="20" width="8" height="6" rx="1.5" fill="#bfdbfe"/><rect x="30" y="28" width="8" height="6" rx="1.5" fill="#a7f3d0"/><rect x="10" y="28" width="8" height="6" rx="1.5" fill="#fbcfe8"/><rect x="20" y="33" width="8" height="5" rx="1.5" fill="#bfdbfe"/><path d="M15 5v6M33 5v6" ${S}/>`],
   'shukatsu.html':['#f97316',`<rect x="9" y="6" width="26" height="35" rx="3" fill="#fff"/><path d="M15 15h14M15 21h14M15 27h8" stroke="#fdba74" stroke-width="2.4" stroke-linecap="round"/><rect x="17" y="3" width="10" height="6" rx="2" fill="#fed7aa"/><circle cx="35" cy="35" r="9" fill="#fde68a" stroke="#fff" stroke-width="2.6"/><path d="M35 30v5l3 2" fill="none" stroke="#c2410c" stroke-width="2.2" stroke-linecap="round"/>`],
@@ -545,7 +547,7 @@
   // 親があるもの（算数・数学や理科 → 勉強）はトップに出さず、親のジャンルを開いたときに入口カードで出す（オーナーの希望 2026-12-26「勉強ツールの中に数学とか入れよう」「他の科目もこんな感じにまとめて」）
   const GENRE=[
     ['kyuryo','給料・バイト・税金','手取り、年収の壁、確定申告','nenshu-kabe',[['給料とバイト','tedori nenshu-kabe jikyu-gekkyu jisshitsu-jikyu kinmu-jikan bonus yukyu taishoku'],['税金','kakutei furusato juminzei iryohi']]],
-    ['kaimono','買い物・貯金・生活費','割引、割り勘、ローン','chokin',[['買い物','waribiki shohizei tanka tsuhan warikan gaika yubin'],['毎月のお金','kyuryobi seikatsuhi shokuhi denki subsc teiki gasoline kuruma hikkoshi ido'],['貯める・借りる','chokin bukka tsumitate kabu oshikatsu loan bunkatsu shogakukin'],['売る','furima nedan soneki']]],
+    ['kaimono','買い物・貯金・生活費','割引、割り勘、ローン','chokin',[['買い物','waribiki shohizei tanka tsuhan warikan gaika yubin'],['毎月のお金','kyuryobi seikatsuhi shokuhi denki subsc teiki gasoline kuruma hikkoshi ido'],['貯める・借りる','chokin bukka tsumitate kabu oshikatsu loan bunkatsu shogakukin'],['売る','furima nedan soneki kinshu']]],
     ['hoken','もしものお金','保険、年金、相続','kougaku',[['仕事を休む・やめる','shitsugyo shobyo'],['病院・出産','kougaku shussan'],['保険料と年金','kenpo-hikaku nenkin-menjo nenkin'],['家族への備え','hosho'],['相続','touki souzokubun']]],
     ['study','勉強','数学、理科、国語、社会、英語','benkyo-keikaku',[]],
     ['univ','大学・就活','単位、レポート、適性検査','gpa',[['単位と出席','gpa sotsugyo-tani shusseki mokuhyo-ten jikanwari'],['レポート・発表','sankou bunsho-check speech happyo eigo-words typing prompt mail-bun keigo'],['就活','shukatsu mensetsu tekisei anzan rirekisho shoumei']]],
@@ -863,6 +865,7 @@
         'sonae.html':[['災害 防災 備蓄 備え 地震 停電 断水 台風 非常食 水は何本 携帯トイレ カセットボンベ ローリングストック 防災グッズ 期限のリスト 非常用',9,'人数と日数から、水・食べ物・トイレの必要な量と、買い物リストが出ます']],
         'nedan.html':[['ハンドメイド 手作り品 手作りアクセ 値段設定 価格設定 値付け 値段を決め 値段のつけ方 原価計算 作品の値段 作品を売 minne ミンネ creema クリーマ 委託販売 出店料 デザフェス ハンドメイド作家',4,'材料費・作る時間・手数料から、赤字にならない値段と時給も出る値段がわかります']],
         'soneki.html':[['損益分岐点 そんえきぶんきてん 黒字 赤字 固定費 変動費 変動費率 限界利益 安全余裕率 採算 何個売れば 元を取る 開業 起業 屋台 学園祭 模擬店 事業計画',8,'何個売れば赤字がなくなるか、ほしいもうけに必要な数がわかります']],
+        'kinshu.html':[['金種 きんしゅ 金種計算 金種表 硬貨 小銭 こぜに レジ締め れじ締め 両替 釣り銭 つり銭 おつり お札の枚数 貯金箱 500円玉 小銭を減らす 棒金',8,'お札と硬貨の枚数から合計、金額から必要な枚数がわかります']],
         'amimono.html':[['編み物 あみもの 編物 手編み 棒針 かぎ針 かぎばり 毛糸 けいと ゲージ 作り目 増し目 減らし目 目数 段数 何玉 マフラーを編 セーターを編 編みたい 編む あみたい',4,'ゲージから作り目と段数、増し目・減らし目の割りふり、毛糸の玉数がわかります']],
         'juminzei.html':[['住民税 じゅうみんぜい 住民税いくら 住民税の計算 市民税 県民税 区民税 特別徴収 普通徴収 天引き 6月から 住民税が引かれる 新社会人 2年目 手取りが減る 住民税 非課税 住民税がかからない 110万 119万 均等割 所得割 森林環境税 住民税決定通知書 納付書',3,'前の年の年収から、住民税の1年の金額と毎月の天引きがわかります'],
           ['税金 手取り 給料 新社会人',1,'住民税の毎月の天引きと、2年目にいくら引かれるかがわかります']],
@@ -916,6 +919,7 @@
       const yens=t=>[...t.matchAll(/(\d[\d,]*(?:\.\d+)?)\s*(万)?\s*円(引)?/g)].map(m=>({v:Math.round(N(m[1])*(m[2]?10000:1)),off:!!m[3]}));
       const one=(t,re)=>{const m=t.match(re);return m?N(m[1]):null};
       const FILL={
+        'kinshu.html':t=>/両替|必要|何枚/.test(t)?[['tab','m2','何枚いる？']]:/払い方|減ら|へら|財布/.test(t)?[['tab','m3','払い方']]:/れじ|レジ|貯金箱|合計/.test(t)?[['tab','m1','数えて合計']]:[],
         'tenkizu.html':t=>/一覧|表|とは/.test(t)?[['tab','m3','一覧']]:/書き方|かき方|作/.test(t)?[['tab','m2','記号を作る']]:[],
         'hangul.html':t=>/一覧|表|ぱっちむ|しくみ/.test(t)?[['tab','m4','一覧と組み立て']]:/読/.test(t)?[['tab','m2','読む']]:/くいず|練習|覚え/.test(t)?[['tab','m3','練習']]:[],
         'ban.html':t=>/五目|ごもく/.test(t)?[['tab','g2','五目並べ']]:/りばーし|リバーシ/.test(t)?[['tab','g1','リバーシ']]:[],

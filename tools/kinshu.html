@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>金種計算｜お札と硬貨の枚数から合計・必要な枚数・小銭がへる払い方 | べんりツール箱</title>
+<meta name="description" content="お札と硬貨の枚数を入れると合計がすぐわかる金種計算。レジ締めの過不足、給料や返金に必要な枚数（両替用）、財布の小銭がいちばんへる払い方も計算できます！無料・登録なし。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.note{font-size:.85rem;color:var(--sub)}
+.opts>div{min-width:0}
+.opts h3{font-size:.95rem;margin:4px 0 0;display:flex;align-items:center;gap:6px}
+.md{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0 12px}
+.md.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.md label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-align:center;min-height:46px;padding:6px 4px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:700;font-size:.9rem;line-height:1.35;cursor:pointer}
+.md small{font-weight:500;font-size:.72rem;color:var(--sub)}
+.md input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0}
+.md label:has(input:checked){background:var(--accent);color:#fff;border-color:var(--accent)}
+.md label:has(input:checked) small{color:#dbeafe}
+.md label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts .md{margin:0}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g2>div{min-width:0}
+.tm{display:flex;align-items:center;gap:6px}
+.opts .tm input{width:100%;min-width:0;font-size:16px}
+.opts select{width:100%;font-size:16px}
+.tm span{flex:none;font-size:.9rem;white-space:nowrap}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.quick button{padding:6px 11px;font-size:.84rem;min-height:36px;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.7rem;font-weight:800;color:#1d4ed8;line-height:1.35;overflow-wrap:anywhere}
+.res .big small{font-size:.95rem;font-weight:600;color:var(--sub)}
+.res .sub{margin:6px 0 0;font-size:.92rem;line-height:1.8}
+.res svg{display:block;width:100%;height:auto;margin:10px 0 2px}
+.res ol,.res ul{margin:8px 0 0;padding-left:1.4em;line-height:1.8;font-size:.95rem}
+.warn{color:#b45309;font-weight:700;line-height:1.6;margin:6px 0 0;font-size:.92rem}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+.tw table{width:100%;border-collapse:collapse;font-size:.9rem}
+.tw th,.tw td{border-bottom:1px solid var(--line);padding:8px;text-align:right;white-space:nowrap}
+.tw th:first-child,.tw td:first-child{text-align:left}
+.tw th{background:#f8fafc;color:var(--sub);font-size:.8rem}
+.tw tr:last-child td{border-bottom:0}
+.tw tr.on td{background:#eff6ff;font-weight:700}
+.md.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g2{align-items:end}
+@media(max-width:350px){.md label{font-size:.8rem}.md small{font-size:.66rem}}
+[hidden]{display:none!important}.gn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px}.gr{display:flex;flex-direction:column;gap:2px}.gr label{font-size:.86rem;font-weight:700;gap:6px;flex-wrap:nowrap;white-space:nowrap}.in{display:flex;align-items:center;gap:4px;min-width:0}.opts .in input[type=number]{width:100%;min-width:0;font-size:16px;min-height:44px;text-align:right}.in small{flex:none;color:var(--sub);font-size:.8rem}.rl{display:flex;align-items:center;gap:3px;min-width:0;flex:1}.rl~input{flex:1}.opts .in .rl+input[type=number]{width:50%}.rl:not([hidden])+input{padding:8px 6px}.rl input{padding:8px 6px!important}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%;border:1px solid #64748b33;flex:none}.dot.v10000,.dot.v5000,.dot.v2000,.dot.v1000{border-radius:3px;height:10px;width:18px}.v10000{--c:#fde68a}.v5000{--c:#e9d5ff}.v2000{--c:#bbf7d0}.v1000{--c:#bfdbfe}.v500{--c:#fcd34d}.v100,.v50{--c:#e2e8f0}.v10{--c:#fdba74}.v5{--c:#fef08a}.v1{--c:#f1f5f9}.dot,.p{background:var(--c)}
+.p{display:inline-block;border-radius:6px;padding:5px 10px;font-size:.95rem;color:#1f2937}.p.c{border-radius:999px}.ps{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}.big.dn{color:#b91c1c}.res .big.sm{font-size:1.3rem;color:var(--text)}.en{border-top:1px solid var(--line);padding:8px 0;font-size:.95rem}
+.ar{display:grid;grid-template-columns:minmax(0,3fr) auto minmax(0,2fr);gap:8px;align-items:center}.cbs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 8px;margin-top:4px}.opts .cb{display:flex;flex-wrap:nowrap;align-items:center;gap:6px;font-size:.88rem;min-height:40px;color:var(--text)}.cb input{flex:none}.al td,.al th{white-space:normal!important}.guide .al td:not(:first-child),.guide .al th:not(:first-child){text-align:right}
+@media(max-width:350px){.gn:has(.rl:not([hidden])){grid-template-columns:minmax(0,1fr)}.cbs{grid-template-columns:minmax(0,1fr)}.md small{display:none}}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>金種計算（お札と硬貨の枚数）</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">枚数を入れるだけで合計がわかる！両替に必要な枚数や、財布の小銭がへる払い方の計算も可能です。</p>
+<p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
+<div class="opts"><div class="md n3"><label><input type="radio" name="mode" id="m1" value="1" checked><span>数えて合計</span><small>レジ締め・貯金箱</small></label><label><input type="radio" name="mode" id="m2" value="2"><span>何枚いる？</span><small>両替・ふうとう</small></label><label><input type="radio" name="mode" id="m3" value="3"><span>払い方</span><small>小銭をへらす</small></label></div></div><div data-m="1"><div class="opts"><h3>枚数 <button type="button" class="i" data-tip="数えたお札と硬貨の枚数を入れます。ないものは空けておきます。" aria-label="説明">i</button></h3><div class="gn"><div class="gr"><label for="n10000"><i class="dot v10000"></i>1万円札</label><div class="in"><input id="n10000" type="number" inputmode="numeric" min="0" step="1"><small>枚</small></div></div><div class="gr"><label for="n5000"><i class="dot v5000"></i>5千円札</label><div class="in"><input id="n5000" type="number" inputmode="numeric" min="0" step="1"><small>枚</small></div></div><div class="gr"><label for="n2000"><i class="dot v2000"></i>2千円札</label><div class="in"><input id="n2000" type="number" inputmode="numeric" min="0" step="1"><small>枚</small></div></div><div class="gr"><label for="n1000"><i class="dot v1000"></i>千円札</label><div class="in"><input id="n1000" type="number" inputmode="numeric" min="0" step="1"><small>枚</small></div></div><div class="gr"><label for="n500"><i class="dot v500"></i>500円玉</label><div class="in"><span class="rl" hidden><input id="r500" type="number" inputmode="numeric" min="0" step="1" aria-label="500円玉の50枚の束"><small>本</small></span><input id="n500" type="number" inputmode="numeric" min="0" step="1"><small>枚</small></div></div><div class="gr"><label for="n100"><i class="dot v100"></i>100円玉</label><div class="in"><span class="rl" hidden><input id="r100" type="number" inputmode="numeric" min="0" step="1" aria-label="100円玉の50枚の束"><small>本</small></span><input id="n100" type="number" inputmode="numeric" min="0" step="1"><small>枚</small></div></div><div class="gr"><label for="n50"><i class="dot v50"></i>50円玉</label><div class="in"><span class="rl" hidden><input id="r50" type="number" inputmode="numeric" min="0" step="1" aria-label="50円玉の50枚の束"><small>本</small></span><input id="n50" type="number" inputmode="numeric" min="0" step="1"><small>枚</small></div></div><div class="gr"><label for="n10"><i class="dot v10"></i>10円玉</label><div class="in"><span class="rl" hidden><input id="r10" type="number" inputmode="numeric" min="0" step="1" aria-label="10円玉の50枚の束"><small>本</small></span><input id="n10" type="number" inputmode="numeric" min="0" step="1"><small>枚</small></div></div><div class="gr"><label for="n5"><i class="dot v5"></i>5円玉</label><div class="in"><span class="rl" hidden><input id="r5" type="number" inputmode="numeric" min="0" step="1" aria-label="5円玉の50枚の束"><small>本</small></span><input id="n5" type="number" inputmode="numeric" min="0" step="1"><small>枚</small></div></div><div class="gr"><label for="n1"><i class="dot v1"></i>1円玉</label><div class="in"><span class="rl" hidden><input id="r1" type="number" inputmode="numeric" min="0" step="1" aria-label="1円玉の50枚の束"><small>本</small></span><input id="n1" type="number" inputmode="numeric" min="0" step="1"><small>枚</small></div></div></div><div class="lbl"><label class="cb" style="font-size:.92rem"><input type="checkbox" id="bo">硬貨の束（50枚）も数える</label> <button type="button" class="i" data-tip="銀行で両替したときの、50枚ずつ紙やフィルムで巻いた硬貨です。何本あるかを「本」の欄に入れます。" aria-label="説明">i</button></div></div><div class="opts"><p class="note" style="margin:0">レジ締めをするときだけ、入れてください。</p><div class="g2"><div id="d-jb"><div class="lbl"><label for="jb">はじめの現金</label> <button type="button" class="i" data-tip="おつり用に、開店の前からレジに入れておいた現金です。" aria-label="説明">i</button></div><div class="tm"><input id="jb" type="number" inputmode="numeric" min="0" step="1" placeholder="例: 30000"><span>円</span></div></div><div id="d-ur"><div class="lbl"><label for="ur">現金の売上</label> <button type="button" class="i" data-tip="レジの記録にある、今日の現金の売上の合計です。カードやPay払いは入れません。" aria-label="説明">i</button></div><div class="tm"><input id="ur" type="number" inputmode="numeric" min="0" step="1" placeholder="例: 48200"><span>円</span></div></div></div></div></div><div data-m="2" hidden><div class="opts"><h3>わたす金額 <button type="button" class="i" data-tip="1つの金額だけなら、1行目に入れます。給料、返金、集金のおつりなど、何人分もあるときは、同じ金額の人をまとめて人数を入れます。人数を空けると1人として計算します。" aria-label="説明">i</button></h3><div class="ar" id="w1"><div class="in"><input id="a1" type="number" inputmode="numeric" min="0" step="1" placeholder="例: 12800" aria-label="1つ目の金額"><small>円</small></div><span>×</span><div class="in"><input id="k1" type="number" inputmode="numeric" min="0" step="1" aria-label="1つ目の人数"><small>人</small></div></div><div class="ar" id="w2"><div class="in"><input id="a2" type="number" inputmode="numeric" min="0" step="1" placeholder="" aria-label="2つ目の金額"><small>円</small></div><span>×</span><div class="in"><input id="k2" type="number" inputmode="numeric" min="0" step="1" aria-label="2つ目の人数"><small>人</small></div></div><div class="ar" id="w3"><div class="in"><input id="a3" type="number" inputmode="numeric" min="0" step="1" placeholder="" aria-label="3つ目の金額"><small>円</small></div><span>×</span><div class="in"><input id="k3" type="number" inputmode="numeric" min="0" step="1" aria-label="3つ目の人数"><small>人</small></div></div><div class="ar" id="w4" hidden><div class="in"><input id="a4" type="number" inputmode="numeric" min="0" step="1" placeholder="" aria-label="4つ目の金額"><small>円</small></div><span>×</span><div class="in"><input id="k4" type="number" inputmode="numeric" min="0" step="1" aria-label="4つ目の人数"><small>人</small></div></div><div class="ar" id="w5" hidden><div class="in"><input id="a5" type="number" inputmode="numeric" min="0" step="1" placeholder="" aria-label="5つ目の金額"><small>円</small></div><span>×</span><div class="in"><input id="k5" type="number" inputmode="numeric" min="0" step="1" aria-label="5つ目の人数"><small>人</small></div></div><div class="ar" id="w6" hidden><div class="in"><input id="a6" type="number" inputmode="numeric" min="0" step="1" placeholder="" aria-label="6つ目の金額"><small>円</small></div><span>×</span><div class="in"><input id="k6" type="number" inputmode="numeric" min="0" step="1" aria-label="6つ目の人数"><small>人</small></div></div><div class="ar" id="w7" hidden><div class="in"><input id="a7" type="number" inputmode="numeric" min="0" step="1" placeholder="" aria-label="7つ目の金額"><small>円</small></div><span>×</span><div class="in"><input id="k7" type="number" inputmode="numeric" min="0" step="1" aria-label="7つ目の人数"><small>人</small></div></div><div class="ar" id="w8" hidden><div class="in"><input id="a8" type="number" inputmode="numeric" min="0" step="1" placeholder="" aria-label="8つ目の金額"><small>円</small></div><span>×</span><div class="in"><input id="k8" type="number" inputmode="numeric" min="0" step="1" aria-label="8つ目の人数"><small>人</small></div></div><div class="ar" id="w9" hidden><div class="in"><input id="a9" type="number" inputmode="numeric" min="0" step="1" placeholder="" aria-label="9つ目の金額"><small>円</small></div><span>×</span><div class="in"><input id="k9" type="number" inputmode="numeric" min="0" step="1" aria-label="9つ目の人数"><small>人</small></div></div><div class="ar" id="w10" hidden><div class="in"><input id="a10" type="number" inputmode="numeric" min="0" step="1" placeholder="" aria-label="10つ目の金額"><small>円</small></div><span>×</span><div class="in"><input id="k10" type="number" inputmode="numeric" min="0" step="1" aria-label="10つ目の人数"><small>人</small></div></div><div><h3>お札と硬貨のえらび方 <button type="button" class="i" data-tip="ふつうは、枚数がいちばん少なくなるように組み合わせます。割り勘や集金のおつりなど、くずしておきたいときに選びます。" aria-label="説明">i</button></h3><div class="cbs"><label class="cb"><input type="checkbox" id="x10000">1万円札を使わない</label><label class="cb"><input type="checkbox" id="x5000">5千円札を使わない</label><label class="cb"><input type="checkbox" id="x500">500円玉を使わない</label><label class="cb"><input type="checkbox" id="x50">50円玉を使わない</label><label class="cb"><input type="checkbox" id="x5">5円玉を使わない</label><label class="cb"><input type="checkbox" id="x2000">2千円札も使う</label></div></div></div></div><div data-m="3" hidden><div class="opts"><div id="d-pr"><div class="lbl"><label for="pr">はらう金額</label> <button type="button" class="i" data-tip="レジで言われた金額です。税込みで入れます。" aria-label="説明">i</button></div><div class="tm"><input id="pr" type="number" inputmode="numeric" min="0" step="1" placeholder="例: 1284"><span>円</span></div></div><h3>財布に入っているお金 <button type="button" class="i" data-tip="いま持っているお札と硬貨の枚数です。" aria-label="説明">i</button></h3><div class="gn"><div class="gr"><label for="s10000"><i class="dot v10000"></i>1万円札</label><div class="in"><input id="s10000" type="number" inputmode="numeric" min="0" step="1"><small>枚</small></div></div><div class="gr"><label for="s5000"><i class="dot v5000"></i>5千円札</label><div class="in"><input id="s5000" type="number" inputmode="numeric" min="0" step="1"><small>枚</small></div></div><div class="gr"><label for="s2000"><i class="dot v2000"></i>2千円札</label><div class="in"><input id="s2000" type="number" inputmode="numeric" min="0" step="1"><small>枚</small></div></div><div class="gr"><label for="s1000"><i class="dot v1000"></i>千円札</label><div class="in"><input id="s1000" type="number" inputmode="numeric" min="0" step="1"><small>枚</small></div></div><div class="gr"><label for="s500"><i class="dot v500"></i>500円玉</label><div class="in"><input id="s500" type="number" inputmode="numeric" min="0" step="1"><small>枚</small></div></div><div class="gr"><label for="s100"><i class="dot v100"></i>100円玉</label><div class="in"><input id="s100" type="number" inputmode="numeric" min="0" step="1"><small>枚</small></div></div><div class="gr"><label for="s50"><i class="dot v50"></i>50円玉</label><div class="in"><input id="s50" type="number" inputmode="numeric" min="0" step="1"><small>枚</small></div></div><div class="gr"><label for="s10"><i class="dot v10"></i>10円玉</label><div class="in"><input id="s10" type="number" inputmode="numeric" min="0" step="1"><small>枚</small></div></div><div class="gr"><label for="s5"><i class="dot v5"></i>5円玉</label><div class="in"><input id="s5" type="number" inputmode="numeric" min="0" step="1"><small>枚</small></div></div><div class="gr"><label for="s1"><i class="dot v1"></i>1円玉</label><div class="in"><input id="s1" type="number" inputmode="numeric" min="0" step="1"><small>枚</small></div></div></div></div></div><div class="res" id="out" aria-live="polite"></div>
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>閉店後のレジで、あと10円が合わない夜に</h2>
+<p>シャッターを下ろした店の中で、硬貨を積んでは数え、積んでは数え。3回数えても、レジの記録と10円だけちがう。そんなとき、頭の中の足し算まで疑いはじめると、終わりが見えません。<b>枚数を書くだけにして、計算はまかせてしまいましょう。</b>文化祭の会計でも、部費の集金でも、貯金箱を開ける日でも使えます。</p>
+<h3>金種計算って、なに？</h3>
+<p><mark class="t">金種</mark>とは、1万円札、500円玉のような、お金の種類のことです。<mark class="t">金種計算</mark>には、「枚数から合計を出す」ものと、「金額から必要な枚数を出す」ものの2つがあります。このツールは両方できます。</p>
+<h3>レジのお金が合わないときの見直し方</h3>
+<ol><li>まず、束やケースの<b>すき間とドロワーの下</b>を見る。</li><li>差がちょうど<b>10円や100円</b>なら、おつりのわたしまちがいか、数えまちがい。</li><li><mark class="k">差が9でわり切れるなら、数字の入れかわりをうたがう。</mark>540円を450円と打つと、差は90円です。</li><li>差が<b>2でわり切れる</b>なら、その半分の金額の返金を、売上として打っていないか見る。</li></ol>
+<p>理由がわからない差は、自分のお金で合わせずに、そのまま記録して店長や会計の人に伝えましょう。</p>
+<h3>1,284円の、かしこい払い方</h3>
+<p>財布に千円札2枚、100円玉3枚、10円玉3枚、1円玉4枚。千円札2枚を出すと、おつりは716円。硬貨は10枚から<b>16枚</b>にふえてしまいます。ところが<b>1,334円</b>を出すと、おつりは50円玉1枚だけ。財布の硬貨は<b>1枚</b>になります。「払い方」では、出せる組み合わせをくらべて、いちばん硬貨がへるものを出します。</p>
+<h3>硬貨は、一度に何枚まで使える？</h3>
+<p>法律では、<mark class="k">同じ種類の硬貨は、1回の支払いで20枚まで</mark>なら、お店は受け取りをことわれないと決められています。21枚からは、お店がよいと言えば使えます。お札に枚数の決まりはありません。</p>
+<h3>たまった硬貨を、銀行に持っていく前に</h3>
+<div class="tw"><table class="al"><tr><th>窓口での枚数</th><th>三菱UFJ・三井住友・ゆうちょ</th><th>みずほ</th></tr><tr><td>1〜100枚</td><td>無料</td><td>無料</td></tr><tr><td>101〜500枚</td><td>550円</td><td>550円</td></tr><tr><td>501〜1,000枚</td><td>1,100円</td><td>1,320円</td></tr></table></div>
+<p>1円玉500枚を一度に入れると、500円に対して手数料が550円。<b>入れるほうが損</b>になってしまいます。少しずつ使うか、100枚ずつ日を分けるのがおすすめです。</p>
+<p class="note">手数料は、自分の口座に入金するときの、2026年11月時点の比較記事の数字です。銀行や支店、1日の回数で変わることがあるので、行く前に銀行のサイトで確かめてください。両替の手数料は、これとは別です。20枚の決まりは「通貨の単位及び貨幣の発行等に関する法律」第7条です。</p>
+<p>みんなで割るなら<a href="warikan.html">割り勘の計算</a>、お店の計画は<a href="soneki.html">損益分岐点の計算</a>をどうぞ。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>「数えて合計」で、お札と硬貨の枚数を入れます。</li><li>レジ締めなら「はじめの現金」と「現金の売上」も入れると、差が出ます。</li><li>「何枚いる？」は金額から枚数、「払い方」は小銭がへる出し方です。</li></ol>
+  <div class="tips">💡 同じ種類の硬貨は、10枚ずつ積んでならべると、数えまちがいがへります。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+const $=id=>document.getElementById(id),ck=n=>document.querySelector(`input[name=${n}]:checked`).value,num=i=>Math.min(1e9,Math.max(0,Math.floor(parseFloat($(i).value)||0))),N0=x=>x.toLocaleString('ja-JP'),yen=x=>N0(x)+'円';
+const tip=(t,x)=>`${t} <button type="button" class="i" data-tip="${x}" aria-label="説明">i</button>`,need=t=>`<p class="note" style="margin:0">${t}</p>`;
+const D=[10000,5000,2000,1000,500,100,50,10,5,1],NM={10000:'1万円札',5000:'5千円札',2000:'2千円札',1000:'千円札',500:'500円玉',100:'100円玉',50:'50円玉',10:'10円玉',5:'5円玉',1:'1円玉'},GR={500:7.1,100:4.8,50:4,10:4.5,5:3.75,1:1};
+const pc=(d,n)=>`<span class="p ${d>=1000?'n':'c'} v${d}"><b>${NM[d]}</b> ${N0(n)}枚</span>`,pcs=o=>D.filter(d=>o[d]).map(d=>pc(d,o[d])).join('')||'<span class="note">なし</span>';
+const greedy=(x,use)=>{const o={};for(const d of use){const n=Math.floor(x/d);if(n)o[d]=n;x-=n*d}return o},cntOf=(o,f=()=>1)=>D.reduce((s,d)=>s+(f(d)?o[d]||0:0),0),sumOf=o=>D.reduce((s,d)=>s+d*(o[d]||0),0),coin=d=>d<1000;let share='';
+// ---- 1 数えた枚数 → 合計 ----
+const FEE=[['三菱UFJ・三井住友・ゆうちょ',n=>n<=100?0:n<=500?550:1100+550*Math.ceil((n-1000)/500)*(n>1000)],['みずほ',n=>n<=100?0:n<=500?550:1320+660*Math.ceil((n-1000)/500)*(n>1000)]];
+function m1(){const o={};for(const d of D){const r=coin(d)&&$('bo').checked?num('r'+d)*50:0;o[d]=num('n'+d)+r}const t=sumOf(o);if(!t){share='';return need('お札と硬貨の枚数を入れると、合計が出ます。')}
+  const C=cntOf(o,coin),S=cntOf(o,d=>!coin(d)),g=D.reduce((s,d)=>s+(GR[d]||0)*o[d],0),b=num('jb'),u=num('ur');let h=`<div class="lb">合計</div><div class="big">${yen(t)}</div><p class="sub">お札 <b>${N0(S)}枚</b>（${yen(D.filter(d=>!coin(d)).reduce((s,d)=>s+d*o[d],0))}）・硬貨 <b>${N0(C)}枚</b>（${yen(D.filter(coin).reduce((s,d)=>s+d*o[d],0))}${C?`、重さ 約${g>=1000?(g/1000).toFixed(1)+'kg':Math.round(g)+'g'}`:''}）</p>`;
+  share=`💴 合計 ${yen(t)}\n`+D.filter(d=>o[d]).map(d=>`${NM[d]} ${o[d]}枚`).join('、');
+  if(b||u){const x=t-b-u;h+=`<div class="lb" style="margin-top:10px">${tip(u?'レジの記録とのちがい':'今日ふえた現金',u?'数えた合計 −（はじめの現金 ＋ 現金の売上）です。0なら、ぴったり合っています。':'数えた合計から、はじめに入れておいたおつり用の現金を引いた金額です。')}</div><div class="big ${x<0?'dn':''}">${u?(x?`${yen(Math.abs(x))} ${x>0?'多い':'足りない'}`:'ぴったり 0円'):(x<0?'−':'')+yen(Math.abs(x))}</div><p class="sub">${yen(t)} − はじめの現金 ${yen(b)}${u?` − 現金の売上 ${yen(u)}`:''}</p>`;
+    if(u&&x){const a=Math.abs(x),H=[];for(const d of D)if(a===d)H.push(`${NM[d]} 1枚の数えまちがいか、わたしまちがい`);if(a%9===0)H.push('レジへの打ちまちがい（54と45のような入れかわりや、けたのまちがいのとき、差は9でわり切れます）');if(a%2===0)H.push(`売上と返金をとりちがえた（${yen(a/2)}の取引がないか）`);if(H.length)h+=`<p class="sub">まず見直すところ:</p><ul>${H.map(x=>`<li>${x}</li>`).join('')}</ul>`;share+=`\nレジとのちがい: ${yen(a)} ${x>0?'多い':'足りない'}`}else if(u)share+='\nレジとのちがい: なし'}
+  if(C>100)h+=`<div class="lb" style="margin-top:10px">${tip('硬貨を窓口で入金すると','自分の口座に、一度に全部入れるときの手数料のめやすです。2026年11月の情報をもとにしています。')}</div><div class="tw"><table class="al">${FEE.map(([n,f])=>`<tr><td>${n}</td><td><b>${yen(f(C))}</b></td></tr>`).join('')}</table></div><p class="note">100枚までの入金は、上の銀行の窓口では無料です。同じ日の分は合計されることがあります。行く前に、銀行のサイトで確かめてください。</p>`;return h}
+// ---- 2 金額 → 必要な枚数 ----
+const RN=10;function rows(){let l=0;for(let i=1;i<=RN;i++)if($('a'+i).value||$('k'+i).value)l=i;for(let i=1;i<=RN;i++)$('w'+i).hidden=i>Math.max(3,l+1)}
+function m2(){rows();const use=D.filter(d=>d===2000?$('x2000').checked:!($('x'+d)&&$('x'+d).checked)),L=[],T={};let sum=0,ppl=0;for(let i=1;i<=RN;i++){const a=num('a'+i);if(!a)continue;const k=$('k'+i).value===''?1:num('k'+i);if(!k)continue;const o=greedy(a,use);L.push([a,k,o]);for(const d of D)if(o[d])T[d]=(T[d]||0)+o[d]*k;sum+=a*k;ppl+=k}
+  if(!L.length){share='';return need('金額を入れると、必要なお札と硬貨の枚数が出ます。')}const C=cntOf(T,coin);
+  share=`💴 ${yen(sum)}${ppl>1?`（${ppl}人分）`:''}に必要なお金\n`+D.filter(d=>T[d]).map(d=>`${NM[d]} ${T[d]}枚`).join('\n');
+  return`<div class="lb">${ppl>1?`全部で用意するお金（${N0(ppl)}人分）`:'必要なお金'}</div><div class="big">${yen(sum)}</div><div class="ps">${pcs(T)}</div><p class="sub">お札 <b>${N0(cntOf(T)-C)}枚</b>・硬貨 <b>${N0(C)}枚</b></p>`+(ppl>1?`<div class="lb" style="margin-top:10px">${tip('1人ずつの中身','ふうとうや集金袋に入れるときに、そのまま見られます。')}</div>${L.map(([a,k,o])=>`<div class="en"><b>${yen(a)}</b>${k>1?` × ${N0(k)}人`:''}<div class="ps">${pcs(o)}</div></div>`).join('')}`:'')}
+// ---- 3 小銭がへる払い方。おつりをもらったあとの硬貨の枚数がいちばん少ない組み合わせをさがす ----
+function best(P,w){const tot=sumOf(w);if(tot<P)return null;const M=Math.min(tot,P+9999),INF=1e9,K=D.length;let dp=new Int32Array(M+1).fill(INF);dp[0]=0;const use=[];
+  D.forEach(d=>{const n=Math.min(w[d],coin(d)?20:Math.ceil((M)/d)),c=coin(d)?-999:1,nx=dp.slice(),u=new Uint16Array(M+1);for(let k=1;k<=n;k++)for(let s=k*d;s<=M;s++){const v=dp[s-k*d]+k*c;if(dp[s-k*d]<INF&&v<nx[s]){nx[s]=v;u[s]=k}}dp=nx;use.push(u)});
+  let b=INF,S=-1;for(let s=P;s<=M;s++){if(dp[s]>=INF)continue;const g=greedy(s-P,CH),v=dp[s]+cntOf(g,coin)*1000+cntOf(g,d=>!coin(d));if(v<b){b=v;S=s}}if(S<0)return null;const pay={};let s=S;for(let i=K-1;i>=0;i--){const k=use[i][s];if(k)pay[D[i]]=k;s-=k*D[i]}
+  return{pay,S,ch:greedy(S-P,CH)}}
+const CH=D.filter(d=>d!==2000);
+function m3(){const P=num('pr'),w={};for(const d of D)w[d]=Math.min(999,num('s'+d));const t=sumOf(w),bf=cntOf(w,coin);share='';if(!P||!t)return need(!P?'はらう金額と、財布に入っているお金を入れてください。':'財布に入っているお札と硬貨の枚数を入れてください。');if(P>300000)return need('30万円までの金額で使えます。');if(t<P)return`<div class="lb">財布の中は ${yen(t)}</div><div class="big dn">${yen(P-t)} 足りません</div>`;
+  const r=best(P,w);if(!r)return'<p class="warn">硬貨の数が多く、1種類20枚までの組み合わせでは払えません。レジで、使ってよいか聞いてみてください。</p>';const af=bf-cntOf(r.pay,coin)+cntOf(r.ch,coin);
+  // くらべるための、お札だけで払う出し方（いちばん少ない金額）
+  let N=null;{const nw={};for(const d of D)nw[d]=coin(d)?0:w[d];if(sumOf(nw)>=P){let bs=1e9,M=sumOf(nw);const rec=(i,s,oo)=>{if(s>=P){if(s<bs){bs=s;N={...oo}}return}if(i>3)return;const d=D[i];for(let k=Math.min(nw[d],Math.ceil((P-s)/d));k>=0;k--){if(k)oo[d]=k;else delete oo[d];rec(i+1,s+k*d,oo)}delete oo[d]};rec(0,0,{});N={pay:N,ch:greedy(bs-P,CH),S:bs}}}
+  share=`💴 ${yen(P)} の払い方\n出す: ${D.filter(d=>r.pay[d]).map(d=>`${NM[d]}${r.pay[d]}枚`).join('、')}（${yen(r.S)}）\nおつり ${yen(r.S-P)}`;
+  let h=`<div class="lb">${tip('こう出すと、小銭がいちばんへります','おつりをもらったあとに、財布に残る硬貨の枚数がいちばん少なくなる出し方です。同じ硬貨は20枚までで計算しています。')}</div><div class="big">${yen(r.S)} <small>を出す</small></div><div class="ps">${pcs(r.pay)}</div><div class="lb" style="margin-top:10px">おつり</div><div class="big sm">${yen(r.S-P)}</div>${r.S>P?`<div class="ps">${pcs(r.ch)}</div>`:''}<p class="sub">財布の硬貨: ${bf}枚 → <b>${af}枚</b>${af<bf?`（${bf-af}枚へる）`:af>bf?`（${af-bf}枚ふえる）`:'（変わらない）'}</p>`;
+  if(N&&N.S!==r.S){const a2=bf+cntOf(N.ch,coin);if(a2>af)h+=`<p class="note">お札だけで ${yen(N.S)}を出すと、おつりは ${yen(N.S-P)}で、硬貨は${a2}枚になります。</p>`}return h}
+function calc(){const m=ck('mode');document.querySelectorAll('[data-m]').forEach(e=>e.hidden=e.dataset.m!==m);document.querySelectorAll('.rl').forEach(e=>e.hidden=!$('bo').checked);$('out').innerHTML={1:m1,2:m2,3:m3}[m]()}
+window.btShare=()=>share;document.querySelector('main').addEventListener('input',calc);document.querySelector('main').addEventListener('change',calc);calc();addEventListener('load',()=>setTimeout(calc,0));
+
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
