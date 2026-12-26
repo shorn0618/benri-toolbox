@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>バーコード・ISBNのチェックと作成｜JANのチェックデジット計算、10けた⇔13けた変換 | べんりツール箱</title>
+<meta name="description" content="バーコード（JAN）やISBNの番号が正しいかを確認。チェックデジットの計算、読めない1けたの復元、ISBNの10けた・13けたの変換、CODE128などのバーコード画像の作成とA4印刷も可能。無料・登録なし。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.note{font-size:.85rem;color:var(--sub)}
+.opts>div{min-width:0}
+.opts h3{font-size:.95rem;margin:4px 0 0;display:flex;align-items:center;gap:6px}
+.md{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0 12px}
+.md.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.md label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-align:center;min-height:46px;padding:6px 4px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:700;font-size:.9rem;line-height:1.35;cursor:pointer}
+.md small{font-weight:500;font-size:.72rem;color:var(--sub)}
+.md input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0}
+.md label:has(input:checked){background:var(--accent);color:#fff;border-color:var(--accent)}
+.md label:has(input:checked) small{color:#dbeafe}
+.md label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts .md{margin:0}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g2>div{min-width:0}
+.tm{display:flex;align-items:center;gap:6px}
+.opts .tm input{width:100%;min-width:0;font-size:16px}
+.opts select{width:100%;font-size:16px}
+.tm span{flex:none;font-size:.9rem;white-space:nowrap}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.quick button{padding:6px 11px;font-size:.84rem;min-height:36px;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.7rem;font-weight:800;color:#1d4ed8;line-height:1.35;overflow-wrap:anywhere}
+.res .big small{font-size:.95rem;font-weight:600;color:var(--sub)}
+.res .sub{margin:6px 0 0;font-size:.92rem;line-height:1.8}
+.res svg{display:block;width:100%;height:auto;margin:10px 0 2px}
+.res ol,.res ul{margin:8px 0 0;padding-left:1.4em;line-height:1.8;font-size:.95rem}
+.warn{color:#b45309;font-weight:700;line-height:1.6;margin:6px 0 0;font-size:.92rem}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+.tw table{width:100%;border-collapse:collapse;font-size:.9rem}
+.tw th,.tw td{border-bottom:1px solid var(--line);padding:8px;text-align:right;white-space:nowrap}
+.tw th:first-child,.tw td:first-child{text-align:left}
+.tw th{background:#f8fafc;color:var(--sub);font-size:.8rem}
+.tw tr:last-child td{border-bottom:0}
+.tw tr.on td{background:#eff6ff;font-weight:700}
+.md.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g2{align-items:end}
+@media(max-width:350px){.md label{font-size:.8rem}.md small{font-size:.66rem}}
+main [hidden]{display:none!important}#t{min-height:110px!important;height:110px}#li{min-height:180px!important;height:180px}#c{font-size:18px!important;letter-spacing:.03em}.vok{color:#15803d!important}.vng{color:#b91c1c!important}.res .big{font-size:1.4rem}.cr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 8px;align-items:center;background:#eff6ff;border-radius:10px;padding:8px 10px;margin-top:8px}.cr span{grid-column:1/-1;font-size:.8rem;color:var(--sub);font-weight:700}.cr b{font-size:1.08rem;color:#1d4ed8;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.cpb,.png{background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;font-size:.84rem;padding:7px 10px}.res svg.bc{max-width:290px;margin:12px auto 4px;border:1px solid var(--line);background:#fff}.bl{display:grid;gap:14px;margin-top:8px}.bl>div{text-align:center}.kv{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.kv.k3{grid-template-columns:repeat(3,minmax(0,1fr))}.kv div{background:#eff6ff;border-radius:10px;padding:8px 10px;min-width:0}.kv span{display:block;font-size:.78rem;color:var(--sub);font-weight:700}.kv b{font-size:1.1rem;color:#1d4ed8}.kv b.r{color:#b91c1c}.go{width:100%;padding:12px;border:0;border-radius:12px;background:#2563eb;color:#fff;font-weight:800;cursor:pointer}.go.sec{background:#fff;color:#1d4ed8;border:1.5px solid #93c5fd;margin-top:8px}.res details{border-top:1px solid var(--line);margin-top:12px;padding-top:8px}.res summary{font-weight:700;cursor:pointer}.res ol{overflow-wrap:anywhere}tr.bad td{background:#fef2f2}#pp{display:none}#out .tm input{width:100%;min-width:0}
+@media print{body *{visibility:hidden}header,footer,main>*:not(#pp){display:none!important}#pp,#pp *{visibility:visible}#pp{display:flex;flex-wrap:wrap;gap:3mm;align-items:flex-start}#pp svg{break-inside:avoid;flex:none}main{padding:0!important;max-width:none!important}@page{size:A4;margin:10mm}}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>バーコード・ISBNのチェック</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">番号の打ちまちがいを発見！ ISBNの10けた・13けたの変換も、バーコードの画像づくりもできます。</p>
+<div class="md n3"><label><input type="radio" name="mode" id="m1" value="1" checked><span>しらべる</span><small>番号の確認・変換</small></label><label><input type="radio" name="mode" id="m2" value="2"><span>つくる</span><small>画像・印刷</small></label><label><input type="radio" name="mode" id="m3" value="3"><span>まとめて</span><small>たくさん確認</small></label></div><div class="opts bx"><div id="p1"><div id="d-c"><div class="lbl"><label for="c">バーコードの番号・ISBN</label> <button type="button" class="i" data-tip="バーコードの下や、本の裏に書いてある番号です。線（ハイフン）はあってもなくてもかまいません。読めない数字が1つだけなら「?」にすると、その数字がわかります。" aria-label="説明">i</button></div><div class="tm"><input id="c" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" placeholder="例 978-4-…／49…"></div></div><p class="note" style="margin:6px 0 4px">最後の1けたがないとき（12けた・9けた・7けた）も、計算して出します。</p><div class="quick" id="ex"><button type="button" data-v="4901234567894">例: 商品</button><button type="button" data-v="978400000000?">例: 読めない数字</button><button type="button" data-v="192300002000">例: 本の下の段</button></div></div><div id="p2"><div id="d-k"><div class="lbl"><label for="k">バーコードの種類</label> <button type="button" class="i" data-tip="迷ったら、社内や自分用なら CODE128、商品の番号なら JAN を選んでください。読み取り機によって、読める種類がちがいます。" aria-label="説明">i</button></div><select id="k"><option value="jan">JAN（商品・本）</option><option value="c128">CODE128（英数字・いちばん万能）</option><option value="c39">CODE39（備品・工場）</option><option value="nw7">NW-7（図書館など）</option></select></div><p class="note" id="kh" style="margin:4px 0 10px"></p><div class="lbl"><label for="t">番号や文字</label> <button type="button" class="i" data-tip="1行に1つずつ、200こまで入れられます。番号のうしろに「,」と名前を書くと、バーコードの上に名前が入ります（例: A-001,ノートPC）。" aria-label="説明">i</button></div><textarea id="t" rows="4" placeholder="1行に1つずつ&#10;うしろに「,名前」で名前つき" spellcheck="false" autocapitalize="off"></textarea><div style="margin-top:10px"><div id="d-sz"><div class="lbl"><label for="sz">大きさ</label> <button type="button" class="i" data-tip="「標準」は、細い線が0.33mmのレジ用の標準サイズです。JANは、標準の0.8倍から2倍までと決まっています。小さくするほど、読み取りにくくなります。" aria-label="説明">i</button></div><select id="sz"><option value="1">標準（1倍）</option><option value="0.8">小さめ（0.8倍）</option><option value="1.5">大きめ（1.5倍）</option><option value="2">とても大きい（2倍）</option></select></div></div></div><div id="p3"><div class="lbl"><label for="li">番号のリスト</label> <button type="button" class="i" data-tip="1行に1つずつ入れます。表計算ソフトの列をコピーして、そのまま貼りつけることもできます。" aria-label="説明">i</button></div><textarea id="li" rows="7" placeholder="1行に1つずつ貼りつけ" spellcheck="false"></textarea></div></div><div class="res" id="out" aria-live="polite" hidden></div><div id="pp" aria-hidden="true"></div>
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>バーコードの番号が正しいか、すぐ確認</h2>
+<p>商品や本のバーコードの番号を入れると、<b>打ちまちがいがないか</b>をその場で調べます。フリマや在庫の管理で番号を手で打つとき、本のISBNを10けたと13けたで変えたいとき、備品に貼るバーコードを作りたいときに使えます。入れた番号は、お使いの端末の中だけで計算し、どこにも送りません。</p>
+<h3>最後の1けたは「まちがい発見係」</h3>
+<p>バーコードのいちばん右の数字は<mark class="t">チェックデジット</mark>といい、ほかの数字から計算で決まります。レジで「ピッ」と鳴るたびに、機械もこの計算をしています。<mark class="k">1けたの打ちまちがいは、この数字で必ず見つかります。</mark>ただし、となりどうしを入れかえたまちがいは、見つからないことがあります（差が5の数字どうしのとき）。</p>
+<h3>番号の種類</h3>
+<ul><li><mark class="t">JAN</mark>: お店の商品の番号。13けたと、小さい商品用の8けた。海外ではEANとよばれます</li><li><mark class="t">ISBN</mark>: 本の番号。2007年から13けた（978…）、それより前は10けた</li><li><mark class="t">CODE128</mark>: 英字も使えて万能。会員証や社内の管理番号に</li><li><mark class="t">CODE39</mark>・<mark class="t">NW-7</mark>: 工場の備品や、図書館の本などで使われてきた形</li></ul>
+<h3>「49」は日本製という意味ではありません</h3>
+<p>先頭の45・49は、<b>日本の会社が登録した番号</b>という意味です。日本の会社が海外の工場で作った商品にも、49がつきます。作られた国は、商品の表示で確かめてください。</p>
+<h3>お店で売る商品に使うとき</h3>
+<p><mark class="k">ここで作れるのは「絵」だけで、番号の登録はできません。</mark>スーパーや通販で売る商品のJANは、GS1 Japan への登録（有料）が必要です。本のISBNは、日本図書コード管理センターで登録します。自分のお店の中だけで使うなら、20〜29で始まる番号か、CODE128が向いています。</p>
+<h3>きれいに読めるバーコードのコツ</h3>
+<ul><li>まわりの白い余白を切らない。文字や絵を近づけない</li><li>白い紙に黒で印刷する。赤い線は、レジの機械では読めないことがある</li><li>たて横の比率を変えて引きのばさない</li></ul>
+<p>JANの決まりは GS1 Japan の「標準バーコードベーシックガイド」と「GTIN設定ガイドライン」、ISBNの区切りは日本図書コード管理センターの資料で確かめました（2026年12月）。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>「しらべる」に、バーコードの下の番号や本のISBNを入れます。</li><li>正しいかどうかと、変換した番号が出ます。コピーして使えます。</li><li>「つくる」では、バーコードの画像の保存とA4の印刷ができます。</li></ol>
+  <div class="tips">💡 1けただけ読めないときは、そこを「?」にすると数字がわかります。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+const $=i=>document.getElementById(i),rv=n=>document.querySelector(`input[name=${n}]:checked`).value,esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),tip=(l,x)=>`${l} <button type="button" class="i" data-tip="${x}" aria-label="説明">i</button>`;
+const nm=s=>s.normalize('NFKC').toUpperCase().replace(/^\s*ISBN(-?1[03])?[:\s]*/,'').replace(/[\s\-‐‑–—―ー−]/g,'').replace(/[?*＿_]/g,'?');
+// チェックデジット: 右から3倍・1倍・3倍…（GS1）、ISBN10は10〜2をかけて11で割る
+const cd=b=>{let t=0;[...b].reverse().forEach((c,i)=>t+=c*(i%2?1:3));return(10-t%10)%10},cd10=b=>{let t=0;[...b].forEach((c,i)=>t+=c*(10-i));const x=(11-t%11)%11;return x===10?'X':String(x)};
+const okG=s=>+s.slice(-1)===cd(s.slice(0,-1)),ok10=s=>s.slice(-1)===cd10(s.slice(0,-1));
+const good=s=>/^\d{9}[\dX]$/.test(s)?ok10(s):/^(\d{8}|\d{12,14})$/.test(s)?okG(s):null;
+// 日本の出版者記号のけた数（日本図書コード管理センターの表）
+function hy(s){const b=s.slice(3,12);if(!s.startsWith('9784'))return null;const p=b.slice(1),n=[[2,'19'],[3,'699'],[4,'8499'],[5,'89999'],[6,'949999'],[7,'9999999']].find(([k,m])=>p.slice(0,k)<=m)[0];return{t:`978-4-${p.slice(0,n)}-${p.slice(n)}-${s[12]}`,p:p.slice(0,n),b:p.slice(n)}}
+const to13=s=>{const b='978'+s.slice(0,9);return b+cd(b)},to10=s=>s.startsWith('978')?s.slice(3,12)+cd10(s.slice(3,12)):null;
+const LG=[['9784','日本'],['9780','英語の国'],['9781','英語の国'],['9782','フランス語の国'],['9783','ドイツ語の国'],['9785','ロシアなど'],['9787','中国'],['97889','韓国'],['97911','韓国'],['97910','フランス'],['9798','アメリカ']];
+const AR=[[0,19,'アメリカ・カナダ'],[30,39,'アメリカ・カナダ'],[60,139,'アメリカ・カナダ'],[300,379,'フランス'],[400,440,'ドイツ'],[471,471,'台湾'],[500,509,'イギリス'],[690,699,'中国'],[760,769,'スイス'],[800,839,'イタリア'],[880,880,'韓国'],[885,885,'タイ'],[893,893,'ベトナム'],[930,939,'オーストラリア'],[955,955,'マレーシア'],[489,489,'香港'],[888,888,'シンガポール'],[840,849,'スペイン'],[870,879,'オランダ'],[540,549,'ベルギー・ルクセンブルク'],[570,579,'デンマーク'],[730,739,'スウェーデン']];
+function head(s){const a=+s.slice(0,3);if(s.startsWith('9790'))return['楽譜の番号（ISMN）','979-0で始まるのは、楽譜につく番号です。'];if(/^97[89]/.test(s)){const g=LG.find(x=>s.startsWith(x[0]));return['本の番号（ISBN）',`978・979は本の番号です。${g?`続く番号から、<b>${g[1]}</b>の出版社の本とわかります。`:''}`]}if(/^977/.test(s))return['雑誌などの番号（ISSN）','977は、雑誌や新聞につく世界共通の番号です。'];if(/^491/.test(s))return['日本の雑誌のコード','491で始まるのは、日本の雑誌（定期刊行物コード）です。'];if(/^19[12]/.test(s))return['本の下の段のバーコード','本の裏にある2段のバーコードの、下の段です。分類（Cコード）と税抜きの値段が入っています。'];if(/^4[59]/.test(s))return['日本で登録された商品','45・49は、日本の会社が登録した番号です。<b>作った国が日本とはかぎりません</b>。'];if(/^2/.test(s)||/^0?2/.test(s)&&s.startsWith('02'))return['お店の中だけの番号','20〜29と02で始まる番号は、お店や会社が自分で決めて使うものです。肉やそうざいの値札によくあります。ほかの店で読んでも、同じ商品とはかぎりません。'];const r=AR.find(x=>a>=x[0]&&a<=x[1]);return['商品のバーコード',r?`先頭の${s.slice(0,3)}は、<b>${r[2]}</b>の団体が受けもつ番号です。会社が登録した場所の目印で、作った国を表すものではありません。`:'日本以外の団体が受けもつ番号です。作った国を表すものではありません。']}
+const T1=['一般','教養','実用','専門','','婦人','学習参考書（小・中学生）','学習参考書（高校生）','児童','雑誌扱い'],T2=['単行本','文庫','新書','全集・双書','ムック・その他','事典・辞典','図鑑','絵本','CD・DVDなど','コミック'];
+const calcG=b=>{const r=[...b].reverse(),A=r.filter((_,i)=>i%2===0).reverse(),B=r.filter((_,i)=>i%2).reverse(),a=A.reduce((x,y)=>x+ +y,0),c=B.reduce((x,y)=>x+ +y,0),t=a*3+c;return[`${B.length?'右から数えて、':''}1つおきの数字を足す: ${A.join('＋')} ＝ ${a} → 3倍して ${a*3}`,`残りの数字を足す: ${B.join('＋')} ＝ ${c}`,`${a*3} ＋ ${c} ＝ ${t}。${t%10?`次の10の倍数${t+10-t%10}まで、あと`:'ちょうど10の倍数なので'} <b>${cd(b)}</b>`]};
+const calcI=b=>{const t=[...b].reduce((x,c,i)=>x+c*(10-i),0);return[`左から10、9、8…2をかけて足す: ${[...b].map((c,i)=>`${c}×${10-i}`).join('＋')} ＝ ${t}`,`${t}を11の倍数にするには、あと${(11-t%11)%11} → <b>${cd10(b)}</b>${cd10(b)==='X'?'（10は1文字で書けないので X と書きます）':''}`]};
+// 1つの番号をしらべる。{ty 種類, st ok/ng/add/fix/err, full 正しい番号, msg}
+function look(raw){const s=nm(raw);if(!s)return{st:'no'};if(!/^[\dX?]+$/.test(s))return{st:'err',s,msg:'数字ではない文字が入っています。'};const q=(s.match(/\?/g)||[]).length;if(/X/.test(s)&&!/^[\d?]{9}X$/.test(s))return{st:'err',s,msg:'X が使えるのは、10けたのISBNの最後だけです。'};if(q>1)return{st:'err',s,msg:'「?」は1つだけにしてください。2けた以上読めないと、答えが1つに決まりません。'};
+  const L=s.length,ty={8:'JAN（8けた）',10:'ISBN（10けた）',12:'UPC（12けた）',13:/^97[89]/.test(s)&&!s.startsWith('9790')?'ISBN（13けた）':'JAN（13けた）',14:'段ボールなどの番号（14けた・ITF）'}[L];
+  if(q){if(!ty)return{st:'err',s,msg:`${L}けたの番号はありません。読めない1けただけを「?」にしてください。`};const C=[...'0123456789'+(L===10&&s[9]==='?'?'X':'')].map(d=>s.replace('?',d)).filter(good);return C.length===1?{st:'fix',s,ty,full:C[0],d:C[0][s.indexOf('?')],at:s.indexOf('?')+1}:{st:'err',s,msg:'「?」に入る数字が見つかりませんでした。ほかのけたも、もう一度確かめてください。'}}
+  if(L===7)return{st:'add',s,ty:'JAN（8けた）',full:s+cd(s)};if(L===9)return{st:'add',s,ty:'ISBN（10けた）',full:s+cd10(s)};
+  if(L===12&&!okG(s))return{st:'add',s,ty:/^97[89]/.test(s)?'ISBN（13けた）':'JAN（13けた）',full:s+cd(s)};
+  if(!ty)return{st:'err',s,msg:`${L}けたの番号はありません。JANは13けたか8けた、ISBNは13けたか10けたです。${L===11?'（1けた足りないか、多いようです）':''}`};
+  const g=good(s),b=s.slice(0,-1);return{st:g?'ok':'ng',s,ty,full:b+(L===10?cd10(b):cd(b))}}
+// 絵にする
+const Lc=['0001101','0011001','0010011','0111101','0100011','0110001','0101111','0111011','0110111','0001011'],Rc=Lc.map(x=>x.replace(/./g,c=>1-c)),Gc=Rc.map(x=>[...x].reverse().join('')),PA=['LLLLLL','LLGLGG','LLGGLG','LLGGGL','LGLLGG','LGGLLG','LGGGLL','LGLGLG','LGLGGL','LGGLGL'];
+const W128='212222222122222221121223121322131222122213122312132212221213221312231212112232122132122231113222123122123221223211221132221231213212223112312131311222321122321221312212322112322211212123212321232121111323131123131321112313132113132311211313231113231311112133112331132131113123113321133121313121211331231131213113213311213131311123311321331121312113312311332111314111221411431111111224111422121124121421141122141221112214112412122114122411142112142211241211221114413111241112134111111242121142121241114212124112124211411212421112421211212141214121412121111143111341131141114113114311411113411311113141114131311141411131211412211214211232'.match(/\d{6}/g).concat('2331112');
+const run=w=>[...w].map((n,i)=>(i%2?'0':'1').repeat(+n)).join('');
+function c128(t){const V=[];let i=0,m='';const dg=k=>{let n=0;while(/\d/.test(t[k+n]||''))n++;return n};while(i<t.length){const n=dg(i);if(m!=='C'&&(n>=4&&(i===0||i+n===t.length||n>=6)||i===0&&n===t.length&&n===2)){if(n%2&&(i>0||n>0)&&m===''&&n%2){V.push(104,t.charCodeAt(i)-32);m='B';i++;V.push(99);m='C'}else if(n%2){V.push(t.charCodeAt(i)-32);i++;V.push(99);m='C'}else{V.push(m===''?105:99);m='C'}continue}
+    if(m==='C'){if(n>=2){V.push(+t.substr(i,2));i+=2;continue}V.push(100);m='B';continue}if(m===''){V.push(104);m='B'}V.push(t.charCodeAt(i)-32);i++}
+  const k=V.reduce((a,v,i)=>a+v*(i||1),0)%103;return[...V,k,106].map(v=>run(W128[v])).join('')}
+const K39='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ-. $/+%*',P39='nnnwwnwnn wnnwnnnnw nnwwnnnnw wnwwnnnnn nnnwwnnnw wnnwwnnnn nnwwwnnnn nnnwnnwnw wnnwnnwnn nnwwnnwnn wnnnnwnnw nnwnnwnnw wnwnnwnnn nnnnwwnnw wnnnwwnnn nnwnwwnnn nnnnnwwnw wnnnnwwnn nnwnnwwnn nnnnwwwnn wnnnnnnww nnwnnnnww wnwnnnnwn nnnnwnnww wnnnwnnwn nnwnwnnwn nnnnnnwww wnnnnnwwn nnwnnnwwn nnnnwnwwn wwnnnnnnw nwwnnnnnw wwwnnnnnn nwnnwnnnw wwnnwnnnn nwwnwnnnn nwnnnnwnw wwnnnnwnn nwwnnnwnn nwnwnwnnn nwnwnnnwn nwnnnwnwn nnnwnwnwn nwnnwnwnn'.split(' ');
+const wn=p=>[...p].map((c,i)=>(i%2?'0':'1').repeat(c==='w'?3:1)).join(''),c39=t=>[...'*'+t+'*'].map(c=>wn(P39[K39.indexOf(c)])).join('0');
+const KN='0123456789-$:/.+ABCD',PN='nnnnnww nnnnwwn nnnwnnw wwnnnnn nnwnnwn wnnnnwn nwnnnnw nwnnwnn nwwnnnn wnnwnnn nnnwwnn nnwwnnn wnnnwnw wnwnnnw wnwnwnn nnwnwnw nnwwnwn nwnwnnw nnnwnww nnnwwwn'.split(' '),nw7=t=>[...t].map(c=>wn(PN[KN.indexOf(c)])).join('0');
+const ean=s=>s.length===8?'101'+[...s.slice(0,4)].map(d=>Lc[d]).join('')+'01010'+[...s.slice(4)].map(d=>Rc[d]).join('')+'101':'101'+[...s.slice(1,7)].map((d,i)=>(PA[s[0]][i]==='L'?Lc:Gc)[d]).join('')+'01010'+[...s.slice(7)].map(d=>Rc[d]).join('')+'101';
+// bars -> svg。単位は細い線1本分（1モジュール）
+function draw(o,mm){const E=o.k==='jan',e8=E&&o.t.length===8,ql=E?(e8?7:11):10,qr=E?7:10,w=ql+o.b.length+qr,h=E?(e8?55:69):Math.min(60,Math.max(34,o.b.length*.18)),top=o.l?12:3,H=top+h+13;let g='';for(let i=0;i<o.b.length;){if(o.b[i]==='0'){i++;continue}let n=1;while(o.b[i+n]==='1')n++;const gd=E&&(i<3||i>=o.b.length-3||(e8?i>=31&&i<36:i>=45&&i<50));g+=`<rect x="${ql+i}" y="${top}" width="${n}" height="${h+(gd?5:0)}"/>`;i+=n}
+  const tx=(x,s,a='middle',l=0)=>`<text x="${x}" y="${top+h+10.4}" text-anchor="${a}"${l?` textLength="${l}"`:''}>${esc(s)}</text>`;let t='';if(E&&!e8)t=tx(1.5,o.t[0],'start')+tx(ql+24.5,o.t.slice(1,7),'middle',37)+tx(ql+70.5,o.t.slice(7),'middle',37);else if(e8)t=tx(ql+17.5,o.t.slice(0,4),'middle',24)+tx(ql+49.5,o.t.slice(4),'middle',24);else t=tx(w/2,o.v||o.t,'middle',(o.v||o.t).length*6.2>w-8?w-8:0);
+  return{w,H,s:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${H}" width="${mm?w*mm+'mm':w*4}" height="${mm?H*mm+'mm':H*4}" role="img" aria-label="バーコード ${esc(o.t)}"><rect width="${w}" height="${H}" fill="#fff"/><g fill="#000" shape-rendering="crispEdges">${g}</g><g font-family="ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#000">${t}${o.l?`<text x="${w/2}" y="9" text-anchor="middle" font-family="sans-serif" font-size="8.5"${o.l.length*8.5>w-6?` textLength="${w-6}" lengthAdjust="spacingAndGlyphs"`:''}>${esc(o.l)}</text>`:''}</g></svg>`}}
+function enc(k,raw,l){if(k==='jan'){const r=look(raw);if(r.st==='err')return{e:r.msg};let t=r.full;if(r.st==='ng')return{e:`最後の数字が合いません。正しくは ${r.full.slice(-1)} です（${r.full}）。`};if(t.length===10)t=to13(t);if(t.length===12)t='0'+t;if(t.length===14)return{e:'14けたの番号は、この形では作れません。'};return{k,t,b:ean(t),l,add:r.st==='add'}}
+  const t=raw.normalize('NFKC').trim();if(t.length>40)return{e:'40文字までにしてください。'};if(k==='c128'){if(/[^ -~]/.test(t))return{e:'日本語は入れられません。半角の英数字と記号だけにしてください。'};return{k,t,b:c128(t),l}}
+  if(k==='c39'){const u=t.toUpperCase();if([...u].some(c=>c==='*'||!K39.includes(c)))return{e:'使えるのは、英字・数字と - . $ / + % 空白だけです。'};return{k,t:u,b:c39(u),l}}
+  let u=t.toUpperCase();const has=/^[A-D].+[A-D]$/.test(u);if([...(has?u.slice(1,-1):u)].some(c=>!KN.slice(0,16).includes(c)))return{e:'使えるのは、数字と - $ : / . + だけです（最初と最後にA〜Dをつけるのは可）。'};if(!has)u='A'+u+'A';return{k,t:u,v:has?u:t,b:nw7(u),l}}
+let txt='',M=[];const cp=(v,l,x)=>`<div class="cr"><span>${tip(l,x)}</span><b>${v}</b><button type="button" class="cpb" data-c="${v}">コピー</button></div>`;
+function m1(){const o=$('out'),raw=$('c').value;txt='';if(!raw.trim()){o.hidden=true;return}o.hidden=false;const r=look(raw);if(r.st==='err'||r.st==='no'){o.innerHTML=`<div class="lb">${tip('結果','入れた番号の形を調べました。')}</div><p class="warn">${r.msg||'番号を入れてください。'}</p>`;return}
+  const f=r.full,L=f.length,b=f.slice(0,-1),bad=r.st==='ng',V={ok:['⭕ 正しい番号です','最後の数字（チェックデジット）が合っています。'],ng:['❌ どこかがまちがっています',`最後の数字は、このならびなら <b>${f.slice(-1)}</b> のはずですが、<b>${r.s.slice(-1)}</b> になっています。どれか1けたの打ちまちがい・見まちがいがないか、確かめてください。`],add:[`最後の数字は ${f.slice(-1)}`,`${r.s.length}けたなので、最後の1けた（チェックデジット）を計算しました。`],fix:[`「?」は ${r.d}`,`左から${r.at}けた目の数字がわかりました。`]}[r.st];
+  let h=`<div class="lb">${tip(r.ty,'番号のけた数と先頭の数字から、種類を見分けました。')}</div><div class="big v${r.st}">${V[0]}</div><p class="sub">${V[1]}</p>`;txt=`${r.ty}: ${r.st==='ng'?r.s+' → 番号がまちがっています':f+' '+V[0]}`;
+  if(!bad){const s13=L===10?to13(f):L===12?'0'+f:L===13?f:null,isb=L===10||L===13&&/^97[89]/.test(f)&&!f.startsWith('9790');if(isb){const y=hy(s13),t10=to10(s13);h+=cp(y?y.t:s13,'ISBN（13けた）','今の本に使われている番号です。2007年から13けたになりました。日本の本は、区切りの線（ハイフン）も入れて表示します。')+(y?cp(s13,'線なし','通販サイトの検索や、図書館の検索では、線なしのほうが見つかりやすいことがあります。'):'')+(t10?cp(y?`4-${y.p}-${y.b}-${t10[9]}`:t10,'ISBN（10けた）','2006年までの古い本に使われていた番号です。同じ本でも、最後の数字が13けたのときと変わります。'):'<p class="sub">979で始まる番号には、10けたの形はありません。</p>')+(y?`<p class="sub">4＝日本、${y.p}＝出版社、${y.b}＝本ごとの番号、${s13[12]}＝チェックデジット</p>`:'')}else h+=cp(f,'番号','コピーして、検索などに使えます。');
+    if(L===12)h+=cp('0'+f,'JAN（13けた）にすると','アメリカなどで使われる12けたのUPCは、頭に0をつけるとJAN（13けた）として読めます。')+`<p class="sub">JANの最後の1けたが抜けた番号だとすると、最後の数字は <b>${cd(f)}</b>（${f+cd(f)}）です。</p>`;
+    if(s13||L===8){const w=L===8?[/^2/.test(f)?'お店の中だけの番号':/^4[59]/.test(f)?'日本で登録された商品（小さい商品用）':'小さい商品用のバーコード','小さい商品のための、8けたのバーコードです。']:head(s13);h+=`<div class="lb" style="margin-top:12px">${tip('この番号からわかること','番号の先頭は、番号を登録した団体や使い方を表します。商品の名前や値段は、番号だけではわかりません。')}</div><p class="sub" style="margin-top:2px"><b>${w[0]}</b><br>${w[1]}</p>`;if(/^192/.test(s13||'')){const c=s13.slice(3,7);h+=`<div class="kv"><div><span>Cコード</span><b>C${c}</b></div><div><span>税抜きの値段</span><b>${(+s13.slice(7,12)).toLocaleString()}円</b></div></div><p class="sub">Cコードの最初の数字は読む人（${T1[c[0]]||'—'}）、次の数字は本の形（${T2[c[1]]}）を表します。</p>`}
+      h+=draw({k:'jan',t:s13||f,b:ean(s13||f)}).s.replace(/width="[\d.]+" height="[\d.]+"/,'class="bc"')}
+  }
+  h+=`<details><summary>最後の数字の計算のしかた</summary><p class="sub">最後の1けたをのぞいた ${b} で計算します。</p><ol>${(L===10?calcI(b):calcG(b)).map(x=>`<li>${x}</li>`).join('')}</ol></details>`;o.innerHTML=h}
+function m3(){const o=$('out'),L=$('li').value.split(/[\n,、\t]/).map(x=>x.trim()).filter(Boolean).slice(0,500);txt='';if(!L.length){o.hidden=true;return}o.hidden=false;const R=L.map(x=>[x,look(x)]),n=k=>R.filter(x=>k.includes(x[1].st)).length,seen={},dup=new Set();R.forEach(([,r])=>{if(!r.full||r.st==='ng')return;const k=r.full.length===10?to13(r.full):r.full.length===12?'0'+r.full:r.full;r.k13=k;if(seen[k])dup.add(k);seen[k]=1});txt=`${L.length}件: 正しい${n(['ok'])}件、まちがい${n(['ng','err'])}件`;
+  o.innerHTML=`<div class="lb">${tip('まとめて調べた結果','500件まで調べられます。同じ番号が2回以上あるときは「重なり」と出ます（10けたと13けたのISBNも同じ本として数えます）。')}</div><div class="kv k3"><div><span>正しい</span><b>${n(['ok'])}件</b></div><div><span>おぎなった</span><b>${n(['add','fix'])}件</b></div><div><span>まちがい</span><b class="r">${n(['ng','err'])}件</b></div></div><div class="tw"><table><tr><th>入れた番号</th><th>結果</th></tr>${R.map(([x,r])=>`<tr${r.st==='ng'||r.st==='err'?' class="bad"':''}><td>${esc(x.slice(0,24))}${r.k13&&r.k13!==nm(x)?`<br><small>→ ${r.k13}</small>`:''}</td><td>${{ok:'⭕',ng:`❌ 最後は${r.full&&r.full.slice(-1)}?`,add:'＋1けた',fix:'「?」＝'+r.d,err:'❌ けた数や文字'}[r.st]||'❌'}${dup.has(r.k13)?' 重なり':''}</td></tr>`).join('')}</table></div><button type="button" class="go sec" id="ca">正しい番号だけをコピー</button>`;
+  $('ca').onclick=e=>copy([...new Set(R.map(x=>x[1].k13).filter(Boolean))].join('\n'),e.target)}
+function m2(){const o=$('out'),k=$('k').value,L=$('t').value.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,200),sz=+$('sz').value;M=[];if(!L.length){o.hidden=true;return}o.hidden=false;const R=L.map(x=>{const[a,...b]=x.split(/[,，\t]/);return[x,enc(k,a,b.join(',').trim().slice(0,40))]}),bad=R.filter(x=>x[1].e);M=R.map(x=>x[1]).filter(x=>!x.e);txt='';
+  o.innerHTML=`<div class="lb">${tip('できたバーコード','白い余白もバーコードの一部です。まわりを切りつめると読めなくなることがあります。')}</div>${bad.map(([x,r])=>`<p class="warn">「${esc(x.slice(0,24))}」: ${r.e}</p>`).join('')}${M.some(x=>x.add)?'<p class="sub">最後の1けた（チェックデジット）を計算してつけました。</p>':''}<div class="bl">${M.slice(0,30).map((x,i)=>`<div>${draw(x).s.replace(/width="[\d.]+" height="[\d.]+"/,`class="bc" style="max-width:${Math.round(draw(x).w*(2+sz))}px"`)}<button type="button" class="png" data-i="${i}">画像を保存（PNG）</button></div>`).join('')}</div>${M.length>30?`<p class="sub">画面には30こまで出しています。印刷では${M.length}こ全部が出ます。</p>`:''}${M.length?`<div class="g2" style="margin-top:12px"><div><div class="lbl"><label for="pn">1つを何枚ずつ</label> ${tip('印刷するとき、同じバーコードをくり返しならべる数です。空欄のときは1枚ずつです。')}</div><div class="tm"><input id="pn" type="number" inputmode="numeric" min="1" max="100" placeholder="1" value="${pn}"><span>枚</span></div></div><button type="button" class="go" id="pr">🖨 A4に印刷</button></div><p class="note">印刷の画面では、倍率を「100%（実際のサイズ）」にしてください。今の大きさは、横${(draw(M[0]).w*.33*sz).toFixed(1)}mmです。使う前に、実際に使う読み取り機やスマホで読めるか、必ず試してください。</p>`:''}`}
+let pn='';
+const copy=(t,b)=>{const ok=()=>{const o=b.dataset.o||b.textContent;b.dataset.o=o;b.textContent='✓ コピーしました';setTimeout(()=>b.textContent=o,1500)},old=()=>{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();document.execCommand('copy');a.remove();ok()};navigator.clipboard&&window.isSecureContext?navigator.clipboard.writeText(t).then(ok,old):old()};
+function png(o){const px=Math.round(4*$('sz').value),d=draw(o),im=new Image;im.onload=()=>{const c=document.createElement('canvas');c.width=Math.round(d.w*px);c.height=Math.round(d.H*px);const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(im,0,0,c.width,c.height);c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='barcode-'+o.t.replace(/[^\w-]/g,'_')+'.png';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)},'image/png')};im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(d.s.replace(/width="[\d.]+" height="[\d.]+"/,`width="${d.w*px}" height="${d.H*px}"`))}
+$('out').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.c)copy(b.dataset.c,b);else if(b.className==='png')png(M[b.dataset.i]);else if(b.id==='pr'){const n=Math.min(100,Math.max(1,Math.floor(+$('pn').value)||1)),mm=.33*$('sz').value;$('pp').innerHTML=M.flatMap(x=>Array(n).fill(draw(x,mm).s)).slice(0,2000).join('');window.print()}});
+$('out').addEventListener('input',e=>{e.stopPropagation();if(e.target.id==='pn')pn=e.target.value});
+const HL={jan:'商品や本のバーコード。12けたまで入れると、最後の1けたは自動でつきます。',c128:'英字・数字・記号が使えて、短くまとまります。社内の管理番号や会員証に。',c39:'英字・数字と一部の記号。工場や備品の管理でよく使われます。小文字は大文字になります。',nw7:'数字中心。図書館の本や、宅配便の送り状で使われてきた形です。最初と最後にAをつけます。'};
+let was='';
+function go(){const m=rv('mode'),ky=JSON.stringify([m,$('c').value,$('k').value,$('t').value,$('sz').value,$('li').value]);if(ky===was)return;was=ky; // 中身が同じなら描きなおさない（欄から直接ボタンを押しても効くように）
+  ['1','2','3'].forEach(x=>$('p'+x).hidden=x!==m);$('kh').textContent=HL[$('k').value];({1:m1,2:m2,3:m3})[m]()}
+['input','change'].forEach(e=>document.querySelector('main').addEventListener(e,x=>{if(x.target.id!=='pn')go()}));
+$('ex').addEventListener('click',e=>{const b=e.target.closest('button');if(b){$('c').value=b.dataset.v;$('c').dispatchEvent(new Event('input',{bubbles:true}))}});
+window.btShare=()=>txt;go();
+
+</script>
+<script src="../common.js"></script>
+</body>
+</html>

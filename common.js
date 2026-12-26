@@ -13,6 +13,7 @@
     ['nenshu-kabe.html','バイト年収計算・年収の壁','178万・136万・130万の壁まであといくら？毎月の記録とグラフも！','money','ねんしゅう かべ 壁 103万 扶養 ふよう バイト'],
     ['zenkaku.html','全角⇔半角 変換','入れたそばから変換、ひらがな⇔カタカナも！','moji','ぜんかく はんかく 全角 半角 変換'],
     ['qr.html','QRコード作成','URL・Wi-Fi・連絡先のQRコード、色も変えられる','other','きゅーあーる qrコード wi-fi wifi'],
+    ['barcode.html','バーコード・ISBNのチェックと作成','番号の打ちまちがいを発見、読めない1けたの復元、ISBNの10けた⇔13けたの変換。バーコードの画像づくりとA4印刷も可能。','other','ばーこーど バーコード JAN ISBN EAN チェックデジット CODE128 CODE39 NW-7 本の番号 作成 印刷'],
     ['jikyu-gekkyu.html','時給⇔月給換算','時給から月給・年収、月給から時給を計算。「月5万円かせぐには何時間？」の計算も可能。','money','じきゅう げっきゅう 年収 給料 きゅうりょう'],
     ['kinmu-jikan.html','勤務時間計算','実働時間と給料・1か月のシフトから月給','money date','きんむじかん シフト 給料 きゅうりょう 深夜 残業 バイト'],
     ['bmi.html','BMI・適正体重計算','身長と体重からBMI・肥満度・適正体重、年齢ごとの目標BMIと体重の早見表','health','びーえむあい 体重 たいじゅう 身長 しんちょう ダイエット 肥満'],
@@ -252,6 +253,7 @@
   'nenshu-kabe.html':['#10b981',`<rect x="8" y="28" width="7" height="11" rx="1.5" fill="#fff"/><rect x="18" y="22" width="7" height="17" rx="1.5" fill="#fff"/><rect x="28" y="15" width="7" height="24" rx="1.5" fill="#fff"/><path d="M5 14h38" stroke="#fde68a" stroke-width="2.6" stroke-dasharray="4 3"/><circle cx="39" cy="9" r="5" fill="#fde68a"/><text x="39" y="12" font-size="7" font-weight="800" fill="#b45309" text-anchor="middle" font-family="Arial">¥</text>`],
   'zenkaku.html':['#8b5cf6',`<text x="13" y="30" font-size="16" font-weight="800" fill="#fff" text-anchor="middle" font-family="Arial">A</text><text x="35" y="31" font-size="20" font-weight="800" fill="#fde68a" text-anchor="middle" font-family="Arial">Ａ</text><path d="M18 36h12m-3-3 3 3-3 3M30 14H18m3-3-3 3 3 3" ${S} stroke-width="2"/>`],
   'qr.html':['#64748b',`<rect x="8" y="8" width="13" height="13" rx="2" ${S}/><rect x="27" y="8" width="13" height="13" rx="2" ${S}/><rect x="8" y="27" width="13" height="13" rx="2" ${S}/><rect x="12.5" y="12.5" width="4" height="4" fill="#fff"/><rect x="31.5" y="12.5" width="4" height="4" fill="#fff"/><rect x="12.5" y="31.5" width="4" height="4" fill="#fff"/><path d="M28 28h4v4h-4zM35 28h5v3h-5zM28 35h3v5h-3zM34 34h6v6h-6z" fill="#fde68a"/>`],
+  'barcode.html':['#64748b',`<rect x="6" y="10" width="36" height="28" rx="3" fill="#fff"/><path d="M11 15v14M18 15v14M27 15v14M37 15v14" stroke="#1f2937" stroke-width="2"/><path d="M14.5 15v14M23 15v14M32 15v14" stroke="#1f2937" stroke-width="3.4"/><path d="M12 33.5h24" stroke="#94a3b8" stroke-width="2.4" stroke-dasharray="3 2"/><path d="M4 22h40" stroke="#ef4444" stroke-width="2"/>`],
   'jikyu-gekkyu.html':['#10b981',`<circle cx="20" cy="22" r="13" fill="#fff"/><path d="M20 14v8l5 4" stroke="#10b981" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="34" cy="34" r="9" fill="#fde68a" stroke="#fff" stroke-width="2.4"/><text x="34" y="38.5" font-size="12" font-weight="800" fill="#b45309" text-anchor="middle" font-family="Arial">¥</text>`],
   'kinmu-jikan.html':['#f97316',`<rect x="7" y="16" width="34" height="23" rx="4" fill="#fff"/><path d="M18 16v-4a2 2 0 012-2h8a2 2 0 012 2v4" ${S}/><path d="M7 26h34" stroke="#fed7aa" stroke-width="2.6"/><rect x="21" y="23" width="6" height="6" rx="1.5" fill="#f97316"/>`],
   'bmi.html':['#ec4899',`<rect x="8" y="9" width="32" height="31" rx="7" fill="#fff"/><path d="M15 21a9 9 0 0118 0z" fill="#fbcfe8"/><path d="M24 21l4-6" stroke="#ec4899" stroke-width="2.6" stroke-linecap="round"/><rect x="17" y="27" width="14" height="6" rx="2" fill="#fce7f3"/>`],
@@ -460,7 +462,7 @@
     ['kurashi','料理・家・手づくり','分量、部屋、ペット、編み物','ryori',[['料理','ryori kata coffee'],['家とペット','kihaku kabe-yuka curtain tv-size size-kansan nimotsu planter suisou inuneko'],['手づくり','amimono nuno resin']]],
     ['asobi','ゲーム・スポーツ・趣味','麻雀、ボウリング、楽器','darts',[['ゲーム','gacha majan taikyoku saikoro deck'],['スポーツ','bowling darts golf yakyu giahi'],['音楽・写真','bpm capo roshutsu']]],
     ['minna','くじ・集まり・旅行','抽選、幹事、対戦表','kuji',[['','kuji chusen kanji taisen counter mochimono suitcase']]],
-    ['sumaho','スマホ・画像・単位','QR、画像、ギガ、単位','qr',[['スマホと画像','qr gazou password giga download mobile-battery iro insatsu'],['計算と変換','tani-henkan percent'],['相談','ai']]]
+    ['sumaho','スマホ・画像・単位','QR、画像、ギガ、単位','qr',[['スマホと画像','qr barcode gazou password giga download mobile-battery iro insatsu'],['計算と変換','tani-henkan percent'],['相談','ai']]]
   ].map(g=>({id:g[0],name:g[1],sub:g[2],ic:g[3]+'.html',groups:g[0]==='math'?FIELD.map(x=>[x[0],x[1].map(f=>f+'.html')]):g[4].map(x=>[x[0],x[1].split(' ').map(f=>f+'.html')])}));
   {const FALL={hoken:'hoken',sansu:'math',math:'math',money:'kaimono',univ:'univ',date:'date',moji:'moji',health:'health',other:'sumaho'},put=new Set(GENRE.flatMap(g=>g.groups.flatMap(x=>x[1])));
     TOOLS.forEach(t=>{const c=(t[3]||'other').split(' '),id=isMath(t)?'math':isHoken(t)?'hoken':FALL[c[0]]||'sumaho',g=GENRE.find(x=>x.id===id);
@@ -528,6 +530,7 @@
         'romaji.html':[['ローマ字 パスポート ヘボン 英語表記 名前を英語 アルファベット 英字 ローマ字表記',3,'名前をパスポートと同じヘボン式のローマ字にできます']],
         'password.html':[['パスワード 暗証 pass セキュリティ ログイン アカウント 推測されない',3,'推測されにくいパスワードを作ったり、強さを確かめたりできます']],
         'qr.html':[['qr qrコード wi-fi wifi わいふぁい 連絡先 名刺 url 二次元コード',3,'URL・Wi-Fi・連絡先をQRコードにして、読み取ってもらえます']],
+        'barcode.html':[['バーコード jan janコード isbn チェックデジット バーコード作成 本の番号 code128 code39 nw-7 ean 商品コード isbn変換 バーコード印刷',6,'バーコードやISBNの番号が正しいかを調べ、画像を作れます']],
         'bmi.html':[['bmi 体重 身長 ダイエット 痩せ やせ 太り 肥満 適正体重 標準体重 健康診断 kg cm 何キロ',3,'身長と体重からBMIと適正体重、目標まであと何kgかがわかります']],
         'tani-henkan.html':[['単位 インチ inch センチ ポンド フィート マイル ヤード 華氏 摂氏 ℉ 坪 畳 平米 ㎡ オンス リットル 合 何センチ 換算',2.5,'cm・インチ・kg・ポンド・℃・℉・坪・畳などを一度に変換できます'],['でしりっとる dl みりりっとる きろりっとる ヘクタール アール かさ 平方センチ 立方センチ 立方メートル cm3 m3 cm2 単位の換算 単位変換 単位のなおし方 算数 宿題',2,'何倍になるかの図と考え方、練習問題もあります']],
         'chusen.html':[['抽選 くじ くじ引き ランダム 順番 グループ分け チーム分け 班分け 席替え 当選 当たり だれが 誰が 決める ルーレット',3,'名前を入れて、当選者・順番・グループをくじ引きで決められます']],
@@ -765,6 +768,7 @@
       const yens=t=>[...t.matchAll(/(\d[\d,]*(?:\.\d+)?)\s*(万)?\s*円(引)?/g)].map(m=>({v:Math.round(N(m[1])*(m[2]?10000:1)),off:!!m[3]}));
       const one=(t,re)=>{const m=t.match(re);return m?N(m[1]):null};
       const FILL={
+        'barcode.html':t=>[],
         'tekisei.html':t=>[],
         'curtain.html':t=>/合う|使え|引っ越し|今の/.test(t)?[['tab','m2','今のカーテン']]:[['tab','m1','買うサイズ']],
         'suitcase.html':t=>{const s=t.match(/(\d+(?:\.\d+)?)\s*[x×*]\s*(\d+(?:\.\d+)?)\s*[x×*]\s*(\d+(?:\.\d+)?)/),d=t.match(/(\d+)\s*泊/);if(s)return[['tab','m1','持ちこめる？'],['x1',s[1],s[0]+'cm'],['x2',s[2],''],['x3',s[3],'']];if(d||/何りっとる|容量/.test(t))return[['tab','m2','何L必要？']].concat(d?[['nn',d[1],d[1]+'泊']]:[]);return[['tab','m1','持ちこめる？']]},
