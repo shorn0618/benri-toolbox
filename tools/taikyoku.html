@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>対局時計（将棋・囲碁・チェス・オセロ）｜無料でスマホがチェスクロックに | べんりツール箱</title>
+<meta name="description" content="将棋・囲碁・チェス・オセロ・ボードゲームで使える無料の対局時計。切れ負け、秒読み（回数つき）、フィッシャールールの加算に対応。大きなボタンで交互に押すだけ、声の読み上げ、ハンデ、1手もどす、2〜4人にも対応。アプリ不要。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.note{font-size:.85rem;color:var(--sub)}
+.opts>div{min-width:0}
+.opts h3{font-size:.95rem;margin:4px 0 0;display:flex;align-items:center;gap:6px}
+.md{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0 12px}
+.md.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.md label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-align:center;min-height:46px;padding:6px 4px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:700;font-size:.9rem;line-height:1.35;cursor:pointer}
+.md small{font-weight:500;font-size:.72rem;color:var(--sub)}
+.md input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0}
+.md label:has(input:checked){background:var(--accent);color:#fff;border-color:var(--accent)}
+.md label:has(input:checked) small{color:#dbeafe}
+.md label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts .md{margin:0}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g2>div{min-width:0}
+.tm{display:flex;align-items:center;gap:6px}
+.opts .tm input{width:100%;min-width:0;font-size:16px}
+.opts select{width:100%;font-size:16px}
+.tm span{flex:none;font-size:.9rem;white-space:nowrap}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.quick button{padding:6px 11px;font-size:.84rem;min-height:36px;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.7rem;font-weight:800;color:#1d4ed8;line-height:1.35;overflow-wrap:anywhere}
+.res .big small{font-size:.95rem;font-weight:600;color:var(--sub)}
+.res .sub{margin:6px 0 0;font-size:.92rem;line-height:1.8}
+.res svg{display:block;width:100%;height:auto;margin:10px 0 2px}
+.res ol,.res ul{margin:8px 0 0;padding-left:1.4em;line-height:1.8;font-size:.95rem}
+.warn{color:#b45309;font-weight:700;line-height:1.6;margin:6px 0 0;font-size:.92rem}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+.tw table{width:100%;border-collapse:collapse;font-size:.9rem}
+.tw th,.tw td{border-bottom:1px solid var(--line);padding:8px;text-align:right;white-space:nowrap}
+.tw th:first-child,.tw td:first-child{text-align:left}
+.tw th{background:#f8fafc;color:var(--sub);font-size:.8rem}
+.tw tr:last-child td{border-bottom:0}
+.tw tr.on td{background:#eff6ff;font-weight:700}
+.md.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g2{align-items:end}
+@media(max-width:350px){.md label{font-size:.8rem}.md small{font-size:.66rem}}
+main [hidden]{display:none!important}.opts input[type=text]{width:100%;font-size:16px;min-width:0}.hm{margin-top:6px}.opts .ck{display:flex;flex-wrap:nowrap;align-items:center;gap:8px;font-weight:700;font-size:.92rem;min-height:36px}.ck input{width:20px;height:20px;flex:none}
+.sub2{background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;font-weight:700}.sub2:disabled{opacity:.45}.g2 #nm,.opts #nm{align-items:start}#st{display:grid;gap:8px;margin:12px 0}#go{min-height:54px;font-size:1.1rem}
+#ov{position:fixed;inset:0;z-index:1000;background:#0f172a;display:flex;flex-direction:column;gap:6px;padding:max(6px,env(safe-area-inset-top)) 6px max(6px,env(safe-area-inset-bottom));touch-action:none;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
+#gd{flex:1;min-height:0;display:grid;gap:6px;grid-template-rows:1fr 1fr;grid-template-columns:minmax(0,1fr)}#gd.n3,#gd.n4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pn{border-radius:16px;border:0;background:#334155;color:#cbd5e1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px;min-width:0;min-height:0;overflow:hidden;touch-action:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.pn .n{font-size:1rem;font-weight:700;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pn b{font-size:min(24vw,17vh);line-height:1.05;font-variant-numeric:tabular-nums;font-weight:800}.n3 .pn b,.n4 .pn b{font-size:min(13vw,12vh)}.pn small{font-size:.9rem;min-height:1.3em}.pn em{font-style:normal;font-size:.85rem;font-weight:700;opacity:.9}
+.pn.on{background:#fff;color:#0f172a}.pn.low{background:#fee2e2;color:#b91c1c}.pn.out{background:#b91c1c;color:#fff}.pn.win{background:#15803d;color:#fff}
+#br{display:flex;gap:6px;flex:none}#br button{flex:1;min-height:48px;padding:4px 2px;font-size:.92rem;font-weight:700;background:#475569;color:#fff;border-radius:12px}#br .pri{background:#2563eb;flex:1.3}#br button:disabled{opacity:.4}
+@media(orientation:landscape) and (max-height:520px){#gd.n2{grid-template-rows:1fr;grid-template-columns:repeat(2,minmax(0,1fr))}#gd.n2 .pn{transform:none!important}#br button{min-height:40px}}
+#gd.n2 [data-i="0"]{grid-area:2/1}#gd.n2 [data-i="1"]{grid-area:1/1;transform:rotate(180deg)}
+#gd.n3 [data-i="0"]{grid-area:2/1}#gd.n3 [data-i="1"]{grid-area:2/2}#gd.n3 [data-i="2"]{grid-area:1/1/2/3;transform:rotate(180deg)}
+#gd.n4 [data-i="0"]{grid-area:2/1}#gd.n4 [data-i="1"]{grid-area:2/2}#gd.n4 [data-i="2"]{grid-area:1/2;transform:rotate(180deg)}#gd.n4 [data-i="3"]{grid-area:1/1;transform:rotate(180deg)}
+@media(orientation:landscape) and (max-height:520px){#gd.n2 [data-i="0"]{grid-area:1/1}#gd.n2 [data-i="1"]{grid-area:1/2}}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>対局時計</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">スマホ1台が、将棋や囲碁の対局時計に。切れ負け・秒読み・加算から選べて、2〜4人のボードゲームに使うのも可能。</p>
+<p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
+<div class="opts">
+  <h3>よくある設定からえらぶ <button type="button" class="i" data-tip="押すと、下の設定に数字が入ります。あとから自由に変えられます。大会の時間は大会ごとにちがうので、案内を確かめてください。" aria-label="説明">i</button></h3>
+  <div class="quick" id="ps"></div>
+  <h3>時間の決まり <button type="button" class="i" data-tip="切れ負けは、持ち時間がなくなったら負けです。秒読みは、持ち時間がなくなった後、1手ごとに決まった秒数だけ使えます。加算は、1手指すごとに時間がふえます。制限なしは、使った時間を数えるだけです。" aria-label="説明">i</button></h3><div class="md "><label><input type="radio" name="sy" id="s1" value="sd" checked><span>切れ負け</span><small>0になったら終わり</small></label><label><input type="radio" name="sy" id="s2" value="by"><span>秒読み</span><small>そのあと1手〇秒</small></label><label><input type="radio" name="sy" id="s3" value="fi"><span>加算</span><small>1手ごとにふえる</small></label><label><input type="radio" name="sy" id="s4" value="up"><span>制限なし</span><small>使った時間を数える</small></label></div>
+  <div class="g2" id="tms"><div id="d-mi"><div class="lbl"><label for="mi">持ち時間</label> <button type="button" class="i" data-tip="1人が全部で使える時間です。空欄は0分で、秒読みだけの対局になります。" aria-label="説明">i</button></div><div class="tm"><input id="mi" type="number" inputmode="numeric" step="1" min="0" placeholder="例: 10"><span>分</span></div></div><div id="d-se"><div class="lbl"><label for="se">と 何秒</label> <button type="button" class="i" data-tip="持ち時間の「秒」の部分です。ちょうど〇分なら空欄でかまいません。" aria-label="説明">i</button></div><div class="tm"><input id="se" type="number" inputmode="numeric" step="1" min="0" placeholder="例: 0"><span>秒</span></div></div><div id="d-by"><div class="lbl"><label for="by">秒読み</label> <button type="button" class="i" data-tip="持ち時間がなくなった後、1手に使える秒数です。その時間のうちに指せば、次の手でまた同じ秒数にもどります。" aria-label="説明">i</button></div><div class="tm"><input id="by" type="number" inputmode="numeric" step="1" min="0" placeholder="例: 30"><span>秒</span></div></div><div id="d-bn"><div class="lbl"><label for="bn">秒読みの回数</label> <button type="button" class="i" data-tip="秒読みを使い切ってもよい回数です。3回なら、2回まで時間をこえても続けられ、3回目を使い切ると時間切れです。将棋は1回、囲碁は3回などが多いです。空欄は1回です。" aria-label="説明">i</button></div><div class="tm"><input id="bn" type="number" inputmode="numeric" step="1" min="0" placeholder="空欄は1回"><span>回</span></div></div><div id="d-fi"><div class="lbl"><label for="fi">1手ごとに足す時間</label> <button type="button" class="i" data-tip="指し終わるたびに、持ち時間に足される秒数です。チェスの大会でよく使われます。" aria-label="説明">i</button></div><div class="tm"><input id="fi" type="number" inputmode="numeric" step="1" min="0" placeholder="例: 5"><span>秒</span></div></div></div>
+  <label class="ck"><input type="checkbox" id="hc"> <span>人によって持ち時間を変える（ハンデ）</span></label>
+  <div class="g2"><div id="d-pn"><div class="lbl"><label for="pn">人数</label> <button type="button" class="i" data-tip="2〜4人で使えます。3人・4人のときは、番号の順に番が回ります。" aria-label="説明">i</button></div><select id="pn"><option value="2">2人</option><option value="3">3人</option><option value="4">4人</option></select></div><div id="d-sn"><div class="lbl"><label for="sn">音</label> <button type="button" class="i" data-tip="時間が少なくなったときの知らせ方です。「声」は、のこり1分・30秒・20秒・10秒と、最後の5秒を読み上げます。声は端末によって出ないことがあるので、始める前に「音をためす」で確かめてください。" aria-label="説明">i</button></div><select id="sn"><option value="b">ピッという音</option><option value="v">声で読み上げ</option><option value="n">出さない</option></select></div></div>
+  <div><button type="button" class="sub2" id="ts">音をためす</button></div>
+  <div id="nm" class="g2"></div>
+</div>
+<p class="warn" id="er" role="alert"></p>
+<div id="st"><button type="button" id="go">対局時計をひらく</button><button type="button" id="co" class="sub2">とちゅうの対局を続ける</button></div>
+<div class="res" id="rs" aria-live="polite"></div>
+<div id="ov" role="dialog" aria-label="対局時計" hidden><div id="gd"></div><div id="br"></div></div>
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>スマホを対局時計にする使い方</h2>
+<p>将棋・囲碁・チェス・オセロで使う<mark class="t">対局時計</mark>（チェスクロック）を、スマホ1台で代わりにできるツールです。画面が半分ずつに分かれ、上の人の数字は向かい合って読めるように逆さまになります。<mark class="k">自分の手を指したら、自分の側を押すだけ。</mark>自分の時計が止まり、相手の時計が動き出します。</p>
+<h3>時間の決まりは4つ</h3>
+<ul><li><mark class="t">切れ負け</mark>: 持ち時間がなくなったら、その時点で負けです。早く終わるので、休み時間にも向いています。</li><li><mark class="t">秒読み</mark>: 持ち時間を使い切った後も、1手ごとに「30秒まで」のように考えられます。囲碁では「30秒を3回」のように、回数がつくこともあります。</li><li><mark class="t">加算</mark>（フィッシャールール）: 1手指すたびに、時間が少しずつふえます。</li><li><b>制限なし</b>: 時間切れはなく、だれがどれくらい使ったかだけを数えます。長く考えがちなボードゲームに便利です。</li></ul>
+<h3>秒読みの数え方の例</h3>
+<p>「10分＋30秒」なら、はじめの10分は自由に使えます。10分がなくなると、そこからは1手30秒です。12秒で指しても、次の手はまた<b>30秒</b>から。残った18秒はためられません。<mark class="k">30秒を使い切ると、時間切れになります</mark>（回数が2回以上なら、1回分がへって続きます）。</p>
+<h3>強さに差があるとき</h3>
+<p>「人によって持ち時間を変える」を使うと、強い人は5分、はじめての人は15分のように、時間でハンデをつけられます。駒を落とすのとはちがって、ふつうの形のまま対局できるのがよいところです。</p>
+<h3>押しまちがえたとき</h3>
+<p>「とめる」を押すと、「1手もどす」と「＋1分」が出ます。電話がかかってきたときや、駒をたおして直すときも、いったん止められます。ページを閉じても、止まったところから続けられます。</p>
+<p>対局中は、画面が自動で消えないようにしています。古いスマホでは対応していないことがあるので、長い対局の前に、画面が消えるまでの時間を長くしておくと安心です。公式の大会では、決められた時計を使ってください。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>「よくある設定」を押すか、持ち時間を入れて「対局時計をひらく」を押します。</li><li>先に指す人の側を押してえらび、「はじめる」を押します。</li><li>指したら自分の側を押します。相手の時計が動き出します。</li></ol>
+  <div class="tips">💡 パソコンでは、スペースキーで番を交代できます。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+
+const $=i=>document.getElementById(i),KEY='benri-taikyoku-v1',rv=n=>document.querySelector(`input[name=${n}]:checked`).value,num=v=>Math.max(0,Math.floor(parseFloat(v)||0));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),tip=(l,x)=>`${l} <button type="button" class="i" data-tip="${x}" aria-label="説明">i</button>`;
+const PS=[['将棋・10分＋30秒','by',10,30,1],['将棋・10分切れ負け','sd',10],['将棋・3分切れ負け','sd',3],['囲碁・10分＋30秒3回','by',10,30,3],['オセロ・5分','sd',5],['チェス・10分＋5秒','fi',10,5],['チェス・3分＋2秒','fi',3,2],['1手30秒','by','',30,1],['時間を数えるだけ','up','']];
+let C={sy:'sd',mi:'',se:'',by:'',bn:'',fi:'',hc:false,pn:'2',sn:'b',nm:['','','',''],hm:['','','','']},G=null,on=false,tk=0,lock=null,ac=null,said='';
+try{const d=JSON.parse(localStorage.getItem(KEY));if(d){C=Object.assign(C,d.C);G=d.G||null}}catch(e){}
+// ---- 時計の計算 ----  m＝持ち時間の残り(ms) p＝秒読みの残り回数 b＝いまの秒読みの残り n＝手数 u＝使った合計 x＝いちばん長い手 o＝時間切れ
+const full=c=>c.by*1e3;
+function use(q,t,c){q={...q};q.u+=t;if(c.sy==='up')return q;if(q.m>t||t===0&&q.m>0){q.m-=t;return q}t-=q.m;q.m=0;if(c.sy==='by')while(q.p>0){if(t<q.b){q.b-=t;return q}t-=q.b;q.p--;q.b=q.p?full(c):0}q.u-=t;q.o=true;return q}
+function press(q,t,c){q=use(q,t,c);if(q.o)return q;q.n++;q.x=Math.max(q.x,t);if(c.sy==='by')q.b=full(c);if(c.sy==='fi')q.m+=c.fi*1e3;return q}
+const alive=g=>g.q.map((q,i)=>q.o?-1:i).filter(i=>i>=0),nxt=(g,i)=>{for(let k=1;k<=g.q.length;k++){const j=(i+k)%g.q.length;if(!g.q[j].o)return j}return i};
+const el=()=>G.run?G.a+Math.max(0,Date.now()-G.t0):G.a; // この手で使った時間
+const live=i=>i===G.c&&!G.end?use(G.q[i],el(),G.k):G.q[i];
+const fm=(ms,up)=>{const d=!up&&ms<1e4&&ms>0,s=up?Math.floor(ms/1e3):Math.ceil(ms/1e3);if(d)return (Math.ceil(ms/100)/10).toFixed(1);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),z=String(s%60).padStart(2,'0');return h?`${h}:${String(m).padStart(2,'0')}:${z}`:`${m}:${z}`};
+const jt=ms=>{const s=Math.round(ms/1e3),h=Math.floor(s/3600),m=Math.floor(s%3600/60);return(h?h+'時間':'')+(m?m+'分':'')+(s%60||s<60?s%60+'秒':'')};
+const nm=i=>(G?G.k.nm[i]:C.nm[i]).trim()||(i+1)+'人目';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({C,G}))}catch(e){}};
+function stop(){if(G&&G.run){G.a=el();G.run=false}}
+// ---- 音と画面 ----
+function au(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume()}catch(e){}}
+function beep(f=880,l=.12){if(!ac)return;try{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.frequency.value=f;g.gain.setValueAtTime(.3,t);g.gain.exponentialRampToValueAtTime(.001,t+l);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+l)}catch(e){}}
+function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';u.rate=1.15;speechSynthesis.speak(u)}catch(e){}}
+async function wake(w){try{if(w&&navigator.wakeLock){if(!lock){lock=await navigator.wakeLock.request('screen');lock.addEventListener('release',()=>lock=null)}}else if(lock){await lock.release();lock=null}}catch(e){}}
+function warnSound(q){if(G.k.sy==='up'||C.sn==='n')return;const by=q.m<=0,s=Math.ceil((by?q.b:q.m)/1e3),k=[G.c,G.q[G.c].n,by,q.p,s].join();if(k===said)return;said=k;const max=by?full(G.k)/1e3:1e9;
+  if(C.sn==='b'){if(s<=5)beep(s===1?1320:990,.15);else if(s===10&&max>10)beep(740,.25)}
+  else{if(s===60&&max>60)say('のこり1分');else if([30,20,10].includes(s)&&max>s)say(`のこり${s}秒`);else if(s<=5&&s>0)say(String(s))}}
+// ---- 対局 ----
+function cfg(){return{sy:C.sy,by:num(C.by),fi:num(C.fi),nm:C.nm.slice()}}
+function start(){const k=cfg(),n=+C.pn,mm=(i)=>C.hc&&C.hm[i]!==''?num(C.hm[i])*6e4:(num(C.mi)*60+num(C.se))*1e3,E=x=>{$('er').textContent=x};
+  if(k.sy==='by'&&!k.by)return E('秒読みの秒数を入れてください。');if(k.sy==='fi'&&!k.fi)return E('1手ごとに足す秒数を入れてください。');
+  const M=Array.from({length:n},(_,i)=>mm(i));if((k.sy==='sd'||k.sy==='fi')&&M.some(x=>!x))return E('持ち時間が0の人がいます。持ち時間を入れるか、「よくある設定」を押してください。');if(M.some(x=>x>359999e3))return E('持ち時間が長すぎます。99時間までにしてください。');E('');
+  G={k,q:M.map(m=>({m:k.sy==='up'?0:m,p:k.sy==='by'?Math.min(99,num(C.bn)||1):0,b:full(k),n:0,u:0,x:0,o:false})),c:0,a:0,t0:0,run:false,go:false,end:false,H:[]};open_()}
+function open_(){au();on=true;$('ov').hidden=false;document.documentElement.style.overflow='hidden';try{history.pushState({ck:1},'')}catch(e){}build();save()}
+function close_(back){stop();on=false;$('ov').hidden=true;document.documentElement.style.overflow='';wake(false);clearInterval(tk);tk=0;if(!back&&history.state&&history.state.ck)history.back();save();draw()}
+addEventListener('popstate',()=>{if(on)close_(true)});if(history.state&&history.state.ck)try{history.replaceState(null,'')}catch(e){}
+function play(){G.go=true;G.run=true;G.t0=Date.now();au();wake(true);if(!tk)tk=setInterval(tick,50);build();save()}
+function tap(i){if(G.end)return;if(!G.go){G.c=i;return build()}if(!G.run||i!==G.c)return;const t=el(),q=press(G.q[i],t,G.k);if(q.o)return tick();G.H.push({q:G.q,c:i,a:t});G.H=G.H.slice(-30);G.q=G.q.map((x,j)=>j===i?q:x);G.c=nxt(G,i);G.a=0;G.t0=Date.now();if(C.sn!=='n')beep(520,.04);save();build()}
+function tick(){if(!on||!G)return;if(G.run){const q=live(G.c);if(q.o){G.q=G.q.map((x,j)=>j===G.c?q:x);G.H=[];if(C.sn==='v')say('時間切れです');else if(C.sn==='b')beep(330,.9);try{navigator.vibrate&&navigator.vibrate(400)}catch(e){}G.a=0;if(alive(G).length<2){G.run=false;G.end=true;wake(false)}else{G.c=nxt(G,G.c);G.t0=Date.now()}save();return build()}warnSound(q)}paint()}
+function build(){const n=G.q.length,g=$('gd');g.className='n'+n;
+  g.innerHTML=G.q.map((q,i)=>`<button type="button" class="pn r${n===2?(i?1:0):i>=(n===3?1:2)?1:0}" data-i="${i}"><span class="n">${esc(nm(i))}</span><b></b><small></small><em></em></button>`).join('');
+  $('br').innerHTML=G.end?`<button type="button" data-a="x">とじる</button><button type="button" data-a="re">もう1局</button>`:!G.go?`<button type="button" data-a="x">もどる</button><button type="button" data-a="go" class="pri">▶ はじめる</button>`:G.run?`<button type="button" data-a="ps" class="wide">❚❚ とめる</button>`:`<button type="button" data-a="x">とじる</button><button type="button" data-a="un" ${G.H.length?'':'disabled'}>1手もどす</button>${G.k.sy==='up'?'':'<button type="button" data-a="pl">＋1分</button>'}<button type="button" data-a="go" class="pri">▶ 再開</button>`;paint()}
+function paint(){[...$('gd').children].forEach((e,i)=>{const q=live(i),c=i===G.c&&!G.end,k=G.k,by=k.sy==='by'&&q.m<=0&&!q.o,v=k.sy==='up'?q.u:by?q.b:q.m,low=!q.o&&k.sy!=='up'&&c&&v<=(by?Math.min(1e4,full(k)/2):3e4),win=G.end&&!q.o;
+    const cl=`pn ${e.classList.contains('r1')?'r1':'r0'} ${c?'on':''} ${low?'low':''} ${q.o?'out':''} ${win?'win':''}`;if(e.className!==cl)e.className=cl;const S=(s,t)=>{const x=e.querySelector(s);if(x.textContent!==t)x.textContent=t};
+    S('b',q.o?'0:00':fm(v,k.sy==='up'));S('small',k.sy==='by'?(by?`秒読み${q.p>1?`・あと${q.p}回`:q.p===1&&num(C.bn)>1?'・最後の1回':''}`:`このあと 1手${k.by}秒${q.p>1?`×${q.p}回`:''}`):k.sy==='fi'?`1手ごとに＋${k.fi}秒`:'');
+    S('em',q.o?'時間切れ':win?(G.q.length===2?'勝ち（相手の時間切れ）':'最後まで残りました'):!G.go?(c?'この人から始めます':'押すと、こちらが先になります'):c?(G.run?`${q.n+1}手目　指したら押す`:'とめています'):`${q.n}手`)})}
+$('gd').addEventListener('pointerdown',e=>{const b=e.target.closest('.pn');if(b){e.preventDefault();tap(+b.dataset.i)}});
+$('gd').addEventListener('keydown',e=>{if(e.repeat)e.preventDefault()});
+$('gd').addEventListener('click',e=>{const b=e.target.closest('.pn');if(b&&e.detail===0)tap(+b.dataset.i)});
+$('gd').addEventListener('contextmenu',e=>e.preventDefault());
+addEventListener('keydown',e=>{if(!on||e.repeat)return;if(e.code==='Space'){e.preventDefault();if(G.run)tap(G.c)}else if(e.key==='Escape'){if(G.run){stop();build();save()}}});
+$('br').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;if(a==='go')play();else if(a==='x')close_();else if(a==='ps'){stop();wake(false);build();save()}else if(a==='re'){const w=G;start();if(G===w)close_()}
+  else if(a==='un'&&G.H.length){const h=G.H.pop();G.q=h.q;G.c=h.c;G.a=h.a;build();save()}
+  else if(a==='pl'){const q=G.q[G.c],l=live(G.c);if(l.m<=0){G.q[G.c]={...q,m:6e4,b:full(G.k),u:l.u,x:Math.max(q.x,G.a)};G.a=0}else G.q[G.c]={...q,m:q.m+6e4};G.H=[];build();save()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)save();else if(on&&G&&G.run){wake(true);tick()}});
+addEventListener('pagehide',()=>{stop();save()});
+if(G)G.run=false;
+// ---- 設定の画面 ----
+function draw(){const s=C.sy;$('d-mi').hidden=$('d-se').hidden=s==='up';$('d-by').hidden=$('d-bn').hidden=s!=='by';$('d-fi').hidden=s!=='fi';$('hc').closest('label').hidden=s==='up';
+  for(let i=0;i<4;i++){$('b-n'+i).hidden=i>=+C.pn;$('h-'+i).hidden=i>=+C.pn||!C.hc||s==='up'}
+  const mid=G&&G.go&&!G.end;$('co').hidden=!mid;$('go').textContent=mid?'新しい対局をはじめる':'対局時計をひらく';
+  const R=$('rs');R.hidden=!(G&&G.go);if(R.hidden)return;const T=G.q.reduce((a,q)=>a+q.u,0)+(G.end?0:G.a),L=G.end?G.q.findIndex(q=>!q.o):-1;
+  R.innerHTML=`<div class="lb">${tip(mid?'とちゅうの対局':'前の対局の結果','1手の平均は、使った時間を手数でわった数です。相手が考えている間は数えません。')}</div><div class="big" style="font-size:1.3rem">${L>=0?`${esc(nm(L))}の時間勝ち`:G.end?'終わりました':`${esc(nm(G.c))}の番でとまっています`}</div><div class="tw"><table><tr><th>名前</th><th>手数</th><th>使った時間</th><th>1手の平均</th><th>最長</th></tr>${G.q.map((q,i)=>{const z=i===G.c&&!G.end?live(i):q;return`<tr><td>${esc(nm(i))}</td><td>${q.n}</td><td>${jt(z.u)}</td><td>${q.n?jt(q.u/q.n):'—'}</td><td>${q.n?jt(q.x):'—'}</td></tr>`}).join('')}</table></div><p class="note">合わせて ${jt(T)}・${G.q.reduce((a,q)=>a+q.n,0)}手</p>`}
+$('ps').innerHTML=PS.map((p,i)=>`<button type="button" data-p="${i}">${p[0]}</button>`).join('');
+$('nm').innerHTML=[0,1,2,3].map(i=>`<div id="b-n${i}"><div class="lbl"><label for="n${i}">${i+1}人目の名前</label></div><input id="n${i}" type="text" maxlength="10" autocomplete="off" placeholder="なくてもOK"><div id="h-${i}" class="hm"><div class="tm"><input id="m${i}" type="number" inputmode="numeric" min="0" aria-label="${i+1}人目の持ち時間" placeholder="上と同じ"><span>分</span></div></div></div>`).join('');
+function put(){document.querySelector(`input[name=sy][value=${C.sy}]`).checked=true;['mi','se','by','bn','fi','pn','sn'].forEach(k=>$(k).value=C[k]);$('hc').checked=C.hc;for(let i=0;i<4;i++){$('n'+i).value=C.nm[i];$('m'+i).value=C.hm[i]}}
+function read(){C.sy=rv('sy');['mi','se','by','bn','fi','pn','sn'].forEach(k=>C[k]=$(k).value);C.hc=$('hc').checked;for(let i=0;i<4;i++){C.nm[i]=$('n'+i).value;C.hm[i]=$('m'+i).value}$('er').textContent='';save();draw()}
+const mainEl=document.querySelector('main');['input','change'].forEach(t=>mainEl.addEventListener(t,e=>{if(e.target.closest('.opts'))read()}));
+$('ps').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=PS[b.dataset.p];Object.assign(C,{sy:p[1],mi:String(p[2]),se:'',by:p[1]==='by'?String(p[3]):'',bn:p[1]==='by'?String(p[4]):'',fi:p[1]==='fi'?String(p[3]):''});put();read()});
+$('ts').addEventListener('click',()=>{au();if(C.sn==='v')say('のこり10秒');else if(C.sn==='b')beep(990,.3)});
+$('go').addEventListener('click',start);$('co').addEventListener('click',open_);
+window.btTouched=()=>!!(G&&G.go);window.btShare=()=>G&&G.go?`⏱ 対局時計\n`+G.q.map((q,i)=>`${nm(i)} ${q.n}手・${jt(q.u)}${q.o?'（時間切れ）':''}`).join('\n'):'';
+put();draw();
+</script>
+<script src="../common.js"></script>
+</body>
+</html>

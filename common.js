@@ -23,6 +23,7 @@
     ['kuji.html','くじ引きセット','名前抽選・あみだ・班分け・席替え・当たりはずれ・スマホでビンゴ大会','other','びんご ビンゴ くじびき くじ あみだくじ あみだ 班分け はんわけ 席替え せきがえ 当たりはずれ 抽選 ちゅうせん チーム分け'],
     ['prompt.html','AIプロンプト作成','レポート構成・ES添削・自己PR・面接練習など10場面、空欄をうめてChatGPT・Claude・Geminiにコピー','univ moji','ぷろんぷと プロンプト 例文 テンプレート てんぷれ chatgpt ちゃっとじーぴーてぃー claude くろーど gemini じぇみに 生成ai ai 頼み方 レポート es 自己pr 面接 就活 要約 メール'],
     ['timer.html','ストップウォッチ・タイマー','ラップ計測、アラーム音つきタイマー、ポモドーロと今日の勉強時間','date univ','たいまー すとっぷうぉっち ポモドーロ 勉強時間 べんきょう 砂時計 すなどけい オイル時計 おいるどけい'],
+    ['taikyoku.html','対局時計','スマホ1台が将棋・囲碁・チェス・オセロの対局時計に。切れ負け・秒読み・加算から選べて、2〜4人のボードゲームに使うのも可能。','date other','たいきょくどけい 対局時計 将棋 しょうぎ 囲碁 いご チェス チェスクロック オセロ ボードゲーム 持ち時間 秒読み 切れ負け フィッシャー 考慮時間'],
     ['wareki.html','西暦⇔和暦 変換・早見表','生年月日もそのまま変換、何行でもまとめて！','date','われき 和暦 西暦 せいれき 令和 平成 昭和'],
     ['waribiki.html','割引計算','〇%オフ・〇割引・2点目半額、税込の値段も！','money','わりびき 割引 オフ off セール 半額'],
     ['chokin.html','貯金シミュレーション','毎月いくら貯めればいつ届く？期限からの逆算・利息・グラフも！','money','ちょきん 貯金 貯める ためる 積立 つみたて 目標 nisa 利息'],
@@ -251,6 +252,7 @@
   'kuji.html':['#ec4899',`<rect x="6" y="6" width="36" height="36" rx="7" fill="#fff"/><g stroke="#ec4899" stroke-width="2.6" stroke-linecap="round"><path d="M15 12v24M24 12v24M33 12v24"/><path d="M15 17h9M24 23h9M15 29h9"/></g><path d="M24 23h9v13" fill="none" stroke="#facc15" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="33" cy="37" r="3" fill="#facc15"/>`],
   'prompt.html':['#8b5cf6',`<path d="M8 13a5 5 0 015-5h22a5 5 0 015 5v15a5 5 0 01-5 5H22l-8 7v-7h-1a5 5 0 01-5-5z" fill="#fff"/><path d="M14 16h20M14 26h9" stroke="#8b5cf6" stroke-width="2.4" stroke-linecap="round"/><rect x="14" y="19.2" width="13" height="4" rx="1.2" fill="#fde047"/><path d="M36 27l1.9 4.6 4.6 1.9-4.6 1.9L36 40l-1.9-4.6-4.6-1.9 4.6-1.9z" fill="#fde68a" stroke="#8b5cf6" stroke-width="1.6" stroke-linejoin="round"/>`],
   'timer.html':['#f97316',`<circle cx="24" cy="27" r="14" fill="#fff"/><path d="M20 7h8M24 7v6M35 14l3-3" ${S}/><path d="M24 27V19" stroke="#f97316" stroke-width="2.8" stroke-linecap="round"/><path d="M24 27a8 8 0 018-8" fill="none" stroke="#fdba74" stroke-width="3"/>`],
+  'taikyoku.html':['#f97316',`<rect x="6" y="14" width="36" height="24" rx="5" fill="#fff"/><circle cx="16" cy="26" r="7" fill="#fdba74"/><circle cx="32" cy="26" r="7" fill="#fdba74"/><path d="M16 22v4l3 2M32 22v4l-3 2" fill="none" stroke="#7c2d12" stroke-width="2" stroke-linecap="round"/><path d="M13 9h7M28 12h7" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`],
   'wareki.html':['#f97316',`<rect x="9" y="10" width="30" height="30" rx="4" fill="#fff"/><rect x="9" y="10" width="30" height="8" rx="4" fill="#ef4444"/><text x="24" y="35" font-size="15" font-weight="800" fill="#1f2328" text-anchor="middle" font-family="sans-serif">令和</text>`],
   'waribiki.html':['#10b981',`<path d="M8 10h15l17 17-13 13L10 23z" fill="#fff" stroke-linejoin="round"/><circle cx="15" cy="16" r="2.5" fill="#10b981"/><text x="27" y="31" font-size="10" font-weight="800" fill="#ef4444" text-anchor="middle" font-family="Arial" transform="rotate(45 27 28)">OFF</text>`],
   'chokin.html':['#10b981',`<ellipse cx="23" cy="28" rx="15" ry="11" fill="#fff"/><path d="M13 20l-2-7 7 4" fill="#fff"/><rect x="14" y="36" width="5" height="6" rx="1.5" fill="#fff"/><rect x="27" y="36" width="5" height="6" rx="1.5" fill="#fff"/><rect x="36" y="25" width="6" height="7" rx="2.5" fill="#fff"/><circle cx="37.5" cy="28.5" r=".9" fill="#10b981"/><circle cx="39.8" cy="28.5" r=".9" fill="#10b981"/><circle cx="31" cy="24" r="1.6" fill="#10b981"/><path d="M19 19h8" stroke="#10b981" stroke-width="2.4" stroke-linecap="round"/><circle cx="23" cy="9" r="5.5" fill="#fde68a" stroke="#fff" stroke-width="1.6"/><text x="23" y="12" font-size="7" font-weight="800" fill="#b45309" text-anchor="middle" font-family="Arial">¥</text>`],
@@ -718,6 +720,7 @@
         'ai.html':[['ai えーあい チャット 相談 質問 わからない どれを使え どのツール おすすめ 教えて',2,'やりたいことを文で書くと、AIが合うツールと計算のめやすを答えます']],
         'timer.html':[['タイマー ストップウォッチ ポモドーロ 集中 勉強時間 計測 測る はかる ラップ アラーム 分後に 分計 砂時計 オイル時計',3,'タイマーやストップウォッチで時間を計れます。勉強時間の記録も'],
           ['勉強 休憩',1,'集中と休けいをくり返すポモドーロで勉強できます']],
+        'taikyoku.html':[['対局時計 将棋 囲碁 チェス チェスクロック オセロ 持ち時間 秒読み 切れ負け ボードゲーム フィッシャー',6,'スマホを2人で交互に押す対局時計です。秒読みや切れ負けも選べます']],
       };
       const DICT={};
       Object.keys(HINT).forEach(f=>{DICT[f]=HINT[f].map(h=>({w:norm(h[0]).split(' ').filter(Boolean),p:h[1],r:h[2]}))});
@@ -726,6 +729,7 @@
       const yens=t=>[...t.matchAll(/(\d[\d,]*(?:\.\d+)?)\s*(万)?\s*円(引)?/g)].map(m=>({v:Math.round(N(m[1])*(m[2]?10000:1)),off:!!m[3]}));
       const one=(t,re)=>{const m=t.match(re);return m?N(m[1]):null};
       const FILL={
+        'taikyoku.html':t=>[],
         'butsuri.html':t=>{if(/自由落下/.test(t))return[['tab','m2','落下'],['tab','d1','自由落下']];if(/水平投射|水平に投げ/.test(t))return[['tab','m2','投げる'],['tab','d3','水平投射']];if(/斜方投射|斜めに投げ|ななめに投げ|放物運動/.test(t))return[['tab','m2','投げる'],['tab','d4','斜方投射']];if(/投げ上げ|真上に投げ/.test(t))return[['tab','m2','投げる'],['tab','d2','投げ上げ']];if(/等加速度|加速度/.test(t)&&!/重力加速度/.test(t))return[['tab','m1','等加速度運動']];if(/摩擦|斜面を|運動方程式|張力/.test(t))return[['tab','m3','力'],...(/斜面/.test(t)?[['tab','f2','斜面']]:[])];if(/反発係数|運動量|弾性衝突/.test(t))return[['tab','m4','衝突'],['tab','e3','']];if(/力学的えねるぎー|えねるぎー保存/.test(t))return[['tab','m4','エネルギー'],['tab','e1','']];return[]},
         'yubin.html':t=>{if(!/郵便|切手|手紙|はがき|葉書|封筒|定形|速達|書留|れたーぱっく|郵送/.test(t))return[];if(/組み合わせ|くみあわせ|古い切手|余った切手/.test(t))return[['tab','m2','切手の組み合わせ']];if(/料金表|早見|一覧/.test(t))return[['tab','m3','料金表']];const r=[['tab','m1','いくら？']],g=t.match(/(\d+(?:\.\d+)?)\s*(?:g|ぐらむ)/),p=t.match(/(\d+)\s*枚/);if(/往復/.test(t))r.push(['tab','k3','往復はがき']);else if(/はがき|葉書/.test(t))r.push(['tab','k2','はがき']);else{r.push(['tab','k1','']);if(/角2|角形2|角型2/.test(t))r.push(['ev','33.2x24','角形2号'])}if(g)r.push(['w',g[1],g[1]+'g']);else if(p)r.push(['pg',p[1],'A4 '+p[1]+'枚']);if(/簡易書留/.test(t))r.push(['tab','r3','簡易書留']);else if(/特定記録/.test(t))r.push(['tab','r2','特定記録']);return r},
         'golf.html':t=>{if(!/ごるふ|ぺりあ/.test(t))return[];return /ぺりあ|こんぺ|はんで|順位/.test(t)?[['tab','m2','コンペの順位']]:[['tab','m1','スコア']]},
@@ -1070,7 +1074,7 @@
   // ほかの入力は共通の仕組みで覚えつつ、ツールが自分で別に保存している分（消すときだけ一緒に消す）
   const EXTRA={'nedan.html':'benri-nedan-zai','kenpo-hikaku.html':'benri-hokenryo-step','shussan.html':'benri-shussan-step','shobyo.html':'benri-shobyo-step','kougaku.html':'benri-kougaku-step','shitsugyo.html':'benri-shitsugyo-step','touki.html':'benri-touki-step','souzokubun.html':'benri-souzokubun-v1','drill.html':'benri-drill-v1','iro.html':'benri-iro-kept','mizu.html':'benri-mizu-log','enbun.html':'benri-enbun-list','rirekisho.html':'benri-rireki-jobs','nissu.html':'benri-nissu-dl','jisa.html':'benri-jisa-cities','kinmu-jikan.html':'benri-kinmu-shift','qr.html':'benri-qr-tab','jikan-keisan.html':'benri-jikan-rows','gaika.html':'benri-gaika-v1','kinenbi.html':'benri-kinenbi-v1','furima.html':'benri-furima-ship','kuji.html':'benri-kuji-v1'};
   const main=document.querySelector('main'),head=main&&main.querySelector('.h1row');
-  if(isTool&&head&&me!=='ai.html'&&me!=='kanji.html'&&me!=='anki.html'&&me!=='sankou.html'&&me!=='prompt.html'&&me!=='mochimono.html'&&me!=='bowling.html'&&me!=='yakyu.html'&&me!=='darts.html'&&me!=='golf.html'&&me!=='taisen.html'){ // ツール箱AIは入力を保存しない。幹事ツールは自分で保存する（「入力を消す」で全イベントが消えないように）
+  if(isTool&&head&&me!=='ai.html'&&me!=='kanji.html'&&me!=='anki.html'&&me!=='sankou.html'&&me!=='prompt.html'&&me!=='mochimono.html'&&me!=='bowling.html'&&me!=='yakyu.html'&&me!=='darts.html'&&me!=='golf.html'&&me!=='taikyoku.html'&&me!=='taisen.html'){ // ツール箱AIは入力を保存しない。幹事ツールは自分で保存する（「入力を消す」で全イベントが消えないように）
     const KEY='bt-in:'+me,OFF='bt-memo-off';
     const off=()=>{try{return localStorage.getItem(OFF)==='1'}catch(e){return false}};
     const wipe=()=>{try{localStorage.removeItem(KEY);if(OWN[me])localStorage.removeItem(OWN[me]);if(EXTRA[me])localStorage.removeItem(EXTRA[me])}catch(e){}};
