@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ブロックパズル（無料・時間制限なし）｜8×8にならべて消す、もどす・ヒントつき！ | べんりツール箱</title>
+<meta name="description" content="8×8の盤にブロックを置いて、列をそろえて消す無料のブロックパズル！時間制限なしで、じっくり考えられます。3つとも置ける順番が必ずある問題だけ。もどす、ヒント、むずかしさ3段階、つづきからも可能。アプリも登録も不要、暇つぶしや脳トレに。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.note{font-size:.85rem;color:var(--sub)}
+.opts>div{min-width:0}
+.opts h3{font-size:.95rem;margin:4px 0 0;display:flex;align-items:center;gap:6px}
+.md{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0 12px}
+.md.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.md label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-align:center;min-height:46px;padding:6px 4px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:700;font-size:.9rem;line-height:1.35;cursor:pointer}
+.md small{font-weight:500;font-size:.72rem;color:var(--sub)}
+.md input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0}
+.md label:has(input:checked){background:var(--accent);color:#fff;border-color:var(--accent)}
+.md label:has(input:checked) small{color:#dbeafe}
+.md label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts .md{margin:0}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g2>div{min-width:0}
+.tm{display:flex;align-items:center;gap:6px}
+.opts .tm input{width:100%;min-width:0;font-size:16px}
+.opts select{width:100%;font-size:16px}
+.tm span{flex:none;font-size:.9rem;white-space:nowrap}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.quick button{padding:6px 11px;font-size:.84rem;min-height:36px;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.7rem;font-weight:800;color:#1d4ed8;line-height:1.35;overflow-wrap:anywhere}
+.res .big small{font-size:.95rem;font-weight:600;color:var(--sub)}
+.res .sub{margin:6px 0 0;font-size:.92rem;line-height:1.8}
+.res svg{display:block;width:100%;height:auto;margin:10px 0 2px}
+.res ol,.res ul{margin:8px 0 0;padding-left:1.4em;line-height:1.8;font-size:.95rem}
+.warn{color:#b45309;font-weight:700;line-height:1.6;margin:6px 0 0;font-size:.92rem}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+.tw table{width:100%;border-collapse:collapse;font-size:.9rem}
+.tw th,.tw td{border-bottom:1px solid var(--line);padding:8px;text-align:right;white-space:nowrap}
+.tw th:first-child,.tw td:first-child{text-align:left}
+.tw th{background:#f8fafc;color:var(--sub);font-size:.8rem}
+.tw tr:last-child td{border-bottom:0}
+.tw tr.on td{background:#eff6ff;font-weight:700}
+.md.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g2{align-items:end}
+@media(max-width:350px){.md label{font-size:.8rem}.md small{font-size:.66rem}}
+main{padding-top:10px}.h1row h1{font-size:1.15rem;white-space:nowrap}main p.lead{margin:0 0 4px;font-size:.84rem}.lbl{margin-bottom:4px}[hidden]{display:none!important}
+#app{--p:#e4eaf4;--c:#fff;--z:#f3f6fb;--l:#cfd8e6;--t:#1f2328;background:var(--p);color:var(--t);border-radius:16px;padding:8px;margin:0 -8px 12px}#app.l-night{--p:#0f172a;--c:#1e293b;--z:#1a2436;--l:#334155;--t:#f1f5f9}#app.l-wood{--p:#e8d3b4;--c:#f7ecd9;--z:#f1e2c9;--l:#d9bd94;--t:#3b2510}
+#hd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}#hd div{background:#fff;color:#1f2328;border-radius:10px;text-align:center;padding:2px;line-height:1.25}#hd small{display:block;font-size:.68rem;color:#5b6778;font-weight:700;white-space:nowrap}#hd b{font-size:1.05rem;font-variant-numeric:tabular-nums}#app #hd button{min-height:44px;padding:2px;background:#fff;color:#1f2328;font-weight:700;font-size:.84rem}#hd button:disabled{opacity:.45}#ms{text-align:center;font-weight:700;font-size:.84rem;margin:3px 0;line-height:1.4;min-height:1.4em}
+#bd{position:relative;margin:0 auto;display:grid;grid-template:repeat(8,1fr)/repeat(8,1fr);user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}#bd>i{background:var(--c);box-shadow:inset 0 0 0 .5px var(--l)}#bd>i.z{background:var(--z)}
+.k1{--k:#3b82f6}.l-wood .k1{--k:#c98a4b}.k2{--k:#10b981}.l-wood .k2{--k:#b8763a}.k3{--k:#f59e0b}.l-wood .k3{--k:#a9652f}.k4{--k:#ef4444}.l-wood .k4{--k:#d29a5e}.k5{--k:#8b5cf6}.l-wood .k5{--k:#96562a}.k6{--k:#ec4899}.l-wood .k6{--k:#bf7f45}.k7{--k:#06b6d4}.l-wood .k7{--k:#8a4d25}
+#bd>i[class*=k],#bd b,.pc i{background:var(--k)!important;border-radius:14%;box-shadow:inset 0 0 0 1px #0003,inset 0 3px 0 #ffffff59,inset 0 -3px 0 #00000026}.pc{position:relative;display:block;pointer-events:none}.pc i{position:absolute}
+#bd>i.ln{outline:3px solid #facc15;outline-offset:-3px}#bd>i{position:relative}#bd b{position:absolute;inset:0;animation:cl .34s forwards}@keyframes cl{30%{transform:scale(1.08);filter:brightness(1.5)}100%{transform:scale(.2);opacity:0}}
+#gh{position:absolute;left:0;top:0;pointer-events:none;opacity:.5}#gh.hi{opacity:.85;animation:hi 1.1s infinite}@keyframes hi{50%{opacity:.4}}
+#tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px auto 0;touch-action:none}#app #tr button{height:100px;padding:0;display:grid;place-content:center;background:var(--c);border:2px solid transparent;border-radius:12px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#app #tr button:disabled{opacity:.5;cursor:default}#app #tr .on{border-color:var(--accent);box-shadow:0 0 0 2px #2563eb55}#tr .no .pc{opacity:.3}#tr .up .pc{opacity:.15}
+#fl{position:fixed;left:0;top:0;z-index:40;pointer-events:none;filter:drop-shadow(0 6px 8px #0005)}
+#rs{position:absolute;inset:0;background:#fffffff0;color:#1f2328;display:grid;align-content:center;gap:8px;padding:14px;text-align:center;z-index:5;animation:fd .4s .25s backwards}@keyframes fd{from{opacity:0}}#rs h2{margin:0;font-size:1.15rem}#rs p{margin:0;font-size:.92rem}#rs button{min-height:48px;font-weight:800}#app #ag{background:#e2e8f0;color:#1f2328}
+#go{width:100%;min-height:52px;font-weight:800;margin-bottom:12px;background:#fff;color:var(--accent);border:2px solid var(--accent)}.nt{font-size:.86rem;color:var(--sub);margin:-4px 0 12px;text-align:center}
+.sg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;background:#e9eef5;border-radius:12px;padding:3px}.sg button{min-height:44px;background:transparent;color:var(--sub);font-weight:700;font-size:.84rem;padding:2px}.sg [aria-pressed=true]{background:#fff;color:var(--text);box-shadow:0 1px 4px #0003}.bs{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.86rem}#br{background:#e9eef5;color:var(--text);min-height:40px;font-size:.8rem;padding:2px 12px;flex:none}
+@media(max-width:350px){.sg button{font-size:.74rem}#app #hd button{font-size:.74rem}}@media(prefers-reduced-motion:reduce){#bd b,#gh.hi,#rs{animation:none}#bd b{opacity:0}}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>ブロックパズル</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">ならべて、そろえて、すっと消す！</p>
+<div id="app"><div id="hd"><div><small>点数</small><b id="sc">0</b></div><div><small>自己ベスト</small><b id="be">—</b></div><button type="button" id="un">↩ もどす</button><button type="button" id="hx">💡 ヒント</button></div><p id="ms" role="status"></p>
+<div id="bd" role="group"><div id="gh" hidden></div><div id="rs" role="status" hidden><h2>置ける所がなくなりました</h2><p id="rx"></p><button type="button" id="bk">↩ 1手もどして続ける</button><button type="button" id="ag">はじめから</button></div></div>
+<div id="tr"><button type="button"></button><button type="button"></button><button type="button"></button></div></div><div id="fl" aria-hidden="true" hidden></div>
+<button type="button" id="go">🔄 はじめから</button><p id="nt" class="nt" hidden>むずかしさは、「はじめから」を押すと変わります。</p>
+<div class="opts"><p class="note" style="margin:0">※入力するところはありません。指で動かすだけです。</p>
+<div><div class="lbl">むずかしさ <button type="button" class="i" data-tip="出てくる形の大きさが変わります。やさしいは小さい形が多く、むずかしいは3×3や5マスの形がよく出ます。どれも、3つとも置ける順番が必ずある組だけを出しています。自己ベストは別々に残ります。" aria-label="説明">i</button></div><div id="sv" class="sg"><button type="button" data-v="0">やさしい</button><button type="button" data-v="1">ふつう</button><button type="button" data-v="2">むずかしい</button></div></div>
+<div><div class="lbl">見た目 <button type="button" class="i" data-tip="いつでも変えられます。遊び方は同じです。" aria-label="説明">i</button></div><div id="lk" class="sg"><button type="button" data-v="color">🎨 カラフル</button><button type="button" data-v="night">🌙 夜</button><button type="button" data-v="wood">🪵 木</button></div></div>
+<div class="bs"><span id="bs"></span><button type="button" id="br">記録を消す</button></div></div>
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>すっと、列が消える。その気持ちよさだけを</h2>
+<p>四角いブロックを、空いたマスにはめこむ。横か縦が1列うまると、すっと消えて、また広い盤がもどってくる。上から落ちてくるものはなく、時計も動いていません。お湯がわくのを待つ間も、眠る前の数分も、自分の速さで考えられる無料の<mark class="t">ブロックパズル</mark>です。</p>
+<h2>あそび方</h2>
+<p>下にならんだ3つのブロックを、好きな順に盤の上へ動かします。形は回せません。横か縦の8マスが全部うまると、その列が消えます。3つとも置くと、次の3つが出ます。<mark class="k">残っている形が、どれもどこにも入らなくなったら終わりです。</mark>指で動かしにくいときは、ブロックを1回押してから、盤の置きたい所を押しても置けます。</p>
+<h2>「運が悪くて終わった」がないように</h2>
+<p>このパズルは、3つの組を出す前に、<b>3つとも置ける順番があるか</b>を計算しています。順番のない組は出しません。もしつまったら、どこかに別の順番があったということです。「もどす」で1手ずつもどって、探してみてください。</p>
+<h2>長く続ける4つのコツ</h2>
+<ul><li><b>3つとも見てから置く</b>: 1つめで列を消して、空いた所に大きい形を入れる、という順番がよくあります</li><li><b>3×3の空きを残す</b>: いちばん大きい形が来ても、あわてずにすみます</li><li><b>1マスだけの穴を作らない</b>: うめられる形が、1マスのブロックしかありません</li><li><b>すみから、つめて置く</b>: まんなかに置くと、空きがばらばらになります</li></ul>
+<h2>点数の決まり方</h2>
+<table><tr><th>できごと</th><th>点数</th></tr><tr><td>ブロックを置く</td><td>1マスにつき1点</td></tr><tr><td>1列・2列・3列を同時に消す</td><td>10点・30点・60点</td></tr><tr><td>続けて消す</td><td>2回めは＋10点、3回めは＋20点…</td></tr><tr><td>盤を空っぽにする</td><td>＋100点</td></tr></table>
+<p>ばらばらに消すより、2列をいっぺんに消すほうが高い点になります。ヒントや「もどす」を使ったゲームは、自己ベストには入りません。</p>
+<p>途中で閉じても、同じ端末ならつづきから遊べます。記録は端末の中だけに残り、どこにも送りません。ほかのパズルなら<a href="kazu-puzzle.html">数字パズル</a>や<a href="nanpure.html">ナンプレ</a>、少しいそがしいのが好きなら<a href="hebi.html">ヘビのゲーム</a>もどうぞ。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>下のブロックを、指で盤の上へ動かします。</li><li>横か縦が1列うまると、消えます。</li><li>置ける所がなくなったら、終わりです。</li></ol>
+  <div class="tips">💡 3つのブロックは、置く順番を考えるのがコツです。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+const $=id=>document.getElementById(id),KEY='benri-block-v1',N=8;
+/* 盤 c=64マス（0=空き、1〜7=色）。形 SH=[マスの行ごとのビット, 横, 縦, マスの数, 色] */
+const SH=[];(()=>{const seen=new Set(),add=(rows,k)=>{const h=rows.length,w=rows[0].length,b=rows.map(r=>[...r].reduce((a,x,i)=>a|(x==='#')<<i,0)),id=b.join()+'/'+w;if(!seen.has(id)){seen.add(id);SH.push({b,w,h,n:rows.join('').split('#').length-1,k})}},rot=r=>[...r[0]].map((_,i)=>r.map(x=>x[i]).reverse().join('')),mir=r=>r.map(x=>[...x].reverse().join('')),all=(r,k,m)=>{for(let i=0;i<4;i++){add(r,k);if(m)add(mir(r),k);r=rot(r)}};
+  all(['#'],1);all(['##'],1);all(['###'],2);all(['####'],2);all(['#####'],3);all(['##','##'],4);all(['###','###'],4);all(['###','###','###'],5);all(['#.','##'],6);all(['#..','#..','###'],6);all(['#.','#.','##'],7,1);all(['###','.#.'],3);all(['.##','##.'],5,1)})();
+const rows=c=>{const r=Array(N).fill(0);for(let i=0;i<64;i++)if(c[i])r[i>>3]|=1<<(i&7);return r};
+const fits=(r,s,x,y)=>{if(x<0||y<0||x+s.w>N||y+s.h>N)return false;for(let i=0;i<s.h;i++)if(r[y+i]&s.b[i]<<x)return false;return true};
+/* 置いて、そろった横と縦を同時に消す。lines=消えた列の数 */
+function putR(r,s,x,y){r=r.slice();for(let i=0;i<s.h;i++)r[y+i]|=s.b[i]<<x;let col=255,fr=[];for(let i=0;i<N;i++){col&=r[i];if(r[i]===255)fr.push(i)}let l=fr.length;for(let k=0;k<N;k++)if(col>>k&1)l++;if(l){for(const i of fr)r[i]=0;for(let i=0;i<N;i++)r[i]&=~col}return{r,l,fr,col}}
+const spots=(r,s)=>{const o=[];for(let y=0;y+s.h<=N;y++)for(let x=0;x+s.w<=N;x++)if(fits(r,s,x,y))o.push([x,y]);return o};
+/* 残りの形を全部置ける順番があるか。lim=調べる回数の上限 */
+function canAll(r,L,lim){if(!L.length)return[];const done=new Set();for(let i=0;i<L.length;i++){if(done.has(L[i]))continue;done.add(L[i]);const s=SH[L[i]],rest=L.filter((_,k)=>k!==i);for(const[x,y]of spots(r,s)){if(--lim.n<0)return null;const q=canAll(putR(r,s,x,y).r,rest,lim);if(q)return[[L[i],x,y],...q]}}return null}
+const WT=[n=>[0,2,4,6,5,1.2,1,0,0,.3][n],n=>[0,.6,2,4,5,3,2.5,0,0,1.6][n],n=>[0,.2,.8,2,5,5,4,0,0,4][n]];
+function pick(lv,R){const w=SH.map(s=>{const same=SH.filter(t=>t.n===s.n).length;return WT[lv](s.n)/same});let t=R()*w.reduce((a,b)=>a+b);for(let i=0;i<w.length;i++)if((t-=w[i])<0)return i;return 0}
+/* 次の3つ。3つとも置ける順番がある組だけを出す。どうしても無ければ、小さい形にかえていく（1マス3つは必ず置ける） */
+function deal(c,lv,R=Math.random){const r=rows(c);for(let t=0;t<14;t++){let L=[0,1,2].map(()=>pick(t<8?lv:0,R));if(t>10)L[0]=0;if(t>12)L[1]=0;if(canAll(r,L,{n:6000}))return L}return[0,0,0]}
+/* ヒント: 置いたあとの盤のよさ。空きの多さ、でこぼこの少なさ、大きい形が入るか */
+const BIG=SH.map((s,i)=>i).filter(i=>{const s=SH[i];return s.n===9||s.n===5&&(s.w===1||s.h===1)});
+function good(r){let e=0,p=0,a=0;for(let y=0;y<N;y++){const v=r[y];for(let x=0;x<N;x++){const f=v>>x&1;if(!f){e++;const n=(x?v>>x-1&1:1)+(x<7?v>>x+1&1:1)+(y?r[y-1]>>x&1:1)+(y<7?r[y+1]>>x&1:1);if(n===4)a+=3;else if(n===3)a+=1}if(x<7&&f!==(v>>x+1&1))p++;if(y<7&&f!==(r[y+1]>>x&1))p++}}let g=0;for(const i of BIG)if(spots(r,SH[i]).length)g++;return e*1-p*.75-a*1.2+g*4}
+function hint(c,T){let B=[{r:rows(c),T,s:0,f:null}],last=B;while(B.length&&B[0].T.length){const o=new Map();for(const b of B)for(const i of new Set(b.T)){const k=b.T.indexOf(i),T2=b.T.filter((_,j)=>j!==k);for(const[x,y]of spots(b.r,SH[i])){const q=putR(b.r,SH[i],x,y),s=b.s+q.l*3,id=q.r.join()+'/'+T2.join(),v=s+good(q.r),z=o.get(id);if(!z||z.v<v)o.set(id,{r:q.r,T:T2,s,v,f:b.f||[i,x,y]})}}last=B;B=[...o.values()].sort((a,b)=>b.v-a.v).slice(0,14)}if(B.length)return B[0].f;const q=canAll(rows(c),T,{n:60000});return q?q[0]:last[0].f}
+const gain=(n,l,st)=>n+5*l*(l+1)+(l&&st>1?10*(st-1):0);/* 1列10・2列30・3列60、続けて消すと＋10ずつ */
+/* ---- */
+const one=(v,a,d)=>a.includes(v)?v:d;let st={lv:1,look:'color',best:{},g:null},S=-1,CS=40,hl=null;
+function okG(g){return g&&[0,1,2].includes(g.lv)&&Array.isArray(g.c)&&g.c.length===64&&g.c.every(v=>Number.isInteger(v)&&v>=0&&v<8)&&okT(g.t)&&g.s>=0}
+const okT=t=>Array.isArray(t)&&t.length===3&&t.every(v=>v===-1||Number.isInteger(v)&&v>=0&&v<SH.length)&&t.some(v=>v>=0);
+function load(){try{const v=JSON.parse(localStorage.getItem(KEY));if(!v)return;st.lv=one(v.lv,[0,1,2],1);st.look=one(v.look,['color','night','wood'],'color');for(const k of[0,1,2])if(v.best&&v.best[k]>0)st.best[k]=v.best[k];if(okG(v.g)){const g=v.g;st.g={lv:g.lv,c:g.c,t:g.t,s:g.s,k:g.k>0?g.k:0,m:g.m>0?g.m:0,l:g.l>0?g.l:0,u:g.u?1:0,h:Array.isArray(g.h)?g.h.filter(x=>Array.isArray(x)&&okG({lv:0,c:x[0],t:x[1],s:x[2]})):[]}}}catch(e){}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}},msg=x=>$('ms').textContent=x;
+const pcs=(i,z)=>{const s=SH[i];let h='';for(let y=0;y<s.h;y++)for(let x=0;x<s.w;x++)if(s.b[y]>>x&1)h+=`<i class="k${s.k}" style="left:${x*z}px;top:${y*z}px;width:${z}px;height:${z}px"></i>`;return`<span class="pc" style="width:${s.w*z}px;height:${s.h*z}px">${h}</span>`};
+const NM=i=>{const s=SH[i];return`横${s.w}・縦${s.h}の、${s.n}マスの形`};
+function measure(){const b=$('bd'),w=b.parentNode.clientWidth-16,h=innerHeight-(b.getBoundingClientRect().top+scrollY)-116,s=Math.floor(Math.max(248,Math.min(w,h,480))/8)*8;CS=s/8;b.style.width=b.style.height=s+'px';$('tr').style.width=Math.max(s,270)+'px'}
+const cells=[];for(let i=0;i<64;i++){const e=document.createElement('i');$('bd').insertBefore(e,$('gh'));cells.push(e)}
+function draw(cl){const g=st.g,r=rows(g.c);cells.forEach((e,i)=>{e.className=(g.c[i]?'k'+g.c[i]:'')+(((i>>3)>>2)+((i&7)>>2)&1?' z':'');e.innerHTML=cl&&cl.has(i)?`<b class="k${cl.get(i)}"></b>`:''});/* <b>=消えていくブロック */
+  [...$('tr').children].forEach((b,k)=>{const i=g.t[k],z=Math.min(19,Math.floor(CS*.46));b.innerHTML=i<0?'':pcs(i,z);b.disabled=i<0;const no=i>=0&&!spots(r,SH[i]).length;b.className=(no?'no':'')+(S===k?' on':'');b.setAttribute('aria-label',i<0?'置きました':NM(i)+(no?'（いまは置けません）':''));b.setAttribute('aria-pressed',S===k)});
+  $('sc').textContent=g.s.toLocaleString();$('be').textContent=st.best[g.lv]?st.best[g.lv].toLocaleString():'—';$('un').disabled=!g.h.length;$('hx').disabled=dead();$('bd').setAttribute('aria-label',`8×8の盤。うまっているマスは${g.c.filter(Boolean).length}こ`)}
+const left=()=>st.g.t.filter(i=>i>=0),dead=()=>{const r=rows(st.g.c);return left().every(i=>!spots(r,SH[i]).length)};
+function ghost(i,x,y,h){const q=putR(rows(st.g.c),SH[i],x,y),g=$('gh');g.innerHTML=pcs(i,CS);g.className=h?'hi':'';g.style.transform=`translate(${x*CS}px,${y*CS}px)`;g.hidden=false;cells.forEach((e,k)=>e.classList.toggle('ln',!!q.l&&(q.fr.includes(k>>3)||!!(q.col>>(k&7)&1))))}
+function clearG(){$('gh').hidden=true;cells.forEach(e=>e.classList.remove('ln'))}
+function put(k,x,y){const g=st.g,i=g.t[k],s=SH[i];if(i<0||!fits(rows(g.c),s,x,y))return false;clearG();g.h.push([g.c.slice(),g.t.slice(),g.s,g.k,g.l]);if(g.h.length>100)g.h.shift();
+  const q=putR(rows(g.c),s,x,y);for(let a=0;a<s.h;a++)for(let b=0;b<s.w;b++)if(s.b[a]>>b&1)g.c[(y+a)*8+x+b]=s.k;const cl=new Map();if(q.l)for(let m=0;m<64;m++)if(q.fr.includes(m>>3)||q.col>>(m&7)&1){cl.set(m,g.c[m]);g.c[m]=0}
+  g.k=q.l?g.k+1:0;const p=gain(s.n,q.l,g.k),all=q.l&&g.c.every(v=>!v);g.s+=p+(all?100:0);g.l+=q.l;g.m++;g.t[k]=-1;if(!left().length)g.t=deal(g.c,g.lv);S=-1;if(!g.u&&g.s>(st.best[g.lv]||0))st.best[g.lv]=g.s;
+  msg(all?`✨ 盤が空っぽに！ ＋${p+100}点`:q.l?`${q.l}列そろった！${g.k>1?` ${g.k}回つづき`:''} ＋${p}点`:'');draw(cl);opt();save();if(dead())over();return true}
+function over(){const g=st.g;$('rx').textContent=`${g.s.toLocaleString()}点・消した列は${g.l}`+(g.u?'（もどす・ヒントを使ったので、自己ベストには入りません）':st.best[g.lv]===g.s?'。自己ベストです！':'');$('rs').hidden=false}
+function start(){const c=Array(64).fill(0);st.g={lv:st.lv,c,t:deal(c,st.lv),s:0,k:0,m:0,l:0,u:0,h:[]};S=-1;clearG();$('rs').hidden=true;$('nt').hidden=true;msg('ブロックを、盤の上へ動かします');draw();opt();save()}
+$('un').onclick=()=>{const g=st.g,h=g.h.pop();if(!h)return;[g.c,g.t,g.s,g.k,g.l]=h;g.u=1;S=-1;clearG();$('rs').hidden=true;msg('1手もどしました');draw();save()};$('bk').onclick=()=>$('un').click();
+$('hx').onclick=()=>{const g=st.g,f=hint(g.c,left());if(!f)return;g.u=1;S=g.t.indexOf(f[0]);draw();ghost(f[0],f[1],f[2],1);msg('💡 光っている所が、よさそうです');save()};
+$('ag').onclick=()=>{start();scrollTo({top:0,behavior:'smooth'})};
+let ask=0;$('go').onclick=()=>{const b=$('go'),L='🔄 はじめから';if(st.g.m&&!dead()&&!ask){b.textContent='もう一度押すと、はじめからになります';ask=setTimeout(()=>{ask=0;b.textContent=L},4000);return}clearTimeout(ask);ask=0;b.textContent=L;start();scrollTo({top:0,behavior:'smooth'})};
+/* 指で動かす: 形を指の少し上に出して、いちばん近い置ける所にすいつける */
+let D=null;const fl=$('fl');
+function near(i,l,t){const s=SH[i],r=rows(st.g.c);let b=null,m=1.05;for(const[x,y]of spots(r,s)){const d=Math.hypot(x-l,y-t);if(d<m){m=d;b=[x,y]}}return b}
+function drag(e){const s=SH[D.i],w=s.w*CS,h=s.h*CS,x=e.clientX-w/2,y=e.clientY-(D.touch?h+34:h/2);fl.style.transform=`translate(${x}px,${y}px)`;const r=$('bd').getBoundingClientRect(),p=near(D.i,(x-r.left)/CS,(y-r.top)/CS);D.p=p;if(p)ghost(D.i,p[0],p[1]);else clearG()}
+$('tr').addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(e.button||D||!b||b.disabled||!$('rs').hidden)return;const k=[...$('tr').children].indexOf(b);D={id:e.pointerId,k,i:st.g.t[k],x:e.clientX,y:e.clientY,touch:e.pointerType!=='mouse',b,on:0,p:null};try{$('tr').setPointerCapture(e.pointerId)}catch(x){}});
+$('tr').addEventListener('pointermove',e=>{if(!D||D.id!==e.pointerId)return;if(!D.on){if(Math.hypot(e.clientX-D.x,e.clientY-D.y)<8)return;D.on=1;S=-1;draw();clearG();fl.innerHTML=pcs(D.i,CS);fl.hidden=false;D.b.classList.add('up')}drag(e)});
+const drop=e=>{if(!D||D.id!==e.pointerId)return;const d=D;D=null;fl.hidden=true;d.b.classList.remove('up');clearG();if(e.type==='pointercancel')return;if(!d.on){sel(d.k);return}if(!d.p||!put(d.k,...d.p))msg(spots(rows(st.g.c),SH[d.i]).length?'空いている所の上で、はなしてください':'この形は、いまは置けません')};$('tr').addEventListener('pointerup',drop);$('tr').addEventListener('pointercancel',drop);
+function sel(k){S=S===k?-1:k;clearG();draw();msg(S<0?'':spots(rows(st.g.c),SH[st.g.t[k]]).length?'盤の、置きたい所を押してください':'この形は、いまは置けません')}
+$('tr').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&e.detail===0&&!b.disabled)sel([...$('tr').children].indexOf(b))});
+/* 押して置く: 押したマスが、形のまんなかに近くなる所 */
+$('bd').addEventListener('click',e=>{if(e.target.closest('button')||!$('rs').hidden)return;if(S<0){if(st.g.m<2)msg('下のブロックを、盤の上へ動かします');return}const r=$('bd').getBoundingClientRect(),i=st.g.t[S],s=SH[i],x=(e.clientX-r.left)/CS,y=(e.clientY-r.top)/CS,gh=$('gh');if(gh.className==='hi'&&!gh.hidden){const f=hint(st.g.c,left());if(f&&f[0]===i&&x>=f[1]&&x<f[1]+s.w&&y>=f[2]&&y<f[2]+s.h){put(S,f[1],f[2]);return}}const p=near(i,x-s.w/2,y-s.h/2);if(p)put(S,...p);else msg('そこには入りません。ほかの所を押してください')});
+const seg=(id,k)=>$(id).onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;st[k]=typeof st[k]==='number'?+b.dataset.v:b.dataset.v;if(k==='lv'){if(st.g.lv===st.lv)$('nt').hidden=true;else if(!st.g.m||dead())start();else $('nt').hidden=false}opt();save()};
+function opt(){for(const[id,k]of[['sv','lv'],['lk','look']])$(id).querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===String(st[k])));$('app').className=fl.className='l-'+st.look;const b=st.best[st.lv];$('bs').textContent=`「${['やさしい','ふつう','むずかしい'][st.lv]}」の自己ベスト: `+(b?b.toLocaleString()+'点':'まだありません')}
+seg('sv','lv');seg('lk','look');$('br').onclick=()=>{st.best={};opt();draw();save()};
+let sz='';const fit=()=>{const k=innerWidth+'/'+(innerWidth>700?innerHeight:0);if(k===sz)return;sz=k;clearG();S=-1;measure();draw()};addEventListener('resize',fit);
+load();opt();measure();if(!st.g)start();else{draw();$('nt').hidden=st.g.lv===st.lv;if(st.g.m)msg('前のつづきです');else msg('ブロックを、盤の上へ動かします');if(dead())over()}addEventListener('load',()=>{sz='';fit()});
+
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
