@@ -72,6 +72,7 @@
     ['hyakunin.html','百人一首の一覧とかるた練習','100首の意味・読み方・決まり字の一覧と、クイズ、ひとりでできるかるた練習。にがてな歌だけの復習も可能。','univ','ひゃくにんいっしゅ 百人一首 小倉百人一首 かるた 和歌 短歌 上の句 下の句 決まり字 作者 意味 現代語訳 古文 国語 暗記 冬休み 競技かるた ちはやふる'],
     ['yoji.html','四字熟語・ことわざクイズ','四字熟語125こ、ことわざ99こ。意味・まちがえやすい漢字・読み方をクイズで。似た意味を選ぶ、就活のテストの形も！','univ','よじじゅくご 四字熟語 ことわざ 諺 慣用句 漢字 意味 読み方 クイズ 国語 語彙 受験 spi 言語 就活 高校受験'],
     ['shuto.html','都道府県と世界の首都クイズ','47都道府県の県庁所在地と、196か国の首都を一覧と4択で。地図を見て答える問題や、にがてだけの復習も可能。','univ','とどうふけん 都道府県 県庁所在地 けんちょうしょざいち 首都 しゅと 世界の国 国名 地理 社会 地図 クイズ 一般常識 公務員試験 白地図'],
+    ['kyori.html','2つの場所の距離と方角','ここから何km？どっちの方角？日本と世界の328か所や緯度・経度から、まっすぐの距離と方角を地図つきで計算！','univ','きょり 距離 直線距離 方角 方位 地図 緯度 経度 世界 首都 都市 大圏 正距方位図法 地理 飛行機'],
     ['nengo.html','年号クイズと年表（日本史・世界史）','重要なできごと280こを、年表と4択・ならべかえで。同じころの日本と世界も見られて、にがてだけの復習も可能。','univ','ねんごう 年号 年表 歴史 日本史 世界史 クイズ 暗記 語呂合わせ ならべかえ 受験 中学 高校 社会 いつ 何年'],
     ['jobun.html','法律の条文の読み方と練習','「又は」と「若しくは」、「推定する」と「みなす」のちがいを、本物の条文の図と40問のクイズで。','univ','ほうりつ 法律 条文 じょうぶん 法学部 法令用語 及び 並びに 又は 若しくは みなす 推定 善意 悪意 民法 刑法 憲法 六法'],
     ['tanka.html','どっちが安い？単価比較','100gあたり・1個あたりの値段をくらべる、まとめ買い・割引・ポイントも！','money','たんか 単価 単価比較 どっちが安い 100gあたり 1個あたり グラム単価 まとめ買い 大容量 コスパ 割安 スーパー 買い物 かいもの'],
@@ -345,6 +346,7 @@
   'hyakunin.html':['#3b82f6',`<rect x="7" y="7" width="16" height="24" rx="2" fill="#fff" stroke="#86efac" stroke-width="2.400"/><path d="M12 12v13M18 12v9" stroke="#475569" stroke-width="2" stroke-linecap="round"/><g transform="rotate(12 33 28)"><rect x="25" y="16" width="16" height="24" rx="2" fill="#fff" stroke="#86efac" stroke-width="2.400"/><path d="M33 20c-4 2-5 6-4.500 9h9c.500-3-.500-7-4.500-9z" fill="#f472b6"/><circle cx="33" cy="22.500" r="2.600" fill="#475569"/><path d="M28 34h10" stroke="#fbbf24" stroke-width="2.400" stroke-linecap="round"/></g>`],
   'yoji.html':['#3b82f6',`<rect x="6" y="6" width="17" height="17" rx="2.500" fill="#fff"/><rect x="25" y="6" width="17" height="17" rx="2.500" fill="#fff"/><rect x="6" y="25" width="17" height="17" rx="2.500" fill="#fff"/><rect x="25" y="25" width="17" height="17" rx="2.500" fill="#fde68a"/><path d="M10 14.500h9M14.500 10v9M29 11h9M29 18h9M33.500 11v7M10 30h9M10 34h9M10 38h9" stroke="#475569" stroke-width="2" stroke-linecap="round"/><path d="M31 31a2.800 2.800 0 1 1 3.500 2.700c-.700.300-1 .800-1 1.600" stroke="#b45309" stroke-width="2.200" fill="none" stroke-linecap="round"/><circle cx="33.500" cy="38.500" r="1.400" fill="#b45309"/>`],
   'shuto.html':['#3b82f6',`<circle cx="21" cy="25" r="16" fill="#fff"/><path d="M21 9c-7 5-7 27 0 32M21 9c7 5 7 27 0 32M5.500 21h31M5.500 30h31" stroke="#93c5fd" stroke-width="2" fill="none"/><path d="M35 6a8 8 0 018 8c0 6-8 13-8 13s-8-7-8-13a8 8 0 018-8z" fill="#fde68a" stroke="#3b82f6" stroke-width="1.500"/><circle cx="35" cy="14" r="3" fill="#b45309"/>`],
+  'kyori.html':['#3b82f6',`<circle cx="23" cy="25" r="17" fill="#fff"/><path d="M23 8v34M6 25h34" stroke="#bfdbfe" stroke-width="2"/><circle cx="23" cy="25" r="9" fill="none" stroke="#bfdbfe" stroke-width="2"/><path d="M23 25L35 11" stroke="#f59e0b" stroke-width="3.500" stroke-linecap="round"/><circle cx="23" cy="25" r="3.500" fill="#1d4ed8"/><path d="M36 3a6 6 0 016 6c0 4.500-6 9.500-6 9.500S30 13.500 30 9a6 6 0 016-6z" fill="#fde68a" stroke="#3b82f6" stroke-width="1.500"/><circle cx="36" cy="9" r="2" fill="#b45309"/>`],
   'nengo.html':['#3b82f6',`<path d="M10 6v36" stroke="#fff" stroke-width="3.200" stroke-linecap="round"/><circle cx="10" cy="12" r="4" fill="#fde68a"/><circle cx="10" cy="24" r="4" fill="#fde68a"/><circle cx="10" cy="36" r="4" fill="#fde68a"/><rect x="18" y="7" width="24" height="9" rx="2.500" fill="#fff"/><rect x="18" y="19.500" width="18" height="9" rx="2.500" fill="#bfdbfe"/><rect x="18" y="32" width="22" height="9" rx="2.500" fill="#fff"/>`],
   'jobun.html':['#3b82f6',`<path d="M8 10h13c2 0 3 1 3 3v27c0-2-1-3-3-3H8z" fill="#fff"/><path d="M40 10H27c-2 0-3 1-3 3v27c0-2 1-3 3-3h13z" fill="#dbeafe"/><path d="M12 17h8M12 22h8M12 27h5" stroke="#3b82f6" stroke-width="2.400" stroke-linecap="round"/><rect x="28" y="16" width="9" height="6" rx="1.500" fill="#fde68a"/><rect x="28" y="26" width="9" height="6" rx="1.500" fill="#fde68a"/><path d="M32.500 22v4" stroke="#b45309" stroke-width="2"/>`],
   'tanka.html':['#10b981',`<path d="M24 8v30M14 38h20" ${S}/><path d="M9 14h30" ${S}/><path d="M9 14l-5 11h10zM39 14l-5 11h10z" fill="#fff" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><circle cx="9" cy="21" r="2.6" fill="#fde68a"/><circle cx="39" cy="21" r="2.6" fill="#a7f3d0"/><path d="M30 33l3 3 6-7" fill="none" stroke="#fde68a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>`],
@@ -534,7 +536,7 @@
     // ここから下は「勉強」の中の科目（算数・数学は上）。ほかのジャンルと両方に入れたツールは、先に書いた上のジャンルが「いまの場所」になる
     ['rika','理科','物理、化学、遺伝','rika',[['中学の理科','rika'],['物理','butsuri butsuri2 ohm oto'],['化学','mol hannoushiki genso'],['生物','iden'],['太陽と月','hinode']],'study'],
     ['kokugo','国語','古文、俳句、敬語、漢数字','kobun',[['古文・俳句','kobun hyakunin haiku'],['ことば・作文','keigo yoji kansuji moji-count romaji']],'study'],
-    ['shakai','社会','地理、歴史、法律','shuto',[['地理','shuto jisa'],['歴史','nengo wareki'],['法律・経済','jobun bukka']],'study'],
+    ['shakai','社会','地理、歴史、法律','shuto',[['地理','shuto kyori jisa'],['歴史','nengo wareki'],['法律・経済','jobun bukka']],'study'],
     ['eigo','英語','不規則動詞、つづり、単語数','fukisoku',[['','fukisoku tsuzuri eigo-words']],'study'],
     ['anki','暗記・テスト対策','単語帳、復習日、勉強計画','anki',[['おぼえる','anki fukushu'],['計画と本番','benkyo-keikaku shiken-jikan mokuhyo-ten']],'study']
   ].map(g=>({id:g[0],name:g[1],sub:g[2],ic:g[3]+'.html',up:g[5]||'',groups:g[0]==='math'?FIELD.map(x=>[x[0],x[1].map(f=>f+'.html')]):g[4].map(x=>[x[0],x[1].split(' ').map(f=>f+'.html')])}));
@@ -629,6 +631,7 @@
         'hyakunin.html':[['百人一首 小倉百人一首 かるた 決まり字 上の句 下の句 和歌 競技かるた 小野小町 紫式部 ちはやぶる',9,'100首の意味と読み方、決まり字のクイズ、かるたの練習ができます']],
         'yoji.html':[['四字熟語 ことわざ 諺 慣用句 熟語 語彙 言葉の意味 五里霧中 一期一会 spi 言語 似た意味',8,'意味・漢字・読み方を、クイズと一覧で覚えられます']],
         'shuto.html':[['都道府県 とどうふけん 県庁所在地 首都 しゅと 世界の国 国の首都 地理 白地図 日本地図 世界地図 一般常識 47都道府県',8,'県庁所在地と世界の首都を、地図とクイズで覚えられます']],
+        'kyori.html':[['2つの場所の距離 直線距離 まっすぐの距離 大圏 大円 大圏コース 正距方位図法 方角 方位 緯度 経度 緯度経度 地球の裏側 裏側 どのくらい遠い 何km離れ 何キロ離れ の距離 までの距離',8,'2つの場所のまっすぐの距離と方角が、地図つきでわかります']],
         'nengo.html':[['年号 ねんごう 年表 日本史 世界史 歴史クイズ 歴史 語呂合わせ 重要年号 何年に起きた 何時代 鎌倉幕府 関ヶ原 フランス革命 明治維新',9,'できごとと年を、年表とクイズで覚えられます']],
         'jobun.html':[['法律の言葉 法令用語 条文の読み方 条文 じょうぶん 並びに 若しくは もしくは ならびに みなす 推定する 遅滞なく 速やかに 善意 悪意 この限りでない 準用 法学部 六法',8,'条文の言葉の使い分けを、図とクイズで覚えられます']],
         'tanka.html':[['単価 たんか 単価比較 どっちが安い どちらが安い どれが安い 安いのは 100gあたり 100グラムあたり 1個あたり 1枚あたり 1本あたり 1mlあたり グラム単価 まとめ買い 大容量 詰め替え つめかえ コスパ 割安 お得 業務スーパー 特売 箱買い セット 何個入り',3,'値段と内容量から100gあたり・1個あたりの値段を出して、どれがいちばん安いかくらべられます'],
@@ -877,6 +880,7 @@
       const yens=t=>[...t.matchAll(/(\d[\d,]*(?:\.\d+)?)\s*(万)?\s*円(引)?/g)].map(m=>({v:Math.round(N(m[1])*(m[2]?10000:1)),off:!!m[3]}));
       const one=(t,re)=>{const m=t.match(re);return m?N(m[1]):null};
       const FILL={
+        'kyori.html':t=>{const a='札幌 仙台 東京 横浜 金沢 名古屋 京都 大阪 神戸 広島 福岡 長崎 鹿児島 那覇 富士山 北京 上海 台北 香港'.split(' ').concat([['ぱり','パリ'],['ろんどん','ロンドン'],['にゅーよーく','ニューヨーク'],['そうる','ソウル'],['ろさんぜるす','ロサンゼルス'],['しどにー','シドニー'],['ろーま','ローマ']]).map(x=>Array.isArray(x)?[t.indexOf(x[0]),x[1]]:[t.indexOf(x),x]).filter(x=>x[0]>=0).sort((x,y)=>x[0]-y[0]);return a.length>1?[['ha',a[0][1],a[0][1]],['hb',a[1][1],a[1][1]]]:a.length?[['ha',a[0][1],a[0][1]]]:[]},
         'kabu.html':t=>/ナンピン|なんぴん|平均|買い増/.test(t)?[['tab','m2','平均の買い値']]:/配当|分配|利回り/.test(t)?[['tab','m3','配当の利回り']]:/いくらで売|目標/.test(t)?[['tab','m4','目標の値段']]:[],
         'hyo.html':t=>{const k=/まーくだうん|マークダウン|markdown/.test(t)?['f3','Markdown']:/latex|てふ/.test(t)?['f7','LaTeX']:/json/.test(t)?['f8','JSON']:/html/.test(t)?['f5','HTML']:/らいん|line/.test(t)?['f6','LINE向けの文']:/csv/.test(t)?['f1','CSV']:0;return k?[['tab',...k]]:[]},
         'hannoushiki.html':t=>/酸化還元|半反応/.test(t)?[['tab','m3','酸化還元の式']]:/一覧/.test(t)?[['tab','m4','式の一覧']]:/練習|問題/.test(t)?[['tab','m1','練習']]:/計算|自動/.test(t)?[['tab','m2','係数を計算']]:[],
