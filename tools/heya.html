@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>部屋の家具の配置シミュレーション｜6畳・8畳の間取りに家具を置いて確認（登録なし） | べんりツール箱</title>
+<meta name="description" content="部屋の広さを入れて、ベッド・つくえ・ソファなどを指で動かすだけ！重なり、ドアが開くか、通り道の幅、引き出しの前のすきまを自動でチェックします。4.5畳・6畳・8畳のボタンつき。1人ぐらしや引っこしの準備に。無料・登録なし、画像で保存も可能。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.note{font-size:.85rem;color:var(--sub)}
+.opts>div{min-width:0}
+.opts h3{font-size:.95rem;margin:4px 0 0;display:flex;align-items:center;gap:6px}
+.md{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0 12px}
+.md.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.md label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-align:center;min-height:46px;padding:6px 4px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:700;font-size:.9rem;line-height:1.35;cursor:pointer}
+.md small{font-weight:500;font-size:.72rem;color:var(--sub)}
+.md input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0}
+.md label:has(input:checked){background:var(--accent);color:#fff;border-color:var(--accent)}
+.md label:has(input:checked) small{color:#dbeafe}
+.md label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts .md{margin:0}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g2>div{min-width:0}
+.tm{display:flex;align-items:center;gap:6px}
+.opts .tm input{width:100%;min-width:0;font-size:16px}
+.opts select{width:100%;font-size:16px}
+.tm span{flex:none;font-size:.9rem;white-space:nowrap}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.quick button{padding:6px 11px;font-size:.84rem;min-height:36px;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.7rem;font-weight:800;color:#1d4ed8;line-height:1.35;overflow-wrap:anywhere}
+.res .big small{font-size:.95rem;font-weight:600;color:var(--sub)}
+.res .sub{margin:6px 0 0;font-size:.92rem;line-height:1.8}
+.res svg{display:block;width:100%;height:auto;margin:10px 0 2px}
+.res ol,.res ul{margin:8px 0 0;padding-left:1.4em;line-height:1.8;font-size:.95rem}
+.warn{color:#b45309;font-weight:700;line-height:1.6;margin:6px 0 0;font-size:.92rem}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+.tw table{width:100%;border-collapse:collapse;font-size:.9rem}
+.tw th,.tw td{border-bottom:1px solid var(--line);padding:8px;text-align:right;white-space:nowrap}
+.tw th:first-child,.tw td:first-child{text-align:left}
+.tw th{background:#f8fafc;color:var(--sub);font-size:.8rem}
+.tw tr:last-child td{border-bottom:0}
+.tw tr.on td{background:#eff6ff;font-weight:700}
+.guide .al td,.guide .al th{text-align:left;white-space:normal}.md.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g2{align-items:end}
+@media(max-width:350px){.md label{font-size:.8rem}.md small{font-size:.66rem}}
+#sv{margin:8px 0;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#sv svg{display:block;width:100%;height:auto;max-height:78vh;background:#e2e8f0;border-radius:10px}.mv{cursor:grab;touch-action:none}.pt,.cs{display:flex;flex-wrap:wrap;gap:6px}.pt button,.cs button{min-height:42px;background:#fff;color:#1e293b;border:1px solid #cbd5e1;font-weight:600;font-size:.88rem;padding:4px 11px;line-height:1.25}.pt .on,.cs .on{background:var(--accent);color:#fff;border-color:var(--accent)}.cs small{display:block;font-size:.7rem;font-weight:500;color:var(--sub)}.stt{font-weight:800;margin:10px 0 0;padding:8px 12px;border-radius:8px;font-size:.95rem;scroll-margin-top:8px}.stt.g{background:#dcfce7;color:#14532d}.stt.y{background:#fef3c7;color:#78350f}.stt.r{background:#fee2e2;color:#7f1d1d}.tb{display:flex;gap:8px}.tb button{flex:1;min-height:46px;font-weight:700;padding:6px 8px}.tb button:disabled{opacity:.4}button.ghost.rd{color:#b91c1c;border-color:#b91c1c}.nd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) 1.3fr;gap:6px}.nd button{min-height:46px;padding:4px;font-weight:700}.nd [data-mv]{font-size:1.2rem}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.kh{font-size:.85rem;color:var(--sub);margin:12px 0 5px}.res ul.cl{list-style:none;padding:0;margin:6px 0}.cl li{border-left:5px solid #cbd5e1;padding:5px 10px;margin-top:7px;line-height:1.6;font-size:.94rem;background:#f8fafc}.cl .r{border-color:#dc2626}.cl .y{border-color:#f59e0b}.sm{min-height:42px;font-size:.88rem}#en{width:100%}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>部屋の家具の配置シミュレーション</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">家具を指で動かして、入るか・ドアが開くか・通れるかを、買う前に確かめられます！</p>
+<p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
+<div class="opts"><div class="g2"><div id="d-rw"><div class="lbl"><label for="rw">部屋の横はば</label> <button type="button" class="i" data-tip="部屋の内がわの、かべからかべまでの長さをcmで入れます。間取り図に「帖」しかないときは、下のボタンでおよその広さを選べます。" aria-label="説明">i</button></div><div class="tm"><input id="rw" type="number" inputmode="numeric" min="0" placeholder="例 364"><span>cm</span></div></div><div id="d-rd"><div class="lbl"><label for="rd">たての長さ</label> <button type="button" class="i" data-tip="もう一方の、かべからかべまでの長さです。引っこし先なら、内見のときにメジャーで測っておくと安心です。" aria-label="説明">i</button></div><div class="tm"><input id="rd" type="number" inputmode="numeric" min="0" placeholder="例 273"><span>cm</span></div></div></div><div id="jq" class="quick"><button type="button" data-j="0">4.5畳</button><button type="button" data-j="1">6畳</button><button type="button" data-j="2">8畳</button><button type="button" data-j="3">10畳</button><button type="button" data-j="4">12畳</button></div></div><div id="em" class="opts"><p style="margin:0">部屋の広さを入れるか、上の「6畳」などを押すと、部屋の図が出ます。</p><button type="button" class="ghost" id="ex">例を見る（6畳の1人部屋）</button></div><div id="bd" hidden><div id="pt" class="pt"></div><p id="st" class="stt" aria-live="polite"></p><div id="sv"></div><div class="tb"><button type="button" class="ghost" id="un">↶ もどす</button><button type="button" class="ghost" id="im">画像で保存</button></div><p class="note" id="ms" aria-live="polite"></p><div id="pn" class="opts" hidden><div class="tb"><button type="button" id="rt">90°回す</button><button type="button" class="ghost" id="cp">コピー</button><button type="button" class="ghost rd" id="dl">消す</button></div><div class="nd"><button type="button" class="ghost" data-mv="-1,0" aria-label="左へ">←</button><button type="button" class="ghost" data-mv="0,-1" aria-label="上へ">↑</button><button type="button" class="ghost" data-mv="0,1" aria-label="下へ">↓</button><button type="button" class="ghost" data-mv="1,0" aria-label="右へ">→</button><button type="button" class="ghost" id="sp" aria-label="1回に動かす長さ">10cm</button></div><p class="note" id="nt" style="margin:0"></p><div id="d-en"><div class="lbl"><label for="en">名前</label> <button type="button" class="i" data-tip="図に出る名前です。空のままだと、もとの名前が出ます。" aria-label="説明">i</button></div><div class="tm"><input id="en" type="text" maxlength="12" autocomplete="off" placeholder=""></div></div><div class="g3"><div id="d-ew"><div class="lbl"><label for="ew">はば</label> <button type="button" class="i" data-tip="正面から見た横の長さです。商品ページの「幅（W）」を入れます。" aria-label="説明">i</button></div><div class="tm"><input id="ew" type="number" inputmode="numeric" min="0" placeholder=""><span>cm</span></div></div><div id="d-ed"><div class="lbl"><label for="ed">奥行き</label> <button type="button" class="i" data-tip="前から後ろまでの長さです。商品ページの「奥行き（D）」を入れます。" aria-label="説明">i</button></div><div class="tm"><input id="ed" type="number" inputmode="numeric" min="0" placeholder=""><span>cm</span></div></div><div id="d-ef"><div class="lbl"><label for="ef">前のあき</label> <button type="button" class="i" data-tip="引き出しやドアを開けたり、いすを引いたりするために、前にあけておきたい幅です。足りないと、「チェック」でお知らせします。" aria-label="説明">i</button></div><div class="tm"><input id="ef" type="number" inputmode="numeric" min="0" placeholder="0"><span>cm</span></div></div></div></div><div class="res"><div class="lb">チェック <button type="button" class="i" data-tip="家具の重なり、ドアが当たらないか、引き出しなどの前のあき、ドアからの通り道、背の高い家具が窓をふさがないかを調べます。いすは、つくえの下に入れても重なりに数えません。" aria-label="説明">i</button></div><div id="ck"></div></div><div class="opts"><div><div class="lbl">足す <button type="button" class="i" data-tip="押すと、あいている所に置かれます。大きさはよくあるサイズのめやすなので、置いたあとに、持っている家具や買いたい家具の大きさに直してください。" aria-label="説明">i</button></div><h3 class="kh">ドア・窓</h3><div class="cs"><button type="button" class="ch" data-ad="door">ドア（内がわに開く）</button><button type="button" class="ch" data-ad="doorO">ドア（外がわに開く）</button><button type="button" class="ch" data-ad="slide">引き戸</button><button type="button" class="ch" data-ad="win">窓</button><button type="button" class="ch" data-ad="clo">クローゼット</button><button type="button" class="ch" data-ad="out">コンセント</button></div><h3 class="kh">ねる</h3><div class="cs"><button type="button" class="ch" data-ad="bed1">ベッド（シングル）<small>100×200</small></button><button type="button" class="ch" data-ad="bed2">ベッド（セミダブル）<small>120×200</small></button><button type="button" class="ch" data-ad="bed3">ベッド（ダブル）<small>140×200</small></button><button type="button" class="ch" data-ad="futon">ふとん<small>100×210</small></button></div><h3 class="kh">つくえ・いす</h3><div class="cs"><button type="button" class="ch" data-ad="desk">つくえ<small>100×60</small></button><button type="button" class="ch" data-ad="chair">いす<small>50×50</small></button><button type="button" class="ch" data-ad="din2">食卓（2人）<small>75×75</small></button><button type="button" class="ch" data-ad="din4">食卓（4人）<small>120×75</small></button><button type="button" class="ch" data-ad="low">ローテーブル<small>80×50</small></button></div><h3 class="kh">くつろぐ</h3><div class="cs"><button type="button" class="ch" data-ad="sofa1">ソファ（1人）<small>80×80</small></button><button type="button" class="ch" data-ad="sofa2">ソファ（2人）<small>140×80</small></button><button type="button" class="ch" data-ad="tv">テレビ台<small>120×40</small></button><button type="button" class="ch" data-ad="rug">ラグ<small>140×200</small></button><button type="button" class="ch" data-ad="plant">植物<small>35×35</small></button></div><h3 class="kh">しまう</h3><div class="cs"><button type="button" class="ch" data-ad="shelf">本だな<small>60×30</small></button><button type="button" class="ch" data-ad="chest">たんす<small>80×45</small></button><button type="button" class="ch" data-ad="rack">ハンガーラック<small>90×45</small></button><button type="button" class="ch" data-ad="cup">食器だな<small>80×45</small></button></div><h3 class="kh">家電</h3><div class="cs"><button type="button" class="ch" data-ad="fri">冷蔵庫<small>60×65</small></button><button type="button" class="ch" data-ad="wash">洗濯機<small>60×60</small></button><button type="button" class="ch" data-ad="micro">レンジ台<small>60×45</small></button></div><h3 class="kh">そのほか</h3><div class="cs"><button type="button" class="ch" data-ad="free">そのほか<small>60×60</small></button><button type="button" class="ch" data-ad="pil">柱・使えない所<small>50×50</small></button></div></div></div><div class="opts"><div><div class="lbl">通り道の幅 <button type="button" class="i" data-tip="最初に置いたドアから、この幅の人が歩いて行ける所を緑色でぬります。45cmは体を横にして通る、60cmはふつうに歩く、80cmは荷物を持って通るくらいのめやすです。" aria-label="説明">i</button></div><div class="md n3"><label><input type="radio" name="pw" id="w1" value="45"><span>45cm</span><small>横向き</small></label><label><input type="radio" name="pw" id="w2" value="60" checked><span>60cm</span><small>ふつう</small></label><label><input type="radio" name="pw" id="w3" value="80"><span>80cm</span><small>荷物あり</small></label></div></div><label class="ckb"><input type="checkbox" id="sh" checked> 通れる所を緑色で見せる</label></div><div class="opts"><div><div class="lbl">置いたもの <button type="button" class="i" data-tip="名前を押すと、図の中でえらべます。小さくて押しにくいときに使ってください。" aria-label="説明">i</button></div><div id="li" class="cs"></div></div></div><button type="button" class="ghost sm" id="dp">この案を消す</button></div>
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>「入ると思ったのに」をなくす</h2>
+<p>段ボールをほどいて、組み立てたベッドを押しこむ。ぴったり入ってほっとしたのに、クローゼットの戸が途中で止まる。家具選びの失敗は、<b>置けるかどうか</b>より、<b>置いたあとに動けるかどうか</b>で起こりがちです。このページでは、部屋の図の上で家具を指で動かして、すきまや通り道を先に確かめられます。</p>
+<h3>測っておきたい4つの場所</h3>
+<ul><li><b>部屋のたて・横</b>: かべの下の<mark class="t">幅木（はばき）</mark>が1cmほど出ていることがあります。床の近くで測りましょう。</li><li><b>ドアの幅と開く向き</b>: 内がわに開くドアは、開く場所に物を置けません。</li><li><b>窓とコンセントの位置</b>: 部屋のすみから何cmかをメモします。</li><li><b>柱や、天井が低い所</b>: 「柱・使えない所」を置いて、ふさいでおきます。L字の部屋も、同じように作れます。</li></ul>
+<h3>通り道のめやす</h3>
+<div class="tw"><table class="al"><tr><th>幅</th><th>できること</th></tr><tr><td>45cm</td><td>体を横にして通る</td></tr><tr><td>60cm</td><td>1人がふつうに歩く</td></tr><tr><td>80cm</td><td>荷物やせんたくかごを持って歩く</td></tr><tr><td>110cmくらい</td><td>2人がすれちがう</td></tr></table></div>
+<p><mark class="k">ドアからベッド・つくえ・クローゼットまで、60cmの道がつながっているか</mark>を見ると、くらしやすさがわかります。図の緑色の所が、えらんだ幅で歩いて行ける場所です。</p>
+<h3>家具の前にも、すきまがいる</h3>
+<p>たんすは引き出しを引いて立つので75cmくらい、つくえはいすを引くので70cmくらいがめやす。このツールでは<mark class="t">前のあき</mark>として家具ごとに入れてあり、足りないとお知らせします。数字は、使う人や家具に合わせて変えられます。</p>
+<h3>広く見せるコツ</h3>
+<ul><li><b>背の高い家具は、入口から見えにくいかべ</b>によせる。</li><li><b>窓をふさがない</b>。光が入ると、奥まで広く見えます。</li><li><b>家具は床の3分の1くらいまで</b>。ものがふえる分も残しておきます。</li></ul>
+<h3>よくある質問</h3>
+<p><b>同じ6畳でも、広さがちがう？</b><br>畳の大きさは地域や建物で変わります。ここの「6畳」は364×273cm（1畳＝182×91cm）で作っています。団地などではもっとせまいこともあるので、<mark class="k">買う前には必ず実際の部屋を測ってください。</mark></p>
+<p><b>家具は部屋まで運べる？</b><br>この図では調べられません。玄関・ろうか・階段・エレベーターの幅と高さを、梱包の大きさとくらべておきましょう。</p>
+<p class="note">家具の大きさ、通り道、前のあきの数字は、よくあるサイズをもとにしためやすです（2026年12月）。高さや、地震でたおれる向きは調べていません。背の高い家具は固定し、ねる場所や出口の前にたおれない置き方にしてください。部屋の図は端末の中だけに残ります。</p>
+<p>カーテンは<a href="curtain.html">カーテンのサイズ選び</a>、テレビは<a href="tv-size.html">テレビのサイズ</a>、引っこしのお金は<a href="hikkoshi.html">初期費用の計算</a>でどうぞ。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>部屋の広さを入れるか、「6畳」などを押します。</li><li>「足す」でドア・窓・家具を置き、指で動かします。大きさは図の下で直せます。</li><li>色つきの文字とチェックで、重なりや通れない所を見ます。</li></ol>
+  <div class="tips">💡 「コピーして別の案」で、置き方を6つまで作ってくらべられます。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+const $=id=>document.getElementById(id),KEY='benri-heya-v1',memo=()=>{try{return localStorage.getItem('bt-memo-off')!=='1'}catch{return false}},esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+// 家具 [名前, 幅, 奥行き, 前にあけたい幅, 色, 組]。t＝背が高い（窓をふさぐ）
+const F={bed1:['ベッド（シングル）',100,200,0,'#bfdbfe','ねる'],bed2:['ベッド（セミダブル）',120,200,0,'#bfdbfe','ねる'],bed3:['ベッド（ダブル）',140,200,0,'#bfdbfe','ねる'],futon:['ふとん',100,210,0,'#dbeafe','ねる'],
+desk:['つくえ',100,60,70,'#fed7aa','つくえ・いす'],chair:['いす',50,50,0,'#fdba74','つくえ・いす'],din2:['食卓（2人）',75,75,0,'#fed7aa','つくえ・いす'],din4:['食卓（4人）',120,75,0,'#fed7aa','つくえ・いす'],low:['ローテーブル',80,50,0,'#fed7aa','つくえ・いす'],
+sofa1:['ソファ（1人）',80,80,30,'#c7d2fe','くつろぐ'],sofa2:['ソファ（2人）',140,80,30,'#c7d2fe','くつろぐ'],tv:['テレビ台',120,40,0,'#cbd5e1','くつろぐ'],rug:['ラグ',140,200,0,'#fef3c7','くつろぐ'],plant:['植物',35,35,0,'#bbf7d0','くつろぐ'],
+shelf:['本だな',60,30,50,'#ddd6fe','しまう',1],chest:['たんす',80,45,75,'#ddd6fe','しまう',1],rack:['ハンガーラック',90,45,50,'#ddd6fe','しまう',1],cup:['食器だな',80,45,75,'#ddd6fe','しまう',1],
+fri:['冷蔵庫',60,65,60,'#e2e8f0','家電',1],wash:['洗濯機',60,60,50,'#e2e8f0','家電',1],micro:['レンジ台',60,45,60,'#e2e8f0','家電',1],free:['そのほか',60,60,0,'#fecdd3','そのほか'],pil:['柱・使えない所',50,50,0,'#94a3b8','そのほか']};
+// かべに付くもの [名前, 幅, 前にあけたい幅]
+const K={door:['ドア（内がわに開く）',80,0],doorO:['ドア（外がわに開く）',80,0],slide:['引き戸',80,0],win:['窓',160,0],clo:['クローゼット',160,60],out:['コンセント',12,0]};
+const JO=[['4.5畳',273,273],['6畳',364,273],['8畳',364,364],['10畳',455,364],['12畳',546,364]];
+const EX={n:'6畳の1人部屋',w:364,d:273,it:[{t:'door',s:2,p:270,w:80,h:1},{t:'win',s:3,p:60,w:160},{t:'clo',s:1,p:20,w:120,f:60},{t:'rug',x:120,y:70,w:130,d:110,r:0},{t:'bed1',x:0,y:0,w:100,d:200,r:90},{t:'desk',x:0,y:213,w:100,d:60,r:180,f:70},{t:'chair',x:25,y:178,w:45,d:45,r:0},{t:'low',x:150,y:108,w:70,d:45,r:0},{t:'shelf',x:105,y:243,w:60,d:30,r:180,f:50}]};
+let S={c:0,pw:60,pl:[{n:'案1',w:0,d:0,it:[]}]},sel=null,hist=[],step=10,drag=null,seq=1;try{const a=JSON.parse(localStorage.getItem(KEY));if(a&&Array.isArray(a.pl)&&a.pl.length&&memo())S=a}catch{}S.c=cl(S.c|0,0,S.pl.length-1);
+const set=(e,h)=>{if(e._h!==h){e._h=h;e.innerHTML=h}};
+const P=()=>S.pl[S.c],save=()=>{if(memo())try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}},ok=()=>P().w>=100&&P().d>=100,fix=i=>i.t in K,nm=i=>i.n||(fix(i)?K[i.t][0]:F[i.t][0]).replace(/（.*/,'');
+const push=()=>{hist.push(JSON.stringify(P()));if(hist.length>40)hist.shift()},ids=()=>S.pl.forEach(p=>p.it.forEach(i=>i.id=seq++));ids();
+// ---- 四角の計算。x,y は回したあとの左上（cm） ----
+const box=i=>{const q=i.r%180;return{x:i.x,y:i.y,w:q?i.d:i.w,h:q?i.w:i.d}},hit=(a,b)=>a.x<b.x+b.w-.01&&b.x<a.x+a.w-.01&&a.y<b.y+b.h-.01&&b.y<a.y+a.h-.01;
+const front=(b,s,f)=>s===0?{x:b.x,y:b.y+b.h,w:b.w,h:f}:s===1?{x:b.x-f,y:b.y,w:f,h:b.h}:s===2?{x:b.x,y:b.y-f,w:b.w,h:f}:{x:b.x+b.w,y:b.y,w:f,h:b.h};
+const wbox=i=>{const p=P();return i.s===0?{x:i.p,y:0,w:i.w,h:0}:i.s===1?{x:p.w,y:i.p,w:0,h:i.w}:i.s===2?{x:i.p,y:p.d,w:i.w,h:0}:{x:0,y:i.p,w:0,h:i.w}};
+const flat=i=>i.t==='rug',tuck=(a,b)=>[a,b].some(i=>i.t==='chair')&&[a,b].some(i=>/^(desk|din|low)/.test(i.t)),fu=()=>P().it.filter(i=>!fix(i));
+// となりの物かかべまでのすきま。s＝0下 1左 2上 3右
+function gap(i,s){const p=P(),b=box(i);let g=[p.d-b.y-b.h,b.x,b.y,p.w-b.x-b.w][s],who='かべ';for(const o of fu()){if(o===i||flat(o)||tuck(i,o))continue;const c=box(o),v=s%2===0;if(v?!(c.x<b.x+b.w-.01&&b.x<c.x+c.w-.01):!(c.y<b.y+b.h-.01&&b.y<c.y+c.h-.01))continue;const e=[c.y-b.y-b.h,b.x-c.x-c.w,b.y-c.y-c.h,c.x-b.x-b.w][s];if(e>-.01&&e<g){g=e;who=nm(o)}}return[Math.max(0,g),who]}
+const clampI=i=>{const p=P();if(fix(i)){const L=i.s%2?p.d:p.w;i.w=Math.min(i.w,L);i.p=cl(i.p,0,L-i.w);return}const b=box(i);i.x=cl(i.x,0,Math.max(0,p.w-b.w));i.y=cl(i.y,0,Math.max(0,p.d-b.h))};
+const hinge=i=>{const b=wbox(i),far=!!i.h;return i.s%2?{x:b.x,y:b.y+(far?i.w:0)}:{x:b.x+(far?i.w:0),y:b.y}};
+// ---- 通り道。人が通る幅の丸が、ドアから動ける所を1cmごとに調べる ----
+function reach(){const p=P(),W=p.w,D=p.d,r=S.pw/2-.5,X=W+1,ob=fu().filter(i=>!flat(i)).map(box),fr=new Uint8Array(X*(D+1));for(let y=0;y<=D;y++){if(y<r||y>D-r)continue;for(let x=0;x<=W;x++)if(x>=r&&x<=W-r)fr[y*X+x]=1}
+  for(const b of ob){const R=r*r;for(let y=Math.max(0,Math.ceil(b.y-r));y<=Math.min(D,b.y+b.h+r);y++)for(let x=Math.max(0,Math.ceil(b.x-r));x<=Math.min(W,b.x+b.w+r);x++){const dx=Math.max(b.x-x,0,x-b.x-b.w),dy=Math.max(b.y-y,0,y-b.y-b.h);if(dx*dx+dy*dy<R-.01)fr[y*X+x]=0}}
+  const ds=p.it.filter(i=>/^(door|doorO|slide)$/.test(i.t)),q=[];if(!ds.length)return null;const f=ds[0],b=wbox(f),z=front(b,f.s,S.pw/2+15);
+  for(let y=Math.max(0,z.y);y<=Math.min(D,z.y+z.h);y++)for(let x=Math.max(0,z.x);x<=Math.min(W,z.x+z.w);x++){const k=Math.round(y)*X+Math.round(x);if(fr[k]===1){fr[k]=2;q.push(k)}}
+  while(q.length){const k=q.pop(),x=k%X;if(x>0&&fr[k-1]===1){fr[k-1]=2;q.push(k-1)}if(x<W&&fr[k+1]===1){fr[k+1]=2;q.push(k+1)}if(k>=X&&fr[k-X]===1){fr[k-X]=2;q.push(k-X)}if(k+X<fr.length&&fr[k+X]===1){fr[k+X]=2;q.push(k+X)}}
+  let path='',any=0;for(let y=0;y<=D;y+=2){let a=-1;for(let x=0;x<=X;x++){const o=x<X&&fr[y*X+x]===2;if(o&&a<0)a=x;if(!o&&a>=0){path+=`M${a} ${y}H${x-1+.1}`;a=-1;any=1}}}
+  const lim=S.pw/2+12,near=b=>{for(let y=Math.max(0,Math.floor(b.y-lim));y<=Math.min(D,b.y+b.h+lim);y++)for(let x=Math.max(0,Math.floor(b.x-lim));x<=Math.min(W,b.x+b.w+lim);x++)if(fr[y*X+x]===2){const dx=Math.max(b.x-x,0,x-b.x-b.w),dy=Math.max(b.y-y,0,y-b.y-b.h);if(dx*dx+dy*dy<=lim*lim)return true}return false};
+  return{path,any,near,door:f}}
+function check(R){const p=P(),L=[],A=fu(),bad=new Set();const add=(k,t,...i)=>{L.push([k,t]);i.forEach(x=>bad.add(x.id))};
+  for(let a=0;a<A.length;a++)for(let b=a+1;b<A.length;b++)if(!flat(A[a])&&!flat(A[b])&&!tuck(A[a],A[b])&&hit(box(A[a]),box(A[b])))add(2,`<b>${esc(nm(A[a]))}</b>と<b>${esc(nm(A[b]))}</b>が重なっています。`,A[a],A[b]);
+  for(const i of A){const b=box(i);if(b.w>p.w||b.h>p.d)add(2,`<b>${esc(nm(i))}</b>は、この向きでは部屋に入りません。`,i)}
+  for(const k of p.it.filter(fix)){const w=wbox(k);if(k.t==='door'){const z=front(w,k.s,k.w),h=hinge(k);for(const i of A){if(flat(i))continue;const b=box(i),dx=Math.max(b.x-h.x,0,h.x-b.x-b.w),dy=Math.max(b.y-h.y,0,h.y-b.y-b.h);if(hit(z,b)&&dx*dx+dy*dy<k.w*k.w-1)add(2,`<b>ドア</b>を開けると<b>${esc(nm(i))}</b>に当たります。`,i)}}
+    else if(k.t==='doorO'||k.t==='slide'){for(const i of A)if(!flat(i)&&hit(front(w,k.s,30),box(i)))add(2,`<b>${esc(nm(i))}</b>が<b>${nm(k)}</b>の前をふさいでいます。`,i)}
+    else if(k.t==='clo'){for(const i of A)if(!flat(i)&&hit(front(w,k.s,k.f||0),box(i)))add(1,`<b>${esc(nm(i))}</b>が、クローゼットの前（${k.f}cm）に入っています。`,i)}
+    else if(k.t==='win'){for(const i of A)if(F[i.t][6]&&hit(front(w,k.s,15),box(i)))add(0,`<b>${esc(nm(i))}</b>が窓をふさぎそうです。`)}}
+  for(const i of A)if(i.f){const[g,w]=gap(i,i.r/90);if(g<i.f-.01)add(1,`<b>${esc(nm(i))}</b>の前が${Math.round(g)}cmです（あけたい幅 ${i.f}cm。${w==='かべ'?'かべ':esc(w)}まで）。`,i)}
+  if(R){if(!R.any)add(1,`ドアの前に、幅${S.pw}cmで立てる所がありません。`);else{for(const i of A)if(!/^(rug|chair|pil|plant)$/.test(i.t)&&!R.near(box(i)))add(1,`<b>${esc(nm(i))}</b>まで、幅${S.pw}cmの通り道がありません。`,i);for(const k of p.it)if(k!==R.door&&/^(door|doorO|slide|clo)$/.test(k.t)&&!R.near(wbox(k)))add(1,`もう1つの<b>${nm(k)}</b>まで、幅${S.pw}cmの通り道がありません。`.replace('もう1つの<b>クローゼット','<b>クローゼット'))}}
+  L.sort((a,b)=>b[0]-a[0]);return{L,bad}}
+// ---- 絵 ----
+const DEC={bed:(w,d)=>`<rect x="${w*.14}" y="8" width="${w*.72}" height="${Math.min(34,d*.18)}" rx="6" fill="#fff" opacity=".9"/><path d="M0 ${d*.3}H${w}" stroke="#1e293b" stroke-opacity=".25"/>`,sofa:(w,d)=>`<path d="M0 ${d*.28}H${w}M${w*.1} ${d*.28}V${d}M${w*.9} ${d*.28}V${d}" stroke="#1e293b" stroke-opacity=".25" fill="none"/>`,chair:(w,d)=>`<path d="M4 6H${w-4}" stroke="#9a3412" stroke-width="6" stroke-linecap="round"/>`,tv:(w,d)=>`<rect x="${w*.12}" y="${d*.25}" width="${w*.76}" height="6" fill="#1e293b"/>`,desk:(w,d)=>`<path d="M${w*.3} ${d-4}H${w*.7}" stroke="#9a3412" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/>`,box:(w,d)=>`<path d="M4 ${d-5}H${w-4}" stroke="#1e293b" stroke-opacity=".35" stroke-width="3"/>`,plant:(w,d)=>`<circle cx="${w/2}" cy="${d/2}" r="${Math.min(w,d)*.36}" fill="#22c55e" opacity=".55"/>`,pil:(w,d)=>`<path d="M0 0L${w} ${d}M${w} 0L0 ${d}" stroke="#fff" stroke-opacity=".7"/>`};
+const dec=t=>/^(bed|futon)/.test(t)?DEC.bed:/^sofa/.test(t)?DEC.sofa:F[t][3]&&t!=='desk'?DEC.box:DEC[t];
+function draw(o){const p=P(),m=26,W=p.w,D=p.d,u=(W+m*2)/350,ed=!o.out,R=o.R,bad=o.bad||new Set();let s=`<rect x="-10" y="-10" width="${W+20}" height="${D+20}" fill="#475569"/><rect width="${W}" height="${D}" fill="#fff"/>`;
+  if(R&&R.path&&S.sh!==0)s+=`<path d="${R.path}" stroke="#bbf7d0" stroke-width="${S.pw}" stroke-linecap="round" fill="none"/>`;
+  let g='';for(let x=50;x<W;x+=50)g+=`M${x} 0V${D}`;for(let y=50;y<D;y+=50)g+=`M0 ${y}H${W}`;s+=`<path d="${g}" stroke="#64748b" stroke-opacity=".16" fill="none"/>`;
+  for(const i of p.it.filter(fix)){const b=wbox(i),on=ed&&i.id===sel,v=i.s%2,out=i.s===0||i.s===3?-1:1,q=v?{x:out<0?-10:W,y:b.y,w:10,h:i.w}:{x:b.x,y:out<0?-10:D,w:i.w,h:10};let t='';
+    if(i.t==='win')t=`<rect x="${q.x}" y="${q.y}" width="${q.w}" height="${q.h}" fill="#e0f2fe" stroke="#0284c7"/><path d="${v?`M${q.x+5} ${q.y}V${q.y+q.h}`:`M${q.x} ${q.y+5}H${q.x+q.w}`}" stroke="#0284c7"/>`;
+    else if(i.t==='out')t=`<rect x="${q.x}" y="${q.y}" width="${q.w}" height="${q.h}" fill="#fde047" stroke="#a16207"/>`;
+    else if(i.t==='clo'){const f=front(b,i.s,i.f||0);t=`<rect x="${f.x}" y="${f.y}" width="${f.w}" height="${f.h}" fill="#a78bfa" fill-opacity=".1" stroke="#7c3aed" stroke-dasharray="5 4" stroke-opacity=".6"/><rect x="${q.x}" y="${q.y}" width="${q.w}" height="${q.h}" fill="#ddd6fe" stroke="#7c3aed"/>`}
+    else{t=`<rect x="${q.x}" y="${q.y}" width="${q.w}" height="${q.h}" fill="#fff" stroke="#b45309"/>`;if(i.t==='slide')t+=`<path d="${v?`M${q.x+3} ${q.y}v${i.w*.55}M${q.x+7} ${q.y+i.w*.45}v${i.w*.55}`:`M${q.x} ${q.y+3}h${i.w*.55}M${q.x+i.w*.45} ${q.y+7}h${i.w*.55}`}" stroke="#b45309" stroke-width="2"/>`;
+      else{const h=hinge(i),far=v?{x:h.x,y:i.h?b.y:b.y+i.w}:{x:i.h?b.x:b.x+i.w,y:h.y},dir=(i.t==='door'?-1:1)*out,tip=v?{x:h.x+dir*i.w,y:h.y}:{x:h.x,y:h.y+dir*i.w},c=(tip.x-h.x)*(far.y-h.y)-(tip.y-h.y)*(far.x-h.x)>0?1:0;t+=i.t==='door'?`<path d="M${h.x} ${h.y}L${tip.x} ${tip.y}A${i.w} ${i.w} 0 0 ${c} ${far.x} ${far.y}Z" fill="#f59e0b" fill-opacity=".13" stroke="#b45309" stroke-width="1.5"/>`:''}}
+    const ps=Math.max(0,22*u-10)/2;s+=`<g data-i="${i.id}" class="mv">${t}<rect x="${q.x-(v?ps+6:0)}" y="${q.y-(v?0:ps+6)}" width="${q.w+(v?ps*2+12:0)}" height="${q.h+(v?0:ps*2+12)}" fill="transparent"${on?` stroke="#2563eb" stroke-width="${2.4*u}"`:''}/></g>`}
+  const O=fu().slice().sort((a,b)=>flat(b)-flat(a)||(a.t==='chair')-(b.t==='chair')||0);
+  for(const i of O){const b=box(i),on=ed&&i.id===sel,e=ed&&bad.has(i.id),d=dec(i.t),t=nm(i).replace(/（.*/,''),tall=!flat(i)&&b.h>b.w*1.25,L=tall?b.h:b.w,H=tall?b.w:b.h,len=[...t].reduce((a,c)=>a+(c.charCodeAt(0)<256?.6:1),0),fs=Math.min(12*u,L*.92/len,H*.62),cx=b.x+b.w/2,cy=b.y+b.h/2,ty=flat(i)?b.y+b.h-10*u:cy;
+    if(on&&i.f){const f=front(b,i.r/90,i.f);s+=`<rect x="${f.x}" y="${f.y}" width="${f.w}" height="${f.h}" fill="#2563eb" fill-opacity=".08" stroke="#2563eb" stroke-opacity=".5" stroke-dasharray="5 4"/>`}
+    s+=`<g data-i="${i.id}" class="mv"><g transform="translate(${cx} ${cy}) rotate(${i.r}) translate(${-i.w/2} ${-i.d/2})"><rect width="${i.w}" height="${i.d}" rx="${flat(i)?2:4}" fill="${F[i.t][4]}" stroke="${on?'#2563eb':e?'#dc2626':'#475569'}" stroke-width="${on||e?2.6*u:1.2}"${flat(i)?' stroke-dasharray="6 4"':''}/>${d?d(i.w,i.d):''}</g>${fs>3?`<text x="${cx}" y="${ty}" font-size="${fs}" text-anchor="middle" dominant-baseline="central" fill="#1e293b" font-weight="700"${tall?` transform="rotate(90 ${cx} ${cy})"`:''}>${esc(t)}</text>`:''}${b.w<30*u||b.h<30*u?`<rect x="${cx-Math.max(b.w,30*u)/2}" y="${cy-Math.max(b.h,30*u)/2}" width="${Math.max(b.w,30*u)}" height="${Math.max(b.h,30*u)}" fill="transparent"/>`:''}</g>`}
+  // えらんだ物から、まわりまでのすきま
+  const it=ed&&p.it.find(i=>i.id===sel);if(it&&!fix(it)){const b=box(it),mx=b.x+b.w/2,my=b.y+b.h/2,E=[[mx,b.y+b.h,0,1],[b.x,my,-1,0],[mx,b.y,0,-1],[b.x+b.w,my,1,0]];E.forEach(([x,y,a,c],k)=>{const n=Math.round(gap(it,k)[0]);if(n<1)return;const X=x+a*n,Y=y+c*n,tx=(x+X)/2,ty=(y+Y)/2,w=(String(n).length*7.4+8)*u;s+=`<g pointer-events="none"><path d="M${x} ${y}L${X} ${Y}" stroke="#2563eb" stroke-width="${1.6*u}"/><rect x="${tx-w/2}" y="${ty-8*u}" width="${w}" height="${16*u}" rx="${4*u}" fill="#2563eb"/><text x="${tx}" y="${ty}" font-size="${12*u}" fill="#fff" font-weight="700" text-anchor="middle" dominant-baseline="central">${n}</text></g>`})}
+  else if(it){const b=wbox(it),v=it.s%2,L=v?D:W;[[0,it.p],[it.p+it.w,L]].forEach(([a,c])=>{const n=Math.round(c-a);if(n<1)return;const z=(a+c)/2,x=v?(it.s===1?W-16*u:16*u):z,y=v?z:it.s===2?D-12*u:12*u,w=(String(n).length*7.4+8)*u;s+=`<g pointer-events="none"><rect x="${x-w/2}" y="${y-8*u}" width="${w}" height="${16*u}" rx="${4*u}" fill="#2563eb"/><text x="${x}" y="${y}" font-size="${12*u}" fill="#fff" font-weight="700" text-anchor="middle" dominant-baseline="central">${n}</text></g>`})}
+  s+=`<g font-size="${10.5*u}" fill="#475569" text-anchor="middle" font-weight="700"><text x="${W/2}" y="${-10-4*u}">${W}cm</text><text transform="translate(${-10-4*u} ${D/2}) rotate(-90)">${D}cm</text></g>`;
+  const t=10+16*u;return{s,x:-t,y:-t,w:W+t+16,h:D+t+20}}
+let RC=null,CK={L:[],bad:new Set()};
+function paint(){const o=draw({R:drag?null:RC,bad:CK.bad});$('sv').innerHTML=`<svg id="pl" viewBox="${o.x} ${o.y} ${o.w} ${o.h}" role="img" aria-label="部屋の図" font-family="sans-serif">${o.s}</svg>`}
+function render(){const p=P(),k=ok();$('bd').hidden=!k;$('em').hidden=k;tabs();if(!k)return;RC=reach();CK=check(RC);paint();panel();
+  const A=CK.L,r=A.filter(x=>x[0]===2).length,y=A.length-r,fa=fu().filter(i=>!flat(i)&&i.t!=='pil').reduce((a,i)=>a+i.w*i.d,0),pa=fu().filter(i=>i.t==='pil').reduce((a,i)=>a+i.w*i.d,0),ar=p.w*p.d-pa;
+  $('st').className='stt '+(r?'r':y?'y':'g');$('st').textContent=!fu().length?'下の「足す」から、家具を置いてみましょう。':r?`× 直したい所が${r}つあります`:y?`△ 気になる所が${y}つあります`:'○ 重なりや、通れない所はありません';
+  $('ck').innerHTML=(A.length?`<ul class="cl">${A.map(x=>`<li class="${'gyr'[x[0]]}">${x[1]}</li>`).join('')}</ul>`:fu().length?'<p>重なり・ドア・通り道は、だいじょうぶそうです。</p>':'')+(RC?'':'<p class="note">ドアを置くと、通り道も調べられます。</p>')+(fa?`<p class="note">家具がしめる広さ: 床の約${Math.round(fa/ar*100)}％（${(p.w*p.d/1e4).toFixed(1)}m²の部屋）。3分の1くらいまでだと、すっきり見えやすいと言われます。</p>`:'');save()}
+function tabs(){set($('pt'),S.pl.map((p,i)=>`<button type="button" data-p="${i}" class="${i===S.c?'on':''}" aria-pressed="${i===S.c}">${esc(p.n)}</button>`).join('')+(S.pl.length<6?'<button type="button" data-p="+">＋ コピーして別の案</button>':''));if(document.activeElement!==$('rw'))$('rw').value=P().w||'';if(document.activeElement!==$('rd'))$('rd').value=P().d||'';$('un').disabled=!hist.length}
+function panel(){const i=P().it.find(x=>x.id===sel);$('pn').hidden=!i;set($('li'),P().it.map(x=>`<button type="button" data-s="${x.id}" class="${x.id===sel?'on':''}">${esc(nm(x))}</button>`).join(''));if(!i)return;const k=fix(i),A=document.activeElement;if(A!==$('en'))$('en').value=i.n||'';$('en').placeholder=nm({...i,n:''});for(const[e,v]of[['ew','w'],['ed','d'],['ef','f']])if(A!==$(e))$(e).value=i[v]||'';$('d-ed').hidden=k;$('d-ef').hidden=k&&i.t!=='clo';$('rt').textContent=k?'開く向き':'90°回す';$('rt').hidden=k&&!/^door/.test(i.t);$('nt').textContent=k?'指で動かすと、近いかべにくっつきます。':'青い数字は、となりの物やかべまでのすきま（cm）です。'}
+// ---- 動かす ----
+const pt=e=>{const v=$('pl'),m=v.getScreenCTM().inverse(),q=new DOMPoint(e.clientX,e.clientY).matrixTransform(m);return q};
+function snap(i,x,y){const p=P(),b=box(i),q=8;let nx=Math.round(x),ny=Math.round(y),bx=q,by=q;const X=[0,p.w-b.w],Y=[0,p.d-b.h];for(const o of fu()){if(o===i||flat(o)||flat(i)||tuck(i,o))continue;const c=box(o);if(y<c.y+c.h+20&&c.y<y+b.h+20)X.push(c.x-b.w,c.x+c.w,c.x,c.x+c.w-b.w);if(x<c.x+c.w+20&&c.x<x+b.w+20)Y.push(c.y-b.h,c.y+c.h,c.y,c.y+c.h-b.h)}for(const v of X)if(Math.abs(v-x)<bx){bx=Math.abs(v-x);nx=v}for(const v of Y)if(Math.abs(v-y)<by){by=Math.abs(v-y);ny=v}i.x=nx;i.y=ny;clampI(i)}
+function stick(i,q){const p=P(),d=[q.y,p.w-q.x,p.d-q.y,q.x],s=d.indexOf(Math.min(...d)),L=s%2?p.d:p.w;if(i.w>L)return;i.s=s;let v=Math.round((s%2?q.y:q.x)-i.w/2);if(v<8)v=0;if(v>L-i.w-8)v=L-i.w;i.p=v;clampI(i)}
+$('sv').addEventListener('touchstart',e=>{if(e.target.closest('.mv'))e.preventDefault()},{passive:false});$('sv').addEventListener('touchmove',e=>{if(drag)e.preventDefault()},{passive:false});
+$('sv').addEventListener('pointerdown',e=>{if(drag)return;const g=e.target.closest('.mv');if(!g){if(sel!==null){sel=null;paint();panel()}return}e.preventDefault();if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();const i=P().it.find(x=>x.id===+g.dataset.i),q=pt(e);sel=i.id;drag={i,id:e.pointerId,dx:q.x-(i.x||0),dy:q.y-(i.y||0),sx:e.clientX,sy:e.clientY,mv:0,b:JSON.stringify(P())};$('sv').setPointerCapture(e.pointerId)}); // ここで描きなおすと、iPhoneなどで指の下の絵が入れかわり、ページが動いてしまう
+$('sv').addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;if(!drag.mv&&Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)<5)return;drag.mv=1;const q=pt(e);if(fix(drag.i))stick(drag.i,q);else snap(drag.i,q.x-drag.dx,q.y-drag.dy);paint()});
+const up=e=>{if(!drag||e.pointerId!==drag.id)return;if(drag.mv){hist.push(drag.b);if(hist.length>40)hist.shift()}drag=null;render()};$('sv').addEventListener('pointerup',up);$('sv').addEventListener('pointercancel',up);
+const cur=()=>P().it.find(x=>x.id===sel);
+$('rt').onclick=()=>{const i=cur();if(!i)return;push();if(fix(i))i.h=i.h?0:1;else{const b=box(i),cx=b.x+b.w/2,cy=b.y+b.h/2;i.r=(i.r+90)%360;const n=box(i);i.x=Math.round(cx-n.w/2);i.y=Math.round(cy-n.h/2);clampI(i)}render()};
+$('cp').onclick=()=>{const i=cur();if(!i)return;push();const n={...i,id:seq++};if(fix(n)){n.p+=20;clampI(n)}else place(n);P().it.push(n);sel=n.id;render()};
+$('dl').onclick=()=>{if(!cur())return;push();P().it=P().it.filter(x=>x.id!==sel);sel=null;render()};
+document.querySelectorAll('[data-mv]').forEach(b=>b.onclick=()=>{const i=cur();if(!i)return;push();const[x,y]=b.dataset.mv.split(',').map(Number);if(fix(i))i.p+=(i.s%2?y:x)*step;else{i.x+=x*step;i.y+=y*step}clampI(i);render()});
+$('sp').onclick=()=>{step=step===10?1:10;$('sp').textContent=step+'cm'};
+for(const[e,v]of[['en','n'],['ew','w'],['ed','d'],['ef','f']]){$(e).onfocus=()=>{$(e)._b=JSON.stringify(P())};$(e).oninput=()=>{const i=cur();if(!i)return;if($(e)._b){hist.push($(e)._b);$(e)._b=''}if(v==='n')i.n=$(e).value.slice(0,12);else{const x=Math.min(1000,Math.round(+$(e).value||0));if(v==='f')i.f=x;else if(x>=5){i[v]=x}else return}render()};$(e).onchange=()=>{const i=cur();if(i){clampI(i);render()}}}
+$('li').onclick=e=>{const b=e.target.closest('[data-s]');if(b){sel=+b.dataset.s;paint();panel();$('st').scrollIntoView({block:'nearest'})}};
+// あいている所をさがして置く。かべぎわを先に
+function place(n){const p=P(),A=fu().filter(i=>!flat(i)&&i.id!==n.id),B=A.map(box),Z=p.it.filter(i=>/^(door|doorO|slide|clo)$/.test(i.t)).map(i=>front(wbox(i),i.s,i.t==='door'?i.w:i.f||40)),Y=A.filter(i=>i.f&&!tuck(i,n)).map(i=>front(box(i),i.r/90,i.f)),r0=n.r;let best=null;
+  if(n.t==='chair')for(const d of A.filter(i=>/^(desk|din)/.test(i.t)))for(let k=0;k<(d.t==='desk'?1:4);k++){const s=(d.r/90+k)%4,f=front(box(d),s,0),q={x:s%2?(s===1?f.x-n.w+10:f.x-10):f.x+f.w/2-n.w/2,y:s%2?f.y+f.h/2-n.d/2:s===0?f.y-10:f.y-n.d+10,w:n.w,h:n.d};if(q.x>=0&&q.y>=0&&q.x+q.w<=p.w&&q.y+q.h<=p.d&&!A.some(i=>i!==d&&hit(q,box(i)))){n.x=Math.round(q.x);n.y=Math.round(q.y);n.r=(s*90+180)%360;return true}}
+  for(const r of flat(n)?[r0,(r0+90)%360]:[0,90,180,270]){n.r=r;const b=box(n),s=r/90,W=p.w-b.w,D=p.d-b.h;for(let y=0;y<=D;y+=5)for(let x=0;x<=W;x+=5){const q={x,y,w:b.w,h:b.h};if([...B,...Z].some(c=>hit(q,c)))continue;const z=n.f&&front(q,s,n.f);let e=[y,W-x,D-y,x][s]*2+Math.min(x,W-x)+Math.min(y,D-y)+(r===r0?0:4);if(Y.some(c=>hit(q,c)))e+=300;if(z&&(z.x<0||z.y<0||z.x+z.w>p.w||z.y+z.h>p.d||B.some(c=>hit(z,c))))e+=500;if(!best||e<best[0])best=[e,x,y,r]}}
+  if(best){[,n.x,n.y,n.r]=best;return true}n.r=r0;const b=box(n);n.x=Math.max(0,Math.round((p.w-b.w)/2));n.y=Math.max(0,Math.round((p.d-b.h)/2));return false}
+document.querySelectorAll('[data-ad]').forEach(b=>b.onclick=()=>{const t=b.dataset.ad;push();let n;if(t in K){const p=P();n={t,s:0,p:0,w:Math.min(K[t][1],p.w,p.d),id:seq++};if(K[t][2])n.f=K[t][2];const U=p.it.filter(fix);out:for(const s of t.startsWith('win')?[0,3,1,2]:[2,1,3,0]){const L=s%2?p.d:p.w;for(let x=0;x<=L-n.w;x+=5)if(!U.some(o=>o.s===s&&x<o.p+o.w&&o.p<x+n.w)){n.s=s;n.p=x;break out}}}else{const f=F[t];n={t,x:0,y:0,w:f[1],d:f[2],r:0,id:seq++};if(f[3])n.f=f[3];place(n);clampI(n)}P().it.push(n);sel=n.id;render();$('st').scrollIntoView({block:'start',behavior:'smooth'})});
+$('un').onclick=()=>{if(!hist.length)return;S.pl[S.c]=JSON.parse(hist.pop());if(!cur())sel=null;render()};
+$('pt').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;if(b.dataset.p==='+'){const c=JSON.parse(JSON.stringify(P())),ns=S.pl.map(p=>p.n);let k=1;while(ns.includes('案'+k))k++;c.n='案'+k;c.it.forEach(i=>i.id=seq++);S.pl.push(c);S.c=S.pl.length-1}else S.c=+b.dataset.p;hist=[];sel=null;render();save()};
+let da=0;$('dp').onclick=()=>{if(!da){da=1;$('dp').textContent='もう一度押すと消えます';setTimeout(()=>{da=0;$('dp').textContent='この案を消す'},3000);return}da=0;$('dp').textContent='この案を消す';if(S.pl.length>1){S.pl.splice(S.c,1);S.c=Math.max(0,S.c-1)}else S.pl=[{n:'案1',w:0,d:0,it:[]}];hist=[];sel=null;render();save()};
+for(const[e,k]of[['rw','w'],['rd','d']]){$(e).oninput=()=>{P()[k]=Math.min(1200,Math.round(+$(e).value||0));render()};$(e).onchange=()=>{if(ok())P().it.forEach(clampI);$(e).value=P()[k]||'';render();save()}}
+$('jq').onclick=e=>{const b=e.target.closest('[data-j]');if(!b)return;const j=JO[+b.dataset.j];if(P().w)push();P().w=j[1];P().d=j[2];P().it.forEach(clampI);render()};
+$('ex').onclick=()=>{const e=JSON.parse(JSON.stringify(EX));e.n=P().n;e.it.forEach(i=>i.id=seq++);S.pl[S.c]=e;hist=[];sel=null;render()};
+document.querySelectorAll('input[name=pw]').forEach(r=>{r.checked=+r.value===S.pw;r.addEventListener('change',()=>{S.pw=+r.value;render()})});$('sh').checked=S.sh!==0;$('sh').onchange=()=>{S.sh=$('sh').checked?1:0;paint();save()};
+// ---- 画像 ----
+$('im').onclick=async()=>{const p=P(),o=draw({out:1,R:RC}),L=fu().filter(i=>i.t!=='pil').map(i=>`${nm(i)}　幅${i.w}×奥行き${i.d}cm`),W=1200,H=Math.round(W*o.h/o.w),rows=Math.ceil(L.length/2),T=H+90+rows*38+50,svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${T}" viewBox="0 0 ${W} ${T}" font-family="sans-serif"><rect width="${W}" height="${T}" fill="#fff"/><svg x="0" y="0" width="${W}" height="${H}" viewBox="${o.x} ${o.y} ${o.w} ${o.h}">${o.s}</svg><text x="40" y="${H+50}" font-size="32" font-weight="700" fill="#1e293b">${esc(p.n)}　${p.w}×${p.d}cm</text>${L.map((t,i)=>`<text x="${40+i%2*570}" y="${H+100+(i>>1)*38}" font-size="25" fill="#334155">${esc(t)}</text>`).join('')}</svg>`;
+  $('im').disabled=true;$('ms').textContent='画像を作っています…';try{const b=await new Promise((k,ng)=>{const im=new Image,u=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));im.onload=()=>{const c=document.createElement('canvas');c.width=W;c.height=T;c.getContext('2d').drawImage(im,0,0);URL.revokeObjectURL(u);c.toBlob(b=>b?k(b):ng(),'image/png')};im.onerror=ng;im.src=u}),f=new File([b],'heya.png',{type:'image/png'});let done=0;if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});done=1}catch(e){if(e.name==='AbortError')done=1}}if(!done){const a=document.createElement('a'),u=URL.createObjectURL(f);a.href=u;a.download=f.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),20000)}$('ms').textContent=done?'':'画像を保存しました。'}catch{$('ms').textContent='画像にできませんでした。'}$('im').disabled=false};
+render();
+
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
