@@ -36,6 +36,7 @@
     ['shobyo.html','傷病手当金・労災の計算','病気やけがで仕事を休むと、いくら・いつからもらえる？有給を使う日も考えて計算。バイトの労災にも対応！','money hoken','しょうびょうてあてきん 傷病手当金 労災 ろうさい 休業補償 休業給付 休職 きゅうしょく 病気 けが 入院 欠勤 健康保険 標準報酬月額 給付基礎日額 うつ病 通勤災害'],
     ['shussan.html','出産・育休のお金の計算','産休と育休で、いつ・いくらもらえる？予定日と月給から、出産手当金・一時金・育休の給付をまとめて計算。パパの育休も！','money hoken','しゅっさん 出産手当金 出産育児一時金 育児休業給付金 いくじきゅうぎょう 産休 さんきゅう 育休 いくきゅう 産後パパ育休 出生後休業支援給付金 妊娠 赤ちゃん 予定日 給付金'],
     ['kenpo-hikaku.html','国民健康保険と任意継続の比較','会社をやめたら、任意継続と国民健康保険のどっちが安い？年収と家族の人数から、いまと次の4月からの保険料をくらべます。会社都合の割引にも対応！','money hoken','こくみんけんこうほけん 国保 こくほ 国民健康保険料 任意継続 にんいけいぞく 健康保険 保険料 退職 会社をやめた 協会けんぽ 扶養 切りかえ'],
+    ['nenkin-menjo.html','学生納付特例・免除・追納の計算','国民年金を払えないとき、学生納付特例や免除は使える？将来の年金がいくら減るか、追納にいくらかかって何年で元がとれるかを計算！','money hoken','こくみんねんきん 国民年金 学生納付特例 がくせいのうふとくれい 学特 免除 めんじょ 納付猶予 追納 ついのう 未納 年金保険料 基礎年金 20歳 障害年金'],
     ['denki.html','電気代計算','家電のW数と使う時間から1日・1か月・1年の電気代、早見表も！','money','でんきだい 電気代 電気料金 でんき 家電 エアコン ドライヤー こたつ 電子レンジ ワット w kwh 節約 せつやく 一人暮らし'],
     ['jisa.html','時差計算・世界時計','日本時間⇔海外の時間、サマータイム対応、会議の時間合わせ表も！','date','じさ 時差 世界時計 せかいどけい 海外 かいがい 日本時間 現地時間 げんちじかん サマータイム 夏時間 留学 りゅうがく 海外旅行 ニューヨーク ロンドン 会議'],
     ['seikei.html','文字の整形','改行・空白の削除、文字の置きかえ、PDFからコピーした文のつなぎ直し','moji univ','もじのせいけい 整形 せいけい 改行 かいぎょう 削除 空白 くうはく スペース 置換 ちかん 置き換え おきかえ pdf コピー つなぐ 句読点 レポート es'],
@@ -270,6 +271,7 @@
   'shobyo.html':['#10b981',`<rect x="6" y="22" width="36" height="13" rx="3" fill="#fff"/><path d="M6 14v26M42 28v12" stroke="#fff" stroke-width="3" stroke-linecap="round"/><rect x="9" y="17" width="11" height="7" rx="3" fill="#a7f3d0"/><circle cx="33" cy="15" r="8.5" fill="#fde68a" stroke="#fff" stroke-width="2"/><text x="33" y="19.2" font-size="11.5" font-weight="800" fill="#b45309" text-anchor="middle" font-family="Arial">¥</text>`],
   'shussan.html':['#10b981',`<path d="M10 24h26a13 13 0 0 1-26 0z" fill="#fff"/><path d="M10 24a13 13 0 0 1 13-13v13z" fill="#a7f3d0"/><path d="M36 24l5-7" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="17" cy="40" r="3.4" fill="#fff"/><circle cx="29" cy="40" r="3.4" fill="#fff"/><circle cx="34" cy="12" r="7.5" fill="#fde68a" stroke="#fff" stroke-width="2"/><text x="34" y="16" font-size="10.5" font-weight="800" fill="#b45309" text-anchor="middle" font-family="Arial">¥</text>`],
   'kenpo-hikaku.html':['#10b981',`<rect x="6" y="10" width="16" height="22" rx="3" fill="#fff"/><rect x="26" y="10" width="16" height="22" rx="3" fill="#a7f3d0"/><path d="M14 14.5v7M10.5 18h7M34 14.5v7M30.5 18h7" stroke="#ef4444" stroke-width="2.8" stroke-linecap="round"/><path d="M10 27h8M30 27h8" stroke="#10b981" stroke-width="2" stroke-linecap="round"/><path d="M12 39h24M16 35.5L12 39l4 3.5M32 35.5l4 3.5-4 3.5" fill="none" stroke="#fde68a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>`],
+  'nenkin-menjo.html':['#10b981',`<rect x="8" y="8" width="25" height="32" rx="3" fill="#fff"/><path d="M13 15.5h15M13 21.5h15M13 27.5h8" stroke="#a7f3d0" stroke-width="2.8" stroke-linecap="round"/><circle cx="33" cy="32" r="9" fill="#fde68a" stroke="#fff" stroke-width="2.4"/><path d="M33 27v5.4l3.6 2.2" fill="none" stroke="#b45309" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`],
   'denki.html':['#10b981',`<path d="M27 5L13 27h10l-3 16 15-23H25z" fill="#fff" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/><circle cx="36" cy="36" r="8" fill="#fde68a"/><text x="36" y="40" font-size="10" font-weight="700" text-anchor="middle" fill="#047857" font-family="sans-serif">¥</text>`],
   'jisa.html':['#f97316',`<circle cx="22" cy="24" r="15" fill="#fff"/><path d="M7 24h30M22 9c-5 4-7 9-7 15s2 11 7 15M22 9c5 4 7 9 7 15s-2 11-7 15" fill="none" stroke="#fdba74" stroke-width="2"/><circle cx="35" cy="35" r="9" fill="#fff" stroke="#f97316" stroke-width="2"/><path d="M35 30v5l3 2" fill="none" stroke="#f97316" stroke-width="2.2" stroke-linecap="round"/>`],
   'seikei.html':['#8b5cf6',`<rect x="7" y="8" width="24" height="30" rx="3" fill="#fff"/><path d="M12 15h14M12 21h9M12 27h12" stroke="#c4b5fd" stroke-width="2.4" stroke-linecap="round"/><path d="M33 12l4 4-14 14-5 1 1-5z" fill="#fde68a" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M30 34h11M30 39h8" ${S}/>`],
@@ -440,8 +442,13 @@
   // [id, 名前, ひとこと, 代表のイラスト, [[小見出し, ツール], …]]
   const GENRE=[
     ['kyuryo','給料・バイト・税金','手取り、年収の壁、確定申告','nenshu-kabe',[['給料とバイト','tedori nenshu-kabe jikyu-gekkyu jisshitsu-jikyu kinmu-jikan bonus yukyu taishoku'],['税金','kakutei furusato juminzei iryohi']]],
+<<<<<<< HEAD
     ['kaimono','買い物・貯金・生活費','割引、割り勘、ローン','chokin',[['買い物','waribiki shohizei tanka tsuhan warikan gaika yubin'],['毎月のお金','kyuryobi seikatsuhi shokuhi denki subsc teiki gasoline hikkoshi ido'],['貯める・借りる','chokin tsumitate oshikatsu loan bunkatsu shogakukin'],['売る','furima nedan']]],
     ['hoken','もしものお金','保険、年金、相続','kougaku',[['仕事を休む・やめる','shitsugyo shobyo'],['病院・出産','kougaku shussan'],['保険料をくらべる','kenpo-hikaku'],['相続','touki souzokubun']]],
+=======
+    ['kaimono','買い物・貯金・生活費','割引、割り勘、ローン','chokin',[['買い物','waribiki shohizei tanka tsuhan warikan gaika yubin'],['毎月のお金','kyuryobi seikatsuhi shokuhi denki subsc teiki gasoline hikkoshi'],['貯める・借りる','chokin tsumitate oshikatsu loan bunkatsu shogakukin'],['売る','furima nedan']]],
+    ['hoken','もしものお金','保険、年金、相続','kougaku',[['仕事を休む・やめる','shitsugyo shobyo'],['病院・出産','kougaku shussan'],['保険料と年金','kenpo-hikaku nenkin-menjo'],['相続','touki souzokubun']]],
+>>>>>>> origin/main
     ['univ','大学・勉強・就活','単位、レポート、試験、理科','gpa',[['単位と出席','gpa sotsugyo-tani shusseki mokuhyo-ten jikanwari'],['レポート・発表','sankou bunsho-check speech eigo-words typing prompt'],['試験勉強','benkyo-keikaku shiken-jikan fukushu anki'],['就活','shukatsu rirekisho'],['理科','rika butsuri butsuri2 mol ohm']]],
     ['math','算数・数学','小1から高校・大学まで','sankakukansu',[]],
     ['date','日付・時間','何日後、和暦、タイマー','nissu',[['日付','nissu youbi wareki nenrei kinenbi'],['時間','timer jikan-keisan jisa schedule']]],
@@ -723,6 +730,7 @@
         'shobyo.html':[['傷病手当金 しょうびょうてあてきん 傷病手当 労災 ろうさい 休業補償 休業給付 休業手当 休職 きゅうしょく 病気で休む 病気で休んだ けがで休む けがで休んだ 仕事を休む 会社を休む 仕事中にけが 通勤中にけが バイト中にけが',3,'病気やけがで仕事を休んだとき、いくら・いつからもらえるかがわかります']],
         'shussan.html':[['出産手当金 しゅっさんてあてきん 出産育児一時金 出産一時金 出産費用 育児休業給付 育休手当 育児休業 育休 いくきゅう 産休 さんきゅう パパ育休 産後パパ育休 妊娠 にんしん 赤ちゃんが生まれ 子どもが生まれ',3,'産休・育休で、いつ・いくらもらえるかがわかります']],
         'kenpo-hikaku.html':[['国民健康保険 こくみんけんこうほけん 国保 こくほ 任意継続 任継 にんけい 健康保険料 退職後の保険 退職したら保険 やめたあとの保険 健康保険の切りかえ 健康保険の切り替え 健康保険 国保の軽減',3,'任意継続と国民健康保険の、どちらが安いかがわかります'],['会社をやめた 会社を辞めた 退職した 仕事をやめた 仕事を辞めた',1.5,'やめたあとの健康保険を、保険料でくらべられます']],
+        'nenkin-menjo.html':[['国民年金 こくみんねんきん 学生納付特例 がくせいのうふとくれい 学特 年金の免除 免除 納付猶予 追納 ついのう 年金保険料 年金が払えない 年金払えない 年金を払えない 未納 20歳の年金 年金 ねんきん',3,'制度が使えるかと、将来の年金の変わり方、追納の金額がわかります']],
         'denki.html':[['電気代 でんきだい 電気料金 電気 でんき 光熱費 家電 エアコン クーラー 暖房 冷房 ドライヤー こたつ 電子レンジ ストーブ ホットカーペット 電気毛布 冷蔵庫 ワット w kwh 節電 つけっぱなし',3,'家電のW数と使う時間から、1日・1か月・1年の電気代がわかります']],
         'jisa.html':[['時差 じさ 世界時計 海外 日本時間 現地時間 現地 サマータイム 夏時間 留学 海外旅行 フライト 到着 ニューヨーク ロンドン パリ ハワイ ロサンゼルス シドニー ソウル 国際電話 海外の会議 オンライン会議 配信 時間帯',3,'日本時間と海外の時間を、サマータイムもふくめて変換できます']],
         'seikei.html':[['改行 かいぎょう 改行を消 改行削除 空白 スペース 空白を消 置換 置き換え 置きかえ 一括 pdf pdfからコピー コピペ 貼り付け 整形 整える 句読点 、。 ，． 表記ゆれ 1行に',3,'改行や空白をまとめて消したり、PDFからコピーした文をつなぎ直したり、文字を置きかえたりできます']],
@@ -1024,7 +1032,7 @@
       // 数が多い「算数・数学」と「もしものお金」は、ジャンルの中にも案内と検索を出す
       const PLACE={
         math:{lead:'「x^3-3x+1を微分」のように問題を入れると、合うツールがその式を入れた状態で開きます。途中の式や図つき！',ph:'🔍 例: 2x+3=7、面積、確率',ex:MEX},
-        hoken:{lead:'仕事をやめた、入院した、赤ちゃんが生まれる、家族がなくなった。そんなときのお金を、質問に答えるだけで計算できます！',ph:'🔍 例: 会社をやめた、入院、育休',ex:['会社をやめた','入院した','仕事中にけがをした','育休','相続']}};
+        hoken:{lead:'仕事をやめた、入院した、赤ちゃんが生まれる、家族がなくなった。そんなときのお金を、質問に答えるだけで計算できます！',ph:'🔍 例: 会社をやめた、入院、育休',ex:['会社をやめた','入院した','年金が払えない','育休','相続']}};
       let G=null,cat='';
       const setMode=()=>{const id=location.hash.slice(1);G=GENRE.find(g=>g.id===id)||null;cat='';const P=G&&PLACE[id];
         bc.hidden=gh.hidden=!G;gl.hidden=!P;about.hidden=!!G;fd.hidden=!!G&&!P;
@@ -1097,7 +1105,7 @@
   // 行を足すタイプのツールは自分で保存しているので、そのキーを消すだけにする
   const OWN={'oshikatsu.html':'benri-oshikatsu-v1','fukushu.html':'benri-fukushu-v1','tsuhan.html':'benri-tsuhan-v1','caffeine.html':'benri-caffeine-v1','mokuhyo-ten.html':'benri-mokuhyo-v1','shukatsu.html':'benri-shukatsu-v1','jikanwari.html':'benri-jikanwari-v1','jisshitsu-jikyu.html':'benri-jjikyu-v1','schedule.html':'benri-schedule-v1','sotsugyo-tani.html':'benri-sotsugyo-v1','benkyo-keikaku.html':'benri-benkyo-v1','denki.html':'benri-denki-v1','gpa.html':'benri-gpa-v1','warikan.html':'benri-warikan','shohizei.html':'benri-shohizei','shusseki.html':'benri-shusseki-v1','kyuryobi.html':'benri-kyuryobi-v1','tanka.html':'benri-tanka-v1','counter.html':'benri-counter-v1','osake.html':'benri-osake-v1','subsc.html':'benri-subsc-v1'};
   // ほかの入力は共通の仕組みで覚えつつ、ツールが自分で別に保存している分（消すときだけ一緒に消す）
-  const EXTRA={'nedan.html':'benri-nedan-zai','kenpo-hikaku.html':'benri-hokenryo-step','shussan.html':'benri-shussan-step','shobyo.html':'benri-shobyo-step','kougaku.html':'benri-kougaku-step','shitsugyo.html':'benri-shitsugyo-step','touki.html':'benri-touki-step','souzokubun.html':'benri-souzokubun-v1','drill.html':'benri-drill-v1','iro.html':'benri-iro-kept','mizu.html':'benri-mizu-log','enbun.html':'benri-enbun-list','rirekisho.html':'benri-rireki-jobs','nissu.html':'benri-nissu-dl','jisa.html':'benri-jisa-cities','kinmu-jikan.html':'benri-kinmu-shift','qr.html':'benri-qr-tab','jikan-keisan.html':'benri-jikan-rows','gaika.html':'benri-gaika-v1','kinenbi.html':'benri-kinenbi-v1','furima.html':'benri-furima-ship','kuji.html':'benri-kuji-v1'};
+  const EXTRA={'nedan.html':'benri-nedan-zai','nenkin-menjo.html':'benri-nenkin-step','kenpo-hikaku.html':'benri-hokenryo-step','shussan.html':'benri-shussan-step','shobyo.html':'benri-shobyo-step','kougaku.html':'benri-kougaku-step','shitsugyo.html':'benri-shitsugyo-step','touki.html':'benri-touki-step','souzokubun.html':'benri-souzokubun-v1','drill.html':'benri-drill-v1','iro.html':'benri-iro-kept','mizu.html':'benri-mizu-log','enbun.html':'benri-enbun-list','rirekisho.html':'benri-rireki-jobs','nissu.html':'benri-nissu-dl','jisa.html':'benri-jisa-cities','kinmu-jikan.html':'benri-kinmu-shift','qr.html':'benri-qr-tab','jikan-keisan.html':'benri-jikan-rows','gaika.html':'benri-gaika-v1','kinenbi.html':'benri-kinenbi-v1','furima.html':'benri-furima-ship','kuji.html':'benri-kuji-v1'};
   const main=document.querySelector('main'),head=main&&main.querySelector('.h1row');
   if(isTool&&head&&me!=='ai.html'&&me!=='kanji.html'&&me!=='anki.html'&&me!=='sankou.html'&&me!=='prompt.html'&&me!=='mochimono.html'&&me!=='bowling.html'&&me!=='yakyu.html'&&me!=='darts.html'&&me!=='golf.html'&&me!=='taikyoku.html'&&me!=='taisen.html'&&me!=='typing.html'){ // ツール箱AIは入力を保存しない。幹事ツールは自分で保存する（「入力を消す」で全イベントが消えないように）
     const KEY='bt-in:'+me,OFF='bt-memo-off';
