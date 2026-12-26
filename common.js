@@ -96,6 +96,7 @@
     ['taishoku.html','退職日と有給消化の逆算','退職日と残りの有給から、有給を使い切れる最終出勤日、引きつぎを始める日、退職を伝える日のめやす（民法の2週間・就業規則）','date','たいしょく 退職 退職日 たいしょくび 有給消化 ゆうきゅうしょうか 有給 ゆうきゅう 最終出勤日 さいしゅうしゅっきんび 逆算 引きつぎ 引き継ぎ ひきつぎ 退職届 2週間前 1か月前 民法627条 就業規則 やめる 辞める バイトをやめる 転職'],
     ['kihaku.html','うすめる（希釈）計算','〇倍・〇%・〇ppmにするのに原液と水が何ml、キャップ何杯、濃度と倍率の換算、うすめ液の早見表','other','きしゃく 希釈 うすめる 薄める 薄め方 何倍 10倍 100倍 原液 げんえき 水 濃度 のうど ppm ぴーぴーえむ パーセント 塩素系漂白剤 ハイター 次亜塩素酸ナトリウム 消毒液 0.05% 0.1% キャップ 何杯 洗剤 肥料 液肥'],
     ['nimotsu.html','荷物のサイズ計算','たて・よこ・高さの3辺の合計と重さで60〜200サイズのどれ？あと何cmで次のサイズ、自分で入れた料金でくらべる','other','にもつ 荷物 さいず サイズ 宅配便 たくはいびん 60サイズ 80サイズ 100サイズ 120サイズ 140サイズ 160サイズ 3辺 さんぺん 合計 ダンボール 段ボール 箱 はこ 送料 発送 フリマ 引っ越し'],
+    ['suitcase.html','スーツケースのサイズ計算','大きさと重さから、国内線の会社ごとに機内へ持ちこめるかを○×で判定！ 泊数から必要な容量を出すのも可能。','other','すーつけーす スーツケース キャリーケース キャリーバッグ 機内持ち込み 機内持込 手荷物 サイズ 115cm リットル 何泊 旅行 飛行機 LCC ピーチ ジェットスター 新幹線 特大荷物 預け荷物'],
     ['yubin.html','郵便料金・切手代の計算','封筒の種類と重さ、またはA4の枚数から切手代を計算。速達・簡易書留、レターパックとの比較、古い切手の組み合わせの計算も可能。','money','ゆうびん 郵便 郵便料金 切手 きって 切手代 手紙 てがみ はがき 封筒 定形 定形外 長形3号 角形2号 速達 簡易書留 特定記録 書留 レターパック スマートレター クリックポスト 履歴書 郵送 送料'],
     ['shiken-jikan.html','試験の時間配分','試験時間・問題数・配点から1問あたり何分、見直しをのこした大問ごとの時間割と「何時何分までにここまで」、スタートで練習','univ','しけん 試験 じかんはいぶん 時間配分 1問あたり 何分 見直し みなおし 大問 だいもん 配点 はいてん 模試 もし 資格試験 toeic spi 期末試験 過去問 タイマー'],
     ['shokuhi.html','自炊と外食の食費くらべ','外食・コンビニ・自炊の値段と回数から1か月・1年の食費、自炊にすると浮くお金、作る時間をふくめた時給換算','money','しょくひ 食費 じすい 自炊 外食 がいしょく コンビニ 中食 お弁当 弁当 節約 せつやく 一人暮らし ひとりぐらし 1か月 1年 浮く 時給換算 料理 学食 ランチ'],
@@ -332,6 +333,7 @@
   'taishoku.html':['#f97316',`<rect x="5" y="10" width="30" height="30" rx="4" fill="#fff"/><path d="M5 18h30" stroke="#fed7aa" stroke-width="3"/><path d="M13 6v7M27 6v7" stroke="#fff" stroke-width="3" stroke-linecap="round"/><rect x="10" y="23" width="6" height="5" rx="1.2" fill="#fdba74"/><rect x="18" y="23" width="6" height="5" rx="1.2" fill="#a7f3d0"/><rect x="26" y="23" width="5" height="5" rx="1.2" fill="#a7f3d0"/><rect x="10" y="31" width="6" height="5" rx="1.2" fill="#a7f3d0"/><path d="M33 28h10M39 23l5 5-5 5" stroke="#fde68a" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`],
   'kihaku.html':['#64748b',`<path d="M9 8h12M11 8v9l-6 18a4 4 0 003.8 5.2h14.4A4 4 0 0027 35l-6-18V8" fill="#fff" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M8.2 30h17.6l1.2 4.5a3 3 0 01-2.9 3.5H9.9A3 3 0 017 34.5z" fill="#93c5fd"/><path d="M38 11c3 4.2 5 7.2 5 9.7a5 5 0 01-10 0c0-2.5 2-5.5 5-9.7z" fill="#fff"/><path d="M30 31h12M30 36h8" stroke="#fde68a" stroke-width="2.6" stroke-linecap="round"/>`],
   'nimotsu.html':['#64748b',`<path d="M8 17l16-8 16 8v16l-16 8-16-8z" fill="#fff"/><path d="M8 17l16 8 16-8M24 25v16" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linejoin="round"/><path d="M15.5 13.2l16 8v6" fill="none" stroke="#fde68a" stroke-width="3" stroke-linecap="round"/><path d="M4 38h12M4 38l3-2.5M4 38l3 2.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/>`],
+  'suitcase.html':['#64748b',`<rect x="11" y="14" width="26" height="26" rx="4" fill="#fff"/><path d="M19 14V7h10v7" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M18 19v16M24 19v16M30 19v16" stroke="#94a3b8" stroke-width="2.4" stroke-linecap="round"/><circle cx="17" cy="42" r="2.6" fill="#fde68a"/><circle cx="31" cy="42" r="2.6" fill="#fde68a"/>`],
   'yubin.html':['#16a34a',`<rect x="6" y="12" width="36" height="25" rx="3" fill="#fff"/><path d="M7 14l17 13 17-13" fill="none" stroke="#16a34a" stroke-width="2.600" stroke-linejoin="round"/><rect x="32" y="25" width="8" height="10" fill="#fca5a5" stroke="#fff" stroke-width="1.500" stroke-dasharray="1.500 1"/>`],
   'shiken-jikan.html':['#3b82f6',`<circle cx="24" cy="25" r="16" fill="#fff"/><path d="M24 25V9a16 16 0 0115.2 11z" fill="#93c5fd"/><path d="M24 25l-9.4 13A16 16 0 018 25z" fill="#fde68a"/><path d="M24 25V15M24 25l6 4" stroke="#1e3a8a" stroke-width="2.4" stroke-linecap="round"/><rect x="20" y="3" width="8" height="4" rx="1.5" fill="#fff"/>`],
   'shokuhi.html':['#10b981',`<path d="M7 24h34a17 15 0 01-34 0z" fill="#fff"/><path d="M13 24c1-5 5-8 11-8s10 3 11 8" fill="#fde68a"/><path d="M18 12c0-2 2-2 2-4M24 12c0-2 2-2 2-4M30 12c0-2 2-2 2-4" stroke="#fff" stroke-width="2.2" stroke-linecap="round" fill="none"/><circle cx="38" cy="36" r="7" fill="#fde68a" stroke="#fff" stroke-width="2"/><path d="M35.5 33l2.5 3 2.5-3M38 36v4M36 37.5h4" stroke="#065f46" stroke-width="1.5" stroke-linecap="round" fill="none"/>`],
@@ -453,7 +455,7 @@
     ['health','健康・運動','体重、睡眠、カロリー','bmi',[['体と食事','bmi kiso-taisha pfc enbun caffeine osake mizu'],['睡眠・暑さ','suimin atsusa'],['運動','hosuu pace shinpaku rm']]],
     ['kurashi','料理・家・手づくり','分量、部屋、ペット、編み物','ryori',[['料理','ryori kata coffee'],['家とペット','kihaku kabe-yuka tv-size size-kansan nimotsu planter suisou inuneko'],['手づくり','amimono nuno resin']]],
     ['asobi','ゲーム・スポーツ・趣味','麻雀、ボウリング、楽器','darts',[['ゲーム','gacha majan taikyoku saikoro deck'],['スポーツ','bowling darts golf yakyu giahi'],['音楽・写真','bpm capo roshutsu']]],
-    ['minna','くじ・集まり・旅行','抽選、幹事、対戦表','kuji',[['','kuji chusen kanji taisen counter mochimono']]],
+    ['minna','くじ・集まり・旅行','抽選、幹事、対戦表','kuji',[['','kuji chusen kanji taisen counter mochimono suitcase']]],
     ['sumaho','スマホ・画像・単位','QR、画像、ギガ、単位','qr',[['スマホと画像','qr gazou password giga download mobile-battery iro insatsu'],['計算と変換','tani-henkan percent'],['相談','ai']]]
   ].map(g=>({id:g[0],name:g[1],sub:g[2],ic:g[3]+'.html',groups:g[0]==='math'?FIELD.map(x=>[x[0],x[1].map(f=>f+'.html')]):g[4].map(x=>[x[0],x[1].split(' ').map(f=>f+'.html')])}));
   {const FALL={hoken:'hoken',sansu:'math',math:'math',money:'kaimono',univ:'univ',date:'date',moji:'moji',health:'health',other:'sumaho'},put=new Set(GENRE.flatMap(g=>g.groups.flatMap(x=>x[1])));
@@ -591,6 +593,7 @@
         'taishoku.html':[['退職 たいしょく 退職日 有給消化 有給を使い切る 有給休暇を消化 最終出勤日 最終出社日 いつまで出勤 逆算 引きつぎ 引き継ぎ 退職を伝える いつ言う 何日前 2週間前 1か月前 民法 627条 就業規則 退職届 退職願 辞める やめる 転職 バイトをやめる',3,'退職日と残りの有給から、最終出勤日と退職を伝える日のめやすがわかります']],
         'kihaku.html':[['希釈 きしゃく うすめる 薄める 薄め方 何倍にうすめる 10倍 100倍 1000倍 原液 水で割る 濃度 ppm パーセント 0.05% 0.1% 消毒液の作り方 塩素系漂白剤 ハイター キッチンハイター 次亜塩素酸ナトリウム キャップ何杯 洗剤 肥料 液肥 めんつゆ',3,'〇倍・〇%にうすめるのに、原液と水が何mlかとキャップ何杯分かがわかります']],
         'nimotsu.html':[['荷物 にもつ サイズ 何サイズ 60サイズ 80サイズ 100サイズ 120サイズ 140サイズ 160サイズ 3辺の合計 三辺 ダンボール 段ボール 箱の大きさ 宅配便 送料 発送 フリマ 送る 引っ越し 実家に送る',3,'荷物の3辺の合計と重さから何サイズか、あと何cmで次のサイズかがわかります']],
+        'suitcase.html':[['スーツケース キャリーケース キャリーバッグ 機内持ち込み 機内持込 機内に持 手荷物 特大荷物 預け荷物 旅行かばん',6,'機内に持ちこめる大きさか、会社ごとに確かめられます。泊数に合う容量もわかります']],
         'yubin.html':[['郵便 郵便料金 切手 切手代 手紙 はがき ハガキ 封筒 定形外 定形郵便 速達 書留 特定記録 レターパック スマートレター クリックポスト 履歴書を送る 郵送',6,'封筒と重さから切手代がわかり、古い切手の組み合わせも出ます']],
         'shiken-jikan.html':[['時間配分 じかんはいぶん 試験 しけん 試験時間 1問あたり 1問何分 何分 時間が足りない 見直し 大問 配点 模試 過去問 toeic リーディング spi 資格試験 期末試験 共通テスト',3,'試験時間と問題数から1問あたり何分か、大問ごとの時間割がわかります']],
         'shokuhi.html':[['食費 しょくひ 自炊 じすい 外食 コンビニ 中食 お弁当 弁当 節約 食費を減らす 食費をへらす 1か月の食費 食費いくら 一人暮らし 学食 ランチ 料理 自炊は得 時給換算',3,'外食・コンビニ・自炊の食費と、自炊にすると浮くお金がわかります']],
@@ -756,6 +759,7 @@
       const yens=t=>[...t.matchAll(/(\d[\d,]*(?:\.\d+)?)\s*(万)?\s*円(引)?/g)].map(m=>({v:Math.round(N(m[1])*(m[2]?10000:1)),off:!!m[3]}));
       const one=(t,re)=>{const m=t.match(re);return m?N(m[1]):null};
       const FILL={
+        'suitcase.html':t=>{const s=t.match(/(\d+(?:\.\d+)?)\s*[x×*]\s*(\d+(?:\.\d+)?)\s*[x×*]\s*(\d+(?:\.\d+)?)/),d=t.match(/(\d+)\s*泊/);if(s)return[['tab','m1','持ちこめる？'],['x1',s[1],s[0]+'cm'],['x2',s[2],''],['x3',s[3],'']];if(d||/何りっとる|容量/.test(t))return[['tab','m2','何L必要？']].concat(d?[['nn',d[1],d[1]+'泊']]:[]);return[['tab','m1','持ちこめる？']]},
         'hinode.html':t=>{const i='北海道 青森 岩手 宮城 秋田 山形 福島 茨城 栃木 群馬 埼玉 千葉 東京 神奈川 新潟 富山 石川 福井 山梨 長野 岐阜 静岡 愛知 三重 滋賀 京都 大阪 兵庫 奈良 和歌山 鳥取 島根 岡山 広島 山口 徳島 香川 愛媛 高知 福岡 佐賀 長崎 熊本 大分 宮崎 鹿児島 沖縄'.split(' ').findIndex(k=>t.includes(k)),m=/かれんだー|今月/.test(t)?['tab','m2','1か月']:/昼の長さ|夏至|冬至/.test(t)?['tab','m3','1年']:['tab','m1','1日'];return i>=0?[m,['pf',i+1,'']]:[m]},
         'ido.html':t=>[],
         'typing.html':t=>[],
