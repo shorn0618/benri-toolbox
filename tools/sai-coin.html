@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>サイコロ・コイントス・じゃんけん（無料）｜押すだけ、10こまで・20面や100面も可能 | べんりツール箱</title>
+<meta name="description" content="押すだけでサイコロがふれる無料ツール！1〜10こ、6面のほか4・8・10・12・20・100面に対応し、合計も自動。いい目をのこしてふりなおすこともできます。コイントスとじゃんけんつき。ボードゲームやTRPG、順番決めに。登録もアプリも不要です。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.note{font-size:.85rem;color:var(--sub)}
+.opts>div{min-width:0}
+.opts h3{font-size:.95rem;margin:4px 0 0;display:flex;align-items:center;gap:6px}
+.md{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0 12px}
+.md.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.md label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-align:center;min-height:46px;padding:6px 4px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:700;font-size:.9rem;line-height:1.35;cursor:pointer}
+.md small{font-weight:500;font-size:.72rem;color:var(--sub)}
+.md input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0}
+.md label:has(input:checked){background:var(--accent);color:#fff;border-color:var(--accent)}
+.md label:has(input:checked) small{color:#dbeafe}
+.md label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts .md{margin:0}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g2>div{min-width:0}
+.tm{display:flex;align-items:center;gap:6px}
+.opts .tm input{width:100%;min-width:0;font-size:16px}
+.opts select{width:100%;font-size:16px}
+.tm span{flex:none;font-size:.9rem;white-space:nowrap}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.quick button{padding:6px 11px;font-size:.84rem;min-height:36px;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.7rem;font-weight:800;color:#1d4ed8;line-height:1.35;overflow-wrap:anywhere}
+.res .big small{font-size:.95rem;font-weight:600;color:var(--sub)}
+.res .sub{margin:6px 0 0;font-size:.92rem;line-height:1.8}
+.res svg{display:block;width:100%;height:auto;margin:10px 0 2px}
+.res ol,.res ul{margin:8px 0 0;padding-left:1.4em;line-height:1.8;font-size:.95rem}
+.warn{color:#b45309;font-weight:700;line-height:1.6;margin:6px 0 0;font-size:.92rem}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+.tw table{width:100%;border-collapse:collapse;font-size:.9rem}
+.tw th,.tw td{border-bottom:1px solid var(--line);padding:8px;text-align:right;white-space:nowrap}
+.tw th:first-child,.tw td:first-child{text-align:left}
+.tw th{background:#f8fafc;color:var(--sub);font-size:.8rem}
+.tw tr:last-child td{border-bottom:0}
+.tw tr.on td{background:#eff6ff;font-weight:700}
+.md.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g2{align-items:end}
+@media(max-width:350px){.md label{font-size:.8rem}.md small{font-size:.66rem}}
+main{padding-top:10px}.h1row h1{font-size:1.2rem}main p.lead{margin:0 0 8px;font-size:.92rem}.lb,.lbl{display:flex;align-items:center;gap:6px;font-size:.82rem;font-weight:700;color:var(--s)}.lbl{color:var(--sub);margin-bottom:4px}[hidden]{display:none!important}
+.sg3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:#e9eef5;border-radius:12px;padding:3px;margin-bottom:10px}.sg3 button{min-height:44px;background:transparent;color:var(--sub);font-weight:700;padding:2px;font-size:.9rem}.sg3 [aria-pressed=true]{background:#fff;color:var(--text);box-shadow:0 1px 4px #0003}
+#app{--p:#fff;--t:#1f2328;--s:#5b6778;--n:#e2e8f0;--g:#f1f5f9;--a:#2563eb;--at:#fff;--d:#fff;--dk:#1f2328;--e:#94a3b8;background:var(--p);color:var(--t);border:1px solid var(--line);border-radius:18px;padding:12px;margin-bottom:14px}#app.l-felt{--p:#14532d;--t:#f7fee7;--s:#bbf7d0;--n:#2f7a4c;--g:#1b6b3b;--a:#facc15;--at:#422006;--d:#fffdf3;--e:#d6cfae;border-color:#14532d}#app.l-dark{--p:#111827;--t:#f8fafc;--s:#a3b1c6;--n:#374151;--g:#1f2937;--a:#60a5fa;--at:#0b1220;--d:#e5e7eb;--e:#9ca3af;border-color:#111827}#app.l-dark .i,#app.l-felt .i{color:#bfdbfe;border-color:#bfdbfe}
+#sg{min-height:188px;display:grid;grid-template-columns:repeat(var(--c),minmax(0,86px));gap:8px;place-content:center;justify-items:center}#sg.one{grid-template-columns:164px}#app .di{display:block;width:100%;padding:0;background:transparent;border:0;border-radius:18px;position:relative;touch-action:manipulation;cursor:pointer}.di svg{display:block;width:100%}.ro .di:not(.kp) svg{animation:rl .18s linear infinite}@keyframes rl{from{transform:rotate(-14deg) scale(.92)}50%{transform:rotate(12deg)}to{transform:rotate(-14deg) scale(.92)}}.fl svg{animation:fp .16s linear infinite}@keyframes fp{50%{transform:scaleX(.12)}}
+.df{fill:var(--d);stroke:var(--e);stroke-width:3}.pp{fill:var(--dk)}.p1{fill:#dc2626}.dn{font-size:36px;font-weight:800;fill:var(--dk)}#app .kp{outline:4px solid var(--a);outline-offset:1px}.kp::after{content:"のこす";position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);background:var(--a);color:var(--at);font-size:.68rem;font-weight:800;border-radius:999px;padding:1px 8px;white-space:nowrap}
+.ca{fill:#fbbf24;stroke:#b45309;stroke-width:3}.cb{fill:#cbd5e1;stroke:#64748b;stroke-width:3}.cr{fill:none;stroke:#0003;stroke-width:2}.cs{fill:#b45309}.cl{fill:none;stroke:#475569;stroke-width:4;stroke-linecap:round}.ct{font-size:24px;font-weight:800;fill:#1f2328}
+#rs{text-align:center;margin:6px 0 8px;font-weight:700;min-height:3.4rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 8px}#rs b{font-size:2.3rem;line-height:1.1;font-variant-numeric:tabular-nums}#rs small{width:100%;font-size:.8rem;color:var(--s)}#app #go{width:100%;min-height:62px;font-size:1.3rem;font-weight:800;border-radius:14px;background:var(--a);color:var(--at);touch-action:manipulation}#go:disabled{opacity:.55}
+.ct2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.st{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;text-align:center;margin-top:4px}.st b{font-size:1.4rem}#app .st button{min-height:46px;padding:0;font-size:1.3rem;background:var(--g);color:var(--t)}#app #fs{width:100%;min-height:46px;margin-top:4px;font-size:16px;background:var(--g);color:var(--t);border:1px solid var(--n)}
+#jp{display:grid;grid-template-columns:1fr 1fr;text-align:center;padding:6px 0}#jp small{display:block;color:var(--s);font-weight:700}#jp span{display:block;font-size:4.6rem;line-height:1.25}#jp.sh span{animation:jk .3s ease-in-out infinite}@keyframes jk{50%{transform:translateY(-16px)}}#jr{text-align:center;font-weight:800;font-size:1.25rem;margin:2px 0 10px;min-height:1.7em}#hb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}#app #hb button{min-height:92px;font-size:2.4rem;line-height:1.1;background:var(--g);color:var(--t);border:1px solid var(--n);border-radius:16px;touch-action:manipulation}#hb small{display:block;font-size:.84rem;font-weight:700;margin-top:4px}#jw{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center;margin-top:4px}#jw div{background:var(--g);border-radius:10px;padding:6px}#jw b{display:block;font-size:1.3rem}#jw small{color:var(--s);font-weight:700}
+#hs{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:14px}.hh{display:flex;justify-content:space-between;align-items:center}.hh h2{font-size:1rem;margin:0;display:flex;align-items:center;gap:6px}#cl{background:#e9eef5;color:var(--text);min-height:40px;font-size:.84rem;padding:4px 14px}#hd{font-size:.86rem;color:var(--sub);margin:4px 0}#hl{list-style:none;margin:0;padding:0;max-height:260px;overflow:auto}#hl li{display:flex;justify-content:space-between;gap:10px;align-items:baseline;border-top:1px solid var(--line);padding:7px 0;overflow-wrap:anywhere}#hl small{color:var(--sub);flex:none}#hl li b{text-align:right}#hl i{font-style:normal;font-weight:500;font-size:.8rem;color:var(--sub)}
+#looks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#looks button{background:#fff;color:var(--text);border:1px solid var(--line);min-height:44px;padding:4px 2px;font-size:.86rem}#looks button[aria-pressed=true]{border:2px solid var(--accent);font-weight:700}.cv{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.92rem;min-height:44px}.cv input{width:22px;height:22px;margin:0}
+@media(max-width:350px){.sg3 button{font-size:.8rem}}@media(prefers-reduced-motion:reduce){.ro .di svg,.fl svg,#jp.sh span{animation:none!important}}
+#toast{position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));max-width:480px;margin:0 auto;background:#1f2328;color:#fff;border-radius:14px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;z-index:40;font-size:.92rem;font-weight:700;box-shadow:0 8px 24px #0005;min-height:52px}#toast button{background:transparent;color:#93c5fd;font-weight:700;white-space:nowrap;min-height:40px;padding:4px 6px}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>サイコロ・コイン</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">押すだけで、すぐ決まる！</p>
+<div class="sg3"><button type="button" data-tab="d">🎲 サイコロ</button><button type="button" data-tab="c">🪙 コイン</button><button type="button" data-tab="j">✊ じゃんけん</button></div>
+<div id="app" class="l-white"><div id="sg"></div><div id="rw"><p id="rs" role="status"></p><button type="button" id="go"></button>
+<div class="ct2"><div><div class="lb"><span id="nl"></span> <button type="button" class="i" data-tip="1こから10こまで、まとめてふれます（なげられます）。" aria-label="説明">i</button></div><div class="st"><button type="button" id="nm" aria-label="へらす">−</button><b id="nv"></b><button type="button" id="np" aria-label="ふやす">＋</button></div></div><div id="fw"><div class="lb"><label for="fs">面の数</label> <button type="button" class="i" data-tip="ふつうのサイコロは6面です。ボードゲームやTRPGで使う、4・8・10・12・20・100面も選べます。どれも1から始まります。" aria-label="説明">i</button></div><select id="fs"><option value="4">4面</option><option value="6">6面（ふつう）</option><option value="8">8面</option><option value="10">10面</option><option value="12">12面</option><option value="20">20面</option><option value="100">100面</option></select></div></div></div>
+<div id="jk" hidden><div id="jp"><div><small>相手</small><span id="m1">✊</span></div><div><small>あなた</small><span id="m2">✊</span></div></div><p id="jr" role="status">手を選んでください</p><div id="hb"><button type="button" data-h="0">✊<small>グー</small></button><button type="button" data-h="1">✌️<small>チョキ</small></button><button type="button" data-h="2">✋<small>パー</small></button></div><div class="lb">これまで <button type="button" class="i" data-tip="勝ち・負け・あいこの回数です。相手の手は、あなたの手を見ずに乱数で決めています。" aria-label="説明">i</button></div><div id="jw"></div></div></div>
+<div id="hs" hidden><div class="hh"><h2>きろく <button type="button" class="i" data-tip="新しい順に20回分出ます。この端末の中だけに残ります。" aria-label="説明">i</button></h2><button type="button" id="cl">消す</button></div><p id="hd"></p><ul id="hl"></ul></div>
+<div class="opts"><p class="note" style="margin:0">※入力するところはありません。数や面は、ボタンで選びます。</p><div><div class="lbl">見た目 <button type="button" class="i" data-tip="台とサイコロのデザインです。選んだものは、次に開いたときも同じです。" aria-label="説明">i</button></div><div id="looks"><button type="button" data-look="white">⚪ 白</button><button type="button" data-look="felt">🟢 ゲーム台</button><button type="button" data-look="dark">⚫ ダーク</button></div></div><div><label class="cv"><input type="checkbox" id="sn"> 音を鳴らす</label> <button type="button" class="i" data-tip="ふったときに、小さな音が鳴ります。スマホがマナーモードのときは鳴らないことがあります。" aria-label="説明">i</button></div></div>
+<div id="toast" role="status" hidden><span id="tm"></span><button type="button" id="tu">元にもどす</button></div>
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>サイコロが、箱の中にない夜に</h2>
+<p>みんなで集まって、さあ始めようとボードゲームの箱を開ける。カードもコマもあるのに、サイコロだけが見つからない。そんなときは、このページを開いて机のまん中に置いてください。<b>サイコロ・コイントス・じゃんけん</b>が、スマホ1台ですぐにできます。</p>
+<h2>サイコロ：1こから10こまで</h2>
+<p>「ふる」を押すと、出た目と合計が大きく出ます。面の数は、ふつうの6面のほか、4・8・10・12・20・100面。ゲームの説明にある<mark class="t">2d6</mark>は「6面を2こ」という意味なので、数を2、面の数を6にすれば同じです。</p>
+<p>2こ以上ふったあとは、サイコロを押すと<b>のこす</b>の印がつき、ほかのサイコロだけをふりなおせます。ヨットのような、いい目をのこして役を作るゲームにそのまま使えます。もう一度押すと、印は消えます。</p>
+<h2>コイン：表か裏か、決められないときに</h2>
+<p>先攻と後攻、行くか行かないか。どちらでもいいのに決まらないことは、コインにまかせてしまいましょう。投げた瞬間に「表が出てほしい」と思ったなら、それが本当の気持ちかもしれません。</p>
+<h2>じゃんけん：1人でもできる</h2>
+<p>グー・チョキ・パーを押すと、相手と勝負します。相手の手は、あなたが押す前にもう決まっているので、後出しはありません。勝ち・負け・あいこの回数も残ります。</p>
+<h2>本当に公平なの？</h2>
+<p>出る目は、ブラウザに入っている<mark class="t">暗号用の乱数</mark>で決めていて、どの目も同じ確率で出ます。<mark class="k">それでも、同じ目が3回続くことはめずらしくありません。</mark>6面のサイコロを3回ふって3回とも同じ目になる確率は36分の1です。かたよって見えても、次に出る目の確率は変わりません。</p>
+<p>「2こで合計8以上が出る確率は？」のように、確率そのものを知りたいときは<a href="saikoro.html">サイコロの確率計算</a>、名前で決めたいときは<a href="roulette.html">ルーレット</a>や<a href="kuji.html">くじ引きセット</a>もどうぞ。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>上でサイコロ・コイン・じゃんけんを選びます。</li><li>「ふる」「なげる」、または手を押します。</li><li>サイコロは、出たあとに押すと、その目をのこせます。</li></ol>
+  <div class="tips">💡 下の「面の数」で、20面や100面にも変えられます。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='benri-sai-coin-v1',SD=[4,6,8,10,12,20,100],HN=['✊','✌️','✋'],HT=['グー','チョキ','パー'];
+let st={tab:'d',n:1,f:6,c:1,look:'white',snd:0,hd:[],hc:[],j:[0,0,0],hj:[]},V=[6],K=[],C=[1],busy=false,undo=null;
+const int=(v,a,b,d)=>Number.isInteger(v)&&v>=a&&v<=b?v:d;
+try{const v=JSON.parse(localStorage.getItem(KEY));if(v){const L=(a,f)=>(Array.isArray(a)?a:[]).filter(f).slice(0,50);st={tab:['d','c','j'].includes(v.tab)?v.tab:'d',n:int(v.n,1,10,1),f:SD.includes(v.f)?v.f:6,c:int(v.c,1,10,1),look:['white','felt','dark'].includes(v.look)?v.look:'white',snd:v.snd?1:0,hd:L(v.hd,x=>x&&SD.includes(x.f)&&Array.isArray(x.v)&&x.v.length&&x.v.length<=10&&x.v.every(y=>int(y,1,x.f,0))),hc:L(v.hc,x=>Array.isArray(x)&&x.length&&x.length<=10&&x.every(y=>y===0||y===1)),j:Array.isArray(v.j)&&v.j.length===3&&v.j.every(y=>int(y,0,1e6,-1)>=0)?v.j:[0,0,0],hj:L(v.hj,x=>Array.isArray(x)&&int(x[0],0,2,-1)>=0&&int(x[1],0,2,-1)>=0)}}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+/* かたよらない乱数: 0以上 n未満。余りが出る分は引きなおす */
+function rnd(n){const M=Math.floor(4294967296/n)*n,u=new Uint32Array(1);do crypto.getRandomValues(u);while(u[0]>=M);return u[0]%n}
+let ac;function beep(f,t,d=.06){if(!st.snd)return;try{ac=ac||new(window.AudioContext||webkitAudioContext)();ac.resume();const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+t;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.18,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+d)}catch(e){}}
+let tm;function toast(s,b){undo=b||null;$('tm').textContent=s;$('tu').hidden=!b;$('toast').hidden=false;clearTimeout(tm);tm=setTimeout(()=>{$('toast').hidden=true;undo=null},b?7000:3500)}
+$('tu').onclick=()=>{if(undo){Object.assign(st,undo);undo=null;$('toast').hidden=true;draw()}};
+const PIP={1:[[0,0]],2:[[-1,-1],[1,1]],3:[[-1,-1],[0,0],[1,1]],4:[[-1,-1],[1,-1],[-1,1],[1,1]],5:[[-1,-1],[1,-1],[0,0],[-1,1],[1,1]],6:[[-1,-1],[1,-1],[-1,0],[1,0],[-1,1],[1,1]]};
+const SH={4:'M0 -44L46 36H-46Z',8:'M0 -47L42 0L0 47L-42 0Z',10:'M0 -47L46 -6L0 40L-46 -6Z',12:'M0 -46L44 -14L27 38H-27L-44 -14Z',20:'M0 -47L41 -23V23L0 47L-41 23V-23Z',100:'M-44 0A44 44 0 1 1 44 0A44 44 0 1 1 -44 0Z'};
+const die=(f,v)=>f===6?`<svg viewBox="-50 -50 100 100"><rect x="-44" y="-44" width="88" height="88" rx="16" class="df"/>${PIP[v].map(([x,y])=>`<circle cx="${x*23}" cy="${y*23}" r="${v===1?14:8.5}" class="${v===1?'p1':'pp'}"/>`).join('')}</svg>`:`<svg viewBox="-50 -50 100 100"><path d="${SH[f]}" class="df" stroke-linejoin="round"/><text y="${f===4?24:f===10?6:12}" text-anchor="middle" class="dn"${v>99?' style="font-size:27px"':''}>${v}</text></svg>`;
+const coin=v=>`<svg viewBox="-50 -50 100 100"><circle r="45" class="${v?'ca':'cb'}"/><circle r="37" class="cr"/>${v?'<path d="M0 -30l4.500 10.500 11.500 1-8.700 7.500 2.600 11.200-9.900-6-9.900 6 2.600-11.200-8.700-7.500 11.500-1z" class="cs"/>':'<path d="M-15 -14a15 11 0 0 1 30 0M-9 -20v14M0 -23v17M9 -20v14" class="cl"/>'}<text y="25" text-anchor="middle" class="ct">${v?'表':'裏'}</text></svg>`;
+const sum=a=>a.reduce((x,y)=>x+y,0),tip=t=>`<button type="button" class="i" data-tip="${t}" aria-label="説明">i</button>`;
+const cols=n=>n===1?1:n<=4?2:n<=6?3:n<=8?4:5;
+function stage(rolling){const s=$('sg');if(st.tab==='d'){s.style.setProperty('--c',cols(st.n));s.className='g'+(st.n===1?' one':'')+(rolling?' ro':'');s.innerHTML=V.map((v,i)=>`<button type="button" data-i="${i}" class="di${K[i]?' kp':''}" aria-pressed="${!!K[i]}" aria-label="${v}${K[i]?' のこす':''}">${die(st.f,v)}</button>`).join('')}
+  else if(st.tab==='c'){s.style.setProperty('--c',cols(st.c));s.className='g'+(st.c===1?' one':'')+(rolling?' fl':'');s.innerHTML=C.map(v=>`<span class="di">${coin(v)}</span>`).join('')}}
+function draw(){for(const[k,v]of[['tab',st.tab],['look',st.look]])document.querySelectorAll('[data-'+k+']').forEach(b=>b.setAttribute('aria-pressed',b.dataset[k]===v));$('app').className='l-'+st.look;const J=st.tab==='j',D=st.tab==='d';$('sg').hidden=$('rw').hidden=J;$('jk').hidden=!J;$('sn').checked=!!st.snd;$('fw').hidden=!D;
+  if(D){while(V.length<st.n)V.push(st.f===6?6:st.f);V.length=st.n;V=V.map(v=>Math.min(v,st.f));K.length=st.n}else if(!J){while(C.length<st.c)C.push(1);C.length=st.c}
+  if(!J)stage();$('nv').textContent=D?st.n:st.c;$('nl').textContent=D?'サイコロの数':'コインの数';$('fs').value=st.f;$('go').textContent=D?(K.some(Boolean)?'🎲 のこり'+K.reduce((a,k)=>a-(k?1:0),st.n)+'こをふる':'🎲 ふる'):'🪙 なげる';$('go').disabled=D&&st.n>0&&V.every((_,i)=>K[i]);
+  $('jw').innerHTML=['勝ち','負け','あいこ'].map((t,i)=>`<div><b>${st.j[i]}</b><small>${t}</small></div>`).join('');result();hist();save()}
+let fresh=false;function result(){const D=st.tab==='d',c=sum(C);$('rs').innerHTML=!fresh?(D?'「ふる」を押してください':'「なげる」を押してください'):D?(st.n===1?`<b>${V[0]}</b>`:`合計 <b>${sum(V)}</b><small>${V.join(' + ')}</small>`):st.c===1?`<b>${C[0]?'表':'裏'}</b>`:`表 <b>${c}</b>　裏 <b>${st.c-c}</b>`}
+function hist(){const D=st.tab==='d',J=st.tab==='j',h=D?st.hd:J?st.hj:st.hc;$('hs').hidden=!h.length;if(!h.length)return;let s='';if(D){const L=h.filter(x=>x.f===st.f&&x.v.length===st.n&&!x.k);s=L.length>1?`同じふり方の${L.length}回で、平均 ${(sum(L.map(x=>sum(x.v)))/L.length).toFixed(1)}`:''}else if(!J){const a=h.flat();s=`表が${sum(a)}回、裏が${a.length-sum(a)}回`}
+  $('hd').textContent=s;$('hl').innerHTML=h.slice(0,20).map(x=>`<li>${D?`<small>${x.v.length}こ・${x.f}面</small><b>${x.v.length>1?sum(x.v)+' <i>('+x.v.join('+')+')</i>':x.v[0]}</b>`:J?`<small>あなた ${HT[x[0]]}・相手 ${HT[x[1]]}</small><b>${['あいこ','負け','勝ち'][(x[0]-x[1]+3)%3]}</b>`:x.length>5?`<b>表${sum(x)}・裏${x.length-sum(x)}</b>`:`<b>${x.map(v=>v?'表':'裏').join(' ')}</b>`}</li>`).join('')}
+const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* 結果は先に乱数で決めてから、見た目だけ動かす */
+$('go').onclick=()=>{if(busy)return;busy=true;const D=st.tab==='d';fresh=true;const end=D?V.map((v,i)=>K[i]?v:1+rnd(st.f)):C.map(()=>rnd(2));$('rs').textContent=D?'ころころ…':'くるくる…';$('go').disabled=true;const n=calm()?1:9;let k=0;const step=()=>{k++;if(k<n){if(D){V=V.map((v,i)=>K[i]?v:1+Math.floor(Math.random()*st.f))}else C=C.map((v,i)=>v?0:1);stage(true);beep(300+Math.random()*250,0,.03);setTimeout(step,45+k*9);return}
+  if(D){V=end;st.hd.unshift({f:st.f,v:end.slice(),k:K.some(Boolean)?1:0});st.hd.length=Math.min(50,st.hd.length)}else{C=end;st.hc.unshift(end.slice());st.hc.length=Math.min(50,st.hc.length)}busy=false;beep(660,0,.12);draw()};step()};
+$('sg').onclick=e=>{const b=e.target.closest('[data-i]');if(busy)return;if(!b){if(st.tab==='c')$('go').click();return}if(st.n===1||!fresh){$('go').click();return}K[+b.dataset.i]=!K[+b.dataset.i];draw()};
+const setN=k=>{if(busy)return;const D=st.tab==='d',v=Math.min(10,Math.max(1,(D?st.n:st.c)+k));if(D)st.n=v;else st.c=v;K=[];fresh=false;draw()};$('nm').onclick=()=>setN(-1);$('np').onclick=()=>setN(1);
+$('fs').onchange=()=>{st.f=+$('fs').value;V=[];K=[];fresh=false;draw()};
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{if(busy)return;st.tab=b.dataset.tab;K=[];fresh=false;draw()});document.querySelectorAll('[data-look]').forEach(b=>b.onclick=()=>{st.look=b.dataset.look;if(!busy)draw()});$('sn').onchange=()=>{st.snd=$('sn').checked?1:0;save();beep(660,0,.12)};
+/* じゃんけん: 相手の手は、あなたの手を見ずに決める。0グー 1チョキ 2パー、(相手−自分+3)%3 が 1なら勝ち */
+let nx=rnd(3);$('hb').onclick=e=>{const b=e.target.closest('[data-h]');if(!b||busy)return;busy=true;const me=+b.dataset.h,cp=nx;nx=rnd(3);$('m1').textContent='✊';$('m2').textContent='✊';$('jr').textContent='じゃんけん…';$('jr').className='';$('jp').classList.add('sh');beep(330,0);beep(330,.25);setTimeout(()=>{$('jp').classList.remove('sh');$('m1').textContent=HN[cp];$('m2').textContent=HN[me];const r=(cp-me+3)%3;$('jr').textContent=['あいこ！ もう一回','あなたの勝ち！','あなたの負け'][r];$('jr').className='r'+r;st.j[[2,0,1][r]]++;st.hj.unshift([me,cp]);st.hj.length=Math.min(50,st.hj.length);beep([440,784,220][r],0,.2);busy=false;draw()},calm()?0:600)};
+$('cl').onclick=()=>{const b=JSON.parse(JSON.stringify({hd:st.hd,hc:st.hc,hj:st.hj,j:st.j}));if(st.tab==='d')st.hd=[];else if(st.tab==='c')st.hc=[];else{st.hj=[];st.j=[0,0,0]}draw();toast('記録を消しました',b)};
+draw();
+
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
