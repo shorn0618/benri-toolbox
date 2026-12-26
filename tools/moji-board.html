@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>文字を大きく出すボード（電光掲示板・無料）｜お迎え・応援・筆談に、スマホの画面いっぱい | べんりツール箱</title>
+<meta name="description" content="書いた文字をスマホの画面いっぱいに大きく出す無料の文字ボード！電光掲示板のように流したり、1行ずつ切りかえたり。お迎えの名前、応援、筆談、カンペに。色や書体も選べて、よく使う文字は保存できます。登録もアプリも不要です。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.note{font-size:.85rem;color:var(--sub)}
+.opts>div{min-width:0}
+.opts h3{font-size:.95rem;margin:4px 0 0;display:flex;align-items:center;gap:6px}
+.md{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0 12px}
+.md.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.md label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-align:center;min-height:46px;padding:6px 4px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:700;font-size:.9rem;line-height:1.35;cursor:pointer}
+.md small{font-weight:500;font-size:.72rem;color:var(--sub)}
+.md input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0}
+.md label:has(input:checked){background:var(--accent);color:#fff;border-color:var(--accent)}
+.md label:has(input:checked) small{color:#dbeafe}
+.md label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts .md{margin:0}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g2>div{min-width:0}
+.tm{display:flex;align-items:center;gap:6px}
+.opts .tm input{width:100%;min-width:0;font-size:16px}
+.opts select{width:100%;font-size:16px}
+.tm span{flex:none;font-size:.9rem;white-space:nowrap}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.quick button{padding:6px 11px;font-size:.84rem;min-height:36px;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.7rem;font-weight:800;color:#1d4ed8;line-height:1.35;overflow-wrap:anywhere}
+.res .big small{font-size:.95rem;font-weight:600;color:var(--sub)}
+.res .sub{margin:6px 0 0;font-size:.92rem;line-height:1.8}
+.res svg{display:block;width:100%;height:auto;margin:10px 0 2px}
+.res ol,.res ul{margin:8px 0 0;padding-left:1.4em;line-height:1.8;font-size:.95rem}
+.warn{color:#b45309;font-weight:700;line-height:1.6;margin:6px 0 0;font-size:.92rem}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+.tw table{width:100%;border-collapse:collapse;font-size:.9rem}
+.tw th,.tw td{border-bottom:1px solid var(--line);padding:8px;text-align:right;white-space:nowrap}
+.tw th:first-child,.tw td:first-child{text-align:left}
+.tw th{background:#f8fafc;color:var(--sub);font-size:.8rem}
+.tw tr:last-child td{border-bottom:0}
+.tw tr.on td{background:#eff6ff;font-weight:700}
+.md.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g2{align-items:end}
+@media(max-width:350px){.md label{font-size:.8rem}.md small{font-size:.66rem}}
+main{padding-top:10px}.h1row h1{font-size:1.3rem}main p.lead{margin:0 0 8px;font-size:.92rem}.lbl{margin-bottom:4px}[hidden]{display:none!important}
+#bx{position:relative;width:100%;aspect-ratio:16/8;max-height:300px;border-radius:14px;overflow:hidden;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}#bx.full{position:fixed;inset:0;width:auto;height:auto;aspect-ratio:auto;max-height:none;border-radius:0;z-index:60}
+#bi{position:absolute;left:50%;top:50%;display:grid;place-items:center;overflow:hidden}#tx{width:max-content;text-align:center;line-height:1.18;font-weight:900;overflow-wrap:anywhere;line-break:strict;word-break:auto-phrase;text-wrap:balance}.f-go{font-family:"Hiragino Sans","Hiragino Kaku Gothic StdN","Noto Sans JP","Noto Sans CJK JP","Yu Gothic",sans-serif}.f-maru{font-family:"Hiragino Maru Gothic ProN","Zen Maru Gothic","BIZ UDPGothic","Meiryo",sans-serif}.f-min{font-family:"Hiragino Mincho ProN","Noto Serif JP","Noto Serif CJK JP","Yu Mincho",serif}
+#tx.em{opacity:.45}.e-led{-webkit-mask:radial-gradient(circle,#000 56%,transparent 66%) 0 0/var(--d) var(--d);mask:radial-gradient(circle,#000 56%,transparent 66%) 0 0/var(--d) var(--d)}.e-neon{text-shadow:0 0 calc(var(--g)*.4) currentColor,0 0 var(--g) currentColor,0 0 calc(var(--g)*2) currentColor}.blink{animation:bk 2.4s ease-in-out infinite}@keyframes bk{50%{opacity:.15}}
+#fx{display:none;position:absolute;right:max(10px,env(safe-area-inset-right));top:max(10px,env(safe-area-inset-top));width:48px;height:48px;border-radius:50%;padding:0;background:#000a;color:#fff;border:1px solid #fff8;font-size:1.2rem;opacity:.18;transition:opacity .4s}.full #fx{display:block}.ui #fx,#fx:focus-visible{opacity:1}#nx{position:absolute;left:10px;bottom:8px;background:#0008;color:#fff;border-radius:999px;padding:1px 10px;font-size:.78rem;transition:opacity .4s}.full:not(.ui) #nx{opacity:0}
+#tw{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin:10px 0 8px}#t{width:100%;min-width:0;font-size:1.1rem;font-weight:700;padding:8px 10px;border:1px solid var(--line);border-radius:12px;resize:vertical;min-height:88px;box-sizing:border-box;margin:0;font-family:inherit}.tb{display:grid;gap:6px}.tb button{background:#fff;color:var(--text);border:1px solid var(--line);min-height:41px;padding:4px 10px;font-size:.82rem}#go{width:100%;min-height:56px;font-size:1.15rem;font-weight:800;margin-bottom:12px;border-radius:14px}
+.sg{display:grid;grid-template-columns:repeat(var(--k,4),minmax(0,1fr));gap:4px;background:#e9eef5;border-radius:12px;padding:3px}.sg button{min-height:44px;background:transparent;color:var(--sub);font-weight:700;font-size:.88rem;padding:2px}.sg [aria-pressed=true]{background:#fff;color:var(--text);box-shadow:0 1px 4px #0003}#mt{font-size:.84rem;color:var(--sub);margin:6px 2px 12px}#ds{margin-bottom:14px}
+#es{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#es button{background:#fff;color:var(--text);border:1px solid var(--line);min-height:44px;padding:4px 2px;font-size:.86rem}#es [aria-pressed=true]{border:2px solid var(--accent);font-weight:700}#co{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}#co button{min-height:46px;font-size:1.2rem;font-weight:900;border:1px solid #cbd5e1;padding:0}#co [aria-pressed=true]{outline:3px solid var(--accent);outline-offset:1px}.cc{display:flex;gap:18px;margin-top:8px}.cc label{display:flex;align-items:center;gap:8px;font-size:.88rem;font-weight:700}.cc input{width:56px;height:44px;padding:2px;margin:0}.opts #ft{min-height:46px;margin:0}.cv{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.92rem;min-height:44px}.cv input{width:22px;height:22px;margin:0}
+.h2s{font-size:1rem;margin:18px 0 8px}#sv,#pl{display:grid;gap:6px}#sv div{display:grid;grid-template-columns:minmax(0,1fr) 46px;gap:4px}#sv button,#pl button{background:var(--card);color:var(--text);border:1px solid var(--line);min-height:46px;text-align:left;font-weight:700;padding:6px 12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#sv [data-x]{text-align:center;padding:0;color:var(--sub)}#pt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:8px}#pt button{background:#e9eef5;color:var(--text);min-height:44px;font-size:.88rem;font-weight:700}#pt [aria-pressed=true]{background:var(--accent);color:#fff}#pl{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:16px}#pl button{white-space:normal;font-size:.9rem;line-height:1.4}
+#toast{position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));max-width:480px;margin:0 auto;background:#1f2328;color:#fff;border-radius:14px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;z-index:40;font-size:.92rem;font-weight:700;box-shadow:0 8px 24px #0005;min-height:52px}#toast button{background:transparent;color:#93c5fd;font-weight:700;white-space:nowrap;min-height:40px;padding:4px 6px}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>文字ボード</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">スマホの画面いっぱいに、大きな文字を！</p>
+<div id="bx"><div id="bi"><div id="tx"></div></div><span id="nx" hidden></span><button type="button" id="fx" aria-label="とじる">✕</button></div>
+<div id="tw"><textarea id="t" rows="2" maxlength="200" placeholder="出したい文字を書く" aria-label="出したい文字"></textarea><div class="tb"><button type="button" id="cl">消す</button><button type="button" id="kp">☆ 保存</button></div></div>
+<button type="button" id="go">⛶ 画面いっぱいに出す</button>
+<div class="lbl">動き <button type="button" class="i" data-tip="「とまる」は画面いっぱいの大きな文字、「ながれる」は電光掲示板のように右から左へ、「1行ずつ」は改行ごとに順番に、「点滅」はゆっくり明るさが変わります。" aria-label="説明">i</button></div><div id="ms" class="sg"><button type="button" data-m="stop">とまる</button><button type="button" data-m="flow">ながれる</button><button type="button" data-m="slide">1行ずつ</button><button type="button" data-m="blink">点滅</button></div><p id="mt"></p>
+<div id="ds"><div class="lbl">はやさ <button type="button" class="i" data-tip="流れるはやさ、または次の行に変わるはやさです。「手で」にすると、画面を押したときだけ次に進みます（左のはしを押すと、1つもどります）。" aria-label="説明">i</button></div><div id="sl" class="sg"><button type="button" data-s="0" id="s0">手で</button><button type="button" data-s="1">ゆっくり</button><button type="button" data-s="2">ふつう</button><button type="button" data-s="3">はやい</button></div></div>
+<div class="opts"><p class="note" style="margin:0">※文字を入れなかったときは、見本の文字が出ます。</p><div><div class="lbl">見た目 <button type="button" class="i" data-tip="「電光」は小さな丸の集まりで駅の案内板のように、「ネオン」は文字のまわりが光って見えます。どちらも暗い背景がおすすめです。" aria-label="説明">i</button></div><div id="es"><button type="button" data-e="none">⬛ くっきり</button><button type="button" data-e="led">🟠 電光</button><button type="button" data-e="neon">💡 ネオン</button></div></div>
+<div><div class="lbl">色 <button type="button" class="i" data-tip="背景と文字の色の組み合わせです。遠くから読んでもらうときは「黒に白」「黒に黄」「白に黒」のように、明るさの差が大きいものがおすすめです。" aria-label="説明">i</button></div><div id="co"></div><div class="cc"><label>背景 <input type="color" id="cb"></label><label>文字 <input type="color" id="cf"></label></div></div>
+<div><div class="lbl"><label for="ft">書体</label> <button type="button" class="i" data-tip="文字の形です。遠くから読むなら、太いゴシックがいちばん見やすいです。端末に入っている書体を使うので、見え方は少しちがいます。" aria-label="説明">i</button></div><select id="ft"><option value="go">太いゴシック</option><option value="maru">丸い文字</option><option value="min">明朝（みんちょう）</option></select></div>
+<div><label class="cv"><input type="checkbox" id="ro"> スマホを横にして見せる</label> <button type="button" class="i" data-tip="スマホをたてに持ったままでも、文字を横むきに出します。スマホを横にたおして見せてください。画面の自動回転を切っている人も使えます。" aria-label="説明">i</button></div>
+<div><label class="cv"><input type="checkbox" id="mr"> 左右を反対にする</label> <button type="button" class="i" data-tip="鏡やガラスにうつして見せるときに使います。" aria-label="説明">i</button></div></div>
+<div id="sh" hidden><h2 class="h2s">保存した文字</h2><div id="sv"></div></div>
+<h2 class="h2s">よく使う文字</h2><div id="pt"></div><div id="pl"></div>
+<div id="toast" role="status" hidden><span id="tm"></span><button type="button" id="tu">元にもどす</button></div>
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>声がとどかない場所で、文字がとどく</h2>
+<p>到着ロビーの人ごみで、初めて会う人を待つ。にぎやかな店で、店員さんに伝えたいことがある。大きな声を出しても、とどかない場面はたくさんあります。そんなとき、スマホの画面がそのまま<b>1枚のボード</b>になったら。このページは、書いた文字を画面いっぱいに出す、無料の<mark class="t">文字ボード</mark>（電光掲示板）です。</p>
+<h2>使い方は、書いて押すだけ</h2>
+<p>文字を書いて「画面いっぱいに出す」を押すと、入るかぎりいちばん大きな文字になります。大きさを自分で合わせる手間はありません。改行すれば、行の分け方も思いどおりです。もどるときは、画面を1回押して右上の<b>✕</b>を押してください。</p>
+<h2>4つの動き</h2>
+<ul><li><b>とまる</b>: お迎えの名前、席の目印、受付の案内に</li><li><b>ながれる</b>: 画面に入りきらない長いメッセージに</li><li><b>1行ずつ</b>: スピーチのカンペ、出題カードに。「手で」にすると、押したときだけ次に進みます</li><li><b>点滅</b>: 暗い場所で気づいてほしいときに。まぶしくないよう、ゆっくり変わります</li></ul>
+<h2>遠くから見やすくするコツ</h2>
+<p><mark class="k">いちばん効くのは、文字の数をへらすことです。</mark>「株式会社〇〇の田中様」より「田中様」のほうが、文字はずっと大きくなります。色は、背景と文字の明るさの差が大きいもの（黒に白、黒に黄など）を選び、スマホの画面の明るさは最大に。外では日かげに入ると読みやすくなります。</p>
+<h2>筆談に使うとき</h2>
+<p>「よく使う文字」の筆談から選ぶと、すぐに見せられます。相手のすぐ前で見せるなら、白に黒がまぶしくなくておすすめです。よく使う言葉は「☆ 保存」しておけば、次からは1回押すだけで出せます。</p>
+<h2>気をつけたいこと</h2>
+<p>ライブや試合の会場では、スマホの画面を光らせることや、かかげることが禁止されている場合があります。<mark class="k">先に会場や主催者のルールを確認してください。</mark>運転中の使用や、車の窓から後ろの車に見せる使い方は危ないのでやめましょう。書いた文字は、この端末のブラウザの中だけに保存され、どこにも送りません。</p>
+<h2>画面が暗くなるとき</h2>
+<p>画面いっぱいに出しているあいだは、自動で画面が消えないようにしています。それでも暗くなるときは、スマホの省電力モードを切るか、自動ロックの時間を長くしてください。</p>
+<p>点数を出したいときは<a href="tokuten.html">得点板</a>、名札を印刷したいときは<a href="nafuda.html">名札・席札づくり</a>、残り時間を大きく出すなら<a href="timer.html">タイマー</a>もどうぞ。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>出したい文字を書きます。</li><li>「画面いっぱいに出す」を押します。</li><li>スマホを横にして見せます。もどるときは画面を押して✕です。</li></ol>
+  <div class="tips">💡 文字の数が少ないほど、大きく出ます。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='benri-moji-board-v1',MAXS=20,MAXL=200;
+const C=[['#000000','#ffffff','黒に白'],['#ffffff','#000000','白に黒'],['#000000','#ffd400','黒に黄'],['#000000','#ff7a00','黒にオレンジ'],['#d90429','#ffffff','赤に白'],['#0b3d91','#ffffff','青に白'],['#ff4fa3','#ffffff','ピンクに白'],['#00713d','#ffffff','緑に白'],['#ffd400','#000000','黄に黒'],['#000000','#39ff14','黒に緑']];
+const PH={mukae:['👋 お迎え',['〇〇様','ようこそ！','〇〇さん　ここです！','受付はこちら','おかえり！']],ouen:['📣 応援',['がんばれ！','〇〇　大好き！','ナイス！','あと少し！','最高！','おめでとう！']],hitsu:['✍️ 筆談',['耳が聞こえにくいです。\n筆談でお願いします。','ゆっくり話してください','ここに書いてください','ありがとうございます','もう一度お願いします','トイレはどこですか？']],omise:['🏪 お店・会場',['最後尾はこちら','準備中','ただいま休けい中','お静かにお願いします','撮影はご遠慮ください','しばらくお待ちください']]};
+let st={t:'',m:'stop',c:0,ck:0,cb:'#000000',cf:'#ffffff',e:'none',f:'go',s:2,rot:1,mir:0,sv:[],ph:'mukae'},full=false,idx=0,timer=0,an=null,undo=null;
+const one=(v,a,d)=>a.includes(v)?v:d,hex=(v,d)=>/^#[0-9a-f]{6}$/i.test(v)?v:d,str=v=>typeof v==='string'?v.slice(0,MAXL):'';
+function load(){try{const v=JSON.parse(localStorage.getItem(KEY));if(!v)return;st={t:str(v.t),m:one(v.m,['stop','flow','slide','blink'],'stop'),c:Number.isInteger(v.c)&&C[v.c]?v.c:0,ck:v.ck?1:0,cb:hex(v.cb,'#000000'),cf:hex(v.cf,'#ffffff'),e:one(v.e,['none','led','neon'],'none'),f:one(v.f,['go','min','maru'],'go'),s:one(v.s,[0,1,2,3],2),rot:v.rot===0?0:1,mir:v.mir?1:0,sv:(Array.isArray(v.sv)?v.sv:[]).map(str).filter(x=>x.trim()).slice(0,MAXS),ph:PH[v.ph]?v.ph:'mukae'}}catch(e){}}
+let failed=false;const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));failed=false}catch(e){if(!failed)toast('保存できませんでした。端末の空きか、プライベートモードを確認してください');failed=true}};
+let tm;function toast(s,b){undo=b||null;$('tm').textContent=s;$('tu').hidden=!b;$('toast').hidden=false;clearTimeout(tm);tm=setTimeout(()=>{$('toast').hidden=true;undo=null},b?7000:4000)}
+$('tu').onclick=()=>{if(!undo)return;st.sv=undo;$('toast').hidden=true;undo=null;lists();save()};
+const lines=()=>st.t.split('\n').map(s=>s.trim()).filter(Boolean);
+/* 板の大きさいっぱいに入る、いちばん大きい文字をさがす。折り返しは、文字が25%以上大きくなるときだけ使う */
+function fit(tx,W,H){const ok=(z,w)=>{tx.style.whiteSpace=w?'pre-wrap':'pre';tx.style.maxWidth=w?W+'px':'none';tx.style.fontSize=z+'px';return tx.offsetWidth<=W+1&&tx.scrollWidth<=W+1&&tx.offsetHeight<=H+1};
+  const go=w=>{let a=4,b=Math.max(8,H*1.1);for(let i=0;i<14;i++){const m=(a+b)/2;ok(m,w)?a=m:b=m}return Math.floor(a*10)/10};const n=go(0),w=go(1),u=w>n*1.25;ok(u?w:n,u);return u?w:n}
+function paint(){const bx=$('bx'),bi=$('bi'),tx=$('tx'),[B,F]=st.ck?[st.cb,st.cf]:C[st.c];clearTimeout(timer);if(an){an.cancel();an=null}
+  const w=bx.clientWidth,h=bx.clientHeight,rot=full&&st.rot&&h>w,W=rot?h:w,H=rot?w:h;bx.style.background=B;bi.style.width=W+'px';bi.style.height=H+'px';bi.style.transform=`translate(-50%,-50%)${rot?' rotate(90deg)':''}${st.mir?' scaleX(-1)':''}`;
+  const L=lines(),em=!L.length;tx.className='f-'+st.f+' e-'+st.e+(st.m==='blink'?' blink':'')+(em?' em':'');tx.style.color=F;tx.style.transform='';tx.style.left='';tx.style.position='';
+  $('nx').hidden=st.m!=='slide'||L.length<2;let z;
+  if(st.m==='flow'){tx.textContent=em?'ここに文字が流れます':L.join('　　');tx.style.whiteSpace='pre';tx.style.maxWidth='none';z=H*(full?.72:.6);tx.style.fontSize=z+'px';tx.style.position='absolute';tx.style.left='0';const tw=tx.offsetWidth,v=W*[.2,.2,.36,.62][st.s];an=tx.animate([{transform:`translateX(${W}px)`},{transform:`translateX(${-tw}px)`}],{duration:(W+tw)/v*1000,iterations:Infinity})}
+  else{if(st.m==='slide'&&!em){idx=((idx%L.length)+L.length)%L.length;tx.textContent=L[idx];$('nx').textContent=(idx+1)+' / '+L.length;if(st.s&&L.length>1)timer=setTimeout(()=>{idx++;paint()},[0,5000,3000,1500][st.s])}else tx.textContent=em?'ここに大きく出ます':L.join('\n');z=fit(tx,W*(full?.94:.92),H*(full?.92:.86))}
+  tx.style.setProperty('--d',Math.max(2.4,z/22)+'px');tx.style.setProperty('--g',Math.max(3,z/14)+'px')}
+function lists(){$('sv').innerHTML='';$('sh').hidden=!st.sv.length;st.sv.forEach((s,i)=>{const d=document.createElement('div'),a=document.createElement('button'),x=document.createElement('button');a.type=x.type='button';a.textContent=s.replace(/\n/g,' ');a.dataset.i=i;x.textContent='✕';x.dataset.x=i;x.setAttribute('aria-label',s.slice(0,20)+'を消す');d.append(a,x);$('sv').append(d)});
+  $('pt').innerHTML=Object.keys(PH).map(k=>`<button type="button" data-p="${k}" aria-pressed="${k===st.ph}">${PH[k][0]}</button>`).join('');$('pl').innerHTML=PH[st.ph][1].map((s,i)=>`<button type="button" data-q="${i}">${s.replace(/\n/g,' ')}</button>`).join('')}
+function draw(){document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===st.m));document.querySelectorAll('[data-e]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.e===st.e));document.querySelectorAll('[data-c]').forEach(b=>b.setAttribute('aria-pressed',!st.ck&&+b.dataset.c===st.c));
+  const sp=st.m==='flow'||st.m==='slide';$('ds').hidden=!sp;if(st.m==='flow'&&!st.s)st.s=2;$('s0').hidden=st.m!=='slide';$('sl').style.setProperty('--k',st.m==='slide'?4:3);document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s===st.s));
+  $('mt').textContent={stop:'画面いっぱいに、いちばん大きく出します。',flow:'長い文も、右から左へ流れます。',slide:'1行ずつ順番に出します。改行で分けて書いてください。',blink:'ゆっくり明るくなったり、暗くなったりします。'}[st.m];
+  $('ft').value=st.f;$('ro').checked=!!st.rot;$('mr').checked=!!st.mir;$('cb').value=st.ck?st.cb:C[st.c][0];$('cf').value=st.ck?st.cf:C[st.c][1];paint();save()}
+$('t').oninput=()=>{st.t=$('t').value.slice(0,MAXL);idx=0;paint();save()};
+const put=s=>{st.t=s;$('t').value=s;idx=0;paint();save()};
+$('cl').onclick=()=>{put('');$('t').focus()};
+$('kp').onclick=()=>{const s=st.t.trim();if(!s){toast('先に文字を入れてください');return}if(st.sv.includes(s)){toast('もう保存してあります');return}if(st.sv.length>=MAXS){toast('保存できるのは'+MAXS+'こまでです');return}st.sv.unshift(s);lists();save();toast('保存しました。下の「保存した文字」から出せます')};
+$('sv').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.x){const k=st.sv.slice();st.sv.splice(+b.dataset.x,1);lists();save();toast('消しました',k)}else put(st.sv[+b.dataset.i])};
+$('pt').onclick=e=>{const b=e.target.closest('[data-p]');if(b){st.ph=b.dataset.p;lists();save()}};
+$('pl').onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;put(PH[st.ph][1][+b.dataset.q]);const i=st.t.indexOf('〇〇');if(i>=0){$('t').focus();$('t').setSelectionRange(i,i+2)}};
+$('ms').onclick=e=>{const b=e.target.closest('[data-m]');if(b){st.m=b.dataset.m;idx=0;draw()}};$('sl').onclick=e=>{const b=e.target.closest('[data-s]');if(b){st.s=+b.dataset.s;draw()}};
+$('es').onclick=e=>{const b=e.target.closest('[data-e]');if(!b)return;st.e=b.dataset.e;/* 電光とネオンは暗い背景で見えるもの。明るい背景のときだけ、合う色に変える */if(st.e!=='none'){const h=st.ck?st.cb:C[st.c][0],v=parseInt(h.slice(1),16);if(((v>>16)*299+(v>>8&255)*587+(v&255)*114)/1000>60){st.ck=0;st.c=st.e==='led'?3:2;toast('暗い背景の色に変えました')}}draw()};
+$('co').innerHTML=C.map((c,i)=>`<button type="button" data-c="${i}" style="background:${c[0]};color:${c[1]}" aria-label="${c[2]}">あ</button>`).join('');$('co').onclick=e=>{const b=e.target.closest('[data-c]');if(b){st.c=+b.dataset.c;st.ck=0;draw()}};
+$('cb').oninput=$('cf').oninput=()=>{st.cb=$('cb').value;st.cf=$('cf').value;st.ck=1;draw()};
+$('ft').onchange=()=>{st.f=$('ft').value;draw()};$('ro').onchange=()=>{st.rot=$('ro').checked?1:0;draw()};$('mr').onchange=()=>{st.mir=$('mr').checked?1:0;draw()};
+/* 全画面: 使えない端末（iPhoneなど）では、ページの中いっぱいに広げる */
+let lock=null;async function wake(){try{if(full&&document.visibilityState==='visible'&&navigator.wakeLock&&!lock){lock=await navigator.wakeLock.request('screen');lock.addEventListener('release',()=>lock=null);if(!full&&lock)lock.release()}else if(!full&&lock)await lock.release()}catch(e){}}
+let ut;const ui=()=>{$('bx').classList.add('ui');clearTimeout(ut);ut=setTimeout(()=>$('bx').classList.remove('ui'),3000)};
+function open_(){if(full)return;if(!lines().length){toast('先に文字を入れてください');$('t').focus();return}$('t').blur();full=true;idx=0;$('bx').classList.add('full');document.documentElement.style.overflow='hidden';$('toast').hidden=true;ui();history.pushState({board:1},'');const f=$('bx').requestFullscreen;if(f)f.call($('bx'),{navigationUI:'hide'}).catch(()=>{});wake();paint();$('fx').focus({preventScroll:true})}
+function close_(back){if(!full)return;full=false;$('bx').classList.remove('full','ui');document.documentElement.style.overflow='';if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});wake();idx=0;paint();if(!back&&history.state&&history.state.board)history.back();$('go').focus({preventScroll:true})}
+$('go').onclick=open_;$('fx').onclick=e=>{e.stopPropagation();close_()};addEventListener('popstate',()=>close_(true));
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&full)close_()});
+$('bx').onclick=e=>{if(!full){open_();return}if(st.m==='slide'&&lines().length>1){const r=$('bx').getBoundingClientRect(),rot=st.rot&&r.height>r.width,p=rot?(e.clientY-r.top)/r.height:(e.clientX-r.left)/r.width;idx+=(p<.3)!==!!st.mir&&(p<.3||p>.7)?-1:1;paint()}ui()};
+addEventListener('keydown',e=>{if(!full)return;if(e.key==='Escape')close_();else if(st.m==='slide'&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){idx+=e.key==='ArrowRight'?1:-1;paint()}});
+document.addEventListener('visibilitychange',wake);let sz='';new ResizeObserver(()=>{const k=$('bx').clientWidth+'x'+$('bx').clientHeight;if(k!==sz){sz=k;paint()}}).observe($('bx'));
+load();if(history.state&&history.state.board)history.replaceState(null,'');$('t').value=st.t;lists();draw();
+
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
