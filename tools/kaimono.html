@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>買い物リスト（無料・アプリ不要）｜売り場ごとに自動で整理、予算と合計もわかる！ | べんりツール箱</title>
+<meta name="description" content="書くだけで売り場ごとに分かれる無料の買い物リスト！「牛乳 2本、卵、パン」とまとめて入力、よく買うものはボタンで追加。カゴに入れたら押すだけ、合計と予算の残りも表示。家族にLINEで送るのも可能。登録もアプリも不要です。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.note{font-size:.85rem;color:var(--sub)}
+.opts>div{min-width:0}
+.opts h3{font-size:.95rem;margin:4px 0 0;display:flex;align-items:center;gap:6px}
+.md{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0 12px}
+.md.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.md label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-align:center;min-height:46px;padding:6px 4px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:700;font-size:.9rem;line-height:1.35;cursor:pointer}
+.md small{font-weight:500;font-size:.72rem;color:var(--sub)}
+.md input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0}
+.md label:has(input:checked){background:var(--accent);color:#fff;border-color:var(--accent)}
+.md label:has(input:checked) small{color:#dbeafe}
+.md label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts .md{margin:0}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g2>div{min-width:0}
+.tm{display:flex;align-items:center;gap:6px}
+.opts .tm input{width:100%;min-width:0;font-size:16px}
+.opts select{width:100%;font-size:16px}
+.tm span{flex:none;font-size:.9rem;white-space:nowrap}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.quick button{padding:6px 11px;font-size:.84rem;min-height:36px;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.7rem;font-weight:800;color:#1d4ed8;line-height:1.35;overflow-wrap:anywhere}
+.res .big small{font-size:.95rem;font-weight:600;color:var(--sub)}
+.res .sub{margin:6px 0 0;font-size:.92rem;line-height:1.8}
+.res svg{display:block;width:100%;height:auto;margin:10px 0 2px}
+.res ol,.res ul{margin:8px 0 0;padding-left:1.4em;line-height:1.8;font-size:.95rem}
+.warn{color:#b45309;font-weight:700;line-height:1.6;margin:6px 0 0;font-size:.92rem}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+.tw table{width:100%;border-collapse:collapse;font-size:.9rem}
+.tw th,.tw td{border-bottom:1px solid var(--line);padding:8px;text-align:right;white-space:nowrap}
+.tw th:first-child,.tw td:first-child{text-align:left}
+.tw th{background:#f8fafc;color:var(--sub);font-size:.8rem}
+.tw tr:last-child td{border-bottom:0}
+.tw tr.on td{background:#eff6ff;font-weight:700}
+.md.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g2{align-items:end}
+@media(max-width:350px){.md label{font-size:.8rem}.md small{font-size:.66rem}}
+main{padding-top:10px}.h1row h1{font-size:1.25rem}main p.lead{margin:0 0 6px;font-size:.9rem}.lbl{margin-bottom:4px}[hidden]{display:none!important}
+#app{--p:#fff;--t:#1f2328;--s:#5b6778;--g:#eef2f7;--n:#e2e8f0;background:var(--p);color:var(--t);border:1px solid var(--line);border-radius:16px;padding:10px;margin:0 -6px 12px}#app.l-note{--p:#fffbe6;--t:#3b2f1e;--s:#7a6a4f;--g:#f5ecc8;--n:#eadfb4}#app.l-dark{--p:#111827;--t:#f1f5f9;--s:#a3b1c6;--g:#1f2937;--n:#374151}
+#af{display:grid;grid-template-columns:minmax(0,1fr) 72px;gap:6px}#app #at{width:100%;min-height:50px;margin:0;box-sizing:border-box;font-size:1.05rem;padding:6px 12px;border-radius:12px;background:var(--p);color:var(--t);border:2px solid var(--accent)}#at::placeholder{color:var(--s)}#af button{min-height:50px;padding:2px;font-weight:800;border-radius:12px}
+#cs{display:flex;gap:4px;overflow-x:auto;margin:8px -10px 6px;padding:0 10px;scrollbar-width:none}#cs::-webkit-scrollbar{display:none}#app #cs button{flex:none;min-height:38px;padding:2px 10px;font-size:.8rem;font-weight:700;background:transparent;color:var(--s);border-bottom:3px solid transparent;border-radius:0;white-space:nowrap}#app #cs [aria-pressed=true]{color:var(--t);border-color:var(--accent)}#ch{display:flex;gap:6px;overflow-x:auto;margin:0 -10px;padding:0 10px;scrollbar-width:none}#ch::-webkit-scrollbar{display:none}#app #ch button{flex:none;white-space:nowrap;min-height:42px;padding:2px 11px;border-radius:999px;font-size:.88rem;background:var(--g);color:var(--t)}#app #ch [aria-pressed=true]{background:#16a34a;color:#fff;font-weight:700}
+#to{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;margin-top:10px}#to div{background:var(--g);border-radius:10px;text-align:center;padding:4px}#to small{display:block;color:var(--s);font-size:.74rem;font-weight:700}#to b{font-size:1.1rem;font-variant-numeric:tabular-nums}#to .ov{background:#dc2626;color:#fff}#to .ov small{color:#fff}#tn{font-size:.78rem;color:var(--s);margin:4px 2px 0}
+.hh{display:flex;align-items:center;gap:8px;margin-top:12px}#n0{flex:1;color:var(--s);font-size:.86rem;font-weight:700}#app #sh{min-height:40px;padding:2px 12px;font-size:.84rem;background:var(--g);color:var(--t)}#ls h2{font-size:.86rem;margin:10px 0 2px;color:var(--s);border:0;padding:0}#ls ul,#dl{list-style:none;margin:0;padding:0}#ls li,#dl li{border-bottom:1px solid var(--n)}.ln{display:grid;grid-template-columns:minmax(0,1fr) 46px}#app .ck{display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;gap:8px;min-height:54px;padding:4px 0;background:transparent;color:var(--t);text-align:left;touch-action:manipulation}.ck i{width:26px;height:26px;border:2.500px solid var(--s);border-radius:8px;display:grid;place-items:center}.dn .ck i{background:#16a34a;border-color:#16a34a}.dn .ck i::after{content:"✓";color:#fff;font-style:normal;font-weight:800}.ck b{font-size:1.08rem;overflow-wrap:anywhere}.dn .ck b{text-decoration:line-through;font-weight:500;color:var(--s)}.ck small{display:block;font-size:.78rem;color:var(--s);font-weight:500}.ck em{font-style:normal;font-weight:700;text-align:right}#app .ed{background:transparent;color:var(--s);min-height:54px;padding:0;font-size:1.1rem}
+.bx{background:var(--g);border-radius:12px;padding:10px;margin-bottom:8px;display:grid;gap:8px}.bx .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:end}.bx label,.bx .l{font-size:.78rem;font-weight:700;color:var(--s);display:block}.bx input,.bx select{width:100%;min-height:44px;margin:2px 0 0;box-sizing:border-box;font-size:16px;padding:4px 8px}.qt{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;text-align:center;margin-top:2px}.qt b{font-size:1.2rem}#app .bx button{min-height:44px;padding:2px}#app .qt button,#app .gh{background:var(--p);color:var(--t);border:1px solid var(--n)}.em{text-align:center;color:var(--s);padding:18px 6px;margin:0}
+#dw{margin-top:12px}summary{font-weight:700;min-height:40px;display:flex;align-items:center;cursor:pointer;font-size:.9rem}#fi{width:100%;min-height:54px;font-weight:800;margin-top:10px;background:#15803d}
+.sg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;background:#e9eef5;border-radius:12px;padding:3px}.sg button{min-height:44px;background:transparent;color:var(--sub);font-weight:700;font-size:.86rem;padding:2px}.sg [aria-pressed=true]{background:#fff;color:var(--text);box-shadow:0 1px 4px #0003}.nt{font-size:.84rem;color:var(--sub);margin:6px 0 0}#bu{margin:0;min-height:46px}#ca{background:#e9eef5;color:var(--text);min-height:44px;font-size:.86rem;padding:2px 14px}#or{list-style:none;margin:6px 0 0;padding:0}#or li{display:grid;grid-template-columns:minmax(0,1fr) 48px 48px;gap:6px;align-items:center;border-top:1px solid var(--line);padding:3px 0;font-weight:700;font-size:.92rem}#or button{min-height:42px;padding:0;background:#e9eef5;color:var(--text)}#or button:disabled{opacity:.3}
+#toast{position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));max-width:480px;margin:0 auto;background:#1f2328;color:#fff;border-radius:14px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;z-index:40;font-size:.92rem;font-weight:700;box-shadow:0 8px 24px #0005;min-height:52px}#toast button{background:transparent;color:#93c5fd;font-weight:700;white-space:nowrap;min-height:40px;padding:4px 6px}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>買い物リスト</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">書くだけで、売り場ごとにならびます！</p>
+<div id="app"><form id="af"><input id="at" type="text" maxlength="500" placeholder="牛乳 2本、卵、パン" aria-label="買うもの" autocomplete="off" enterkeyhint="done"><button>足す</button></form>
+<div id="cs"></div><div id="ch"></div>
+<div id="to" hidden><div><small>全部で</small><b id="t1"></b></div><div><small>カゴの中</small><b id="t2"></b></div><div id="t3w"><small id="t3l"></small><b id="t3"></b></div></div><p id="tn" hidden></p>
+<div class="hh"><b>買うもの</b><span id="n0"></span><button type="button" id="sh">📤 送る</button></div>
+<div id="ls"></div>
+<details id="dw" open hidden><summary>🧺 カゴに入れた（<span id="dn"></span>）</summary><ul id="dl"></ul></details>
+<button type="button" id="fi" hidden>✅ 買い物おわり</button></div>
+<div class="opts"><p class="note" style="margin:0">※値段や予算は、書かなくても使えます（空のときは、合計に入れません）。</p>
+<div><div class="lbl"><label for="bu">予算（円）</label> <button type="button" class="i" data-tip="今日使ってよい金額です。入れると、残りが上に出ます。" aria-label="説明">i</button></div><input type="number" id="bu" inputmode="numeric" min="0" placeholder="例: 3000"></div>
+<div><div class="lbl">書いた値段は <button type="button" class="i" data-tip="値札が税抜の店では「税抜」を選ぶと、合計を税込にして出します。税率は売り場ごとに分けます。端数の出し方は店によってちがうので、レジと数円ずれることがあります。" aria-label="説明">i</button></div><div class="sg"><button type="button" data-x="in">税込</button><button type="button" data-x="ex">税抜</button></div><p class="nt">いまの食べ物・飲み物の税率は<b id="rt"></b>、お酒・日用品・薬などは10%で計算します。</p></div>
+<div><div class="lbl">見た目 <button type="button" class="i" data-tip="リストの色です。" aria-label="説明">i</button></div><div class="sg"><button type="button" data-l="white">⚪ 白</button><button type="button" data-l="note">📒 メモ用紙</button><button type="button" data-l="dark">⚫ ダーク</button></div></div>
+<details id="od"><summary>売り場の順番を変える</summary><p class="nt">いつものお店の入口から順にならべると、もどらずに回れます。</p><ul id="or"></ul></details>
+<div><button type="button" id="ca">🗑 リストを空にする</button> <button type="button" class="i" data-tip="カゴに入れた物もふくめて、全部消します。「よく買う」の記録は残ります。" aria-label="説明">i</button></div></div>
+<div id="toast" role="status" hidden><span id="tm"></span><button type="button" id="tu">元にもどす</button></div>
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>スーパーの出口で「あ、卵……」とならないために</h2>
+<p>安売りのお菓子はカゴに入っているのに、いちばん必要だった卵を忘れて帰ってくる。だれにでもある、あのがっかりをなくすための無料の<b>買い物リスト</b>です。書いたものは<mark class="k">売り場ごとに自動で分かれるので、店の中を行ったり来たりせずにすみます。</mark></p>
+<h2>書き方は、思いついたまま</h2>
+<p>「牛乳 2本、卵、パン」のように、点や改行で区切ればまとめて入ります。「牛乳 2本 198円」と書けば、数と1つの値段も読み取ります。よく買うものは、ボタンを押すだけです。買い物を終えるたびに回数を覚えるので、使うほど「よく買う」があなたの家のならびに近づきます。</p>
+<h2>お店での使い方</h2>
+<ul><li><b>カゴに入れたら、行を押す</b>: 下の「カゴに入れた」に移ります。まちがえたら、もう一度押せばもどります</li><li><b>値段を入れる</b>: ✎から1つの値段を入れると、合計が出ます。予算を決めておけば、残りもわかります</li><li><b>おわったら「買い物おわり」</b>: 買ったものだけが消え、買えなかったものは次の回に残ります</li></ul>
+<h2>売り場がちがうときは</h2>
+<p>✎から売り場を選びなおすと、次からも同じ売り場に入ります。「売り場の順番を変える」で、いつものお店の入口からならべておくと、上から順に回るだけになります。</p>
+<h2>家族やルームメイトにたのむとき</h2>
+<p>「送る」を押すと、リストが文字になって、LINEなどで送れます。受け取った人がその文をコピーして、書くところにはりつければ、同じリストになります。</p>
+<h2>税抜の値札のお店では</h2>
+<p>「税抜」を選ぶと、税込の合計のめやすを出します。食べ物・飲み物の消費税は<b>2027年3月31日まで8%、2027年4月1日から2029年3月31日までは1%</b>です（お酒と外食をのぞく。国税庁のQ&Aで2026年12月に確認）。このリストは、日にちに合わせて自動で切りかえます。お酒のなかまの「本みりん」のように、売り場と税率が合わない品もあるので、正しい金額はレジで確認してください。</p>
+<h2>リストはどこに残る？</h2>
+<p>この端末のブラウザの中だけです。どこにも送りません。iPhoneのSafariでは、しばらく開かないと消えることがあります。</p>
+<p>家にある物の期限を見るなら<a href="reizouko.html">冷蔵庫の中身と期限メモ</a>、どちらが安いか迷ったら<a href="tanka.html">単価比較</a>、用事のメモは<a href="todo.html">やることリスト</a>もどうぞ。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>買うものを書くか、ボタンで足します。</li><li>カゴに入れたら、その行を押します。</li><li>終わったら「買い物おわり」を押します。</li></ol>
+  <div class="tips">💡 「牛乳 2本 198円」と書くと、数と1つの値段も入ります。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+const $=id=>document.getElementById(id),KEY='benri-kaimono-v1',MAX=200;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),uid=()=>Math.random().toString(36).slice(2,10);
+/* 売り場: [id, 名前, 税の種類(f=飲食料品 / n=それ以外), さがす言葉, よく買うもののボタン] 。言葉は長いものを先に当てる */
+const SEC=[['ya','🥬 野菜・くだもの','f','野菜 くだもの 果物 キャベツ レタス 玉ねぎ たまねぎ 玉葱 にんじん 人参 じゃがいも さつまいも 里芋 大根 白菜 ほうれん草 小松菜 水菜 ブロッコリー トマト ミニトマト きゅうり なす ナス ピーマン ねぎ ネギ 長ねぎ もやし きのこ しめじ えのき まいたけ しいたけ エリンギ にんにく しょうが 生姜 ごぼう れんこん かぼちゃ アボカド とうもろこし オクラ にら ニラ 大葉 しそ レモン りんご バナナ みかん いちご ぶどう キウイ 梨 桃 柿 すいか メロン グレープフルーツ サラダ','キャベツ 玉ねぎ にんじん じゃがいも トマト もやし ねぎ バナナ'],
+['ni','🥩 肉','f','肉 鶏 豚 牛肉 ひき肉 挽肉 ささみ むね肉 もも肉 手羽 ベーコン ハム ウインナー ウィンナー ソーセージ ステーキ','鶏むね肉 豚こま ひき肉 ウインナー'],
+['sa','🐟 魚','f','魚 鮭 さけ サーモン さば サバ 鯖 まぐろ マグロ ぶり ブリ あじ アジ いわし さんま たら えび エビ いか イカ たこ タコ あさり しじみ ほたて 刺身 しらす ちくわ かまぼこ かに カニ 明太子 たらこ わかめ','鮭 さば 刺身 ちくわ'],
+['da','🥚 卵・牛乳・豆腐','f','卵 たまご 玉子 牛乳 豆乳 ヨーグルト チーズ バター マーガリン 生クリーム 豆腐 納豆 油揚げ 厚揚げ こんにゃく しらたき キムチ 漬物','卵 牛乳 豆腐 納豆 ヨーグルト チーズ'],
+['pa','🍚 パン・米・めん','f','パン 食パン 米 お米 ごはん もち 餅 パスタ スパゲッティ うどん そば そうめん ラーメン 焼きそば 中華めん カップ麺 カップめん シリアル グラノーラ 小麦粉 片栗粉 パン粉 ホットケーキ','食パン 米 パスタ うどん カップ麺'],
+['ch','🧂 調味料・缶づめ','f','しょうゆ 醤油 みそ 味噌 砂糖 塩 酢 みりん 料理酒 油 サラダ油 オリーブオイル ごま油 ソース ケチャップ マヨネーズ ドレッシング ポン酢 めんつゆ だし コンソメ 鶏ガラ こしょう 胡椒 カレー ルー シチュー わさび からし ごま のり ふりかけ 缶 ツナ レトルト はちみつ ジャム 焼肉のたれ','しょうゆ みそ マヨネーズ めんつゆ カレールー ツナ缶'],
+['re','🧊 冷凍・そうざい','f','冷凍 アイス ギョーザ 餃子 からあげ 唐揚げ 惣菜 そうざい 弁当 お弁当 コロッケ ピザ しゅうまい 焼き鳥 焼鳥 天ぷら フライ ポテトサラダ','冷凍うどん 冷凍ギョーザ アイス'],
+['ka','🍪 お菓子','f','お菓子 菓子 おやつ チョコ クッキー ビスケット せんべい ポテトチップス ポテチ ガム あめ 飴 グミ プリン ゼリー ケーキ ナッツ','チョコ ポテトチップス'],
+['no','🥤 飲みもの','f','飲み物 飲みもの 水 お茶 麦茶 緑茶 紅茶 コーヒー ジュース 炭酸 コーラ スポーツドリンク 野菜ジュース','水 お茶 コーヒー'],
+['sk','🍺 お酒','n','お酒 ビール 発泡酒 チューハイ ハイボール ワイン 日本酒 焼酎 ウイスキー 梅酒','ビール'],
+['ni2','🧻 日用品','n','日用品 ティッシュ トイレットペーパー キッチンペーパー ラップ アルミホイル ゴミ袋 ごみ袋 洗剤 柔軟剤 漂白剤 スポンジ シャンプー リンス コンディショナー ボディソープ 石けん 石鹸 ハンドソープ 歯ブラシ 歯みがき粉 歯磨き粉 カミソリ 綿棒 電池 電球 保存袋 おむつ 生理用品 ナプキン 化粧水 キャットフード ドッグフード ペットフード 猫砂 マスク','ティッシュ トイレットペーパー ラップ ゴミ袋 洗剤 シャンプー'],
+['ku','💊 薬','n','薬 風邪薬 頭痛薬 胃薬 目薬 ばんそうこう 絆創膏 湿布 消毒',''],
+['ot','📦 その他','n','','']];
+const ID=SEC.map(s=>s[0]),of=k=>SEC.find(s=>s[0]===k),WORDS=SEC.flatMap(s=>s[3].split(' ').filter(Boolean).map(w=>[w,s[0]])).sort((a,b)=>b[0].length-a[0].length);
+let st={items:[],ord:ID.slice(),own:{},cnt:{},bud:0,tax:'in',look:'white',hide:[]},open='',undo=null,chip='よく';
+const nk=t=>t.normalize('NFKC').replace(/\s/g,'').toLowerCase(),num=(v,m)=>{v=+v;return v>0&&v<=m?v:0};
+function guess(t){const k=nk(t);if(st.own[k])return st.own[k];let b='',e=-1,l=0;for(const[w,s]of WORDS){const i=k.lastIndexOf(nk(w));if(i<0)continue;const z=i+nk(w).length;/* 日本語は最後の言葉が品物の正体（トマトジュース→飲みもの）。同じ終わりなら長い言葉 */if(z>e||z===e&&w.length>l){e=z;l=w.length;b=s}}if(/^冷凍/.test(k))b='re';return b||'ot'}
+const tidy=a=>(Array.isArray(a)?a:[]).filter(x=>x&&typeof x.t==='string'&&x.t.trim()).slice(0,MAX).map(x=>({id:/^[a-z0-9]{1,12}$/.test(x.id)?x.id:uid(),t:x.t.slice(0,60),q:Math.floor(num(x.q,999))||1,u:typeof x.u==='string'?x.u.slice(0,6):'',p:num(x.p,9999999),s:ID.includes(x.s)?x.s:'ot',m:String(x.m||'').slice(0,100),d:x.d?1:0}));
+function load(){try{const v=JSON.parse(localStorage.getItem(KEY));if(!v)return;st.items=tidy(v.items);const o=(Array.isArray(v.ord)?v.ord:[]).filter((k,i,a)=>ID.includes(k)&&a.indexOf(k)===i);st.ord=[...o,...ID.filter(k=>!o.includes(k))];for(const k in v.own||{})if(ID.includes(v.own[k]))st.own[k]=v.own[k];for(const k in v.cnt||{})if(v.cnt[k]>0)st.cnt[k]=v.cnt[k];st.bud=num(v.bud,9999999);st.tax=v.tax==='ex'?'ex':'in';st.look=['white','note','dark'].includes(v.look)?v.look:'white'}catch(e){}}
+let bad=false;const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));bad=false}catch(e){if(!bad)toast('保存できませんでした。端末の空きか、プライベートモードを確認してください');bad=true}};
+let tm;function toast(s,b){undo=b||null;$('tm').textContent=s;$('tu').hidden=!b;$('toast').hidden=false;clearTimeout(tm);tm=setTimeout(()=>{$('toast').hidden=true;undo=null},b?7000:4000)}
+$('tu').onclick=()=>{const f=undo;undo=null;$('toast').hidden=true;if(f)f()};const snap=()=>{const o=JSON.stringify([st.items,st.cnt]);return()=>{[st.items,st.cnt]=JSON.parse(o);draw()}};
+/* 「牛乳 2本 198円」→ 名前・数・1つの値段。売り場の見出し（【…】）と、☑の付いた行は読まない */
+function parse(l){let s=l.replace(/^[\s　]*(?:[・●\-*□☐]\s*)?/,'').trim();if(!s||/^【.*】$/.test(s)||/^[☑✓✔]/.test(s)||/^(買い物リスト|合計)/.test(s))return null;let p=0,q=1,u='';
+  const N=s.normalize('NFKC');let m=N.match(/[\s@]*(?:1つ)?([\d,]{1,9})円$/);let r=N;if(m){p=num(m[1].replace(/,/g,''),9999999);r=N.slice(0,m.index).trim()}
+  m=r.match(/(?:[\s]+[x×]?|[x×])(\d{1,3})(本|個|こ|コ|つ|袋|パック|枚|まい|箱|缶|束|玉|丁|切れ|ふくろ|セット|ケース|ダース|冊|足|点|)$/)||r.match(/^(.*?\D)(\d{1,3})(本|個|こ|コ|つ|袋|パック|箱|缶|束|玉|丁|セット|ケース)$/);if(m){const w=m.length===4;const c=w?+m[2]:+m[1];if(c>0){q=c;u=w?m[3]:m[2];r=w?m[1]:r.slice(0,m.index)}}
+  r=r.trim();return r?{t:r.slice(0,60),q,u,p}:null}
+function add(txt){const L=txt.split(/[\r\n、，]+/).map(parse).filter(Boolean);if(!L.length)return 0;const b=snap();let n=0,up=0;for(const x of L){const k=nk(x.t),e=st.items.find(i=>nk(i.t)===k&&!i.d);if(e){e.q=Math.min(999,e.q+x.q);if(x.p)e.p=x.p;if(x.u)e.u=x.u;up++;continue}if(st.items.length>=MAX){toast('入れられるのは'+MAX+'こまでです');break}st.items.push({id:uid(),...x,s:guess(x.t),m:'',d:0});n++}draw();if(n+up>1)toast(n+up+'こ入れました',b);else if(up)toast('もう入っていたので、数をふやしました',b);return n+up}
+/* 消費税: 飲食料品は 2027/4/1〜2029/3/31 が1%、そのほかの期間は8%。お酒・日用品・薬は10% */
+const rate=(k,d=new Date())=>{if(of(k)[2]==='n')return 10;const n=d.getFullYear()*1e4+(d.getMonth()+1)*100+d.getDate();return n>=20270401&&n<20290401?1:8};
+function sum(f){const by={};let c=0;for(const x of st.items)if(f(x)){if(!x.p){c++;continue}const r=st.tax==='ex'?rate(x.s):0;by[r]=(by[r]||0)+x.p*x.q}let t=0;for(const r in by)t+=by[r]+Math.floor(by[r]*r/100);return[t,c]}
+const yen=n=>n.toLocaleString()+'円';
+function row(x){const o=open===x.id;return`<li data-id="${x.id}" class="${x.d?'dn':''}"><div class="ln"><button type="button" class="ck" data-a="ck" role="checkbox" aria-checked="${!!x.d}"><i></i><span><b>${esc(x.t)}</b>${x.m?`<small>${esc(x.m)}</small>`:''}</span><em>${x.q>1||x.u?x.q+esc(x.u||'こ'):''}${x.p?`<small>${yen(x.p*x.q)}</small>`:''}</em></button><button type="button" class="ed" data-a="op" aria-expanded="${o}" aria-label="${esc(x.t)}を直す">✎</button></div>${o?`<div class="bx"><div class="g"><label>名前<input type="text" id="e-t" maxlength="60" value="${esc(x.t)}"></label><label>売り場<select id="e-s">${st.ord.map(k=>`<option value="${k}"${k===x.s?' selected':''}>${of(k)[1]}</option>`).join('')}</select></label></div><div class="g"><div><span class="l">数</span><div class="qt"><button type="button" data-a="q-" aria-label="へらす">−</button><b>${x.q}</b><button type="button" data-a="q+" aria-label="ふやす">＋</button></div></div><label>1つの値段（円）<input type="number" inputmode="numeric" id="e-p" min="0" value="${x.p||''}"></label></div><label>メモ<input type="text" id="e-m" maxlength="100" placeholder="例: 低脂肪のほう" value="${esc(x.m)}"></label><div class="g"><button type="button" class="gh" data-a="rm">🗑 消す</button><button type="button" data-a="ok">できた</button></div></div>`:''}</li>`}
+function draw(){const a=st.items.filter(x=>!x.d),d=st.items.filter(x=>x.d);$('ls').innerHTML=st.ord.map(k=>{const L=a.filter(x=>x.s===k);return L.length?`<h2>${of(k)[1]}</h2><ul>${L.map(row).join('')}</ul>`:''}).join('')||`<p class="em">${d.length?'🎉 全部そろいました！':'買うものを書くか、上のボタンで足してください。'}</p>`;
+  $('dw').hidden=!d.length;$('dl').innerHTML=d.map(row).join('');$('dn').textContent=d.length;$('fi').hidden=!d.length;const[t,c]=sum(()=>true),[t2]=sum(x=>x.d);$('to').hidden=!t&&!st.bud;$('t1').textContent=yen(t);$('t2').textContent=yen(t2);const r=st.bud-t;$('t3w').hidden=!st.bud;$('t3l').textContent=r<0?'予算オーバー':'予算の残り';$('t3').textContent=yen(Math.abs(r));$('t3w').className=r<0?'ov':'';$('tn').textContent=(st.tax==='ex'?'税込のめやすです。':'')+(c?`値段のない${c}こは、入っていません。`:'');$('tn').hidden=!$('tn').textContent;$('n0').textContent=a.length?'あと'+a.length+'こ':'';
+  chips();document.querySelectorAll('[data-x]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.x===st.tax));document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===st.look));$('app').className='l-'+st.look;$('rt').textContent=rate('ya')+'%';$('or').innerHTML=st.ord.map((k,i)=>`<li><span>${of(k)[1]}</span><button type="button" data-u="${i}" aria-label="上へ"${i?'':' disabled'}>▲</button><button type="button" data-d="${i}" aria-label="下へ"${i<st.ord.length-1?'':' disabled'}>▼</button></li>`).join('');save()}
+/* よく買うもの: 買いおわった回数が多い順。足りない分は、だれでも買いそうなものでうめる */
+function chips(){const cx=$('ch').scrollLeft,cy=$('cs').scrollLeft;const on=new Set(st.items.filter(x=>!x.d).map(x=>nk(x.t)));let L;if(chip==='よく'){const m=Object.keys(st.cnt).sort((a,b)=>st.cnt[b]-st.cnt[a]).slice(0,16),dflt='牛乳 卵 食パン 豆腐 納豆 バナナ もやし 玉ねぎ 鶏むね肉 米 ヨーグルト ティッシュ'.split(' ');L=[...m,...dflt.filter(x=>!m.some(y=>nk(y)===nk(x)))].slice(0,Math.max(12,m.length))}else L=of(chip)[4].split(' ');
+  $('cs').innerHTML=[['よく','よく買う'],...SEC.filter(s=>s[4]).map(s=>[s[0],s[1]])].map(c=>`<button type="button" data-c="${c[0]}" aria-pressed="${c[0]===chip}">${c[1]}</button>`).join('');$('ch').innerHTML=L.map(t=>`<button type="button" data-t="${esc(t)}" aria-pressed="${on.has(nk(t))}">${on.has(nk(t))?'✓ ':'＋ '}${esc(t)}</button>`).join('');$('ch').scrollLeft=cx;$('cs').scrollLeft=cy}
+$('cs').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;const y=$('cs').scrollLeft;chip=b.dataset.c;chips();$('ch').scrollLeft=0;$('cs').scrollLeft=y};
+$('ch').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;const k=nk(b.dataset.t),i=st.items.findIndex(x=>!x.d&&nk(x.t)===k);if(i>=0){const u=snap(),x=st.items.splice(i,1)[0];draw();if(x.q>1||x.p||x.m)toast('外しました',u)}else if(st.items.length<MAX){st.items.push({id:uid(),t:b.dataset.t,q:1,u:'',p:0,s:guess(b.dataset.t),m:'',d:0});draw()}else toast('入れられるのは'+MAX+'こまでです')};
+$('af').onsubmit=e=>{e.preventDefault();const v=$('at').value;if(!v.trim()){$('at').focus();return}if(add(v))$('at').value='';else toast('品物の名前を書いてください');$('at').focus({preventScroll:true})};
+$('at').addEventListener('paste',e=>{const s=e.clipboardData.getData('text')||'';if(/\n/.test(s.trim())){e.preventDefault();if(!add(s))toast('入れられる行がありませんでした')}});
+function act(e){const b=e.target.closest('[data-a]');if(!b)return;const id=b.closest('li').dataset.id,x=st.items.find(i=>i.id===id),a=b.dataset.a;if(!x)return;
+  if(a==='ck'){x.d^=1;open='';st.items=st.items.filter(i=>i!==x).concat(x);if(x.d&&navigator.vibrate)navigator.vibrate(12);draw()}
+  else if(a==='op'){open=open===id?'':id;draw()}else if(a==='ok'){open='';draw()}else if(a==='rm'){const u=snap();st.items=st.items.filter(i=>i!==x);open='';draw();toast('「'+x.t+'」を消しました',u)}
+  else{x.q=Math.min(999,Math.max(1,x.q+(a==='q+'?1:-1)));draw()}}
+$('ls').onclick=$('dl').onclick=act;
+function edit(e){const li=e.target.closest('li');if(!li)return;const x=st.items.find(i=>i.id===li.dataset.id);if(!x)return;const v=e.target.value;if(e.target.id==='e-t'){if(v.trim())x.t=v.trim().slice(0,60)}else if(e.target.id==='e-p')x.p=num(v,9999999);else if(e.target.id==='e-m')x.m=v;save()}
+for(const i of['ls','dl']){$(i).addEventListener('input',edit);$(i).addEventListener('change',e=>{if(e.target.id==='e-s'){const x=st.items.find(i=>i.id===e.target.closest('li').dataset.id);x.s=e.target.value;/* 次からも同じ売り場に入れる */st.own[nk(x.t)]=x.s;draw();toast('次からも、この売り場に入れます')}})}
+$('fi').onclick=()=>{const u=snap(),d=st.items.filter(x=>x.d);if(!d.length)return;const[t]=sum(x=>x.d);for(const x of d){const k=Object.keys(st.cnt).find(c=>nk(c)===nk(x.t))||x.t;st.cnt[k]=(st.cnt[k]||0)+1}const K=Object.keys(st.cnt);if(K.length>200)K.sort((a,b)=>st.cnt[a]-st.cnt[b]).slice(0,K.length-200).forEach(k=>delete st.cnt[k]);st.items=st.items.filter(x=>!x.d);draw();toast('おつかれさま！'+(t?' '+yen(t)+'でした':''),u)};
+$('bu').oninput=()=>{st.bud=num($('bu').value,9999999);draw()};
+document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{st.tax=b.dataset.x;draw()});document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{st.look=b.dataset.l;draw()});
+$('or').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+(b.dataset.u??b.dataset.d),j=b.dataset.u!==undefined?i-1:i+1;[st.ord[i],st.ord[j]]=[st.ord[j],st.ord[i]];draw()};
+const text=()=>'買い物リスト\n'+st.ord.map(k=>{const L=st.items.filter(x=>!x.d&&x.s===k);return L.length?'【'+of(k)[1]+'】\n'+L.map(x=>'・'+x.t+(x.q>1||x.u?' '+x.q+(x.u||'こ'):'')+(x.p?' '+x.p+'円':'')).join('\n')+'\n':''}).join('');
+$('sh').onclick=async()=>{if(!st.items.some(x=>!x.d))return toast('まだ買うものが入っていません');const t=text();if(navigator.share)try{await navigator.share({text:t});return}catch(e){if(e.name==='AbortError')return}try{await navigator.clipboard.writeText(t);toast('コピーしました。LINEなどに、はりつけてください')}catch(e){const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();const ok=document.execCommand('copy');a.remove();toast(ok?'コピーしました。LINEなどに、はりつけてください':'コピーできませんでした')}};
+$('ca').onclick=()=>{if(!st.items.length)return;const u=snap();st.items=[];open='';draw();toast('リストを空にしました',u)};
+load();$('bu').value=st.bud||'';draw();
+
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
