@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>メモ帳（オンライン・無料）｜開いてすぐ書ける、自動保存・登録なしのブラウザメモ | べんりツール箱</title>
+<meta name="description" content="開いたらすぐ書ける無料のメモ帳！書いたそばから自動で保存、200枚まで残せて検索もできます。もどすボタン、ごみ箱、チェック、文字の大きさ、けい線やダークの見た目に対応。登録もアプリも不要で、メモはどこにも送りません。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.note{font-size:.85rem;color:var(--sub)}
+.opts>div{min-width:0}
+.opts h3{font-size:.95rem;margin:4px 0 0;display:flex;align-items:center;gap:6px}
+.md{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0 12px}
+.md.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.md label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-align:center;min-height:46px;padding:6px 4px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:700;font-size:.9rem;line-height:1.35;cursor:pointer}
+.md small{font-weight:500;font-size:.72rem;color:var(--sub)}
+.md input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0}
+.md label:has(input:checked){background:var(--accent);color:#fff;border-color:var(--accent)}
+.md label:has(input:checked) small{color:#dbeafe}
+.md label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts .md{margin:0}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g2>div{min-width:0}
+.tm{display:flex;align-items:center;gap:6px}
+.opts .tm input{width:100%;min-width:0;font-size:16px}
+.opts select{width:100%;font-size:16px}
+.tm span{flex:none;font-size:.9rem;white-space:nowrap}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.quick button{padding:6px 11px;font-size:.84rem;min-height:36px;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.7rem;font-weight:800;color:#1d4ed8;line-height:1.35;overflow-wrap:anywhere}
+.res .big small{font-size:.95rem;font-weight:600;color:var(--sub)}
+.res .sub{margin:6px 0 0;font-size:.92rem;line-height:1.8}
+.res svg{display:block;width:100%;height:auto;margin:10px 0 2px}
+.res ol,.res ul{margin:8px 0 0;padding-left:1.4em;line-height:1.8;font-size:.95rem}
+.warn{color:#b45309;font-weight:700;line-height:1.6;margin:6px 0 0;font-size:.92rem}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+.tw table{width:100%;border-collapse:collapse;font-size:.9rem}
+.tw th,.tw td{border-bottom:1px solid var(--line);padding:8px;text-align:right;white-space:nowrap}
+.tw th:first-child,.tw td:first-child{text-align:left}
+.tw th{background:#f8fafc;color:var(--sub);font-size:.8rem}
+.tw tr:last-child td{border-bottom:0}
+.tw tr.on td{background:#eff6ff;font-weight:700}
+.md.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g2{align-items:end}
+@media(max-width:350px){.md label{font-size:.8rem}.md small{font-size:.66rem}}
+main{padding-top:10px}main p.lead{margin:0 0 8px;font-size:.92rem}.lbl{display:flex;align-items:center;gap:6px;font-size:.82rem;font-weight:700;color:var(--sub);margin-bottom:4px}
+#app{--p:#fff;--t:#1f2328;--s:#64748b;--n:#d8dee6;--a:#2563eb;--at:#fff;--g:#f1f5f9;--ff:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}#app.l-line{--p:#fffdf3;--n:#e2d8b8;--a:#0f766e;--g:#f5efdc;--s:#6b6250}#app.l-dark{--p:#111827;--t:#f1f5f9;--s:#a3b1c6;--n:#374151;--a:#34d399;--at:#052e1b;--g:#1f2937}
+#app.f-m{--ff:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif}#app.f-t{--ff:ui-monospace,Menlo,Consolas,"Noto Sans Mono CJK JP",monospace}
+#app{background:var(--p);color:var(--t);border:1px solid var(--n);border-radius:16px;padding:10px;display:flex;flex-direction:column}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-bottom:8px}.top button{min-height:44px;font-weight:700;padding:4px}#b-l{background:var(--g);color:var(--t)}#b-l[aria-pressed=true]{outline:2px solid var(--a)}#b-l i{font-style:normal;font-size:.82rem;background:var(--p);border-radius:999px;padding:1px 8px;margin-left:2px}#b-n{background:var(--a);color:var(--at)}
+#pe{display:flex;flex-direction:column;min-height:0}#ta{width:100%;height:max(230px,42vh);height:max(230px,42svh);min-height:0;border:0;border-top:1px solid var(--n);border-radius:0;padding:6px 4px;font-size:var(--z);line-height:var(--lh);font-family:var(--ff);background:transparent;color:var(--t);resize:none;outline:none;caret-color:var(--a)}#ta::placeholder{color:var(--s);opacity:.8}
+.l-line #ta{background:repeating-linear-gradient(transparent 0 calc(var(--lh) - 1px),#bcd3e8 calc(var(--lh) - 1px) var(--lh)) local 0 6px}
+.sr{display:flex;align-items:center;gap:6px;border-top:1px solid var(--n);padding:6px 2px;font-size:.8rem;color:var(--s);font-weight:600}#ct{margin-left:auto;white-space:nowrap;font-variant-numeric:tabular-nums}#st.ng{color:#dc2626}
+.tb{display:flex;flex-wrap:wrap;gap:6px}.tb button{flex:1 1 29%;background:var(--g);color:var(--t);min-height:42px;padding:4px;font-size:.86rem;font-weight:700;white-space:nowrap}.tb button:disabled{opacity:.4}
+#app.l-dark .i{color:#93c5fd;border-color:#93c5fd}#app.full{position:fixed;left:0;right:0;top:0;height:100%;z-index:35;border:0;border-radius:0;padding:max(8px,env(safe-area-inset-top)) 10px max(8px,env(safe-area-inset-bottom))}.full #pe{flex:1}.full #ta{flex:1;height:auto}.full .top,.full #b-t,.full #b-y,.full #b-s,.full #b-x,.full #b-d{display:none}.full .tb button{flex:1 1 20%}
+#q{width:100%;min-height:46px;font-size:16px;background:var(--p);color:var(--t);border:1px solid var(--n)}.ls{list-style:none;margin:8px 0 0;padding:0}.ls li{display:flex;align-items:center;border-bottom:1px solid var(--n);min-width:0}.ls li.on{background:var(--g);border-radius:8px}.op{flex:1;min-width:0;background:transparent;color:var(--t);text-align:left;padding:9px 6px;border-radius:0}.op b,.op span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.op span{font-size:.85rem;color:var(--s)}.op small{font-size:.75rem;color:var(--s)}
+.pn{background:transparent;color:var(--t);width:42px;min-height:50px;padding:0;flex:none;font-size:1.05rem;opacity:.75}.pn[data-p]{filter:grayscale(1);opacity:.35}.pn[data-p][aria-pressed=true]{filter:none;opacity:1}.ls .em{color:var(--s);padding:18px 4px;justify-content:center;border:0}#tw{margin-top:12px;color:var(--s)}#tw summary{min-height:40px;padding:8px 0;font-weight:700;cursor:pointer}.nt{font-size:.82rem;margin:0}#tw .ghost{color:var(--a);border-color:var(--a);min-height:42px}#tc{width:100%;margin-top:8px}
+.tl{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;font-size:.8rem;color:var(--sub);font-weight:700;margin:12px 0}.tl>span{display:inline-flex;align-items:center;gap:5px}
+.sg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}.sg button{background:#fff;color:var(--text);border:1px solid var(--line);min-height:44px;padding:4px 2px;font-size:.88rem}.sg button[aria-pressed=true]{border:2px solid var(--accent);font-weight:700}.b2{display:grid;grid-template-columns:1fr 1fr;gap:6px}.b2>*{min-height:46px;padding:4px;font-size:.88rem}.opts .fb{justify-content:center;border:1px solid var(--accent);color:var(--accent);border-radius:8px;cursor:pointer;font-size:.88rem;position:relative}.fb input{position:absolute;inset:0;opacity:0;width:100%;height:100%}.fb:focus-within{outline:3px solid #93c5fd}
+#toast{position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));max-width:480px;margin:0 auto;background:#1f2328;color:#fff;border-radius:14px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;z-index:40;font-size:.92rem;font-weight:700;box-shadow:0 8px 24px #0005;min-height:52px}#toast button{background:transparent;color:#93c5fd;font-weight:700;white-space:nowrap;min-height:40px;padding:4px 6px}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>メモ帳</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">開いたら、すぐ書けます。保存は自動です！</p>
+<div id="app" class="l-white">
+<div class="top"><button type="button" id="b-l">☰ メモ一覧 <i id="ln">0</i></button><button type="button" id="b-n">＋ 新しいメモ</button></div>
+<div id="pe"><textarea id="ta" maxlength="50000" placeholder="ここに書いてください" aria-label="メモ" spellcheck="false"></textarea>
+<div class="sr"><span id="st" role="status"></span> <button type="button" class="i" data-tip="書くたびに、この端末のブラウザの中へ自動で保存します。保存ボタンを押す必要はありません。インターネットには送りません。" aria-label="説明">i</button><span id="ct"></span></div>
+<div class="tb"><button type="button" id="un">↩ もどす</button><button type="button" id="re">↪ 進む</button><button type="button" id="b-c">☐ チェック</button><button type="button" id="b-t">🕒 日時</button><button type="button" id="b-y">📋 コピー</button><button type="button" id="b-f">⛶ 広く</button><button type="button" id="b-s" hidden>📤 送る</button><button type="button" id="b-x">⬇ .txt</button><button type="button" id="b-d">🗑 消す</button></div></div>
+<div id="pl" hidden><input type="search" id="q" placeholder="🔍 メモの中をさがす" aria-label="メモの中をさがす"><ul id="ls" class="ls"></ul>
+<details id="tw"><summary>🗑 ごみ箱（<span id="tn">0</span>）</summary><p class="nt">消したメモを、新しい順に20枚まで残します。</p><ul id="tl" class="ls"></ul><button type="button" id="tc" class="ghost">ごみ箱を空にする</button></details></div>
+</div>
+<div class="tl"><span>☐ チェック <button type="button" class="i" data-tip="カーソルのある行の頭に ☐ をつけます。もう一度押すと ☑、もう一度で消えます。買い物リストなどに。" aria-label="説明">i</button></span><span>↩ もどす <button type="button" class="i" data-tip="書いた内容を少し前にもどします。100回前までです。別のメモを開くと、もどせなくなります。" aria-label="説明">i</button></span><span>🗑 消す <button type="button" class="i" data-tip="消したメモは「メモ一覧」の下のごみ箱に、20枚まで残ります。まちがえて消しても「もどす」で直せます。" aria-label="説明">i</button></span><span>📌 <button type="button" class="i" data-tip="メモ一覧で押すと、そのメモがいつも上に出ます。" aria-label="説明">i</button></span></div>
+<div class="opts" id="set">
+<div><div class="lbl">見た目 <button type="button" class="i" data-tip="紙のデザインです。選んだものは、次に開いたときも同じです。" aria-label="説明">i</button></div><div class="sg" id="look"><button type="button" data-v="white">⚪ 白い紙</button><button type="button" data-v="line">📒 けい線</button><button type="button" data-v="dark">⚫ ダーク</button></div></div>
+<div><div class="lbl">文字の大きさ <button type="button" class="i" data-tip="メモを書くところの文字の大きさです。" aria-label="説明">i</button></div><div class="sg" id="sz"><button type="button" data-v="16">小</button><button type="button" data-v="18">中</button><button type="button" data-v="21">大</button><button type="button" data-v="26">特大</button></div></div>
+<div><div class="lbl">文字の形 <button type="button" class="i" data-tip="ゴシックは太さがそろった見やすい文字、明朝は本のような文字、等幅は半角の英数字の幅がそろう文字です。" aria-label="説明">i</button></div><div class="sg" id="ff"><button type="button" data-v="g">ゴシック</button><button type="button" data-v="m">明朝</button><button type="button" data-v="t">等幅</button></div></div>
+<div><div class="lbl">バックアップ <button type="button" class="i" data-tip="全部のメモを1つのファイルにします。機種変更の前や、大事なメモがあるときに。「読みこむ」では、そのファイルのメモか、.txt の文章を今のメモに足せます。" aria-label="説明">i</button></div><div class="b2"><button type="button" class="ghost" id="ex">⬇ 全部を保存</button><label class="fb">⬆ 読みこむ<input type="file" id="im" accept=".json,.txt,application/json,text/plain"></label></div></div>
+</div>
+<div id="toast" role="status" hidden><span id="tm"></span><button type="button" id="tu">元にもどす</button></div>
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>思いついた、その3秒後に書けるように</h2>
+<p>電車の中でうかんだレポートの書き出し。友だちが話していた、おいしいお店の名前。「あとで書こう」と思ったものほど、駅に着くころには消えています。このページは、開いたらもう<b>書ける状態</b>になっている、無料の<mark class="t">オンラインメモ帳</mark>です。登録も、保存ボタンもありません。書いたそばから<mark class="k">自動で保存</mark>されて、次に開くと続きから始まります。</p>
+<h2>何枚でも書いて、あとでさがす</h2>
+<p><b>＋ 新しいメモ</b>で、紙を1枚めくるように新しいメモになります。200枚まで残せて、1行目がそのままタイトルになります。<b>☰ メモ一覧</b>の検索は、ひらがなとカタカナ、全角と半角のちがいを気にせずにさがせます。よく見るメモは📌で上に固定しておきましょう。</p>
+<h2>まちがえて消しても、だいじょうぶ</h2>
+<p>長い文を選んだまま、うっかり1文字打って全部消えた。そんなときは<b>↩ もどす</b>を押してください。スマホでもボタン1つで、書いた内容を少し前にもどせます。メモを丸ごと消したときも、<mark class="t">ごみ箱</mark>に20枚まで残っています。</p>
+<h2>こんな使い方ができます</h2>
+<ul><li><b>買い物リスト</b>: 行の頭に ☐ をつけて、かごに入れたら ☑ に。</li><li><b>講義のメモ</b>: 🕒で日時を入れてから書くと、あとで見返しやすくなります。</li><li><b>LINEやメールの下書き</b>: 書きおわったら📋で全部コピー。送る前に落ち着いて読み返せます。</li><li><b>長い文を書く</b>: ⛶で、画面いっぱいに広げて集中できます。</li></ul>
+<h2>メモはどこにある？ 消えることはある？</h2>
+<p>メモはこの端末のブラウザの中だけにあり、どこにも送りません。そのかわり、ほかのスマホやパソコンとは自動でつながりません。そして、<mark class="k">ブラウザの履歴やデータを消したときや、iPhoneのSafariで長いあいだ開かなかったときは、メモが消えることがあります。</mark>なくしたくないメモは、「全部を保存」でファイルにしておいてください。プライベートブラウズでは、閉じると消えます。</p>
+<p>鍵はかかりません。同じ端末を使う人には見えるので、パスワードや暗証番号は書かないでください。</p>
+<p>やることを期限つきで管理するなら<a href="todo.html">やることリスト</a>、レポートの文字数は<a href="moji-count.html">文字数カウント</a>、直す前と後をくらべるなら<a href="sabun.html">文章の差分</a>もどうぞ。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>まんなかの紙に、そのまま書きます。自動で保存されます。</li><li>「＋ 新しいメモ」で次の紙へ。前のメモは「☰ メモ一覧」にあります。</li><li>まちがえたら「↩ もどす」。消したメモは、ごみ箱からもどせます。</li></ol>
+  <div class="tips">💡 大事なメモは、下の「全部を保存」でファイルにしておくと安心です。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='benri-memo-v1',MAXN=200,MAXC=50000,MAXT=20;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const nz=s=>s.normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96));
+const ta=$('ta');
+/* 保存の形: {m:[{id,t,u(変えた時刻),p(ピン)}], x:[消したメモ], cur, o:{sz,ff,look}}。
+   ほかのタブで開いていても消し合わないように、毎回いまの保存分を読みなおしてから、変えたメモだけを書きかえる */
+const LOOK=['white','line','dark'],SZ=['16','18','21','26'],FF=['g','m','t'];
+const tidyM=a=>(Array.isArray(a)?a:[]).filter(x=>x&&typeof x.t==='string'&&x.t).map(x=>({id:/^[a-z0-9]{1,20}$/.test(x.id)?x.id:uid(),t:x.t.slice(0,MAXC),u:+x.u||Date.now(),p:x.p?1:0}));
+let db={m:[],x:[],cur:'',o:{}},cur='',bad=false,blocked=false;
+function read(){try{const s=localStorage.getItem(KEY);if(s===null){if(!bad)db={m:[],x:[],cur:'',o:db.o||{}};return}const v=JSON.parse(s);db={m:tidyM(v.m),x:tidyM(v.x),cur:String(v.cur||''),o:v.o||{}}}catch(e){}
+  const o=db.o;if(!LOOK.includes(o.look))o.look='white';if(!SZ.includes(o.sz))o.sz='18';if(!FF.includes(o.ff))o.ff='g'}
+function tx(f){if(!bad)read();const r=f(db);try{localStorage.setItem(KEY,JSON.stringify(db));bad=false}catch(e){bad=true}stat();return r}
+const get=id=>db.m.find(x=>x.id===id);
+let dirty=false,tmr=0;
+/* いまのメモを書きこむ。空なら置かない */
+function flush(){clearTimeout(tmr);if(!dirty)return;dirty=false;const t=ta.value,id=cur;
+  tx(d=>{const i=d.m.findIndex(x=>x.id===id);if(!t.trim()){if(i>=0)d.m.splice(i,1);return}
+    if(i>=0){d.m[i].t=t;d.m[i].u=Date.now()}else{d.m.unshift({id,t,u:Date.now(),p:0})}d.cur=id});if(bad)dirty=true}
+const hm=u=>{const d=new Date(u);return d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')};
+const when=u=>{const d=new Date(u),n=new Date();return d.toDateString()===n.toDateString()?'今日 '+hm(u):(d.getFullYear()!==n.getFullYear()?d.getFullYear()+'/':'')+(d.getMonth()+1)+'/'+d.getDate()+' '+hm(u)};
+const len=s=>[...s.replace(/\r?\n/g,'')].length;
+function stat(){const x=get(cur);$('st').textContent=bad?'⚠️ 保存できていません。コピーして別の所にはってください':dirty?'書いています…':x?'✓ 保存ずみ '+when(x.u):'書くと、自動で保存されます';$('st').classList.toggle('ng',bad);$('ct').textContent=len(ta.value).toLocaleString('ja-JP')+'文字';$('ln').textContent=db.m.length}
+/* もどす・やりなおす（iPhoneでもボタンでできるように自分で持つ） */
+let us=[],rs=[],ut=0;
+const snap=()=>({t:ta.value,s:ta.selectionStart});
+function mark(force){const l=us[us.length-1];if(l&&l.t===ta.value)return;const d=ta.value.length-l.t.length;if(!force&&l.k&&Date.now()-ut<900&&d>=-1&&d<20)us[us.length-1]={...snap(),k:1};else{us.push({...snap(),k:force?0:1});ut=Date.now();if(us.length>100)us.shift()}rs=[];btn()}
+const btn=()=>{$('un').disabled=us.length<2;$('re').disabled=!rs.length};
+const goto_=s=>{ta.value=s.t;try{ta.setSelectionRange(s.s,s.s)}catch(e){}dirty=true;flush();stat();btn()};
+$('un').onclick=()=>{if(us.length<2)return;rs.push(us.pop());ut=0;goto_(us[us.length-1])};
+$('re').onclick=()=>{if(!rs.length)return;const s=rs.pop();us.push(s);ut=0;goto_(s)};
+function change(force){dirty=true;stat();if(ta.value.length>=MAXC)toast('1つのメモは5万文字までです');mark(force);clearTimeout(tmr);tmr=setTimeout(flush,300)}
+ta.addEventListener('input',e=>{if(e.isComposing){dirty=true;clearTimeout(tmr);tmr=setTimeout(flush,600);stat();return}change()});
+ta.addEventListener('compositionend',()=>change());
+addEventListener('pagehide',flush);document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()});
+function show(id,focus){flush();const x=get(id);cur=x?id:uid();ta.value=x?x.t:'';if(x&&db.cur!==id)tx(d=>{d.cur=id});us=[{t:ta.value,s:ta.value.length}];rs=[];ut=0;btn();view(0);ta.scrollTop=0;stat();if(focus)ta.focus({preventScroll:true})}
+function view(l){if(l){flush();read();$('q').value='';list()}$('pl').hidden=!l;$('pe').hidden=!!l;$('b-l').setAttribute('aria-pressed',!!l)}
+$('b-l').onclick=()=>view($('pl').hidden);
+$('b-n').onclick=()=>{flush();if(db.m.length>=MAXN){toast('メモは'+MAXN+'枚までです。いらないメモを消してください');return}show('',true)};
+/* 一覧 */
+function list(){
+  const q=nz($('q').value.trim()),w=q.split(/\s+/).filter(Boolean);
+  const A=db.m.filter(x=>{const t=nz(x.t);return w.every(k=>t.includes(k))}).sort((a,b)=>b.p-a.p||b.u-a.u);
+  $('ls').innerHTML=A.map(x=>{const L=x.t.split('\n').map(s=>s.trim()).filter(Boolean);let sub=L.slice(1).join(' ').slice(0,80);
+    if(w.length){const t=nz(x.t),i=t.indexOf(w[0]);if(t.length===x.t.length&&i>=0)sub=(i>10?'…':'')+x.t.slice(Math.max(0,i-10),i+50).replace(/\n/g,' ')}
+    return`<li class="${x.id===cur?'on':''}"><button type="button" class="op" data-id="${x.id}"><b>${esc((L[0]||'').slice(0,60))}</b><span>${esc(sub)}</span><small>${when(x.u)}・${len(x.t).toLocaleString('ja-JP')}文字</small></button><button type="button" class="pn" data-p="${x.id}" aria-pressed="${!!x.p}" aria-label="上に固定">📌</button><button type="button" class="pn" data-d="${x.id}" aria-label="消す">🗑</button></li>`}).join('')||`<li class="em">${w.length?'見つかりませんでした。':'メモはまだありません。「＋ 新しいメモ」から書けます。'}</li>`;
+  $('tw').hidden=!db.x.length;$('tn').textContent=db.x.length;
+  $('tl').innerHTML=db.x.map(x=>`<li><div class="op"><b>${esc(x.t.trim().split('\n')[0].slice(0,60))}</b><small>${len(x.t).toLocaleString('ja-JP')}文字</small></div><button type="button" class="ghost" data-b="${x.id}">もどす</button></li>`).join('');stat()}
+$('q').oninput=list;
+function del(id){flush();const x=get(id);if(!x){if(id===cur){ta.value='';show('')}return}tx(d=>{const i=d.m.findIndex(y=>y.id===id);if(i<0)return;const[y]=d.m.splice(i,1);y.p=0;d.x.unshift(y);d.x.length=Math.min(d.x.length,MAXT)});toast('消しました',()=>back(id));return true}
+function back(id){tx(d=>{const i=d.x.findIndex(y=>y.id===id);if(i<0)return;const[y]=d.x.splice(i,1);if(d.m.some(z=>z.id===y.id))y.id=id=uid();d.m.unshift(y)});if(!$('pl').hidden)list();else show(id)}
+$('ls').onclick=e=>{const b=e.target.closest('button');if(!b)return;const s=b.dataset;if(s.id)show(s.id);else if(s.p){tx(d=>{const x=d.m.find(y=>y.id===s.p);if(x)x.p=x.p?0:1});list()}else if(s.d){del(s.d);if(s.d===cur){cur=uid();ta.value='';us=[{t:'',s:0}];rs=[];btn()}list()}};
+$('tl').onclick=e=>{const b=e.target.closest('[data-b]');if(b)back(b.dataset.b)};
+let arm=0;$('tc').onclick=()=>{if(!arm){$('tc').textContent='もう一度押すと、完全に消えます';arm=setTimeout(()=>{arm=0;$('tc').textContent='ごみ箱を空にする'},3000);return}clearTimeout(arm);arm=0;$('tc').textContent='ごみ箱を空にする';tx(d=>{d.x=[]});list()};
+$('b-d').onclick=()=>{const id=cur;if(!ta.value.trim())return;dirty=true;del(id);const n=db.m.slice().sort((a,b)=>b.u-a.u)[0];ta.value='';dirty=false;show(n?n.id:'')};
+/* 文を入れる */
+function put(s,a=ta.selectionStart,b=ta.selectionEnd,c){ta.setRangeText(s,a,b,'end');if(c!==undefined)ta.setSelectionRange(c,c);change(true)}
+$('b-t').onclick=()=>{const d=new Date(),p=ta.selectionStart;put(d.getFullYear()+'/'+(d.getMonth()+1)+'/'+d.getDate()+'('+'日月火水木金土'[d.getDay()]+') '+hm(d)+' ');ta.focus({preventScroll:true})};
+/* ☐ → ☑ → なし。カーソルのある行の頭を切りかえる */
+$('b-c').onclick=()=>{const v=ta.value,p=ta.selectionStart,a=v.lastIndexOf('\n',p-1)+1,h=v.slice(a,a+2),o=h==='☐ '?'☑ ':h==='☑ '?'':'☐ ',n=h==='☐ '||h==='☑ '?2:0;put(o,a,a+n,Math.max(a+o.length,p+o.length-n));ta.focus({preventScroll:true})};
+let tt;function toast(s,f){$('tm').textContent=s;$('tu').hidden=!f;$('tu').onclick=()=>{$('toast').hidden=true;f&&f()};$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,f?7000:3500)}
+$('b-y').onclick=async()=>{if(!ta.value){toast('まだ何も書いてありません');return}try{await navigator.clipboard.writeText(ta.value)}catch(e){ta.select();document.execCommand('copy')}toast('全部コピーしました')};
+if(navigator.share)$('b-s').hidden=false;$('b-s').onclick=()=>{if(ta.value.trim())navigator.share({text:ta.value}).catch(()=>{});else toast('まだ何も書いてありません')};
+const dl=(name,s,type)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+const ymd=()=>{const d=new Date();return d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')};
+$('b-x').onclick=()=>{if(!ta.value){toast('まだ何も書いてありません');return}dl('memo-'+ymd()+'.txt','\ufeff'+ta.value.replace(/\n/g,'\r\n'),'text/plain')};
+$('ex').onclick=()=>{flush();if(!db.m.length){toast('メモがありません');return}dl('memo-all-'+ymd()+'.json',JSON.stringify({app:'benri-memo',m:db.m}),'application/json')};
+$('im').onchange=async()=>{const f=$('im').files[0];$('im').value='';if(!f)return;try{let a;const s=(await f.text()).replace(/^\ufeff/,'').replace(/\r\n?/g,'\n');if(/\.txt$/i.test(f.name)){if(!s.trim())throw 0;a=[{id:uid(),t:s.slice(0,MAXC),u:Date.now(),p:0}]}else{const v=JSON.parse(s);if(v.app!=='benri-memo')throw 0;a=tidyM(v.m)}
+  flush();let n=0,over=0;tx(d=>{for(const x of a){const y=d.m.find(z=>z.id===x.id);if(y&&y.t===x.t)continue;if(d.m.length>=MAXN){over++;continue}if(y)x.id=uid()+n;d.m.push(x);n++}});view(1);toast(n?n+'枚読みこみました'+(over?'（'+over+'枚は、200枚をこえるので入りませんでした）':''):over?'200枚をこえるので、入りませんでした':'新しいメモは、ありませんでした')}catch(e){toast('このファイルは読みこめません')}};
+/* 見た目・全画面 */
+function look(){const o=db.o,a=$('app');a.classList.remove('l-white','l-line','l-dark','f-g','f-m','f-t');a.classList.add('l-'+o.look,'f-'+o.ff);a.style.setProperty('--z',o.sz+'px');a.style.setProperty('--lh',Math.round(o.sz*1.7)+'px');for(const k of['look','sz','ff'])document.querySelectorAll('#'+k+' button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===o[k]))}
+for(const k of['look','sz','ff'])$(k).onclick=e=>{const b=e.target.closest('[data-v]');if(b){tx(d=>{d.o[k]=b.dataset.v});look()}};
+function full(on){$('app').classList.toggle('full',on);document.body.style.overflow=on?'hidden':'';$('b-f').textContent=on?'✕ もどる':'⛶ 広く';vv();if(on)view(0)}
+const V=window.visualViewport;function vv(){const f=$('app').classList.contains('full');$('app').style.height=f&&V?V.height+'px':'';$('app').style.top=f&&V?V.offsetTop+'px':''}
+if(V){V.addEventListener('resize',vv);V.addEventListener('scroll',vv)}
+$('b-f').onclick=()=>full(!$('app').classList.contains('full'));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('app').classList.contains('full')&&!e.isComposing)full(false);
+  if((e.ctrlKey||e.metaKey)&&!e.altKey&&document.activeElement===ta){const k=e.key.toLowerCase();if(k==='z'){e.preventDefault();$(e.shiftKey?'re':'un').click()}else if(k==='y'){e.preventDefault();$('re').click()}else if(k==='s'){e.preventDefault();flush();toast('保存しました')}}});
+addEventListener('storage',e=>{if(e.key!==KEY&&e.key!==null)return;read();look();if(!$('pl').hidden)list();if(!dirty){const x=get(cur);if(x&&x.t!==ta.value){ta.value=x.t;mark(true)}else if(!x&&ta.value.trim()){dirty=true;stat()}}stat()});
+read();look();{const n=get(db.cur)||db.m.slice().sort((a,b)=>b.u-a.u)[0];show(n?n.id:'')}
+
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
