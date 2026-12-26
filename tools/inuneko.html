@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>犬・猫のごはんの量と年齢の計算｜体重からカロリー・フードのg、人間でいうと何歳？ | べんりツール箱</title>
+<meta name="description" content="犬と猫の体重から、1日に必要なカロリーとフードの量（g）、水の量を計算する無料ツール。おやつやウェットフードの分も引いて計算。誕生日から、人間でいうと何歳かもわかる早見表つき。子犬・子猫・去勢避妊にも対応。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.note{font-size:.85rem;color:var(--sub)}
+.opts>div{min-width:0}
+.opts h3{font-size:.95rem;margin:4px 0 0;display:flex;align-items:center;gap:6px}
+.md{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0 12px}
+.md.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.md label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-align:center;min-height:46px;padding:6px 4px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:700;font-size:.9rem;line-height:1.35;cursor:pointer}
+.md small{font-weight:500;font-size:.72rem;color:var(--sub)}
+.md input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0}
+.md label:has(input:checked){background:var(--accent);color:#fff;border-color:var(--accent)}
+.md label:has(input:checked) small{color:#dbeafe}
+.md label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts .md{margin:0}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g2>div{min-width:0}
+.tm{display:flex;align-items:center;gap:6px}
+.opts .tm input{width:100%;min-width:0;font-size:16px}
+.opts select{width:100%;font-size:16px}
+.tm span{flex:none;font-size:.9rem;white-space:nowrap}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.quick button{padding:6px 11px;font-size:.84rem;min-height:36px;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.7rem;font-weight:800;color:#1d4ed8;line-height:1.35;overflow-wrap:anywhere}
+.res .big small{font-size:.95rem;font-weight:600;color:var(--sub)}
+.res .sub{margin:6px 0 0;font-size:.92rem;line-height:1.8}
+.res svg{display:block;width:100%;height:auto;margin:10px 0 2px}
+.res ol,.res ul{margin:8px 0 0;padding-left:1.4em;line-height:1.8;font-size:.95rem}
+.warn{color:#b45309;font-weight:700;line-height:1.6;margin:6px 0 0;font-size:.92rem}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+.tw table{width:100%;border-collapse:collapse;font-size:.9rem}
+.tw th,.tw td{border-bottom:1px solid var(--line);padding:8px;text-align:right;white-space:nowrap}
+.tw th:first-child,.tw td:first-child{text-align:left}
+.tw th{background:#f8fafc;color:var(--sub);font-size:.8rem}
+.tw tr:last-child td{border-bottom:0}
+.tw tr.on td{background:#eff6ff;font-weight:700}
+.md.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g2{align-items:end}
+@media(max-width:350px){.md label{font-size:.8rem}.md small{font-size:.66rem}}
+main [hidden]{display:none!important}.bx{display:grid;gap:10px}.opts input[type=date]{width:100%;font-size:16px;min-width:0}.kv{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.kv div{background:#eff6ff;border-radius:10px;padding:8px 10px;min-width:0}.kv span{display:block;font-size:.8rem;color:var(--sub);font-weight:700}.kv b{font-size:1.15rem;color:#1d4ed8}summary{cursor:pointer;font-weight:700;padding:6px 0}#d-sg{grid-column:1/-1}#d-kc .tm span,#d-wk .tm span{font-size:.72rem}.lbl label{min-width:0}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>犬・猫のごはんと年齢の計算</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">体重とフードのカロリーを入れるだけで、1日に何gあげるかがわかる！ 「人間でいうと何歳？」を調べるのも可能。</p>
+<p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
+<div class="opts"><div class="md "><label><input type="radio" name="mode" id="m1" value="1" checked><span>ごはんの量</span><small>1日に何g？</small></label><label><input type="radio" name="mode" id="m2" value="2"><span>人間でいうと</span><small>何歳くらい？</small></label></div><h3>いっしょにくらす子 <button type="button" class="i" data-tip="犬と猫では、年のとり方も、必要なカロリーもちがいます。" aria-label="説明">i</button></h3><div class="md "><label><input type="radio" name="kd" id="k1" value="c" checked><span>🐈 猫</span></label><label><input type="radio" name="kd" id="k2" value="d"><span>🐕 犬</span></label></div>
+<div id="b1" class="bx"><div class="g2"><div id="d-kg"><div class="lbl"><label for="kg">体重</label> <button type="button" class="i" data-tip="いまの体重です。人が抱いて体重計にのり、人の体重を引くと測れます。小さい子は、ペット用やキッチン用のはかりのほうが正確です。" aria-label="説明">i</button></div><div class="tm"><input id="kg" type="number" inputmode="decimal" step="any" min="0" placeholder="例: 4"><span>kg</span></div></div><div id="d-sg"><div class="lbl"><label for="sg">ようす</label> <button type="button" class="i" data-tip="成長中は、体のわりにたくさんのカロリーが必要です。去勢・避妊をすると、必要な量が少しへります。" aria-label="説明">i</button></div><select id="sg"><option value="a">大人・去勢や避妊をした</option><option value="b">大人・していない</option><option value="c">大人・太りやすい</option><option value="d">子ども</option></select></div><div id="d-kc"><div class="lbl"><label for="kc">フードのカロリー</label> <button type="button" class="i" data-tip="ごはんの袋の「代謝エネルギー」や「ME」に、100gあたりのkcalで書いてあります。ドライフードは350〜400くらいのものが多いです。" aria-label="説明">i</button></div><div class="tm"><input id="kc" type="number" inputmode="decimal" step="any" min="0" placeholder="例: 370"><span>kcal/100g</span></div></div><div id="d-ti"><div class="lbl"><label for="ti">1日の回数</label> <button type="button" class="i" data-tip="1日分を何回に分けるかです。空欄は2回で計算します。子犬は1日4回くらいに分けます。" aria-label="説明">i</button></div><div class="tm"><input id="ti" type="number" inputmode="decimal" step="any" min="0" placeholder="空欄は2回"><span>回</span></div></div></div>
+<details id="mo"><summary>おやつ・ウェットフード・袋の量も入れる</summary><div class="g2" style="margin-top:8px"><div id="d-tr"><div class="lbl"><label for="tr">おやつ</label> <button type="button" class="i" data-tip="1日にあげるおやつのカロリーの合計です。その分だけ、ごはんをへらして計算します。" aria-label="説明">i</button></div><div class="tm"><input id="tr" type="number" inputmode="decimal" step="any" min="0" placeholder="例: 20"><span>kcal</span></div></div><div id="d-wg"><div class="lbl"><label for="wg">ウェットフード</label> <button type="button" class="i" data-tip="1日にあげるウェットフードの重さです。その分だけ、上のフードをへらします。" aria-label="説明">i</button></div><div class="tm"><input id="wg" type="number" inputmode="decimal" step="any" min="0" placeholder="例: 70"><span>g</span></div></div><div id="d-wk"><div class="lbl"><label for="wk">ウェットのkcal</label> <button type="button" class="i" data-tip="ウェットフードの、100gあたりのカロリーです。袋や缶に書いてあります。" aria-label="説明">i</button></div><div class="tm"><input id="wk" type="number" inputmode="decimal" step="any" min="0" placeholder="例: 80"><span>kcal/100g</span></div></div><div id="d-bg"><div class="lbl"><label for="bg">フードの袋の重さ</label> <button type="button" class="i" data-tip="入れると、1袋で何日分かがわかります。" aria-label="説明">i</button></div><div class="tm"><input id="bg" type="number" inputmode="decimal" step="any" min="0" placeholder="例: 2"><span>kg</span></div></div></div></details></div>
+<div id="b2" class="bx"><div id="d-sz"><h3>犬の大きさ <button type="button" class="i" data-tip="大型犬は、小さい犬より早く年をとります。大型犬は、大人の体重が25kg以上くらいがめやすです。" aria-label="説明">i</button></h3><div class="md "><label><input type="radio" name="sz" id="z1" value="s" checked><span>小型・中型犬</span><small>25kgくらいまで</small></label><label><input type="radio" name="sz" id="z2" value="l"><span>大型犬</span><small>25kg以上</small></label></div></div><div><div class="lbl"><label for="bd">誕生日</label> <button type="button" class="i" data-tip="わかれば入れてください。今日の年齢を自動で計算します。わからないときは、下に年齢を入れます。" aria-label="説明">i</button></div><input id="bd" type="date"></div><div class="g2"><div id="d-ye"><div class="lbl"><label for="ye">年齢</label> <button type="button" class="i" data-tip="誕生日を入れたときは、そちらを使います。動物病院で聞いた「たぶん〇歳」でかまいません。" aria-label="説明">i</button></div><div class="tm"><input id="ye" type="number" inputmode="decimal" step="any" min="0" placeholder="例: 5"><span>歳</span></div></div><div id="d-mn"><div class="lbl"><label for="mn">と 何か月</label> <button type="button" class="i" data-tip="わかれば入れてください。" aria-label="説明">i</button></div><div class="tm"><input id="mn" type="number" inputmode="decimal" step="any" min="0" placeholder="例: 6"><span>か月</span></div></div></div></div>
+</div><div class="res" id="out" aria-live="polite"></div>
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>犬・猫のごはんの量の決め方</h2>
+<p>ごはんの量は「カップ1ぱい」ではなく、<mark class="k">1日に必要なカロリーを、フードのカロリーでわって決めます。</mark>同じ1カップでも、フードによってカロリーがちがうからです。袋のうらの「代謝エネルギー（ME）」が、100gあたりのカロリーです。</p>
+<h3>カロリーの計算</h3>
+<p>まず、じっとしているときに使うカロリー（<mark class="t">安静時エネルギー</mark>）を「70 × 体重の0.75乗」で出します。体が2倍重くても、必要なカロリーは2倍までいかず、約1.7倍です。大きい動物ほど、体重のわりに熱が逃げにくいためです。そこに、下の数をかけます。</p>
+<div class="tw"><table><tr><th>ようす</th><th>猫</th><th>犬</th></tr><tr><td>大人・去勢や避妊をした</td><td>1.2</td><td>1.6</td></tr><tr><td>大人・していない</td><td>1.4</td><td>1.8</td></tr><tr><td>大人・太りやすい</td><td>1.0</td><td>1.4</td></tr><tr><td>子ども</td><td>2.5</td><td>4か月まで3・その後2</td></tr></table></div>
+<p>たとえば、避妊をした4kgの猫なら、1日に約<b>238kcal</b>。100gで370kcalのフードなら、約<b>64g</b>です。</p>
+<h3>太っているか、やせているか</h3>
+<ul><li>わき腹をそっとさわると、ろっ骨がわかる → ちょうどよい</li><li>さわってもろっ骨がわからない、上から見てくびれがない → 太りぎみ</li><li>見ただけで骨が浮いている → やせすぎ</li></ul>
+<p><mark class="k">急にごはんをへらすのは危険です。とくに太った猫が何も食べなくなると、肝臓の病気になることがあります。</mark>やせさせたいときは、動物病院で相談しながら、少しずつ進めましょう。</p>
+<h3>人間でいうと何歳？</h3>
+<p>猫と小型・中型の犬は、1歳で人間の<b>15歳</b>、2歳で<b>24歳</b>くらい。その後は1年で<b>4歳分</b>ずつ年をとります。大型犬は1歳で<b>12歳</b>くらいで、その後は1年に<b>7歳分</b>。体の大きい犬のほうが、早く年をとります。</p>
+<h3>あげてはいけない食べ物</h3>
+<p><b>玉ねぎ・長ねぎ・にら・にんにく</b>、<b>チョコレート</b>、<b>コーヒーやお茶</b>、<b>ぶどう・レーズン</b>、<b>キシリトール入りのガムやおかし</b>、<b>お酒</b>。少しの量でも、命にかかわることがあります。<mark class="k">食べてしまったら、ようすを見ずに、すぐ動物病院に電話してください。</mark>何を、いつ、どれくらい食べたかを伝えると、早く対応してもらえます。</p>
+<p>年齢と水の量は環境省の「飼い主のためのペットフード・ガイドライン」、カロリーの数はMSD獣医マニュアルをもとにしています。どれもめやすなので、その子の体重と体つきを見て調整してください。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>猫か犬をえらびます。</li><li>体重・ようす・フードのカロリーを入れます。</li><li>1日と1回の量、水の量が出ます。「人間でいうと」では年齢がわかります。</li></ol>
+  <div class="tips">💡 フードのカロリーは、袋のうらの「代謝エネルギー」に書いてあります。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+
+const $=i=>document.getElementById(i),rv=n=>document.querySelector(`input[name=${n}]:checked`).value,nu=i=>Math.max(0,parseFloat($(i).value)||0),tip=(l,x)=>`${l} <button type="button" class="i" data-tip="${x}" aria-label="説明">i</button>`,r1=x=>String(Math.round(x*10)/10);
+const none=t=>`<div class="sub" style="margin:0">${t}</div>`,kv=a=>`<div class="kv">${a.map(([l,v])=>`<div><span>${l}</span><b>${v}</b></div>`).join('')}</div>`;
+// 係数は MSD獣医マニュアル（安静時のカロリーの何倍か）。水は環境省のガイドラインの表と同じ値になる式
+const F={c:{a:1.2,b:1.4,c:1,d:2.5},d:{a:1.6,b:1.8,c:1.4,d:2,e:3}},WT={c:84,d:112};
+const rer=k=>70*k**.75,NM={c:'猫',d:'犬'};
+let txt='';
+function food(){const k=rv('kd'),w=nu('kg'),s=$('sg').value,f=F[k][s],c=nu('kc'),t=Math.max(1,Math.round(nu('ti'))||2);if(!w)return none('体重を入れると、1日に必要なカロリーと水の量が出ます。フードのカロリーも入れると、何gあげるかがわかります。');if(w>(k==='c'?20:120))return none(`体重が大きすぎるようです。${NM[k]}の体重を kg で確かめてください。`);
+  const R=rer(w),D=R*f,tr=nu('tr'),we=nu('wg')*nu('wk')/100,rest=D-tr-we,g=c?rest/c*100:0,wt=WT[k]*w**.75;let h=`<div class="lb">${tip('1日に必要なカロリー','じっとしているときに使うカロリーに、年齢や体のようすに合わせた数をかけたものです。同じ体重でも、2〜3割はちがうことがあります。')}</div>`;
+  txt=`🐾 ${NM[k]}・${w}kg: 1日 約${Math.round(D)}kcal`;
+  if(c&&rest>0){h=`<div class="lb">${tip('フードの量','1日に必要なカロリーから、おやつやウェットフードの分を引いて計算しています。')}</div><div class="big">1日 約${Math.round(g)}g <small>1回 約${r1(g/t)}g × ${t}回</small></div>`+kv([['1日に必要なカロリー',`約${Math.round(D)} kcal`],['水（ごはんの水もふくむ）',`約${Math.round(wt/10)*10} mL`]]);txt+=`・フード 約${Math.round(g)}g（${t}回に分けて1回 約${r1(g/t)}g）`}
+  else h+=`<div class="big">約${Math.round(D)} <small>kcal</small></div>`+kv([['水（ごはんの水もふくむ）',`約${Math.round(wt/10)*10} mL`],['少なめ〜多め',`${Math.round(D*.8)}〜${Math.round(D*1.2)} kcal`]])+(c?'':'<div class="sub">フードのカロリーを入れると、何gかが出ます。</div>');
+  if(rest<=0)h+='<p class="warn">おやつとウェットフードだけで、1日分のカロリーになっています。</p>';if(tr>D*.2)h+=`<p class="warn">おやつが、1日のカロリーの${Math.round(tr/D*100)}%です。20%（約${Math.round(D*.2)}kcal）までにおさえましょう。</p>`;else if(tr)h+=`<div class="sub">おやつは1日のカロリーの${Math.round(tr/D*100)}%です（20%までがめやす）。</div>`;
+  const b=nu('bg');if(b&&g>0)h+=`<div class="sub">${b}kgの袋で、<b>約${Math.floor(b*1000/g)}日分</b>です。</div>`;
+  if(s==='d'||s==='e')h+=`<p class="note">成長中は、体重がどんどん変わります。1〜2週間ごとに体重を測って、計算しなおしてください。子どものうちは、フードの袋に書いてある量を優先するのがおすすめです。${k==='d'?'大きくなる犬は、大人になるまでに1年以上かかることもあります。':''}</p>`;
+  h+=`<details><summary>計算のしかた</summary><ol><li>じっとしているときのカロリー ＝ 70 ×（体重の0.75乗）＝ 70 × ${(w**.75).toFixed(2)} ≒ ${Math.round(R)}kcal</li><li>ようすに合わせて ×${f} ＝ <b>約${Math.round(D)}kcal</b></li>${tr||we?`<li>おやつ${Math.round(tr)}kcal・ウェットフード${Math.round(we)}kcalを引く → ${Math.round(Math.max(0,rest))}kcal</li>`:''}${c&&rest>0?`<li>${Math.round(rest)} ÷ ${c} × 100 ＝ <b>約${Math.round(g)}g</b></li>`:''}</ol></details>`;
+  return h+'<p class="note">これは、はじめの量のめやすです。袋に書いてある量も見て、2週間ほど体重と体つきを見ながら、1割くらいずつ調整してください。病気の治療中、妊娠中・授乳中、やせさせたいときは、動物病院で量を決めてもらいましょう。</p>'}
+// 環境省のガイドラインの表: 猫と小型・中型犬 1歳=15・2歳=24・その後4ずつ／大型犬 1歳=12・その後7ずつ
+const hu=(y,l)=>l?12+7*(y-1):y<2?15+9*(y-1):24+4*(y-2);
+function age(){const k=rv('kd'),l=k==='d'&&rv('sz')==='l',bd=$('bd').value;let y=nu('ye'),m=Math.floor(nu('mn')),nx='';
+  if(bd){const [a,b,c]=bd.split('-').map(Number),n=new Date(),T=new Date(n.getFullYear(),n.getMonth(),n.getDate()),B=new Date(a,b-1,c);if(B>T)return none('誕生日が、今日より後の日になっています。');let mm=(T.getFullYear()-a)*12+T.getMonth()-(b-1);if(T.getDate()<c&&T.getDate()<new Date(T.getFullYear(),T.getMonth()+1,0).getDate())mm--;y=Math.floor(mm/12);m=mm%12;let N=new Date(T.getFullYear(),b-1,c);if(N<T)N=new Date(T.getFullYear()+1,b-1,c);const d=Math.round((N-T)/864e5);nx=d?`次の誕生日まで、あと<b>${d}日</b>です。`:'🎂 今日が誕生日です。おめでとうございます！'}else{const all=Math.round(y*12)+m;y=Math.floor(all/12);m=all%12}
+  if(!bd&&!y&&!m)return none('誕生日か年齢を入れると、人間でいうと何歳くらいかが出ます。');const x=y+m/12,who=k==='c'?'猫':l?'大型犬':'小型・中型犬';if(x>40)return none('年齢が大きすぎるようです。数字を確かめてください。');const now=`${y}歳${m?m+'か月':''}`;
+  const h=Math.round(hu(x,l)),st=x<1?'子ども':x<(l?5:7)?'大人':x<(l?8:11)?'シニアの入口':'シニア',ad={子ども:'1歳までは、人間の何倍もの早さで大きくなります。ワクチンや健康診断の予定を、動物病院で相談しておきましょう。',大人:'元気な時期です。年に1回の健康診断と、体重の記録が役に立ちます。',シニアの入口:'見た目は元気でも、体の中は変わりはじめます。健康診断の回数をふやすか、動物病院で相談してみましょう。',シニア:'寝る時間がふえたり、段差が苦手になったりします。食べる量・水を飲む量・おしっこの量が変わったら、早めに動物病院へ。'}[st];
+  txt=x<1?`🐾 ${who}の${now}は、人間でいうと${l?12:15}歳より前（子ども）`:`🐾 ${who}の${now}は、人間でいうと約${h}歳`;
+  return`<div class="lb">${tip(`${who}の${now}は、人間でいうと`,'環境省のガイドラインにのっている表をもとにした、めやすです。')}</div><div class="big">${x<1?`子ども <small>1歳で人間の${l?12:15}歳くらいになります</small>`:`約${h}歳 <small>${st}</small>`}</div><div class="sub">${ad}${nx?'<br>'+nx:''}</div>${x>=1?`<div class="sub">今は、1年で人間の約<b>${l?7:x<2?9:4}歳分</b>、年をとります。</div>`:''}${x>15?'<p class="note">もとの表は15歳までなので、その後は同じふえ方で計算しています。</p>':''}<div class="tw"><table><tr><th>年齢</th><th>${k==='c'?'猫':'小型・中型犬'}</th>${k==='d'?'<th>大型犬</th>':''}</tr>${Array.from({length:k==='c'?20:18},(_,i)=>i+1).map(v=>`<tr class="${v===y?'on':''}"><td>${v}歳</td><td>${hu(v,false)}歳</td>${k==='d'?`<td>${hu(v,true)}歳</td>`:''}</tr>`).join('')}</table></div>`}
+function calc(){const m=rv('mode'),k=rv('kd');$('b1').hidden=m!=='1';$('b2').hidden=m!=='2';$('d-sz').hidden=k!=='d';const S=$('sg');let e=S.querySelector('[value=e]');if(k==='d'&&!e){S.querySelector('[value=d]').textContent='子犬・4か月より上';S.insertAdjacentHTML('beforeend','<option value="e">子犬・4か月まで</option>')}else if(k==='c'){if(e){if(S.value==='e')S.value='d';e.remove()}S.querySelector('[value=d]').textContent='子猫（1歳まで）'}txt='';$('out').innerHTML=m==='1'?food():age()}
+['input','change'].forEach(t=>document.querySelector('main').addEventListener(t,e=>{if(e.target.closest('.opts'))calc()}));
+window.btShare=()=>txt;calc();if(['tr','wg','wk','bg'].some(nu))$('mo').open=true;
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
