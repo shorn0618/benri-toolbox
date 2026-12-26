@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>写真をPDFにまとめる｜複数の写真を1つに・ななめ補正・容量を小さく | べんりツール箱</title>
+<meta name="description" content="スマホの写真やスクショを、1つのPDFにまとめる無料ツール。ならべかえ、回転、ななめに撮ったプリントの補正、影を消して紙を白く、A4・B5、1ページに2枚・4枚、「5MB以下」の指定に対応。写真は送信せず、端末の中だけで作ります。アプリ・登録なし。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.note{font-size:.85rem;color:var(--sub)}
+.opts>div{min-width:0}
+.opts h3{font-size:.95rem;margin:4px 0 0;display:flex;align-items:center;gap:6px}
+.md{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0 12px}
+.md.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.md label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-align:center;min-height:46px;padding:6px 4px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:700;font-size:.9rem;line-height:1.35;cursor:pointer}
+.md small{font-weight:500;font-size:.72rem;color:var(--sub)}
+.md input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0}
+.md label:has(input:checked){background:var(--accent);color:#fff;border-color:var(--accent)}
+.md label:has(input:checked) small{color:#dbeafe}
+.md label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts .md{margin:0}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g2>div{min-width:0}
+.tm{display:flex;align-items:center;gap:6px}
+.opts .tm input{width:100%;min-width:0;font-size:16px}
+.opts select{width:100%;font-size:16px}
+.tm span{flex:none;font-size:.9rem;white-space:nowrap}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.quick button{padding:6px 11px;font-size:.84rem;min-height:36px;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.7rem;font-weight:800;color:#1d4ed8;line-height:1.35;overflow-wrap:anywhere}
+.res .big small{font-size:.95rem;font-weight:600;color:var(--sub)}
+.res .sub{margin:6px 0 0;font-size:.92rem;line-height:1.8}
+.res svg{display:block;width:100%;height:auto;margin:10px 0 2px}
+.res ol,.res ul{margin:8px 0 0;padding-left:1.4em;line-height:1.8;font-size:.95rem}
+.warn{color:#b45309;font-weight:700;line-height:1.6;margin:6px 0 0;font-size:.92rem}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+.tw table{width:100%;border-collapse:collapse;font-size:.9rem}
+.tw th,.tw td{border-bottom:1px solid var(--line);padding:8px;text-align:right;white-space:nowrap}
+.tw th:first-child,.tw td:first-child{text-align:left}
+.tw th{background:#f8fafc;color:var(--sub);font-size:.8rem}
+.tw tr:last-child td{border-bottom:0}
+.tw tr.on td{background:#eff6ff;font-weight:700}
+.md.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g2{align-items:end}
+@media(max-width:350px){.md label{font-size:.8rem}.md small{font-size:.66rem}}
+main [hidden]{display:none!important}.fb{display:block!important;position:relative}.fb input{position:absolute;left:0;top:0;width:100%;height:100%;opacity:0;cursor:pointer}.fb span{display:flex;align-items:center;justify-content:center;min-height:54px;background:var(--accent);color:#fff;border-radius:10px;font-weight:700;font-size:1.05rem}.fb:focus-within span{outline:3px solid #111827;outline-offset:2px}.hint{font-size:.84rem;color:var(--sub);line-height:1.6;margin:5px 0 0;overflow-wrap:anywhere}#msg,.wn{font-weight:700;color:#b45309;line-height:1.6;margin:4px 0 10px}#msg:empty,.wn:empty,#st:empty{display:none}
+#ls{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px;margin-top:10px}#ls button{position:relative;padding:4px;height:112px;background:#e2e8f0;border:3px solid transparent;border-radius:10px;display:flex;align-items:center;justify-content:center;min-width:0}#ls button.on{border-color:#2563eb;background:#dbeafe}#ls canvas{max-width:100%;max-height:100%;border-radius:3px;min-width:0;min-height:0;object-fit:contain}#ls i{position:absolute;left:3px;top:3px;min-width:22px;height:22px;padding:0 5px;box-sizing:border-box;border-radius:11px;background:#1e293b;color:#fff;font:700 13px/22px sans-serif;text-align:center}
+#bar{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}.tb{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.tb button{grid-column:span 2;min-height:44px;padding:6px 4px;font-size:.88rem;font-weight:700;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;line-height:1.3}.tb #rot{grid-column:span 2}.tb #cor{grid-column:span 4}.tb #raw{grid-column:span 4}.tb .rd{color:#b91c1c;border-color:#fecaca}.tb .ac{background:#2563eb;color:#fff}.mvn{background:#dbeafe;color:#1e3a8a;border-radius:8px;padding:8px 10px;font-weight:700;margin:8px 0 0}
+.mo{margin:0 0 12px}.mo summary{cursor:pointer;font-weight:700;padding:11px 4px;color:var(--accent)}#nm{width:100%;font-size:16px;min-height:46px;box-sizing:border-box}#pvw{display:flex;gap:10px;overflow-x:auto;padding:10px;background:#cbd5e1;border-radius:10px;align-items:center}#pvw canvas{flex:none;height:190px;width:auto;box-shadow:0 1px 4px rgba(0,0,0,.3)}#pn{margin-left:auto}.wd{width:100%;min-height:54px;font-weight:700;font-size:1.08rem;margin-top:12px}#st{text-align:center;font-weight:700;margin:10px 0 0}#re{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}.big small{font-size:.85rem;color:var(--sub);font-weight:500}.bt{display:grid;gap:8px;margin-top:10px}.bt>*{min-height:48px;font-weight:700;display:flex;align-items:center;justify-content:center;text-decoration:none;border-radius:8px;border:1px solid var(--accent);color:var(--accent)}.bt .b1{background:var(--accent);color:#fff}
+#cd{width:min(94vw,640px);max-width:none;max-height:96vh;box-sizing:border-box;border:0;border-radius:14px;padding:12px;background:var(--card);color:inherit}#cd::backdrop{background:rgba(15,23,42,.6)}#cd h2{margin:0 0 4px;font-size:1.05rem;border:0;padding:0}#cn{margin:0 0 14px;font-size:.88rem;line-height:1.5}#cs{position:relative;margin:0 auto;touch-action:none}#cc{width:100%;height:100%;display:block}#cs svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#cs button{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;padding:0;border-radius:50%;border:3px solid #fff;background:rgba(37,99,235,.4);box-shadow:0 0 0 2px #2563eb;touch-action:none;cursor:grab}#lp{position:absolute;top:4px;border:3px solid #fff;border-radius:10px;pointer-events:none}.cb{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:24px}.cb button{min-height:46px;font-weight:700}#cok{grid-column:1/-1}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>写真をPDFにまとめる</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">ノートやプリントの写真を、1つのPDFに。ななめの補正や、紙を白くすることも可能。写真はどこにも送りません。</p>
+<div class="opts"><div><div class="lbl">写真 <button type="button" class="i" data-tip="まとめたい写真を、いっぺんに何枚でも選べます（40枚まで）。スクショでもOKです。" aria-label="説明">i</button></div><label class="fb"><input type="file" id="fi" accept="image/*,.heic,.heif" multiple><span id="fil">写真を選ぶ</span></label><p class="hint">写真は、この端末の中だけで処理します。どこにも送りません。</p></div></div><p id="msg" role="status"></p>
+<div id="ed" hidden><div class="opts"><div><div class="lbl">ならび順 <button type="button" class="i" data-tip="写真を押すと、下に「うつす・まわす」などのボタンが出ます。番号の順にページになります。" aria-label="説明">i</button></div><div class="quick"><button type="button" id="s1">撮った順</button><button type="button" id="s2">名前の順</button><button type="button" id="s3">逆にする</button><button type="button" id="s4">全部消す</button></div><p id="mvn" class="mvn" hidden>うつしたい場所の写真を押してください。</p><div id="ls"></div>
+<div id="bar" hidden><div class="lbl"><b id="bn"></b> <button type="button" class="i" data-tip="「四すみを合わせる」は、ななめに撮ったプリントを、まっすぐな長方形に直します。" aria-label="説明">i</button></div><div class="tb"><button type="button" id="pv">← 前へ</button><button type="button" id="nxt">後ろへ →</button><button type="button" id="mv">別の場所へ</button><button type="button" id="rot">↻ まわす</button><button type="button" id="cor">四すみを合わせる</button><button type="button" id="raw">この写真は色そのまま</button><button type="button" id="del" class="rd">消す</button></div></div></div>
+<div><div class="lbl">色 <button type="button" class="i" data-tip="「紙を白く」は、影やうす暗さを消して、文字をくっきりさせます。机が写っているときは、先に「四すみを合わせる」で切り抜いてください。写真や絵のページは「そのまま」がきれいです。" aria-label="説明">i</button></div><div class="md n3"><label><input type="radio" name="col" id="c1" value="n" checked><span>そのまま</span></label><label><input type="radio" name="col" id="c2" value="w"><span>紙を白く</span></label><label><input type="radio" name="col" id="c3" value="b"><span>白黒</span></label></div></div>
+<div><div class="lbl">用紙 <button type="button" class="i" data-tip="「写真に合わせる」は、余白のない、写真と同じ形のページになります。" aria-label="説明">i</button></div><div class="md n3"><label><input type="radio" name="pap" id="p1" value="a4" checked><span>A4</span></label><label><input type="radio" name="pap" id="p2" value="b5"><span>B5</span></label><label><input type="radio" name="pap" id="p3" value="fit"><span>写真に</span><small>合わせる</small></label></div></div>
+<div><div class="lbl">1ページに <button type="button" class="i" data-tip="2枚や4枚にすると、印刷する紙がへります。" aria-label="説明">i</button></div><div class="md n3"><label><input type="radio" name="per" id="r1" value="1" checked><span>1枚</span></label><label><input type="radio" name="per" id="r2" value="2"><span>2枚</span></label><label><input type="radio" name="per" id="r3" value="4"><span>4枚</span></label></div></div></div>
+<details class="mo"><summary>もっとくわしく（余白・画質・容量・名前）</summary><div class="opts"><div id="orb"><div class="lbl">紙の向き <button type="button" class="i" data-tip="「おまかせ」は、写真の向きを見て、大きく入るほうにします。" aria-label="説明">i</button></div><div class="md n3"><label><input type="radio" name="ori" id="o1" value="a" checked><span>おまかせ</span></label><label><input type="radio" name="ori" id="o2" value="p"><span>たて</span></label><label><input type="radio" name="ori" id="o3" value="l"><span>よこ</span></label></div></div>
+<div><div class="lbl">余白 <button type="button" class="i" data-tip="家のプリンターで印刷するなら、5mm以上あると、はしが切れにくいです。" aria-label="説明">i</button></div><div class="md n4"><label><input type="radio" name="mg" id="g1" value="5" checked><span>5mm</span></label><label><input type="radio" name="mg" id="g2" value="0"><span>なし</span></label><label><input type="radio" name="mg" id="g3" value="10"><span>10mm</span></label><label><input type="radio" name="mg" id="g4" value="20"><span>20mm</span></label></div></div>
+<div><div class="lbl">画質 <button type="button" class="i" data-tip="「きれい」ほど、細かい文字まで読めますが、容量が大きくなります。" aria-label="説明">i</button></div><div class="md n3"><label><input type="radio" name="ql" id="q1" value="m" checked><span>ふつう</span></label><label><input type="radio" name="ql" id="q2" value="l"><span>軽い</span></label><label><input type="radio" name="ql" id="q3" value="h"><span>きれい</span></label></div></div>
+<div><div class="lbl">容量の上限 <button type="button" class="i" data-tip="提出先に「〇MBまで」とあるときに選びます。おさまるまで、自動で写真を小さくします。1MB=100万バイトとして計算します。" aria-label="説明">i</button></div><div class="md n4"><label><input type="radio" name="lim" id="l1" value="0" checked><span>なし</span></label><label><input type="radio" name="lim" id="l2" value="10"><span>10MB</span></label><label><input type="radio" name="lim" id="l3" value="5"><span>5MB</span></label><label><input type="radio" name="lim" id="l4" value="2"><span>2MB</span></label></div></div>
+<div><div class="lbl">ページ番号 <button type="button" class="i" data-tip="ページの下のまん中に、小さく入ります。余白が「なし」だと、写真に重なります。" aria-label="説明">i</button></div><div class="md "><label><input type="radio" name="num" id="n1" value="n" checked><span>なし</span></label><label><input type="radio" name="num" id="n2" value="y"><span>入れる</span></label></div></div>
+<div><div class="lbl"><label for="nm">ファイルの名前</label> <button type="button" class="i" data-tip="空欄なら「写真まとめ」になります。提出のときは「学籍番号_名前」など、決まりに合わせてください。" aria-label="説明">i</button></div><input id="nm" type="text" maxlength="60" placeholder="写真まとめ" data-nosave autocomplete="off"></div></div></details>
+<div class="res"><div class="lbl">見本 <button type="button" class="i" data-tip="できあがりの形です。横に動かすと、ほかのページも見られます。" aria-label="説明">i</button> <small id="pn"></small></div><div id="pvw"></div><button type="button" id="go" class="wd">PDFを作る</button><p id="st" role="status"></p>
+<div id="re" hidden><div class="lbl">できました <button type="button" class="i" data-tip="提出する前に「開いて確かめる」で、文字が読めるか見てください。" aria-label="説明">i</button></div><div class="big" id="sz"></div><p class="hint" id="on"></p><p class="wn" id="wn"></p><div class="bt"><a id="dl" class="b1">保存する</a><a id="op" target="_blank" rel="noopener">開いて確かめる</a><button type="button" id="sh" class="ghost">共有・ファイルに保存</button></div></div></div></div>
+<dialog id="cd"><h2>四すみを合わせる</h2><p id="cn" role="status"></p><div id="cs"><canvas id="cc"></canvas><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path id="pm" fill="rgba(15,23,42,.45)" fill-rule="evenodd"/><polygon id="pl" fill="none" stroke="#2563eb" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg><button type="button" aria-label="左上"></button><button type="button" aria-label="右上"></button><button type="button" aria-label="右下"></button><button type="button" aria-label="左下"></button><canvas id="lp" width="110" height="110" hidden></canvas></div><div class="cb"><button type="button" id="cok">これで決定</button><button type="button" id="crs" class="ghost">切り抜かない</button><button type="button" id="cx" class="ghost">やめる</button></div></dialog>
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>ノートの写真を、出せる形のPDFに</h2>
+<p>レポートの締め切りは今日の夜。手書きの計算を8枚撮ったのに、提出の画面には「PDFを1つ」と書いてある。そんなとき、アプリを入れたり、知らないサイトに写真を送ったりしなくても大丈夫です。写真を選んで、順番を見て、ボタンを押すだけ。<mark class="k">写真はこの端末から外に出ません。</mark></p>
+<h3>ななめに撮った写真は「四すみを合わせる」</h3>
+<p>机の上のプリントを上から撮ると、どうしても少しななめになります。写真を押して<b>四すみを合わせる</b>を選び、4つの丸を紙の角に置くと、<mark class="t">台形補正</mark>（ゆがんだ四角を長方形に直すこと）をして、まわりの机も切り取ります。A4やB5の紙に近い形なら、紙と同じ縦横の比にそろえます。</p>
+<h3>暗い写真は「紙を白く」</h3>
+<p>自分の手の影が入った写真は、印刷すると灰色によごれて見えます。<b>紙を白く</b>は、まわりの明るさをもとに、紙の部分だけを白に近づけます。赤ペンなどの色は残ります。机が写ったままだと、紙のまわりが黒くよごれるので、先に四すみを合わせてください。鉛筆のうすい線は消えることがあるので、できあがりを確かめてください。</p>
+<h3>容量のめやす</h3>
+<p>A4に1枚ずつ入れたとき、ノートの写真1枚で、「軽い」は約0.1MB、「ふつう」は約0.2〜0.4MB、「きれい」は約0.5〜1.2MBがめやすです（写真の細かさで変わります）。大学の提出システムやメールには上限があることが多いので、決まっているときは<b>容量の上限</b>を選んでください。</p>
+<h3>気をつけること</h3>
+<ul><li><mark class="k">提出の前に、必ず「開いて確かめる」で全部のページを見てください。</mark>順番のまちがいや、読めない文字は、ここで見つかります。</li><li>PDFの中の文字は写真なので、選んでコピーしたり、検索したりはできません。</li><li>教科書や本のコピーには<mark class="t">著作権</mark>があります。自分の勉強で使うのは認められていますが、友だちに配ったり、ネットにのせたりするのは別の話です。</li><li>写真に入っている撮影場所の記録（<mark class="t">位置情報</mark>）は、できたPDFには入りません。</li><li>iPhoneでは「共有・ファイルに保存」から、「"ファイル"に保存」を選ぶと見つけやすくなります。</li></ul>
+<p>写真1枚ずつを小さくしたいときは<a href="gazou.html">画像のサイズ変更・圧縮</a>、印刷の枚数と費用は<a href="insatsu.html">印刷枚数の計算</a>をどうぞ。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>「写真を選ぶ」で、まとめたい写真を選びます。</li><li>写真を押して、順番や向きを直します。</li><li>「PDFを作る」を押して、保存します。</li></ol>
+  <div class="tips">💡 レポートの提出なら「紙を白く」と「A4」がおすすめです。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+const $=id=>document.getElementById(id),rv=n=>document.querySelector('input[name='+n+']:checked').value;
+const cv=(w,h)=>{const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c},wait=()=>new Promise(r=>setTimeout(r,0));
+const MAXN=40;let P=[],sel=-1,mv=false,busy=false,OUT=null,nid=1;
+const say=t=>$('msg').textContent=t,mb=b=>b>=1048576?(b/1048576).toFixed(1)+'MB':Math.max(1,Math.round(b/1024))+'KB';
+// ---- 写真を読む ----
+// 撮った日時（EXIF の 0x9003）。なければ、ファイルの日時
+async function shot(f){try{const d=new DataView(await f.slice(0,262144).arrayBuffer());if(d.getUint16(0)!==0xFFD8)throw 0;let p=2;while(p+10<d.byteLength){const m=d.getUint16(p),l=d.getUint16(p+2);if((m&0xFF00)!==0xFF00||m===0xFFDA)break;
+  if(m===0xFFE1&&d.getUint32(p+4)===0x45786966){const b=p+10,le=d.getUint16(b)===0x4949,u2=o=>d.getUint16(b+o,le),u4=o=>d.getUint32(b+o,le),find=(o,t)=>{const n=u2(o);for(let i=0;i<n;i++)if(u2(o+2+i*12)===t)return u4(o+10+i*12)};
+    const x=find(u4(4),0x8769),s=x&&find(x,0x9003);if(s){let t='';for(let i=0;i<19;i++)t+=String.fromCharCode(d.getUint8(b+s+i));const g=t.match(/(\d+):(\d+):(\d+) (\d+):(\d+):(\d+)/);if(g&&+g[1])return+new Date(g[1],g[2]-1,g[3],g[4],g[5],g[6])}break}p+=2+l}}catch{}return f.lastModified||0}
+const open_=f=>new Promise((ok,ng)=>{const u=URL.createObjectURL(f),i=new Image();i.onload=()=>ok({i,end:()=>URL.revokeObjectURL(u)});i.onerror=()=>{URL.revokeObjectURL(u);ng()};i.src=u});
+// 向き r（90度ずつ右回り）をつけて、長い辺が max 以下の canvas にする
+async function draw(p,max){const o=await open_(p.f);try{const w=o.i.naturalWidth,h=o.i.naturalHeight,k=Math.min(1,max/Math.max(w,h)),W=w*k,H=h*k,c=p.r%2?cv(H,W):cv(W,H),g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.translate(c.width/2,c.height/2);g.rotate(p.r*Math.PI/2);g.imageSmoothingQuality='high';g.drawImage(o.i,-W/2,-H/2,W,H);return c}finally{o.end()}}
+// ---- 四すみを合わせる（台形→長方形） q=[左上,右上,右下,左下] 0〜1 ----
+const FULL=()=>[[0,0],[1,0],[1,1],[0,1]],isFull=q=>q.every((a,i)=>a[0]===FULL()[i][0]&&a[1]===FULL()[i][1]);
+function wsize(q,w,h){const d=(a,b)=>Math.hypot((q[a][0]-q[b][0])*w,(q[a][1]-q[b][1])*h);let W=Math.max(d(0,1),d(3,2)),H=Math.max(d(0,3),d(1,2));
+  // ななめから撮ると縦か横がちぢむ。紙の比（1:√2）に近ければ、紙の形にそろえる
+  if(!isFull(q)){const r=W/H,t=r<1?Math.SQRT1_2:Math.SQRT2;if(Math.abs(Math.log(r/t))<.12)r<t?W=H*t:H=W/t}return[W,H]}
+function homo(q,w,h){const[a,b,c,d]=q.map(z=>[z[0]*w,z[1]*h]),sx=a[0]-b[0]+c[0]-d[0],sy=a[1]-b[1]+c[1]-d[1],x1=b[0]-c[0],x2=d[0]-c[0],y1=b[1]-c[1],y2=d[1]-c[1],t=x1*y2-x2*y1,g=(sx*y2-x2*sy)/t,k=(x1*sy-sx*y1)/t;return[b[0]-a[0]+g*b[0],d[0]-a[0]+k*d[0],a[0],b[1]-a[1]+g*b[1],d[1]-a[1]+k*d[1],a[1],g,k]}
+function warp(s,q,W,H){W=Math.max(1,Math.round(W));H=Math.max(1,Math.round(H));const w=s.width,h=s.height,S=s.getContext('2d').getImageData(0,0,w,h).data,o=cv(W,H),g=o.getContext('2d'),I=g.createImageData(W,H),D=I.data,m=homo(q,w,h);let n=0;
+  for(let y=0;y<H;y++){const v=(y+.5)/H;for(let x=0;x<W;x++,n+=4){const u=(x+.5)/W,z=m[6]*u+m[7]*v+1;let X=(m[0]*u+m[1]*v+m[2])/z-.5,Y=(m[3]*u+m[4]*v+m[5])/z-.5;X=X<0?0:X>w-1.001?w-1.001:X;Y=Y<0?0:Y>h-1.001?h-1.001:Y;const a=X|0,b=Y|0,e=X-a,f=Y-b,i=(b*w+a)*4,r=a+1<w?4:0,j=b+1<h?w*4:0;for(let c=0;c<3;c++)D[n+c]=(S[i+c]*(1-e)+S[i+r+c]*e)*(1-f)+(S[i+j+c]*(1-e)+S[i+j+r+c]*e)*f;D[n+3]=255}}g.putImageData(I,0,0);return o}
+// ---- 紙を白く: まわりの明るさを「紙の色」とみなして割る ----
+function white(c,bw){const w=c.width,h=c.height,k=Math.min(1,120/Math.max(w,h)),sw=Math.max(2,Math.round(w*k)),sh=Math.max(2,Math.round(h*k)),s=cv(sw,sh),sg=s.getContext('2d');sg.imageSmoothingQuality='high';sg.drawImage(c,0,0,sw,sh);const I=sg.getImageData(0,0,sw,sh);let A=Float32Array.from(I.data);
+  const pass=(f,R)=>{for(const[dx,dy]of[[1,0],[0,1]]){const B=new Float32Array(A.length);for(let y=0;y<sh;y++)for(let x=0;x<sw;x++)for(let t=0;t<3;t++){let v=0,n=0;for(let d=-R;d<=R;d++){const X=x+d*dx,Y=y+d*dy;if(X<0||Y<0||X>=sw||Y>=sh)continue;const z=A[(Y*sw+X)*4+t];if(f)v=Math.max(v,z);else{v+=z;n++}}B[(y*sw+x)*4+t]=f?v:v/n}A=B}};pass(1,5);pass(0,5);
+  for(let i=0;i<I.data.length;i++)I.data[i]=i%4===3?255:A[i];sg.putImageData(I,0,0);const b=cv(w,h),bg=b.getContext('2d');bg.imageSmoothingQuality='high';bg.drawImage(s,0,0,w,h);const B=bg.getImageData(0,0,w,h).data,g=c.getContext('2d'),J=g.getImageData(0,0,w,h),D=J.data;
+  const L=new Uint8ClampedArray(512);for(let i=0;i<512;i++){const v=(i/255-(bw?.3:.12))/(bw?.55:.78);L[i]=v<=0?0:v*255}
+  for(let i=0;i<D.length;i+=4){if(bw){const v=L[Math.min(511,(D[i]*.3+D[i+1]*.59+D[i+2]*.11)/Math.max(40,B[i]*.3+B[i+1]*.59+B[i+2]*.11)*255|0)];D[i]=D[i+1]=D[i+2]=v}else for(let t=0;t<3;t++)D[i+t]=L[Math.min(511,D[i+t]/Math.max(40,B[i+t])*255|0)]}g.putImageData(J,0,0);return c}
+// s=向きをつけた canvas → 切り抜き・色 → 幅 W の canvas
+function make(p,s,W){const[a,b]=wsize(p.q,s.width,s.height),k=Math.min(1,W/a);let c;if(isFull(p.q)){c=cv(a*k,b*k);const g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(s,0,0,c.width,c.height)}else c=warp(s,p.q,a*k,b*k);const m=rv('col');return m==='n'||p.raw?c:white(c,m==='b')}
+async function add(fs){if(busy)return;fs=[...fs].filter(f=>f.type.startsWith('image/')||/\.(heic|heif|jpe?g|png|webp|gif|bmp|avif)$/i.test(f.name));if(!fs.length)return say('写真のファイルを選んでください。');busy=true;const ng=[],over=P.length+fs.length>MAXN;let n=0;const t=Date.now();fs=fs.slice(0,MAXN-P.length);
+  for(const f of fs){say(`読みこみ中… ${++n} / ${fs.length}`);const p={id:nid++,f,r:0,q:FULL(),raw:false};try{p.s=await draw(p,420);p.t=await shot(f);p.th=make(p,p.s,420);p.ar=p.th.width/p.th.height;P.push(p)}catch{ng.push(f)}await wait()}
+  busy=false;const m=[];if(ng.length)m.push(`${ng.map(f=>f.name).slice(0,3).join('、')} は、このブラウザでは開けませんでした。${ng.some(f=>/hei[cf]/i.test(f.name+f.type))?'iPhoneのHEIC形式は、iPhoneのSafariで選ぶか、JPEGに書き出してから使ってください。':''}`);if(over)m.push(`一度に使えるのは${MAXN}枚までです。`);say(m.join(' '));list()}
+$('fi').onchange=e=>{const f=[...e.target.files];e.target.value='';add(f)};
+document.addEventListener('dragover',e=>{if([...e.dataTransfer.types].includes('Files'))e.preventDefault()});document.addEventListener('drop',e=>{if(e.dataTransfer.files.length){e.preventDefault();add(e.dataTransfer.files)}});
+document.addEventListener('paste',e=>{const f=[...(e.clipboardData?.files||[])];if(f.length)add(f)});
+async function redo(p,turn){if(turn)p.s=await draw(p,420);p.th=make(p,p.s,420);p.ar=p.th.width/p.th.height}
+// ---- 一覧 ----
+const A4={a4:[595.28,841.89],b5:[515.91,728.5],lt:[612,792]};
+function list(){dirty();$('ed').hidden=!P.length;$('fil').textContent=P.length?'写真を追加する':'写真を選ぶ';if(sel>=P.length)sel=-1;const g=$('ls');g.textContent='';P.forEach((p,i)=>{const b=document.createElement('button');b.type='button';b.className=i===sel?'on':'';b.dataset.i=i;b.setAttribute('aria-label',`${i+1}枚目${mv?'の場所へ':''}`);b.setAttribute('aria-pressed',i===sel);const c=cv(p.th.width,p.th.height);c.getContext('2d').drawImage(p.th,0,0);const s=document.createElement('i');s.textContent=i+1;b.append(c,s);g.append(b)});
+  $('bar').hidden=sel<0;$('mvn').hidden=!mv;if(sel>=0){$('bn').textContent=`${sel+1}枚目を`;$('raw').hidden=rv('col')==='n';$('raw').textContent=P[sel].raw?'色を直す':'この写真は色そのまま';$('mv').classList.toggle('ac',mv)}plan()}
+$('ls').onclick=e=>{const b=e.target.closest('[data-i]');if(!b||busy)return;const i=+b.dataset.i;if(mv&&sel>=0){const[x]=P.splice(sel,1);P.splice(i,0,x);sel=i;mv=false}else{sel=sel===i?-1:i;mv=false}list()};
+const mvt=d=>{const j=sel+d;if(sel<0||busy||j<0||j>=P.length)return;[P[sel],P[j]]=[P[j],P[sel]];sel=j;mv=false;list()};$('pv').onclick=()=>mvt(-1);$('nxt').onclick=()=>mvt(1);$('mv').onclick=()=>{mv=!mv;list()};
+$('rot').onclick=async()=>{if(sel<0||busy)return;busy=true;const p=P[sel];p.r=(p.r+1)%4;const r=p.q.map(([x,y])=>[1-y,x]);p.q=[r[3],r[0],r[1],r[2]];try{await redo(p,1)}finally{busy=false}list()};
+$('del').onclick=()=>{if(sel<0||busy)return;P.splice(sel,1);sel=-1;mv=false;list()};$('raw').onclick=async()=>{if(sel<0||busy)return;const p=P[sel];p.raw=!p.raw;await redo(p);list()};
+const srt=f=>()=>{if(busy)return;sel=-1;mv=false;f();list()};$('s1').onclick=srt(()=>P.sort((a,b)=>a.t-b.t));$('s2').onclick=srt(()=>P.sort((a,b)=>a.f.name.localeCompare(b.f.name,'ja',{numeric:true})));$('s3').onclick=srt(()=>P.reverse());
+let ca=0;$('s4').onclick=()=>{if(busy)return;if(!ca){ca=1;$('s4').textContent='もう一度で全部消す';setTimeout(()=>{ca=0;$('s4').textContent='全部消す'},3000);return}ca=0;$('s4').textContent='全部消す';P=[];sel=-1;mv=false;list()};
+// ---- ページの組み立て（単位は 1/72 インチ、左上から） ----
+function pages(){const n=+rv('per'),pp=rv('pap'),m=+rv('mg')*72/25.4,o=rv('ori'),R=[];for(let i=0;i<P.length;i+=n){const L=P.slice(i,i+n);let W,H,c=1,r=1;
+  if(n===1&&pp==='fit'){const a=L[0].ar,l=841.89-2*m;W=(a>1?l:l*a)+2*m;H=(a>1?l/a:l)+2*m}else{[W,H]=A4[pp==='fit'?'a4':pp];const wide=L.filter(p=>p.ar>1).length>L.length/2,land=o==='l'||(o==='a'&&(n===2?!wide:wide));if(land)[W,H]=[H,W];if(n===2)land?c=2:r=2;if(n===4)c=r=2}
+  const gap=n>1?Math.max(8,m/2):0,cw=(W-2*m-gap*(c-1))/c,ch=(H-2*m-gap*(r-1))/r;R.push({W,H,it:L.map((p,j)=>{const k=Math.min(cw,ch*p.ar),h=k/p.ar;return{p,x:m+(j%c)*(cw+gap)+(cw-k)/2,y:m+(j/c|0)*(ch+gap)+(ch-h)/2,w:k,h}})})}return R}
+function plan(){const g=$('pvw');g.textContent='';if(!P.length)return;const R=pages();$('pn').textContent=`${R.length}ページ`;R.forEach((q,i)=>{const k=300/Math.max(q.W,q.H),c=cv(q.W*k,q.H*k),x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.imageSmoothingQuality='high';q.it.forEach(t=>x.drawImage(t.p.th,t.x*k,t.y*k,t.w*k,t.h*k));if(rv('num')==='y'){x.fillStyle='#334155';x.font='700 12px sans-serif';x.textAlign='center';x.fillText(i+1,c.width/2,c.height-5)}c.setAttribute('role','img');c.setAttribute('aria-label',`${i+1}ページ目の見本`);g.append(c)})}
+// ---- PDF を書く（JPEG をそのまま入れる） ----
+function pdf(R,title){const te=new TextEncoder(),out=[],off=[];let n=0;const w=x=>{const b=typeof x==='string'?te.encode(x):x;out.push(b);n+=b.length},ob=(id,f)=>{off[id]=n;w(id+' 0 obj\n');f();w('\nendobj\n')},st=(d,b)=>{w(`<<${d}/Length ${b.length}>>\nstream\n`);w(b);w('\nendstream')},z=v=>+v.toFixed(2);
+  w('%PDF-1.4\n');w(new Uint8Array([37,226,227,207,211,10]));let id=4;const kid=[];R.forEach((q,i)=>{const pg=id++,ct=id++,im=q.it.map(()=>id++);kid.push(pg);ob(pg,()=>w(`<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${z(q.W)} ${z(q.H)}]/Resources<</Font<</F1 3 0 R>>/XObject<<${im.map((m,j)=>`/I${j} ${m} 0 R`).join(' ')}>>>>/Contents ${ct} 0 R>>`));
+    let s=q.it.map((t,j)=>`q ${z(t.w)} 0 0 ${z(t.h)} ${z(t.x)} ${z(q.H-t.y-t.h)} cm /I${j} Do Q`).join('\n');if(q.num){const t=String(i+1);s+=`\n0.2 g BT /F1 9 Tf ${z(q.W/2-t.length*2.5)} 8 Td (${t}) Tj ET`}ob(ct,()=>st('',te.encode(s)));
+    q.it.forEach((t,j)=>ob(im[j],()=>st(`/Type/XObject/Subtype/Image/Width ${t.iw}/Height ${t.ih}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode`,t.jpg)))});
+  ob(1,()=>w('<</Type/Catalog/Pages 2 0 R>>'));ob(2,()=>w(`<</Type/Pages/Count ${kid.length}/Kids[${kid.map(k=>k+' 0 R').join(' ')}]>>`));ob(3,()=>w('<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>'));const inf=id++;ob(inf,()=>w(`<</Title<FEFF${[...Array(title.length).keys()].map(i=>title.charCodeAt(i).toString(16).padStart(4,'0')).join('').toUpperCase()}>>>`));
+  const x=n;w(`xref\n0 ${id}\n0000000000 65535 f \n`);for(let i=1;i<id;i++)w(String(off[i]).padStart(10,'0')+' 00000 n \n');w(`trailer\n<</Size ${id}/Root 1 0 R/Info ${inf} 0 R>>\nstartxref\n${x}\n%%EOF\n`);return new Blob(out,{type:'application/pdf'})}
+const QL={l:[110,.6],m:[160,.74],h:[240,.86]};
+async function build(){if(busy||!P.length)return;busy=true;sel=-1;mv=false;list();$('go').disabled=true;const lim=+rv('lim')*1000000,R=pages();let[dpi,ql]=QL[rv('ql')],b,tr=0;const name=($('nm').value.trim()||'写真まとめ').replace(/[\\/:*?"<>|\u0000-\u001f]/g,'_').replace(/\.pdf$/i,'').slice(0,60);
+  try{for(;;){let k=0;for(const q of R){q.num=rv('num')==='y';for(const t of q.it){$('st').textContent=`${tr?'容量に合わせて作りなおし中':'作っています'}… ${++k} / ${P.length}枚`;await wait();const W=Math.round(t.w/72*dpi),s=await draw(t.p,Math.min(3000,Math.max(t.w,t.h)/72*dpi*(isFull(t.p.q)?1:1.5))),c=make(t.p,s,W);s.width=0;const j=await new Promise(r=>c.toBlob(r,'image/jpeg',ql));if(!j)throw 0;t.iw=c.width;t.ih=c.height;t.jpg=new Uint8Array(await j.arrayBuffer());c.width=0}}
+      b=pdf(R,name);if(!lim||b.size<=lim||tr>=7)break;tr++;const f=lim/b.size;dpi=Math.max(40,dpi*Math.min(.93,Math.sqrt(f)*.97));if(tr>2)ql=Math.max(.42,ql-.07)}
+    if(OUT)URL.revokeObjectURL(OUT.u);const F=new File([b],name+'.pdf',{type:'application/pdf'});OUT={u:URL.createObjectURL(F),F};$('st').textContent='';$('re').hidden=false;$('sz').innerHTML=`${mb(b.size)} <small>${R.length}ページ・写真${P.length}枚</small>`;$('on').textContent=name+'.pdf';$('dl').href=OUT.u;$('dl').download=name+'.pdf';$('op').href=OUT.u;$('sh').hidden=!(navigator.canShare&&navigator.canShare({files:[F]}));
+    $('wn').textContent=lim&&b.size>lim?`${rv('lim')}MB以下にはできませんでした。写真をへらすか、2つのPDFに分けてください。`:tr?`${rv('lim')}MB以下になるように、写真を小さくしました。文字が読めるか、開いて確かめてください。`:'';$('re').scrollIntoView({block:'nearest',behavior:'smooth'})}
+  catch{$('st').textContent='';say('PDFを作れませんでした。画質を「軽い」にするか、写真をへらして試してください。')}busy=false;$('go').disabled=false}
+$('go').onclick=build;$('sh').onclick=async()=>{try{await navigator.share({files:[OUT.F]})}catch(e){if(e.name!=='AbortError')say('共有できませんでした。「保存」を使ってください。')}};
+const dirty=()=>{$('re').hidden=true};
+// ---- 四すみを合わせる画面 ----
+let C=null;$('cor').onclick=async()=>{if(sel<0||busy)return;busy=true;const p=P[sel];try{C={p,s:await draw(p,1100),q:isFull(p.q)?[[.08,.08],[.92,.08],[.92,.92],[.08,.92]]:p.q.map(a=>a.slice())}}finally{busy=false}const c=$('cc');c.width=C.s.width;c.height=C.s.height;c.getContext('2d').drawImage(C.s,0,0);$('cs').style.aspectRatio=c.width+'/'+c.height;$('cs').style.width=`min(100%,${(62*c.width/c.height).toFixed(1)}vh)`;$('cd').showModal();cdraw()};
+const good=q=>{let s=0;for(let i=0;i<4;i++){const a=q[i],b=q[(i+1)%4],c=q[(i+2)%4],v=(b[0]-a[0])*(c[1]-b[1])-(b[1]-a[1])*(c[0]-b[0]);if(v>.002)s++}return s===4};
+function cdraw(){const q=C.q;document.querySelectorAll('#cs button').forEach((b,i)=>{b.style.left=q[i][0]*100+'%';b.style.top=q[i][1]*100+'%'});$('pl').setAttribute('points',q.map(a=>a[0]*100+','+a[1]*100).join(' '));$('pm').setAttribute('d','M0 0H100V100H0ZM'+q.map(a=>a[0]*100+' '+a[1]*100).join('L')+'Z');const ok=good(q);$('cok').disabled=!ok;$('cn').textContent=ok?'丸を、紙の四すみに合わせてください。':'四すみが交差しています。左上・右上・右下・左下の順になるように直してください。'}
+const cl=v=>Math.min(1,Math.max(0,v));document.querySelectorAll('#cs button').forEach((b,i)=>{let d=null;b.onpointerdown=e=>{e.preventDefault();b.focus();b.setPointerCapture(e.pointerId);d=[e.clientX,e.clientY,...C.q[i]]};b.onpointermove=e=>{if(!d)return;const r=$('cs').getBoundingClientRect();C.q[i]=[cl(d[2]+(e.clientX-d[0])/r.width),cl(d[3]+(e.clientY-d[1])/r.height)];cdraw();loupe(i)};b.onpointerup=b.onpointercancel=()=>{d=null;$('lp').hidden=true};
+  b.onkeydown=e=>{const k={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(k){e.preventDefault();C.q[i]=[cl(C.q[i][0]+k[0]*.005),cl(C.q[i][1]+k[1]*.005)];cdraw()}}});
+// 指でかくれるので、上のすみに大きく見せる
+function loupe(i){const l=$('lp'),g=l.getContext('2d'),x=C.q[i][0]*C.s.width,y=C.q[i][1]*C.s.height,z=70*C.s.width/1100+20;l.hidden=false;l.style.cssText=C.q[i][0]<.5&&C.q[i][1]<.5?'right:4px;left:auto':'left:4px;right:auto';g.fillStyle='#64748b';g.fillRect(0,0,110,110);g.drawImage(C.s,x-z/2,y-z/2,z,z,0,0,110,110);g.strokeStyle='#dc2626';g.lineWidth=2;g.beginPath();g.moveTo(55,40);g.lineTo(55,70);g.moveTo(40,55);g.lineTo(70,55);g.stroke()}
+$('cok').onclick=async()=>{C.p.q=C.q;$('cd').close();await redo(C.p);C=null;list()};$('crs').onclick=async()=>{C.p.q=FULL();$('cd').close();await redo(C.p);C=null;list()};$('cx').onclick=()=>$('cd').close();
+// ---- 設定 ----
+async function recol(){if(busy)return;busy=true;for(const p of P){await redo(p);await wait()}busy=false;list()}
+const opt=()=>{$('orb').hidden=rv('pap')==='fit'&&rv('per')==='1'};
+document.querySelectorAll('input[type=radio]').forEach(r=>r.addEventListener('change',()=>{opt();r.name==='col'?recol():list()}));$('nm').addEventListener('input',dirty);
+window.addEventListener('load',()=>setTimeout(()=>{opt();list()},0));opt();list();
+
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
