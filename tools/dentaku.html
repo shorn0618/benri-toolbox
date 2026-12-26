@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>電卓（無料・ブラウザで使える）｜税込・税抜、％、りれき、メモリーつき | べんりツール箱</title>
+<meta name="description" content="開いてすぐ使える無料の電卓！大きなボタンで、税込・税抜、％の割引、メモリー、√、かっこの計算に対応。計算のりれきが残り、打ちまちがえた式だけを直せます。スマホでもパソコンのキーボードでも使えて、アプリのインストールは不要です。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.note{font-size:.85rem;color:var(--sub)}
+.opts>div{min-width:0}
+.opts h3{font-size:.95rem;margin:4px 0 0;display:flex;align-items:center;gap:6px}
+.md{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0 12px}
+.md.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.md label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-align:center;min-height:46px;padding:6px 4px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:700;font-size:.9rem;line-height:1.35;cursor:pointer}
+.md small{font-weight:500;font-size:.72rem;color:var(--sub)}
+.md input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0}
+.md label:has(input:checked){background:var(--accent);color:#fff;border-color:var(--accent)}
+.md label:has(input:checked) small{color:#dbeafe}
+.md label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts .md{margin:0}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g2>div{min-width:0}
+.tm{display:flex;align-items:center;gap:6px}
+.opts .tm input{width:100%;min-width:0;font-size:16px}
+.opts select{width:100%;font-size:16px}
+.tm span{flex:none;font-size:.9rem;white-space:nowrap}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.quick button{padding:6px 11px;font-size:.84rem;min-height:36px;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.7rem;font-weight:800;color:#1d4ed8;line-height:1.35;overflow-wrap:anywhere}
+.res .big small{font-size:.95rem;font-weight:600;color:var(--sub)}
+.res .sub{margin:6px 0 0;font-size:.92rem;line-height:1.8}
+.res svg{display:block;width:100%;height:auto;margin:10px 0 2px}
+.res ol,.res ul{margin:8px 0 0;padding-left:1.4em;line-height:1.8;font-size:.95rem}
+.warn{color:#b45309;font-weight:700;line-height:1.6;margin:6px 0 0;font-size:.92rem}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+.tw table{width:100%;border-collapse:collapse;font-size:.9rem}
+.tw th,.tw td{border-bottom:1px solid var(--line);padding:8px;text-align:right;white-space:nowrap}
+.tw th:first-child,.tw td:first-child{text-align:left}
+.tw th{background:#f8fafc;color:var(--sub);font-size:.8rem}
+.tw tr:last-child td{border-bottom:0}
+.tw tr.on td{background:#eff6ff;font-weight:700}
+.md.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g2{align-items:end}
+@media(max-width:350px){.md label{font-size:.8rem}.md small{font-size:.66rem}}
+main{padding-top:10px}#calc{--k:#fff;--kt:#1f2328;--f:#e8ecf2;--ft:#334155;--o:#dbeafe;--ot:#1d4ed8;--e:#2563eb;--et:#fff;--b:#f1f3f6;--l:#fff;--lt:#1f2328;--ls:#64748b;--sh:0 1px 2px #0002;max-width:430px;margin:6px auto 0;background:var(--b);border:1px solid var(--line);border-radius:20px;padding:10px;scroll-margin-top:8px}
+.l-dark#calc{--k:#2b3442;--kt:#fff;--f:#3f4b5d;--ft:#e2e8f0;--o:#0f766e;--ot:#fff;--e:#f59e0b;--et:#1c1917;--b:#111827;--l:#111827;--lt:#fff;--ls:#a3b1c6;--sh:none;border-color:#111827}
+.l-desk#calc{--k:#fdfcf7;--kt:#292524;--f:#8b8577;--ft:#fff;--o:#57534e;--ot:#fff;--e:#c2410c;--et:#fff;--b:#d8d3c4;--l:#cfdcc3;--lt:#1c2a17;--ls:#40523a;--sh:0 3px 0 #0004;border-color:#b8b19d}
+.l-desk #lcd{box-shadow:inset 0 2px 6px #0004;border:3px solid #6b6556}.l-desk #big{font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:-.02em}
+#lcd{background:var(--l);color:var(--lt);border-radius:14px;padding:4px 12px 6px;height:126px;display:flex;flex-direction:column;text-align:right;overflow:hidden}
+.tp{display:flex;align-items:center;gap:8px;min-height:30px;font-size:.8rem;color:var(--ls);font-weight:700}#mem{flex:1;min-width:0;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#ordb{border:1px solid currentColor;border-radius:6px;padding:0 6px;font-size:.72rem;white-space:nowrap}
+#cp{background:transparent;color:var(--ls);border:1px solid currentColor;border-radius:999px;padding:2px 10px;min-height:30px;font-size:.78rem;white-space:nowrap}
+#sub{font-size:.85rem;line-height:1.4;height:1.4em;color:var(--ls);white-space:nowrap;overflow:hidden;direction:rtl;unicode-bidi:plaintext;text-align:right;flex:none}
+#big{flex:1;min-height:0;display:block;font-size:2.7rem;font-weight:700;line-height:1.15;font-variant-numeric:tabular-nums;overflow:hidden auto;white-space:nowrap;overflow-wrap:anywhere;align-content:end}#big.ex{white-space:normal;font-weight:600}#big sup{font-size:.55em}
+#pre{font-size:.95rem;line-height:1.4;min-height:1.4em;color:var(--ls);font-weight:600;flex:none}#pre.w{color:#b45309;font-size:.85rem}.l-dark #pre.w{color:#fcd34d}.l-desk #pre.w{color:#7c2d12}
+#keys{margin-top:7px;display:grid;gap:6px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.kr{display:grid;gap:6px}.s4{grid-template-columns:repeat(4,minmax(0,1fr))}.s5{grid-template-columns:repeat(5,minmax(0,1fr))}
+#keys button{background:var(--k);color:var(--kt);border-radius:12px;padding:0;height:36px;font-weight:700;font-size:.95rem;box-shadow:var(--sh);touch-action:manipulation;-webkit-tap-highlight-color:transparent;white-space:nowrap}
+#keys .big4 button{height:49px;font-size:1.55rem}#keys button.f,#keys button.c{background:var(--f);color:var(--ft)}#keys .big4 button.c{font-size:1.25rem}#keys button.o{background:var(--o);color:var(--ot);font-size:1.7rem}#keys button.e{background:var(--e);color:var(--et);font-size:1.8rem}
+#keys button.dn{filter:brightness(.86);transform:translateY(1px)}#keys button:focus-visible{outline:3px solid #60a5fa;outline-offset:1px}#keys small{font-size:.68rem;margin-left:2px;font-weight:600}
+.tl{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:center;font-size:.82rem;color:var(--sub);margin:12px 0}.tg{display:inline-flex;align-items:center;gap:5px;font-weight:700}
+main p.lead{margin:10px 0;text-align:center;font-size:.92rem}.hist{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:12px 0}.hist h2{margin:0;font-size:1rem;display:flex;align-items:center;gap:6px}.hist p{margin:6px 0}
+#hl{list-style:none;margin:6px 0;padding:0;max-height:420px;overflow:auto}#hl li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;align-items:center;border-top:1px solid var(--line);padding:8px 0}.hx,.hr{overflow-wrap:anywhere;min-width:0}.hx{font-size:.88rem;color:var(--sub);flex:0 0 100%}.hr{font-size:1.15rem;font-weight:700;font-variant-numeric:tabular-nums}.hv{display:flex;gap:6px}.hv button{background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;min-height:38px;padding:4px 9px;font-size:.8rem;white-space:nowrap}
+#hs b{font-size:1.1rem;color:var(--text)}.h2b{display:grid;grid-template-columns:1fr 1fr;gap:8px}.h2b button{min-height:44px;font-size:.88rem;padding:6px}
+.opts>div{min-width:0}#set select{width:100%;min-height:46px;font-size:16px}#looks{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}#looks button{background:#fff;color:var(--text);border:1px solid var(--line);min-height:44px;padding:4px;font-size:.88rem}#looks button[aria-pressed=true]{border:2px solid var(--accent);font-weight:700}.s2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.ck{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}.ck label{min-height:42px}
+@media(max-width:350px){#keys button{font-size:.85rem}#keys small{display:block;margin:0;line-height:1}}
+@media(min-width:600px){#keys .big4 button{height:60px}}
+.guide table{border-collapse:collapse;width:100%;font-size:.9rem}.guide td,.guide th{border:1px solid var(--line);padding:7px 8px;text-align:left}.guide th{background:#f8fafc}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>電卓</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<div id="calc" class="calc l-light">
+<div id="lcd"><div class="tp"><span id="mem"></span><span id="ordb" hidden>押した順</span><button type="button" id="cp">📋 コピー</button></div><div id="sub"></div><div id="big" aria-live="polite">0</div><div id="pre" aria-live="polite"></div></div>
+<div id="keys"><div class="kr s4"><button type="button" data-k="MC" class="f" aria-label="メモリーを消す">MC</button><button type="button" data-k="MR" class="f" aria-label="メモリーをよび出す">MR</button><button type="button" data-k="M-" class="f" aria-label="メモリーから引く">M−</button><button type="button" data-k="M+" class="f" aria-label="メモリーに足す">M＋</button></div><div class="kr s5"><button type="button" data-k="paren" class="f" aria-label="かっこ" id=pa>( )</button><button type="button" data-k="root" class="f" aria-label="ルート">√</button><button type="button" data-k="sign" class="f" aria-label="プラスとマイナスを入れかえる">＋/−</button><button type="button" data-k="exc" class="f">税抜<small class="rt"></small></button><button type="button" data-k="inc" class="f">税込<small class="rt"></small></button></div><div class="kr s4 big4"><button type="button" data-k="AC" class="c" aria-label="全部消す">AC</button><button type="button" data-k="del" class="c" aria-label="1文字消す">⌫</button><button type="button" data-k="pct" class="c" aria-label="パーセント">%</button><button type="button" data-k="÷" class="o" aria-label="わる">÷</button><button type="button" data-k="7" class="">7</button><button type="button" data-k="8" class="">8</button><button type="button" data-k="9" class="">9</button><button type="button" data-k="×" class="o" aria-label="かける">×</button><button type="button" data-k="4" class="">4</button><button type="button" data-k="5" class="">5</button><button type="button" data-k="6" class="">6</button><button type="button" data-k="−" class="o" aria-label="ひく">−</button><button type="button" data-k="1" class="">1</button><button type="button" data-k="2" class="">2</button><button type="button" data-k="3" class="">3</button><button type="button" data-k="＋" class="o" aria-label="たす">＋</button><button type="button" data-k="0" class="">0</button><button type="button" data-k="00" class="">00</button><button type="button" data-k="." class="" aria-label="小数点">.</button><button type="button" data-k="=" class="e" aria-label="イコール">=</button></div></div></div>
+<div class="tl"><span class="tg">税込・税抜 <button type="button" class="i" data-tip="押すと、いまの金額を消費税こみ・ぬきの金額に直します。税率（10%・8%）と、1円より小さい端数のあつかいは、下の「設定」で変えられます。" aria-label="説明">i</button></span><span class="tg">% <button type="button" class="i" data-tip="1000 ＋ 10% は「1000に、その10%を足す」で1100。1000 − 20% は20%引きで800。1000 × 10% は100になります。" aria-label="説明">i</button></span><span class="tg">M <button type="button" class="i" data-tip="メモリーです。M＋は答えをためて足す、M−はためた数から引く、MRはためた数をよび出す、MCは消します。小計をいくつも足すときに使います。" aria-label="説明">i</button></span><span class="tg">√・＋/− <button type="button" class="i" data-tip="√も＋/−も、数を入れてから押します。9 → √ で3。5 → ＋/− で −5 になります。" aria-label="説明">i</button></span><span class="tg">( ) <button type="button" class="i" data-tip="かっこです。開くのも閉じるのも同じボタンで、押す場所に合わせて自動で切りかわります。閉じ忘れても、＝を押すと自動で閉じます。" aria-label="説明">i</button></span></div>
+<p class="note" style="margin:0 0 8px;text-align:center">※数字を入れずに押したところは「0」として計算します。</p>
+<p class="lead">式とりれきが残るので、打ちまちがいも、あとから直せます！</p>
+<div class="hist"><h2>りれき <button type="button" class="i" data-tip="＝を押した計算が、新しい順に50こまで残ります。「答えを使う」で今の式に入れる、「式を直す」で打ちまちがいを直して計算しなおせます。" aria-label="説明">i</button></h2><p id="he" class="note">＝を押すと、計算がここに残ります。</p><div id="hb"><ol id="hl"></ol><p id="hs"></p><div class="h2b"><button type="button" class="ghost" id="hc">📋 りれきをコピー</button><button type="button" class="ghost" id="hx">全部消す</button></div><p id="hm" class="note" aria-live="polite"></p></div></div>
+<div class="opts" id="set">
+<div><div class="lbl">見た目 <button type="button" class="i" data-tip="電卓のデザインです。選んだものは、次に開いたときも同じです。" aria-label="説明">i</button></div><div id="looks"><button type="button" data-look="light">⚪ ライト</button><button type="button" data-look="dark">⚫ ダーク</button><button type="button" data-look="desk">🧮 卓上</button></div></div>
+<div class="s2"><div><div class="lbl"><label for="rate">消費税</label> <button type="button" class="i" data-tip="「税込」「税抜」のボタンで使う税率です。持ち帰りの食べ物・飲み物（お酒をのぞく）と、定期購読の新聞は8%、ほかは10%です。" aria-label="説明">i</button></div><select id="rate"><option value="10">10%</option><option value="8">8%（軽減税率）</option></select></div>
+<div><div class="lbl"><label for="rnd">税の端数</label> <button type="button" class="i" data-tip="1円より小さい分のあつかいです。お店によってちがいますが、切り捨てが多いです。" aria-label="説明">i</button></div><select id="rnd"><option value="floor">切り捨て</option><option value="round">四捨五入</option><option value="ceil">切り上げ</option></select></div></div>
+<div><div class="lbl"><label for="ord">計算の順番</label> <button type="button" class="i" data-tip="2＋3×4 を、算数のルール（×÷が先）で14にするか、押した順に計算して20にするかを選べます。昔ながらの卓上電卓は、押した順に計算するものが多いです。" aria-label="説明">i</button></div><select id="ord"><option value="math">×÷を先に計算（算数のルール）</option><option value="seq">押した順に計算（卓上の電卓ふう）</option></select></div>
+<div class="ck"><label><input type="checkbox" id="snd"> 押した音</label> <button type="button" class="i" data-tip="ボタンを押すたびに小さな音を鳴らします。マナーモードのときは鳴らないことがあります。" aria-label="説明">i</button><label><input type="checkbox" id="vib"> ふるえる</label> <button type="button" class="i" data-tip="押したときにスマホを短くふるわせます（Androidのみ。iPhoneのブラウザではふるえません）。" aria-label="説明">i</button></div>
+</div>
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>レジ前でも、机の上でも。開いてすぐの電卓</h2>
+<p>スーパーのかごをのぞきこんで「これ、税込でいくらだっけ」。そんなとき、数字を打って<b>税込</b>を押すだけ。このページは、アプリを入れなくても使える無料の<mark class="t">電卓</mark>です。打った式がそのまま画面に残るので、「いま何を足したっけ？」となりません。＝を押す前から、途中の答えも下に小さく出ています。</p>
+<h2>打ちまちがえても、最初からやり直さない</h2>
+<p>長い足し算の途中で1つだけまちがえた。よくありますよね。＝のあとに<b>⌫</b>を押すと、<mark class="k">答えから式にもどって、まちがえたところだけ直せます</mark>。前の計算に気づいたときも、<mark class="t">りれき</mark>の「式を直す」で大丈夫。りれきは50こまで残り、答えの合計も自動で出ます。</p>
+<h2>％（パーセント）の使い方</h2>
+<table><tr><th>したいこと</th><th>打ち方</th><th>答え</th></tr><tr><td>3,000円の20%引き</td><td>3000 − 20 %</td><td>2,400</td></tr><tr><td>3,000円に10%足す</td><td>3000 ＋ 10 %</td><td>3,300</td></tr><tr><td>3,000円の15%</td><td>3000 × 15 %</td><td>450</td></tr><tr><td>45は60の何%？</td><td>45 ÷ 60 × 100</td><td>75（%）</td></tr></table>
+<p>％の計算は、電卓やアプリによって答えがちがうことがあります。この電卓では、足し算・引き算のあとの％は「左の数の〇%」として計算します。</p>
+<h2>税込・税抜ボタン</h2>
+<p>金額を打って<b>税込</b>を押すと<mark class="t">消費税</mark>を足した金額、<b>税抜</b>を押すと消費税をのぞいた金額になります。税率は10%と8%、端数は切り捨て・四捨五入・切り上げから選べます。お店の端数の決め方によって、レシートと1円ちがうことがあります。</p>
+<h2>「2＋3×4」は14？ 20？</h2>
+<p>算数のルールでは、かけ算を先にするので14です。でも、卓上の電卓には、押した順に計算して20になるものが多くあります。<mark class="k">はじめは算数のルール（14）にしてあり、「設定」の計算の順番で変えられます。</mark></p>
+<h2>メモリーの使い方</h2>
+<p>「150円を3つと、80円を5つ」のような計算は、150×3 <b>M＋</b>、80×5 <b>M＋</b>と打って、最後に<b>MR</b>。ためた合計の850がよび出せます。次の計算の前に<b>MC</b>で消しておきましょう。</p>
+<h2>小数とわり算の答え</h2>
+<p>中では分数のまま計算しているので、0.1＋0.2はきっちり0.3、1÷3×3は1になります。わり切れない答えは12けたまで出し、「約」と表示します。0でわる計算はできないので、お知らせを出して式を残します。</p>
+<p>パソコンでは、キーボードの数字と <b>＋ − * /</b>、<b>Enter</b>（＝）、<b>Backspace</b>（1文字消す）、<b>Esc</b>（全部消す）も使えます。計算の内容は、どこにも送りません。</p>
+<p>何割引きかを調べるなら<a href="waribiki.html">割引の計算</a>、買い物をまとめて税込にするなら<a href="shohizei.html">消費税の計算</a>、増えた割合を知りたいなら<a href="percent.html">パーセントの計算</a>もどうぞ。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>数字と ＋−×÷ を押して、最後に ＝ を押します。</li><li>消費税は、金額を打ってから「税込」か「税抜」を押します。</li><li>まちがえたら ⌫。＝のあとでも、式にもどって直せます。</li></ol>
+  <div class="tips">💡 見た目（ライト・ダーク・卓上）や計算の順番は、下の「設定」で変えられます。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='benri-dentaku-v1',MAXH=50;
+const memoOff=()=>{try{return localStorage.getItem('bt-memo-off')==='1'}catch(e){return false}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* ---- 数: 分数 {n,d}（BigInt）で持つので、0.1+0.2 や 1÷3×3 がずれない ---- */
+const ab=x=>x<0n?-x:x,gcd=(a,b)=>{while(b){[a,b]=[b,a%b]}return a};
+const err=m=>{const e=new Error(m);e.calc=1;return e};
+const expo=(n,d)=>{n=ab(n);let e=String(n).length-String(d).length;if(e>=0?n<d*10n**BigInt(e):n*10n**BigInt(-e)<d)e--;return e}; // 10の何乗の位から始まるか
+const rdiv=(a,b)=>{const s=a<0n;a=ab(a);const q=(a*2n+b)/(b*2n);return s?-q:q}; // 四捨五入のわり算
+function Q(n,d=1n){
+  if(d===0n)throw err('0でわることはできません');
+  if(d<0n){n=-n;d=-d}
+  if(n===0n)return{n:0n,d:1n};
+  const g=gcd(ab(n),d);n/=g;d/=g;
+  const e=expo(n,d);
+  if(e>99)throw err('数が大きすぎて計算できません');
+  if(e<-99)return{n:0n,d:1n};
+  if(String(d).length>40){const k=BigInt(40-e);const m=rdiv(n*10n**k,d),t=10n**k,h=gcd(ab(m),t);return{n:m/h,d:t/h}}
+  return{n,d}}
+const add=(a,b)=>Q(a.n*b.d+b.n*a.d,a.d*b.d),mul=(a,b)=>Q(a.n*b.n,a.d*b.d),neg=a=>({n:-a.n,d:a.d}),div=(a,b)=>Q(a.n*b.d,a.d*b.n);
+const parse=s=>{const m=s.replace('-',''),[i,f='']=m.split('.');const n=BigInt((i||'0')+f);return Q(s[0]==='-'?-n:n,10n**BigInt(f.length))};
+const isqrt=v=>{if(v<2n)return v;let x=10n**BigInt(Math.ceil(String(v).length/2)),y;for(;;){y=(x+v/x)/2n;if(y>=x)return x;x=y}};
+function sqrt(a){if(a.n<0n)throw err('マイナスの数の√は計算できません');const v=a.n*a.d,r=isqrt(v);if(r*r===v)return Q(r,a.d);const k=10n**40n;return Q(isqrt(v*k*k),a.d*k)}
+const pack=q=>q.n+'/'+q.d,unpack=s=>{const[a,b]=s.split('/');return{n:BigInt(a),d:BigInt(b)}};
+/* 数 → 画面の文字。12けた（整数は16けた）まで。exact=false は四捨五入した印 */
+function fmt(q,comma=true){
+  if(q.n===0n)return{t:'0',exact:true};
+  const e=expo(q.n,q.d),big=e>15||e<-9,S=big?12:Math.max(12,e+1);let E=e,k=S-1-E;
+  const num=k>=0?ab(q.n)*10n**BigInt(k):ab(q.n),den=k>=0?q.d:q.d*10n**BigInt(-k);
+  let v=(num*2n+den)/(den*2n);const exact=num%den===0n;
+  let s=String(v);if(s.length>S){s=s.slice(0,S);E++}
+  const sg=q.n<0n?'−':'';
+  if(E>15||E<-9){s=s.replace(/0+$/,'');const m=s[0]+(s.length>1?'.'+s.slice(1):'');return{t:sg+(comma?m+'×10^'+String(E).replace('-','−'):m+'e'+E),exact}}
+  let i,f;if(E>=0){i=s.slice(0,E+1).padEnd(E+1,'0');f=s.slice(E+1)}else{i='0';f='0'.repeat(-E-1)+s}
+  f=f.replace(/0+$/,'');
+  return{t:sg+(comma?i.replace(/\B(?=(\d{3})+$)/g,','):i)+(f?'.'+f:''),exact}}
+const plain=q=>fmt(q,false).t.replace('−','-');
+/* ---- 式: k = n（打った数）v（答え・√など、計算ずみの数）o（＋−×÷）p（％）L R（かっこ） ---- */
+let st={tk:[],done:false,last:null,h:[],m:'0/1',look:'light',rate:10,rnd:'floor',ord:'math',snd:false,vib:false};
+try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&Array.isArray(v.tk)&&!memoOff()){v.tk.forEach(t=>t.k==='v'&&unpack(t.q));unpack(v.m);st=Object.assign(st,v)}}catch(e){}
+let note='',warn='';
+const save=()=>{if(memoOff())return;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const end=()=>st.tk[st.tk.length-1],isVal=t=>t&&'nvpR'.includes(t.k);
+const depth=tk=>tk.reduce((a,t)=>a+(t.k==='L')-(t.k==='R'),0);
+const val=t=>t.k==='v'?unpack(t.q):parse(t.s);
+const cm=s=>{const g=s[0]==='-',[i,f]=s.replace('-','').split('.');return(g?'−':'')+(i||'0').replace(/\B(?=(\d{3})+$)/g,',')+(f===undefined?'':'.'+f)};
+const show=t=>t.k==='n'?(t.s[0]==='-'?'('+cm(t.s)+')':cm(t.s)):t.k==='v'?(t.l||fmt(unpack(t.q)).t):t.k==='o'?t.o:t.k==='p'?'%':t.k==='L'?'(':')';
+const text=tk=>tk.map((t,i)=>t.k==='o'?' '+t.o+' ':t.k==='n'&&i===tk.length-1&&!st.done?cm(t.s):show(t)).join('').trim();
+/* 計算する前の形: 最後の記号を外し、かっこを閉じる */
+function clean(tk){tk=tk.slice();while(tk.length&&'oL'.includes(tk[tk.length-1].k))tk.pop();for(let n=depth(tk);n>0;n--)tk.push({k:'R'});return tk}
+function calc(tk,ord=st.ord){
+  let i=0;const H={n:1n,d:100n};
+  const atom=()=>{const t=tk[i++];let v,p=false;if(!t)throw err('式が途中です');if(t.k==='L'){v=expr();i++}else v=val(t);
+    while(tk[i]&&tk[i].k==='p'){i++;if(p)v=mul(v,H);p=true}return{v,p}};
+  // ％: 1000＋10% は「1000の10%を足す」。かけ算・わり算の中と、最初の数では 10%＝0.1
+  const raw=a=>a.p?mul(a.v,H):a.v,op=()=>tk[i]&&tk[i].k==='o'?tk[i].o:'',md=()=>op()==='×'||op()==='÷';
+  const step=(L,o,a)=>o==='×'?mul(L,raw(a)):o==='÷'?div(L,raw(a)):(b=>add(L,o==='−'?neg(b):b))(a.p?mul(L,raw(a)):a.v);
+  const term=()=>{let a=atom();while(ord!=='seq'&&md()){const o=tk[i++].o;a={v:step(raw(a),o,atom()),p:false}}return a};
+  function expr(){let L=raw(term());while(op()){const o=tk[i++].o;L=step(L,o,term())}return L}
+  return expr()}
+/* ---- キーの動き ---- */
+const fin=q=>[{k:'v',q:pack(q)}];
+function push(e,tk,q){st.h.unshift({e,tk,q:pack(q)});st.h.length=Math.min(st.h.length,MAXH)}
+function settle(){ // いまの式の答え（ないときは0）
+  const c=clean(st.tk);return c.length?calc(c):{n:0n,d:1n}}
+function result(e,tk,q){push(e,tk,q);st.tk=fin(q);st.done=true;note=e+' ='}
+const fresh=()=>{if(st.done){st.tk=[];st.done=false;st.last=null;note=''}},cont=()=>{if(st.done){st.done=false;st.last=null;note=''}};
+const MUL={k:'o',o:'×'};
+function digit(d){
+  fresh();let t=end();
+  if(t&&t.k!=='n'&&isVal(t)){st.tk.push({...MUL});t=null}
+  if(!t||t.k!=='n'){t={k:'n',s:''};st.tk.push(t)}
+  if(d==='.'){if(!t.s.includes('.'))t.s+=t.s===''||t.s==='-'?'0.':'.';return}
+  if(t.s.replace(/\D/g,'').length+d.length>15){if(t.s.replace(/\D/g,'').length>=15){warn='1つの数は15けたまでです';return}d=d[0]}
+  const b=t.s.replace('-','');if(b==='0'||b==='')t.s=t.s.replace('0','')+(/^0+$/.test(d)?'0':d);else t.s+=d}
+function oper(o){
+  cont();const t=end();
+  if(!t){st.tk.push({k:'n',s:'0'})}else if(t.k==='o')st.tk.pop();else if(t.k==='L')return;
+  if(end().k==='n')trim();
+  st.tk.push({k:'o',o})}
+const trim=()=>{const t=end();if(t&&t.k==='n'){if(t.s==='-'||t.s==='')t.s='0';if(t.s.endsWith('.'))t.s=t.s.slice(0,-1)}};
+const ACT={
+  '=':()=>{
+    let tk;
+    if(st.done){if(!st.last)return;tk=[...st.tk,...st.last]} // ＝をもう一度: 最後の計算をくり返す
+    else{trim();tk=clean(st.tk)}
+    if(!tk.length||tk.length===1&&tk[0].k==='n'){if(tk.length){const q=val(tk[0]);st.tk=fin(q);st.done=true;st.last=null;note=''}return}
+    const q=calc(tk),n=tk.length,x=tk[n-1].k==='p'?3:2,last=tk[n-x]&&tk[n-x].k==='o'&&'nv'.includes(tk[n-x+1].k)?tk.slice(n-x):null;
+    result(tkText(tk),tk,q);st.last=last},
+  AC:()=>{st.tk=[];st.done=false;st.last=null;note=''},
+  del:()=>{
+    if(st.done){ // 答えのあとの⌫は、式にもどって直す
+      const b=st.h[0];if(b&&pack(unpack(b.q))===(st.tk[0]||{}).q&&note){st.tk=b.tk.map(t=>({...t}));st.done=false;st.last=null;note=''}else ACT.AC();return}
+    const t=end();if(!t)return;if(t.k==='n'&&t.s.replace('-','').length>1)t.s=t.s.slice(0,-1);else st.tk.pop()},
+  pct:()=>{const t=end();if(!t||t.k==='o'||t.k==='L'){warn='％は、数を入れてから押します';return}cont();trim();st.tk.push({k:'p'})},
+  paren:()=>{fresh();const t=end();if(isVal(t)&&depth(st.tk)>0){trim();st.tk.push({k:'R'});return}
+    if(isVal(t)){trim();st.tk.push({...MUL})}st.tk.push({k:'L'})},
+  sign:()=>{const t=end();
+    if(st.done){const q=neg(val(t));st.tk=fin(q);note='';return}
+    if(!t||t.k==='o'||t.k==='L'){st.tk.push({k:'n',s:'-'});return}
+    if(t.k==='n'){t.s=t.s[0]==='-'?t.s.slice(1):'-'+t.s;if(t.s==='')st.tk.pop()}
+    else if(t.k==='v'){const q=neg(val(t));st.tk[st.tk.length-1]={k:'v',q:pack(q),l:'('+fmt(q).t+')'}}
+    else warn='＋／−は、数のすぐあとで押します'},
+  root:()=>{const t=end();
+    if(!isVal(t)||t.k==='p'){warn='√は、数を入れてから押します';return}
+    trim();let i=st.tk.length-1;if(t.k==='R'){let n=0;for(;i>=0;i--){n+=(st.tk[i].k==='R')-(st.tk[i].k==='L');if(!n)break}}
+    const g=st.tk.slice(i),q=sqrt(calc(g)),lone=st.done||!i;
+    const l='√'+(g.length>1?tkText(g):show(g[0]));
+    if(lone){result(l,g,q);st.last=null}else st.tk.splice(i,g.length,{k:'v',q:pack(q),l})},
+  MC:()=>{st.m='0/1';warn='メモリーを消しました'},
+  MR:()=>{const q=unpack(st.m);fresh();const t=end();if(t&&t.k==='n'||t&&t.k==='v')st.tk.pop();else if(isVal(t))st.tk.push({...MUL});st.tk.push({k:'v',q:st.m,l:q.n<0n?'('+fmt(q).t+')':undefined})},
+  'M+':()=>mem(1),'M-':()=>mem(-1),
+  inc:()=>tax(1),exc:()=>tax(0)
+};
+const tkText=tk=>tk.map(t=>t.k==='o'?' '+t.o+' ':show(t)).join('');
+function finish(){if(!st.done&&st.tk.length)ACT['=']();return st.tk.length?val(st.tk[0]):{n:0n,d:1n}}
+function mem(s){const q=finish();if(!st.done){warn='先に、数を入れてください';return}st.m=pack(add(unpack(st.m),s>0?q:neg(q)));warn='メモリー'+(s>0?'に足しました':'から引きました')}
+/* 円の端数。税抜→税込は 税込の金額、税込→税抜は 消費税の金額 をまるめる（消費税の計算ツールと同じ） */
+const yen=q=>{const s=q.n<0n,n=ab(q.n),f=n/q.d,r=n%q.d;const v=st.rnd==='ceil'?f+(r?1n:0n):st.rnd==='round'?(r*2n>=q.d?f+1n:f):f;return Q(s?-v:v)};
+function tax(inc){
+  if(!st.tk.length){warn='金額を入れてから押します';return}
+  if(!st.done)trim();
+  const tk=clean(st.tk);if(!tk.length){warn='金額を入れてから押します';return}
+  const x=calc(tk),r=BigInt(st.rate),e=tk.length>1?'('+tkText(tk)+')':tkText(tk);
+  const q=inc?yen(mul(x,Q(100n+r,100n))):add(x,neg(yen(mul(x,Q(r,100n+r)))));
+  const t=ab(add(q,neg(x)).n)===0n?Q(0n):add(q,neg(x)),a={n:ab(t.n),d:t.d};
+  result(e+' の'+(inc?'税込':'税抜')+st.rate+'%',tk,q);st.last=null;warn='消費税 '+fmt(a).t+'円'}
+/* ---- 画面 ---- */
+function fit(){const b=$('big');for(const z of[2.7,2.2,1.8,1.45]){b.style.fontSize=z+'rem';if(b.scrollWidth<=b.clientWidth)break}}
+const sup=s=>esc(s).replace(/\^([−\d]+)/,'<sup>$1</sup>');
+function draw(){
+  const d=st.done&&st.tk.length,q=d?val(st.tk[0]):null,f=d?fmt(q):null;
+  $('sub').textContent=d?note:'';
+  $('big').innerHTML=d?sup(f.t):esc(st.tk.length?text(st.tk):'0').replace(/ /g,'<wbr>');
+  $('big').classList.toggle('ex',!d);
+  if(d)fit();else $('big').style.fontSize=(l=>l<13?2.7:l<22?2.1:l<44?1.6:1.2)(text(st.tk).length)+'rem';
+  let p='';
+  if(d)p=f.exact?'':'約（四捨五入しています）';
+  else{const c=clean(st.tk);if(c.length>1)try{p='= '+fmt(calc(c)).t}catch(e){p=e.calc?e.message:''}}
+  $('pre').innerHTML=warn?esc(warn):sup(p);$('pre').classList.toggle('w',!!warn);
+  const m=unpack(st.m);$('mem').innerHTML=m.n?'M '+sup(fmt(m).t):'';
+  $('ordb').hidden=st.ord!=='seq';
+  $('calc').className='calc l-'+st.look;
+  document.querySelectorAll('[data-look]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.look===st.look));
+  document.querySelectorAll('.rt').forEach(b=>b.textContent=st.rate+'%');
+  $('pa').textContent=depth(st.tk)>0&&isVal(end())&&!st.done?')':'( )';
+  $('big').scrollTop=1e6;save()}
+function drawH(){
+  $('hb').hidden=!st.h.length;$('he').hidden=!!st.h.length;
+  $('hl').innerHTML=st.h.map((h,i)=>`<li><div class="hx">${sup(h.e)}</div><div class="hr">= ${sup(fmt(unpack(h.q)).t)}</div><div class="hv"><button type="button" data-u="${i}">答えを使う</button><button type="button" data-r="${i}">式を直す</button></div></li>`).join('');
+  let s='';if(st.h.length>1)try{s=fmt(st.h.reduce((a,h)=>add(a,unpack(h.q)),{n:0n,d:1n})).t}catch(e){s='—'}
+  $('hs').innerHTML=s?'りれきの答えの合計 <b>'+sup(s)+'</b>':''}
+let AC;
+function feel(){
+  if(st.vib&&navigator.vibrate)navigator.vibrate(12);
+  if(st.snd)try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state!=='running')AC.resume();const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.frequency.value=1500;o.type='triangle';g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.04);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+.05)}catch(e){}}
+function key(k){
+  warn='';const h=st.h[0],keep=JSON.stringify({tk:st.tk,done:st.done,last:st.last}),n0=note;
+  try{if(/^[\d.]+$/.test(k))digit(k);else if('＋−×÷'.includes(k))oper(k);else ACT[k]()}
+  catch(e){if(!e.calc)throw e;Object.assign(st,JSON.parse(keep));note=n0;warn=e.message} // 計算できないときは、式を残して直せるように
+  draw();if(st.h[0]!==h)drawH()}
+/* 指をはなしたときに入力（2本の指で速く打っても取りこぼさない。画面を動かしたときは入力しない） */
+const pts=new Map();let tapped=0,tb=null;
+$('keys').addEventListener('pointerdown',e=>{const b=e.target.closest('[data-k]');if(!b||e.button>0)return;pts.set(e.pointerId,[b,e.clientX,e.clientY]);b.classList.add('dn')});
+const up=ok=>e=>{const p=pts.get(e.pointerId);if(!p)return;pts.delete(e.pointerId);p[0].classList.remove('dn');if(!ok||Math.hypot(e.clientX-p[1],e.clientY-p[2])>24)return;tapped=Date.now();tb=p[0];feel();key(p[0].dataset.k)};
+addEventListener('pointerup',up(true));addEventListener('pointercancel',up(false));
+$('keys').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;if(e.detail)b.blur();if(tb===b&&Date.now()-tapped<700){tb=null;return}feel();key(b.dataset.k)});
+const KB={'+':'＋','-':'−','*':'×','/':'÷',x:'×',Enter:'=','=':'=',Backspace:'del',Escape:'AC',Delete:'AC','%':'pct','(':'(',')':')',',':''};
+addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey||e.isComposing||document.querySelector('dialog[open]'))return;
+  const a=document.activeElement;if(a&&/^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName))return;
+  if(e.key==='Enter'&&a&&a!==document.body)return; // ボタンを選んでいるときのEnterは、そのボタンを押す
+  let k=/^[\d.]$/.test(e.key)?e.key:KB[e.key];if(!k)return;e.preventDefault();
+  if(k==='('||k===')'){const v=isVal(end())&&depth(st.tk)>0&&!st.done;if((k===')')!==!!v)return;k='paren'}
+  key(k);const b=document.querySelector('#keys [data-k="'+k+'"]');if(b){b.classList.add('dn');setTimeout(()=>b.classList.remove('dn'),90)}});
+addEventListener('paste',e=>{const a=document.activeElement;if(a&&/^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName))return;
+  const s=(e.clipboardData.getData('text')||'').normalize('NFKC').replace(/[,\s円¥\\]/g,'').replace('−','-');if(!/^-?\d{1,15}(\.\d+)?$/.test(s)||s.replace(/\D/g,'').length>15){warn='数だけをコピーして、はりつけてください';draw();return}
+  warn='';fresh();const t=end();if(t&&t.k==='n')st.tk.pop();else if(isVal(t))st.tk.push({...MUL});st.tk.push({k:'n',s});draw()});
+async function copy(t,ok){try{await navigator.clipboard.writeText(t)}catch(e){const x=document.createElement('textarea');x.value=t;document.body.append(x);x.select();document.execCommand('copy');x.remove()}warn=ok;draw()}
+$('cp').onclick=()=>{let q;try{q=settle()}catch(e){warn=e.message;return draw()}const t=plain(q);copy(t,t+' をコピーしました')};
+$('hc').onclick=()=>copy(st.h.slice().reverse().map(h=>h.e+' = '+fmt(unpack(h.q)).t).join('\n'),'りれきをコピーしました').then(()=>{$('hm').textContent='コピーしました'});
+let arm=0;$('hx').onclick=()=>{if(!arm){arm=setTimeout(()=>{arm=0;$('hx').textContent='全部消す'},3000);$('hx').textContent='もう一度押すと消えます';return}clearTimeout(arm);arm=0;$('hx').textContent='全部消す';st.h=[];draw();drawH()};
+$('hl').onclick=e=>{const b=e.target.closest('button');if(!b)return;const h=st.h[b.dataset.u||b.dataset.r];warn='';
+  if(b.dataset.r){st.tk=h.tk.map(t=>({...t}));st.done=false;st.last=null;note='';warn='式をもどしました。⌫で直せます'}
+  else{fresh();const t=end(),q=unpack(h.q);if(t&&'nv'.includes(t.k))st.tk.pop();else if(isVal(t))st.tk.push({...MUL});st.tk.push({k:'v',q:h.q,l:q.n<0n?'('+fmt(q).t+')':undefined})}
+  draw();$('calc').scrollIntoView({block:'start',behavior:'smooth'})};
+for(const[id,k]of[['rate','rate'],['rnd','rnd'],['ord','ord']]){$(id).value=st[k];$(id).onchange=()=>{st[k]=k==='rate'?+$(id).value:$(id).value;draw()}}
+for(const k of['snd','vib']){$(k).checked=st[k];$(k).onchange=()=>{st[k]=$(k).checked;feel();draw()}}
+$('looks').onclick=e=>{const b=e.target.closest('[data-look]');if(b){st.look=b.dataset.look;draw()}};
+if(st.done&&st.h[0]&&st.tk[0]&&st.h[0].q===st.tk[0].q)note=st.h[0].e+' =';
+draw();drawH();
+addEventListener('resize',()=>st.done&&fit());
+addEventListener('load',()=>{const m=document.querySelector('main>.memo');if(m)$('set').after(m)});
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
