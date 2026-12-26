@@ -13,6 +13,7 @@
 - `tools/sansu-sugaku.html` 算数・数学を学年と単元（表 `UNITS`）から探すページ（ツールではない）。`TOOLS` に足すと自動で出る。
 - `TODO.md` 作るツール候補と改善案。毎日の作業はここから選ぶ。
 - `CHANGELOG.md` 日ごとの変更記録。
+- `data/yubin/` 住所の英語表記（tools/jusho.html）が読みこむ町名のデータ。`docs/jusho-data.py` で作る（手で直さない）。
 - `docs/` 仕様のメモ。`math-map.md` は算数・数学のツール集の単元の一覧（できた番号に ✅）。
 
 ## 毎日の作業（自動実行）

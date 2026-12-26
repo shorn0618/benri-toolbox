@@ -20,6 +20,7 @@
     ['heikin.html','平均点・合計の計算','合計・平均・偏差値、目標平均まであと何点','univ sansu','へいきん 平均点 偏差値 へんさち テスト 合計 小5 小6 算数 中央値'],
     ['tani-henkan.html','単位変換','cm・インチ・kg・ポンド・℃・℉・坪・畳を一度に変換。小学校の算数の単位は、何倍かの図と考え方、練習問題つき！','other sansu','たんいへんかん インチ センチ ポンド 坪 つぼ 畳 リットル デシリットル dL かさ 面積 体積 アール ヘクタール 何倍 練習 小2 小3 小4 小5 算数'],
     ['romaji.html','ローマ字変換（名前）','パスポートと同じヘボン式、SATO・SATOHもわかる。2025年からの新しいつづり方の変換も可能。','moji','ろーまじ パスポート ヘボン式 へぼん 名前 なまえ'],
+    ['jusho.html','住所の英語表記','日本語の住所を貼るだけで英語の順番に。町名のよみ方も自動、海外通販・留学・国際郵便の入力欄にそのままコピー可能。','moji other','じゅうしょ えいご 住所 英語 英文 ローマ字 アドレス address 海外通販 留学 国際郵便 郵便番号 ゆうびんばんごう 町名 読み方'],
     ['chusen.html','ランダム抽選・くじ引き','名前を入れて当選者・順番・グループ分け','other','ちゅうせん くじ 抽選 ランダム グループ分け 順番'],
     ['kuji.html','くじ引きセット','名前抽選・あみだ・班分け・席替え・当たりはずれ・スマホでビンゴ大会','other','びんご ビンゴ くじびき くじ あみだくじ あみだ 班分け はんわけ 席替え せきがえ 当たりはずれ 抽選 ちゅうせん チーム分け'],
     ['prompt.html','AIプロンプト作成','レポート構成・ES添削・自己PR・面接練習など10場面、空欄をうめてChatGPT・Claude・Geminiにコピー','univ moji','ぷろんぷと プロンプト 例文 テンプレート てんぷれ chatgpt ちゃっとじーぴーてぃー claude くろーど gemini じぇみに 生成ai ai 頼み方 レポート es 自己pr 面接 就活 要約 メール'],
@@ -260,6 +261,7 @@
   'heikin.html':['#3b82f6',`<rect x="9" y="24" width="7" height="15" rx="1.5" fill="#fff"/><rect x="20.5" y="14" width="7" height="25" rx="1.5" fill="#fff"/><rect x="32" y="20" width="7" height="19" rx="1.5" fill="#fff"/><path d="M5 22h38" stroke="#fde68a" stroke-width="2.6" stroke-dasharray="4 3"/>`],
   'tani-henkan.html':['#64748b',`<rect x="5" y="17" width="38" height="14" rx="2.5" fill="#fff" transform="rotate(-20 24 24)"/><g transform="rotate(-20 24 24)" stroke="#64748b" stroke-width="2" stroke-linecap="round"><path d="M10 17v5M16 17v3M22 17v5M28 17v3M34 17v5M40 17v3"/></g>`],
   'romaji.html':['#8b5cf6',`<rect x="10" y="7" width="26" height="34" rx="3" fill="#fff"/><circle cx="23" cy="19" r="6" fill="none" stroke="#c4b5fd" stroke-width="2.4"/><path d="M17 19h12M23 13c-3 3-3 9 0 12M23 13c3 3 3 9 0 12" stroke="#c4b5fd" stroke-width="1.6" fill="none"/><text x="23" y="36" font-size="8" font-weight="800" fill="#8b5cf6" text-anchor="middle" font-family="Arial">SATO</text>`],
+  'jusho.html':['#8b5cf6',`<rect x="5" y="11" width="38" height="26" rx="3" fill="#fff"/><path d="M11 18h13M11 23h17M11 28h10" stroke="#c4b5fd" stroke-width="2.6" stroke-linecap="round"/><rect x="31" y="15" width="8" height="9" rx="1" fill="#fde68a"/><path d="M35 41s-6.5-5.4-6.5-9.6a6.5 6.5 0 0113 0C41.500 35.600 35 41 35 41z" fill="#ef4444"/><circle cx="35" cy="31.400" r="2.300" fill="#fff"/>`],
   'chusen.html':['#ec4899',`<rect x="7" y="16" width="22" height="22" rx="5" fill="#fff" transform="rotate(-12 18 27)"/><g fill="#ec4899" transform="rotate(-12 18 27)"><circle cx="13" cy="21" r="2"/><circle cx="18" cy="27" r="2"/><circle cx="23" cy="33" r="2"/></g><path d="M36 8l1.8 4.2L42 14l-4.2 1.8L36 20l-1.8-4.2L30 14l4.2-1.8z" fill="#fde68a"/><circle cx="38" cy="30" r="2.5" fill="#fde68a"/>`],
   'kuji.html':['#ec4899',`<rect x="6" y="6" width="36" height="36" rx="7" fill="#fff"/><g stroke="#ec4899" stroke-width="2.6" stroke-linecap="round"><path d="M15 12v24M24 12v24M33 12v24"/><path d="M15 17h9M24 23h9M15 29h9"/></g><path d="M24 23h9v13" fill="none" stroke="#facc15" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="33" cy="37" r="3" fill="#facc15"/>`],
   'prompt.html':['#8b5cf6',`<path d="M8 13a5 5 0 015-5h22a5 5 0 015 5v15a5 5 0 01-5 5H22l-8 7v-7h-1a5 5 0 01-5-5z" fill="#fff"/><path d="M14 16h20M14 26h9" stroke="#8b5cf6" stroke-width="2.4" stroke-linecap="round"/><rect x="14" y="19.2" width="13" height="4" rx="1.2" fill="#fde047"/><path d="M36 27l1.9 4.6 4.6 1.9-4.6 1.9L36 40l-1.9-4.6-4.6-1.9 4.6-1.9z" fill="#fde68a" stroke="#8b5cf6" stroke-width="1.6" stroke-linejoin="round"/>`],
@@ -457,7 +459,7 @@
     ['univ','大学・勉強・就活','単位、レポート、試験、理科','gpa',[['単位と出席','gpa sotsugyo-tani shusseki mokuhyo-ten jikanwari'],['レポート・発表','sankou bunsho-check speech eigo-words typing prompt'],['試験勉強','benkyo-keikaku shiken-jikan fukushu anki'],['就活','shukatsu tekisei rirekisho'],['理科','rika butsuri butsuri2 mol ohm']]],
     ['math','算数・数学','小1から高校・大学まで','sankakukansu',[]],
     ['date','日付・時間','何日後、和暦、タイマー','nissu',[['日付','nissu youbi wareki nenrei kinenbi hinode'],['時間','timer jikan-keisan jisa schedule']]],
-    ['moji','文字・文章','文字数、変換、差分','moji-count',[['数える・しらべる','moji-count sabun'],['変換・整える','zenkaku seikei romaji kansuji renban']]],
+    ['moji','文字・文章','文字数、変換、差分','moji-count',[['数える・しらべる','moji-count sabun'],['変換・整える','zenkaku seikei romaji jusho kansuji renban']]],
     ['health','健康・運動','体重、睡眠、カロリー','bmi',[['体と食事','bmi kiso-taisha pfc enbun caffeine osake mizu'],['睡眠・暑さ','suimin atsusa'],['運動','hosuu pace shinpaku rm']]],
     ['kurashi','料理・家・手づくり','分量、部屋、ペット、編み物','ryori',[['料理','ryori kata coffee'],['家とペット','kihaku kabe-yuka curtain tv-size size-kansan nimotsu planter suisou inuneko'],['手づくり','amimono nuno resin']]],
     ['asobi','ゲーム・スポーツ・趣味','麻雀、ボウリング、楽器','darts',[['ゲーム','gacha majan taikyoku saikoro deck'],['スポーツ','bowling darts golf yakyu giahi'],['音楽・写真','bpm capo roshutsu']]],
@@ -528,6 +530,7 @@
         'moji-count.html':[['文字数 字数 何文字 何字 文字 レポート 作文 感想文 小論文 エントリーシート es 志望動機 自己pr 原稿用紙 投稿 ツイート 字以内 字程度',3,'レポートやESの文字数、原稿用紙の枚数を数えられます']],
         'zenkaku.html':[['全角 半角 ぜんかく はんかく 英数字 カタカナを半角 ひらがなをカタカナ カタカナをひらがな フリガナ 大文字 小文字 半角に 全角に 文字化け',3,'英数字・記号・カタカナの全角と半角をまとめて変換できます']],
         'romaji.html':[['ローマ字 パスポート ヘボン 英語表記 名前を英語 アルファベット 英字 ローマ字表記',3,'名前をパスポートと同じヘボン式のローマ字にできます']],
+        'jusho.html':[['住所 英語 住所の英語 英語の住所 住所を英語 address 海外通販 国際郵便 住所のローマ字 留学の住所 郵便番号 郵便番号検索 町名の読み方 エアメール',7,'日本語の住所を貼るだけで、英語の書き方と入力欄の形にします']],
         'password.html':[['パスワード 暗証 pass セキュリティ ログイン アカウント 推測されない',3,'推測されにくいパスワードを作ったり、強さを確かめたりできます']],
         'qr.html':[['qr qrコード wi-fi wifi わいふぁい 連絡先 名刺 url 二次元コード',3,'URL・Wi-Fi・連絡先をQRコードにして、読み取ってもらえます']],
         'barcode.html':[['バーコード jan janコード isbn チェックデジット バーコード作成 本の番号 code128 code39 nw-7 ean 商品コード isbn変換 バーコード印刷',6,'バーコードやISBNの番号が正しいかを調べ、画像を作れます']],
@@ -768,6 +771,7 @@
       const yens=t=>[...t.matchAll(/(\d[\d,]*(?:\.\d+)?)\s*(万)?\s*円(引)?/g)].map(m=>({v:Math.round(N(m[1])*(m[2]?10000:1)),off:!!m[3]}));
       const one=(t,re)=>{const m=t.match(re);return m?N(m[1]):null};
       const FILL={
+        'jusho.html':t=>[],
         'barcode.html':t=>[],
         'tekisei.html':t=>[],
         'curtain.html':t=>/合う|使え|引っ越し|今の/.test(t)?[['tab','m2','今のカーテン']]:[['tab','m1','買うサイズ']],
