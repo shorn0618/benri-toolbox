@@ -27,6 +27,7 @@
     ['chusen.html','ランダム抽選・くじ引き','名前を入れて当選者・順番・グループ分け','other','ちゅうせん くじ 抽選 ランダム グループ分け 順番'],
     ['kuji.html','くじ引きセット','名前抽選・あみだ・班分け・席替え・当たりはずれ・スマホでビンゴ大会','other','びんご ビンゴ くじびき くじ あみだくじ あみだ 班分け はんわけ 席替え せきがえ 当たりはずれ 抽選 ちゅうせん チーム分け'],
     ['prompt.html','AIプロンプト作成','レポート構成・ES添削・自己PR・面接練習など10場面、空欄をうめてChatGPT・Claude・Geminiにコピー','univ moji','ぷろんぷと プロンプト 例文 テンプレート てんぷれ chatgpt ちゃっとじーぴーてぃー claude くろーど gemini じぇみに 生成ai ai 頼み方 レポート es 自己pr 面接 就活 要約 メール'],
+    ['mail-bun.html','メールの文面づくり','欠席の連絡、面接の日程変更、お礼、バイトの休みなど14の場面。空いている所をうめるだけで、件名と署名つきの文が完成！','univ moji','めーる メール 文面 例文 テンプレート 教授 先生 欠席 遅刻 質問 面談 就活 日程調整 日程変更 お礼 辞退 バイト 休む 辞める 連絡'],
     ['timer.html','ストップウォッチ・タイマー','ラップ計測、アラーム音つきタイマー、ポモドーロと今日の勉強時間','date univ','たいまー すとっぷうぉっち ポモドーロ 勉強時間 べんきょう 砂時計 すなどけい オイル時計 おいるどけい'],
     ['taikyoku.html','対局時計','スマホ1台が将棋・囲碁・チェス・オセロの対局時計に。切れ負け・秒読み・加算から選べて、2〜4人のボードゲームに使うのも可能。','date other','たいきょくどけい 対局時計 将棋 しょうぎ 囲碁 いご チェス チェスクロック オセロ ボードゲーム 持ち時間 秒読み 切れ負け フィッシャー 考慮時間'],
     ['wareki.html','西暦⇔和暦 変換・早見表','生年月日もそのまま変換、何行でもまとめて！','date','われき 和暦 西暦 せいれき 令和 平成 昭和'],
@@ -279,6 +280,7 @@
   'chusen.html':['#ec4899',`<rect x="7" y="16" width="22" height="22" rx="5" fill="#fff" transform="rotate(-12 18 27)"/><g fill="#ec4899" transform="rotate(-12 18 27)"><circle cx="13" cy="21" r="2"/><circle cx="18" cy="27" r="2"/><circle cx="23" cy="33" r="2"/></g><path d="M36 8l1.8 4.2L42 14l-4.2 1.8L36 20l-1.8-4.2L30 14l4.2-1.8z" fill="#fde68a"/><circle cx="38" cy="30" r="2.5" fill="#fde68a"/>`],
   'kuji.html':['#ec4899',`<rect x="6" y="6" width="36" height="36" rx="7" fill="#fff"/><g stroke="#ec4899" stroke-width="2.6" stroke-linecap="round"><path d="M15 12v24M24 12v24M33 12v24"/><path d="M15 17h9M24 23h9M15 29h9"/></g><path d="M24 23h9v13" fill="none" stroke="#facc15" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="33" cy="37" r="3" fill="#facc15"/>`],
   'prompt.html':['#8b5cf6',`<path d="M8 13a5 5 0 015-5h22a5 5 0 015 5v15a5 5 0 01-5 5H22l-8 7v-7h-1a5 5 0 01-5-5z" fill="#fff"/><path d="M14 16h20M14 26h9" stroke="#8b5cf6" stroke-width="2.4" stroke-linecap="round"/><rect x="14" y="19.2" width="13" height="4" rx="1.2" fill="#fde047"/><path d="M36 27l1.9 4.6 4.6 1.9-4.6 1.9L36 40l-1.9-4.6-4.6-1.9 4.6-1.9z" fill="#fde68a" stroke="#8b5cf6" stroke-width="1.6" stroke-linejoin="round"/>`],
+  'mail-bun.html':['#3b82f6',`<rect x="6" y="12" width="36" height="25" rx="3" fill="#fff"/><path d="M8 15l16 12 16-12" fill="none" stroke="#3b82f6" stroke-width="2.600" stroke-linejoin="round" stroke-linecap="round"/><circle cx="38" cy="13" r="6.500" fill="#fde68a"/><path d="M35.200 13l2 2 3.600-3.800" stroke="#b45309" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`],
   'timer.html':['#f97316',`<circle cx="24" cy="27" r="14" fill="#fff"/><path d="M20 7h8M24 7v6M35 14l3-3" ${S}/><path d="M24 27V19" stroke="#f97316" stroke-width="2.8" stroke-linecap="round"/><path d="M24 27a8 8 0 018-8" fill="none" stroke="#fdba74" stroke-width="3"/>`],
   'taikyoku.html':['#f97316',`<rect x="6" y="14" width="36" height="24" rx="5" fill="#fff"/><circle cx="16" cy="26" r="7" fill="#fdba74"/><circle cx="32" cy="26" r="7" fill="#fdba74"/><path d="M16 22v4l3 2M32 22v4l-3 2" fill="none" stroke="#7c2d12" stroke-width="2" stroke-linecap="round"/><path d="M13 9h7M28 12h7" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`],
   'wareki.html':['#f97316',`<rect x="9" y="10" width="30" height="30" rx="4" fill="#fff"/><rect x="9" y="10" width="30" height="8" rx="4" fill="#ef4444"/><text x="24" y="35" font-size="15" font-weight="800" fill="#1f2328" text-anchor="middle" font-family="sans-serif">令和</text>`],
@@ -478,7 +480,7 @@
     ['kyuryo','給料・バイト・税金','手取り、年収の壁、確定申告','nenshu-kabe',[['給料とバイト','tedori nenshu-kabe jikyu-gekkyu jisshitsu-jikyu kinmu-jikan bonus yukyu taishoku'],['税金','kakutei furusato juminzei iryohi']]],
     ['kaimono','買い物・貯金・生活費','割引、割り勘、ローン','chokin',[['買い物','waribiki shohizei tanka tsuhan warikan gaika yubin'],['毎月のお金','kyuryobi seikatsuhi shokuhi denki subsc teiki gasoline hikkoshi ido'],['貯める・借りる','chokin bukka tsumitate oshikatsu loan bunkatsu shogakukin'],['売る','furima nedan']]],
     ['hoken','もしものお金','保険、年金、相続','kougaku',[['仕事を休む・やめる','shitsugyo shobyo'],['病院・出産','kougaku shussan'],['保険料と年金','kenpo-hikaku nenkin-menjo'],['相続','touki souzokubun']]],
-    ['univ','大学・勉強・就活','単位、レポート、試験、理科','gpa',[['単位と出席','gpa sotsugyo-tani shusseki mokuhyo-ten jikanwari'],['レポート・発表','sankou bunsho-check speech eigo-words fukisoku typing prompt'],['試験勉強','benkyo-keikaku shiken-jikan fukushu anki'],['就活','shukatsu tekisei anzan rirekisho'],['理科','rika butsuri butsuri2 mol genso ohm']]],
+    ['univ','大学・勉強・就活','単位、レポート、試験、理科','gpa',[['単位と出席','gpa sotsugyo-tani shusseki mokuhyo-ten jikanwari'],['レポート・発表','sankou bunsho-check speech eigo-words fukisoku typing prompt mail-bun'],['試験勉強','benkyo-keikaku shiken-jikan fukushu anki'],['就活','shukatsu tekisei anzan rirekisho'],['理科','rika butsuri butsuri2 mol genso ohm']]],
     ['math','算数・数学','小1から高校・大学まで','sankakukansu',[]],
     ['date','日付・時間','何日後、和暦、タイマー','nissu',[['日付','nissu youbi wareki nenrei kinenbi hinode'],['時間','timer jikan-keisan jisa schedule ichinichi']]],
     ['moji','文字・文章','文字数、変換、差分','moji-count',[['数える・しらべる','moji-count haiku sabun'],['変換・整える','zenkaku seikei romaji morse jusho tsuzuri kansuji renban']]],
@@ -566,6 +568,7 @@
         'prompt.html':[['プロンプト ぷろんぷと chatgpt ちゃっとgpt claude クロード gemini ジェミニ 生成ai aiの使い方 aiへの頼み方 aiに頼む テンプレート 例文 レポートの構成 構成 要約 ノート整理 言いかえ 言い換え es添削 添削 面接練習 面接 模擬面接 自己prの作り方 ガクチカ 献立 メールの書き方',3,'場面を選んで空欄をうめると、AIへの頼み方（プロンプト）ができてコピーできます'],
           ['添削 書きたい 書いてほしい 手伝って',3,'場面を選んで空欄をうめると、文章の相談や添削をAIに頼む文ができます'],
           ['自己pr 志望動機 エントリーシート レポート',1,'レポートや就活の文章を、AIと一緒に考えるための頼み方が作れます']],
+        'mail-bun.html':[['メール めーる 文面 例文 テンプレート 欠席連絡 欠席の連絡 授業を休む 休む連絡 バイトを休む バイトを辞める お礼メール 日程調整 日程変更 内定辞退 選考辞退 obog訪問 ob訪問 推薦状 教授に 先生に',8,'場面を選んで空いている所をうめるだけで、件名と署名つきの文ができます']],
         'hikkoshi.html':[['引っ越し 引越し ひっこし 初期費用 賃貸 家賃 敷金 礼金 仲介手数料 日割り 前家賃 部屋を借り 一人暮らし 新生活 入居 契約金 部屋探し 物件',3,'家賃から、敷金・礼金・仲介手数料などを足した初期費用の合計がわかります']],
         'shogakukin.html':[['奨学金 しょうがくきん 返済 返還 jasso 日本学生支援機構 第一種 第二種 貸与 借りた 毎月いくら返す 何年で返す 繰り上げ返済 繰上返還 利息 学生ローン 教育ローン',3,'借りた奨学金の総額から、毎月の返済額と利息、繰り上げ返済の効果がわかります']],
         'percent.html':[['パーセント % ％ 何% 何パーセント 割合 わりあい 百分率 歩合 何割 割分厘 増減率 増加率 減少率 前年比 前月比 伸び率 値上げ率 何倍 比率 得点率 正答率 達成率 計算式',3,'〇は〇の何%、〇の〇%はいくら、増減率・前年比などの割合をすぐ計算できます'],['もとにする量 くらべる量 比べられる量 くもわ 割合の問題 割合の文章題 割合の公式 小5の割合',4,'見分け方と線の図、式の選び方つきで、割合の問題が解けます']],
@@ -804,6 +807,7 @@
       const yens=t=>[...t.matchAll(/(\d[\d,]*(?:\.\d+)?)\s*(万)?\s*円(引)?/g)].map(m=>({v:Math.round(N(m[1])*(m[2]?10000:1)),off:!!m[3]}));
       const one=(t,re)=>{const m=t.match(re);return m?N(m[1]):null};
       const FILL={
+        'mail-bun.html':t=>{const b=/ばいと|バイト|しふと|シフト|店長/.test(t),m=[[/推薦状/,'sui','推薦状のお願い'],[/ob|og|訪問/,/お礼|御礼/.test(t)?'ore':'ob','OB・OG訪問'],[/辞退/,'jit','辞退'],[/お礼|御礼/,'ore','お礼'],[/日程|面接/,'hen','日程の変更'],[/面談/,'men','面談のお願い'],[/質問/,'shi','質問'],[/辞め|やめ|退職/,'yam','バイトを辞める'],[/応募/,'obo','応募'],[/休|欠席|欠勤/,b?'yas':'kes',b?'バイトを休む':'授業を休む']].find(x=>x[0].test(t));return m?[['tab','s-'+m[1],m[2]]]:b?[['tab','g3','バイト']]:/就活|会社/.test(t)?[['tab','g2','就活']]:[]},
         'genso.html':t=>/くいず|クイズ|覚え|おぼえ|てすと|テスト|練習/.test(t)?[['tab','m2','クイズ']]:[['tab','m1','周期表']],
         'fukisoku.html':t=>{const r=[];if(/てすと|テスト|問題|くいず|クイズ|練習/.test(t))r.push(['tab','m2','テスト']);else{const m=t.match(/[a-z]{2,}/);if(m)r.push(['tab','m1','一覧'],['tab','l4',''],['q',m[0],m[0]])}return r},
         'yoshi.html':t=>{const r=[],P=[...t.matchAll(/([ab])([0-7])(?!\d)/g)].map(m=>(m[1]+m[2]).toUpperCase());if(/倍率|拡大|縮小|こぴー/.test(t)&&P.length>1)return[['tab','m3','コピーの倍率'],['ca',P[0],P[0]],['cb',P[1],P[1]]];if(/倍率|拡大こぴー|縮小こぴー/.test(t))return[['tab','m3','コピーの倍率']];if(P[0])r.push(['tab','m1','用紙→ピクセル'],['pp',P[0],P[0]]);const d=t.match(/(\d{2,3})\s*dpi/);if(d)r.push(['dp',d[1],d[1]+'dpi']);return r},
@@ -1170,7 +1174,7 @@
   // ほかの入力は共通の仕組みで覚えつつ、ツールが自分で別に保存している分（消すときだけ一緒に消す）
   const EXTRA={'nedan.html':'benri-nedan-zai','nenkin-menjo.html':'benri-nenkin-step','kenpo-hikaku.html':'benri-hokenryo-step','shussan.html':'benri-shussan-step','shobyo.html':'benri-shobyo-step','kougaku.html':'benri-kougaku-step','shitsugyo.html':'benri-shitsugyo-step','touki.html':'benri-touki-step','souzokubun.html':'benri-souzokubun-v1','drill.html':'benri-drill-v1','iro.html':'benri-iro-kept','mizu.html':'benri-mizu-log','enbun.html':'benri-enbun-list','rirekisho.html':'benri-rireki-jobs','nissu.html':'benri-nissu-dl','jisa.html':'benri-jisa-cities','kinmu-jikan.html':'benri-kinmu-shift','qr.html':'benri-qr-tab','jikan-keisan.html':'benri-jikan-rows','gaika.html':'benri-gaika-v1','kinenbi.html':'benri-kinenbi-v1','furima.html':'benri-furima-ship','kuji.html':'benri-kuji-v1'};
   const main=document.querySelector('main'),head=main&&main.querySelector('.h1row');
-  if(isTool&&head&&me!=='ai.html'&&me!=='kanji.html'&&me!=='anki.html'&&me!=='sankou.html'&&me!=='prompt.html'&&me!=='mochimono.html'&&me!=='bowling.html'&&me!=='yakyu.html'&&me!=='darts.html'&&me!=='golf.html'&&me!=='taikyoku.html'&&me!=='taisen.html'&&me!=='typing.html'&&me!=='tekisei.html'&&me!=='anzan.html'&&me!=='nanpure.html'&&me!=='fukisoku.html'&&me!=='genso.html'){ // ツール箱AIは入力を保存しない。幹事ツールは自分で保存する（「入力を消す」で全イベントが消えないように）
+  if(isTool&&head&&me!=='ai.html'&&me!=='kanji.html'&&me!=='anki.html'&&me!=='sankou.html'&&me!=='prompt.html'&&me!=='mochimono.html'&&me!=='bowling.html'&&me!=='yakyu.html'&&me!=='darts.html'&&me!=='golf.html'&&me!=='taikyoku.html'&&me!=='taisen.html'&&me!=='typing.html'&&me!=='tekisei.html'&&me!=='anzan.html'&&me!=='nanpure.html'&&me!=='fukisoku.html'&&me!=='genso.html'&&me!=='mail-bun.html'){ // ツール箱AIは入力を保存しない。幹事ツールは自分で保存する（「入力を消す」で全イベントが消えないように）
     const KEY='bt-in:'+me,OFF='bt-memo-off';
     const off=()=>{try{return localStorage.getItem(OFF)==='1'}catch(e){return false}};
     const wipe=()=>{try{localStorage.removeItem(KEY);if(OWN[me])localStorage.removeItem(OWN[me]);if(EXTRA[me])localStorage.removeItem(EXTRA[me])}catch(e){}};
@@ -1219,7 +1223,7 @@
 
   // 結果を「コピー」「LINEで送る」（押したときだけ。文章はブラウザの中で作り、サイトからはどこにも送らない）
   // ツール側で window.btShare=()=>'文章' を決めればそれを使う。無ければ見えている .stat / .big の数字をまとめる
-  const NOSHARE=['gazou.html','mochimono.html','prompt.html','fukushu.html','shukatsu.html','jikanwari.html','renban.html','sankou.html','counter.html','password.html','qr.html','timer.html','zenkaku.html','seikei.html','ai.html','kanji.html','anki.html'];
+  const NOSHARE=['mail-bun.html','gazou.html','mochimono.html','prompt.html','fukushu.html','shukatsu.html','jikanwari.html','renban.html','sankou.html','counter.html','password.html','qr.html','timer.html','zenkaku.html','seikei.html','ai.html','kanji.html','anki.html'];
   const ad=main&&main.querySelector(':scope > .ad');
   if(isTool&&ad&&!NOSHARE.includes(me)){
     const vis=el=>!!(el&&el.getClientRects().length);
