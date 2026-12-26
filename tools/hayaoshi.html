@@ -112,14 +112,14 @@ function build(){const t=Math.floor(st.n/2),mk=i=>`<button type="button" class="
 const diff=ms=>ms<5?'ほぼ同時':'+'+(ms/1000).toFixed(2)+'秒';
 function show(){const w=who(q);Z.forEach((z,i)=>{const p=q.od.findIndex(o=>o[0]===i),ng=q.ng.includes(i),on=i===w&&win<0;z.e.className=`z z${i}`+(on?' on':'')+(ng?' ng':'')+((win>=0?i!==win:w>=0&&!on&&!ng)?' off':'')+(win===i?' on win':'');z.n.textContent=name(i);z.s.textContent=st.sc[i]+'点';z.o.textContent=win===i?'👑 優勝':ng?'✕ お休み':p<0?'':on?(p?'次はあなた':'1番！'):(p+1)+'番 '+diff(q.od[p][1]-q.od[0][1]);z.e.setAttribute('aria-label',`${name(i)} ${st.sc[i]}点 ${z.o.textContent}`);$('ns'+i).textContent=st.sc[i]});
   $('ok').disabled=$('ng').disabled=w<0||win>=0;$('th').textContent=win>=0?'もう一度':'次の問題';$('un').disabled=!un.length;$('no').textContent='第'+st.no+'問';$('msg').textContent=win>=0?`🎉 ${name(win)}の優勝！`:w>=0?`${name(w)}、答えをどうぞ！`:q.ng.length?'ほかの人、押せます！':'わかったら、押す！';if(win>=0||w<0)$('ct').textContent=''}
-const snap=()=>{un.push(JSON.stringify({sc:st.sc,no:st.no,q}));if(un.length>30)un.shift()};
+const snap=()=>{un.push(JSON.stringify({sc:st.sc,no:st.no,q,w:win}));if(un.length>30)un.shift()};
 function clock(){clearInterval(lt);lt=0;$('ct').textContent='';if(!st.lim||who(q)<0||win>=0)return;le=performance.now()+st.lim*1000;let last=st.lim;const f=()=>{const s=Math.ceil((le-performance.now())/1000);if(s<=0){clearInterval(lt);lt=0;$('ct').textContent='時間ぎれ';beep(SE.ng);return}$('ct').textContent='あと'+s+'秒';if(s!==last&&s<=3)beep(SE.tick);last=s};f();lt=setInterval(f,100)}
 function press(i,t){if(win>=0||i>=st.n)return;const f=who(q)<0;if(!buzz(q,i,t))return;if(f){beep(SE.push(i));clock();if(navigator.vibrate&&st.snd)navigator.vibrate(60)}show()}
 function next(){q=newQ();st.no++;clock();show();save()}
 $('ok').onclick=()=>{const w=who(q);if(w<0||win>=0)return;snap();st.sc[w]++;if(st.goal&&st.sc[w]>=st.goal){win=w;clock();show();save();beep(SE.win);return}beep(SE.ok);next();flash(`⭕ ${name(w)}に1点！`)};
 $('ng').onclick=()=>{const w=who(q);if(w<0||win>=0)return;snap();if(st.pen)st.sc[w]--;beep(SE.ng);const r=wrong(q,st.n);if(r==='end'){next();flash('全員お休みなので、次の問題へ')}else{clock();show();save()}};
 $('th').onclick=()=>{snap();if(win>=0){zero();return}next();flash('次の問題です')};
-$('un').onclick=()=>{const s=un.pop();if(!s)return;const o=JSON.parse(s);st.sc=o.sc;st.no=o.no;q=o.q;win=-1;clearInterval(lt);lt=0;show();save();flash('1つ前にもどしました')};
+$('un').onclick=()=>{const s=un.pop();if(!s)return;const o=JSON.parse(s);st.sc=o.sc;st.no=o.no;q=o.q;win=o.w;clearInterval(lt);lt=0;show();save();flash('1つ前にもどしました')};
 let ft=0;function flash(t){$('msg').textContent=t;clearTimeout(ft);ft=setTimeout(show,1300)}
 $('rs').onclick=()=>{q=newQ();clock();show();flash('押しなおせます')};
 /* 指を置いたしゅんかんに反応する。同時に何本でも */
