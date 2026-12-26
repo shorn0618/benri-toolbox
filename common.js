@@ -148,6 +148,7 @@
     ['bpm.html','曲のテンポ（BPM）計算','曲に合わせてボタンをたたくだけでBPMを測定。音符の長さ（ミリ秒）、小節数と曲の長さ、決まった秒数に合うテンポの計算や、メトロノームも可能。','other','びーぴーえむ BPM テンポ 測定 測る 曲の速さ 音楽 メトロノーム ディレイ ディレイタイム ミリ秒 ms 8分音符 付点 3連符 小節 曲の長さ DTM 作曲 DJ ダンス 楽譜 再生速度 倍速'],
     ['giahi.html','自転車のギア比とスピード','自転車の前と後ろの歯の数から、ギア比とペダル1回転で進む距離、時速を計算。ギアの一覧表とグラフ、出したい速さに必要な回転数、坂道で必要なパワーと時間の計算も可能。','other','じてんしゃ 自転車 ギア比 ギヤ比 歯数 スプロケット カセット チェーンリング クランク ケイデンス 時速 速度 タイヤ 周長 ロードバイク クロスバイク ヒルクライム 坂 勾配 パワー ワット W/kg サイクリング 趣味'],
     ['capo.html','キー変更とカポの計算','コード進行を入れると、歌いやすいキーのコードに変換。カポを何フレットにつければ弾きやすいかのおすすめや、歌詞つきのコード譜、分数コードの変換も可能。','other','かぽ カポ キー変更 移調 転調 コード コード進行 コード譜 ギター ウクレレ ピアノ 弾き語り 半音 カラオケ キー バレーコード セーハ カポタスト 音楽 歌'],
+    ['chord.html','ギター・ウクレレのコード表','コードを選ぶと、押さえ方の図と音が出ます！曲のコードから、押さえやすいカポの位置もわかります。','other','ぎたー ギター ウクレレ コード表 コード 押さえ方 和音 弾き方 カポ セーハ Fコード 弾き語り 左利き 音楽'],
     ['oto.html','音の高さ・周波数とチューナー','ドレミの音が何Hzか、鍵盤を押して音つきで確認。Hzからドレミ、440／442Hzの切りかえ、ギターやウクレレのチューナーも可能。','other univ','おと 音 周波数 しゅうはすう ヘルツ hz ドレミ 音階 チューナー ちゅーなー ギター ウクレレ ベース バイオリン 440 442 セント 音名 ピッチ モスキート音'],
     ['coffee.html','コーヒーの分量計算','杯数と濃さから、コーヒー豆の量とお湯の量を計算。急冷アイスと水出し、注ぐ量を教えるタイマー、豆1袋で何杯・1杯いくらの計算も可能。','other','こーひー コーヒー 珈琲 豆 粉 何グラム 分量 比率 ドリップ ハンドドリップ フレンチプレス アイスコーヒー 急冷 水出し コールドブリュー お湯 蒸らし タイマー 1杯いくら 料理 カフェ'],
     ['kata.html','ケーキ型・パン型の換算','レシピとちがう大きさの型で焼くとき、材料を何倍にすればよいかを計算。丸型・角型・パウンド型・マフィン型・シフォン型に対応し、材料をまとめて換算。食パン型に合う粉の量の計算も可能。','other','けーきがた ケーキ型 パン型 型 サイズ 換算 号数 5号 6号 15cm 18cm 丸型 角型 スクエア パウンド型 マフィン型 シフォン型 食パン型 1斤 比容積 粉 材料 分量 何倍 お菓子作り スポンジ チーズケーキ 製菓 製パン ベーカーズパーセント 料理 レシピ'],
@@ -466,6 +467,7 @@
   'bpm.html':['#64748b',`<path d="M17 6h14l8 34a2 2 0 0 1-2 2H11a2 2 0 0 1-2-2z" fill="#fff"/><path d="M13.500 30h21l1.800 8H11.700z" fill="#fde68a"/><path d="M24 30l11-20" stroke="#334155" stroke-width="2.800" stroke-linecap="round"/><path d="M28.500 15.500l5.500 3-2.500 4.500-5.500-3z" fill="#ef4444"/><circle cx="24" cy="30" r="2.600" fill="#334155"/>`],
   'giahi.html':['#64748b',`<circle cx="17" cy="27" r="13" fill="#fff" stroke="#fff" stroke-width="5" stroke-dasharray="3.400 3.400"/><circle cx="17" cy="27" r="8.500" fill="#64748b"/><circle cx="17" cy="27" r="3.200" fill="#fde68a"/><circle cx="38" cy="22" r="6" fill="#fde68a" stroke="#fde68a" stroke-width="3" stroke-dasharray="2.360 2.360"/><circle cx="38" cy="22" r="2.400" fill="#64748b"/><path d="M15 11.500L37 14M19 42.500L39 30" stroke="#fdba74" stroke-width="2.200" stroke-linecap="round" stroke-dasharray="3 2.400"/>`],
   'capo.html':['#64748b',`<path d="M19 5h10v38H19z" fill="#fcd34d"/><path d="M19 13h10M19 22h10M19 31h10" stroke="#92400e" stroke-width="1.800"/><path d="M21.500 5v38M24 5v38M26.500 5v38" stroke="#fff" stroke-width="1.200"/><rect x="13" y="15" width="23" height="6" rx="3" fill="#334155"/><path d="M36 18h3a3 3 0 0 1 3 3v6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="26.500" r="2.600" fill="#ef4444"/>`],
+  'chord.html':['#64748b',`<path d="M12 8h24v34H12z" fill="#fff"/><path d="M12 8h24" stroke="#1f2937" stroke-width="4"/><path d="M12 17h24M12 26h24M12 35h24M12 8v34M18 8v34M24 8v34M30 8v34M36 8v34" stroke="#94a3b8" stroke-width="1.400"/><circle cx="30" cy="12.500" r="3.800" fill="#2563eb"/><circle cx="18" cy="21.500" r="3.800" fill="#2563eb"/><circle cx="12" cy="30.500" r="3.800" fill="#f59e0b"/>`],
   'oto.html':['#64748b',`<path d="M17 34V13l19-4v21" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><ellipse cx="13" cy="34.500" rx="5" ry="4" fill="#fff"/><ellipse cx="32" cy="30.500" rx="5" ry="4" fill="#fff"/><path d="M6 20c2-3 4-3 5 0M38 38c2-3 4-3 5 0" fill="none" stroke="#fde68a" stroke-width="2.400" stroke-linecap="round"/>`],
   'coffee.html':['#64748b',`<path d="M9 19h25v11a10 10 0 0 1-10 10h-5a10 10 0 0 1-10-10z" fill="#fff"/><path d="M34 22h2.500a5 5 0 0 1 0 10H34" fill="none" stroke="#fff" stroke-width="3"/><path d="M12 22h19v4a40 40 0 0 1-19 0z" fill="#92592b"/><path d="M16 14c-2-3 2-4 0-7M22 14c-2-3 2-4 0-7M28 14c-2-3 2-4 0-7" fill="none" stroke="#e2e8f0" stroke-width="2.4" stroke-linecap="round"/><path d="M7 43h29" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`],
   'kata.html':['#64748b',`<path d="M7 26v9c0 4 7.600 7 17 7s17-3 17-7v-9z" fill="#fde68a"/><ellipse cx="24" cy="26" rx="17" ry="7" fill="#fff"/><path d="M7 27c2 4 4 1 6 4s4 0 6 3 5 0 7 1 4-3 7-3 5-4 8-5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="21" r="4" fill="#ef4444"/><path d="M24 17c0-3 1-5 4-6" fill="none" stroke="#86efac" stroke-width="2" stroke-linecap="round"/><path d="M8 9h9M8 9l3-3M8 9l3 3M40 9h-6M40 9l-3-3M40 9l-3 3" stroke="#fff" stroke-width="2" stroke-linecap="round"/>`],
@@ -508,7 +510,7 @@
     ['moji','文字・文章','文字数、変換、差分','moji-count',[['数える・しらべる','moji-count haiku sabun'],['変換・整える','zenkaku seikei romaji morse jusho tsuzuri kansuji renban']]],
     ['health','健康・運動','体重、睡眠、カロリー','bmi',[['体と食事','bmi kiso-taisha pfc enbun caffeine osake mizu'],['睡眠・暑さ','suimin atsusa'],['運動','hosuu pace shinpaku rm']]],
     ['kurashi','料理・家・手づくり','分量、部屋、ペット、編み物','ryori',[['料理','ryori kata coffee'],['家とペット','kihaku sentaku kabe-yuka curtain tv-size size-kansan nimotsu planter suisou inuneko'],['手づくり','amimono nuno resin']]],
-    ['asobi','ゲーム・スポーツ・趣味','麻雀、ボウリング、楽器','darts',[['ゲーム','gacha majan taikyoku saikoro deck nanpure hannou'],['スポーツ','bowling darts golf yakyu giahi'],['音楽・写真','bpm capo oto roshutsu']]],
+    ['asobi','ゲーム・スポーツ・趣味','麻雀、ボウリング、楽器','darts',[['ゲーム','gacha majan taikyoku saikoro deck nanpure hannou'],['スポーツ','bowling darts golf yakyu giahi'],['音楽・写真','bpm capo chord oto roshutsu']]],
     ['minna','くじ・集まり・旅行','抽選、幹事、対戦表','kuji',[['','kuji chusen kanji goshugi taisen counter mochimono suitcase']]],
     ['sumaho','スマホ・画像・単位','QR、画像、ギガ、単位','qr',[['スマホと画像','qr barcode gazou password giga download mobile-battery iro insatsu yoshi'],['計算と変換','tani-henkan percent'],['相談','ai']]],
     // ここから下は「勉強」の中の科目（算数・数学は上）。ほかのジャンルと両方に入れたツールは、先に書いた上のジャンルが「いまの場所」になる
@@ -785,6 +787,7 @@
         'bpm.html':[['bpm テンポ メトロノーム ディレイ 曲の速さ 音符の長さ 分音符 小節 曲の長さ',5,'曲に合わせてたたくとBPMが測れて、音符の長さや小節数もわかります']],
         'giahi.html':[['ギア比 ギヤ比 スプロケット スプロケ チェーンリング ケイデンス ロードバイク クロスバイク ヒルクライム 自転車のギア 自転車の速さ 自転車で坂 自転車の坂',5,'歯の数から、1回転で進む距離と時速、坂に必要な力がわかります']],
         'capo.html':[['カポ キー変更 キーを 移調 コード進行 コード譜 弾き語り ギターの ウクレレ バレーコード セーハ',5,'コードを歌いやすいキーに直して、弾きやすいカポの位置もわかります']],
+        'chord.html':[['ギター ぎたー ウクレレ うくれれ コード表 ギターコード 押さえ方 おさえ方 弾き語り 和音 セーハ バレー',9,'押さえ方の図と音、カポの位置がわかります']],
         'oto.html':[['周波数 しゅうはすう ヘルツ 何hz チューナー ちゅーなー チューニング 音の高さ 音名 ドレミ 音階 ピッチ 440hz 442hz セント 調弦 モスキート音 聞こえる音',9,'ドレミの周波数がわかり、マイクで楽器の音も合わせられます']],
         'coffee.html':[['コーヒー豆 コーヒーの粉 コーヒーの量 コーヒーの分量 コーヒーを淹れ コーヒーをいれ アイスコーヒー 水出しコーヒー ハンドドリップ フレンチプレス コールドブリュー',5,'杯数と濃さから、豆とお湯の量がわかります。注ぐタイマーつきです'],['コーヒー 珈琲',2.5,'杯数と濃さから、豆とお湯の量がわかります']],
         'kata.html':[['ケーキ型 パン型 食パン型 パウンド型 マフィン型 シフォン型 丸型 角型 型のサイズ 型の大きさ 号のケーキ ケーキの型 お菓子の型 型に合わせ ベーカーズパーセント',6,'型の大きさのちがいから、材料を何倍にするかがわかります']],
@@ -847,6 +850,7 @@
       const yens=t=>[...t.matchAll(/(\d[\d,]*(?:\.\d+)?)\s*(万)?\s*円(引)?/g)].map(m=>({v:Math.round(N(m[1])*(m[2]?10000:1)),off:!!m[3]}));
       const one=(t,re)=>{const m=t.match(re);return m?N(m[1]):null};
       const FILL={
+        'chord.html':t=>/うくれれ|ウクレレ/.test(t)?[['tab','iu','ウクレレ']]:/何のコード|名前/.test(t)?[['tab','m3','名前は？']]:[],
         'iden.html':t=>/血液型/.test(t)?[['tab','m3','血液型']]:/伴性/.test(t)?[['tab','m4','伴性遺伝']]:/組換え|組み換え|組みかえ/.test(t)?[['tab','m5','数から']]:/連鎖|2組|二組|9:3/.test(t)?[['tab','m2','2組・連鎖']]:[],
         'sentaku.html':t=>/いっしょ|一緒|まとめ/.test(t)?[['tab','m2','まとめ洗い']]:/古い|昔|旧|古着/.test(t)?[['tab','m3','古い表示']]:[],
         'goshugi.html':t=>{const k=/結婚|祝儀/.test(t)?0:/香典|葬|通夜|霊前|仏前/.test(t)?1:/出産/.test(t)?2:/入学/.test(t)?3:/新築/.test(t)?4:/見舞/.test(t)?5:-1;if(/返し|内祝/.test(t))return[['tab','m2','お返し']];return k<0?[]:[['tab','s'+k,['結婚式','お葬式','出産','入学','新築','お見舞い'][k]]]},
