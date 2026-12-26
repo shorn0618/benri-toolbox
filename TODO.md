@@ -36,7 +36,7 @@
 
 # アップグレード（公開済みツールの改善。新ツールとどちらを選んでもよい。TODOに無い改善を見つけて足してもよい）
 
-- [ ] 消費税1%への対応（先にやる。2027/3/31まで）: 飲食料品は2027/4/1〜2029/3/31が1%（お酒・外食は10%、定期購読の新聞は8%のまま。国税庁Q&A https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/0026011-135-03.pdf 、法律は2026-12-14に成立）。shohizei・waribiki・tanka・dentaku・shiwake など、8%と書いてある所を全部さがして、選べる税率と説明を直す。rate() は kaimono.html
+- [ ] 🚧 作業中（開始 12/27 02:08 JST） 消費税1%への対応（先にやる。2027/3/31まで）: 飲食料品は2027/4/1〜2029/3/31が1%（お酒・外食は10%、定期購読の新聞は8%のまま。国税庁Q&A https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/0026011-135-03.pdf 、法律は2026-12-14に成立）。shohizei・waribiki・tanka・dentaku・shiwake など、8%と書いてある所を全部さがして、選べる税率と説明を直す。rate() は kaimono.html
 
 
 
