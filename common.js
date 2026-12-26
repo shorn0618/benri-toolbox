@@ -133,6 +133,7 @@
     ['toukei.html','データの統計計算','数字を貼るだけで分散・標準偏差・四分位数・95%信頼区間、ヒストグラムと箱ひげ図。2つのデータの相関係数・回帰直線・散布図、度数分布表からの平均、箱ひげ図の組くらべも！','univ math','相対度数 累積度数 累積相対度数 階級値 度数折れ線 四分位範囲 とうけい 統計 統計学 分散 ぶんさん 標準偏差 ひょうじゅんへんさ 中央値 最頻値 四分位数 しぶんいすう 箱ひげ図 ヒストグラム 度数分布表 相関係数 そうかん 回帰直線 散布図 p値 信頼区間 標準誤差 卒論 レポート データ分析 小6 中1 中2 数1 数B 数学 データの分析'],
     ['gazou.html','画像のサイズ変更・圧縮','写真を「2MB以下」「横600px」などに小さく。証明写真の比率で切り抜き、JPEG・PNG・WebPに変換、位置情報の削除も！画像は送信しません','other','がぞう 画像 しゃしん 写真 圧縮 あっしゅく 縮小 リサイズ トリミング 切り抜き きりぬき 証明写真 履歴書 エントリーシート ファイルサイズ 軽くする 容量 mb kb jpeg jpg png webp heic exif 位置情報 変換 回転'],
     ['shashin-pdf.html','写真をPDFにまとめる','ノートやプリントの写真を1つのPDFに。順番・向き・ななめの補正、影を消して紙を白く、「5MB以下」の指定も！写真は送信しません。','other','しゃしん ぴーでぃーえふ pdf PDF 写真 まとめる 結合 変換 スキャン ノート レポート 提出 台形補正 スクショ jpg 画像'],
+    ['shoumei.html','証明写真のサイズに切り抜き','頭とあごに丸を合わせるだけで、履歴書・パスポート・免許の大きさに。L判にならべてコンビニ印刷も可能。写真は送信しません。','other','しょうめいしゃしん 証明写真 履歴書 パスポート 旅券 マイナンバーカード 運転免許 写真 サイズ 切り抜き トリミング L判 コンビニ 印刷 4×3 45×35 就活 受験 願書'],
     ['amimono.html','編み物の目数・段数の計算','ゲージと大きさから作り目と段数を計算。本とゲージがちがうときの換算、増し目・減らし目の均等な割りふり、毛糸が何玉いるかの計算も可能。','other','あみもの 編み物 編物 棒針 かぎ針 かぎばり ゲージ 目数 段数 作り目 増し目 減らし目 増減 割り出し 毛糸 けいと 何玉 マフラー セーター 帽子 手芸 手編み'],
     ['resin.html','レジンの量と配合の計算','型の形と大きさから、レジン液が何g必要かを計算。2液レジンの主剤と硬化剤のはかり分け、着色剤の量、1個の材料費、いまある液で作れる数の計算も可能。','other','れじん レジン uvレジン ledレジン エポキシ 2液 二液 主剤 硬化剤 配合 比率 着色 着色剤 モールド 型 シリコン 何グラム 比重 アクセサリー 手作り ハンドメイド クラフト'],
     ['majan.html','麻雀の点数計算','翻と符（または役）から、麻雀の点数と、だれが何点払うかを計算。面子と待ちからの符計算、点数の早見表、手牌を見て答える練習問題も可能。','other','まーじゃん マージャン 麻雀 点数 計算 翻 符 符計算 ハン フ ロン ツモ 親 子 満貫 跳満 倍満 役満 本場 供託 早見表 点数表 練習 役 リーチ ドラ 雀荘 mリーグ ゲーム 趣味'],
@@ -454,6 +455,7 @@
   'typing.html':['#3b82f6',`<rect x="4" y="13" width="40" height="24" rx="4" fill="#fff"/><path d="M10 20h3M17 20h3M24 20h3M31 20h3M38 20h1M12 26h3M19 26h3M26 26h3M33 26h3" stroke="#3b82f6" stroke-width="3" stroke-linecap="round"/><path d="M15 32h18" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>`],
   'gazou.html':['#64748b',`<rect x="7" y="9" width="25" height="21" rx="3" fill="#fff"/><circle cx="14" cy="16" r="2.6" fill="#fbbf24"/><path d="M9 28l7-8 5 5 4-4 6 7z" fill="#94a3b8"/><rect x="25" y="26" width="16" height="13" rx="2.5" fill="#fde68a" stroke="#fff" stroke-width="2"/><path d="M28 36l4-5 3 3 2-2 2 4z" fill="#64748b"/><path d="M36 12l5 0 0 5M41 12l-5 5" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`],
   'shashin-pdf.html':['#64748b',`<rect x="6" y="9" width="21" height="17" rx="2.500" fill="#fff"/><circle cx="12" cy="15" r="2.300" fill="#fbbf24"/><path d="M8 24l6-6 4 4 3-3 4 5z" fill="#94a3b8"/><path d="M23 18h13l6 6v18H23z" fill="#fff" stroke="#64748b" stroke-width="2"/><path d="M36 18v6h6" fill="#fecaca" stroke="#64748b" stroke-width="1.500"/><rect x="23" y="29" width="16" height="8" rx="1.500" fill="#dc2626"/><path d="M27 35v-4h2M32 31v4M36 35v-4h1.500" stroke="#fff" stroke-width="1.400" fill="none"/>`],
+  'shoumei.html':['#64748b',`<rect x="6" y="6" width="25" height="33" rx="2.500" fill="#fff"/><path d="M11 39c0-8 3-11 7.500-11S26 31 26 39z" fill="#60a5fa"/><ellipse cx="18.500" cy="19" rx="6" ry="7.500" fill="#fcd9b6"/><path d="M12.500 18c0-6 2.500-8 6-8s6 2 6 8c-2-3-4-4-6-4s-4 1-6 4z" fill="#475569"/><path d="M36 11.500h6M36 26.500h6M39 12v14M37 14l2-2 2 2M37 24l2 2 2-2" stroke="#fde68a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`],
   'amimono.html':['#64748b',`<circle cx="21" cy="28" r="14" fill="#fff"/><path d="M9 22c8 1 16 7 20 17M8 30c6 0 12 4 15 11M14 16c8 1 16 7 20 15M22 14c5 1 10 5 13 10" fill="none" stroke="#f9a8d4" stroke-width="2.4" stroke-linecap="round"/><path d="M41 6L25 24M34 5L22 20" stroke="#fde68a" stroke-width="2.6" stroke-linecap="round"/><circle cx="41.5" cy="5.5" r="2.6" fill="#fde68a"/><circle cx="34.5" cy="4.5" r="2.6" fill="#fde68a"/><path d="M32 38c4 4 8 2 10-1" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>`],
   'resin.html':['#64748b',`<path d="M24 5c9 11 14 17.500 14 24a14 14 0 0 1-28 0c0-6.500 5-13 14-24z" fill="#fff"/><path d="M13 29c4-3 7 2 11 0s7-3 11 0a11 11 0 0 1-22 0z" fill="#7dd3fc"/><path d="M24 28.500l1.600 3.300 3.600.500-2.600 2.500.600 3.600-3.200-1.700-3.200 1.700.600-3.600-2.600-2.500 3.600-.500z" fill="#fde68a"/><path d="M19 17c-2 3-3.500 5.500-4 8" fill="none" stroke="#bae6fd" stroke-width="2.4" stroke-linecap="round"/>`],
   'majan.html':['#64748b',`<rect x="7" y="12" width="17" height="25" rx="3" fill="#cbd5e1"/><rect x="7" y="9" width="17" height="25" rx="3" fill="#fff"/><path d="M15.500 14v15M10.500 18h10v6h-10z" fill="none" stroke="#dc2626" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><g transform="rotate(10 33 27)"><rect x="25" y="17" width="16" height="24" rx="3" fill="#cbd5e1"/><rect x="25" y="14" width="16" height="24" rx="3" fill="#fff"/><circle cx="33" cy="20" r="3" fill="#2563eb"/><circle cx="33" cy="32" r="3" fill="#16a34a"/></g>`],
@@ -508,7 +510,7 @@
     ['kaimono','買い物・貯金・生活費','割引、割り勘、ローン','chokin',[['買い物','waribiki shohizei tanka tsuhan warikan gaika yubin'],['毎月のお金','kyuryobi seikatsuhi shokuhi denki subsc teiki gasoline kuruma hikkoshi ido'],['貯める・借りる','chokin bukka tsumitate oshikatsu loan bunkatsu shogakukin'],['売る','furima nedan']]],
     ['hoken','もしものお金','保険、年金、相続','kougaku',[['仕事を休む・やめる','shitsugyo shobyo'],['病院・出産','kougaku shussan'],['保険料と年金','kenpo-hikaku nenkin-menjo nenkin'],['相続','touki souzokubun']]],
     ['study','勉強','数学、理科、国語、社会、英語','benkyo-keikaku',[]],
-    ['univ','大学・就活','単位、レポート、適性検査','gpa',[['単位と出席','gpa sotsugyo-tani shusseki mokuhyo-ten jikanwari'],['レポート・発表','sankou bunsho-check speech eigo-words typing prompt mail-bun keigo'],['就活','shukatsu tekisei anzan rirekisho']]],
+    ['univ','大学・就活','単位、レポート、適性検査','gpa',[['単位と出席','gpa sotsugyo-tani shusseki mokuhyo-ten jikanwari'],['レポート・発表','sankou bunsho-check speech eigo-words typing prompt mail-bun keigo'],['就活','shukatsu tekisei anzan rirekisho shoumei']]],
     ['math','算数・数学','小1から高校・大学まで','sankakukansu',[],'study'],
     ['date','日付・時間','何日後、和暦、タイマー','nissu',[['日付','nissu youbi wareki nenrei kinenbi hinode'],['時間','timer jikan-keisan jisa schedule ichinichi']]],
     ['moji','文字・文章','文字数、変換、差分','moji-count',[['数える・しらべる','moji-count haiku sabun'],['変換・整える','zenkaku seikei romaji morse jusho tsuzuri kansuji renban']]],
@@ -516,7 +518,7 @@
     ['kurashi','料理・家・手づくり','分量、部屋、ペット、編み物','ryori',[['料理','ryori kata coffee'],['家とペット','kihaku sentaku kabe-yuka curtain tv-size size-kansan nimotsu planter suisou inuneko'],['手づくり','amimono nuno resin']]],
     ['asobi','ゲーム・スポーツ・趣味','麻雀、ボウリング、楽器','darts',[['ゲーム','gacha majan taikyoku saikoro deck nanpure hannou'],['スポーツ','bowling darts golf yakyu giahi'],['音楽・写真','bpm capo chord oto roshutsu']]],
     ['minna','くじ・集まり・旅行','抽選、幹事、対戦表','kuji',[['','kuji chusen kanji goshugi taisen counter mochimono suitcase']]],
-    ['sumaho','スマホ・画像・単位','QR、画像、ギガ、単位','qr',[['スマホと画像','qr barcode gazou shashin-pdf password giga download mobile-battery iro insatsu yoshi'],['計算と変換','tani-henkan percent'],['相談','ai']]],
+    ['sumaho','スマホ・画像・単位','QR、画像、ギガ、単位','qr',[['スマホと画像','qr barcode gazou shoumei shashin-pdf password giga download mobile-battery iro insatsu yoshi'],['計算と変換','tani-henkan percent'],['相談','ai']]],
     // ここから下は「勉強」の中の科目（算数・数学は上）。ほかのジャンルと両方に入れたツールは、先に書いた上のジャンルが「いまの場所」になる
     ['rika','理科','物理、化学、遺伝','rika',[['中学の理科','rika'],['物理','butsuri butsuri2 ohm oto'],['化学','mol genso'],['生物','iden'],['太陽と月','hinode']],'study'],
     ['kokugo','国語','古文、俳句、敬語、漢数字','kobun',[['古文・俳句','kobun haiku'],['ことば・作文','keigo kansuji moji-count romaji']],'study'],
@@ -693,6 +695,7 @@
         'toukei.html':[['相対度数 累積度数 累積相対度数 階級値 度数折れ線 四分位範囲 度数分布表から',5,'度数分布表からの平均や、箱ひげ図の組くらべが、求め方つきで出ます'],['統計 とうけい 分散 不偏分散 標準偏差 中央値 最頻値 四分位 箱ひげ ヒストグラム 度数分布 相関 相関係数 回帰 散布図 p値 有意 信頼区間 標準誤差 ばらつき データ分析 アンケートの集計 卒論のデータ',3,'数字を貼りつけると、分散・標準偏差・四分位数とヒストグラム、2つのデータの相関がわかります']],
         'gazou.html':[['画像 写真 圧縮 画像を小さく 写真を小さく 写真を軽く 画像を軽く 縮小 リサイズ トリミング 切り抜き 証明写真 ファイルサイズ ファイルが大きすぎ 容量オーバー mb以下 kb以下 jpeg jpg png webp heic exif 位置情報 ピクセル',4,'写真を「〇MB以下」や決まったピクセルに小さくしたり、証明写真の形に切り抜いたりできます']],
         'shashin-pdf.html':[['写真をpdf 画像をpdf pdfにまとめる pdfに変換 pdf 1つにまとめる 結合 スキャン ノートの写真 レポート提出 台形補正 スクショをpdf jpgをpdf',9,'写真を何枚か選んで、1つのPDFにできます']],
+        'shoumei.html':[['証明写真 履歴書の写真 パスポートの写真 パスポート写真 マイナンバーカードの写真 免許の写真 免許証の写真 願書の写真 顔写真 写真のサイズ 4×3 45×35 l判にならべ',9,'写真を、履歴書やパスポートの大きさに切り抜いて、L判にならべられます']],
         'iro.html':[['カラーコード 色のコード 色コード 配色 補色 反対の色 似た色 類似色 rgb hex cmyk hsl 16進数 コントラスト 文字が読みにくい 見えにくい色 スライドの色 パワポの色 合う色 色の組み合わせ',3,'色を選ぶとコードがわかり、合う色の組み合わせと文字の読みやすさもたしかめられます']],
         'sabun.html':[['差分 比較 違い ちがい くらべたい 文章をくらべる 変更点 変わった所 どこが変わった 直した所 添削 修正前 修正後 diff 見直し 推敲 aiが直した 間違い探し',3,'2つの文章を貼ると、足した所と消した所に色がつきます']],
         'bunsho-check.html':[['文章チェック 文章のチェック 文章校正 校正 推敲 話し言葉 書き言葉 だである ですます 文体 文末 一文が長い ら抜き 二重表現 文章を見直 レポートの見直 レポートを見直 文章がおかしい 読みにくい文 レポートを直 文章を直',6,'長い文や話し言葉、文末のくり返しを見つけて、言いかえの例を出します']],
@@ -856,6 +859,7 @@
       const yens=t=>[...t.matchAll(/(\d[\d,]*(?:\.\d+)?)\s*(万)?\s*円(引)?/g)].map(m=>({v:Math.round(N(m[1])*(m[2]?10000:1)),off:!!m[3]}));
       const one=(t,re)=>{const m=t.match(re);return m?N(m[1]):null};
       const FILL={
+        'shoumei.html':t=>/ぱすぽーと|旅券|まいなんばー/.test(t)?[['tab','k2','パスポート・マイナンバー']]:/免許/.test(t)?[['tab','k3','運転免許']]:[],
         'shashin-pdf.html':t=>/影|暗い|白く/.test(t)?[['tab','c2','紙を白く']]:/白黒/.test(t)?[['tab','c3','白黒']]:[],
         'nengo.html':t=>{const r=/世界史/.test(t)?[['tab','w2','世界史']]:/日本史/.test(t)?[['tab','w1','日本史']]:[];if(/くいず|クイズ|問題|てすと|テスト/.test(t))r.push(['mode','2','クイズ']);return r.slice(0,1)},
         'chord.html':t=>/うくれれ|ウクレレ/.test(t)?[['tab','iu','ウクレレ']]:/何のコード|名前/.test(t)?[['tab','m3','名前は？']]:[],
@@ -1289,7 +1293,7 @@
 
   // 結果を「コピー」「LINEで送る」（押したときだけ。文章はブラウザの中で作り、サイトからはどこにも送らない）
   // ツール側で window.btShare=()=>'文章' を決めればそれを使う。無ければ見えている .stat / .big の数字をまとめる
-  const NOSHARE=['shashin-pdf.html','mail-bun.html','gazou.html','mochimono.html','prompt.html','fukushu.html','shukatsu.html','jikanwari.html','renban.html','sankou.html','counter.html','password.html','qr.html','timer.html','zenkaku.html','seikei.html','ai.html','kanji.html','anki.html'];
+  const NOSHARE=['shoumei.html','shashin-pdf.html','mail-bun.html','gazou.html','mochimono.html','prompt.html','fukushu.html','shukatsu.html','jikanwari.html','renban.html','sankou.html','counter.html','password.html','qr.html','timer.html','zenkaku.html','seikei.html','ai.html','kanji.html','anki.html'];
   const ad=main&&main.querySelector(':scope > .ad');
   if(isTool&&ad&&!NOSHARE.includes(me)){
     const vis=el=>!!(el&&el.getClientRects().length);
