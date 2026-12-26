@@ -490,12 +490,12 @@
   const FIELD=[['数と計算','junjo hissan soroban drill anzan bunsu yakusu gaisu heihoukon yuukou shinsuu'],['割合・速さ・単位','percent hajiki tanniryo hi tani-henkan jikan-keisan'],['式と方程式','tenkai houteishiki futoushiki koujishiki nikou gyouretsu'],['図形','menseki tenkaizu kakudo souji enshukaku sankakukei sanheihou sankakuhi vector zukei-houteishiki fukuso kyokusen'],['関数とグラフ','hirei ichijikansu nijikansu sankakukansu shisuu kansu-graph'],['微分・積分・数列','kyokugen bibun bibun3 sekibun sekibun3 suuretsu'],['集合・確率・データ','shuugou junretsu kakuritsu bunpu suitei toukei heikin graph-sansu']].map(x=>[x[0],x[1].split(' ')]);
   window.btTools.field=FIELD;
   // [id, 名前, ひとこと, 代表のイラスト, [[小見出し, ツール], …], 親のジャンル]
-  // 親があるもの（算数・数学 → 勉強）はトップに出さず、親のジャンルを開いたときの一番上に出す（オーナーの希望 2026-12-26「勉強ツールの中に数学とか入れよう」）
+  // 親があるもの（算数・数学や理科 → 勉強）はトップに出さず、親のジャンルを開いたときに入口カードで出す（オーナーの希望 2026-12-26「勉強ツールの中に数学とか入れよう」「他の科目もこんな感じにまとめて」）
   const GENRE=[
     ['kyuryo','給料・バイト・税金','手取り、年収の壁、確定申告','nenshu-kabe',[['給料とバイト','tedori nenshu-kabe jikyu-gekkyu jisshitsu-jikyu kinmu-jikan bonus yukyu taishoku'],['税金','kakutei furusato juminzei iryohi']]],
     ['kaimono','買い物・貯金・生活費','割引、割り勘、ローン','chokin',[['買い物','waribiki shohizei tanka tsuhan warikan gaika yubin'],['毎月のお金','kyuryobi seikatsuhi shokuhi denki subsc teiki gasoline kuruma hikkoshi ido'],['貯める・借りる','chokin bukka tsumitate oshikatsu loan bunkatsu shogakukin'],['売る','furima nedan']]],
     ['hoken','もしものお金','保険、年金、相続','kougaku',[['仕事を休む・やめる','shitsugyo shobyo'],['病院・出産','kougaku shussan'],['保険料と年金','kenpo-hikaku nenkin-menjo nenkin'],['相続','touki souzokubun']]],
-    ['study','勉強','数学、理科、英語、暗記','sankakukansu',[['理科','rika butsuri butsuri2 mol genso ohm'],['英語','fukisoku eigo-words tsuzuri'],['国語・社会・法律','kobun shuto jobun'],['暗記・試験の計画','anki fukushu benkyo-keikaku shiken-jikan mokuhyo-ten']]],
+    ['study','勉強','数学、理科、国語、社会、英語','benkyo-keikaku',[]],
     ['univ','大学・就活','単位、レポート、適性検査','gpa',[['単位と出席','gpa sotsugyo-tani shusseki mokuhyo-ten jikanwari'],['レポート・発表','sankou bunsho-check speech eigo-words typing prompt mail-bun keigo'],['就活','shukatsu tekisei anzan rirekisho']]],
     ['math','算数・数学','小1から高校・大学まで','sankakukansu',[],'study'],
     ['date','日付・時間','何日後、和暦、タイマー','nissu',[['日付','nissu youbi wareki nenrei kinenbi hinode'],['時間','timer jikan-keisan jisa schedule ichinichi']]],
@@ -504,7 +504,13 @@
     ['kurashi','料理・家・手づくり','分量、部屋、ペット、編み物','ryori',[['料理','ryori kata coffee'],['家とペット','kihaku kabe-yuka curtain tv-size size-kansan nimotsu planter suisou inuneko'],['手づくり','amimono nuno resin']]],
     ['asobi','ゲーム・スポーツ・趣味','麻雀、ボウリング、楽器','darts',[['ゲーム','gacha majan taikyoku saikoro deck nanpure hannou'],['スポーツ','bowling darts golf yakyu giahi'],['音楽・写真','bpm capo oto roshutsu']]],
     ['minna','くじ・集まり・旅行','抽選、幹事、対戦表','kuji',[['','kuji chusen kanji taisen counter mochimono suitcase']]],
-    ['sumaho','スマホ・画像・単位','QR、画像、ギガ、単位','qr',[['スマホと画像','qr barcode gazou password giga download mobile-battery iro insatsu yoshi'],['計算と変換','tani-henkan percent'],['相談','ai']]]
+    ['sumaho','スマホ・画像・単位','QR、画像、ギガ、単位','qr',[['スマホと画像','qr barcode gazou password giga download mobile-battery iro insatsu yoshi'],['計算と変換','tani-henkan percent'],['相談','ai']]],
+    // ここから下は「勉強」の中の科目（算数・数学は上）。ほかのジャンルと両方に入れたツールは、先に書いた上のジャンルが「いまの場所」になる
+    ['rika','理科','物理、化学、周期表','rika',[['中学の理科','rika'],['物理','butsuri butsuri2 ohm oto'],['化学','mol genso'],['太陽と月','hinode']],'study'],
+    ['kokugo','国語','古文、俳句、敬語、漢数字','kobun',[['古文・俳句','kobun haiku'],['ことば・作文','keigo kansuji moji-count romaji']],'study'],
+    ['shakai','社会','地理、歴史、法律','shuto',[['地理','shuto jisa'],['歴史','wareki'],['法律・経済','jobun bukka']],'study'],
+    ['eigo','英語','不規則動詞、つづり、単語数','fukisoku',[['','fukisoku tsuzuri eigo-words']],'study'],
+    ['anki','暗記・テスト対策','単語帳、復習日、勉強計画','anki',[['おぼえる','anki fukushu'],['計画と本番','benkyo-keikaku shiken-jikan mokuhyo-ten']],'study']
   ].map(g=>({id:g[0],name:g[1],sub:g[2],ic:g[3]+'.html',up:g[5]||'',groups:g[0]==='math'?FIELD.map(x=>[x[0],x[1].map(f=>f+'.html')]):g[4].map(x=>[x[0],x[1].split(' ').map(f=>f+'.html')])}));
   {const FALL={hoken:'hoken',sansu:'math',math:'math',money:'kaimono',univ:'univ',date:'date',moji:'moji',health:'health',other:'sumaho'},put=new Set(GENRE.flatMap(g=>g.groups.flatMap(x=>x[1])));
     TOOLS.forEach(t=>{const c=(t[3]||'other').split(' '),id=isMath(t)?'math':isHoken(t)?'hoken':FALL[c[0]]||'sumaho',g=GENRE.find(x=>x.id===id);
@@ -1131,14 +1137,14 @@
       const MEX=['2x+3=7','1/2+1/3','x^2+5x+6を因数分解','x^3-3x+1を微分','円すい 半径3 母線9 の展開図'];
       // 数が多い「算数・数学」と「もしものお金」は、ジャンルの中にも案内と検索を出す
       const PLACE={
-        study:{lead:'算数・数学から理科、英語、暗記まで、勉強のツールをここにまとめました。問題の式をそのまま入れても探せます！',ph:'🔍 例: 2x+3=7、周期表、暗記',ex:['2x+3=7','x^2+5x+6を因数分解','周期表','暗記カード','古文の助動詞']},
+        study:{lead:'科目を選ぶと、ツールが出てきます。問題の式をそのまま入れても探せます！',ph:'🔍 例: 2x+3=7、周期表、暗記',ex:['2x+3=7','x^2+5x+6を因数分解','周期表','暗記カード','古文の助動詞']},
         math:{lead:'「x^3-3x+1を微分」のように問題を入れると、合うツールがその式を入れた状態で開きます。途中の式や図つき！',ph:'🔍 例: 2x+3=7、面積、確率',ex:MEX},
         hoken:{lead:'仕事をやめた、入院した、赤ちゃんが生まれる、家族がなくなった。そんなときのお金を、質問に答えるだけで計算できます！',ph:'🔍 例: 会社をやめた、入院、育休',ex:['会社をやめた','入院した','年金が払えない','育休','相続']}};
       let G=null,cat='';
       const setMode=()=>{const id=location.hash.slice(1);G=GENRE.find(g=>g.id===id)||null;cat='';const P=G&&PLACE[id];
         bc.hidden=gh.hidden=!G;gl.hidden=!P;about.hidden=!!G;fd.hidden=!!G&&!P;
         const U=upOf(G),ua=bc.children[1];ua.hidden=!U;if(U){ua.href='#'+U.id;ua.textContent=U.name}
-        kids.innerHTML=G&&G.kids.length?G.kids.map(k=>`<h2>${k.name}</h2><div class="doors">${door(k)}`+(k.id==='math'?`<a class="door" href="tools/sansu-sugaku.html#gakunen">${icon('junjo.html')}<b>学年からさがす</b><span>小1〜高校を習う順に</span></a>`:'')+'</div>').join(''):'';
+        kids.innerHTML=G&&G.kids.length?`<h2>科目をえらぶ</h2><div class="doors">${G.kids.map(door).join('')}</div>`:'';
         if(G){bc.lastElementChild.textContent=gh.textContent=G.name}if(P)gl.textContent=P.lead;
         document.title=G?G.name+'のツール | べんりツール箱':title0;
         q.placeholder=P?P.ph:'🔍 やりたいことを入力（例: 割り勘）';
@@ -1167,8 +1173,8 @@
         if(on&&n){const ok=list.filter(o=>o.ok);if((ok[1]||{s:0}).s<ok[0].s)ok[0].x.a.classList.add('best')}
         chips.hidden=on||!chips.innerHTML;
         chips.querySelectorAll('button').forEach(b=>{const s=b.dataset.c===cat;b.classList.toggle('on',s);b.setAttribute('aria-pressed',s)});
-        gk.hidden=!(G?G.id==='math':/算数|数学|単元|小学|中学|高校|[小中高][1-6]|数[1-3iabc]/.test(text));
-        if(!gk.hidden){const m=text.match(/小[1-6]|中[1-3]/);gk.href='tools/sansu-sugaku.html'+(m?'#'+m[0]:'#gakunen');gk.innerHTML='<b>📚 学年と単元からさがす</b><span>小1〜高校まで、習う順にならべた一覧 →</span>'}
+        gk.hidden=!(G?G.id==='math'||G.id==='study':/算数|数学|単元|小学|中学|高校|[小中高][1-6]|数[1-3iabc]/.test(text));
+        if(!gk.hidden){const m=text.match(/小[1-6]|中[1-3]/);gk.href='tools/sansu-sugaku.html'+(m?'#'+m[0]:'#gakunen');gk.innerHTML='<b>📚 '+(G&&G.id==='study'?'算数・数学を学年からさがす':'学年と単元からさがす')+'</b><span>小1〜高校まで、習う順にならべた一覧 →</span>'}
         home.hidden=doors.hidden=on||!!G;kids.hidden=on||!kids.innerHTML; // 探しているあいだは、結果だけを見せる
         all.classList.toggle('rows-g',!on);all.hidden=!n;
         st.hidden=!on;st.innerHTML=on?`「${esc(q.value.trim().slice(0,30))}」に合いそうなツール <b>${n}</b> 件（合う順）`+(n?' <button type="button" class="find-reset">検索をやめる</button>':''):'';
