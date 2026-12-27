@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>冷蔵庫・献立・買い物リスト・食費を1つで管理（無料・登録なし） | べんりツール箱</title>
+<meta name="description" content="冷蔵庫の中身から作れる料理がわかり、足りない物はそのまま買い物リストへ！買い物が終わると、冷蔵庫と食費に自動で入ります。期限の近い順の表示、献立の予定、1日に使える食費の計算まで、これ1つ。無料・登録なし・アプリ不要で、スマホのブラウザだけで使えます。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.note{font-size:.85rem;color:var(--sub)}
+.opts>div{min-width:0}
+.opts h3{font-size:.95rem;margin:4px 0 0;display:flex;align-items:center;gap:6px}
+.md{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0 12px}
+.md.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.md label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-align:center;min-height:46px;padding:6px 4px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:700;font-size:.9rem;line-height:1.35;cursor:pointer}
+.md small{font-weight:500;font-size:.72rem;color:var(--sub)}
+.md input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0}
+.md label:has(input:checked){background:var(--accent);color:#fff;border-color:var(--accent)}
+.md label:has(input:checked) small{color:#dbeafe}
+.md label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts .md{margin:0}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g2>div{min-width:0}
+.tm{display:flex;align-items:center;gap:6px}
+.opts .tm input{width:100%;min-width:0;font-size:16px}
+.opts select{width:100%;font-size:16px}
+.tm span{flex:none;font-size:.9rem;white-space:nowrap}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.quick button{padding:6px 11px;font-size:.84rem;min-height:36px;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.7rem;font-weight:800;color:#1d4ed8;line-height:1.35;overflow-wrap:anywhere}
+.res .big small{font-size:.95rem;font-weight:600;color:var(--sub)}
+.res .sub{margin:6px 0 0;font-size:.92rem;line-height:1.8}
+.res svg{display:block;width:100%;height:auto;margin:10px 0 2px}
+.res ol,.res ul{margin:8px 0 0;padding-left:1.4em;line-height:1.8;font-size:.95rem}
+.warn{color:#b45309;font-weight:700;line-height:1.6;margin:6px 0 0;font-size:.92rem}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+.tw table{width:100%;border-collapse:collapse;font-size:.9rem}
+.tw th,.tw td{border-bottom:1px solid var(--line);padding:8px;text-align:right;white-space:nowrap}
+.tw th:first-child,.tw td:first-child{text-align:left}
+.tw th{background:#f8fafc;color:var(--sub);font-size:.8rem}
+.tw tr:last-child td{border-bottom:0}
+.tw tr.on td{background:#eff6ff;font-weight:700}
+.md.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g2{align-items:end}
+@media(max-width:350px){.md label{font-size:.8rem}.md small{font-size:.66rem}}
+main{padding-top:10px}main p.lead{margin:0 0 6px;font-size:.86rem}[hidden]{display:none!important}
+#app{--g:#15803d;--l:#e5dcc9;background:#fffdf7;color:#1f2328;border:1px solid var(--l);border-radius:18px;margin:0 -8px 14px}#vw{padding:10px;display:grid;grid-template-columns:minmax(0,1fr);gap:8px;min-height:300px;align-content:start}#vw ul,#vw ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:minmax(0,1fr);gap:6px}#vw p{margin:0}#vw h3{margin:8px 0 0;font-size:1rem;display:flex;align-items:center;gap:6px}#vw h4{margin:6px 0 0;font-size:.9rem;color:#5b4a2b}#vw li{min-width:0}
+#vw button:where(:not(.i)){min-height:44px;padding:4px 12px;border-radius:12px;font-weight:700;font-size:.9rem;background:#eef6ee;color:#14532d;border:1px solid #cfe3cf;touch-action:manipulation;min-width:0}#vw button.pr{background:var(--g);color:#fff;border-color:var(--g);min-height:50px;font-size:1rem}#vw button.go{background:var(--g);color:#fff;border-color:var(--g)}#vw button.gh{background:#fff;color:#1f2328;border-color:var(--l)}#vw button.x{background:none;border:0;color:#6b7280;padding:0;width:44px;flex:none;font-size:1.05rem}#vw .w{width:100%}#vw .on{background:#14532d;color:#fff}
+#nav{position:sticky;bottom:0;z-index:5;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#fff;border-top:1px solid var(--l);border-radius:0 0 17px 17px;padding:3px 3px calc(3px + env(safe-area-inset-bottom))}#nav button{background:none;color:#5b6472;font-size:.74rem;font-weight:700;padding:3px 0;min-height:52px;line-height:1.3;border-radius:12px;position:relative}#nav span{display:block;font-size:1.25rem;line-height:1.2}#nav [aria-pressed=true]{background:#dcf2dc;color:#14532d}#nav i{position:absolute;top:2px;left:55%;background:#dc2626;color:#fff;font-style:normal;font-size:.68rem;border-radius:9px;min-width:18px;padding:0 4px;line-height:18px}#nav i:empty{display:none}
+.wel{background:#fff;border:1px solid var(--l);border-radius:14px;padding:12px;display:grid;gap:8px}#vw .wel ol{counter-reset:a;gap:4px;font-size:.92rem}.wel ol li{counter-increment:a;display:flex}.wel ol li::before{content:counter(a);display:inline-block;flex:none;width:22px;height:22px;line-height:22px;text-align:center;background:var(--g);color:#fff;border-radius:50%;font-size:.78rem;font-weight:700;margin-right:8px}
+#vw .mon{display:block;width:100%;background:#fef3c7;color:#1f2328;border:1px solid #f5dd95;border-radius:14px;padding:8px 12px;text-align:center}.mon b{display:block;font-size:1.6rem;line-height:1.25;font-variant-numeric:tabular-nums}.mon small,.mon span{font-size:.82rem;font-weight:600}#vw .ng{color:#b91c1c}.br{height:10px;background:#0000001a;border-radius:9px;overflow:hidden}.br i{display:block;height:100%;background:var(--g)}.br i.ng{background:#dc2626}
+.cs{display:flex;flex-wrap:wrap;gap:6px}.cs small{display:block;font-size:.72rem;font-weight:600}.cs.sc{flex-wrap:nowrap;overflow-x:auto;margin:0 -10px;padding:2px 10px;scrollbar-width:none}.cs.sc button{flex:none;white-space:nowrap}#vw .ug{line-height:1.25}#vw .x.ug,#vw .ug.x{width:auto;padding:4px 12px;font-size:.9rem;background:#fee2e2;color:#7f1d1d;border:1px solid #fca5a5}#vw .ug.o{background:#ffedd5;color:#7c2d12;border-color:#fdba74}#vw .ug.y{background:#fef9c3;color:#713f12;border-color:#fde047}
+.rc{background:#fff;border:1px solid var(--l);border-radius:14px;padding:10px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 8px;align-items:center}.rc>b{font-size:1.02rem}.rc em{font-style:normal;font-size:.74rem;font-weight:700;background:#ffedd5;color:#7c2d12;border-radius:9px;padding:2px 8px}.zs{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-size:.86rem}.zs .ok{color:#15803d;font-weight:600}.zs .li{color:#5b6472}#vw .ms{min-height:36px;padding:2px 10px;font-size:.82rem;background:#fff;border:1px dashed #d97706;color:#92400e;text-align:left}.rc .go{grid-column:1/-1}
+.ml{display:flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--l);border-radius:12px;padding:4px 0 4px 10px}.ml small{font-weight:700;color:#5b4a2b}.ml span{flex:1;min-width:0;overflow-wrap:anywhere}.ml u{display:block;text-decoration:none;margin-top:3px}.ml i{color:var(--g);font-weight:700}.dn{opacity:.6}.ml .go{flex:none;padding:4px 10px}.am{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.dy{display:grid;gap:6px;border-bottom:1px solid var(--l);padding-bottom:10px}.td h4{color:var(--g)!important}
+.fm{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}.fm.e3{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto}#vw form{margin:0}#vw form[data-f=dish]{display:grid;gap:6px}#vw :is(input,select),.opts input[type=text]{min-height:46px;font-size:16px;width:100%;min-width:0;margin:0;padding:4px 10px;border:1px solid #c9bfa8;border-radius:10px;background:#fff;color:#1f2328}#vw .fm button{background:var(--g);color:#fff}.nt{font-size:.82rem;color:#4b5563}.em{text-align:center;color:#4b5563;padding:12px 4px;font-size:.9rem}.sum{text-align:center}.sum b{font-size:1.2rem}
+.it{background:#fff;border:1px solid var(--l);border-left:6px solid #cbd5e1;border-radius:12px}.it.x{border-left-color:#dc2626}.it.o{border-left-color:#f97316}.it.y{border-left-color:#eab308}.it.g{border-left-color:#22c55e}#vw .hd{width:100%;background:none;border:0;color:inherit;display:flex;align-items:center;gap:8px;text-align:left}.hd b{overflow-wrap:anywhere}.hd small{flex:1;color:#4b5563;font-weight:500;font-size:.78rem;min-width:0}.hd em{font-style:normal;font-size:.84rem;white-space:nowrap}.it.x em{color:#b91c1c}
+.bx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:4px 10px 10px;align-items:end}.bx label{font-size:.82rem;font-weight:600;min-width:0;display:block}.ex2{grid-column:1/-1;font-size:.84rem;color:#92400e}.ex2:empty{display:none}
+.bi{background:#fff;border:1px solid var(--l);border-radius:12px}.ln{display:flex;align-items:center}#vw .ck{flex:1;width:100%;background:none;border:0;color:inherit;display:flex;align-items:center;gap:10px;text-align:left;min-height:48px}.ck i{flex:none;width:26px;height:26px;border:2px solid #9ca3af;border-radius:8px}.ck[aria-checked=true] i{background:var(--g) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12l5 5 9-10' fill='none' stroke='%23fff' stroke-width='3.500'/%3E%3C/svg%3E");border-color:var(--g)}.ck b{flex:1;font-size:1rem;min-width:0;overflow-wrap:anywhere}.ck small{color:#4b5563;font-weight:600}.fi{background:#fff;border:1px solid var(--l);border-radius:12px}.fd{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:6px;padding:0 10px 10px}.tl2 input{font-size:1.3rem!important;font-weight:700;text-align:center}.tl2 span{font-weight:700;font-size:.9rem}
+.nv{display:flex;align-items:center;gap:8px}.nv b{flex:1;text-align:center}.nv button{width:52px}.gr li{display:grid;grid-template-columns:7.500em minmax(0,1fr) auto;gap:8px;align-items:center;font-size:.86rem}.mh{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;align-items:end;text-align:center;font-size:.76rem}.mh i{display:block;background:#86c98a;border-radius:5px 5px 0 0}.mh div{display:grid;align-content:end}.ex{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--l);font-size:.9rem}.ex span{flex:1}
+.b3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.b3 button,.opts .fb{min-height:46px;background:#eef2f7;color:#1f2328;border:1px solid var(--line);border-radius:8px;font-weight:700;font-size:.84rem;padding:2px 4px;display:flex;justify-content:center;align-items:center;cursor:pointer;position:relative}.fb input{position:absolute;opacity:0;width:1px;height:1px;left:0}
+#to{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);background:#1f2328;color:#fff;border-radius:14px;padding:8px 14px;font-size:.88rem;z-index:50;width:max-content;max-width:94vw;display:flex;align-items:center;gap:10px}#tu{background:none;color:#fde68a;text-decoration:underline;padding:8px 4px;white-space:nowrap;font-weight:700}
+@media(max-width:350px){#vw button:where(:not(.i)){padding:4px 8px;font-size:.84rem}#vw button.x{padding:0;width:38px}.fm.e3{grid-template-columns:minmax(0,1fr) auto}.fm.e3 [type=date]{grid-column:1/-1}.fd{grid-template-columns:repeat(2,minmax(0,1fr))}.fd input{grid-column:1/-1}}
+@media print{#nav,.opts,#to{display:none!important}}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>食事と買い物まるごと</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">冷蔵庫も献立も買い物も食費も、これ1つ！</p>
+<div id="app"><div id="vw"></div><nav id="nav" aria-label="画面の切りかえ"><button type="button" data-v="t"><span>🏠</span>きょう<i></i></button><button type="button" data-v="f"><span>🧊</span>冷蔵庫<i></i></button><button type="button" data-v="k"><span>🍳</span>献立<i></i></button><button type="button" data-v="b"><span>🛒</span>買い物<i></i></button><button type="button" data-v="m"><span>💰</span>食費<i></i></button></nav></div>
+<div class="opts"><p class="note" style="margin:0">※入力しなかった項目は「0」として計算します。</p>
+<div><div class="lbl"><label for="bud">1か月の食費の予算（円）</label> <button type="button" class="i" data-tip="1日〜月末で使ってよい食費です。入れると「あといくら」「今日はいくらまで」が出ます。空なら、使った合計だけを出します。" aria-label="説明">i</button></div><input id="bud" type="text" inputmode="numeric" maxlength="8" placeholder="例: 30000"></div>
+<div><div class="lbl"><label for="no">食べない物</label> <button type="button" class="i" data-tip="苦手な物を「、」で区切って書くと、その材料がいる料理は出なくなります。調味料や加工品の中身までは見ていないので、アレルギーの確認には使わないでください。" aria-label="説明">i</button></div><input id="no" type="text" maxlength="200" placeholder="例: なす、えび" autocomplete="off"><p class="note" style="margin:4px 0 0">アレルギーの確認には使えません。必ず食品の表示を見てください。</p></div>
+<div><div class="lbl">データ <button type="button" class="i" data-tip="「保存」は、入れた物を1つのファイルにします。スマホを変えるときや、消えたときのために使います。「読みこむ」と、いまの中身がファイルの中身に入れかわります。" aria-label="説明">i</button></div><div class="b3"><button type="button" id="ex">💾 保存</button><label class="fb">📂 読みこむ<input type="file" id="ir" accept=".json,application/json"></label><button type="button" id="cl">🗑 全部消す</button></div></div></div>
+<div id="to" role="status" hidden><span id="tm"></span><button type="button" id="tu">元にもどす</button></div>
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>夕方のスーパーで「あれ、家にあったっけ？」とならないために</h2>
+<p>バイト帰り、閉店まぎわのスーパー。なんとなく豆腐をカゴに入れて、家に帰って冷蔵庫を開けたら、同じ豆腐がもう1つ。奥のほうからは、しなしなになったキャベツ。そんな夜、ありませんか？</p>
+<p>冷蔵庫のメモ、献立、買い物リスト、家計簿。べつべつのアプリだと、同じ「牛乳」を何回も書くことになって、いつのまにか開かなくなります。ここでは<mark class="k">1回入れた物が、冷蔵庫・献立・買い物・食費をぐるっと回ります</mark>。</p>
+<h2>1週間の使い方</h2>
+<ol><li><b>冷蔵庫</b>: いまある物をボタンで入れます。日付は書かなくても大丈夫です</li><li><b>献立</b>: 「今ある物で作れる」から選びます。早く使いたい物が入った料理ほど上に出ます</li><li><b>買い物</b>: 足りない物は「＋」をおすだけでリストへ。売り場ごとにならびます</li><li><b>買い物おわり</b>: 払った金額を書いて決定。買った物は冷蔵庫に、金額は食費に入ります</li><li><b>作った！</b>: 使い切った物をおすと、冷蔵庫から消えます</li></ol>
+<h2>使うほど、ボタンが自分用になる</h2>
+<p>はじめにならんでいる「牛乳」「卵」は例です。買い物を終えるたびに、<b>自分がよく買う物</b>が前に出てきて、例と入れかわります。前に買ったときの値段も覚えるので、レジに行く前に「だいたいいくら」がわかります。同じ物を3回以上買うと、いつもの間かくから「そろそろ買うころ？」とお知らせします。</p>
+<h2>料理の出し方のしくみ</h2>
+<p>定番のおかず・汁もの・めん類など、100以上の料理の<mark class="t">おもな材料</mark>を覚えています。✓は家にある物、＋は足りない物です。ごはん・油・しょうゆなどの調味料は、家にあるものとして数えません。くわしい作り方や分量は入っていないので、料理名でレシピを調べてください。自分の料理も、名前と材料を書けば⭐つきで出るようになります。</p>
+<h2>賞味期限と消費期限のちがい</h2>
+<div class="tw"><table><tr><th>種類</th><th>意味</th><th>すぎたら</th></tr><tr><td><mark class="t">賞味期限</mark></td><td>おいしく食べられる期限</td><td>すぐに食べられなくなるわけではない</td></tr><tr><td><mark class="t">消費期限</mark></td><td>いたみやすい物の期限</td><td>食べないほうがよい</td></tr></table></div>
+<p>どちらも、<b>書いてある方法で保存して、開けていないとき</b>の期限です。<mark class="k">一度開けた物は、期限の日にかかわらず早めに食べましょう</mark>。日付のない野菜などは「〇日前から」と出ますが、食べられるかどうかを決めるものではありません。見た目やにおいで、あやしいと思ったらやめておきましょう。</p>
+<h2>食費の「今日はいくらまで」</h2>
+<p>予算を入れると、残りのお金を、今日をふくめた残りの日数で割って出します。予算3万円で、月の10日までに1万円使っていたら、残り21日（31日まである月の11日の朝）で1日およそ952円。昨日使いすぎても、今日からの金額がならされるので、月の終わりにあわてません。</p>
+<h2>保存について</h2>
+<p>入れた物は、この端末のブラウザの中だけに残り、どこにも送りません。そのかわり、<mark class="k">ブラウザのデータを消したときや、iPhoneのSafariで長いあいだ開かなかったときは消えることがあります</mark>。ときどき「保存」でファイルにしておくと安心です。家族と同じ画面を見ることはできませんが、買い物リストは「リストを送る」でLINEなどに送れます。</p>
+<p>買い物だけなら<a href="kaimono.html">買い物リスト</a>、大さじや何人分の計算は<a href="ryori.html">料理の分量換算</a>、どっちが安いか迷ったら<a href="tanka.html">単価比較</a>もどうぞ。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>「冷蔵庫」で、いまある物をおします。</li><li>「きょう」に出た料理を選び、足りない物は＋でリストへ。</li><li>買い物のあとに「買い物おわり」。冷蔵庫と食費に自動で入ります。</li></ol>
+  <div class="tips">💡 日付や値段は、書ける物だけで大丈夫です。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+/* 売り場の表は tools/kaimono.html と同じもの */
+const SEC=[['ya','🥬 野菜・くだもの','f','野菜 くだもの 果物 キャベツ レタス 玉ねぎ たまねぎ 玉葱 にんじん 人参 じゃがいも さつまいも 里芋 大根 白菜 ほうれん草 小松菜 水菜 ブロッコリー トマト ミニトマト きゅうり なす ナス ピーマン ねぎ ネギ 長ねぎ もやし きのこ しめじ えのき まいたけ しいたけ エリンギ にんにく しょうが 生姜 ごぼう れんこん かぼちゃ アボカド とうもろこし オクラ にら ニラ 大葉 しそ レモン りんご バナナ みかん いちご ぶどう キウイ 梨 桃 柿 すいか メロン グレープフルーツ サラダ','キャベツ 玉ねぎ にんじん じゃがいも トマト もやし ねぎ バナナ'],
+['ni','🥩 肉','f','肉 鶏 豚 牛肉 ひき肉 挽肉 ささみ むね肉 もも肉 手羽 ベーコン ハム ウインナー ウィンナー ソーセージ ステーキ','鶏むね肉 豚こま ひき肉 ウインナー'],
+['sa','🐟 魚','f','魚 鮭 さけ サーモン さば サバ 鯖 まぐろ マグロ ぶり ブリ あじ アジ いわし さんま たら えび エビ いか イカ たこ タコ あさり しじみ ほたて 刺身 しらす ちくわ かまぼこ かに カニ 明太子 たらこ わかめ','鮭 さば 刺身 ちくわ'],
+['da','🥚 卵・牛乳・豆腐','f','卵 たまご 玉子 牛乳 豆乳 ヨーグルト チーズ バター マーガリン 生クリーム 豆腐 納豆 油揚げ 厚揚げ こんにゃく しらたき キムチ 漬物','卵 牛乳 豆腐 納豆 ヨーグルト チーズ'],
+['pa','🍚 パン・米・めん','f','パン 食パン 米 お米 ごはん もち 餅 パスタ スパゲッティ うどん そば そうめん ラーメン 焼きそば 中華めん カップ麺 カップめん シリアル グラノーラ 小麦粉 片栗粉 パン粉 ホットケーキ','食パン 米 パスタ うどん カップ麺'],
+['ch','🧂 調味料・缶づめ','f','しょうゆ 醤油 みそ 味噌 砂糖 塩 酢 みりん 料理酒 油 サラダ油 オリーブオイル ごま油 ソース ケチャップ マヨネーズ ドレッシング ポン酢 めんつゆ だし コンソメ 鶏ガラ こしょう 胡椒 カレー ルー シチュー わさび からし ごま のり ふりかけ 缶 ツナ レトルト はちみつ ジャム 焼肉のたれ','しょうゆ みそ マヨネーズ めんつゆ カレールー ツナ缶'],
+['re','🧊 冷凍・そうざい','f','冷凍 アイス ギョーザ 餃子 からあげ 唐揚げ 惣菜 そうざい 弁当 お弁当 コロッケ ピザ しゅうまい 焼き鳥 焼鳥 天ぷら フライ ポテトサラダ','冷凍うどん 冷凍ギョーザ アイス'],
+['ka','🍪 お菓子','f','お菓子 菓子 おやつ チョコ クッキー ビスケット せんべい ポテトチップス ポテチ ガム あめ 飴 グミ プリン ゼリー ケーキ ナッツ','チョコ ポテトチップス'],
+['no','🥤 飲みもの','f','飲み物 飲みもの 水 お茶 麦茶 緑茶 紅茶 コーヒー ジュース 炭酸 コーラ スポーツドリンク 野菜ジュース','水 お茶 コーヒー'],
+['sk','🍺 お酒','n','お酒 ビール 発泡酒 チューハイ ハイボール ワイン 日本酒 焼酎 ウイスキー 梅酒','ビール'],
+['ni2','🧻 日用品','n','日用品 ティッシュ トイレットペーパー キッチンペーパー ラップ アルミホイル ゴミ袋 ごみ袋 洗剤 柔軟剤 漂白剤 スポンジ シャンプー リンス コンディショナー ボディソープ 石けん 石鹸 ハンドソープ 歯ブラシ 歯みがき粉 歯磨き粉 カミソリ 綿棒 電池 電球 保存袋 おむつ 生理用品 ナプキン 化粧水 キャットフード ドッグフード ペットフード 猫砂 マスク','ティッシュ トイレットペーパー ラップ ゴミ袋 洗剤 シャンプー'],
+['ku','💊 薬','n','薬 風邪薬 頭痛薬 胃薬 目薬 ばんそうこう 絆創膏 湿布 消毒',''],
+['ot','📦 その他','n','','']];
+const DAY=864e5,pad=n=>String(n).padStart(2,'0'),today=()=>{const d=new Date;return`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`};
+const ut=s=>{const[y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)},plus=(s,n)=>new Date(ut(s)+n*DAY).toISOString().slice(0,10),gap=(a,b)=>Math.round((ut(b)-ut(a))/DAY),jp=s=>{const d=new Date(ut(s));return`${d.getUTCMonth()+1}/${d.getUTCDate()}(${'日月火水木金土'[d.getUTCDay()]})`},isD=s=>typeof s==='string'&&/^20\d\d-\d\d-\d\d$/.test(s)&&!isNaN(ut(s))&&plus(s,0)===s;
+const nk=t=>String(t).normalize('NFKC').replace(/\s/g,'').toLowerCase(),num=(v,m)=>{v=Math.round(+String(v).normalize('NFKC').replace(/[,円\s]/g,''));return v>0&&v<=m?v:0},yen=n=>n.toLocaleString('ja-JP')+'円';
+const PL={r:'冷蔵',f:'冷凍',v:'野菜',t:'常温'},KI={s:'賞味期限',u:'消費期限',m:'めやす'},ME={b:'朝',l:'昼',d:'夜'},WH={s:'🛒 買い物',g:'🍽 外食',c:'🏪 コンビニ',k:'☕ カフェ',o:'📦 その他'};
+const ID=SEC.map(s=>s[0]),of=k=>SEC.find(s=>s[0]===k)||SEC[SEC.length-1],WORDS=SEC.flatMap(s=>s[3].split(' ').filter(Boolean).map(w=>[nk(w),s[0]])).concat([['春雨','ch'],['切り干し大根','ch'],['白滝','da'],['糸こん','da']]);
+const guess=t=>{const k=nk(t);let b='',e=-1,l=0;for(const[w,s]of WORDS){const i=k.lastIndexOf(w);if(i<0)continue;const z=i+w.length;if(z>e||z===e&&w.length>l){e=z;l=w.length;b=s}}if(/^冷凍/.test(k))b='re';return b||'ot'};
+/* 売り場 → 冷蔵庫の場所・期限の種類・はじめから冷蔵庫に入れるか */
+const place=s=>({ya:'v',re:'f',ni:'r',sa:'r',da:'r'}[s]||(s==='ot'||s==='no'?'r':'t')),kind=s=>s==='ya'?'m':s==='ni'||s==='sa'?'u':'s',keep=s=>['ya','ni','sa','da','pa','re','ot'].includes(s);
+/* 材料の言葉: 名前|当てる言葉|当てない言葉 */
+const ING={};`豚肉|豚 ぶた|ひき 挽 豚汁 豚まん
+鶏肉|鶏 とり肉 鳥肉 ささみ 手羽 チキン|ひき 挽 ガラ がら だし 卵
+牛肉|牛|乳 ひき 挽 牛丼 牛蒡
+ひき肉|ひき肉 挽肉 挽き肉 ひきにく ミンチ|
+ベーコン・ハム|ベーコン ハム|ハムスター ハンバーグ
+ソーセージ|ウインナー ウィンナー ソーセージ|
+鮭|鮭 しゃけ サーモン 生さけ|フレーク
+さば|さば サバ 鯖|缶
+白身魚|たら タラ 鱈 白身|たらこ タラコ
+ぶり|ぶり ブリ 鰤|ブリトー
+えび|えび エビ 海老|えびせん
+いか|いか イカ|すいか スイカ
+あさり|あさり アサリ|
+ツナ缶|ツナ|
+さば缶|さば缶 サバ缶 鯖缶|
+ちくわ|ちくわ 竹輪|
+卵|卵 たまご 玉子 タマゴ|豆腐 サンド
+豆腐|豆腐 とうふ|卵豆腐 たまご豆腐
+厚揚げ|厚揚げ|
+油揚げ|油揚げ 油あげ あぶらあげ|
+納豆|納豆 なっとう|
+牛乳|牛乳|
+チーズ|チーズ|ケーキ
+キムチ|キムチ|鍋の素
+玉ねぎ|玉ねぎ たまねぎ 玉葱 新玉|
+ねぎ|ねぎ ネギ 葱|玉ねぎ たまねぎ 玉葱
+にんじん|にんじん 人参 ニンジン|ジュース
+じゃがいも|じゃがいも ジャガイモ じゃが芋 メークイン 男爵|
+さつまいも|さつまいも サツマイモ さつま芋|
+里芋|里芋 さといも|
+大根|大根 だいこん|切り干し 切干
+白菜|白菜 はくさい|漬
+キャベツ|キャベツ|
+レタス|レタス サニーレタス|
+トマト|トマト|缶 ジュース ソース ケチャップ
+トマト缶|トマト缶 ホールトマト カットトマト|
+きゅうり|きゅうり キュウリ 胡瓜|
+なす|なす ナス 茄子|
+ピーマン|ピーマン パプリカ|
+ブロッコリー|ブロッコリー|
+ほうれん草|ほうれん草 ほうれんそう|
+小松菜|小松菜 こまつな|
+もやし|もやし モヤシ|
+にら|にら ニラ 韮|
+ごぼう|ごぼう ゴボウ 牛蒡|茶
+れんこん|れんこん レンコン 蓮根|
+かぼちゃ|かぼちゃ カボチャ 南瓜|
+きのこ|きのこ しめじ えのき まいたけ 舞茸 しいたけ 椎茸 エリンギ マッシュルーム|
+アボカド|アボカド|
+わかめ|わかめ ワカメ|
+しらたき|しらたき 糸こん 白滝|
+春雨|春雨 はるさめ|
+切り干し大根|切り干し 切干|
+うどん|うどん|カップ
+そば|そば 蕎麦|焼きそば やきそば 中華そば カップ
+焼きそばめん|焼きそば やきそば 中華めん 蒸しめん|カップ パン
+そうめん|そうめん 素麺|
+パスタ|パスタ スパゲッティ スパゲティ マカロニ|ソース
+食パン|食パン|
+もち|もち 餅|もち麦 もち豚 もち米 もち粉
+カレールー|カレールー カレールウ カレー粉|
+シチュールー|シチュールー シチュールウ シチューの素|`.split('\n').forEach(l=>{const[n,a,b]=l.split('|');ING[n]=[a.split(' ').map(nk),(b||'').split(' ').filter(Boolean).map(nk)]});
+/* 冷蔵庫の名前 t が、材料 z（A/B はどちらでも）に当たるか */
+const hit=(z,t)=>{const k=nk(t);return z.split('/').some(a=>{const g=ING[a];if(g)return g[0].some(w=>k.includes(w))&&!g[1].some(w=>k.includes(w));const n=nk(a);return n&&(k===n||n.length>1&&k.includes(n)||k.length>1&&n.includes(k))})};
+/* 料理: 名前|材料（*は、なくても作れる） 。ごはん・調味料・油は書かない。番号では保存しないので、足す場所は自由 */
+const DISH=`肉じゃが|豚肉/牛肉 じゃがいも 玉ねぎ *にんじん *しらたき
+豚のしょうが焼き|豚肉 玉ねぎ *キャベツ
+豚キムチ|豚肉 キムチ *もやし *にら
+回鍋肉（ホイコーロー）|豚肉 キャベツ ピーマン *ねぎ
+豚バラ大根|豚肉 大根
+豚汁|豚肉 大根 にんじん *ごぼう *豆腐 *ねぎ
+豚しゃぶサラダ|豚肉 レタス/もやし *トマト *きゅうり
+白菜と豚肉の重ね蒸し|豚肉 白菜 *きのこ
+ゴマだれ豚もやし|豚肉 もやし
+お好み焼き|豚肉 キャベツ 卵
+とんぺい焼き|豚肉 卵 *キャベツ
+牛丼|牛肉 玉ねぎ
+青椒肉絲（チンジャオロース）|牛肉/豚肉 ピーマン
+すき焼き風の煮もの|牛肉 豆腐 ねぎ *白菜 *しらたき *きのこ
+牛肉とごぼうの炒め煮|牛肉 ごぼう
+ハヤシライス風の煮こみ|牛肉 玉ねぎ トマト缶 *きのこ
+親子丼|鶏肉 卵 玉ねぎ/ねぎ
+鶏の照り焼き|鶏肉 *ねぎ
+鶏のからあげ|鶏肉 *レタス
+鶏のトマト煮|鶏肉 トマト缶 玉ねぎ *きのこ
+鶏肉とブロッコリーの炒めもの|鶏肉 ブロッコリー
+鶏と大根の煮もの|鶏肉 大根
+筑前煮|鶏肉 にんじん ごぼう れんこん *里芋 *きのこ
+チキンのチーズ焼き|鶏肉 チーズ *トマト
+鶏のねぎ塩炒め|鶏肉 ねぎ
+棒々鶏（バンバンジー）|鶏肉 きゅうり *トマト
+クリームシチュー|鶏肉 じゃがいも 玉ねぎ にんじん シチュールー *牛乳 *ブロッコリー
+カレーライス|豚肉/鶏肉/牛肉 じゃがいも 玉ねぎ にんじん カレールー
+キーマカレー|ひき肉 玉ねぎ カレールー *トマト *なす
+ドライカレー|ひき肉 玉ねぎ にんじん カレールー *ピーマン
+ハンバーグ|ひき肉 玉ねぎ *卵
+豆腐ハンバーグ|ひき肉 豆腐 *玉ねぎ
+麻婆豆腐|ひき肉 豆腐 *ねぎ
+麻婆なす|ひき肉 なす *ねぎ
+麻婆春雨|ひき肉 春雨 *にら
+そぼろ丼|ひき肉 卵
+ピーマンの肉づめ|ひき肉 ピーマン *玉ねぎ
+ロールキャベツ|ひき肉 キャベツ 玉ねぎ
+ギョーザ|ひき肉 キャベツ/白菜 にら
+ミートソースパスタ|ひき肉 玉ねぎ トマト缶 パスタ
+ガパオ風ごはん|ひき肉/鶏肉 ピーマン 卵 *玉ねぎ
+かぼちゃのそぼろ煮|かぼちゃ ひき肉
+大根のそぼろ煮|大根 ひき肉
+タコライス|ひき肉 レタス トマト チーズ
+鮭のホイル焼き|鮭 きのこ *玉ねぎ
+鮭のちゃんちゃん焼き|鮭 キャベツ *もやし *にんじん
+鮭のムニエル|鮭 *ブロッコリー
+鮭のクリーム煮|鮭 牛乳 ほうれん草/ブロッコリー *玉ねぎ
+さばのみそ煮|さば *ねぎ
+さばの塩焼き|さば *大根
+ぶり大根|ぶり 大根
+ぶりの照り焼き|ぶり *ねぎ
+たらの湯豆腐|白身魚 豆腐 白菜 *きのこ
+白身魚の野菜あんかけ|白身魚 玉ねぎ にんじん *ピーマン
+えびチリ|えび ねぎ
+えびとブロッコリーのマヨ炒め|えび ブロッコリー
+いかと大根の煮もの|いか 大根
+あさりの酒蒸し|あさり *ねぎ
+さば缶の大根煮|さば缶 大根
+さば缶のトマト煮|さば缶 トマト缶 玉ねぎ
+肉豆腐|豚肉/牛肉 豆腐 玉ねぎ/ねぎ
+豆腐チゲ|豆腐 キムチ *豚肉 *卵 *ねぎ
+揚げだし豆腐|豆腐 *大根
+厚揚げと野菜の炒めもの|厚揚げ キャベツ/小松菜/もやし *豚肉
+厚揚げの煮もの|厚揚げ *大根 *小松菜
+野菜炒め|キャベツ/もやし にんじん/ピーマン *豚肉 *玉ねぎ
+にらたま|にら 卵 *豚肉
+トマトと卵の炒めもの|トマト 卵
+ほうれん草とベーコンのソテー|ほうれん草 ベーコン・ハム *卵
+オムライス|卵 玉ねぎ *鶏肉 *ベーコン・ハム
+チャーハン|卵 ねぎ/玉ねぎ *ベーコン・ハム
+スペイン風オムレツ|卵 じゃがいも 玉ねぎ *ベーコン・ハム
+だし巻き卵|卵
+茶わん蒸し|卵 *鶏肉 *きのこ *えび
+ポトフ|ソーセージ じゃがいも にんじん キャベツ *玉ねぎ
+ジャーマンポテト|じゃがいも ソーセージ/ベーコン・ハム 玉ねぎ
+ポテトサラダ|じゃがいも きゅうり *ベーコン・ハム *卵
+グラタン|牛乳 チーズ 玉ねぎ じゃがいも/パスタ *鶏肉 *ブロッコリー
+ミネストローネ|トマト缶 玉ねぎ にんじん *キャベツ *ベーコン・ハム
+野菜たっぷりスープ|キャベツ 玉ねぎ にんじん *ソーセージ
+かき玉スープ|卵 *ねぎ *わかめ
+豆腐とわかめのみそ汁|豆腐 わかめ *ねぎ
+大根と油揚げのみそ汁|大根 油揚げ
+なすのみそ炒め|なす ピーマン *豚肉
+なすの揚げびたし|なす
+きんぴらごぼう|ごぼう にんじん
+れんこんのきんぴら|れんこん *にんじん
+切り干し大根の煮もの|切り干し大根 にんじん *油揚げ
+小松菜と油揚げの煮びたし|小松菜 油揚げ
+ほうれん草のおひたし|ほうれん草
+もやしのナムル|もやし *にんじん
+ツナと大根のサラダ|ツナ缶 大根
+無限ピーマン風のツナあえ|ピーマン ツナ缶
+キャベツとツナの蒸しサラダ|キャベツ ツナ缶
+春雨サラダ|春雨 きゅうり *ベーコン・ハム *卵
+アボカドとトマトのサラダ|アボカド トマト
+さつまいもの甘煮|さつまいも
+里芋の煮ころがし|里芋
+かぼちゃの煮もの|かぼちゃ
+ちくわときゅうりのあえもの|ちくわ きゅうり
+焼きそば|焼きそばめん キャベツ 豚肉 *もやし *にんじん
+焼きうどん|うどん キャベツ 豚肉/ちくわ *にんじん
+きつねうどん|うどん 油揚げ *ねぎ
+月見うどん|うどん 卵 *ねぎ
+肉うどん|うどん 豚肉/牛肉 *ねぎ
+カレーうどん|うどん カレールー 玉ねぎ *豚肉
+温かいそば|そば *ねぎ *卵
+にゅうめん|そうめん *ねぎ *卵
+カルボナーラ|パスタ ベーコン・ハム 卵 *牛乳 *チーズ
+ナポリタン|パスタ ソーセージ/ベーコン・ハム 玉ねぎ ピーマン
+きのこの和風パスタ|パスタ きのこ *ベーコン・ハム
+ツナとトマトのパスタ|パスタ ツナ缶 トマト/トマト缶
+あさりのパスタ|パスタ あさり
+納豆チャーハン|納豆 卵 *ねぎ
+ピザトースト|食パン チーズ ピーマン/玉ねぎ *ベーコン・ハム
+フレンチトースト|食パン 卵 牛乳
+キムチ鍋|キムチ 豚肉 豆腐 白菜 *きのこ *にら
+寄せ鍋|鶏肉/白身魚 白菜 豆腐 *きのこ *ねぎ
+お雑煮|もち 鶏肉 *にんじん *大根`.split('\n').map(l=>{const[n,z]=l.split('|');return{n,z:z.split(' ')}});
+const need=z=>z.filter(x=>x[0]!=='*'),bare=x=>x.replace(/^\*/,''),label=x=>bare(x).split('/')[0];
+const dish=(S,n)=>{const o=Object.hasOwn(S.di,n)?S.di[n]:0,d=DISH.find(x=>nk(x.n)===nk(n));return o&&o.z.length?{n,z:o.z}:d||{n,z:[]}};
+/* 食べられない: 消費期限をすぎた物は、献立の材料に数えない */
+const over=(x,T)=>x.d&&x.k==='u'&&x.d<T;
+/* 早めに使いたい順の強さ。日付があれば日付、なければ買ってからの日数（肉・魚2日、野菜・ほか5日） */
+function urge(x,T){if(over(x,T))return 0;if(x.d){const n=gap(T,x.d);return n<=0?4:n<=1?3:n<=3?2:n<=5?1:0}if(x.p==='f'||x.p==='t'||!x.b)return 0;const s=guess(x.n),a=gap(x.b,T),l=s==='ni'||s==='sa'?2:s==='ya'||s==='da'?5:9;return a>=l?2:0}
+function check(S,z,T){const L=S.it.filter(x=>!over(x,T));return z.map(q=>{const b=bare(q),h=L.filter(x=>hit(b,x.n));return{z:q,l:h[0]?h[0].n:label(q),opt:q[0]==='*',h,b:S.bu.some(x=>hit(b,x.n))}})}
+const words=s=>String(s||'').split(/[、,，\s]+/).filter(Boolean);
+function ideas(S,T){const no=words(S.no),re={};for(const d in S.pl)for(const e of S.pl[d]){const g=Math.abs(gap(d,T));if(g<=4)re[nk(e.n)]=1}
+  const own=Object.keys(S.di).filter(n=>S.di[n].z.length).map(n=>({n,z:S.di[n].z,own:1})),all=[...own,...DISH.filter(d=>!own.some(o=>nk(o.n)===nk(d.n)))];
+  /* 食べない物: 「豚肉/牛肉」のように、ほかで作れるときは残りだけにする。＊の材料は外すだけ */const ng=a=>no.some(w=>hit(a,w)||nk(a).includes(nk(w)));
+  return all.filter(d=>!no.some(w=>nk(d.n).includes(nk(w)))).map(d=>{const z=d.z.map(q=>{const L=bare(q).split('/').filter(a=>!ng(a));return L.length?(q[0]==='*'?'*':'')+L.join('/'):q[0]==='*'?'':0});return z.includes(0)?null:{...d,z:z.filter(Boolean)}}).filter(Boolean).map(d=>{const c=check(S,d.z,T),r=c.filter(x=>!x.opt),got=r.filter(x=>x.h.length).length,mis=r.length-got,ur=c.reduce((a,x)=>a+Math.max(0,...x.h.map(i=>urge(i,T))),0),sc=got*2-mis*4+ur*2+c.filter(x=>x.opt&&x.h.length).length*.7+(d.own?1.5:0)+Math.min(2,(S.di[d.n]?.c||0)*.4)-(re[nk(d.n)]?9:0);return{n:d.n,own:!!d.own,c,got,mis,ur,sc}})
+   .filter(d=>d.got&&(d.mis<=2)&&d.got>=d.mis).sort((a,b)=>b.sc-a.sc)}
+/* 「牛乳 2本 12/30 198円」→ 名前・数・期限・値段 */
+function parse(l,T){let s=l.normalize('NFKC').replace(/^[\s・●\-*□☐]+/,'').trim(),d='',q=0,u='',y=0,k='',m;if(!s||/^【.*】$/.test(s)||/^[☑✓✔]/.test(s)||/^(買い物リスト|買うもの|合計)$/.test(s))return null;
+  const mk=(Y,a,b)=>{const t=`${Y}-${pad(a)}-${pad(b)}`;return isD(t)?t:''};
+  if(m=s.match(/(20\d\d)[\/\-年.](\d{1,2})[\/\-月.](\d{1,2})日?/)){d=mk(+m[1],+m[2],+m[3]);if(d)s=s.replace(m[0],' ')}else if(m=s.match(/(\d{1,2})(?:\/|月)(\d{1,2})日?(?:\([日月火水木金土]\))?/)){const Y=+T.slice(0,4);d=mk(Y,+m[1],+m[2]);if(!d||gap(T,d)<-180)d=mk(Y+1,+m[1],+m[2]);if(d)s=s.replace(m[0],' ')}
+  if(m=s.match(/(賞味|消費)(期限)?/)){k=m[1]==='賞味'?'s':'u';s=s.replace(m[0],' ')}s=s.replace(/まで(?=\s|$)/,' ');
+  if(m=s.match(/([\d,]{1,9})円/)){y=num(m[1],999999);s=s.replace(m[0],' ')}s=s.replace(/\s+/g,' ').trim();
+  if(m=s.match(/^(.*?[^\d.])\s*[x×]?(\d{1,3})(本|個|こ|コ|つ|袋|パック|枚|箱|缶|束|玉|丁|切れ|セット|ケース|g|kg|ml|L)$/)||s.match(/^(.+?)\s+[x×]?(\d{1,3})()$/)||s.match(/^(.+?[^\d\s])[x×](\d{1,3})()$/)){if(+m[2]>0){s=m[1].trim();q=+m[2];u=m[3]}}
+  return s?{n:s.slice(0,30),q,u,d,k,y}:null}
+const split=t=>String(t).split(/[\r\n、，]+/).filter(x=>x.trim());
+/* 月の食費: [合計, 分類ごと, 1日あたりの残り, のこり日数(今日をふくむ)] */
+function money(S,mo,T){const L=S.ex.filter(x=>x.d.startsWith(mo)),w={};let t=0;for(const x of L){t+=x.y;w[x.w]=(w[x.w]||0)+x.y}const[Y,M]=mo.split('-').map(Number),last=new Date(Date.UTC(Y,M,0)).getUTCDate(),now=T.startsWith(mo),dd=now?last-+T.slice(8)+1:0;/* 今日使った分は、今日の分から引く前の残りで割る */const td=L.filter(x=>x.d===T).reduce((a,x)=>a+x.y,0),left=S.bud-t;return{t,w,left,dd,day:now&&S.bud?Math.floor((left+td)/dd):0,td,L}}
+/* 買い物の記録: いつも何日おきに買うか（3回以上買った物だけ） */
+function due(S,T){return Object.keys(S.h).filter(n=>{const t=S.h[n].t;if(t.length<3||S.bu.some(b=>nk(b.n)===nk(n)))return 0;const iv=gap(t[0],t[t.length-1])/(t.length-1);return iv>=2&&gap(t[t.length-1],T)>=iv}).slice(0,6)}
+function bought(S,n,y,s,T){const k=Object.keys(S.h).find(x=>nk(x)===nk(n))||n,o=Object.hasOwn(S.h,k)?S.h[k]:(S.h[k]={c:0,t:[],y:0,s});o.c++;if(o.t[o.t.length-1]!==T)o.t.push(T);o.t=o.t.slice(-6);if(y)o.y=y;o.s=s;const K=Object.keys(S.h);if(K.length>200)K.sort((a,b)=>S.h[a].t.at(-1)<S.h[b].t.at(-1)?-1:1).slice(0,K.length-200).forEach(x=>delete S.h[x])}
+const last=(S,n)=>{const k=Object.keys(S.h).find(x=>nk(x)===nk(n));return k?S.h[k].y:0};
+const blank=()=>({it:[],bu:[],pl:{},ex:[],bud:0,h:{},di:{},own:{},no:'',lg:[],n:1,im:0});
+/* 保存・バックアップから読むとき、形のおかしい物は入れない */
+function tidy(v){const S=blank();if(!v||typeof v!=='object')return S;const a=x=>Array.isArray(x)?x:[],s=(x,n)=>typeof x==='string'?x.slice(0,n):'',o=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{},bad=k=>k==='__proto__';let id=1;
+  S.it=a(v.it).filter(x=>x&&s(x.n,30).trim()).slice(0,300).map(x=>({id:id++,n:s(x.n,30),q:num(x.q,999),u:s(x.u,4),d:isD(x.d)?x.d:'',k:KI[x.k]?x.k:'s',p:PL[x.p]?x.p:'r',o:isD(x.o)?x.o:'',b:isD(x.b)?x.b:''}));
+  S.bu=a(v.bu).filter(x=>x&&s(x.n,30).trim()).slice(0,200).map(x=>({id:id++,n:s(x.n,30),q:num(x.q,999),u:s(x.u,4),y:num(x.y,999999),s:ID.includes(x.s)?x.s:'ot',c:x.c?1:0}));
+  S.ex=a(v.ex).filter(x=>x&&isD(x.d)&&num(x.y,9999999)).slice(-3000).map(x=>({id:id++,d:x.d,y:num(x.y,9999999),w:WH[x.w]?x.w:'o'}));S.n=id;
+  for(const d in o(v.pl))if(isD(d)){const L=a(v.pl[d]).filter(e=>e&&s(e.n,30).trim()).slice(0,12).map(e=>({n:s(e.n,30),m:ME[e.m]?e.m:'d',f:e.f?1:0}));if(L.length)S.pl[d]=L}
+  for(const k in o(v.h))if(!bad(k)){const x=o(v.h[k]),t=a(x.t).filter(isD).slice(-6);if(t.length)S.h[k.slice(0,30)]={c:num(x.c,99999)||1,t,y:num(x.y,999999),s:ID.includes(x.s)?x.s:'ot'}}
+  for(const k in o(v.di))if(!bad(k)){const x=o(v.di[k]);S.di[k.slice(0,30)]={z:a(x.z).map(z=>s(z,40).trim()).filter(Boolean).slice(0,15),c:num(x.c,9999),l:isD(x.l)?x.l:''}}
+  for(const k in o(v.own))if(!bad(k)&&ID.includes(v.own[k]))S.own[k.slice(0,30)]=v.own[k];
+  S.bud=num(v.bud,9999999);S.no=s(v.no,200);S.lg=a(v.lg).filter(x=>Array.isArray(x)&&isD(x[0])).slice(-800).map(x=>[x[0],x[1]?1:0]);S.im=v.im?1:0;return S}
+const $=id=>document.getElementById(id),KEY='benri-shokuji-v1',MAXI=300,MAXB=200;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let S=blank(),T=today(),v='t',mo=T.slice(0,7),op=0,pk=null,mk=null,fin=null,more=5,ek='s',ed=T,keepBuy='',wk=0,undo=null,tm,bad=false;
+try{S=tidy(JSON.parse(localStorage.getItem(KEY)))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));bad=false}catch(e){if(!bad)toast('保存できませんでした。端末の空きを確かめてください');bad=true}};
+const snap=()=>{const o=JSON.stringify(S);return()=>{S=JSON.parse(o);op=0;draw()}};
+function toast(m,u){undo=u||null;$('tm').textContent=m;$('tu').hidden=!u;$('to').hidden=false;clearTimeout(tm);tm=setTimeout(()=>{$('to').hidden=true;undo=null},u?7000:3500)}
+$('tu').onclick=()=>{const f=undo;undo=null;$('to').hidden=true;if(f)f()};
+const I=t=>`<button type="button" class="i" data-tip="${t}" aria-label="説明">i</button>`,B=(a,l,c,x)=>`<button type="button" data-a="${a}"${c?` class="${c}"`:''}${x||''}>${l}</button>`,D=(k,x)=>` data-${k}="${esc(x)}"`;
+const secOf=n=>S.own[nk(n)]||guess(n),cnt=x=>x.q?x.q+(x.u||'こ'):'';
+const badge=x=>{if(x.d){const n=gap(T,x.d);return n<0?[x.k==='u'?'x':'o',-n+'日すぎ']:[n===0?'x':n<=3?'o':n<=7?'y':'g',n===0?'今日まで':n===1?'明日まで':'あと'+n+'日']}const a=x.b?gap(x.b,T):-1;return[urge(x,T)?'o':'n',a<0?'日付なし':a===0?'今日入れた':a+'日前から']};
+const rank=x=>x.d?gap(T,x.d):urge(x,T)?2.5:900-(x.b?gap(x.b,T):0)/100,sorted=()=>S.it.slice().sort((a,b)=>rank(a)-rank(b)||a.id-b.id);
+function toBuy(n,q,u,y){if(S.bu.some(b=>nk(b.n)===nk(n)))return 0;if(S.bu.length>=MAXB)return 0;S.bu.push({id:S.n++,n:n.slice(0,30),q:q||0,u:u||'',y:y||0,s:secOf(n),c:0});return 1}
+function toFridge(n,o={}){if(S.it.length>=MAXI)return 0;const s=secOf(n);S.it.push({id:S.n++,n:n.slice(0,30),q:o.q||0,u:o.u||'',d:o.d||'',k:o.k||kind(s),p:o.p||place(s),o:'',b:T});return 1}
+/* 入れた物のボタン: はじめは例、使うほど自分の物に入れかわる */
+const EXB='牛乳 卵 食パン 豆腐 納豆 玉ねぎ 鶏むね肉 もやし バナナ ヨーグルト'.split(' '),EXF='卵 牛乳 豆腐 玉ねぎ にんじん じゃがいも キャベツ 豚こま 鶏むね肉 ひき肉 もやし きのこ'.split(' ');
+const mine=()=>Object.keys(S.h).sort((a,b)=>S.h[b].c-S.h[a].c||(S.h[a].t.at(-1)<S.h[b].t.at(-1)?1:-1)),chipsOf=ex=>[...mine(),...ex.filter(x=>!mine().some(y=>nk(y)===nk(x)))].slice(0,12);
+const rec=d=>{const g=d.c.filter(x=>!x.opt||x.h.length||x.b);return g.map(x=>x.h.length?`<span class="ok">✓${esc(x.l)}</span>`:x.b?`<span class="li">🛒${esc(x.l)}</span>`:B('need','＋'+esc(x.l),'ms',D('n',x.l))).join('')};
+const card=(d,b)=>`<li class="rc"><b>${d.own?'⭐':''}${esc(d.n)}</b>${d.ur>1?'<em>早めに使える</em>':''}<div class="zs">${rec(d)}</div>${b}</li>`;
+const meals=(d,big)=>(S.pl[d]||[]).map((e,i)=>({e,i})).sort((a,b)=>'bld'.indexOf(a.e.m)-'bld'.indexOf(b.e.m)).map(({e,i})=>{const ms=check(S,dish(S,e.n).z,T).filter(x=>!x.opt&&!x.h.length&&!x.b);return`<li class="ml${e.f?' dn':''}"><small>${ME[e.m]}</small><span><b>${esc(e.n)}</b>${!e.f&&ms.length?`<u>${B('needs','足りない '+ms.map(x=>esc(x.l)).join('・')+' → 買い物へ','ms',D('n',e.n))}</u>`:''}</span>${e.f?'<i>✓</i>':B('made',big?'作った！':'作った','go',D('d',d)+D('i',i))}${B('mx','×','x',D('d',d)+D('i',i)+' aria-label="消す"')}</li>`}).join('');
+const addM=(d,L)=>`<div class="am">${L.split('').map(m=>B('pick','＋ '+ME[m],'gh',D('d',d)+D('m',m))).join('')}</div>`;
+const W={
+t(){const m=money(S,T.slice(0,7),T),u=sorted().filter(x=>urge(x,T)||over(x,T)).slice(0,8),b=S.bu.filter(x=>!x.c).length,id=ideas(S,T).slice(0,3),emp=!S.it.length&&!S.ex.length&&!S.bu.length&&!Object.keys(S.pl).length;
+  const imp=S.im?'':old();if(emp)return`<div class="wel"><b>冷蔵庫・献立・買い物・食費が、ここで全部つながります</b><ol><li>冷蔵庫にある物を入れる</li><li>「作れる料理」から選ぶ</li><li>足りない物が買い物リストに入る</li><li>買い物が終わると、冷蔵庫と食費に自動で入る</li></ol>${B('go','🧊 冷蔵庫に物を入れる','pr',D('v','f'))}${B('demo','✏️ 見本を入れてためす','gh')}</div>${imp}`;
+  return`${imp}<button type="button" class="mon" data-a="go" data-v="m"><small>${+T.slice(5,7)}月の食費</small>${S.bud?`<b class="${m.left<0?'ng':''}">${m.left<0?'予算を '+yen(-m.left)+' オーバー':'あと '+yen(m.left)}</b><span>${m.left<0?'使った '+yen(m.t):`今日は ${yen(Math.max(0,m.day))} までが目安${m.td?`（今日 ${yen(m.td)} 使用）`:''}`}</span>`:`<b>${yen(m.t)}</b><span>予算を決めると、1日いくらまでかが出ます</span>`}</button>
+  <h3>⏰ 早めに使う ${I('期限が5日以内の物と、日付がなくて、買ってから日がたった物です（肉・魚は2日、野菜や卵・牛乳は5日）。食べられるかどうかを決めるものではないので、見た目やにおいも確かめてください。')}</h3><div class="cs">${u.map(x=>{const g=badge(x);return B('see',`${esc(x.n)}<small>${g[1]}</small>`,'ug '+g[0],D('i',x.id))}).join('')||'<p class="em">いまは、ありません 👌</p>'}</div>
+  <h3>🍳 きょうのごはん ${I('今日食べる予定の料理です。「作った！」をおすと、使い切った材料を選んで、冷蔵庫から減らせます。')}</h3><ul>${meals(T,1)}</ul>${addM(T,'bld')}
+  <h3>💡 今ある物で作れる ${I('冷蔵庫の中身から、早く使いたい物が入っていて、足りない物が少ない料理を上から出します。✓は家にある物、＋は足りない物で、おすと買い物リストに入ります。ごはん・油・調味料は、家にあるものとして数えません。')}</h3><ul>${id.map(d=>card(d,B('set','今日の夜はこれ','go',D('d',T)+D('m','d')+D('n',d.n)))).join('')||`<li class="em">${S.it.length?'肉・魚・卵・野菜などを足すと、料理が出ます。':'冷蔵庫に物を入れると、料理が出ます。'}</li>`}</ul>${id.length?B('pick','ほかの料理も見る','gh w',D('d',T)+D('m','d')):''}
+  ${B('go',`🛒 買い物リスト ${b?'（'+b+'こ）':''}`,'pr w',D('v','b'))}`},
+f(){const L=sorted(),mm=T.slice(0,7),g=S.lg.filter(x=>x[0].startsWith(mm));return`<form data-f="fr" class="fm"><input name="t" type="text" maxlength="500" autocomplete="off" enterkeyhint="done" placeholder="牛乳 12/30、卵 10個" aria-label="冷蔵庫に入れる物"><button>入れる</button></form><p class="nt">日付も数も、書かなくてOK ${I('「牛乳 2本 12/30」のように、数や期限をいっしょに書けます。「、」で区切ると、まとめて入ります。日付を書かないときは、入れてから何日たったかを出します。')}</p>
+  <div class="cs sc">${chipsOf(EXF).map(n=>{const on=S.it.some(x=>nk(x.n)===nk(n));return B('fq',(on?'✓ ':'＋ ')+esc(n),on?'on':'',D('n',n))}).join('')}</div>
+  <h3>中身 ${L.length}こ ${I('早く使いたい順にならびます。おすと、使い切った・期限・場所などのボタンが開きます。赤い「消費期限」をすぎた物は、献立の材料に入れません。')}</h3><ul>${L.map(item).join('')||'<li class="em">上のボタンか、名前を書いて入れてください。</li>'}</ul>${g.length?`<p class="nt">今月: 使い切った ${g.filter(x=>x[1]).length}こ・すてた ${g.filter(x=>!x[1]).length}こ</p>`:''}`},
+b(){const L=S.bu.filter(x=>!x.c),d=S.bu.filter(x=>x.c),du=due(S,T),y=S.bu.reduce((a,x)=>a+(x.y||last(S,x.n)),0),no=S.bu.filter(x=>!(x.y||last(S,x.n))).length;const li=x=>{const o=op===x.id,pr=x.y||last(S,x.n);return`<li class="bi${x.c?' dn':''}"><div class="ln"><button type="button" class="ck" data-a="ck" data-i="${x.id}" role="checkbox" aria-checked="${!!x.c}"><i></i><b>${esc(x.n)}</b><small>${cnt(x)}${pr?` ${x.y?'':'前は'}${yen(pr)}`:''}</small></button>${B('op','✎','x',D('i',x.id)+` aria-expanded="${o}" aria-label="${esc(x.n)}を直す"`)}</div>${o?`<div class="bx"><label>値段（円）${I('この物に、ぜんぶでいくら払うかです。書いておくと、次からは「前は〇円」と出ます。')}<input data-k="y" data-i="${x.id}" type="text" inputmode="numeric" maxlength="7" value="${x.y||''}"></label><label>売り場<select data-k="s" data-i="${x.id}">${SEC.map(s=>`<option value="${s[0]}"${s[0]===x.s?' selected':''}>${s[1]}</option>`).join('')}</select></label>${B('bd','🗑 消す','gh',D('i',x.id))}${B('op','できた','',D('i',x.id))}</div>`:''}</li>`};
+  return`<form data-f="bu" class="fm"><input name="t" type="text" maxlength="500" autocomplete="off" enterkeyhint="done" placeholder="牛乳 2本、卵、パン" aria-label="買う物"><button>足す</button></form>${du.length?`<p class="nt"><b>そろそろ買うころ？</b> ${I('3回以上買った物の、いつもの間かくから出しています。たとえば牛乳を7日おきに買っていたら、前に買った日から7日たつと出ます。')}</p><div class="cs">${du.map(n=>B('bq','＋ '+esc(n),'ug o',D('n',n))).join('')}</div>`:''}
+  <div class="cs sc">${chipsOf(EXB).map(n=>{const on=S.bu.some(x=>nk(x.n)===nk(n)),h=S.it.some(x=>nk(x.n)===nk(n));return B('bq',(on?'✓ ':'＋ ')+esc(n)+(h?'<small>家にある</small>':''),on?'on':'',D('n',n))}).join('')}</div>
+  ${y?`<p class="sum">だいたい <b>${yen(y)}</b>${no?`<small>（値段のない${no}こをのぞく）</small>`:''} ${I('書いた値段と、前に買ったときの値段を足しためやすです。')}</p>`:''}
+  ${SEC.map(s=>{const G=L.filter(x=>x.s===s[0]);return G.length?`<h4>${s[1]}</h4><ul>${G.map(li).join('')}</ul>`:''}).join('')||(d.length?'<p class="em">🎉 全部そろいました！</p>':'<p class="em">買う物を書くか、上のボタンで足してください。</p>')}
+  ${d.length?`<h4>🧺 カゴに入れた</h4><ul>${d.map(li).join('')}</ul>${B('fin','✅ 買い物おわり（'+d.length+'こ）','pr w')}`:''}${L.length?B('send','📤 リストを送る','gh w'):''}`},
+k(){const s=plus(T,wk*7),ds=[...Array(7)].map((_,i)=>plus(s,i)),ms=miss(ds);return`<div class="nv">${B('wk','◀','',D('n',-1)+' aria-label="前の7日"')}<b>${jp(ds[0])}〜${jp(ds[6])}</b>${B('wk','▶','',D('n',1)+' aria-label="次の7日"')}</div>${ms.length?B('week','🛒 足りない物をまとめて買い物へ（'+ms.length+'こ）','pr w'):''}${ds.map(d=>`<section class="dy${d===T?' td':''}"><h4>${d===T?'今日 ':''}${jp(d)}</h4><ul>${meals(d)}</ul>${addM(d,'bld')}</section>`).join('')}`},
+m(){const m=money(S,mo,T),mx=Math.max(1,...Object.values(m.w)),ms=[...Array(6)].map((_,i)=>{const d=new Date(Date.UTC(+mo.slice(0,4),+mo.slice(5)-6+i,1)).toISOString().slice(0,7);return[d,money(S,d,T).t]}),hm=Math.max(1,...ms.map(x=>x[1])),am=[...new Set(S.ex.filter(x=>x.w===ek).map(x=>x.y).reverse())].slice(0,5);
+  return`<div class="nv">${B('mo','◀','',D('n',-1)+' aria-label="前の月"')}<b>${+mo.slice(0,4)}年${+mo.slice(5)}月</b>${B('mo','▶','',D('n',1)+' aria-label="次の月"')}</div><div class="mon"><small>${S.bud?'予算 '+yen(S.bud)+' の残り':'使った食費'}</small><b class="${S.bud&&m.left<0?'ng':''}">${S.bud?(m.left<0?'−':'')+yen(Math.abs(m.left)):yen(m.t)}</b>${S.bud?`<div class="br"><i style="width:${Math.min(100,m.t/S.bud*100)}%"${m.left<0?' class="ng"':''}></i></div><span>使った ${yen(m.t)}${m.dd&&m.left>=0?`・残り${m.dd}日・今日は ${yen(m.day)} まで`:''}</span>`:''}</div>
+  <h3>使ったお金を入れる ${I('外食やコンビニなど、買い物リストを使わなかった分をここで入れます。「買い物おわり」で入れた分は、もう入っているので書かなくて大丈夫です。')}</h3><div class="cs">${Object.keys(WH).map(k=>B('ek',WH[k],k===ek?'on':'',D('k',k))).join('')}</div><form data-f="ex" class="fm e3"><input name="d" type="date" value="${ed}" max="${plus(T,366)}" aria-label="日にち"><input name="y" type="text" inputmode="numeric" maxlength="9" placeholder="850" aria-label="金額（円）" autocomplete="off"><button>入れる</button></form>${am.length?`<div class="cs">${am.map(y=>B('eq',yen(y),'',D('y',y))).join('')}</div>`:''}
+  ${m.t?`<h3>何に使った？ ${I('この月の食費を、入れるときに選んだ種類ごとに足した金額です。')}</h3><ul class="gr">${Object.keys(WH).filter(k=>m.w[k]).sort((a,b)=>m.w[b]-m.w[a]).map(k=>`<li><span>${WH[k]}</span><div class="br"><i style="width:${m.w[k]/mx*100}%"></i></div><b>${yen(m.w[k])}</b></li>`).join('')}</ul>`:''}
+  ${ms.filter(x=>x[1]).length>1?`<h3>月ごと ${I('いま見ている月までの、6か月の食費です。')}</h3><div class="mh">${ms.map(x=>`<div><small>${x[1]?Math.round(x[1]/100)/10+'千':''}</small><i style="height:${x[1]/hm*70}px"></i><span>${+x[0].slice(5)}月</span></div>`).join('')}</div>`:''}
+  <h3>記録 ${I('この月に入れたお金です。×をおすと消えます。')}</h3><ul>${m.L.slice().sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:b.id-a.id).map(x=>`<li class="ex"><small>${jp(x.d)}</small><span>${WH[x.w]}</span><b>${yen(x.y)}</b>${B('xd','×','x',D('i',x.id)+' aria-label="消す"')}</li>`).join('')||'<li class="em">まだありません。</li>'}</ul>`},
+pick(){const L=ideas(S,T),h=Object.keys(S.di).filter(n=>S.di[n].c).sort((a,b)=>S.di[b].c-S.di[a].c).slice(0,8);return`${B('back','◀ もどる','gh')}<h3>${jp(pk.d)} ${ME[pk.m]}のごはん ${I('下の料理から選ぶか、名前を自由に書きます。「カレーの残り」「外食」のように書いても大丈夫です。')}</h3><form data-f="dish"><div class="fm"><input name="t" type="text" maxlength="30" autocomplete="off" enterkeyhint="done" placeholder="料理の名前を書く" aria-label="料理の名前"><button>決める</button></div><input name="z" type="text" maxlength="200" autocomplete="off" placeholder="材料（書かなくてもOK）例: 豚肉、なす" aria-label="材料"><p class="nt">材料も書くと、次から⭐つきで出ます ${I('自分の料理に材料を書いておくと、次からは「作れる料理」に⭐つきで出て、足りない物もわかります。同じ名前で書きなおすと、材料が新しくなります。')}</p></form>${h.length?`<div class="cs">${h.map(n=>B('set',esc(n),'',D('d',pk.d)+D('m',pk.m)+D('n',n))).join('')}</div>`:''}<h3>💡 今ある物で作れる</h3><ul>${L.slice(0,more).map(d=>card(d,B('set','これにする','go',D('d',pk.d)+D('m',pk.m)+D('n',d.n)))).join('')||'<li class="em">冷蔵庫に物を入れると、料理が出ます。</li>'}</ul>${L.length>more?B('more','もっと見る（あと'+(L.length-more)+'）','gh w'):''}${S.it.length?B('ai','🤖 AIに聞く文をコピー','gh w'):''}`},
+made(){return`<h3>「${esc(mk.n)}」おつかれさま！ ${I('使い切った物だけおすと、冷蔵庫から消えます。まだ残っている物は、そのままにします。')}</h3><p class="nt">使い切った物はどれですか？</p><ul>${mk.L.map(x=>`<li><button type="button" class="ck" data-a="mt" data-i="${x.id}" role="checkbox" aria-checked="${!!mk.u[x.id]}"><i></i><b>${esc(x.n)}</b><small>${cnt(x)} ${badge(x)[1]}</small></button></li>`).join('')}</ul>${B('mok','できた','pr w')}${B('mno','やめる','gh w')}`},
+fin(){const L=S.bu.filter(x=>x.c);return`<h3>買い物おわり ${I('ここで決めると、カゴに入れた物がリストから消えて、チェックした物が冷蔵庫に、金額が食費に入ります。')}</h3><label class="tl2"><span>払った金額（円） ${I('レシートの合計です。書いた値段があるときは、足した金額がはじめから入ります。洗剤などをいっしょに買ったときは、その分を引いて書くと、食費だけの記録になります。')}</span><input id="fy" type="text" inputmode="numeric" maxlength="8" placeholder="0" value="${fin.y||''}"></label><p class="nt">冷蔵庫に入れる物に✓ ${I('期限は、書かなくても大丈夫です。日付のボタンは、今日から数えた日にちです。パッケージの日付があるときは、日付の欄で選びます。')}</p><ul>${L.map(x=>{const f=fin.k[x.id];return`<li class="fi"><button type="button" class="ck" data-a="ft" data-i="${x.id}" role="checkbox" aria-checked="${f.on}"><i></i><b>${esc(x.n)}</b><small>${cnt(x)}</small></button>${f.on?`<div class="fd">${[[2,'2日'],[7,'1週間']].map(q=>B('fd',q[1],f.d===plus(T,q[0])?'on':'',D('i',x.id)+D('n',q[0]))).join('')}<input type="date" data-k="fd" data-i="${x.id}" value="${f.d}" aria-label="${esc(x.n)}の期限"></div>`:''}</li>`}).join('')}</ul>${B('fok','✅ 決定','pr w')}${B('back','やめる','gh w')}`}};
+function item(x){const g=badge(x),o=op===x.id;return`<li class="it ${g[0]}"><button type="button" class="hd" data-a="op" data-i="${x.id}" aria-expanded="${o}"><b>${esc(x.n)}</b><small>${cnt(x)} ${PL[x.p]}${x.o?'・開けて'+gap(x.o,T)+'日':''}</small><em>${g[1]}</em></button>${o?`<div class="bx"><p class="ex2">${over(x,T)?'消費期限をすぎています。食べるのはやめておきましょう。':g[0]==='o'&&x.d&&x.d<T&&x.k==='s'?'賞味期限は「おいしく食べられる期限」です。開けていなければ、すぐに食べられなくなるわけではありません。見た目やにおいを確かめて。':''}</p>${B('eat','😋 使い切った','go',D('i',x.id))}${B('bin','🗑 すてた','gh',D('i',x.id))}${x.q>1?B('one','1つ使った（残り'+(x.q-1)+'）','gh',D('i',x.id)):''}${B('opn',x.o?'開けた日を消す':'📂 今日開けた','gh',D('i',x.id))}<label>いつまで ${I('パッケージの日付です。日付のない野菜などは、自分で決めた日を入れても大丈夫です。')}<input type="date" data-k="d" data-i="${x.id}" value="${x.d}"></label><label>日付の種類 ${I('「賞味期限」はおいしく食べられる期限、「消費期限」はすぎたら食べないほうがよい期限です。どちらも、開けていないときの期限です。')}<select data-k="k" data-i="${x.id}">${Object.keys(KI).map(k=>`<option value="${k}"${k===x.k?' selected':''}>${KI[k]}</option>`).join('')}</select></label><label>場所 ${I('どこに置いてあるかです。冷凍にすると、「早めに使う」には日付を入れたときだけ出ます。')}<select data-k="p" data-i="${x.id}">${Object.keys(PL).map(k=>`<option value="${k}"${k===x.p?' selected':''}>${PL[k]}</option>`).join('')}</select></label><label>名前<input type="text" data-k="n" data-i="${x.id}" maxlength="30" value="${esc(x.n)}"></label></div>`:''}</li>`}
+/* その期間の献立で足りない物（同じ物は1回） */
+function miss(ds){const r=[];for(const d of ds)if(d>=T)for(const e of S.pl[d]||[])if(!e.f)for(const x of check(S,dish(S,e.n).z,T))if(!x.opt&&!x.h.length&&!x.b&&!r.includes(x.l))r.push(x.l);return r}
+/* 前からある「冷蔵庫の中身と期限メモ」「買い物リスト」から写す（元は消さない） */
+const ro=k=>{try{return JSON.parse(localStorage.getItem(k))||{}}catch(e){return{}}};
+function old(){const a=(ro('benri-reizouko-v1').it||[]).length,b=(ro('benri-kaimono-v1').items||[]).length+(ro('benri-reizouko-v1').bu||[]).length;return a+b?`<div class="wel"><b>前に入れた物が、このスマホに残っています</b><p>${[a?'冷蔵庫メモ '+a+'こ':'',b?'買い物リスト '+b+'こ':''].filter(Boolean).join('・')}</p>${B('imp','ここに写す','pr')}${B('noi','写さない','gh')}</div>`:''}
+function draw(top){T=today();const c=$('vw'),sc=[...c.querySelectorAll('.sc')].map(e=>e.scrollLeft);c.innerHTML=(pk?W.pick:mk?W.made:fin?W.fin:W[v])();c.querySelectorAll('.sc').forEach((e,i)=>e.scrollLeft=sc[i]||0);document.querySelectorAll('#nav [data-v]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.v===v);if(b.dataset.v==='b'){const n=S.bu.filter(x=>!x.c).length;b.querySelector('i').textContent=n||''}});if(document.activeElement!==$('bud'))$('bud').value=S.bud||'';if(document.activeElement!==$('no'))$('no').value=S.no;save();if(top){const y=$('app').getBoundingClientRect().top;if(y<0)window.scrollBy(0,y-6)}}
+const go=x=>{v=x;pk=mk=fin=null;op=0;draw(1)};
+function setDish(d,m,n){const L=S.pl[d]=S.pl[d]||[];if(L.length>=12){toast('1日に入れられるのは12こまでです');return}L.push({n,m,f:0});const o=Object.hasOwn(S.di,n)?S.di[n]:(S.di[n]={z:[],c:0,l:''});o.c++;const ms=check(S,dish(S,n).z,T).filter(x=>!x.opt&&!x.h.length&&!x.b);pk=null;draw(1);toast(ms.length?`入れました。足りない物は${ms.length}こです`:'入れました')}
+const A={go:b=>go(b.v),see:b=>{v='f';op=+b.i;draw();const e=document.querySelector('#vw [aria-expanded=true]');if(e)e.scrollIntoView({block:'center'})},
+ op:b=>{op=op===+b.i?0:+b.i;draw()},back:()=>{pk=mk=fin=null;draw(1)},more:()=>{more+=10;draw()},wk:b=>{wk=Math.max(-8,Math.min(8,wk+ +b.n));draw()},mo:b=>{mo=new Date(Date.UTC(+mo.slice(0,4),+mo.slice(5)-1+ +b.n,1)).toISOString().slice(0,7);draw()},ek:b=>{ek=b.k;draw()},
+ pick:b=>{pk={d:b.d,m:b.m};more=5;draw(1)},set:b=>setDish(b.d,b.m,b.n),mx:b=>{const u=snap(),L=S.pl[b.d],e=L.splice(+b.i,1)[0];if(!L.length)delete S.pl[b.d];const o=S.di[e.n];if(o&&!e.f){o.c=Math.max(0,o.c-1);if(!o.c&&!o.z.length)delete S.di[e.n]}draw();toast('「'+e.n+'」を消しました',u)},
+ need:b=>{const u=snap();if(toBuy(b.n)){draw();toast('「'+b.n+'」を買い物リストに入れました',u)}else toast('もうリストに入っています')},needs:b=>{const u=snap(),L=check(S,dish(S,b.n).z,T).filter(x=>!x.opt&&!x.h.length&&!x.b);L.forEach(x=>toBuy(x.l));draw();toast(L.length+'こを買い物リストに入れました',u)},week:()=>{const u=snap(),s=plus(T,wk*7),L=miss([...Array(7)].map((_,i)=>plus(s,i)));L.forEach(n=>toBuy(n));draw();toast(L.length+'こを買い物リストに入れました',u)},
+ made:b=>{const e=S.pl[b.d][+b.i],L=[...new Set(check(S,dish(S,e.n).z,T).flatMap(x=>x.h))];if(!L.length){const u=snap();e.f=1;draw();toast('作った印をつけました',u);return}mk={d:b.d,i:+b.i,n:e.n,L,u:{}};draw(1)},mt:b=>{mk.u[b.i]=!mk.u[b.i];draw()},mno:()=>{mk=null;draw(1)},
+ mok:()=>{const u=snap(),e=(S.pl[mk.d]||[])[mk.i];if(e)e.f=1;const n=mk.L.filter(x=>mk.u[x.id]);S.it=S.it.filter(x=>!mk.u[x.id]);n.forEach(()=>S.lg.push([T,1]));const o=S.di[mk.n];if(o)o.l=T;mk=null;draw(1);toast(n.length?n.length+'こを冷蔵庫から消しました':'作った印をつけました',u)},
+ eat:b=>gone(b,1),bin:b=>gone(b,0),one:b=>{const u=snap(),x=S.it.find(i=>i.id===+b.i);x.q--;draw();toast('残り'+cnt(x)+'です',u)},opn:b=>{const x=S.it.find(i=>i.id===+b.i);x.o=x.o?'':T;draw()},
+ fq:b=>{const u=snap(),i=S.it.findIndex(x=>nk(x.n)===nk(b.n));if(i>=0){if(S.it[i].b===T&&!S.it[i].d&&!S.it[i].q){S.it.splice(i,1);draw()}else{op=S.it[i].id;draw();toast('もう入っています')}return}if(!toFridge(b.n))return toast('入れられるのは'+MAXI+'こまでです');draw();toast('「'+b.n+'」を入れました',u)},
+ bq:b=>{const i=S.bu.findIndex(x=>nk(x.n)===nk(b.n)),u=snap();if(i>=0){const x=S.bu.splice(i,1)[0];draw();if(x.y||x.q||x.c)toast('外しました',u)}else{toBuy(b.n);draw()}},ck:b=>{const x=S.bu.find(i=>i.id===+b.i);x.c^=1;S.bu=S.bu.filter(i=>i!==x).concat(x);op=0;draw()},bd:b=>{const u=snap(),x=S.bu.find(i=>i.id===+b.i);S.bu=S.bu.filter(i=>i!==x);op=0;draw();toast('「'+x.n+'」を消しました',u)},
+ fin:()=>{const L=S.bu.filter(x=>x.c);fin={y:L.filter(x=>x.s!=='ni2'&&x.s!=='ku').reduce((a,x)=>a+x.y,0),k:{}};L.forEach(x=>fin.k[x.id]={on:keep(x.s),d:''});draw(1)},ft:b=>{const f=fin.k[b.i];f.on=!f.on;draw()},fd:b=>{const f=fin.k[b.i],d=plus(T,+b.n);f.d=f.d===d?'':d;draw()},
+ fok:()=>{const u=snap(),L=S.bu.filter(x=>x.c);let n=0;for(const x of L){const f=fin.k[x.id];bought(S,x.n,x.y,x.s,T);if(f&&f.on)n+=toFridge(x.n,{q:x.q,u:x.u,d:f.d})}S.bu=S.bu.filter(x=>!x.c);if(fin.y)S.ex.push({id:S.n++,d:T,y:fin.y,w:'s'});const y=fin.y;fin=null;v='t';op=0;draw(1);toast(`おつかれさま！ 冷蔵庫に${n}こ${y?'・食費に'+yen(y):''}入れました`,u)},
+ xd:b=>{const u=snap();S.ex=S.ex.filter(x=>x.id!==+b.i);draw();toast('消しました',u)},eq:b=>spend(+b.y),
+ imp:()=>{const u=snap(),a=ro('benri-reizouko-v1'),k=ro('benri-kaimono-v1');let n=0;for(const x of Array.isArray(a.it)?a.it:[])if(x&&typeof x.n==='string'&&!S.it.some(y=>nk(y.n)===nk(x.n)&&y.d===(x.d||''))){const q=parse('あ '+(x.q||''),T);if(toFridge(x.n,{d:isD(x.d)?x.d:'',k:KI[x.k]?x.k:'',p:PL[x.p]?x.p:'',q:q&&q.q,u:q&&q.u})){n++;if(isD(x.o))S.it.at(-1).o=x.o}}
+  for(const x of[...(Array.isArray(a.bu)?a.bu:[]).filter(x=>x&&!x.c).map(x=>({t:x.n})),...(Array.isArray(k.items)?k.items:[]).filter(x=>x&&!x.d)])if(typeof x.t==='string')n+=toBuy(x.t,x.q>1?x.q:0,x.u,num((x.p||0)*(x.q||1),999999));S.im=1;draw();toast(n+'こ写しました',u)},noi:()=>{S.im=1;draw()},
+ demo:()=>{const u=snap(),f=(n,b,d,o)=>{toFridge(n,{d:d===''?'':plus(T,d),...o});S.it.at(-1).b=plus(T,-b)};f('豚こま',1,1);f('卵',3,9,{q:6,u:'個'});f('キャベツ',6,'');f('玉ねぎ',4,'',{q:3,u:'個'});f('牛乳',2,4);f('豆腐',1,3);f('ごはん',2,'',{p:'f'});S.pl[plus(T,1)]=[{n:'麻婆豆腐',m:'d',f:0}];S.di['麻婆豆腐']={z:[],c:1,l:''};toBuy('ひき肉');toBuy('食パン');S.bud=30000;S.ex.push({id:S.n++,d:T,y:680,w:'g'});if(T.slice(8)!=='01')S.ex.push({id:S.n++,d:plus(T,-1),y:2480,w:'s'});draw();toast('見本を入れました',u)},
+ send:async()=>{const t=btShare();if(navigator.share)try{await navigator.share({text:t});return}catch(e){if(e.name==='AbortError')return}copy(t,'コピーしました。LINEなどにはりつけてください')},
+ ai:()=>{const g=sorted().filter(x=>!over(x,T)),u=g.filter(x=>urge(x,T)),f=x=>x.n+(x.q?`（${cnt(x)}）`:'');copy(`冷蔵庫にある物で作れる料理を3つ考えてください。\n\n【早めに使いたい物】\n${u.map(f).join('、')||'とくになし'}\n\n【ほかにある物】\n${g.filter(x=>!u.includes(x)).map(f).join('、')||'なし'}\n${S.no?`\n【食べない物】\n${S.no}\n`:''}\n【条件】\n・早めに使いたい物を先に使う\n・よくある調味料は使ってよい\n・足りない材料は、最後にまとめて書く`,'コピーしました。AIのアプリにはりつけてください')}};
+function gone(b,e){const u=snap(),x=S.it.find(i=>i.id===+b.i);S.it=S.it.filter(i=>i!==x);S.lg.push([T,e]);op=0;draw();toast(`「${x.n}」を${e?'使い切りました！':'すてた記録にしました'}`,u)}
+function spend(y){const d=isD(ed)?ed:T,u=snap();S.ex.push({id:S.n++,d,y,w:ek});mo=d.slice(0,7);draw();toast(`${jp(d)} ${WH[ek].slice(3).trim()} ${yen(y)}を入れました`,u)}
+$('vw').onclick=e=>{const b=e.target.closest('[data-a]');if(b)A[b.dataset.a](b.dataset)};
+$('nav').onclick=e=>{const b=e.target.closest('[data-v]');if(b){if(b.dataset.v==='m')mo=today().slice(0,7);if(b.dataset.v==='k')wk=0;go(b.dataset.v)}};
+$('vw').addEventListener('submit',e=>{e.preventDefault();const f=e.target,k=f.dataset.f;if(k==='fr'||k==='bu'){const L=split(f.t.value).map(l=>parse(l,T)).filter(Boolean);if(!L.length){toast('名前を書いてください');return}const u=snap();let n=0;for(const x of L)n+=k==='fr'?toFridge(x.n,x):toBuy(x.n,x.q,x.u,x.y);draw();toast(n?n+'こ入れました':'もうリストに入っています',n?u:0);$('vw').querySelector('.fm input').focus({preventScroll:true})}
+ else if(k==='ex'){const y=num(f.y.value,9999999);if(isD(f.d.value))ed=f.d.value;if(!y){toast('金額を書いてください');return}spend(y)}
+ else if(k==='dish'){const n=f.t.value.normalize('NFKC').trim(),z=split(f.z.value).map(x=>x.trim().slice(0,30)).filter(Boolean).slice(0,15);if(!n){toast('料理の名前を書いてください');return}if(z.length){const o=Object.hasOwn(S.di,n)?S.di[n]:(S.di[n]={z:[],c:0,l:''});o.z=z}setDish(pk.d,pk.m,n)}});
+/* 直した所だけ保存。値が変わったときだけ描きなおす（すぐ次のタップを消さないため） */
+$('vw').addEventListener('change',e=>{const t=e.target,k=t.dataset.k;if(t.name==='d'&&isD(t.value)){ed=t.value;return}if(t.id==='fy'){fin.y=num(t.value,9999999);return}if(!k)return;if(k==='fd'){fin.k[t.dataset.i].d=isD(t.value)?t.value:'';return}
+ const x=(k==='y'||k==='s'?S.bu:S.it).find(i=>i.id===+t.dataset.i);if(!x)return;let w=t.value;if(k==='y')w=num(w,999999);if(k==='d'&&w&&!isD(w))return;if(k==='n'){w=w.trim();if(!w)return}if(x[k]===w)return;x[k]=w;if(k==='s'){S.own[nk(x.n)]=w;toast('次からも、この売り場に入れます')}k==='y'||k==='n'?save():draw()});
+$('vw').addEventListener('input',e=>{if(e.target.id==='fy')fin.y=num(e.target.value,9999999)});
+async function copy(t,m){try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();document.execCommand('copy');a.remove()}toast(m)}
+window.btShare=()=>'買い物リスト\n'+(SEC.map(s=>{const L=S.bu.filter(x=>!x.c&&x.s===s[0]);return L.length?'【'+s[1]+'】\n'+L.map(x=>'・'+x.n+(x.q?' '+cnt(x):'')).join('\n')+'\n':''}).join('')||'（まだありません）');
+$('bud').oninput=()=>{S.bud=num($('bud').value,9999999);draw()};$('no').oninput=()=>{S.no=$('no').value.slice(0,200);draw()};
+$('ex').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'benri-shokuji',S})],{type:'application/json'}));a.download='shokuji-'+T+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9e3)};
+$('ir').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const j=JSON.parse(await f.text());if(j.app!=='benri-shokuji')throw 0;const u=snap();S=tidy(j.S);go('t');toast('読みこみました',u)}catch(x){toast('このツールのバックアップではないようです')}};
+let ca=0;$('cl').onclick=()=>{if(!ca){ca=1;$('cl').textContent='もう一度おすと全部消えます';setTimeout(()=>{ca=0;$('cl').textContent='🗑 全部消す'},3000);return}ca=0;$('cl').textContent='🗑 全部消す';const u=snap(),i=S.im;S=blank();S.im=i;go('t');toast('全部消しました',u)};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&T!==today()){ed=today();draw()}});
+draw();
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
