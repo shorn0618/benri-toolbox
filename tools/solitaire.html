@@ -96,7 +96,7 @@ main{padding-top:10px}.h1row h1{font-size:1.3rem}main p.lead{margin:0 0 6px;font
 <p>いまの場面からクリアまでの道を、その場で計算して、つぎの1手を光らせます。うらのカードの中身も使って調べるので、いわば答えを見る方法です。ヒントを使ったゲームは、自己ベストには入りません。うらのカードが全部開いたら、残りを自動でしあげるボタンも出ます。</p>
 <h2>友だちと同じ配りで勝負</h2>
 <p>盤の下に<b>配り番号</b>が出ています。めくり方をそろえて、番号を入れてもらえば、同じカードのならびで時間や手数をくらべられます。途中で閉じても、同じ端末なら続きから遊べます。記録は端末の中だけに残り、どこにも送りません。</p>
-<p>ほかのトランプなら<a href="suijaku.html">神経衰弱</a>、じっくり考えたいなら<a href="nanpure.html">ナンプレ</a>や<a href="mine.html">マインスイーパー</a>もどうぞ。</p>
+<p>もっと考えたい人には、全部のカードが見えている<a href="freecell.html">フリーセル</a>もあります。みんなで遊ぶトランプなら<a href="suijaku.html">神経衰弱</a>、じっくり考えたいなら<a href="nanpure.html">ナンプレ</a>や<a href="mine.html">マインスイーパー</a>もどうぞ。</p>
 </section>
 <div id="related"></div>
 </main>
@@ -204,7 +204,9 @@ $('bd').addEventListener('contextmenu',e=>e.preventDefault());
 /* ---- ボタン ---- */
 $('un').onclick=()=>{const g=st.g;if(!g.h.length||busy)return;clearHint();g.s=de(g.h.pop());g.m++;msg('1手もどしました');draw();save()};
 const later=(x,f)=>{msg(x);busy=true;setTimeout(()=>{busy=false;f()},40)};
-$('hi').onclick=()=>{if(busy||won(S()))return;later('考えています…',()=>{clearHint();const s=S(),r=solve(s,st.g.dr,60000,1500);st.g.hi=1;let m=r&&r[0],t='';
+/* クリアまでの道をおぼえておく。毎回さがしなおすと、ヒントが同じ所を行ったり来たりするため */
+let PL={};const way=(s,ms)=>{const d=st.g.dr,k=x=>d+ser(x);if(PL[k(s)])return PL[k(s)];const r=solve(s,d,60000,ms);if(!r)return null;PL={};let a=s;for(const m of r){PL[k(a)]=m;a=play(a,m,d);if(!a)break}return r[0]};
+$('hi').onclick=()=>{if(busy||won(S()))return;later('考えています…',()=>{clearHint();const s=S(),r=way(s,1500);st.g.hi=1;let m=r,t='';
   if(!m){for(const w of[...s.t.map((q,k)=>q.length>1?['t',k,q[0]+1]:0),['w']]){if(!w||w[0]==='w'&&!s.p)continue;const x=dest(w);if(x){m=x;break}}t=m?'クリアできる道は見つかりませんでした。動かすなら、ここです':s.T.length?'動かせるカードがありません。山札をめくるか、前の手にもどしてみてください':'動かせるカードがありません。前の手にもどしてみてください';if(!m&&s.T.length)m=['d']}
   else{const at=m[0]==='t'?s.t[m[1]][m[2]]:m[0]==='w'?s.T[s.p-1]:m[0]==='f'?m[1]*13+s.f[m[1]]-1:-1,to=m[m.length-1];t=m[0]==='d'?(s.p>=s.T.length?'山札をはじめにもどします':'山札をめくります'):nm(at)+(to==='f'?'を、上の組み札へ':s.t[to].length<2?'を、空いた列へ':'を、'+nm(s.t[to][s.t[to].length-1])+'の下へ')}
   if(m){const h=e=>e&&e.classList.add('hl'),bd=$('bd'),to=m[m.length-1];if(m[0]==='d')h(s.p<s.T.length?EL[s.T[s.p]]:bd.querySelector('[data-s="5"]'));else{if(m[0]==='t')s.t[m[1]].slice(m[2]).forEach(c=>h(EL[c]));else h(EL[m[0]==='w'?s.T[s.p-1]:m[1]*13+s.f[m[1]]-1]);const c=EL[m[0]==='t'?s.t[m[1]][m[2]]:m[0]==='w'?s.T[s.p-1]:0].dataset.c;if(to==='f'){const u=su(+c);h(s.f[u]?EL[u*13+s.f[u]-1]:bd.querySelector(`[data-s="${u}"]`))}else h(s.t[to].length>1?EL[s.t[to][s.t[to].length-1]]:bd.querySelector(`[data-s="${to+6}"]`))}}
