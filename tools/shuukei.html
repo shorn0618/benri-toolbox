@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>アンケート集計・多数決カウンター（無料）｜正の字とグラフを自動で作成 | べんりツール箱</title>
+<meta name="description" content="＋1を押すだけで票を数えて、棒グラフ・円グラフ・正の字と割合の表が自動でできる無料のアンケート集計ツール！Googleフォームの答えを貼ってまとめて集計、複数回答の割合、かくして数えて最後に発表、画像保存も可能。多数決や学級会、レポートに。登録不要です。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.note{font-size:.85rem;color:var(--sub)}
+.opts>div{min-width:0}
+.opts h3{font-size:.95rem;margin:4px 0 0;display:flex;align-items:center;gap:6px}
+.md{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0 12px}
+.md.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.md label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-align:center;min-height:46px;padding:6px 4px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:700;font-size:.9rem;line-height:1.35;cursor:pointer}
+.md small{font-weight:500;font-size:.72rem;color:var(--sub)}
+.md input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0}
+.md label:has(input:checked){background:var(--accent);color:#fff;border-color:var(--accent)}
+.md label:has(input:checked) small{color:#dbeafe}
+.md label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts .md{margin:0}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g2>div{min-width:0}
+.tm{display:flex;align-items:center;gap:6px}
+.opts .tm input{width:100%;min-width:0;font-size:16px}
+.opts select{width:100%;font-size:16px}
+.tm span{flex:none;font-size:.9rem;white-space:nowrap}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.quick button{padding:6px 11px;font-size:.84rem;min-height:36px;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.7rem;font-weight:800;color:#1d4ed8;line-height:1.35;overflow-wrap:anywhere}
+.res .big small{font-size:.95rem;font-weight:600;color:var(--sub)}
+.res .sub{margin:6px 0 0;font-size:.92rem;line-height:1.8}
+.res svg{display:block;width:100%;height:auto;margin:10px 0 2px}
+.res ol,.res ul{margin:8px 0 0;padding-left:1.4em;line-height:1.8;font-size:.95rem}
+.warn{color:#b45309;font-weight:700;line-height:1.6;margin:6px 0 0;font-size:.92rem}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+.tw table{width:100%;border-collapse:collapse;font-size:.9rem}
+.tw th,.tw td{border-bottom:1px solid var(--line);padding:8px;text-align:right;white-space:nowrap}
+.tw th:first-child,.tw td:first-child{text-align:left}
+.tw th{background:#f8fafc;color:var(--sub);font-size:.8rem}
+.tw tr:last-child td{border-bottom:0}
+.tw tr.on td{background:#eff6ff;font-weight:700}
+.md.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g2{align-items:end}
+@media(max-width:350px){.md label{font-size:.8rem}.md small{font-size:.66rem}}
+main{padding-top:10px}.h1row h1{white-space:nowrap;font-size:1.2rem}main p.lead{margin:0 0 6px;font-size:.86rem}.lbl{display:flex;align-items:center;gap:6px;font-size:.84rem;font-weight:700;margin-bottom:4px}.opts .lbl{color:var(--sub)}[hidden]{display:none!important}
+#app{--p:#fff;--t:#1f2328;--h:#eef2f7;--l:#cbd5e1;--a:#1d4ed8;--at:#fff;background:var(--p);color:var(--t);border:1px solid var(--l);border-radius:16px;padding:10px;margin:0 -8px 14px;display:grid;gap:8px}#app.l-kokuban{--p:#1f5d43;--t:#fff;--h:#2f7355;--l:#5b9a7d;--a:#fde047;--at:#1f2328}#app.l-night{--p:#111a2e;--t:#f8fafc;--h:#24304d;--l:#3d4c70;--a:#7dd3fc;--at:#0b1220}#app:not(.l-plain)>.top .i,#app:not(.l-plain)>.lbl .i{color:#fff;border-color:#fff}
+.top{display:flex;align-items:center;gap:8px}.top>b{flex:1;font-size:.95rem}#tt{font-size:1.9rem;line-height:1.1;margin-right:2px;font-variant-numeric:tabular-nums}#app .top button:not(.i){min-height:44px;background:var(--h);color:var(--t);font-weight:700;font-size:.84rem;padding:4px 12px;border:1px solid var(--l)}#app #hb[aria-pressed=true]{background:#f97316;color:#1f2328}#hn{margin:0;font-size:.82rem;font-weight:700;text-align:center}
+#qs{display:grid;gap:6px}.r{display:grid;grid-template-columns:minmax(0,1fr) 38px 54px 78px;gap:5px}#app .r input{height:52px;font-size:16px;margin:0;width:100%;min-width:0;background:#fff;color:#1f2328;border:1px solid var(--l);border-radius:10px;padding:4px 8px}#app .r .nn{text-align:center;font-weight:800;font-size:1.15rem;padding:2px}#app .mn{background:var(--h);color:var(--t);font-size:1.2rem;font-weight:700;padding:0;min-height:52px}#app .pl{background:var(--a);color:var(--at);font-size:1.15rem;padding:0;min-height:52px;touch-action:manipulation;user-select:none;-webkit-user-select:none}.pl.pop{animation:pp .18s}@keyframes pp{50%{transform:scale(1.1)}}#app button:disabled{opacity:.45}
+.b2{display:grid;grid-template-columns:1fr 1fr;gap:6px}#app .b2 button{background:var(--h);color:var(--t);border:1px solid var(--l);font-weight:700;min-height:46px;font-size:.88rem;padding:4px}#out{display:grid;gap:8px;min-width:0;border-top:1px solid var(--l);padding-top:10px}#wi{margin:0;text-align:center;font-weight:800;overflow-wrap:anywhere}#ch svg{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--l)}#ch [data-tip]{cursor:default}.wr{margin:0;font-size:.82rem;font-weight:700;background:#fff3cd;color:#1f2328;border-radius:8px;padding:6px 10px}
+#app #tb{display:table;width:100%;border-collapse:collapse;margin:0;font-size:.9rem;background:#fff;color:#1f2328;border-radius:8px}#tb td,#tb th{border:0;border-bottom:1px solid #d5dbe3;padding:7px 6px;text-align:right;background:#fff;color:#1f2328;white-space:nowrap;font-variant-numeric:tabular-nums}#tb th:nth-child(2){text-align:left;white-space:normal;overflow-wrap:anywhere;width:55%}
+.sg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:3px;background:#e9eef5;border-radius:12px;padding:3px}#app .sg button,.sg button{min-height:44px;background:transparent;color:#4b5768;font-weight:700;font-size:.86rem;padding:2px}#app .sg [aria-pressed=true],.sg [aria-pressed=true]{background:#fff;color:#1f2328;box-shadow:0 1px 4px #0003}.opts input[type=text],.opts textarea{min-height:46px;font-size:16px;margin:0;width:100%;min-width:0;display:block}.opts textarea{padding:8px;border:1px solid var(--line);border-radius:10px}.cv{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.92rem;min-height:44px}.cv input{width:22px;height:22px;margin:0}details summary{font-weight:700;min-height:44px;display:flex;align-items:center;cursor:pointer}#pg{width:100%;min-height:48px;font-weight:700;margin-top:6px}
+#to{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1f2328;color:#fff;border-radius:999px;padding:10px 18px;font-size:.88rem;z-index:50;width:max-content;max-width:92vw;text-align:center}#tp{position:fixed;background:#1f2328;color:#fff;border-radius:8px;padding:6px 10px;font-size:.84rem;z-index:40;pointer-events:none;max-width:90vw}@media(max-width:350px){.r{grid-template-columns:minmax(0,1fr) 34px 46px 62px}}@media(prefers-reduced-motion:reduce){.pl.pop{animation:none}}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>アンケート集計</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">＋1を押すだけで、グラフと割合が完成！</p>
+<div id="app"><div class="top"><b><span id="tt" role="status">0</span>票</b><button type="button" id="hb"></button><button type="button" class="i" data-tip="押すと票の数とグラフをかくしたまま数えられます。開票のときや、とちゅうの結果を見せたくないときに使い、最後に「結果を発表！」を押します。" aria-label="説明">i</button></div><p id="hn" hidden>いまは数をかくしています。＋1を押すと、票は入ります</p>
+<div class="lbl">選択肢と票 <button type="button" class="i" data-tip="左に選択肢の名前、右の「＋1」を押すたびに1票入ります。まん中の数字は、直接書きかえることもできます。空のままなら0票です。30こまで作れます。" aria-label="説明">i</button></div><div id="qs"></div>
+<div class="b2"><button type="button" id="ad">＋ 選択肢を足す</button><button type="button" id="un">↩ 1票もどす</button></div>
+<div id="out" hidden><p id="wi"></p><div id="ov" class="sg" role="group"><button type="button" data-v="bar">📊 棒</button><button type="button" data-v="pie">🥧 円</button><button type="button" data-v="sei">正 正の字</button></div><div id="ch"></div><p id="wr" class="wr" hidden>「答えた人の数」より票の多い選択肢があります。人数を確かめてください。</p><p id="pn" class="wr" hidden>下の「答えた人の数」を入れると、割合が出ます。</p><table id="tb"></table><div class="b2"><button type="button" id="im">🖼 画像にする</button><button type="button" id="cp">📋 表をコピー</button></div></div></div>
+<div class="opts"><p class="note" style="margin:0">※入力しなかった項目は「0」として計算します。</p>
+<div><div class="lbl"><label for="ti">題名</label> <button type="button" class="i" data-tip="グラフの上に出る題名です。空のままでも大丈夫です。" aria-label="説明">i</button></div><input type="text" id="ti" maxlength="40" placeholder="文化祭でやりたいこと"></div>
+<div><label class="cv"><input type="checkbox" id="mu"> 1人いくつでも選べる</label> <button type="button" class="i" data-tip="1人が2つ以上選べるアンケートのときに付けます。割合は、票の合計ではなく「答えた人の数」で割って出します。" aria-label="説明">i</button><div id="ph" hidden><div class="lbl"><label for="pp">答えた人の数</label> <button type="button" class="i" data-tip="アンケートに答えた人数です。票の合計とはちがいます。空（0）のときは、割合を出しません。" aria-label="説明">i</button></div><div class="tm"><input type="text" id="pp" inputmode="numeric" maxlength="6"><span>人</span></div></div></div>
+<details><summary>📥 答えをまとめて貼って数える</summary><div class="lbl"><label for="pt">答えのリスト</label> <button type="button" class="i" data-tip="1行に1人分の答えを書いて貼ります。Googleフォームの表や、Excelの1列をそのままコピーできます。同じ答えを自動で数えます。「いくつでも」のときは、1行の中を「、」やコンマで区切ってください。" aria-label="説明">i</button></div><textarea id="pt" rows="5" placeholder="カレー&#10;ラーメン&#10;カレー"></textarea><button type="button" id="pg">この答えを数える</button><p class="note">いまの票は、貼った答えの数に置きかわります。</p></details>
+<div><div class="lbl">ならべ方 <button type="button" class="i" data-tip="グラフと表の順番です。票の多い順にしても、円グラフの色は変わりません。" aria-label="説明">i</button></div><div id="os" class="sg" role="group"><button type="button" data-v="0">書いた順</button><button type="button" data-v="1">票の多い順</button></div></div><div><div class="lbl">見た目 <button type="button" class="i" data-tip="票を入れる所の色です。グラフは、印刷や画像で見やすいように、いつも白です。" aria-label="説明">i</button></div><div id="ol" class="sg" role="group"><button type="button" data-v="plain">⚪ シンプル</button><button type="button" data-v="kokuban">🟢 黒板</button><button type="button" data-v="night">🌙 夜</button></div></div><div class="b2"><button type="button" class="ghost" id="z0">票だけ0にする</button><button type="button" class="ghost" id="za">全部消す</button></div></div><div id="to" role="status" hidden></div><div id="tp" hidden></div>
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>黒板の「正」の字を、スマホの中に</h2>
+<p>「カレーがいい人ー？」ぱらぱらと手が上がって、数えているうちに手が下りて、もう一度。やっと書き終えた正の字を見て、だれかが「数、合ってる？」と言う。クラスの多数決や、サークルの行き先決めで、よくある光景です。</p>
+<p>このページは、<b>＋1を押すだけ</b>で票を数え、棒グラフ・円グラフ・正の字と、順位と割合の表まで自動で作ります。</p>
+<h2>使い方は2通り</h2>
+<ul><li><b>その場で数える</b>: 選択肢を書いて、1票ごとに「＋1」を押します。まちがえたら「1票もどす」</li><li><b>集めた答えを貼る</b>: 「答えをまとめて貼って数える」に、1行に1人分の答えを貼ると、同じ答えを自動でまとめます（30種類をこえたら、少ないものは「そのほか」に入ります）。Googleフォームの表の1列を、そのままコピーして使えます</li></ul>
+<p>「かくして数える」を押すと、とちゅうの数が見えなくなります。開票の最後に「結果を発表！」を押すと、グラフがいっぺんに出るので、発表の場面がちょっと盛り上がります。</p>
+<h2>「1人いくつでも」のときの割合に注意</h2>
+<p>複数選べるアンケートでは、割合の出し方が変わります。たとえば20人に聞いて、カレーに15票、ラーメンに10票。合計は25票ですが、<mark class="k">割合は25票ではなく、答えた20人で割ります</mark>。カレーは15÷20＝75%、ラーメンは10÷20＝50%で、足すと100%をこえますが、まちがいではありません。この形を<mark class="t">複数回答</mark>と呼びます。</p>
+<h2>グラフのえらび方</h2>
+<table><tr><th>グラフ</th><th>向いている場面</th></tr><tr><td style="white-space:nowrap">棒グラフ</td><td>どれが多いか、差はどのくらいかを見せたいとき。迷ったらこれ</td></tr><tr><td style="white-space:nowrap">円グラフ</td><td>全体の中での割合を見せたいとき。選択肢が少なく、1人1票のときに</td></tr><tr><td style="white-space:nowrap">正の字</td><td>数えた記録をそのまま残したいとき。学級会の黒板のかわりに</td></tr></table>
+<p>円グラフは、8つ以上あると見分けにくくなるので、多い6つのほかは「そのほか」にまとめます。くわしい数は、下の表で全部見られます。</p>
+<h2>レポートや発表で使うときのコツ</h2>
+<ul><li><b>人数を書く</b>: 「50%」だけでは、2人中1人なのか、200人中100人なのか分かりません。「n＝40」や「40人に聞きました」と、かならずそえましょう</li><li><b>だれに聞いたかを書く</b>: 友だちだけに聞いた結果は、「大学生の意見」とは言えません</li><li><b>順番に気をつける</b>: 選択肢は、上にあるものほど選ばれやすいことがあります。順番を変えて聞くと、かたよりをへらせます</li></ul>
+<h2>よくある質問</h2>
+<h3>割合を足しても100%にならない</h3><p>小数第2位を四捨五入しているので、99.9%や100.1%になることがあります。</p>
+<h3>みんなのスマホから投票できますか？</h3><p>このページは、1台で数える道具です。票や答えは端末の中だけに残り、どこにも送りません。</p>
+<p>平均や中央値など、数字のデータを調べるなら<a href="toukei.html">データの統計計算</a>、くじで決めるなら<a href="kuji.html">くじ引きセット</a>、数だけ数えるなら<a href="counter.html">カウンター</a>もどうぞ。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>選択肢の名前を書きます。</li><li>1票ごとに「＋1」を押します。</li><li>下に出るグラフと表を、画像やコピーで使います。</li></ol>
+  <div class="tips">💡 集めた答えは「まとめて貼って数える」が便利です。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+const $=id=>document.getElementById(id),KEY='benri-shuukei-v1',esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const CO=['#257de0','#f47230','#00b894','#f2a600','#ee7fac','#008a17','#6a4ce2'],OT='#94a3b8',MAX=30;
+let st={ti:'',q:[{t:'',n:0},{t:'',n:0},{t:'',n:0}],mu:0,pp:'',v:'bar',so:0,hi:0,look:'plain',lg:[]},undoT=0;
+const Int=n=>Number.isInteger(n)&&n>=0&&n<100000,han=s=>String(s).replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).replace(/[,，]/g,''),num=s=>Math.min(99999,Math.max(0,Math.floor(+han(s))||0));
+try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&typeof v==='object'){for(const k of['ti','pp'])if(typeof v[k]==='string')st[k]=v[k].slice(0,40);if(Array.isArray(v.q)&&v.q.length&&v.q.length<=MAX&&v.q.every(x=>x&&typeof x.t==='string'&&Int(x.n)))st.q=v.q.map(x=>({t:x.t.slice(0,30),n:x.n}));for(const k of['mu','so','hi'])if([0,1].includes(v[k]))st[k]=v[k];if(['bar','pie','sei'].includes(v.v))st.v=v.v;if(['plain','kokuban','night'].includes(v.look))st.look=v.look;if(Array.isArray(v.lg)&&v.lg.every(i=>Number.isInteger(i)&&i>=0&&i<st.q.length))st.lg=v.lg.slice(-300)}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}},nm=(x,i)=>x.t.trim()||`${i+1}番`,total=()=>st.q.reduce((a,x)=>a+x.n,0),base=()=>st.mu?num(st.pp):total(),pc=n=>{const b=base();return b?(n/b*100).toFixed(1)+'%':'－'};
+/* 名前を書いた、または票が入った選択肢だけを結果に出す */
+const rows=()=>{const a=st.q.map((x,i)=>({i,t:nm(x,i),n:x.n,u:!!x.t.trim()||x.n>0})).filter(x=>x.u);return st.so?a.map((x,k)=>[x,k]).sort((p,q)=>etc(p[0].t)-etc(q[0].t)||q[0].n-p[0].n||p[1]-q[1]).map(p=>p[0]):a},rank=n=>st.q.filter(x=>x.n>n&&!etc(x.t)).length+1;
+const etc=t=>/^そのほか（\d+種類）$/.test(t);const vw=s=>[...s].reduce((a,c)=>a+(/[ -~]/.test(c)?.58:1),0),fit=(s,m)=>{if(vw(s)<=m)return s;let o='';for(const c of s){if(vw(o+c)>m-1)break;o+=c}return o+'…'},T=(x,y,s,z,a='start',w=600,f='#1f2328')=>`<text x="${x}" y="${y}" font-size="${z}" text-anchor="${a}" font-weight="${w}" fill="${f}">${esc(s)}</text>`;
+/* 正の字: 1〜5画 */
+const ST=['M3 4H29','M16 4V29','M16 15H26','M7 14V29','M1 29H31'],sei=(n,x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})" stroke="#1f2328" stroke-width="3" stroke-linecap="round" fill="none"><path d="${ST.slice(0,n).join('')}"/></g>`;
+function chart(){const R=rows(),W=700,ti=st.ti.trim(),b=base(),tot=total(),sub=st.mu?`のべ ${tot}票${num(st.pp)?`・答えた人 ${num(st.pp)}人（1人いくつでも）`:'（1人いくつでも）'}`:`合計 ${tot}票`;let y=16,o='';if(ti){const z=Math.min(32,660/Math.max(1,vw(ti)));o+=T(W/2,y+30,ti,z,'middle',700);y+=46}o+=T(W/2,y+20,sub,24,'middle',500,'#4b5768');y+=44;const mx=Math.max(1,...R.map(x=>x.n));
+  if(st.v==='bar'){for(const x of R){const w=x.n/mx*430;o+=`<g data-tip="${esc(x.t)}: ${x.n}票（${pc(x.n)}）"><rect x="0" y="${y}" width="${W}" height="76" fill="transparent"/>`+T(24,y+26,fit(x.t,24),27)+(w?`<path d="M24 ${y+38}H${(24+Math.max(4,w)-4).toFixed(1)}q4 0 4 4v14q0 4-4 4H24Z" fill="${CO[0]}"/>`:'')+T(24+w+(w?12:0),y+59,`${x.n}票`+(b?`  ${pc(x.n)}`:''),26,'start',700)+'</g>';y+=80}}
+  else if(st.v==='sei'){for(const x of R){const f=Math.floor(x.n/5),r=x.n%5,N=f+(r?1:0),per=13,shown=Math.min(N,per*4),L=Math.max(1,Math.ceil(shown/per)),h=Math.max(50,L*42+10);o+=T(24,y+33,fit(x.t,7),27)+T(676,y+33,`${x.n}`,28,'end',700);for(let k=0;k<shown;k++)o+=sei(k<f?5:r,225+(k%per)*30.5,y+8+(k/per|0)*42,.8);if(N>shown)o+=T(676,y+h-4,'（正の字は260まで）',14,'end',500);y+=h;o+=`<path d="M24 ${y}H676" stroke="#d5dbe3" stroke-width="1.200"/>`;y+=6}}
+  else{/* 円グラフは7つまで。あとは「そのほか」にまとめる。色は選択肢の順で決まり、ならべかえても変わらない */const P=R.filter(x=>x.n),big=P.length>7||P.some(x=>etc(x.t))?P.filter(x=>!etc(x.t)).sort((a,b)=>b.n-a.n).slice(0,6).map(x=>x.i):P.map(x=>x.i),ids=[...big].sort((a,b)=>a-b),S=P.filter(x=>big.includes(x.i)).map(x=>({t:x.t,n:x.n,c:CO[ids.indexOf(x.i)]})),q=P.filter(x=>!big.includes(x.i)).reduce((a,x)=>a+x.n,0);if(q)S.push({t:'そのほか',n:q,c:OT});const cx=190,cy=y+175,r=160;let a=-Math.PI/2;if(!tot)o+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="#e2e8f0"/>`+T(cx,cy+7,'まだ0票です',26,'middle');for(const s of S){const f=s.n/tot,e=a+f*2*Math.PI,p=(z,q)=>`${(cx+q*Math.cos(z)).toFixed(2)} ${(cy+q*Math.sin(z)).toFixed(2)}`,tp=`data-tip="${esc(s.t)}: ${s.n}票（${(f*100).toFixed(1)}%）"`;o+=f>.9999?`<circle ${tp} cx="${cx}" cy="${cy}" r="${r}" fill="${s.c}"/>`:`<path ${tp} d="M${cx} ${cy}L${p(a,r)}A${r} ${r} 0 ${f>.5?1:0} 1 ${p(e,r)}Z" fill="${s.c}" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>`;if(f>=.07){const m=(a+e)/2,[lx,ly]=p(m,f>.9999?0:r*.66).split(' ');o+=`<text x="${lx}" y="${+ly+7}" font-size="25" font-weight="700" text-anchor="middle" fill="#1f2328" stroke="#fff" stroke-width="5" paint-order="stroke">${Math.round(f*100)}%</text>`}a=e}S.forEach((s,k)=>{const Y=y+14+k*50;o+=`<rect x="380" y="${Y}" width="20" height="20" rx="4" fill="${s.c}"/>`+T(410,Y+19,fit(s.t,10),25)+T(410,Y+41,`${s.n}票`,19,'start',500,'#4b5768')});y+=Math.max(350,S.length*50+24);if(st.mu){o+=T(W/2,y+14,'※「いくつでも」のときは、のべ票数の中での割合です',21,'middle',500,'#4b5768');y+=26}}
+  const H=Math.ceil(y+14);return{H,s:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" font-family="'Hiragino Sans','Yu Gothic','Noto Sans JP',sans-serif" role="img" aria-label="集計のグラフ"><rect width="${W}" height="${H}" fill="#fff"/>${o}</svg>`}}
+function win(){const R=rows().filter(x=>!etc(x.t)),m=Math.max(0,...R.map(x=>x.n)),L=R.filter(x=>x.n===m);if(!m)return'まだ票がありません';return L.length===1?`👑 1位は「${L[0].t}」（${m}票）`:`同点 ${m}票: ${L.slice(0,4).map(x=>x.t).join('・')}${L.length>4?`・ほか${L.length-4}つ`:''}`}
+function list(){$('qs').innerHTML=st.q.map((x,i)=>`<div class="r"><input type="text" data-t="${i}" maxlength="30" value="${esc(x.t)}" placeholder="選択肢${i+1}" aria-label="選択肢${i+1}の名前" enterkeyhint="next"><button type="button" class="mn" data-m="${i}" aria-label="${esc(nm(x,i))}を1つへらす">−</button><input type="text" inputmode="numeric" class="nn" data-n="${i}" maxlength="6" aria-label="${esc(nm(x,i))}の票数"><button type="button" class="pl" data-p="${i}" aria-label="${esc(nm(x,i))}に1票"><b>＋1</b></button></div>`).join('');$('ad').hidden=st.q.length>=MAX}
+function nums(skip){$('qs').querySelectorAll('.nn').forEach((e,i)=>{if(e!==skip){e.value=st.hi?'':st.q[i].n||'';e.placeholder=st.hi?'？':'0'}e.readOnly=!!st.hi});$('qs').querySelectorAll('.mn').forEach((b,i)=>b.disabled=!st.q[i].n||!!st.hi)}
+function draw(skip){nums(skip);$('app').className='l-'+st.look;const t=total();$('tt').textContent=t;$('un').disabled=!st.lg.length;$('ph').hidden=!st.mu;$('mu').checked=!!st.mu;$('hb').textContent=st.hi?'🎉 結果を発表！':'🙈 かくして数える';$('hb').setAttribute('aria-pressed',!!st.hi);$('hn').hidden=!st.hi;$('out').hidden=!!st.hi||!rows().length;
+  for(const[id,k]of[['ov','v'],['os','so'],['ol','look']])$(id).querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===String(st[k])));if($('out').hidden)return;$('wi').textContent=win();$('ch').innerHTML=chart().s;const bad=st.mu&&num(st.pp)&&st.q.some(x=>x.n>num(st.pp));$('wr').hidden=!bad;$('tb').innerHTML='<tr><th>順位</th><th>選択肢</th><th>票</th><th>割合</th></tr>'+rows().map(x=>`<tr><td>${x.n&&!etc(x.t)?rank(x.n)+'位':'－'}</td><th>${esc(x.t)}</th><td>${x.n}</td><td>${pc(x.n)}</td></tr>`).join('');$('pn').hidden=!(st.mu&&!num(st.pp))}
+const toast=t=>{$('to').textContent=t;$('to').hidden=false;clearTimeout(undoT);undoT=setTimeout(()=>$('to').hidden=true,2400)};
+$('qs').onclick=e=>{const p=e.target.closest('[data-p]'),m=e.target.closest('[data-m]');if(p){const i=+p.dataset.p;if(st.q[i].n>=99999)return;st.q[i].n++;st.lg.push(i);st.lg=st.lg.slice(-300);p.classList.remove('pop');void p.offsetWidth;p.classList.add('pop');if(navigator.vibrate)try{navigator.vibrate(15)}catch(e){}draw();save()}else if(m){const i=+m.dataset.m;if(st.q[i].n){st.q[i].n--;const k=st.lg.lastIndexOf(i);if(k>=0)st.lg.splice(k,1);draw();save()}}};
+$('qs').oninput=e=>{const t=e.target;if(t.dataset.t!==undefined)st.q[+t.dataset.t].t=t.value;else if(t.dataset.n!==undefined&&!st.hi){st.q[+t.dataset.n].n=num(t.value);st.lg=st.lg.filter(i=>i!==+t.dataset.n)}draw(t);save()};
+$('qs').onkeydown=e=>{if(e.key!=='Enter'||e.isComposing||e.target.dataset.t===undefined)return;e.preventDefault();const i=+e.target.dataset.t;if(i===st.q.length-1&&st.q.length<MAX){st.q.push({t:'',n:0});list();draw();save()}const n=$('qs').querySelector(`[data-t="${i+1}"]`);if(n)n.focus()};
+$('ad').onclick=()=>{if(st.q.length>=MAX)return;st.q.push({t:'',n:0});list();draw();save();$('qs').querySelector(`[data-t="${st.q.length-1}"]`).focus()};
+$('un').onclick=()=>{const i=st.lg.pop();if(i===undefined)return;if(st.q[i].n)st.q[i].n--;draw();save();toast(st.hi?'1票もどしました':`「${nm(st.q[i],i)}」を1票もどしました`)};
+$('hb').onclick=()=>{st.hi=st.hi?0:1;draw();save();if(!st.hi&&!$('out').hidden)$('out').scrollIntoView({behavior:'smooth',block:'start'})};
+for(const k of['ti','pp']){$(k).value=st[k];$(k).oninput=()=>{st[k]=$(k).value;draw();save()}}$('mu').onchange=()=>{st.mu=$('mu').checked?1:0;draw();save()};
+for(const[id,k]of[['ov','v'],['os','so'],['ol','look']])$(id).onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;st[k]=k==='so'?+b.dataset.v:b.dataset.v;draw();save()};
+/* 答えをまとめて貼る。1行に1人分。いくつでものときは「、」「,」「;」で区切る */
+function parse(s,mu){const M=new Map();let p=0;for(const l of s.replace(/\r/g,'').split('\n')){const a=(mu?l.split(/[、,，;；\t]/):[l]).map(x=>x.normalize('NFKC').trim().replace(/^"|"$/g,'').trim()).filter(Boolean);if(!a.length)continue;p++;for(const x of new Set(a)){const k=x.toLowerCase();if(!M.has(k))M.set(k,{t:[...x].slice(0,30).join(''),n:0});M.get(k).n++}}return{p,L:[...M.values()]}}
+$('pg').onclick=()=>{const r=parse($('pt').value,st.mu);if(!r.p)return toast('答えを貼ってから押してください');const old=st.q.filter(x=>x.t.trim()),K=new Map(old.map(x=>[x.t.normalize('NFKC').trim().toLowerCase(),x]));let L=r.L;let nw=old.map(x=>({t:x.t,n:0}));for(const x of L){const o=K.get(x.t.toLowerCase());if(o)nw[old.indexOf(o)].n+=x.n;else nw.push(x)}let cut=0;if(nw.length>MAX)nw=nw.filter(x=>x.n);if(nw.length>MAX){nw.sort((a,b)=>b.n-a.n);const s=nw.slice(MAX-1);cut=s.length;nw.length=MAX-1;nw.push({t:`そのほか（${cut}種類）`,n:s.reduce((a,x)=>a+x.n,0)})}st.q=nw;st.lg=[];if(st.mu){st.pp=String(r.p);$('pp').value=st.pp}st.hi=0;list();draw();save();toast(`${r.p}人分を集計しました`);$('out').scrollIntoView({behavior:'smooth',block:'start'})};
+$('im').onclick=async()=>{const c0=chart(),k=2,u=URL.createObjectURL(new Blob([c0.s.replace('<svg ',`<svg width="700" height="${c0.H}" `)],{type:'image/svg+xml'})),i=new Image();try{await new Promise((r,x)=>{i.onload=r;i.onerror=x;i.src=u})}catch(e){return toast('画像にできませんでした')}const c=document.createElement('canvas');c.width=700*k;c.height=c0.H*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>{if(!b)return toast('画像にできませんでした');const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='shuukei.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),8000);toast('画像にしました')},'image/png')};
+$('cp').onclick=async()=>{const s='順位\t選択肢\t票\t割合\n'+rows().map(x=>[x.n&&!etc(x.t)?rank(x.n):'',x.t,x.n,pc(x.n)].join('\t')).join('\n');let k=0;try{await navigator.clipboard.writeText(s);k=1}catch(e){const a=document.createElement('textarea');a.value=s;document.body.append(a);a.select();try{k=document.execCommand('copy')}catch(e){}a.remove()}toast(k?'コピーしました。Excelなどに貼れます':'コピーできませんでした')};
+window.btShare=()=>st.hi||!total()?'':`${st.ti.trim()||'アンケートの結果'}\n`+rows().slice().sort((a,b)=>b.n-a.n).map(x=>`${x.n&&!etc(x.t)?rank(x.n)+'位 ':''}${x.t}: ${x.n}票（${pc(x.n)}）`).join('\n');
+const twice=(id,t,ask,f)=>{let a=0;$(id).onclick=()=>{if(!a){a=setTimeout(()=>{a=0;$(id).textContent=t},3000);$(id).textContent=ask;return}clearTimeout(a);a=0;$(id).textContent=t;f()}};
+twice('z0','票だけ0にする','もう一度おすと、票が0になります',()=>{st.q.forEach(x=>x.n=0);st.lg=[];draw();save()});twice('za','全部消す','もう一度おすと、全部消えます',()=>{st={...st,ti:'',pp:'',q:[{t:'',n:0},{t:'',n:0},{t:'',n:0}],lg:[],hi:0};$('ti').value=$('pp').value=$('pt').value='';list();draw();save()});
+const tp=$('tp');$('ch').onpointermove=$('ch').onpointerdown=e=>{const g=e.target.closest('[data-tip]');tp.hidden=!g;if(!g)return;tp.textContent=g.dataset.tip;const w=tp.offsetWidth;tp.style.left=Math.max(6,Math.min(innerWidth-w-6,e.clientX-w/2))+'px';tp.style.top=(e.clientY-46)+'px'};$('ch').onpointerleave=()=>tp.hidden=true;addEventListener('scroll',()=>tp.hidden=true,{passive:true});
+list();draw();
+
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
