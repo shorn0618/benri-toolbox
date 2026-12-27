@@ -28,30 +28,23 @@ table.hy th:first-child,table.hy td:first-child{text-align:left}
 
 <p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
 <div class="opts">
-  <label>元の値段
-    <input id="p" type="number" inputmode="numeric" min="0" placeholder="例: 3980"><span class="unit">円</span>
-    <button type="button" class="i" data-tip="割引される前の値段です。値札に書いてある金額をそのまま入れてください。" aria-label="説明">i</button></label>
-  <label>値段の表示
-    <select id="tax"><option value="in">税込の値段</option><option value="ex10">税抜の値段（10%）</option><option value="ex8">税抜の値段（8%・食べ物）</option><option value="ex1">税抜の値段（1%・食べ物 2027年4月から）</option></select>
-    <button type="button" class="i" data-tip="値札が「税込」か「税抜」かを選びます。税抜を選ぶと、レジで払う税込の金額も出します。食べ物・飲み物（お酒と外食をのぞく）は、2027年3月31日まで8%、2027年4月1日から2029年3月31日までは1%です。" aria-label="説明">i</button></label>
-  <label>割引の種類
-    <select id="kind"><option value="pct">〇%オフ</option><option value="wari">〇割引</option><option value="yen">〇円引き</option><option value="second">2点目〇%オフ（半額など）</option><option value="rev">何%オフか調べる</option></select>
-    <button type="button" class="i" data-tip="お店の表示に合わせて選びます。「3割引」は30%オフと同じです。「2点目半額」は、2点目の割引を50%にします。「何%オフか調べる」は、元の値段と割引後の値段から割引率を出します。" aria-label="説明">i</button></label>
-  <label id="d1-row"><span id="d1-lbl">割引</span>
-    <input id="d1" type="number" inputmode="decimal" min="0" step="any"><span class="unit" id="d1-unit">%</span>
-    <button type="button" class="i" id="d1-tip" data-tip="何%安くなるかを入れます。例: 20%オフなら「20」。" aria-label="説明">i</button></label>
+  <label>元の値段 <button type="button" class="i" data-tip="割引される前の値段です。値札に書いてある金額をそのまま入れてください。" aria-label="説明">i</button>
+    <input id="p" type="number" inputmode="numeric" min="0" placeholder="例: 3980"><span class="unit">円</span></label>
+  <label>値段の表示 <button type="button" class="i" data-tip="値札が「税込」か「税抜」かを選びます。税抜を選ぶと、レジで払う税込の金額も出します。食べ物・飲み物（お酒と外食をのぞく）は、2027年3月31日まで8%、2027年4月1日から2029年3月31日までは1%です。" aria-label="説明">i</button>
+    <select id="tax"><option value="in">税込の値段</option><option value="ex10">税抜の値段（10%）</option><option value="ex8">税抜の値段（8%・食べ物）</option><option value="ex1">税抜の値段（1%・食べ物 2027年4月から）</option></select></label>
+  <label>割引の種類 <button type="button" class="i" data-tip="お店の表示に合わせて選びます。「3割引」は30%オフと同じです。「2点目半額」は、2点目の割引を50%にします。「何%オフか調べる」は、元の値段と割引後の値段から割引率を出します。" aria-label="説明">i</button>
+    <select id="kind"><option value="pct">〇%オフ</option><option value="wari">〇割引</option><option value="yen">〇円引き</option><option value="second">2点目〇%オフ（半額など）</option><option value="rev">何%オフか調べる</option></select></label>
+  <label id="d1-row"><span id="d1-lbl">割引</span> <button type="button" class="i" id="d1-tip" data-tip="何%安くなるかを入れます。例: 20%オフなら「20」。" aria-label="説明">i</button>
+    <input id="d1" type="number" inputmode="decimal" min="0" step="any"><span class="unit" id="d1-unit">%</span></label>
   <div class="sec" id="second-box" hidden>
-    <label>2点目の値段
+    <label>2点目の値段 <button type="button" class="i" data-tip="割引される2点目の値段です。同じ商品なら「1点目と同じ」を押してください。ちがう値段のときは、ふつう安いほうが割引になります。" aria-label="説明">i</button>
       <input id="p2" type="number" inputmode="numeric" min="0"><span class="unit">円</span>
-      <button type="button" class="ghost" id="same" style="padding:4px 10px">1点目と同じ</button>
-      <button type="button" class="i" data-tip="割引される2点目の値段です。同じ商品なら「1点目と同じ」を押してください。ちがう値段のときは、ふつう安いほうが割引になります。" aria-label="説明">i</button></label>
+      <button type="button" class="ghost" id="same" style="padding:4px 10px">1点目と同じ</button></label>
   </div>
-  <label id="d2-row">さらに
-    <input id="d2" type="number" inputmode="decimal" min="0" step="any"><span class="unit">%オフ</span>
-    <button type="button" class="i" data-tip="「30%オフからさらに10%オフ」のような重ね割引のときに入れます。ないときは空欄のままでOKです。合わせて40%オフにはならない点に注意。" aria-label="説明">i</button></label>
-  <label>端数の処理
-    <select id="rnd"><option value="floor">切り捨て</option><option value="round">四捨五入</option><option value="ceil">切り上げ</option></select>
-    <button type="button" class="i" data-tip="1円未満の端数をどうするかです。お店では「切り捨て」が多いですが、ちがうこともあります。" aria-label="説明">i</button></label>
+  <label id="d2-row">さらに <button type="button" class="i" data-tip="「30%オフからさらに10%オフ」のような重ね割引のときに入れます。ないときは空欄のままでOKです。合わせて40%オフにはならない点に注意。" aria-label="説明">i</button>
+    <input id="d2" type="number" inputmode="decimal" min="0" step="any"><span class="unit">%オフ</span></label>
+  <label>端数の処理 <button type="button" class="i" data-tip="1円未満の端数をどうするかです。お店では「切り捨て」が多いですが、ちがうこともあります。" aria-label="説明">i</button>
+    <select id="rnd"><option value="floor">切り捨て</option><option value="round">四捨五入</option><option value="ceil">切り上げ</option></select></label>
 </div>
 
 <div class="stats">

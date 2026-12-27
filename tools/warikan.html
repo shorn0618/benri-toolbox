@@ -28,6 +28,15 @@
 .res th:first-child{text-align:left}
 .tr{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 4px;border-bottom:1px solid var(--line);font-size:1.05rem}
 .tr b.amt{margin-left:auto;font-size:1.2rem}
+.main2{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.bigin{display:flex;align-items:center;gap:6px;margin-top:6px}
+.opts .bigin input{width:100%;min-width:0;min-height:50px;font-size:1.3rem;font-weight:700}
+.bigin input::placeholder{font-size:.95rem;font-weight:400}
+.main2:has(#one[hidden]){grid-template-columns:minmax(0,1fr)}
+.lbl2{margin:12px 0 6px;font-weight:700;font-size:.95rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.grp .u{display:flex;align-items:center;gap:4px;white-space:nowrap}
+#p-collect .res td.r{font-size:1.7rem;line-height:1.3}
 </style>
 </head>
 <body>
@@ -42,8 +51,21 @@
 </div>
 <div id="p-collect">
 <p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
+<div class="opts main2">
+  <div><label for="total">合計金額 <button type="button" class="i" data-tip="お店のレシートや旅行の宿代など、みんなで払う金額の合計を入れます。" aria-label="説明">i</button></label><div class="bigin"><input type="number" id="total" inputmode="numeric" min="0" placeholder="例: 25800"> 円</div></div>
+  <div id="one"><label for="g0n">人数 <button type="button" class="i" data-tip="払う人の数です。自分も入れて数えます。" aria-label="説明">i</button></label><div class="bigin"><input type="number" id="g0n" inputmode="numeric" min="0" placeholder="例: 4"> 人</div></div>
+</div>
+<div id="many" hidden>
+<p class="lbl2">払う人のグループ <button type="button" class="i" data-tip="全員同じ金額なら1行でOK。先輩は多め・後輩は少なめにしたいときは行を足して、比率を変えます。比率1.5なら普通の人の1.5倍、0.5なら半分です。比率を全部空欄にすると、全員同じ金額で割ります。" aria-label="説明">i</button></p>
+<div class="rows" id="groups"></div>
+</div>
+<div class="res" id="res" aria-live="polite">
+  <table id="tbl"></table>
+  <p class="note" id="sum"></p>
+</div>
 <div class="opts">
-  <label>合計金額 <button type="button" class="i" data-tip="お店のレシートや旅行の宿代など、みんなで払う金額の合計を入れます。" aria-label="説明">i</button> <input type="number" id="total" inputmode="numeric" min="0" placeholder="例: 25800" style="width:9em"> 円</label>
+  <div><p class="lbl2" style="margin-top:0">人によって金額を変える <button type="button" class="i" data-tip="先輩は多め、後輩は少なめ、のように分けたいときに押します。グループごとに人数と比率（普通の人の何倍払うか）を入れられます。" aria-label="説明">i</button></p>
+  <div class="chips"><button type="button" id="preset" class="ghost">先輩・同期・後輩で分ける</button><button type="button" id="add" class="ghost">＋ グループを追加</button><button type="button" id="same" class="ghost" hidden>全員同じ金額にもどす</button></div></div>
   <label>端数の単位 <button type="button" class="i" data-tip="1人あたりの金額をこの単位でそろえます。100円にすると小銭が減って集金がラクになります。" aria-label="説明">i</button>
     <select id="unit"><option value="1">1円</option><option value="10">10円</option><option value="100" selected>100円</option><option value="500">500円</option><option value="1000">1000円</option></select>
   </label>
@@ -51,21 +73,6 @@
     <select id="mode"><option value="ceil" selected>切り上げ（多めに集める）</option><option value="floor">切り捨て（幹事が足りない分を出す）</option><option value="round">四捨五入</option></select>
   </label>
 </div>
-
-<h2 style="margin-top:1em">払う人のグループ <button type="button" class="i" data-tip="全員同じ金額なら1行でOK。先輩は多め・後輩は少なめにしたいときは行を足して、比率を変えます。比率1.5なら普通の人の1.5倍、0.5なら半分です。比率を全部空欄にすると、全員同じ金額で割ります。" aria-label="説明">i</button></h2>
-<p class="note">全員同じ金額なら1行のままでOK。先輩は多め・後輩は少なめにしたいときは行を足して「比率」を変えます（普通=1、多め=1.5 など）。</p>
-<div class="rows" id="groups" style="margin-top:8px"></div>
-<div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
-  <button id="add" class="ghost">＋ グループを追加</button>
-  <button id="preset" class="ghost">先輩・同期・後輩で分ける</button>
-</div>
-
-<div class="res" id="res">
-  <table id="tbl"></table>
-  <p class="note" id="sum"></p>
-</div>
-<button id="copy">結果をコピー（LINEに貼れる）</button>
-<span id="copied" class="note" style="margin-left:8px"></span>
 </div>
 
 <div id="p-settle" hidden>
@@ -95,11 +102,11 @@
 <div class="ad">広告スペース</div>
 <section class="guide">
 <h2>使い方</h2>
-<p>飲み会やサークルの打ち上げ、旅行の宿代など、みんなでお金を出し合うときに使えます。まず「合計金額」にお店のレシートの金額を入れ、払う人のグループの「人数」を入れると、1人あたりの金額がすぐに表示されます。<mark class="k">全員が同じ金額なら、グループは1行のままで大丈夫です</mark>。</p>
+<p>飲み会やサークルの打ち上げ、旅行の宿代など、みんなでお金を出し合うときに使えます。まず「合計金額」にお店のレシートの金額を入れ、払う人の「人数」を入れると、1人あたりの金額がすぐに表示されます。<mark class="k">全員が同じ金額なら、入れるのはこの2つだけです</mark>。</p>
 <p>「端数の単位」を100円にすると、1人あたりの金額が100円ごとのきりのいい数字になります。小銭のやりとりが減るので、現金で集めるときに便利です。「切り上げ」を選ぶと少し多めに集まり、<mark class="k">余った分は幹事のおつり</mark>になります。「切り捨て」を選ぶと足りない分を幹事が出す形になります。どちらの場合も、結果の下に余りや不足の金額が表示されます。</p>
 
 <h2><mark class="t">傾斜割り勘</mark>（先輩多め・後輩少なめ）のやり方</h2>
-<p>「先輩・同期・後輩で分ける」を押すと、<mark class="t">比率</mark>が1.5・1・0.7の3グループが入ります。人数と比率を好きに変えてください。比率は「普通の人の何倍払うか」という意味で、1.5なら普通の人の1.5倍、0.5なら半分です。社会人と学生、お酒を飲んだ人と飲まない人、などの分け方にも使えます。</p>
+<p>「先輩・同期・後輩で分ける」を押すと、<mark class="t">比率</mark>が1.5・1・0.7の3グループが出ます。それぞれの人数を入れてください。比率も好きに変えられます。比率は「普通の人の何倍払うか」という意味で、1.5なら普通の人の1.5倍、0.5なら半分です。社会人と学生、お酒を飲んだ人と飲まない人、などの分け方にも使えます。</p>
 <h2><mark class="t">立て替え精算</mark>（だれがだれにいくら払う？）</h2>
 <p>旅行では、宿代はAさん、レンタカーはBさん、夕食はCさんのように、別々の人がまとめて払うことがよくあります。そんなときは上の「<b>立て替え精算</b>」タブを開き、メンバー全員の名前と、それぞれが立て替えた金額を入れてください。1人で何回か払ったときは「<b>3000+1200</b>」のように＋でつなげば合計されます。<mark class="k">立て替えていない人も、金額を空欄のまま必ず1行入れてください</mark>。人数に入らないと、その人の負担が計算されません。</p>
 <p>結果には「Aさん → Bさん 2,400円」のような<mark class="t">送金</mark>の一覧が出ます。全員の<mark class="t">差し引き</mark>（立て替えた金額−本当の負担）を計算し、払う人ともらう人をうまく組み合わせて、<mark class="k">送金の回数ができるだけ少なくなる</mark>ようにしています。メンバーが多いと「全員が幹事に払って、幹事が配る」より手間がずっと減ります。お酒を飲んだ人は多めにしたいときは、その人の比率を1.5などにします。比率を全部空欄にすると全員同じ負担です。PayPayなどで送るときは、送金額のまるめを「しない」にすると1円までぴったり精算できます。</p>
@@ -109,7 +116,7 @@
 </main>
 <dialog id="howto" class="help">
   <h2>かんたん使い方</h2>
-  <ol><li>「合計金額」にレシートの金額を入れます。</li><li>払う人数を入れます（全員同じ金額なら1行のままでOK）。</li><li>1人あたりの金額が出たら「結果をコピー」でLINEに貼り付けて集金の連絡ができます。</li></ol>
+  <ol><li>「合計金額」にレシートの金額を入れます。</li><li>払う人数を入れます（自分も入れて数えます）。</li><li>1人あたりの金額が出たら「結果をコピー」でLINEに貼り付けて集金の連絡ができます。</li></ol>
   <div class="tips">💡 何人かが別々に立て替えたときは「立て替え精算」タブへ。全員の立て替えた金額を入れると、だれがだれにいくら払えばいいかが出ます。</div>
   <div class="tips">💡 先輩多め・後輩少なめにしたいときは「先輩・同期・後輩で分ける」を押すと、すぐに傾斜割り勘になります。</div>
   <button class="close">閉じる</button>
@@ -128,11 +135,12 @@ function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','
 
 function render(){
   $('total').value=st.total;$('unit').value=st.unit;$('mode').value=st.mode;
-  $('groups').innerHTML=st.groups.map((g,i)=>`<div class="grp" data-i="${i}">
+  const one=st.groups.length<2;$('one').hidden=!one;$('many').hidden=one;$('same').hidden=one;$('g0n').value=one?st.groups[0].n:'';
+  $('groups').innerHTML=one?'':st.groups.map((g,i)=>`<div class="grp" data-i="${i}">
     <input class="nm" value="${esc(g.name)}" placeholder="名前（例: 先輩）">
-    <label class="u"><input class="n" type="number" inputmode="numeric" min="0" placeholder="例: 4" value="${g.n}"${i===0?' id="g0n"':''}> 人</label>
+    <label class="u"><input class="n" type="number" inputmode="numeric" min="0" placeholder="例: 4" value="${g.n}"> 人</label>
     <label class="u">比率 <input class="w" type="number" inputmode="decimal" min="0" step="0.1" placeholder="例: 1" value="${g.w}"></label>
-    <button class="ghost del" ${st.groups.length<2?'disabled':''}>×</button></div>`).join('');
+    <button type="button" class="ghost del" aria-label="このグループを消す">×</button></div>`).join('');
   calc();
 }
 function rnd(x,u,m){return (m==='ceil'?Math.ceil(x/u-1e-9):m==='floor'?Math.floor(x/u+1e-9):Math.round(x/u))*u}
@@ -172,14 +180,10 @@ $('groups').addEventListener('click',e=>{
   if(!e.target.classList.contains('del')||st.groups.length<2)return;
   st.groups.splice(Number(e.target.closest('.grp').dataset.i),1);render();
 });
-$('add').onclick=()=>{st.groups.push({name:'',n:'',w:''});render()};
-$('preset').onclick=()=>{st.groups=[{name:'先輩',n:2,w:1.5},{name:'同期',n:3,w:1},{name:'後輩',n:3,w:0.7}];render()};
-$('copy').onclick=async()=>{
-  if(!lastText)return;
-  try{await navigator.clipboard.writeText(lastText);$('copied').textContent='コピーしました'}
-  catch{$('copied').textContent='コピーできませんでした'}
-  setTimeout(()=>$('copied').textContent='',2000);
-};
+$('g0n').oninput=e=>{st.groups[0].n=e.target.value;calc()};
+$('add').onclick=()=>{if(st.groups.length<2&&st.groups[0].name==='全員')st.groups[0].name='ふつうの人';st.groups.push({name:'',n:'',w:''});render()};
+$('same').onclick=()=>{const n=st.groups.reduce((a,g)=>a+Math.max(0,Math.floor(parseFloat(g.n)||0)),0);st.groups=[{name:'全員',n:n?String(n):'',w:''}];render()};
+$('preset').onclick=()=>{st.groups=[{name:'先輩',n:'',w:1.5},{name:'同期',n:'',w:1},{name:'後輩',n:'',w:0.7}];render()};
 
 // ===== 立て替え精算 =====
 // 「3000+1200」「3,000 1,200」なども合計する（全角数字もOK）

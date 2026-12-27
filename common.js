@@ -1824,6 +1824,13 @@
     if(m){m.querySelectorAll(FLD).forEach(name);m.addEventListener('focusin',e=>{if(e.target.matches(FLD))name(e.target)});
       m.addEventListener('click',e=>{if(e.target.closest('button,a,'+FLD))return;const f=bad(e.target.closest('label'));if(!f||f.disabled)return;e.preventDefault();if(/^(checkbox|radio)$/.test(f.type))f.click();else f.focus()})}}
 
+  // スマホで説明文が3行以上になるときは、2行だけ出して「つづき」で開く（入力欄をすぐ見せるため）
+  {const ld=isTool&&document.querySelector('main > p.lead');
+    if(ld&&matchMedia('(max-width:600px)').matches&&ld.offsetHeight>parseFloat(getComputedStyle(ld).lineHeight)*2.5){
+      const bx=document.createElement('span'),mb=document.createElement('button');bx.className='lead-t';while(ld.firstChild)bx.appendChild(ld.firstChild);
+      mb.type='button';mb.className='lead-m';mb.textContent='…つづき';mb.setAttribute('aria-label','説明のつづきを見る');
+      mb.addEventListener('click',()=>ld.classList.remove('cut'));ld.append(bx,mb);ld.classList.add('cut')}}
+
   // 入力をこの端末に覚えておく（次に開いたとき続きから。外部には送らない）
   // 行を足すタイプのツールは自分で保存しているので、そのキーを消すだけにする
   const OWN={'dentaku.html':'benri-dentaku-v1','oshikatsu.html':'benri-oshikatsu-v1','fukushu.html':'benri-fukushu-v1','tsuhan.html':'benri-tsuhan-v1','caffeine.html':'benri-caffeine-v1','mokuhyo-ten.html':'benri-mokuhyo-v1','shukatsu.html':'benri-shukatsu-v1','jikanwari.html':'benri-jikanwari-v1','jisshitsu-jikyu.html':'benri-jjikyu-v1','schedule.html':'benri-schedule-v1','sotsugyo-tani.html':'benri-sotsugyo-v1','benkyo-keikaku.html':'benri-benkyo-v1','denki.html':'benri-denki-v1','gpa.html':'benri-gpa-v1','warikan.html':'benri-warikan','shohizei.html':'benri-shohizei','shusseki.html':'benri-shusseki-v1','kyuryobi.html':'benri-kyuryobi-v1','tanka.html':'benri-tanka-v1','counter.html':'benri-counter-v1','osake.html':'benri-osake-v1','subsc.html':'benri-subsc-v1'};
@@ -1839,7 +1846,7 @@
       !/^(button|submit|file|password|hidden)$/.test(el.type)&&(el.id||(el.type==='radio'&&el.name)));
     const keyOf=el=>el.type==='radio'?'r:'+el.name:el.id;
     const bar=document.createElement('div');bar.className='memo';
-    bar.innerHTML='<span class="memo-g"><label><input type="checkbox" class="memo-on"> この端末に入力を覚えておく</label>'+
+    bar.innerHTML='<span class="memo-g"><label><input type="checkbox" class="memo-on"> 端末に入力を覚える</label>'+
       '<button type="button" class="i" data-tip="オンにすると、入れた数字や文字をこのスマホ（パソコン）のブラウザの中だけに保存し、次に開いたときに続きから使えます。インターネットには送りません。共用のパソコンではオフにしてください。" aria-label="説明">i</button></span>'+
       '<span class="memo-g"><button type="button" class="ghost memo-clr">入力を消す</button>'+
       '<button type="button" class="i" data-tip="このページに入れた内容と、覚えておいた内容をまとめて消して、最初の状態にもどします。" aria-label="説明">i</button></span>'+
