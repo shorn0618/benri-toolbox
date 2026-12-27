@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>座席表の作成（無料・登録なし）｜教室・会議・飲み会・結婚式の席次表をスマホで | べんりツール箱</title>
+<meta name="description" content="名前を入れるだけで座席表が完成！教室、会議（ロの字・コの字）、飲み会の長い机、披露宴の席次表に対応。名簿の貼りつけ、席の入れかえ、席替え、先生から見た向き、上座のしるし、画像保存、A4印刷・PDFが無料。登録なし、名前は端末の中だけ。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.note{font-size:.85rem;color:var(--sub)}
+.opts>div{min-width:0}
+.opts h3{font-size:.95rem;margin:4px 0 0;display:flex;align-items:center;gap:6px}
+.md{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0 12px}
+.md.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.md label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-align:center;min-height:46px;padding:6px 4px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:700;font-size:.9rem;line-height:1.35;cursor:pointer}
+.md small{font-weight:500;font-size:.72rem;color:var(--sub)}
+.md input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0}
+.md label:has(input:checked){background:var(--accent);color:#fff;border-color:var(--accent)}
+.md label:has(input:checked) small{color:#dbeafe}
+.md label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts .md{margin:0}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g2>div{min-width:0}
+.tm{display:flex;align-items:center;gap:6px}
+.opts .tm input{width:100%;min-width:0;font-size:16px}
+.opts select{width:100%;font-size:16px}
+.tm span{flex:none;font-size:.9rem;white-space:nowrap}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.quick button{padding:6px 11px;font-size:.84rem;min-height:36px;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.7rem;font-weight:800;color:#1d4ed8;line-height:1.35;overflow-wrap:anywhere}
+.res .big small{font-size:.95rem;font-weight:600;color:var(--sub)}
+.res .sub{margin:6px 0 0;font-size:.92rem;line-height:1.8}
+.res svg{display:block;width:100%;height:auto;margin:10px 0 2px}
+.res ol,.res ul{margin:8px 0 0;padding-left:1.4em;line-height:1.8;font-size:.95rem}
+.warn{color:#b45309;font-weight:700;line-height:1.6;margin:6px 0 0;font-size:.92rem}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+.tw table{width:100%;border-collapse:collapse;font-size:.9rem}
+.tw th,.tw td{border-bottom:1px solid var(--line);padding:8px;text-align:right;white-space:nowrap}
+.tw th:first-child,.tw td:first-child{text-align:left}
+.tw th{background:#f8fafc;color:var(--sub);font-size:.8rem}
+.tw tr:last-child td{border-bottom:0}
+.tw tr.on td{background:#eff6ff;font-weight:700}
+.md.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g2{align-items:end}
+@media(max-width:350px){.md label{font-size:.8rem}.md small{font-size:.66rem}}
+main{padding-top:8px}main p.lead{margin:0 0 6px;font-size:.88rem}[hidden]{display:none!important}.lbl{display:flex;align-items:center;gap:6px;font-size:.84rem;font-weight:700;color:var(--sub);margin-bottom:4px}
+#app{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;margin:0 -8px}#app button:not(.i){touch-action:manipulation}.gh{background:var(--card);color:var(--text);border:1px solid var(--line);font-weight:700}#app button:disabled,.opts button:disabled{opacity:.4}
+.r1{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px}.r1 select{min-height:44px;font-size:16px;font-weight:700;width:100%;min-width:0;text-overflow:ellipsis}.r1 button{min-height:44px;padding:4px 10px;font-size:.86rem;white-space:nowrap}
+#vw{position:relative;height:clamp(200px,33vh,520px);border-radius:14px;box-shadow:0 0 0 1px var(--line);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab}#sv{display:block;position:absolute;inset:0}.nd{cursor:pointer;outline:none}.nd:focus-visible>rect,.tn:focus-visible>*{stroke:#2563eb;stroke-width:5}.tn{cursor:pointer;outline:none}#gv .to>rect{stroke:#f97316;stroke-width:5}
+#em{position:absolute;inset:0;pointer-events:none}#em button{pointer-events:auto;position:absolute;left:50%;transform:translateX(-50%);top:50%;margin-top:-22px;box-shadow:0 2px 8px #0002;background:#fff;color:#1d4ed8;border:1px solid #1d4ed8;font-weight:700;min-height:44px;padding:4px 18px;white-space:nowrap}
+.zz{margin-left:auto;display:flex;gap:4px;flex:none}#app .zz button{min-height:40px;min-width:40px;padding:2px 8px;background:#fff;color:#1f2328;border:1px solid var(--line);font-weight:700;font-size:.8rem;border-radius:10px;white-space:nowrap}@media(max-width:560px){#app:not(.big) #zo,#app:not(.big) #zi{display:none}#app.big .wl .i{display:none}}
+#app.big{position:fixed;inset:0;z-index:60;margin:0;background:var(--bg,#fff);padding:8px 8px calc(8px + env(safe-area-inset-bottom));grid-template-rows:auto auto minmax(0,1fr) auto auto auto}#app.big #vw{height:auto}
+.tlx{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;font-size:.8rem;color:var(--sub);font-weight:700;margin:10px 0}.tlx>span{display:inline-flex;align-items:center;gap:5px}
+.sg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.sg button{background:#fff;color:var(--text);border:1px solid var(--line);min-height:44px;padding:4px 2px;font-size:.86rem}.sg button[aria-pressed=true]{border:2px solid var(--accent);font-weight:700}
+.b2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.b2>*{min-height:46px;padding:4px;font-size:.88rem}.opts .fb{justify-content:center;border:1px solid var(--accent);color:var(--accent);border-radius:8px;cursor:pointer;font-size:.88rem;position:relative}.fb input{position:absolute;inset:0;opacity:0;width:100%;height:100%}.fb:focus-within{outline:3px solid #93c5fd}#cn{margin:0 0 6px;font-size:.86rem}#bx{width:100%;min-height:46px}
+#toast{position:fixed;left:12px;right:12px;top:calc(8px + env(safe-area-inset-top));max-width:480px;margin:0 auto;background:#1f2328;color:#fff;border-radius:14px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;z-index:120;font-size:.9rem;font-weight:700;box-shadow:0 8px 24px #0005;min-height:52px}#toast button{background:transparent;color:#93c5fd;font-weight:700;white-space:nowrap;min-height:40px;padding:4px 6px}#pg{display:none}@media(max-width:350px){#app .tb button{font-size:.72rem}.r1 button{padding:4px 7px;font-size:.8rem}}
+@media print{body>*:not(main),main>*:not(#pg){display:none!important}html,body,main{margin:0!important;padding:0!important;background:#fff!important;max-width:none!important;border:0!important;box-shadow:none!important}#pg{display:block!important}#pg svg{display:block;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+#ty{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}#app #ty button{min-height:44px;padding:2px 0;font-size:.86rem;background:#fff;color:#1f2328;border:1px solid var(--line);white-space:nowrap}#app #ty [aria-pressed=true]{background:#eef4ff;border:2px solid var(--accent);color:#1e3a8a;font-weight:700}
+.ip{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}.wl{display:flex;align-items:center;gap:6px;font-size:.86rem}#wh{margin:0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#wh b{color:#c2410c}.iw{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px}.iw input{min-height:48px;font-size:16px;margin:0;width:100%;min-width:0;border:2px solid #f97316;border-radius:10px;padding:4px 10px}.iw button{min-height:48px;font-weight:700;font-size:1rem;padding:4px 16px}#app #li{background:#fff;color:var(--accent);border:1px solid var(--accent);font-size:.86rem;padding:4px 10px}
+#wt{display:flex;gap:6px;overflow-x:auto;align-items:center;padding:2px 0;min-width:0}#wt span{flex:none;font-size:.78rem;font-weight:700;color:var(--sub)}#app #wt button{flex:none;min-height:44px;padding:4px 12px;background:#fff7ed;color:#7c2d12;border:1px solid #fdba74;border-radius:999px;font-weight:700;font-size:.88rem;max-width:12em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#app #wt [aria-pressed=true]{background:#f97316;color:#1f1300;border-color:#c2410c}
+.tb{display:grid;grid-template-columns:1.1fr 1.1fr 1fr 1.25fr 1fr;gap:4px}#app .tb button{min-height:44px;padding:2px 1px;background:#eef2f7;color:#1f2328;border:1px solid var(--line);font-weight:700;font-size:.82rem;white-space:nowrap}
+.sps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.sp{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}.sp b{text-align:center;font-size:1.1rem;color:#1f2328}.sp button{min-height:44px;padding:0;border-radius:0;background:#eef4ff;color:#1e3a8a;font-size:1.2rem;font-weight:700}
+.opts .tx{width:100%;min-height:46px;font-size:16px;margin:0}.sg.n2{grid-template-columns:repeat(2,minmax(0,1fr))}.sg.n4{grid-template-columns:repeat(4,minmax(0,1fr))}.sg.n5{grid-template-columns:repeat(5,minmax(0,1fr))}#cn{font-weight:700}
+#ed,#ld,#td{width:calc(100% - 24px);max-width:420px;border:0;border-radius:16px;padding:14px;color:var(--text);margin:8vh auto auto}#ld{margin-top:12px}#ed::backdrop,#ld::backdrop,#td::backdrop{background:#0006}#ed h2,#ld h2,#td h2{margin:0 0 8px;font-size:1rem}#et,#eu,#tt{width:100%;min-height:48px;font-size:17px;font-weight:600;margin:0}#ed label.cl{display:block}#ta{width:100%;font-size:16px;line-height:1.6;margin:0}.cl{margin:10px 0 4px;font-size:.82rem;color:var(--sub);line-height:1.5}#co{display:flex;flex-wrap:wrap;gap:6px}#co button{width:38px;height:38px;min-height:38px;padding:0}#co .sm{background:#fff;color:#1f2328;border:1px solid #94a3b8;font-size:.76rem;font-weight:700}#co [aria-pressed=true]{outline:3px solid #1f2328;outline-offset:2px}#lb{display:flex;align-items:center;gap:8px;min-height:44px;margin-top:8px;font-size:.92rem}#lb input{width:22px;height:22px}#ed .b2,#ld .b2,#td .b2{margin-top:8px}#er{width:100%;min-height:44px;margin-top:8px;color:#b91c1c}#kj{width:100%;min-height:44px;margin:0 0 8px}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>座席表を作る</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">名前を入れるだけ。配れる座席表が、すぐできる！</p>
+<div id="app"><div class="r1"><select id="nm" aria-label="座席表をえらぶ"></select><button type="button" id="nb" class="gh">＋ 新しく</button><button type="button" id="un" class="gh">↩ もどす</button></div>
+<div id="ty" role="group" aria-label="形"><button type="button" data-v="kyo">教室</button><button type="button" data-v="kai">会議</button><button type="button" data-v="naga">長い机</button><button type="button" data-v="maru">披露宴</button></div>
+<div id="vw"><svg id="sv" width="100%" height="100%" role="group" aria-label="座席表"><g id="gv"></g></svg><div id="em"><button type="button" id="sm">見本を見る</button></div></div>
+<div class="ip"><div class="wl"><p id="wh" role="status"></p><button type="button" class="i" data-tip="名前を書いて「座る」かEnterをおすと、オレンジのわくの席に座り、わくは次のあき席へ進みます。「新郎友人／佐藤」のように「／」を入れると、前が肩書きになります。" aria-label="説明">i</button><div class="zz"><button type="button" id="zo" aria-label="小さく">−</button><button type="button" id="zi" aria-label="大きく">＋</button><button type="button" id="za">全体</button><button type="button" id="bg"></button></div></div><div class="iw"><input type="text" id="tx" maxlength="80" enterkeyhint="done" autocomplete="off" aria-label="名前"><button type="button" id="ok">座る</button><button type="button" id="li">名簿</button></div></div><div id="wt" hidden></div>
+<div class="tb"><button type="button" id="ew">直す・色</button><button type="button" id="mv"></button><button type="button" id="of">はずす</button><button type="button" id="xs"></button><button type="button" id="mx">まぜる</button></div></div>
+<div class="tlx"><span>うごかす <button type="button" class="i" data-tip="えらんでいる人の席をうつします。「うごかす」をおしてから行き先の席をおします。だれかが座っていたら、2人が入れかわります。オレンジのわくの席を、指で引っぱっても動かせます。" aria-label="説明">i</button></span><span>はずす <button type="button" class="i" data-tip="その人を席から立たせて「まだの人」にします。名前は消えません。" aria-label="説明">i</button></span><span>席を消す <button type="button" class="i" data-tip="机のない場所や、使わない席を消します。画面では×、画像と印刷では何も出ません。もう1回おすと席にもどります。" aria-label="説明">i</button></span><span>まぜる <button type="button" class="i" data-tip="座っている人の席を、くじ引きのように入れかえます。「まだの人」も、あいた席があれば座ります。「直す・色」で固定した人は動きません。" aria-label="説明">i</button></span></div>
+<div class="opts">
+<p id="cn"></p><div><div class="lbl">題 <button type="button" class="i" data-tip="表のいちばん上に大きく出ます。上の切りかえの名前にもなります。" aria-label="説明">i</button></div><input type="text" id="ti" class="tx" maxlength="40" autocomplete="off" placeholder="例: 1年2組、4月の座席表" aria-label="題"></div><div class="sps"><div data-t="kyo"><div class="lbl">たて（行） <button type="button" class="i" data-tip="前から後ろまで、何列分の机があるかです。へらすと、なくなった席の人は「まだの人」になります。" aria-label="説明">i</button></div><div class="sp" id="s-r"><button type="button" data-d="-1" aria-label="たて（行）をへらす">−</button><b></b><button type="button" data-d="1" aria-label="たて（行）をふやす">＋</button></div></div><div data-t="kyo"><div class="lbl">よこ（列） <button type="button" class="i" data-tip="左から右まで、いくつ席があるかです。" aria-label="説明">i</button></div><div class="sp" id="s-c"><button type="button" data-d="-1" aria-label="よこ（列）をへらす">−</button><b></b><button type="button" data-d="1" aria-label="よこ（列）をふやす">＋</button></div></div><div data-t="kai"><div class="lbl">上と下の人数 <button type="button" class="i" data-tip="机の長いほうに、片がわ何人座るかです。コの字のときは下だけになります。" aria-label="説明">i</button></div><div class="sp" id="s-a"><button type="button" data-d="-1" aria-label="上と下の人数をへらす">−</button><b></b><button type="button" data-d="1" aria-label="上と下の人数をふやす">＋</button></div></div><div data-t="kai"><div class="lbl">左と右の人数 <button type="button" class="i" data-tip="机の横がわに、片がわ何人座るかです。いらないときは0にします。" aria-label="説明">i</button></div><div class="sp" id="s-b"><button type="button" data-d="-1" aria-label="左と右の人数をへらす">−</button><b></b><button type="button" data-d="1" aria-label="左と右の人数をふやす">＋</button></div></div><div data-t="naga maru"><div class="lbl">机の数 <button type="button" class="i" data-tip="テーブルの数です。30まで。" aria-label="説明">i</button></div><div class="sp" id="s-t"><button type="button" data-d="-1" aria-label="机の数をへらす">−</button><b></b><button type="button" data-d="1" aria-label="机の数をふやす">＋</button></div></div><div data-t="naga maru"><div class="lbl">1つの机の人数 <button type="button" class="i" data-tip="1つの机に座る人数です。左右に半分ずつ分かれます。" aria-label="説明">i</button></div><div class="sp" id="s-s"><button type="button" data-d="-1" aria-label="1つの机の人数をへらす">−</button><b></b><button type="button" data-d="1" aria-label="1つの机の人数をふやす">＋</button></div></div><div data-t="naga maru"><div class="lbl">よこにならべる数 <button type="button" class="i" data-tip="机を横にいくつならべるかです。たくさんにすると、字が小さくなります。" aria-label="説明">i</button></div><div class="sp" id="s-w"><button type="button" data-d="-1" aria-label="よこにならべる数をへらす">−</button><b></b><button type="button" data-d="1" aria-label="よこにならべる数をふやす">＋</button></div></div><div data-t="maru"><div class="lbl">高砂の席の数 <button type="button" class="i" data-tip="新郎新婦の席の数です。いらないときは0にします。" aria-label="説明">i</button></div><div class="sp" id="s-hd"><button type="button" data-d="-1" aria-label="高砂の席の数をへらす">−</button><b></b><button type="button" data-d="1" aria-label="高砂の席の数をふやす">＋</button></div></div></div>
+<div data-t="kyo"><div class="lbl">机のならび <button type="button" class="i" data-tip="2人用や3人用の机なら、くっつけてならべます。間は通路になります。" aria-label="説明">i</button></div><div id="g" class="sg " role="group"><button type="button" data-v="1">1人ずつ</button><button type="button" data-v="2">2人ずつ</button><button type="button" data-v="3">3人ずつ</button></div></div><div data-t="kyo"><div class="lbl">座らせる順番 <button type="button" class="i" data-tip="名前を続けて入れるときや、名簿で入れるときの順番です。前の席から数えます。あとから変えたときは、下の「前からつめて座りなおす」で並べなおせます。" aria-label="説明">i</button></div><div id="od" class="sg n2" role="group"><button type="button" data-v="r">よこ・左から</button><button type="button" data-v="rb">よこ・右から</button><button type="button" data-v="c">たて・左から</button><button type="button" data-v="cb">たて・右から</button></div></div><div data-t="kyo"><div class="lbl">どちらから見た図 <button type="button" class="i" data-tip="「前が下」は、教だんに立つ先生から見た向きです。席はそのままで、図だけが180度回ります。" aria-label="説明">i</button></div><div id="fl" class="sg n2" role="group"><button type="button" data-v="0">前が上（座る人）</button><button type="button" data-v="1">前が下（先生）</button></div></div><div data-t="kai"><div class="lbl">机の形 <button type="button" class="i" data-tip="ロの字は全員の顔が見える形、コの字は前にスクリーンを置くとき、向かい合いは少ない人数の打ち合わせ向きです。" aria-label="説明">i</button></div><div id="sp" class="sg " role="group"><button type="button" data-v="ro">ロの字</button><button type="button" data-v="ko">コの字</button><button type="button" data-v="men">向かい合い</button></div></div><div data-t="naga maru"><div class="lbl">机の名前 <button type="button" class="i" data-tip="机のまん中に出る名前です。机をおすと、1つずつ好きな名前にも変えられます。" aria-label="説明">i</button></div><div id="nk" class="sg n4" role="group"><button type="button" data-v="1">1・2・3</button><button type="button" data-v="A">A・B・C</button><button type="button" data-v="h">松・竹・梅</button><button type="button" data-v="i">い・ろ・は</button></div></div><div data-t="kai naga maru"><div class="lbl">入口 <button type="button" class="i" data-tip="入口の場所をえらぶと、図に「入口」と、いちばん遠いほうに「上座」のしるしが出ます。" aria-label="説明">i</button></div><div id="en" class="sg n5" role="group"><button type="button" data-v="">なし</button><button type="button" data-v="t">上</button><button type="button" data-v="b">下</button><button type="button" data-v="l">左</button><button type="button" data-v="r">右</button></div></div><div><div class="lbl">前にあるもの <button type="button" class="i" data-tip="前に出る帯の文字です。黒板、スクリーン、ステージなど。空にすると帯が消えます。" aria-label="説明">i</button></div><input type="text" id="fr" class="tx" maxlength="20" autocomplete="off" placeholder="例: スクリーン" aria-label="前にあるもの"></div><div><div class="lbl">名前のうしろ <button type="button" class="i" data-tip="名前に「さん」や「様」をまとめて付けます。高砂の席には付きません。" aria-label="説明">i</button></div><div id="hn" class="sg " role="group"><button type="button" data-v="">なし</button><button type="button" data-v="さん">さん</button><button type="button" data-v="様">様</button></div></div><div><div class="lbl">座りなおす <button type="button" class="i" data-tip="いま座っている人と「まだの人」を、名前を入れた順に、前の席からつめて座らせます。固定した人は動きません。" aria-label="説明">i</button></div><button type="button" id="rs" class="ghost" style="width:100%;min-height:46px">前からつめて座りなおす</button></div><div><div class="lbl">見た目 <button type="button" class="i" data-tip="表の色と文字の形です。印刷のときは、紙の地の色は白になります。" aria-label="説明">i</button></div><div id="lk" class="sg " role="group"><button type="button" data-v="white">⬜ 白</button><button type="button" data-v="soft">🧡 やさしい</button><button type="button" data-v="gold">✨ 上品</button></div></div><div><div class="lbl">画像・印刷 <button type="button" class="i" data-tip="画像は、座席表を1枚の絵にします。印刷はA4の1枚に入るように、向きと大きさを自動で合わせます。印刷の画面でPDFとしても保存できます。" aria-label="説明">i</button></div><div class="b2"><button type="button" id="im">🖼 画像で保存</button><button type="button" id="pr" class="ghost">🖨 印刷・PDF</button></div></div><div><div class="lbl">文にする <button type="button" class="i" data-tip="だれがどの席かを、文にしてコピーします。LINEやメールで送るときに。" aria-label="説明">i</button></div><button type="button" id="cp" class="ghost" style="width:100%;min-height:46px">📋 文でコピー</button></div><div><div class="lbl">バックアップ <button type="button" class="i" data-tip="全部の座席表を1つのファイルにします。機種変更の前や、大事な表があるときに。「読みこむ」では、いまの表を残したまま足します。" aria-label="説明">i</button></div><div class="b2"><button type="button" class="ghost" id="bk">⬇ 全部を保存</button><label class="fb">⬆ 読みこむ<input type="file" id="ir" accept=".json,application/json"></label></div></div><div><div class="lbl">この座席表 <button type="button" class="i" data-tip="写しを作ると、いまの席を残したまま、別の案を試せます。消したときは、すぐなら「元にもどす」で直せますが、ページを閉じるともどせません。" aria-label="説明">i</button></div><div class="b2"><button type="button" id="dp" class="ghost">📄 写しを作る</button><button type="button" id="bx" class="ghost">🗑 この表を消す</button></div></div></div>
+<dialog id="ed"><h2>名前を直す</h2><input type="text" id="et" maxlength="40" autocomplete="off" aria-label="名前"><label class="cl" for="eu">肩書き（名前の上に小さく出ます。なくてもOK）</label><input type="text" id="eu" maxlength="30" autocomplete="off" placeholder="例: 新郎友人、営業部、班長"><p class="cl">席の色（班や部署、食事の注意などの目じるしに）</p><div id="co" role="group" aria-label="席の色"></div><label id="lb"><input type="checkbox" id="el">この席に固定する（まぜても動かない）</label><div class="b2"><button type="button" id="ex" class="ghost">やめる</button><button type="button" id="eo">できた</button></div><button type="button" id="er" class="ghost">この人を表から消す</button></dialog>
+<dialog id="ld"><h2>名簿でまとめて座らせる</h2><button type="button" id="kj" class="ghost">くじ引きセットの名簿を使う</button><textarea id="ta" rows="8" placeholder="佐藤&#10;鈴木&#10;高橋" aria-label="名簿"></textarea><p class="cl">1行に1人。オレンジのわくの席から順に、あいている席へ入ります。「新郎友人／佐藤」と書くと、前が肩書きになります。</p><div class="b2"><button type="button" id="ls" class="ghost">🎲 ばらばらに</button><button type="button" id="lo">順番に座る</button></div><button type="button" id="lc" class="ghost" style="width:100%;min-height:44px;margin-top:8px">やめる</button></dialog>
+<dialog id="td"><h2>机の名前</h2><input type="text" id="tt" maxlength="10" autocomplete="off" aria-label="机の名前"><p class="cl">空にすると、もとの名前にもどります。</p><div class="b2"><button type="button" id="tc" class="ghost">やめる</button><button type="button" id="to">できた</button></div></dialog>
+<div id="toast" role="status" hidden><span id="tm"></span><button type="button" id="tu">元にもどす</button></div><div id="pg"></div>
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>「あの人の席、どこだっけ」をなくすために</h2>
+<p>会場のドアが開いて、みんなが入り口で立ち止まる。どこに座ればいいのか、目が泳いでいる。そんなときに1枚の座席表があると、場の空気がすっとほどけます。このページなら、<b>名前を書いて「座る」をおすだけ</b>。わくが次の席へ進むので、名簿を見ながらどんどん入れていけます。</p>
+<h2>使い方</h2>
+<ol><li>上の4つから、形をえらびます（教室・会議・長い机・披露宴）</li><li>下の設定で、席の数を会場に合わせます</li><li>名前を書いて「座る」。人数が多いときは「名簿」に貼れば、まとめて座れます</li><li>題を付けて、画像か印刷で配ります</li></ol>
+<p>座った人の席を<b>もう1回おすと、名前や色を直せます</b>。席を入れかえたいときは、オレンジのわくの人を指で引っぱって、行き先の席ではなしてください。</p>
+<h2>どの形をえらぶ？</h2>
+<table><tr><th>形</th><th>こんなときに</th></tr><tr><td>教室</td><td>学校、塾、講座、試験の会場、セミナー</td></tr><tr><td>会議</td><td>打ち合わせ、委員会、ゼミ（ロの字・コの字・向かい合い）</td></tr><tr><td>長い机</td><td>飲み会、歓送迎会、合宿の食事、イベントの島</td></tr><tr><td>披露宴</td><td>結婚式の席次表、謝恩会、パーティー</td></tr></table>
+<h2>上座と下座、これだけ知っていれば</h2>
+<p><mark class="t">上座</mark>は目上の人やお客さんの席、<mark class="t">下座</mark>は迎える側の席です。<mark class="k">迷ったら「入口からいちばん遠い席が上座」</mark>と考えれば、まず外しません。部屋に入ってすぐの、注文や案内で立ちやすい席が下座です。「入口」の場所をえらぶと、反対がわに上座のしるしが出ます。床の間のある和室や、景色のよい窓がある部屋では変わることもあるので、お店の人に聞くと安心です。</p>
+<p>披露宴では、新郎新婦の席を<mark class="t">高砂</mark>と呼びます。高砂に近いテーブルから、主賓や上司、友人、親せきとならび、家族はいちばん遠い席に着くのが一般的です。地域や家によって考え方がちがうので、決める前に両家で見ておきましょう。</p>
+<h2>先生と幹事さんに、うれしい機能</h2>
+<ul><li><b>先生から見た向き</b>: 「前が下」にすると、教だんから見たままの図になります。生徒に配る分と、手元に置く分を1つの表から作れます</li><li><b>まぜる</b>: 席替えはボタン1つ。目が悪くて前がいい人は、先に「固定」しておけば動きません</li><li><b>写しを作る</b>: いまの案を残したまま、別の案を試せます</li><li><b>席の色</b>: 班、部署、アレルギーの目じるしに。配る表に出してよい内容かは、確かめてから使ってください</li></ul>
+<h2>保存について</h2>
+<p>座席表は自動で保存され、次に開いたときも続きから直せます。名前はこの端末のブラウザの中だけにあり、どこにも送りません。そのため、ほかのスマホやパソコンからは見られません。<mark class="k">ブラウザの履歴やデータを消すと、座席表も消えます。iPhoneのSafariでは、しばらく開かないと消えることがあります。</mark>本番の前に、画像かバックアップで残しておきましょう。作れるのは20枚まで、1枚に400人までです。</p>
+<p>みんなの前でドキドキしながら席を決めるなら<a href="kuji.html">くじ引きセット</a>、机に置く席札は<a href="nafuda.html">名札・席札の印刷</a>、出欠やお金をまとめるなら<a href="kanji.html">幹事ツール</a>もどうぞ。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>教室・会議・長い机・披露宴から、形をえらびます。</li><li>名前を書いて「座る」をおすと、順番に席がうまります。</li><li>画像で保存するか、A4で印刷します。</li></ol>
+  <div class="tips">💡 人数が多いときは「名簿」に貼ると、まとめて座れます。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+/* ---- 中身（画面を使わない部分）。人は {t:名前,u:肩書き,c:色 0=なし,l:1なら固定,s:席の番号 ''=まだ} ---- */
+const TY=['kyo','kai','naga','maru'],SW=96,SH=52,MAXP=400,MAXM=20,RG={r:[1,12,5],c:[1,12,6],g:[1,3,1],a:[1,12,4],b:[0,8,2],t:[1,30,4],s:[1,12,6],w:[1,6,2],hd:[0,8,2]};
+const cut=(t,n)=>[...String(t).replace(/[\u0000-\u001f\u007f\u2028\u2029\ufffe\uffff]+/g,' ').trim()].slice(0,n).join('').trim();
+const num=(v,a,b,d)=>Number.isFinite(+v)&&v!==null&&v!==''&&typeof v!=='object'?Math.min(b,Math.max(a,Math.round(+v))):d,one=(v,l,d)=>l.includes(v)?v:d;
+const man=(t,u='',s='')=>({t:cut(t,40),u:cut(u,30),c:0,l:0,s});
+const PRE={kyo:{fr:'黒板',hn:''},kai:{fr:'',hn:''},naga:{fr:'',hn:'',t:4,s:6,w:2},maru:{fr:'',hn:'様',t:6,s:8,w:2}};
+const blank=ty=>Object.assign({n:'',ty,od:'r',fl:0,sp:'ro',nm:'1',en:'',fr:'',hn:'',T:{},O:{},P:[]},Object.fromEntries(Object.entries(RG).map(([k,v])=>[k,v[2]])),PRE[ty]);
+/* 机の名前 */
+const NM={1:'',A:'ABCDEFGHIJKLMNOPQRSTUVWXYZ',h:'松竹梅桜菊蘭藤桃楓桐萩椿柳杏橘葵菫蓮梨柚楠樫柊桂栗椎榎杉檜槙',i:'いろはにほへとちりぬるをわかよたれそつねならむうゐ'};
+const tname=(m,i)=>m.T[i]||[...NM[m.nm]||''][i]||String(i+1);
+/* 席の場所を決める。S=席 [{k,x,y,w,h}]（座らせる順）、D=机や文字 */
+function layout(m){const S=[],D=[],seat=(k,x,y,w=SW,h=SH)=>S.push({k,x,y,w,h});
+  if(m.ty==='kyo'){const X=j=>j*(SW+(m.g>1?4:16))+(m.g>1?Math.floor(j/m.g)*30:0),W=X(m.c-1)+SW,Y=i=>i*(SH+12),H=Y(m.r-1)+SH,rr=m.od[0]==='c',bk=m.od[1]==='b',A=[];
+    for(let i=0;i<m.r;i++)for(let j=0;j<m.c;j++)A.push([i,j]);A.sort((p,q)=>{const a=bk?-1:1;return rr?(p[1]-q[1])*a||p[0]-q[0]:p[0]-q[0]||(p[1]-q[1])*a});
+    for(const[i,j]of A){const x=X(j),y=Y(i);seat(i+','+j,m.fl?W-SW-x:x,m.fl?H-SH-y:y)}
+    if(m.fr){const w=Math.max(160,W*.5);D.push({q:'bar',x:W/2-w/2,y:m.fl?H+26:-58,w,h:32,t:m.fr})}}
+  else if(m.ty==='kai'){const G=SW+10,V=SH+10,two=m.sp==='men',B=two?0:44,w=Math.max(m.a*G-10,two?SW:B*2+90),h=two?Math.max(76,m.b*V-10):Math.max(m.b*V-10,B*2+50),ox=(w-(m.a*G-10))/2,oy=(h-(m.b*V-10))/2,gp=8,ko=m.sp==='ko';
+    if(!ko)for(let i=0;i<m.a;i++)seat('T'+i,ox+i*G,-gp-SH);for(let i=0;i<m.b;i++)seat('R'+i,w+gp,oy+i*V);for(let i=m.a-1;i>=0;i--)seat('B'+i,ox+i*G,h+gp);for(let i=m.b-1;i>=0;i--)seat('L'+i,-gp-SW,oy+i*V);
+    if(two)D.push({q:'rect',x:0,y:0,w,h});else{D.push({q:'rect',x:0,y:0,w:B,h},{q:'rect',x:w-B,y:0,w:B,h},{q:'rect',x:0,y:h-B,w,h:B});if(!ko)D.push({q:'rect',x:0,y:0,w,h:B})}
+    if(m.fr){const z=Math.max(160,w*.5);D.push({q:'bar',x:w/2-z/2,y:(ko?0:-gp-SH)-54,w:z,h:32,t:m.fr})}}
+  else{const rd=m.ty==='maru',tw=rd?84:52,W=SW*2+tw+16,GX=34,GY=34,V=SH+6,n=Math.ceil(m.s/2),H=Math.max(n*V-6,rd?84:60),cw=Math.min(m.w,m.t),AW=cw*(W+GX)-GX;let y0=0;
+    if(rd&&m.hd){const hw=m.hd*(SW+10)-10,x=AW/2-hw/2;for(let i=0;i<m.hd;i++)seat('h'+i,x+i*(SW+10),0);D.push({q:'rect',x:x-10,y:SH+6,w:hw+20,h:26,t:'高砂'});y0=SH+32+GY}
+    for(let t=0;t<m.t;t++){const row=Math.floor(t/cw),inr=Math.min(cw,m.t-row*cw),x=(t%cw)*(W+GX)+(AW-(inr*(W+GX)-GX))/2,y=y0+row*(H+GY);
+      D.push(rd?{q:'tb',x:x+SW+8,y:y+H/2-42,w:84,h:84,t:tname(m,t),i:t}:{q:'rect',x:x+SW+8,y,w:tw,h:H,t:tname(m,t),i:t});
+      for(let i=0;i<m.s;i++){const r=i%2,k=r?Math.floor(m.s/2):n;seat(t+','+i,x+(r?SW+tw+16:0),y+(H-(k*V-6))/2+Math.floor(i/2)*V)}}
+    if(m.fr){const z=Math.max(160,AW*.5);D.push({q:'bar',x:AW/2-z/2,y:-58,w:z,h:32,t:m.fr})}}
+  const A=[...S,...D];let x=Math.min(...A.map(o=>o.x)),y=Math.min(...A.map(o=>o.y)),X=Math.max(...A.map(o=>o.x+o.w)),Y=Math.max(...A.map(o=>o.y+o.h));
+  /* 入口と、いちばん遠い上座のしるし */
+  if(m.en&&m.ty!=='kyo'){const cx=(x+X)/2,cy=(y+Y)/2,P={t:[cx-36,y-36],b:[cx-36,Y+10],l:[x-82,cy-13],r:[X+10,cy-13]},op={t:'b',b:'t',l:'r',r:'l'}[m.en],lb=(k,t,e)=>D.push({q:'lb',x:P[k][0],y:P[k][1],w:72,h:26,t,e});lb(m.en,'入口',1);lb(op,'上座',0);if(m.en==='t'||m.en==='b'){y-=36;Y+=36}else{x-=82;X+=82}}
+  if(m.n){D.push({q:'ti',x,y:y-50,w:X-x,h:34,t:m.n});y-=50}
+  return{S,D,x,y,w:X-x,h:Y-y}}
+const at=(m,k)=>m.P.find(p=>p.s===k)||null;
+/* 座れる席（消した席をのぞく）と、あいている席 */
+const usable=m=>{const L=layout(m).S.filter(o=>!m.O[o.k]).map(o=>o.k);return L},free=m=>{const u=new Set(m.P.map(p=>p.s));return usable(m).filter(k=>!u.has(k))};
+/* 席の形が変わったあと: なくなった席の人は「まだの人」へ */
+function tidy(m){const L=new Set(usable(m)),u=new Set();for(const p of m.P)if(p.s!==''&&(!L.has(p.s)||u.has(p.s))){p.s='';p.l=0}else u.add(p.s);return m}
+/* 形ごと変える: いまの順番のまま、新しい席へ */
+function retype(m,ty){const o=usable(m),ix=new Map(o.map((k,i)=>[k,i])),A=m.P.filter(p=>p.s!=='').sort((a,b)=>ix.get(a.s)-ix.get(b.s)),R=m.P.filter(p=>p.s==='');Object.assign(m,PRE[ty],{ty,O:{},T:{}});const n=Math.max(A.length,1);
+  if(ty==='naga'||ty==='maru')m.t=Math.min(30,Math.max(1,Math.ceil((n-(ty==='maru'?m.hd:0))/m.s),m.P.length&&ty==='naga'?0:PRE[ty].t));else if(ty==='kyo')m.r=Math.min(12,Math.max(m.r,Math.ceil(n/m.c)));
+  m.P=[...A,...R];m.P.forEach(p=>{p.s='';p.l=0});const F=free(m);m.P.forEach((p,i)=>{if(i<A.length&&F[i]!==undefined)p.s=F[i]});return m}
+/* 次にあいている席（kの後ろから、ぐるっと1周） */
+function next(m,k){const L=layout(m).S.map(o=>o.k),F=new Set(free(m)),i=L.indexOf(k);for(let j=1;j<=L.length;j++){const q=L[(i+j)%L.length];if(F.has(q))return q}return''}
+/* p を席 k へ。だれかいたら入れかえ（まだの人が来たときは、いた人が「まだ」へ） */
+function move(m,p,k){if(p.s===k)return;const q=at(m,k);if(q)q.s=p.s;p.s=k}
+/* 名簿の文 → 人。「肩書き／名前」「肩書き(タブ)名前」、頭の番号や点は外す */
+function parse(x){const o=[];for(let l of String(x).split(/\r\n|\r|\n/)){l=l.replace(/^[\s　]*(?:[・●○■□◆◇*＊]|\d{1,3}[.．、)）:：\t])[\s　]*/,'').trim();if(!l)continue;const i=l.search(/[\/／\t]/);let u='',t=l;if(i>=0){u=l.slice(0,i);t=l.slice(i+1)}t=cut(t,40);if(!t){t=cut(u,40);u=''}if(t)o.push(man(t,u))}return o}
+function shuffle(a,rnd){a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+/* 席をまぜる。固定の人は動かさない。まだの人も、あいている席があれば座る */
+function mix(m,rnd){const A=m.P.filter(p=>!p.l),w=A.filter(p=>p.s==='').length,K=[...A.filter(p=>p.s!=='').map(p=>p.s),...free(m).slice(0,w)],B=shuffle(A,rnd);A.forEach(p=>p.s='');B.forEach((p,i)=>{if(K[i]!==undefined)p.s=K[i]})}
+function toText(m){const L=layout(m),nm=k=>{const p=at(m,k);return p?(p.u?p.u+' ':'')+p.t+hon(m,k):'－'},o=m.n?['【'+m.n+'】']:[],ok=k=>!m.O[k];
+  if(m.ty==='kyo')for(let i=0;i<m.r;i++)o.push(`前から${i+1}行目: `+Array.from({length:m.c},(_,j)=>i+','+j).map(k=>ok(k)?nm(k):'×').join(' / '));
+  else if(m.ty==='kai')for(const[c,t]of[['T','上がわ'],['R','右がわ'],['B','下がわ'],['L','左がわ']]){const a=L.S.filter(s=>s.k[0]===c&&ok(s.k)).sort((p,q)=>p.x-q.x||p.y-q.y);if(a.length)o.push(t+(c==='T'||c==='B'?'（左から）: ':'（上から）: ')+a.map(s=>nm(s.k)).join(' / '))}
+  else{if(m.ty==='maru'&&m.hd)o.push('高砂: '+Array.from({length:m.hd},(_,i)=>'h'+i).filter(ok).map(nm).join(' / '));for(let t=0;t<m.t;t++)o.push(`${tname(m,t)}: `+Array.from({length:m.s},(_,i)=>t+','+i).filter(ok).map(nm).join(' / '))}
+  const r=m.P.filter(p=>p.s==='');if(r.length)o.push('まだ席のない人: '+r.map(p=>p.t).join(' / '));return o.join('\n')}
+const hon=(m,k)=>m.ty==='maru'&&k[0]==='h'?'':m.hn;
+/* 名前を席の中に入れる。1行で入らなければ小さく、それでも長ければ2行 */
+function fit(t,w,h,me){for(let f=21;f>=13;f--)if(f*1.2<=h&&me(t,f)<=w)return{L:[t],f};const a=[...t];let c=-1,b=1e9;for(let i=1;i<a.length;i++){const l=a.slice(0,i).join('').trim(),r=a.slice(i).join('').trim();if(!l||!r)continue;const v=Math.max(me(l,10),me(r,10))-(/[\s　・]/.test(a[i])||/[\s　・]/.test(a[i-1])?12:0);if(v<b){b=v;c=i}}const L=c<0?[t]:[a.slice(0,c).join('').trim(),a.slice(c).join('').trim()];let f=16;while(f>5&&(f*1.2*L.length>h||L.some(l=>me(l,f)>w)))f-=.5;return{L,f}}
+/* 保存や読みこみの中身を点検 */
+function fixM(v){if(!v||typeof v!=='object')return null;const m=blank(one(v.ty,TY,'kyo'));m.n=cut(typeof v.n==='string'?v.n:'',40);for(const k in RG)m[k]=num(v[k],...RG[k]);m.od=one(v.od,['r','c','rb','cb'],'r');m.fl=v.fl===1?1:0;m.sp=one(v.sp,['ro','ko','men'],'ro');m.nm=one(v.nm,['1','A','h','i'],'1');m.en=one(v.en,['','t','b','l','r'],'');m.hn=one(v.hn,['','さん','様'],'');m.fr=cut(typeof v.fr==='string'?v.fr:'',20);
+  if(v.T&&typeof v.T==='object')for(let i=0;i<30;i++)if(typeof v.T[i]==='string'&&cut(v.T[i],10))m.T[i]=cut(v.T[i],10);
+  if(v.O&&typeof v.O==='object')for(const s of layout(m).S)if(v.O[s.k]===1)m.O[s.k]=1;
+  if(Array.isArray(v.P))for(const p of v.P.slice(0,MAXP)){if(!p||typeof p.t!=='string'||!cut(p.t,40))continue;const q=man(p.t,typeof p.u==='string'?p.u:'',typeof p.s==='string'?p.s:'');q.c=num(p.c,0,6,0);q.l=p.l===1?1:0;m.P.push(q)}return tidy(m)}
+const $=id=>document.getElementById(id),KEY='benri-zaseki-v1',esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* 色の番号は保存に使う。足すなら最後に: [名前, 地の色, 線の色] */
+const CO=[['なし'],['青','#dbeafe','#3b82f6'],['ピンク','#fce7f3','#db2777'],['緑','#dcfce7','#16a34a'],['黄','#fef9c3','#ca8a04'],['むらさき','#ede9fe','#7c3aed'],['オレンジ','#ffedd5','#ea580c']];
+const LK={white:{bg:'#ffffff',s:['#ffffff','#475569'],e:['#f8fafc','#cbd5e1'],d:['#e2e8f0','#94a3b8','#1f2937'],b:['#14532d','#ffffff'],t:'#1f2328',f:"-apple-system,'Hiragino Sans','Noto Sans JP',sans-serif"},soft:{bg:'#fffaf0',s:['#ffffff','#d6a77a'],e:['#fff5e6','#ecd9c0'],d:['#f3dcc0','#d6a77a','#7c4a1e'],b:['#7c4a1e','#ffffff'],t:'#3f2a14',f:"-apple-system,'Hiragino Maru Gothic ProN','Noto Sans JP',sans-serif"},gold:{bg:'#fffdf8',s:['#fffdf8','#b8964a'],e:['#fbf6ea','#e3d5b0'],d:['#f4ead0','#b8964a','#5c4712'],b:['#5c4712','#fffdf8'],t:'#33290f',f:"'Hiragino Mincho ProN','Yu Mincho','Noto Serif JP',serif"}};
+const TN={kyo:'教室',kai:'会議',naga:'長い机',maru:'披露宴'},EX=['佐藤','鈴木','高橋','田中','伊藤','渡辺','山本','中村','小林','加藤','吉田','山田','佐々木','山口','松本','井上','木村','林','斎藤','清水','山崎','森','池田','橋本','阿部','石川','山下','中島','石井','小川'];
+const OWN=(o,k,d)=>Object.prototype.hasOwnProperty.call(o,k)?k:d;
+let st={m:[blank('kyo')],k:0,look:'white'},H=[],sel='',hand=null,big=0;
+try{const v=JSON.parse(localStorage.getItem(KEY));if(v){const m=Array.isArray(v.m)?v.m.slice(0,MAXM).map(fixM).filter(Boolean):[];if(m.length)st.m=m;st.k=num(v.k,0,st.m.length-1,0);st.look=OWN(LK,v.look,'white')}}catch(e){}
+let warned=0;const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){if(!warned){warned=1;toast('保存できませんでした。端末の空きか、ブラウザの設定を見てください')}}};
+const M=()=>st.m[st.k],copy=x=>JSON.parse(JSON.stringify(x)),rnd=n=>Math.floor(Math.random()*n);
+/* 変える前に呼ぶ。いまの表だけ写しを作り、前の分はそのまま取っておく。hand（えらんだ「まだの人」）は番号で持つ */
+const keep=()=>{H.push({m:st.m.slice(),k:st.k,sel});if(H.length>60)H.shift();st.m[st.k]=copy(M())};
+function undo(){const h=H.pop();if(!h)return;st.m=h.m;st.k=h.k;sel=h.sel;hand=null;mv=0;toastOff();save();draw()}
+let tt;const toastOff=()=>{$('toast').hidden=true};function toast(x,un){$('tm').textContent=x;$('tu').hidden=!un;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(toastOff,un?7000:3500)}$('tu').onclick=undo;
+const cx=document.createElement('canvas').getContext('2d');let FF=LK.white.f;const MC=new Map(),me=(t,f)=>{const q=FF.length+t;let w=MC.get(q);if(w===undefined){cx.font=`700 100px ${FF}`;w=cx.measureText(t).width/100;if(MC.size>4000)MC.clear();MC.set(q,w)}return w*f};
+/* ---- 絵（画面・画像・印刷で同じ。on=1 が画面） ---- */
+const f1=v=>+v.toFixed(1),tx=(x,y,f,c,t,a='')=>`<text x="${f1(x)}" y="${f1(y)}" font-size="${f1(f)}" fill="${c}" ${a}>${esc(t)}</text>`;
+function label(t,x,y,w,h,c){const z=fit(t,w,h,me),n=z.L.length;return z.L.map((l,i)=>tx(x+w/2,y+h/2+z.f*(.36+1.15*(i-(n-1)/2)),z.f,c,l,'font-weight="700"')).join('')}
+function art(l,lk,on){FF=lk.f;const m=M(),by=new Map(m.P.map(p=>[p.s,p]));let a='';
+  for(const d of l.D){const{x,y,w,h}=d,b=`x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="${f1(h)}"`;
+    if(d.q==='ti')a+=label(d.t,x,y,w,h,lk.t);else if(d.q==='bar')a+=`<rect ${b} rx="6" fill="${lk.b[0]}"/>`+label(d.t,x+6,y,w-12,h,lk.b[1]);
+    else if(d.q==='lb')a+=`<rect ${b} rx="13" fill="${d.e?lk.d[2]:lk.bg}" stroke="${lk.d[2]}"/>`+tx(x+w/2,y+18,14,d.e?lk.bg:lk.d[2],d.t,'font-weight="700"');
+    else{a+=`<g${on&&d.i!==undefined?` class="tn" data-t="${d.i}" role="button" tabindex="0" aria-label="${esc(d.t)}の机の名前を直す"`:''}>`+(d.q==='tb'?`<circle cx="${f1(x+w/2)}" cy="${f1(y+h/2)}" r="${w/2}" fill="${lk.d[0]}" stroke="${lk.d[1]}" stroke-width="2"/>`:`<rect ${b} rx="6" fill="${lk.d[0]}"${m.ty==='kai'&&m.sp!=='men'?'':` stroke="${lk.d[1]}" stroke-width="2"`}/>`)+(d.t?label(d.t,x+4,y,w-8,h,lk.d[2]):'')+'</g>'}}
+  l.S.forEach((o,i)=>{const{x,y,w,h,k}=o,p=by.get(k),off=m.O[k];if(off&&!on)return;const S=on&&k===sel&&hand===null,c=p&&p.c?CO[p.c]:null,q=c?[c[1],c[2]]:p?lk.s:lk.e;
+    a+=`<g${on?` class="nd" data-k="${k}" tabindex="${k===sel?0:-1}" role="button" aria-pressed="${S}" aria-label="${off?'使わない場所':p?esc((p.u?p.u+' ':'')+p.t)+(p.l?'、固定':''):'あいている席'}、${i+1}番め"`:''}>`;
+    if(on)a+=`<rect x="${x-5}" y="${f1(y-5)}" width="${w+10}" height="${h+10}" fill="transparent"/>`;
+    if(S)a+=`<rect x="${f1(x-4)}" y="${f1(y-4)}" width="${w+8}" height="${h+8}" rx="12" fill="none" stroke="#f97316" stroke-width="5"${mv?' stroke-dasharray="9 6"':''}/>`;
+    if(off)a+=tx(x+w/2,y+h/2+7,20,'#94a3b8','×');else{a+=`<rect x="${f1(x)}" y="${f1(y)}" width="${w}" height="${h}" rx="8" fill="${q[0]}" stroke="${q[1]}" stroke-width="${p?2:1.5}"${on&&!p?' stroke-dasharray="5 4"':''}/>`;
+      if(p){const t=p.t+hon(m,k);if(p.u){const z=Math.min(11.5,11.5*(w-8)/me(p.u,11.5));a+=tx(x+w/2,y+15,z,lk.t,p.u)}a+=label(t,x+4,y+(p.u?17:3),w-8,h-(p.u?20:6),lk.t);if(on&&p.l)a+=`<circle cx="${f1(x+w-3)}" cy="${f1(y+3)}" r="9" fill="#1f2937"/>`+tx(x+w-3,y+7,10,'#fff','固')}}
+    a+='</g>'});return`<g font-family="${lk.f}" text-anchor="middle">${a}</g>`}
+/* ---- 見える場所（動かす・広げる） ---- */
+let V={x:0,y:0,z:1},auto=1,Lo=null;const vw=$('vw'),W=()=>vw.clientWidth,Hh=()=>vw.clientHeight,view=()=>$('gv').setAttribute('transform',`translate(${V.x.toFixed(1)} ${V.y.toFixed(1)}) scale(${V.z.toFixed(3)})`);
+const PADV=9,ZMIN=.36,fitZ=()=>Math.min((W()-PADV*2)/Lo.w,(Hh()-PADV*2)/Lo.h);
+function center(z){V.z=z;V.x=W()/2-(Lo.x+Lo.w/2)*z;V.y=Hh()/2-(Lo.y+Lo.h/2)*z}
+/* えらんだ席が画面の外なら、見える所まで動かす */
+function show(){const b=Lo.S.find(o=>o.k===sel);if(!b)return;const m=14,z=V.z,ax=(p,s,P,T)=>{const a=P+p*z,e=a+s*z;return a<m?P+m-a:e>T-m?P-(e-T+m):P};V.x=ax(b.x,b.w,V.x,W());V.y=ax(b.y,b.h,V.y,Hh())}
+/* auto: 1=ぜんぶ入れる（字が小さくなりすぎるときは、左上から読める大きさで） 2=かならずぜんぶ 0=自分で動かした */
+function place(){if(auto){const z=fitZ();if(auto===1&&z<ZMIN){const k=Math.max(ZMIN,Math.min(.5,(W()-PADV*2)/Lo.w));V.z=k;V.x=Lo.w*k<W()?W()/2-(Lo.x+Lo.w/2)*k:PADV-Lo.x*k;V.y=PADV-Lo.y*k;show()}else center(Math.min(z,1.1))}else show();view()}
+function zoom(f,x=W()/2,y=Hh()/2){const z=Math.min(2.5,Math.max(Math.min(.15,fitZ()),V.z*f)),q=z/V.z;V.x=x-(x-V.x)*q;V.y=y-(y-V.y)*q;V.z=z;auto=0;view()}
+$('zi').onclick=()=>zoom(1.3);$('zo').onclick=()=>zoom(1/1.3);$('za').onclick=()=>{auto=2;place()};
+const P=new Map();let g0=null,skip=0;const pt=e=>{const r=vw.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+const base=()=>{const a=[...P.values()];g0=a.length?{x:a.reduce((s,p)=>s+p[0],0)/a.length,y:a.reduce((s,p)=>s+p[1],0)/a.length,l:a.length>1?Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]):0,on:g0&&g0.on||a.length>1}:null};
+/* えらんでいる人の席から引っぱると、人を動かす（dr）。ほかの所なら、表を動かす */
+let dr=null;const gost=()=>{const e=$('gh');if(e)e.remove()},over=(x,y)=>{const u=(x-V.x)/V.z,v=(y-V.y)/V.z,o=Lo.S.find(o=>u>=o.x-6&&u<=o.x+o.w+6&&v>=o.y-6&&v<=o.y+o.h+6);return o&&!M().O[o.k]?o.k:''};
+const drop=()=>{gost();$('gv').querySelectorAll('.to').forEach(e=>e.classList.remove('to'));dr=null};
+vw.addEventListener('pointerdown',e=>{if(e.button||e.target.closest('button'))return;if(P.size>1)return;P.set(e.pointerId,pt(e));base();if(P.size>1)drop();else{const g=e.target.closest('.nd');if(g&&g.dataset.k===sel&&hand===null&&at(M(),sel))dr={k:sel,x:g0.x,y:g0.y}}});
+vw.addEventListener('pointermove',e=>{if(!P.has(e.pointerId))return;P.set(e.pointerId,pt(e));const o=g0,a=[...P.values()],x=a.reduce((s,p)=>s+p[0],0)/a.length,y=a.reduce((s,p)=>s+p[1],0)/a.length;if(!o.on){if(Math.hypot(x-o.x,y-o.y)<7)return;o.on=true}for(const i of P.keys())try{if(!vw.hasPointerCapture(i))vw.setPointerCapture(i)}catch(q){}
+  if(dr){let g=$('gh');if(!g){g=$('gv').querySelector(`[data-k="${dr.k}"]`).cloneNode(true);g.id='gh';g.removeAttribute('data-k');g.setAttribute('class','');g.setAttribute('opacity','.85');g.setAttribute('font-family',LK[st.look].f);g.setAttribute('text-anchor','middle');$('gv').append(g)}g.setAttribute('transform',`translate(${(x-dr.x)/V.z} ${(y-dr.y)/V.z})`);const k=over(x,y);$('gv').querySelectorAll('.nd').forEach(e=>e.classList.toggle('to',e.dataset.k===k&&k!==dr.k));dr.to=k;return}
+  auto=0;V.x+=x-o.x;V.y+=y-o.y;const l=a.length>1?Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]):0;if(l&&o.l)zoom(l/o.l,x,y);else view();Object.assign(o,{x,y,l})});
+const up=e=>{if(!P.has(e.pointerId)||e.type==='lostpointercapture'&&e.target!==vw)return;if(g0&&g0.on)skip=Date.now();P.delete(e.pointerId);const d=dr;if(!P.size&&d){drop();if(e.type==='pointerup'&&d.to&&d.to!==d.k&&g0&&g0.on)go(d.k,d.to)}base()};['pointerup','pointercancel','lostpointercapture'].forEach(t=>vw.addEventListener(t,up));vw.addEventListener('pointerleave',e=>{if(g0&&!g0.on)up(e)});
+vw.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();const[x,y]=pt(e);zoom(Math.exp(-Math.max(-60,Math.min(60,e.deltaY))/140),x,y)},{passive:false});
+/* ---- 画面 ---- */
+let mv=0;const FLD={r:'たて（行）',c:'よこ（列）',a:'上と下の人数',b:'左と右の人数',t:'机の数',s:'1つの机の人数',w:'よこにならべる数',hd:'高砂の席の数'};
+function draw(){const m=M(),lk=LK[st.look];Lo=layout(m);if(!Lo.S.some(o=>o.k===sel)){sel=free(m)[0]||Lo.S[0].k;mv=0}const p=at(m,sel),off=!!m.O[sel],w=m.P.filter(q=>q.s===''),F=free(m),h=hand!==null?m.P[hand]:null;if(h===undefined||h&&h.s!==''){hand=null;return draw()}const fo=vw.contains(document.activeElement)&&document.activeElement.closest('.nd');
+  vw.style.background=lk.bg;$('app').className=big?'big':'';$('gv').innerHTML=art(Lo,lk,1);place();if(fo){const e=$('gv').querySelector(`[data-k="${sel}"]`);if(e)e.focus({preventScroll:true})}
+  $('ty').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===m.ty));$('em').hidden=!!m.P.length;
+  const tn=t=>`「<b>${esc([...t].slice(0,10).join(''))}</b>」`;$('wh').innerHTML=h?`${tn(h.t)}の席をおしてください`:mv?`${tn(p.t)}の行き先をおしてください`:p?`${tn(p.t)}をえらび中`:off?'使わない場所です':'オレンジのわくの席に座る人は？';
+  $('tx').placeholder=F.length?'名前を書く':'席がいっぱいです';$('wt').hidden=!w.length;$('wt').innerHTML=w.length?`<span>まだの人 ${w.length}</span>`+m.P.map((q,i)=>q.s===''?`<button type="button" data-i="${i}" aria-pressed="${i===hand}">${esc(q.t)}</button>`:'').join(''):'';
+  $('ew').disabled=$('mv').disabled=$('of').disabled=!p;$('mv').textContent=mv?'やめる':'うごかす';$('xs').textContent=off?'席にもどす':'席を消す';$('mx').disabled=m.P.length<2;$('un').disabled=!H.length;
+  $('nm').innerHTML=st.m.map((q,i)=>`<option value="${i}"${i===st.k?' selected':''}>${esc(q.n)||TN[q.ty]+'の座席表'}</option>`).join('');$('bg').textContent=big?'✕ 閉じる':'⛶ 広げる';
+  document.querySelectorAll('[data-t]').forEach(e=>{if(e.closest('.opts'))e.hidden=!e.dataset.t.split(' ').includes(m.ty)});for(const k in FLD){const e=$('s-'+k);e.querySelector('b').textContent=m[k];e.querySelector('[data-d="-1"]').disabled=m[k]<=RG[k][0];e.querySelector('[data-d="1"]').disabled=m[k]>=RG[k][1]}
+  const pr=(i,v)=>$(i).querySelectorAll('[data-v]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.v===String(v)));['g','od','fl','sp','nm:nk','en','hn'].forEach(q=>{const[k,i]=q.split(':');pr(i||k,m[k])});pr('lk',st.look);for(const[i,k]of[['ti','n'],['fr','fr']])if(document.activeElement!==$(i))$(i).value=m[k];
+  const n=m.P.length;$('cn').textContent=`席 ${usable(m).length}　座った人 ${n-w.length}　あき ${F.length}${w.length?`　まだの人 ${w.length}`:''}`}
+const done=()=>{save();draw()};
+/* ---- 名前を足す ---- */
+/* えらんだ席があいていればそこ、うまっていれば次のあき席へ。順番に座らせて、わくを次へ進める */
+function sit(A){const m=M(),r=MAXP-m.P.length;if(A.length>r){A=A.slice(0,r);if(!A.length)return toast(`1つの表は${MAXP}人までです`)}keep();const n=M();let k=free(n).includes(sel)?sel:next(n,sel),c=0;for(const p of A){p.s=k||'';if(!k)c++;n.P.push(p);if(k){sel=k;k=next(n,k)}}if(k)sel=k;hand=null;mv=0;done();if(auto===1&&A.length>1)place();return c}
+function add(){const A=parse($('tx').value);if(!A.length)return;const c=sit(A);$('tx').value='';if(c)toast('席がいっぱいなので「まだの人」に入れました',1)}
+$('ok').onclick=()=>{add();$('tx').focus({preventScroll:true})};$('tx').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){e.preventDefault();add()}};
+const told=(n,c)=>toast(c?`${n}人を入れました。${c}人は席がなく「まだの人」です`:`${n}人が座りました`,1);
+$('tx').addEventListener('paste',e=>{const t=(e.clipboardData||{getData:()=>''}).getData('text');if(!/\S[\s\S]*[\r\n]+[\s\S]*\S/.test(t))return;e.preventDefault();const A=parse(t);if(A.length)told(A.length,sit(A)||0)});
+/* ---- えらぶ・動かす ---- */
+function go(a,b){keep();const m=M(),p=at(m,a),q=at(m,b);move(m,p,b);sel=b;mv=0;done();toast(q?`「${p.t}」と「${q.t}」を入れかえました`:`「${p.t}」を動かしました`,1)}
+function hit(k){const m=M();if(hand!==null){if(m.O[k])return toast('そこは使わない場所です');keep();const n=M(),p=n.P[hand],q=at(n,k);move(n,p,k);if(q)q.l=0;const w=n.P.findIndex(x=>x.s===''&&x!==q);sel=k;hand=w<0?null:w;return done()}if(mv){if(k===sel){mv=0;return draw()}if(m.O[k])return toast('そこは使わない場所です');return go(sel,k)}if(k===sel){if(at(m,k))return edit();if(!m.O[k])$('tx').focus();return}sel=k;draw()}
+$('gv').addEventListener('click',e=>{if(Date.now()-skip<150)return;const t=e.target.closest('.tn');if(t)return nameTable(+t.dataset.t);const g=e.target.closest('.nd');if(g)hit(g.dataset.k)});
+vw.addEventListener('keydown',e=>{const t=e.target.closest('.tn');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();return nameTable(+t.dataset.t)}const g=e.target.closest('.nd');if(!g)return;const k={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(k){e.preventDefault();const c=Lo.S.find(o=>o.k===g.dataset.k);let b=null,v=1e9;for(const o of Lo.S){const x=o.x-c.x,y=o.y-c.y,a=x*k[0]+y*k[1],s=Math.abs(x*k[1])+Math.abs(y*k[0]);if(a>4&&a+s*2<v){v=a+s*2;b=o}}if(b){if(mv||hand!==null){const n=$('gv').querySelector(`[data-k="${b.k}"]`);n.focus({preventScroll:true})}else{sel=b.k;draw()}}}else if(e.key==='Enter'||e.key===' '){e.preventDefault();hit(g.dataset.k)}else if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();if(at(M(),sel))outp()}else if(e.key==='Escape'){mv=0;hand=null;draw()}});
+$('wt').onclick=e=>{const b=e.target.closest('[data-i]');if(b){const i=+b.dataset.i;mv=0;if(hand===i)return edit();hand=i;const x=$('wt').scrollLeft;draw();$('wt').scrollLeft=x}};
+$('mv').onclick=()=>{mv^=1;hand=null;draw()};
+function outp(){keep();const p=at(M(),sel);p.s='';p.l=0;mv=0;hand=null;done();toast(`「${p.t}」を席からはずしました`,1)}$('of').onclick=outp;
+$('xs').onclick=()=>{keep();const m=M(),p=at(m,sel);if(m.O[sel])delete m.O[sel];else{if(usable(m).length<2){H.pop();return toast('席は1つはのこしてください')}m.O[sel]=1;tidy(m)}mv=0;done();if(p)toast(`席を消しました。「${p.t}」は「まだの人」です`,1)};
+$('mx').onclick=()=>{keep();const m=M();mix(m,rnd);mv=0;hand=null;done();const n=m.P.filter(p=>p.l).length;toast(n?`席をまぜました（固定の${n}人はそのまま）`:'席をまぜました',1)};$('un').onclick=undo;
+/* ---- 直す ---- */
+const dl=$('ed');let ec=0,who=null;function pick(){$('co').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.k===ec))}
+$('co').innerHTML=CO.map((c,k)=>`<button type="button" data-k="${k}"${k?` style="background:${c[1]};border:3px solid ${c[2]}" aria-label="${c[0]}"`:' class="sm"'}>${k?'':'なし'}</button>`).join('');
+function edit(){const m=M();who=hand!==null?hand:m.P.findIndex(p=>p.s===sel);const p=m.P[who];if(!p)return;mv=0;$('et').value=p.t;$('eu').value=p.u;ec=p.c;$('el').checked=!!p.l;$('lb').hidden=p.s==='';pick();dl.showModal()}
+$('ew').onclick=()=>{hand=null;edit()};$('co').onclick=e=>{const b=e.target.closest('[data-k]');if(b){ec=+b.dataset.k;pick()}};
+function ok(){const t=cut($('et').value,40),u=cut($('eu').value,30),l=$('el').checked?1:0;if(!t)return $('et').focus();const p=M().P[who];if(p.t!==t||p.u!==u||p.c!==ec||p.l!==l){keep();Object.assign(M().P[who],{t,u,c:ec,l});save()}dl.close();draw()}
+$('eo').onclick=ok;$('ex').onclick=()=>dl.close();$('er').onclick=()=>{keep();const[p]=M().P.splice(who,1);hand=null;dl.close();done();toast(`「${p.t}」を表から消しました`,1)};['et','eu'].forEach(i=>$(i).onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){e.preventDefault();ok()}});
+let ti=0;const td=$('td');function nameTable(i){ti=i;$('tt').value=M().T[i]||'';$('tt').placeholder=tname({...M(),T:{}},i);td.showModal()}function tok(){const t=cut($('tt').value,10);if((M().T[ti]||'')!==t){keep();if(t)M().T[ti]=t;else delete M().T[ti];save()}td.close();draw()}$('to').onclick=tok;$('tc').onclick=()=>td.close();$('tt').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){e.preventDefault();tok()}};
+/* ---- 名簿 ---- */
+const ld=$('ld');let kuji='';$('li').onclick=()=>{try{const v=JSON.parse(localStorage.getItem('bt-in:kuji.html'));kuji=v&&typeof v.names==='string'?v.names.trim():''}catch(e){kuji=''}$('kj').hidden=!kuji;ld.showModal();$('ta').focus()};$('kj').onclick=()=>{$('ta').value=kuji};$('lc').onclick=()=>ld.close();
+const list=mixd=>{let A=parse($('ta').value);if(!A.length)return $('ta').focus();if(mixd)A=shuffle(A,rnd);ld.close();$('ta').value='';if(!M().P.length)sel=free(M())[0]||sel;const n=Math.min(A.length,MAXP-M().P.length);const c=sit(A);if(n)told(n,c||0)};$('lo').onclick=()=>list(0);$('ls').onclick=()=>list(1);
+$('sm').onclick=()=>{keep();const m=M(),F=free(m);const N=m.ty==='maru'?['翔太','美咲']:[];F.forEach((k,i)=>{const h=k[0]==='h',p=man(h?N[i]||EX[i%30]:EX[i%30],h?['新郎','新婦'][i]||'':m.ty==='maru'?(+k.split(',')[0]%2?'新婦友人':'新郎友人'):'',k);m.P.push(p)});done();toast('見本を入れました。「もどす」で消せます',1)};
+/* ---- 表の形 ---- */
+$('ty').onclick=e=>{const b=e.target.closest('[data-v]');if(!b||b.dataset.v===M().ty)return;keep();const n=M().P.length;retype(M(),b.dataset.v);sel='';hand=null;mv=0;auto=1;done();if(n)toast(`「${TN[b.dataset.v]}」の形に、同じ順番で座りなおしました`,1)};
+document.querySelectorAll('.sp').forEach(e=>e.onclick=v=>{const b=v.target.closest('[data-d]');if(!b)return;const k=e.id.slice(2),m0=M(),n=num(m0[k]+ +b.dataset.d,...RG[k]);if(n===m0[k])return;const a=m0.P.filter(p=>p.s==='').length;keep();const m=M();m[k]=n;tidy(m);hand=null;mv=0;auto=1;done();const c=m.P.filter(p=>p.s==='').length-a;if(c>0)toast(`席がなくなった${c}人は「まだの人」です`,1)});
+const pv=(i,f)=>$(i).onclick=e=>{const b=e.target.closest('[data-v]');if(b){f(b.dataset.v);done()}},set=(i,k,n)=>pv(i,v=>{v=n?+v:v;if(M()[k]!==v){keep();M()[k]=v;tidy(M());hand=null;mv=0;auto=1}});set('g','g',1);set('od','od');set('fl','fl',1);set('sp','sp');set('nk','nm');set('en','en');set('hn','hn');pv('lk',v=>st.look=v);
+for(const[i,k,n]of[['ti','n',40],['fr','fr',20]]){let on=0;$(i).onfocus=()=>on=0;$(i).oninput=()=>{if(!on){keep();on=1}M()[k]=cut($(i).value,n);auto=auto||1;done()}}
+/* 並べなおす: いま座っている人を、えらんだ順につめなおす */
+$('rs').onclick=()=>{keep();const m=M(),A=m.P.filter(p=>!p.l);A.forEach(p=>p.s='');const F=free(m);A.forEach((p,i)=>p.s=F[i]||'');hand=null;mv=0;done();toast('入れた順に、前からつめて座りなおしました',1)};
+/* ---- 座席表の切りかえ ---- */
+const full=()=>{if(st.m.length>=MAXM){toast(`座席表は${MAXM}枚までです。使わないものを消してください`);return true}return false};
+const jump=()=>{sel='';hand=null;mv=0;auto=1;done()};
+$('nb').onclick=()=>{if(!M().P.length&&!M().n)return toast('この表はまだ空なので、そのまま使えます');if(full())return;keep();st.m.push(blank(M().ty));st.k=st.m.length-1;jump();toast('新しい座席表です。形をえらんでください',1)};
+$('dp').onclick=()=>{if(full())return;keep();const m=copy(M());m.n=cut((m.n||TN[m.ty]+'の座席表')+'（写し）',40);st.m.push(m);st.k=st.m.length-1;jump();toast('同じ中身の表をもう1枚作りました',1)};
+$('nm').onchange=()=>{st.k=+$('nm').value;jump()};
+$('bx').onclick=()=>{keep();st.m.splice(st.k,1);if(!st.m.length)st.m.push(blank('kyo'));st.k=Math.min(st.k,st.m.length-1);jump();toast('座席表を消しました',1)};
+$('bg').onclick=()=>{big^=1;document.documentElement.style.overflow=big?'hidden':'';if(!auto)auto=1;draw()};
+/* ---- 画像・印刷・文・バックアップ ---- */
+$('cp').onclick=async()=>{try{await navigator.clipboard.writeText(toText(M()));toast('文でコピーしました')}catch(e){toast('コピーできませんでした')}};
+function pic(lk,mw=0,mh=0){const p=24,l=layout(M()),w=Math.max(l.w+p*2,mw),h=Math.max(l.h+p*2,mh),x=l.x+l.w/2-w/2,y=l.y+l.h/2-h/2;return{w,h,s:(a='')=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${f1(x)} ${f1(y)} ${f1(w)} ${f1(h)}" ${a}><rect x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="${f1(h)}" fill="${lk.bg}"/>${art(l,lk,0)}</svg>`}}
+const ymd=()=>{const d=new Date();return`${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}`};
+function dlf(b,n){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000)}
+$('im').onclick=async()=>{const p=pic(LK[st.look]),q=Math.min(3,8000/p.w,8000/p.h,Math.sqrt(15e6/(p.w*p.h))),w=Math.round(p.w*q),h=Math.round(p.h*q),u=URL.createObjectURL(new Blob([p.s(`width="${w}" height="${h}"`)],{type:'image/svg+xml'}));let b=null;try{const i=new Image();await new Promise((r,x)=>{i.onload=r;i.onerror=x;i.src=u});const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(i,0,0,w,h);b=await new Promise(r=>c.toBlob(r,'image/png'))}catch(e){}URL.revokeObjectURL(u);if(!b)return toast('画像を作れませんでした');const n=`zaseki-${ymd()}.png`,f=new File([b],n,{type:'image/png'});if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}}dlf(b,n);toast('画像にしました')};
+$('pr').onclick=()=>{const lk={...LK[st.look],bg:'#ffffff'},a=pic(lk),wd=a.w>=a.h,p=pic(lk,wd?640:450,wd?450:640);$('pg').innerHTML=`<style>@media print{@page{size:A4 ${wd?'landscape':'portrait'};margin:0}#pg svg{width:${wd?297:210}mm;height:${wd?209:296}mm}}</style>${p.s()}`;window.print()};
+$('bk').onclick=()=>dlf(new Blob([JSON.stringify({app:'benri-zaseki',m:st.m})],{type:'application/json'}),`zaseki-${ymd()}.json`);
+$('ir').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const v=JSON.parse(await f.text());if(v.app!=='benri-zaseki'||!Array.isArray(v.m))throw 0;const m=v.m.map(fixM).filter(Boolean),em=st.m.length===1&&!M().P.length&&!M().n,n=Math.min(m.length,MAXM-(em?0:st.m.length));if(!m.length)throw 0;if(n<=0)return full();keep();if(em)st.m=[];st.m.push(...m.slice(0,n));st.k=st.m.length-n;jump();toast(`座席表を${n}枚、読みこみました`,1)}catch(x){toast('このファイルは読みこめません。ここで保存したファイルを選んでください')}};
+let ww='';new ResizeObserver(()=>{if(ww!==W()+'x'+Hh()){ww=W()+'x'+Hh();if(Lo)place()}}).observe(vw);draw();
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
