@@ -33,7 +33,7 @@
 - [ ] timer — ストップウォッチ・タイマー
 - [ ] nissu — 日数計算
 - [ ] kinmu-jikan — 勤務時間計算
-- [ ] todo — やることリスト
+- [ ] 🚧 12/28 02:07 todo — やることリスト
 - [ ] memo — メモ帳
 - [ ] waribiki — 割引計算
 - [ ] okozukai — おこづかい帳
