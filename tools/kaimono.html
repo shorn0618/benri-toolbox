@@ -63,7 +63,7 @@ main{padding-top:10px}.h1row h1{font-size:1.25rem}main p.lead{margin:0 0 6px;fon
 <main>
 <div class="h1row"><h1>買い物リスト</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
 <p class="lead">書くだけで、売り場ごとにならびます！</p>
-<div id="app"><form id="af"><input id="at" type="text" maxlength="500" placeholder="牛乳 2本、卵、パン" aria-label="買うもの" autocomplete="off" enterkeyhint="done"><button>足す</button></form>
+<div id="app"><form id="af"><input id="at" type="text" maxlength="500" placeholder="例: 牛乳" aria-label="買うもの" autocomplete="off" enterkeyhint="done"><button>足す</button></form>
 <div id="cs"></div><div id="ch"></div>
 <div id="to" hidden><div><small>全部で</small><b id="t1"></b></div><div><small>カゴの中</small><b id="t2"></b></div><div id="t3w"><small id="t3l"></small><b id="t3"></b></div></div><p id="tn" hidden></p>
 <div class="hh"><b>買うもの</b><span id="n0"></span><button type="button" id="sh">📤 送る</button></div>
@@ -82,7 +82,7 @@ main{padding-top:10px}.h1row h1{font-size:1.25rem}main p.lead{margin:0 0 6px;fon
 <h2>スーパーの出口で「あ、卵……」とならないために</h2>
 <p>安売りのお菓子はカゴに入っているのに、いちばん必要だった卵を忘れて帰ってくる。だれにでもある、あのがっかりをなくすための無料の<b>買い物リスト</b>です。書いたものは<mark class="k">売り場ごとに自動で分かれるので、店の中を行ったり来たりせずにすみます。</mark></p>
 <h2>書き方は、思いついたまま</h2>
-<p>「牛乳 2本、卵、パン」のように、点や改行で区切ればまとめて入ります。「牛乳 2本 198円」と書けば、数と1つの値段も読み取ります。よく買うものは、ボタンを押すだけです。買い物を終えるたびに回数を覚えるので、使うほど「よく買う」があなたの家のならびに近づきます。</p>
+<p>1つずつ書いても、「牛乳 卵 パン」とまとめて書いても入ります。「牛乳 2本 198円」と書けば、数と1つの値段も読み取ります。よく買うものは、ボタンを押すだけです。買い物を終えるたびに回数を覚えるので、使うほど「よく買う」があなたの家のならびに近づきます。</p>
 <h2>お店での使い方</h2>
 <ul><li><b>カゴに入れたら、行を押す</b>: 下の「カゴに入れた」に移ります。まちがえたら、もう一度押せばもどります</li><li><b>値段を入れる</b>: ✎から1つの値段を入れると、合計が出ます。予算を決めておけば、残りもわかります</li><li><b>おわったら「買い物おわり」</b>: 買ったものだけが消え、買えなかったものは次の回に残ります</li></ul>
 <h2>売り場がちがうときは</h2>
@@ -135,7 +135,11 @@ function parse(l){let s=l.replace(/^[\s　]*(?:[・●\-*□☐]\s*)?/,'').trim(
   const N=s.normalize('NFKC');let m=N.match(/[\s@]*(?:1つ)?([\d,]{1,9})円$/);let r=N;if(m){p=num(m[1].replace(/,/g,''),9999999);r=N.slice(0,m.index).trim()}
   m=r.match(/(?:[\s]+[x×]?|[x×])(\d{1,3})(本|個|こ|コ|つ|袋|パック|枚|まい|箱|缶|束|玉|丁|切れ|ふくろ|セット|ケース|ダース|冊|足|点|)$/)||r.match(/^(.*?\D)(\d{1,3})(本|個|こ|コ|つ|袋|パック|箱|缶|束|玉|丁|セット|ケース)$/);if(m){const w=m.length===4;const c=w?+m[2]:+m[1];if(c>0){q=c;u=w?m[3]:m[2];r=w?m[1]:r.slice(0,m.index)}}
   r=r.trim();return r?{t:r.slice(0,60),q,u,p}:null}
-function add(txt){const L=txt.split(/[\r\n、，]+/).map(parse).filter(Boolean);if(!L.length)return 0;const b=snap();let n=0,up=0;for(const x of L){const k=nk(x.t),e=st.items.find(i=>nk(i.t)===k&&!i.d);if(e){e.q=Math.min(999,e.q+x.q);if(x.p)e.p=x.p;if(x.u)e.u=x.u;up++;continue}if(st.items.length>=MAX){toast('入れられるのは'+MAX+'こまでです');break}st.items.push({id:uid(),...x,s:guess(x.t),m:'',d:0});n++}draw();if(n+up>1)toast(n+up+'こ入れました',b);else if(up)toast('もう入っていたので、数をふやしました',b);return n+up}
+/* 「、」がなくても分ける: 改行・スペース・「と」。知っている食べ物どうしのときだけ分けるので、「午後の紅茶 ミルクティー」はそのまま */
+const GEN=/^(冷凍|ルー|缶|ジュース|サラダ|ソース|フライ|水|塩|酢|油|もち|ピザ|ラーメン|プリン|ケーキ|アイス|野菜|肉|魚)$/;
+function andSplit(s,ok){if(s.includes('の'))return[s];for(let i=s.indexOf('と',1);i>0&&i<s.length-1;i=s.indexOf('と',i+1)){const a=s.slice(0,i),b=s.slice(i+1);if(!ok(a))continue;const r=andSplit(b,ok);if(r.every(ok))return[a,...r]}return[s]}
+function pieces(t,known){const ok=w=>known(w),out=[];for(const l of String(t).split(/[\r\n、，。]+|[,､](?!\d{3})/)){if(!l.trim())continue;if(/^[\s　]*【/.test(l)){out.push(l);continue}let cur='';for(const w of l.replace(/^[\s　]*[・●\-*□☐☑✓✔]\s*/,m=>m.trim()).trim().split(/[\s　]+/).flatMap(w=>andSplit(w,ok))){const nm=cur.split(' ')[0];if(cur&&!/^[x×]?[\d０-９]|^(賞味|消費|まで)/.test(w)&&ok(nm.replace(/[\d０-９].*$/,''))&&ok(w.replace(/[\d０-９].*$/,''))&&!GEN.test(w)&&!GEN.test(nm)){out.push(cur);cur=w}else cur+=(cur?' ':'')+w}if(cur)out.push(cur)}return out}
+function add(txt){const L=pieces(txt,w=>(w.length>1||/^[卵米鮭鯖鶏豚]$/.test(w))&&guess(w)!=='ot').map(parse).filter(Boolean);if(!L.length)return 0;const b=snap();let n=0,up=0;for(const x of L){const k=nk(x.t),e=st.items.find(i=>nk(i.t)===k&&!i.d);if(e){e.q=Math.min(999,e.q+x.q);if(x.p)e.p=x.p;if(x.u)e.u=x.u;up++;continue}if(st.items.length>=MAX){toast('入れられるのは'+MAX+'こまでです');break}st.items.push({id:uid(),...x,s:guess(x.t),m:'',d:0});n++}draw();if(n+up>1)toast(n+up+'こ入れました',b);else if(up)toast('もう入っていたので、数をふやしました',b);return n+up}
 /* 消費税: 飲食料品は 2027/4/1〜2029/3/31 が1%、そのほかの期間は8%。お酒・日用品・薬は10% */
 const rate=(k,d=new Date())=>{if(of(k)[2]==='n')return 10;const n=d.getFullYear()*1e4+(d.getMonth()+1)*100+d.getDate();return n>=20270401&&n<20290401?1:8};
 function sum(f){const by={};let c=0;for(const x of st.items)if(f(x)){if(!x.p){c++;continue}const r=st.tax==='ex'?rate(x.s):0;by[r]=(by[r]||0)+x.p*x.q}let t=0;for(const r in by)t+=by[r]+Math.floor(by[r]*r/100);return[t,c]}
