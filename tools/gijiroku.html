@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>議事録メーカー（無料）｜決まったこと・やることを自動でまとめる会議メモ | べんりツール箱</title>
+<meta name="description" content="書くだけで「決まったこと」「やること」「保留」に自動で分かれる無料の議事録作成ツール！会議の時間を計りながら、担当としめ切りつきでメモ。LINE用の短い文章やA4印刷・PDF、次回への引きつぎも可能。ゼミ・サークル・バイト・仕事の打ち合わせに。登録不要です。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.note{font-size:.85rem;color:var(--sub)}
+.opts>div{min-width:0}
+.opts h3{font-size:.95rem;margin:4px 0 0;display:flex;align-items:center;gap:6px}
+.md{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0 12px}
+.md.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.md label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-align:center;min-height:46px;padding:6px 4px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:700;font-size:.9rem;line-height:1.35;cursor:pointer}
+.md small{font-weight:500;font-size:.72rem;color:var(--sub)}
+.md input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0}
+.md label:has(input:checked){background:var(--accent);color:#fff;border-color:var(--accent)}
+.md label:has(input:checked) small{color:#dbeafe}
+.md label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts .md{margin:0}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g2>div{min-width:0}
+.tm{display:flex;align-items:center;gap:6px}
+.opts .tm input{width:100%;min-width:0;font-size:16px}
+.opts select{width:100%;font-size:16px}
+.tm span{flex:none;font-size:.9rem;white-space:nowrap}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.quick button{padding:6px 11px;font-size:.84rem;min-height:36px;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.7rem;font-weight:800;color:#1d4ed8;line-height:1.35;overflow-wrap:anywhere}
+.res .big small{font-size:.95rem;font-weight:600;color:var(--sub)}
+.res .sub{margin:6px 0 0;font-size:.92rem;line-height:1.8}
+.res svg{display:block;width:100%;height:auto;margin:10px 0 2px}
+.res ol,.res ul{margin:8px 0 0;padding-left:1.4em;line-height:1.8;font-size:.95rem}
+.warn{color:#b45309;font-weight:700;line-height:1.6;margin:6px 0 0;font-size:.92rem}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+.tw table{width:100%;border-collapse:collapse;font-size:.9rem}
+.tw th,.tw td{border-bottom:1px solid var(--line);padding:8px;text-align:right;white-space:nowrap}
+.tw th:first-child,.tw td:first-child{text-align:left}
+.tw th{background:#f8fafc;color:var(--sub);font-size:.8rem}
+.tw tr:last-child td{border-bottom:0}
+.tw tr.on td{background:#eff6ff;font-weight:700}
+.md.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g2{align-items:end}
+@media(max-width:350px){.md label{font-size:.8rem}.md small{font-size:.66rem}}
+main{padding-top:10px}.h1row h1{white-space:nowrap;font-size:1.2rem}main p.lead{margin:0 0 6px;font-size:.86rem}.lbl{display:flex;align-items:center;gap:6px;font-size:.84rem;font-weight:700;margin-bottom:0}.opts .lbl{color:var(--sub);margin-bottom:4px}[hidden]{display:none!important}
+#app{--p:#fff;--t:#1f2328;--h:#eef2f7;--l:#cbd5e1;--a:#1d4ed8;--at:#fff;--s:#4b5768;background:var(--p);color:var(--t);border:1px solid var(--l);border-radius:16px;padding:10px;margin:0 -8px 14px;display:grid;gap:7px}#app>*{min-width:0}#app.l-note{--p:#fdf6e3;--h:#f3e6c4;--l:#d8c08a;--a:#8a4b16;--s:#6b5636}#app.l-night{--p:#111a2e;--t:#f8fafc;--h:#24304d;--l:#3d4c70;--a:#7dd3fc;--at:#0b1220;--s:#b6c2d9}#app .lbl{color:var(--t)}#app.l-night .i{color:#fff;border-color:#fff}
+.tr{display:flex;align-items:center;gap:8px}#ck{font-size:1.7rem;line-height:1.1;font-variant-numeric:tabular-nums}#rs{flex:1;font-size:.8rem;color:var(--s);line-height:1.3}#app.over #ck,#app.over #rs{color:#c2410c;font-weight:800}#app.l-night.over #ck,#app.l-night.over #rs{color:#fdba74}#app #go{min-height:44px;background:var(--h);color:var(--t);border:1px solid var(--l);font-weight:700;font-size:.88rem;padding:4px 12px;white-space:nowrap}#app #go[aria-pressed=true]{background:#f97316;color:#1f2328}
+#app input[type=text],#app input[type=date],#app textarea{width:100%;min-width:0;margin:0;font-size:16px;min-height:46px;background:#fff;color:#1f2328;border:1px solid var(--l);border-radius:10px;padding:6px 10px;display:block;font-family:inherit;line-height:1.5;-webkit-appearance:none;appearance:none}#app textarea{resize:vertical;min-height:64px}
+.kd{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}#app .kd button{min-height:54px;padding:2px 0;background:var(--h);color:var(--t);border:2px solid transparent;font-weight:700;font-size:.76rem;line-height:1.35;white-space:nowrap}.kd i{display:block;font-style:normal;font-size:1.15rem}#app .kd [aria-pressed=true]{background:var(--p);border-color:var(--a)}
+#td{display:grid;gap:6px}.wc{display:flex;flex-wrap:wrap;gap:5px}#app .wc button{min-height:44px;padding:4px 12px;background:var(--h);color:var(--t);border:1px solid var(--l);border-radius:999px;font-size:.88rem;font-weight:700;max-width:100%;overflow-wrap:anywhere}#app .wc [aria-pressed=true],#app #nxb[aria-pressed=true]{background:var(--a);color:var(--at)}.g3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) auto;gap:6px;align-items:end}.g3>div{min-width:0}#app #nxb{min-height:46px;padding:2px 8px;font-size:.78rem;font-weight:700;background:var(--h);color:var(--t);border:1px solid var(--l)}
+#app #add{min-height:50px;background:var(--a);color:var(--at);font-weight:800;font-size:1rem}.b4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}#app .b4 button{min-height:44px;padding:2px;font-size:.84rem;font-weight:700;background:var(--h);color:var(--t);border:1px solid var(--l)}
+#cn{font-weight:600;font-size:.78rem;color:var(--s)}#em{margin:0;font-size:.84rem;color:var(--s)}#ls{display:grid;gap:4px}.e{display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:4px;border-radius:10px;padding:0 6px;border:1px solid var(--l)}.e.k-g{background:var(--h);margin-top:6px}.e.on{outline:3px solid var(--a)}.e .ic{text-align:center}.e input{width:24px;height:24px;margin:0;justify-self:center}#app .e button{background:none;color:var(--t);text-align:left;padding:8px 2px;min-height:44px;font-weight:400;border:0;line-height:1.45}.e b{display:block;font-weight:500;font-size:.94rem;overflow-wrap:anywhere;white-space:pre-wrap}.e.k-g b,.e.k-k b{font-weight:800}.e small{display:block;font-size:.78rem;color:var(--s)}.e.ok b{text-decoration:line-through;opacity:.7}.e time{font-size:.74rem;color:var(--s);font-variant-numeric:tabular-nums}.e.nw{animation:nw .7s}@keyframes nw{0%{transform:translateY(-8px);opacity:0}}
+.oh{font-size:1rem;margin:6px 0 0;display:flex;align-items:center;gap:6px;border:0;padding:0}#ot{margin:0;background:#fff;color:#1f2328;border:1px solid var(--line);border-radius:12px;padding:12px;font-family:inherit;font-size:.9rem;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere;max-height:420px;overflow:auto;user-select:text;-webkit-user-select:text}.b2{display:grid;grid-template-columns:1fr 1fr;gap:6px}.b3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.b2 button,.b3 button,.fb{min-height:46px;font-size:.86rem;font-weight:700;padding:4px}.fb{display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:10px;background:#fff;position:relative;cursor:pointer;text-align:center}.fb input{position:absolute;inset:0;opacity:0;width:100%;height:100%}.opts button:disabled{opacity:.45}
+.sg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:3px;background:#e9eef5;border-radius:12px;padding:3px}.sg button{min-height:44px;background:transparent;color:#4b5768;font-weight:700;font-size:.86rem;padding:2px}.sg [aria-pressed=true]{background:#fff;color:#1f2328;box-shadow:0 1px 4px #0003}.opts input:not([type=checkbox]):not([type=file]){min-height:46px;font-size:16px;margin:0;width:100%;min-width:0;display:block;-webkit-appearance:none;appearance:none}.cv{display:flex;align-items:center;gap:8px;font-weight:700;font-size:.9rem;min-height:44px}.cv input{width:22px;height:22px;margin:0}.opts summary{font-weight:700;min-height:44px;display:flex;align-items:center;cursor:pointer}
+#hl{display:grid;gap:5px}.hr{display:grid;grid-template-columns:minmax(0,1fr) 48px;gap:5px}.hr button{min-height:50px;background:#fff;color:#1f2328;border:1px solid var(--line);text-align:left;padding:6px 10px}.hr.on button:first-child{border:2px solid var(--accent)}.hr b{display:block;overflow-wrap:anywhere;font-size:.92rem}.hr small{color:var(--sub);font-weight:500}.hr .hx{text-align:center;padding:0}
+#to{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1f2328;color:#fff;border-radius:16px;padding:10px 18px;font-size:.88rem;z-index:50;width:max-content;max-width:92vw;text-align:center}#to button{background:#fde047;color:#1f2328;font-weight:800;min-height:44px;padding:4px 12px;margin-left:8px;font-size:.86rem}#pg{display:none}@media(max-width:350px){#app .kd button{font-size:.7rem}}@media(prefers-reduced-motion:reduce){.e.nw{animation:none}}
+@page{size:A4;margin:16mm}@media print{body>*:not(main),main>*:not(#pg){display:none!important}html,body,main{margin:0!important;padding:0!important;background:#fff!important;max-width:none!important;border:0!important;box-shadow:none!important}#pg{display:block!important;color:#000;font-size:10.5pt;line-height:1.7}#pg h1{font-size:17pt;text-align:center;margin:0 0 6mm;white-space:normal}#pg h2{font-size:12pt;margin:6mm 0 2mm;padding:0 0 1mm;border:0;border-bottom:1.5px solid #000;background:none;color:#000;break-after:avoid}#pg h3{font-size:11pt;margin:3mm 0 1mm;break-after:avoid}#pg table{display:table;width:100%;border-collapse:collapse}#pg th,#pg td{border:1px solid #555;padding:1.6mm 2.5mm;text-align:left;font-size:10.5pt;overflow-wrap:anywhere;background:#fff;color:#000;white-space:normal}#pg .hd th{width:22mm}#pg .td th:nth-child(2),#pg .td th:nth-child(3){width:32mm}#pg tr,#pg li{break-inside:avoid}#pg li,#pg p{white-space:pre-wrap;overflow-wrap:anywhere}#pg ol,#pg ul{margin:0;padding-left:6mm}}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>議事録メモ</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">種類をえらんで書くだけで、議事録が完成！</p>
+<div id="app"><div class="tr"><b id="ck" role="timer">0:00</b><span id="rs"></span><button type="button" id="go"></button><button type="button" class="i" data-tip="会議の時間を計ります。はじめるを押すと、日にちと始まりの時刻が、止めると終わりの時刻が自動で入ります。画面を閉じても、時間は進んでいます。" aria-label="説明">i</button></div>
+<div class="lbl"><label for="ti">会議の名前</label> <button type="button" class="i" data-tip="議事録の題になります。「第3回」のように書いておくと、次回の議事録を作るときに「第4回」に変わります。空のままなら「議事録」になります。" aria-label="説明">i</button></div><input type="text" id="ti" maxlength="60" placeholder="例: 第3回 学園祭の実行委員会">
+<div class="lbl">なにを書く？ <button type="button" class="i" data-tip="種類をえらんでから、下に書きます。議題＝話すテーマ（見出しになります）、話した＝出た意見、決定＝決まったこと、やること＝だれかがする仕事、保留＝決まらなかったこと。" aria-label="説明">i</button></div><div id="kd" class="kd" role="group"><button type="button" data-v="g"><i>🗂</i>議題</button><button type="button" data-v="h"><i>💬</i>話した</button><button type="button" data-v="k"><i>✅</i>決定</button><button type="button" data-v="t"><i>📌</i>やること</button><button type="button" data-v="p"><i>❓</i>保留</button></div>
+<textarea id="tx" rows="2" maxlength="2000" enterkeyhint="send" aria-label="書く内容"></textarea>
+<div id="td" hidden><div id="wc" class="wc" hidden></div><div class="g3"><div><div class="lbl"><label for="wh">担当</label> <button type="button" class="i" data-tip="その仕事をする人です。下の「会議の情報」に参加者を入れておくと、名前のボタンが出て、押すだけで入ります。" aria-label="説明">i</button></div><input type="text" id="wh" maxlength="40" placeholder="だれが"></div><div><div class="lbl"><label for="du">いつまで</label> <button type="button" class="i" data-tip="しめ切りの日です。日にちが決まっていなければ「次回まで」を押してください。空のままでも大丈夫です。" aria-label="説明">i</button></div><input type="date" id="du"></div><button type="button" id="nxb">次回まで</button></div></div>
+<button type="button" id="add"></button>
+<div id="eb" class="b4" hidden><button type="button" id="up">↑ 上へ</button><button type="button" id="dn">↓ 下へ</button><button type="button" id="de">🗑 消す</button><button type="button" id="xe">やめる</button></div>
+<div class="lbl">書いたこと <span id="cn"></span><button type="button" class="i" data-tip="書いた順にならびます。押すと、文や種類を直したり、順番を変えたり、消したりできます。やることの左の四角は、おわったら付けてください。" aria-label="説明">i</button></div><p id="em">まだありません。上でえらんで書くと、ここにたまります</p><div id="ls"></div></div>
+<div class="opts"><p class="note" style="margin:0">※入力しなかった項目は「0」として計算します。</p>
+<h2 class="oh">📄 できあがり <button type="button" class="i" data-tip="書いたことを、決まったこと・やること・保留・話し合いの内容に自動でまとめた文章です。このままコピーして送れます。" aria-label="説明">i</button></h2><div id="of" class="sg" role="group"><button type="button" data-v="full">📄 きちんと</button><button type="button" data-v="line">💬 LINEで送る</button></div><label class="cv" id="tw"><input type="checkbox" id="tm"> 書いた時刻も入れる</label><pre id="ot"></pre>
+<div class="b3"><button type="button" id="cp">📋 コピー</button><button type="button" id="pr" class="ghost">🖨 印刷・PDF</button><button type="button" id="fl" class="ghost">💾 テキスト</button></div>
+<h2 class="oh">🗓 会議の情報</h2><div><div class="lbl"><label for="mb">参加者</label> <button type="button" class="i" data-tip="「、」で区切って名前を書きます。入れておくと、やることの担当を、名前のボタンでえらべます。" aria-label="説明">i</button></div><input id="mb" type="text" maxlength="600" placeholder="例: 田中、佐藤、鈴木"></div><div class="g2"><div><div class="lbl"><label for="md">日にち</label> <button type="button" class="i" data-tip="会議の日です。はじめるを押すか、最初の1つを書くと、今日の日にちが自動で入ります。" aria-label="説明">i</button></div><input id="md" type="date"></div><div><div class="lbl"><label for="pn">予定の長さ（分）</label> <button type="button" class="i" data-tip="入れると、残り時間と、予定をすぎたことが上に出ます。空のまま（0）なら、すぎた時間だけを計ります。" aria-label="説明">i</button></div><input id="pn" type="text" inputmode="numeric" maxlength="4" placeholder="30"></div><div><div class="lbl"><label for="ma">始まり</label> <button type="button" class="i" data-tip="会議が始まった時刻です。はじめるを押すと自動で入ります。" aria-label="説明">i</button></div><input id="ma" type="time"></div><div><div class="lbl"><label for="mz">終わり</label> <button type="button" class="i" data-tip="会議が終わった時刻です。止めるを押すと自動で入ります。" aria-label="説明">i</button></div><input id="mz" type="time"></div></div><div><div class="lbl"><label for="mp">場所</label> <button type="button" class="i" data-tip="会議をした場所です。オンラインなら「Zoom」などと書きます。" aria-label="説明">i</button></div><input id="mp" type="text" maxlength="60" placeholder="例: 3号館 201教室"></div><div><div class="lbl"><label for="nx">次回</label> <button type="button" class="i" data-tip="次の会議の予定です。文章の最後に入ります。" aria-label="説明">i</button></div><input id="nx" type="text" maxlength="60" placeholder="例: 1月12日 18時から"></div><div><div class="lbl"><label for="nt">備考</label> <button type="button" class="i" data-tip="そのほかに残しておきたいことです。「きちんと」の文章の最後に入ります。" aria-label="説明">i</button></div><input id="nt" type="text" maxlength="400" placeholder="例: 資料は共有フォルダにあります"></div>
+<div class="b2"><button type="button" id="nn">➡ 次回の議事録を作る</button><button type="button" id="nw" class="ghost">＋ 新しい会議</button></div><p class="note" style="margin:0">「次回の議事録を作る」は、おわっていないやることと、保留を引きつぎます。</p>
+<details><summary>📚 書いた議事録（<span id="hc">1</span>）</summary><div id="hl"></div></details>
+<details><summary>💾 バックアップ</summary><p class="note">議事録は、このブラウザの中だけに残ります。iPhoneのSafariでは、しばらく開かないと消えることがあります。大事なものは、ときどきファイルに保存してください。</p><div class="b2"><button type="button" id="bk" class="ghost">ファイルに保存</button><label class="fb">ファイルから読みこむ<input type="file" id="rf" accept=".json,application/json"></label></div></details>
+<div><div class="lbl">見た目 <button type="button" class="i" data-tip="書く所の色です。印刷は、いつも白い紙に黒い字です。" aria-label="説明">i</button></div><div id="ol" class="sg" role="group"><button type="button" data-v="plain">⚪ シンプル</button><button type="button" data-v="note">📒 ノート</button><button type="button" data-v="night">🌙 夜</button></div></div></div><div id="pg"></div><div id="to" role="status" hidden></div>
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>「で、結局なにが決まったんだっけ？」をなくす</h2>
+<p>1時間しっかり話し合って、帰り道。「あれ、教室の予約ってだれがやるんだっけ」「たしか、だれかがやるって言ってた」。次に集まったとき、だれもやっていなかったことが分かって、空気がしんとする。そんな場面、ありませんか。</p>
+<p>議事録でいちばん大事なのは、話したことを全部書くことではありません。<mark class="k">「決まったこと」と「だれが・いつまでに・なにをするか」が、あとで見て分かること</mark>です。このページは、書くときに種類をえらぶだけで、その2つを自動で上にまとめます。</p>
+<h2>使い方の流れ</h2>
+<ol><li><b>はじめる前</b>: 会議の名前と、下の「会議の情報」に参加者を入れます。予定の長さを入れると、残り時間が出ます</li><li><b>会議中</b>: 議題・話した・決定・やること・保留から種類をえらんで、短く書いて入れます。順番や文は、あとから直せます</li><li><b>おわったら</b>: 「コピー」で文章をまるごと写して、メールやLINEに貼ります。A4の印刷やPDFも可能です</li></ol>
+<h2>5つの種類の使い分け</h2>
+<table><tr><th>種類</th><th>書くこと</th></tr><tr><td style="white-space:nowrap">🗂 議題</td><td>話すテーマ。ここから下に書いたものが、その議題の中身になります</td></tr><tr><td style="white-space:nowrap">💬 話した</td><td>出た意見や、決まった理由。だれの意見かを書くと、あとで助かります</td></tr><tr><td style="white-space:nowrap">✅ 決定</td><td>「〜にする」と言いきれること</td></tr><tr><td style="white-space:nowrap">📌 やること</td><td>だれかがする仕事。担当としめ切りも入れます</td></tr><tr><td style="white-space:nowrap">❓ 保留</td><td>今日は決まらなかったこと。次回の議題になります</td></tr></table>
+<h2>書くのが追いつかないときのコツ</h2>
+<ul><li><b>文にしない</b>: 「出し物→カフェ」くらいの短さで十分です。会議のあと、おぼえているうちに押して直しましょう</li><li><b>決定の前に、声に出して確かめる</b>: 「では、カフェで決定でいいですか？」と聞くと、書く時間もできて、聞きまちがいもへります</li><li><b>やることは、その場で担当まで決める</b>: <mark class="t">担当者</mark>のいない仕事は、たいていだれもやりません</li><li><b>事実と感想を分ける</b>: 「みんないやそうだった」ではなく、「3人が反対」のように書きます</li></ul>
+<h2>次の会議が、すぐ始められる</h2>
+<p>「次回の議事録を作る」を押すと、会議の名前・参加者・場所を引きつぎ、<b>おわっていないやること</b>と<b>保留</b>が最初から入った議事録ができます。「第3回」と書いてあれば「第4回」に変わります。前回の確認から始める流れが、自然に作れます。</p>
+<h2>よくある質問</h2>
+<h3>書いた内容は、どこかに送られますか？</h3><p>送りません。議事録はお使いのブラウザの中だけに保存されます。そのかわり、ほかのスマホやパソコンからは見られません。大事なものは「バックアップ」でファイルに残すか、コピーして送っておきましょう。</p>
+<h3>録音や、声からの文字おこしはできますか？</h3><p>このページは手で書く道具です。音を残したいときは<a href="rokuon.html">ボイスレコーダー</a>が使えます。録音するときは、参加者にひとこと伝えてからにしましょう。</p>
+<h3>会社の正式な議事録に使えますか？</h3><p>打ち合わせの記録には、そのまま使えます。株主総会や取締役会の議事録のように、法律で書く内容が決まっているものには対応していません。</p>
+<p>アイデアを広げるなら<a href="fusen.html">付せんボード</a>、自分のやることをまとめるなら<a href="todo.html">やることリスト</a>、メンバーの係を決めるなら<a href="touban.html">当番表メーカー</a>もどうぞ。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>会議の名前を書いて<b>はじめる</b>を押します。</li><li><b>決定</b>や<b>やること</b>などの種類をえらび、短く書いて入れます。</li><li>下の<b>コピー</b>で、まとまった文章をメールやLINEに貼れます。</li></ol>
+  <div class="tips">💡 参加者を先に入れておくと、担当を名前のボタンでえらべます。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+const $=id=>document.getElementById(id),KEY='benri-gijiroku-v1',esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),MAX=60,p2=n=>String(n).padStart(2,'0');
+/* 種類: g=議題 h=話した k=決定 t=やること p=保留 */
+const KD={g:['🗂','議題'],h:['💬','話した'],k:['✅','決定'],t:['📌','やること'],p:['❓','保留']},ORD=['g','h','k','t','p'];
+const PH={g:'例: 学園祭の出し物',h:'例: 去年は準備の時間が足りなかった',k:'例: 出し物はカフェにする',t:'例: 教室の使用願いを出す',p:'例: 予算は先生に聞いてから'};
+const S=(v,n)=>typeof v==='string'?v.slice(0,n):'',Dt=v=>/^\d{4}-\d\d-\d\d$/.test(v)&&!isNaN(new Date(v+'T00:00'))?v:'',Tm=v=>/^([01]\d|2[0-3]):[0-5]\d$/.test(v)?v:'',Ms=v=>Number.isFinite(v)&&v>=0?v:0;
+const ymd=d=>`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`,hm=d=>p2(d.getHours())+':'+p2(d.getMinutes());
+const jd=(v,y)=>{const d=new Date(v+'T00:00');return(y?d.getFullYear()+'年':'')+`${d.getMonth()+1}月${d.getDate()}日（${'日月火水木金土'[d.getDay()]}）`};
+const blank=()=>({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),ti:'',d:'',a:'',z:'',pl:'',mb:'',pn:'',nx:'',nt:'',e:[],s:0,q:0,w:0});
+const okE=x=>x&&KD[x.k]&&typeof x.x==='string'?{k:x.k,x:x.x.slice(0,2000),h:Tm(x.h),b:S(x.b,40),w:x.w==='next'?'next':Dt(S(x.w,10)),o:x.o?1:0}:null;
+/* s=計りはじめ(ms) q=止める前までの合計(ms) w=1回でも始めたか */
+const okM=m=>m&&typeof m==='object'?{...blank(),...(typeof m.id==='string'&&/^[a-z0-9]{1,24}$/.test(m.id)?{id:m.id}:{}),ti:S(m.ti,60),d:Dt(S(m.d,10)),a:Tm(S(m.a,5)),z:Tm(S(m.z,5)),pl:S(m.pl,60),mb:S(m.mb,600),pn:S(m.pn,4),nx:S(m.nx,60),nt:S(m.nt,400),e:(Array.isArray(m.e)?m.e:[]).map(okE).filter(Boolean).slice(0,500),s:Ms(m.s),q:Ms(m.q),w:m.w?1:0}:null;
+const norm=v=>{const M=(v&&Array.isArray(v.m)?v.m:[]).map(okM).filter(Boolean).slice(0,MAX),ids=new Set();for(const m of M){while(ids.has(m.id))m.id=blank().id;ids.add(m.id)}if(!M.length)M.push(blank());return{m:M,c:ids.has(v&&v.c)?v.c:M[0].id,k:v&&KD[v.k]?v.k:'h',look:v&&['plain','note','night'].includes(v.look)?v.look:'plain',f:v&&v.f==='line'?'line':'full',tm:v&&v.tm?1:0,dr:S(v&&v.dr,2000)}};
+let st;try{st=norm(JSON.parse(localStorage.getItem(KEY)))}catch(e){st=norm(null)}
+let ed=-1,undo=null,toT=0,full=0;
+const cur=()=>st.m.find(m=>m.id===st.c)||st.m[0];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));full=0}catch(e){if(!full){full=1;toast('保存できませんでした。古い議事録を消すか、バックアップをとってください')}}};
+function toast(t,u){$('to').innerHTML=esc(t)+(u?' <button type="button" id="ub">元にもどす</button>':'');$('to').hidden=false;clearTimeout(toT);toT=setTimeout(()=>$('to').hidden=true,u?7000:2600);if(u)$('ub').onclick=()=>{st=norm(JSON.parse(undo));ed=-1;$('to').hidden=true;all();save()}}
+const keep=()=>undo=JSON.stringify(st);
+const mem=m=>[...new Set(m.mb.split(/[、，,・\n]/).map(x=>x.trim()).filter(Boolean))].slice(0,40),num=s=>Math.min(999,Math.max(0,Math.floor(+String(s).normalize('NFKC'))||0));
+const used=(m=cur())=>m.q+(m.s?Math.max(0,Date.now()-m.s):0);
+/* ---- 時計 ---- */
+function clock(){const m=cur(),t=Math.floor(used(m)/1000),h=Math.floor(t/3600);$('ck').textContent=(h?h+':'+p2(Math.floor(t/60)%60):Math.floor(t/60))+':'+p2(t%60);const n=num(m.pn),r=n*60-t;$('app').classList.toggle('over',!!n&&m.w&&r<0);$('rs').textContent=!n?(m.w?'':'押すと計ります'):!m.w?`予定 ${n}分`:r>=0?`あと${r>=60?Math.ceil(r/60)+'分':r+'秒'}`:`予定を${Math.floor(-r/60)?Math.floor(-r/60)+'分':-r+'秒'}すぎました`;$('go').textContent=m.s?'⏸ 止める':m.w?'▶ つづける':'▶ はじめる';$('go').setAttribute('aria-pressed',!!m.s)}
+$('go').onclick=()=>{const m=cur(),n=new Date();if(m.s){m.q=used(m);m.s=0;m.z=hm(n);$('mz').value=m.z}else{if(!m.w){m.w=1;if(!m.d){m.d=ymd(n);$('md').value=m.d}if(!m.a){m.a=hm(n);$('ma').value=m.a}}m.s=Date.now();m.z='';$('mz').value=''}clock();out();save()};
+setInterval(()=>{if(cur().s)clock()},500);
+/* ---- 書く所 ---- */
+function comp(){const k=ed>=0?cur().e[ed].k:st.k;$('kd').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===k));$('tx').placeholder=PH[k];$('td').hidden=k!=='t';$('add').textContent=ed>=0?'直した内容にする':`${KD[k][0]} 「${KD[k][1]}」に入れる`;$('eb').hidden=ed<0;const M=mem(cur());$('wc').innerHTML=M.map(n=>`<button type="button" data-n="${esc(n)}" aria-pressed="${$('wh').value===n}">${esc(n)}</button>`).join('');$('wc').hidden=!M.length;$('nxb').setAttribute('aria-pressed',due==='next')}
+let due='';
+const setDue=v=>{due=v;$('du').value=v==='next'?'':v};
+$('kd').onclick=e=>{const b=e.target.closest('button[data-v]');if(!b)return;if(ed>=0)cur().e[ed].k=b.dataset.v,list(),out();else st.k=b.dataset.v;comp();save()};
+$('wc').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('wh').value=$('wh').value===b.dataset.n?'':b.dataset.n;comp()};
+$('wh').oninput=comp;$('du').onchange=()=>{due=Dt($('du').value);comp()};$('nxb').onclick=()=>{setDue(due==='next'?'':'next');comp()};
+$('tx').oninput=()=>{if(ed<0){st.dr=$('tx').value;save()}};
+function put(){const x=$('tx').value.trim();if(!x){toast('文を書いてから押してください');$('tx').focus();return}const m=cur(),k=ed>=0?m.e[ed].k:st.k,o={x,b:k==='t'?$('wh').value.trim():'',w:k==='t'?due:''};if(ed>=0)Object.assign(m.e[ed],o);else{if(m.e.length>=500)return toast('1つの議事録に書けるのは500こまでです');m.e.push({k,h:hm(new Date()),o:0,...o});if(!m.d){m.d=ymd(new Date());$('md').value=m.d}}const was=ed;stop();list();out();save();if(was<0){const l=$('ls').lastElementChild;if(l)l.classList.add('nw');$('tx').focus({preventScroll:true})}}
+function stop(){ed=-1;$('tx').value='';st.dr='';$('wh').value='';setDue('');comp()}
+$('add').onclick=put;$('tx').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229){e.preventDefault();put()}};
+$('xe').onclick=()=>{stop();list()};
+$('de').onclick=()=>{keep();cur().e.splice(ed,1);stop();list();out();save();toast('1つ消しました',1)};
+const mv=d=>{const L=cur().e,j=ed+d;if(j<0||j>=L.length)return;[L[ed],L[j]]=[L[j],L[ed]];ed=j;list();out();save()};$('up').onclick=()=>mv(-1);$('dn').onclick=()=>mv(1);
+/* ---- 一覧 ---- */
+const sub=x=>[x.b&&'担当 '+x.b,x.w&&(x.w==='next'?'次回まで':jd(x.w)+'まで')].filter(Boolean).join('・');
+function list(){const m=cur();$('ls').innerHTML=m.e.map((x,i)=>`<div class="e k-${x.k}${i===ed?' on':''}${x.o?' ok':''}">${x.k==='t'?`<input type="checkbox" data-o="${i}"${x.o?' checked':''} aria-label="おわった: ${esc(x.x.slice(0,30))}">`:`<span class="ic" aria-hidden="true">${KD[x.k][0]}</span>`}<button type="button" data-e="${i}" aria-label="${KD[x.k][1]}: ${esc(x.x)} を直す"><b>${esc(x.x)}</b>${sub(x)?`<small>${esc(sub(x))}</small>`:''}</button><time>${x.h}</time></div>`).join('');$('em').hidden=!!m.e.length;const c=k=>m.e.filter(x=>x.k===k).length;$('cn').textContent=m.e.length?`決定${c('k')}・やること${c('t')}・保留${c('p')}`:''}
+$('ls').onclick=e=>{const b=e.target.closest('[data-e]');if(!b)return;const i=+b.dataset.e;if(i===ed){stop();return list()}if(ed<0&&$('tx').value.trim()){toast('書きかけの文があります。先に入れるか、消してください');$('tx').focus();return}ed=i;const x=cur().e[i];$('tx').value=x.x;$('wh').value=x.b;setDue(x.w);comp();list();$('kd').scrollIntoView({block:'nearest'})};
+$('ls').onchange=e=>{if(e.target.dataset.o===undefined)return;cur().e[+e.target.dataset.o].o=e.target.checked?1:0;list();save();out()};
+/* ---- 文章にする ---- */
+const one=x=>x.x.replace(/\s*\n\s*/g,' '),tt=m=>m.ti.trim()||'議事録';
+const when=m=>[m.d&&jd(m.d,1),(m.a||m.z)&&`${m.a}〜${m.z}`].filter(Boolean).join(' ');
+const pick=(m,k)=>m.e.filter(x=>x.k===k);
+/* 議題ごとに分ける。最初の議題より前に書いたものは、題なしの組 */
+function secs(m){const R=[{t:'',l:[]}];for(const x of m.e)x.k==='g'?R.push({t:one(x),l:[]}):R.at(-1).l.push(x);return R.filter(r=>r.t||r.l.length)}
+const lab={h:'',k:'【決定】',t:'【やること】',p:'【保留】'};
+function text(m=cur(),f=st.f){const L=[],K=pick(m,'k'),T=pick(m,'t'),P=pick(m,'p'),mm=mem(m);
+  if(f==='line'){L.push(`📝 ${tt(m)}`);if(when(m))L.push(`🗓 ${when(m)}`);const B=(h,a)=>{if(a.length)L.push('',h,...a)};B('✅ 決まったこと',K.map(x=>'・'+one(x)));B('📌 やること',T.map(x=>`${x.o?'☑':'□'} ${one(x)}${sub(x)?`（${sub(x)}）`:''}`));B('❓ また話すこと',P.map(x=>'・'+one(x)));if(!K.length&&!T.length&&!P.length)B('💬 話したこと',m.e.map(x=>(x.k==='g'?'■ ':'・')+one(x)));if(m.nx.trim())L.push('',`➡ 次回: ${m.nx.trim()}`);return L.join('\n')}
+  L.push(m.ti.trim()&&!/議事録/.test(m.ti)?`${m.ti.trim()} 議事録`:tt(m),'');if(when(m))L.push('日時: '+when(m));if(m.pl.trim())L.push('場所: '+m.pl.trim());if(mm.length)L.push(`参加者: ${mm.join('、')}（${mm.length}名）`);
+  const B=(h,a)=>{if(a.length)L.push('',h,...a)};B('■ 決まったこと',K.map((x,i)=>`${i+1}. ${one(x)}`));B('■ やること',T.map((x,i)=>`${i+1}. ${one(x)}${sub(x)?`（${sub(x)}）`:''}${x.o?'【済】':''}`));B('■ 保留・次に話すこと',P.map((x,i)=>`${i+1}. ${one(x)}`));
+  const Z=secs(m);if(Z.length){L.push('','■ 話し合いの内容');let n=0;for(const z of Z){if(z.t)L.push('',`（${++n}）${z.t}`);for(const x of z.l)L.push(`・${st.tm&&x.h?x.h+' ':''}${lab[x.k]}${one(x)}`)}}
+  if(m.nx.trim())L.push('','次回: '+m.nx.trim());if(m.nt.trim())L.push('','備考: '+m.nt.trim());return L.join('\n').replace(/\n{3,}/g,'\n\n').trim()}
+function html(m=cur()){const li=(h,a,g)=>a.length?`<h2>${h}</h2><ol>${a.map(x=>`<li>${esc(g?g(x):x.x)}</li>`).join('')}</ol>`:'',T=pick(m,'t'),mm=mem(m);let n=0;
+  const row=(a,b)=>b?`<tr><th>${a}</th><td>${esc(b)}</td></tr>`:'';
+  return`<h1>${esc(m.ti.trim()&&!/議事録/.test(m.ti)?m.ti.trim()+' 議事録':tt(m))}</h1><table class="hd">${row('日時',when(m))+row('場所',m.pl.trim())+row('参加者',mm.length?`${mm.join('、')}（${mm.length}名）`:'')+row('次回',m.nx.trim())}</table>`+li('決まったこと',pick(m,'k'))+(T.length?`<h2>やること</h2><table class="td"><tr><th>内容</th><th>担当</th><th>期限</th></tr>${T.map(x=>`<tr><td>${x.o?'☑':'□'} ${esc(x.x)}</td><td>${esc(x.b)}</td><td>${x.w==='next'?'次回まで':x.w?jd(x.w):''}</td></tr>`).join('')}</table>`:'')+li('保留・次に話すこと',pick(m,'p'))+(m.e.length?'<h2>話し合いの内容</h2>'+secs(m).map(z=>(z.t?`<h3>（${++n}）${esc(z.t)}</h3>`:'')+(z.l.length?`<ul>${z.l.map(x=>`<li>${st.tm&&x.h?`<small>${x.h}</small> `:''}${lab[x.k]}${esc(x.x)}</li>`).join('')}</ul>`:'')).join(''):'')+(m.nt.trim()?`<h2>備考</h2><p>${esc(m.nt.trim())}</p>`:'')}
+function out(){const m=cur();$('ot').textContent=m.e.length||m.ti.trim()?text(m):'上に書くと、ここに議事録の文章ができます';$('of').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===st.f));$('tm').checked=!!st.tm;$('tw').hidden=st.f!=='full';for(const b of['cp','pr','fl'])$(b).disabled=!m.e.length;hist()}
+$('of').onclick=e=>{const b=e.target.closest('button[data-v]');if(!b)return;st.f=b.dataset.v;out();save()};$('tm').onchange=()=>{st.tm=$('tm').checked?1:0;out();save()};
+async function copy(s){let k=0;try{await navigator.clipboard.writeText(s);k=1}catch(e){const a=document.createElement('textarea');a.value=s;document.body.append(a);a.select();try{k=document.execCommand('copy')}catch(e){}a.remove()}toast(k?'コピーしました':'コピーできませんでした。文章を長押ししてコピーしてください')}
+$('cp').onclick=()=>copy(text());$('pr').onclick=()=>{$('pg').innerHTML=html();window.print()};
+const down=(s,n,t)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:t}));a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),8000)};
+$('fl').onclick=()=>{down('\ufeff'+text().replace(/\n/g,'\r\n'),`gijiroku-${cur().d||ymd(new Date())}.txt`,'text/plain;charset=utf-8');toast('テキストファイルにしました')};
+/* ---- 会議の情報 ---- */
+const F={ti:'ti',md:'d',ma:'a',mz:'z',mp:'pl',mb:'mb',pn:'pn',nx:'nx',nt:'nt'};
+for(const[id,k]of Object.entries(F))$(id).oninput=()=>{cur()[k]=$(id).value;clock();comp();out();save()};
+/* ---- いくつもの議事録 ---- */
+function hist(){$('hc').textContent=st.m.length;$('hl').innerHTML=st.m.slice().sort((a,b)=>(b.d||'9')<(a.d||'9')?-1:(b.d||'9')>(a.d||'9')?1:0).map(m=>{const T=pick(m,'t').filter(x=>!x.o).length;return`<div class="hr${m.id===st.c?' on':''}"><button type="button" data-g="${m.id}"><b>${esc(m.ti.trim()||'名前のない会議')}</b><small>${[m.d&&jd(m.d,1),`${m.e.length}こ`,T&&`のこりのやること${T}`].filter(Boolean).join('・')}</small></button><button type="button" class="hx" data-x="${m.id}" aria-label="${esc(m.ti||'名前のない会議')}を消す">🗑</button></div>`}).join('')}
+const sw=id=>{st.c=id;ed=-1;all();save()},pause=()=>{const m=cur();if(m.s){m.q=used(m);m.s=0;m.z=hm(new Date())}},room=()=>st.m.length<MAX||(toast(`議事録は${MAX}こまでです。古いものを消してください`),false);
+const empty=m=>!m.e.length&&!m.ti.trim()&&!m.mb.trim()&&!m.pl.trim()&&!m.w;
+$('hl').onclick=e=>{const g=e.target.closest('[data-g]'),x=e.target.closest('[data-x]');if(g){if(g.dataset.g===st.c)return;const m=cur();if(empty(m)&&st.m.length>1)st.m=st.m.filter(y=>y!==m);else pause();sw(g.dataset.g);$('app').scrollIntoView({block:'start'})}else if(x){keep();const id=x.dataset.x;st.m=st.m.filter(m=>m.id!==id);if(!st.m.length)st.m.push(blank());if(st.c===id){st.c=st.m[0].id;ed=-1}all();save();toast('議事録を消しました',1)}};
+$('nw').onclick=()=>{if(empty(cur()))return toast('いま開いているのが、新しい議事録です');if(!room())return;pause();const m=blank();st.m.unshift(m);sw(m.id);$('app').scrollIntoView({block:'start'});$('ti').focus({preventScroll:true})};
+$('nn').onclick=()=>{const o=cur();if(!o.e.length)return toast('先に、今回の議事録を書いてください');if(!room())return;pause();const m=blank(),T=pick(o,'t').filter(x=>!x.o),P=pick(o,'p');Object.assign(m,{ti:o.ti.replace(/第(\d+)回/,(_,n)=>`第${+n+1}回`),pl:o.pl,mb:o.mb,pn:o.pn});if(T.length)m.e.push({k:'g',x:'前回のやることの確認',h:'',b:'',w:'',o:0},...T.map(x=>({...x,h:'',w:x.w==='next'?'':x.w})));if(P.length)m.e.push(...P.map(x=>({k:'g',x:x.x,h:'',b:'',w:'',o:0})));st.m.unshift(m);sw(m.id);$('app').scrollIntoView({block:'start'});toast(`次回の議事録を作りました（やること${T.length}・保留${P.length}を引きつぎ）`)};
+$('bk').onclick=()=>{down(JSON.stringify({app:'gijiroku',v:st}),`gijiroku-backup-${ymd(new Date())}.json`,'application/json');toast('バックアップを保存しました')};
+$('rf').onchange=async()=>{const f=$('rf').files[0];$('rf').value='';if(!f)return;let j;try{j=JSON.parse(await f.text())}catch(e){}if(!j||j.app!=='gijiroku'||!j.v||!Array.isArray(j.v.m))return toast('このツールのバックアップではないようです');keep();const N=norm(j.v).m.filter(m=>!empty(m)),ids=new Set(N.map(m=>m.id)),R=st.m.filter(m=>!ids.has(m.id)&&!empty(m)),A=[...N,...R];if(!A.length)return toast('中身のないバックアップです');if(A.length>MAX)return toast(`あわせて${MAX}こをこえるので、読みこめません。先に古いものを消してください`);st.m=A;if(!A.some(m=>m.id===st.c))st.c=A[0].id;ed=-1;all();save();toast(`${N.length}こ読みこみました`,1)};
+$('ol').onclick=e=>{const b=e.target.closest('button[data-v]');if(!b)return;st.look=b.dataset.v;look();save()};
+function look(){$('app').className='l-'+st.look;$('ol').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===st.look));clock()}
+window.btShare=()=>cur().e.length?text():'';
+function all(){const m=cur();for(const[id,k]of Object.entries(F))$(id).value=m[k];$('tx').value=st.dr;$('wh').value='';setDue('');look();comp();list();out()}
+all();
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
