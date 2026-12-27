@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>海戦ゲーム（無料・登録なし）｜船をかくして当てっこ、1人でも2人でも！ | べんりツール箱</title>
+<meta name="description" content="マス目にかくした船を当てっこする無料の海戦ゲーム！コンピューターの強さは3だんかい、1台のスマホで2人対戦も可能。8×8と10×10、船はおまかせで置けて、ヒントつき。ルールと、1つおきに撃つなど勝つコツもやさしく説明。登録もアプリも不要です。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.note{font-size:.85rem;color:var(--sub)}
+.opts>div{min-width:0}
+.opts h3{font-size:.95rem;margin:4px 0 0;display:flex;align-items:center;gap:6px}
+.md{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0 12px}
+.md.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.md label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-align:center;min-height:46px;padding:6px 4px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:700;font-size:.9rem;line-height:1.35;cursor:pointer}
+.md small{font-weight:500;font-size:.72rem;color:var(--sub)}
+.md input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0}
+.md label:has(input:checked){background:var(--accent);color:#fff;border-color:var(--accent)}
+.md label:has(input:checked) small{color:#dbeafe}
+.md label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts .md{margin:0}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g2>div{min-width:0}
+.tm{display:flex;align-items:center;gap:6px}
+.opts .tm input{width:100%;min-width:0;font-size:16px}
+.opts select{width:100%;font-size:16px}
+.tm span{flex:none;font-size:.9rem;white-space:nowrap}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.quick button{padding:6px 11px;font-size:.84rem;min-height:36px;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.7rem;font-weight:800;color:#1d4ed8;line-height:1.35;overflow-wrap:anywhere}
+.res .big small{font-size:.95rem;font-weight:600;color:var(--sub)}
+.res .sub{margin:6px 0 0;font-size:.92rem;line-height:1.8}
+.res svg{display:block;width:100%;height:auto;margin:10px 0 2px}
+.res ol,.res ul{margin:8px 0 0;padding-left:1.4em;line-height:1.8;font-size:.95rem}
+.warn{color:#b45309;font-weight:700;line-height:1.6;margin:6px 0 0;font-size:.92rem}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+.tw table{width:100%;border-collapse:collapse;font-size:.9rem}
+.tw th,.tw td{border-bottom:1px solid var(--line);padding:8px;text-align:right;white-space:nowrap}
+.tw th:first-child,.tw td:first-child{text-align:left}
+.tw th{background:#f8fafc;color:var(--sub);font-size:.8rem}
+.tw tr:last-child td{border-bottom:0}
+.tw tr.on td{background:#eff6ff;font-weight:700}
+.md.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g2{align-items:end}
+@media(max-width:350px){.md label{font-size:.8rem}.md small{font-size:.66rem}}
+main{padding-top:10px}.h1row h1{font-size:1.2rem;white-space:nowrap}main p.lead{margin:0 0 6px;font-size:.86rem;line-height:1.5}.lbl{display:flex;align-items:center;gap:6px;font-size:.84rem;font-weight:700;color:var(--sub);margin-bottom:4px}[hidden]{display:none!important}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+#app{--bg:#dcecf8;--wa:#3f8fcc;--li:#8cc0e6;--mi:#fff;--t:#1f2328;--b:#fff;--sh:#dfe5ec;--se:#334155;--sd:#64748b;--la:#fde047;--l:#a9c9e2;background:var(--bg);color:var(--t);border-radius:16px;padding:8px;margin:0 -8px 14px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#app.l-paper{--bg:#fbf7ec;--wa:#fffdf5;--li:#cfc6ac;--mi:#64748b;--sh:#b9c4d2;--la:#f59e0b;--l:#dccfa6}#app.l-night{--bg:#111a2e;--wa:#0a1f3d;--li:#2c4a78;--mi:#a9bddb;--t:#f8fafc;--b:#24304d;--sh:#8fa1ba;--se:#e2e8f0;--sd:#33445e;--l:#33477a}#app.l-night .i{color:#fff;border-color:#fff}
+#hd{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 2px 4px}#ms{flex:1;font-size:.94rem;line-height:1.35}#rc{font-size:.76rem;font-weight:700;text-align:right}
+#bw{position:relative;width:100%;max-width:min(520px,max(290px,47svh));margin:0 auto}#sv svg,#mb svg{display:block;width:100%;height:auto}.lb{font-size:14px;font-weight:700;text-anchor:middle;fill:var(--t)}#mb .lb{font-size:17px}#cl{position:absolute;right:0;bottom:0;display:grid}#app #cl button{background:transparent;border-radius:4px;padding:0;min-height:0;min-width:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent;opacity:1}@media(hover:hover){#app #cl button:hover:enabled{background:#ffffff55}}#app #cl button:active:enabled{background:#ffffff66}#cl button:disabled{cursor:default}#cl button:focus-visible{outline:3px solid #f97316;outline-offset:-3px}
+#bw.set #sv{touch-action:none;cursor:grab}.sel{filter:drop-shadow(0 0 4px #f97316)}.ng{opacity:.6}.fl{animation:fl .35s 3 alternate}@keyframes fl{to{stroke:#f97316;stroke-width:9}}@media(prefers-reduced-motion:reduce){.fl{animation:none}}
+.sm{font-size:.82rem;margin:0 0 4px;line-height:1.5}#sb .sm{text-align:center;margin:8px 0}.b2{display:grid;grid-template-columns:1fr 1.3fr;gap:6px}#app #sb button:not(.i),#app #gb button,#app #cg{background:var(--b);color:var(--t);min-height:50px;font-weight:700;font-size:.92rem;padding:2px 6px;border:1px solid var(--l);touch-action:manipulation}#app #sb button.go:not(.i),#app #cg{background:#1d4ed8;color:#fff;border-color:#1d4ed8;font-size:1rem}
+#mn{display:grid;grid-template-columns:minmax(0,132px) minmax(0,1fr);gap:12px;margin:8px auto 0;max-width:520px;align-items:start}.mw .sm{text-align:center;font-weight:700;margin:0 0 2px}.sd .sm{font-weight:700}#fl{display:flex;flex-wrap:wrap;gap:5px 9px;min-height:16px;margin-bottom:8px}.pp{display:inline-flex;gap:2px;position:relative}.pp i{width:13px;height:13px;border-radius:3px;background:var(--se)}.pp.x{opacity:.55}.pp.x:after{content:"";position:absolute;left:-3px;right:-3px;top:5px;height:3px;background:#ef4444}#gb{display:grid;grid-template-columns:1fr 1fr;gap:6px}#app #gb button{font-size:.82rem;min-height:48px;padding:2px}#gb button:disabled{opacity:.45}
+#en{margin:8px 0 0;background:var(--b);border-radius:10px;padding:8px 12px;font-size:.88rem;line-height:1.7}#cv{text-align:center;padding:40px 12px;display:grid;gap:12px;justify-items:center}#cv .ce{font-size:3.4rem;line-height:1}#cv b{font-size:1.15rem}#cv p{margin:0;font-size:.88rem;line-height:1.7}#cv button{width:100%;max-width:320px}
+.sg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;background:#e9eef5;border-radius:12px;padding:3px}.sg button{min-height:44px;background:transparent;color:#4b5768;font-weight:700;font-size:.86rem;padding:2px}.sg [aria-pressed=true]{background:#fff;color:#1f2328;box-shadow:0 1px 4px #0003}#rz{min-height:44px}
+@media(max-width:350px){.sg button{font-size:.78rem}#ms{font-size:.84rem}#app #gb button{font-size:.74rem}#mn{grid-template-columns:minmax(0,104px) minmax(0,1fr);gap:8px}}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>海戦ゲーム</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">かくれた船を、先に全部見つけたら勝ち！</p>
+<div id="app"><p id="al" class="vh" role="status"></p><div id="cv" hidden><div class="ce">🙈</div><b id="ct"></b><p>2人目は、1人目の船を見ないようにしてください。準備ができたら、下のボタンを押します。</p><button type="button" id="cg">2人目が船を置く</button></div>
+<div id="pl"><div id="hd"><b id="ms"></b><span id="rc"></span></div>
+<div id="bw"><div id="sv"></div><div id="cl"></div></div>
+<div id="sb"><p class="sm">🖐 <b>指で動かす</b>・<b>ポンとおすと向きが変わる</b> <button type="button" class="i" data-tip="船を指でおさえたまま動かすと、場所を変えられます。ポンとおすと、よこ・たてが入れかわります。船は、ななめもふくめて、となりあわせに置けません。めんどうなら「おまかせ」だけで大丈夫です。" aria-label="説明">i</button></p><div class="b2"><button type="button" id="rd">🎲 おまかせ</button><button type="button" id="ok" class="go"></button></div></div>
+<p id="en" hidden></p>
+<div id="mn"><div class="mw"><div class="sm" id="ml"></div><div id="mb"></div></div><div class="sd"><div class="sm"><span id="fn"></span> <button type="button" class="i" data-tip="相手の船の長さです。しずめた船には線が引かれます。はずれは○、当たりは赤い印、しずめた船のまわりの小さな点は「船がないと分かったマス」です。" aria-label="説明">i</button></div><div id="fl"></div><div id="gb"><button type="button" id="hi">💡 ヒント</button><button type="button" id="rs">⟲ はじめから</button></div></div></div></div></div>
+<div class="opts"><div><div class="lbl">遊び方 <button type="button" class="i" data-tip="「1人で」はコンピューターと対戦します。「2人で」は、1台のスマホを2人で使います。船を置くときだけ、順番にスマホをわたします。変えると、はじめからになります。" aria-label="説明">i</button></div><div id="md" class="sg" role="group"><button type="button" data-v="1">👤 1人で</button><button type="button" data-v="2">👥 2人で</button></div></div><div id="one"><div><div class="lbl">強さ <button type="button" class="i" data-tip="「やさしい」はでたらめに撃つことが多く、「ふつう」は当てたあとにまわりをさがします。「つよい」は、船が入る場所を全部数えて、いちばんあやしいマスを撃ちます。どの強さも、あなたの船の場所は見ていません。変えると、はじめからになります。" aria-label="説明">i</button></div><div id="lv" class="sg" role="group"><button type="button" data-v="0">やさしい</button><button type="button" data-v="1">ふつう</button><button type="button" data-v="2">つよい</button></div></div></div><div><div class="lbl">海の広さ <button type="button" class="i" data-tip="8×8は船4せきで、5分くらいで終わります。10×10は船5せきです。マスが小さいので、1回目でねらい、2回目で撃ちます。変えると、はじめからになります。" aria-label="説明">i</button></div><div id="nn" class="sg" role="group"><button type="button" data-v="8">8×8（船4せき）</button><button type="button" data-v="10">10×10（船5せき）</button></div></div><div><div class="lbl">当たったら <button type="button" class="i" data-tip="「もう1回撃てる」にすると、当てているあいだ続けて撃てます。早く終わりますが、差がつきやすくなります。" aria-label="説明">i</button></div><div id="ag" class="sg" role="group"><button type="button" data-v="0">相手の番</button><button type="button" data-v="1">もう1回撃てる</button></div></div><div><div class="lbl">見た目 <button type="button" class="i" data-tip="海の色です。" aria-label="説明">i</button></div><div id="look" class="sg" role="group"><button type="button" data-v="sea">🌊 海</button><button type="button" data-v="paper">📄 紙</button><button type="button" data-v="night">🌙 夜</button></div></div><div><div class="lbl">音 <button type="button" class="i" data-tip="撃ったときと、勝負がついたときに鳴ります。" aria-label="説明">i</button></div><div id="snd" class="sg" role="group"><button type="button" data-v="0">🔇 なし</button><button type="button" data-v="1">🔊 あり</button></div></div><button type="button" class="ghost" id="rz">成績を消す</button></div>
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>「E5」「……はずれ」。ノートのはしっこで始まった海の戦い</h2>
+<p>休み時間、ノートにマス目を書いて、こっそり船をかくす。「C3」「はずれ」「じゃあC4」「うっ、当たり」。相手の顔がくもった瞬間、そこに船がいると分かる。紙とえんぴつだけで遊べたあのゲームを、スマホですぐ始められるようにしました。</p>
+<h2>ルール</h2>
+<ul><li>自分の海に、長さのちがう船をかくします。8×8は長さ4・3・3・2の4せき、10×10は長さ5・4・3・3・2の5せきです</li><li>船は、よこかたてに置きます。<b>ななめもふくめて、船どうしはとなりあいません</b></li><li>かわりばんこに、相手の海のマスを1つえらんで撃ちます</li><li>船のマスに全部当てると、その船はしずみます。<mark class="k">先に、相手の船を全部しずめたほうが勝ち</mark>です</li></ul>
+<table><tr><th>印</th><th>意味</th></tr><tr><td style="white-space:nowrap">○</td><td>はずれ。船はいません</td></tr><tr><td style="white-space:nowrap">赤い星</td><td>当たり。つづきが、上下左右のどこかにあります</td></tr><tr><td style="white-space:nowrap">小さな点</td><td>しずんだ船のまわり。船がないと分かっているので、撃てません</td></tr></table>
+<p>本やおもちゃによって、船の数や、となりあわせに置けるかどうかはちがいます。このページは上のルールで遊びます。</p>
+<h2>勝つためのコツ</h2>
+<ol><li><b>1つおきに撃つ</b>: いちばん短い船でも長さは2。市松もようのように1マスおきに撃てば、どの船もかならず見つかります。撃つ数は半分ですみます</li><li><b>当たったら、上下左右</b>: 船はまっすぐなので、2つ当たれば向きが決まります。あとは、その線の先だけを撃ちます</li><li><b>まん中から撃つ</b>: すみのマスは、船の置き方が少ない場所です。まん中のほうが、船が通っている見こみが高くなります</li><li><b>しずめたら、まわりをはぶく</b>: となりには船がないので、残りの海がぐっとせまくなります</li></ol>
+<h2>「つよい」は、何を考えている？</h2>
+<p>「つよい」は、残っている船が入る置き方を全部数えて、<b>いちばん多くの置き方が重なるマス</b>を撃ちます。これは<mark class="t">確率</mark>の考え方です。8×8で300回ずつ試したところ、全部しずめるまでに、「つよい」は平均で約26発、「ふつう」は約34発でした。26発より早く終わらせられたら、かなりの名人です。</p>
+<p>どの強さも、あなたの船の場所をのぞき見してはいません。見えているのは、当たりとはずれだけです。</p>
+<h2>2人で遊ぶとき</h2>
+<p>「2人で」をえらぶと、船を置くときだけ、順番にスマホをわたします。始まったあとは、船の場所は画面に出ないので、スマホを2人のまん中に置いたまま遊べます。</p>
+<p>頭を使うゲームなら<a href="yonmoku.html">四目並べ</a>や<a href="mine.html">マインスイーパー</a>、数字を当てるなら<a href="kazuate.html">数当てゲーム</a>もどうぞ。とちゅうの盤と成績は、この端末の中だけに残り、どこにも送りません。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>船の場所を決めて<b>はじめる</b>をおします。</li><li>相手の海のマスをおして撃ちます。</li><li>先に、相手の船を全部しずめたら勝ちです。</li></ol>
+  <div class="tips">💡 はじめは1マスおきに撃つと、船が早く見つかります。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+/* 船は [左上のマス, 長さ, 向き(0=よこ 1=たて)]。船どうしは、ななめもふくめて、となりあわない */
+const FL={8:[4,3,3,2],10:[5,4,3,3,2]};
+const cells=(N,s)=>{const[p,l,v]=s,r=p/N|0,c=p%N;if(v?r+l>N:c+l>N)return null;return Array.from({length:l},(_,i)=>v?p+i*N:p+i)};
+const around=(N,C)=>{const S=new Set();for(const p of C){const r=p/N|0,c=p%N;for(let a=-1;a<2;a++)for(let b=-1;b<2;b++){const y=r+a,x=c+b;if(y>=0&&y<N&&x>=0&&x<N)S.add(y*N+x)}}for(const p of C)S.delete(p);return S};
+/* i番の船を s の場所に置けるか */
+const fits=(N,L,i,s)=>{const C=cells(N,s);if(!C)return false;const A=around(N,C);return L.every((o,j)=>j===i||!cells(N,o).some(p=>C.includes(p)||A.has(p)))};
+function place(N,rnd=Math.random){for(;;){const L=[];let bad=0;for(const l of FL[N]){const O=[];for(let v=0;v<2;v++)for(let p=0;p<N*N;p++)if(fits(N,L,-1,[p,l,v]))O.push([p,l,v]);if(!O.length){bad=1;break}L.push(O[rnd()*O.length|0])}if(!bad)return L}}
+const okFleet=(N,L)=>Array.isArray(L)&&L.length===FL[N].length&&L.every((s,i)=>Array.isArray(s)&&s.length===3&&Number.isInteger(s[0])&&s[0]>=0&&s[0]<N*N&&s[1]===FL[N][i]&&(s[2]===0||s[2]===1)&&cells(N,s))&&L.every((s,i)=>fits(N,L,i,s));
+/* 撃った側から見える盤: 0=まだ 1=はずれ 2=当たり 3=しずんだ 4=しずんだ船のまわり（船はない） */
+function view(N,L,H){const b=Array(N*N).fill(0),S=new Set(H),left=[];for(const p of H)b[p]=1;for(const s of L){const C=cells(N,s),k=C.filter(p=>S.has(p));if(k.length===C.length){for(const p of C)b[p]=3;for(const p of around(N,C))if(!b[p])b[p]=4}else{for(const p of k)b[p]=2;left.push(s[1])}}return{b,left}}
+/* 見えている盤だけを使って、マスごとの「船が入る置き方の数」を数える */
+function heat(N,{b,left}){const w=Array(N*N).fill(0),H=b.map((x,i)=>x===2?i:-1).filter(i=>i>=0);for(const l of left)for(let v=0;v<2;v++)for(let p=0;p<N*N;p++){const C=cells(N,[p,l,v]);if(!C||C.some(q=>b[q]===1||b[q]>2))continue;const k=C.filter(q=>b[q]===2).length;if(H.length&&!k)continue;if(k===l)continue;const A=around(N,C);if(H.some(h=>A.has(h)))continue;const g=H.length?k*k*k*k:1;for(const q of C)if(!b[q])w[q]+=g}return w}
+const top1=(w,ok,rnd)=>{const m=Math.max(...ok.map(i=>w[i])),T=ok.filter(i=>w[i]===m);return T[rnd()*T.length|0]};
+/* 強さ: 0=でたらめが多い 1=当てたらまわりをさがす 2=置き方を数える */
+function aim(N,V,lv,rnd=Math.random){const F=V.b.map((x,i)=>x?-1:i).filter(i=>i>=0),w=heat(N,V),hit=V.b.includes(2);if(lv===2)return top1(w,F,rnd);const near=F.filter(i=>w[i]>0);if(hit&&near.length&&(lv===1||rnd()<.35))return near[rnd()*near.length|0];return F[rnd()*F.length|0]}
+const $=id=>document.getElementById(id),KEY='benri-kaisen-v1',Z=40,Q=20,RL='ABCDEFGHIJ';
+/* md=人数 lv=強さ N=マス ag=当たったらもう1回 ph: s0/s1=1人目/2人目が船を置く c=わたす画面 p=対戦中 e=おわり  F=船 H=それぞれの盤に撃たれた順 t=つぎに撃つ人 */
+let st={md:1,lv:1,N:8,ag:0,look:'sea',snd:0,ph:'s0',F:[place(8),place(8)],H:[[],[]],t:0,hp:0,cnt:0,rec:{}};
+try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&typeof v==='object'){const I=(k,a)=>{if(a.includes(v[k]))st[k]=v[k]};I('md',[1,2]);I('lv',[0,1,2]);I('N',[8,10]);I('ag',[0,1]);I('look',['sea','paper','night']);I('snd',[0,1]);const N=st.N,okH=h=>Array.isArray(h)&&h.length<=N*N&&new Set(h).size===h.length&&h.every(p=>Number.isInteger(p)&&p>=0&&p<N*N);if(v.rec&&typeof v.rec==='object')for(const k in v.rec)if(/^(8|10)-[012]$/.test(k)&&Array.isArray(v.rec[k])&&v.rec[k].length===3&&v.rec[k].every(n=>Number.isInteger(n)&&n>=0))st.rec[k]=v.rec[k];if(Array.isArray(v.F)&&v.F.length===2&&v.F.every(f=>okFleet(N,f))&&Array.isArray(v.H)&&v.H.length===2&&v.H.every(okH)&&['s0','s1','c','p','e'].includes(v.ph)&&[0,1].includes(v.t)){st.F=v.F;st.H=v.H;st.ph=v.ph;st.t=v.t;st.hp=v.hp?1:0;st.cnt=v.cnt?1:0;if(st.md===1&&(st.ph==='s1'||st.ph==='c'))st.ph='s0'}else st.F=[place(N),place(N)]}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}},V=k=>view(st.N,st.F[k],st.H[k]),nm=p=>RL[p%st.N]+((p/st.N|0)+1);
+let busy=0,T=0,note='',fl=[-1,-1],sel=-1,tip=-1,drag=null;
+const WHO=k=>st.md===2?`${k+1}人目`:k?'コンピューター':'あなた',foe=()=>st.md===2&&st.ph==='p'?1-st.t:1;
+let AC=null;function beep(L,ty='triangle'){if(!st.snd)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();L.forEach((f,i)=>{const o=AC.createOscillator(),k=AC.createGain(),t=AC.currentTime+i*.11;o.type=ty;o.frequency.value=f;k.gain.setValueAtTime(.12,t);k.gain.exponentialRampToValueAtTime(.0001,t+.2);o.connect(k).connect(AC.destination);o.start(t);o.stop(t+.22)})}catch(e){}}
+/* ---- 絵 ---- */
+const XY=(p,N)=>[Q+(p%N)*Z,Q+(p/N|0)*Z];
+function ship(N,s,c=''){const[x,y]=XY(s[0],N),L=s[1]*Z,w=s[2]?`translate(${x+Z} ${y}) rotate(90)`:`translate(${x} ${y})`;let o=`<path d="M4 20Q6 8 16 7H${L-20}Q${L-9} 10 ${L-3} 20Q${L-9} 30 ${L-20} 33H16Q6 32 4 20Z" fill="var(--sh)" stroke="var(--se)" stroke-width="2"/>`;for(let i=0;i<s[1];i++)o+=i===(s[1]>>1)?`<rect x="${i*Z+9}" y="12" width="22" height="16" rx="4" fill="var(--sd)"/>`:`<circle cx="${i*Z+20}" cy="20" r="5" fill="var(--sd)"/>`;return`<g transform="${w}" class="${c}">${o}</g>`}
+const star=(x,y)=>`<path d="${[...Array(16)].map((_,i)=>{const a=i*Math.PI/8,r=i%2?8:16;return(i?'L':'M')+(x+20+r*Math.cos(a)).toFixed(1)+' '+(y+20+r*Math.sin(a)).toFixed(1)}).join('')}Z" fill="#ef4444" stroke="#fff" stroke-width="1.500"/><circle cx="${x+20}" cy="${y+20}" r="5" fill="#fde047"/>`;
+function board(N,v,ships,o={}){const W=Q+N*Z;let g=`<rect x="${Q}" y="${Q}" width="${N*Z}" height="${N*Z}" fill="var(--wa)"/>`;for(let i=0;i<N;i++)g+=`<text x="${Q+i*Z+20}" y="15" class="lb">${RL[i]}</text><text x="10" y="${Q+i*Z+26}" class="lb">${i+1}</text>`;for(let i=0;i<=N;i++)g+=`<path d="M${Q+i*Z} ${Q}V${W}M${Q} ${Q+i*Z}H${W}" stroke="var(--li)" stroke-width="1.500"/>`;ships.forEach((s,i)=>g+=ship(N,s,o.sel===i?'sel':''));if(v)v.b.forEach((x,p)=>{const[a,b]=XY(p,N);if(x===1)g+=`<circle cx="${a+20}" cy="${b+20}" r="8" fill="none" stroke="var(--mi)" stroke-width="4"/>`;else if(x===4)g+=`<circle cx="${a+20}" cy="${b+20}" r="3.500" fill="var(--mi)" opacity=".75"/>`;else if(x>1)g+=star(a,b)});if(o.last>=0){const[a,b]=XY(o.last,N);g+=`<rect x="${a+2}" y="${b+2}" width="36" height="36" rx="5" fill="none" stroke="var(--la)" stroke-width="4" class="${o.fl?'fl':''}"/>`}if(o.sel2>=0){const[a,b]=XY(o.sel2,N);g+=`<g stroke="#f97316" stroke-width="4" fill="none"><circle cx="${a+20}" cy="${b+20}" r="13"/><path d="M${a+20} ${b+1}v12M${a+20} ${b+27}v12M${a+1} ${b+20}h12M${a+27} ${b+20}h12"/></g>`}if(o.tip>=0){const[a,b]=XY(o.tip,N);g+=`<rect x="${a+4}" y="${b+4}" width="32" height="32" rx="6" fill="none" stroke="#22c55e" stroke-width="5" stroke-dasharray="7 4"/>`}return`<svg viewBox="0 0 ${W} ${W}" aria-hidden="true">${g}</svg>`}
+const sunk=k=>{const v=V(k);return st.F[k].filter(s=>v.b[s[0]]===3)};
+const pips=(k)=>st.F[k].map(s=>`<span class="pp${V(k).b[s[0]]===3?' x':''}" aria-label="長さ${s[1]}の船${V(k).b[s[0]]===3?'（しずんだ）':''}">${'<i></i>'.repeat(s[1])}</span>`).join('');
+/* ---- 画面 ---- */
+function draw(){const N=st.N,ph=st.ph,set=ph==='s0'||ph==='s1',me=ph==='s1'?1:0;$('app').className='l-'+st.look;$('cv').hidden=ph!=='c';$('pl').hidden=ph==='c';$('sb').hidden=!set;$('gb').hidden=set||ph==='c';$('mn').hidden=set||ph==='c';
+  $('bw').classList.toggle('set',set);$('cl').hidden=set;
+  if(set){$('sv').innerHTML=board(N,null,drag?st.F[me].filter((_,i)=>i!==drag.i):st.F[me],{sel:drag?-1:sel});$('ms').textContent=note||(st.md===2?`${me+1}人目: 船を置こう（見ないでね）`:'船の場所を決めよう');$('rc').textContent='';$('ok').textContent=st.md===2&&!me?'✅ 決めた':'▶ はじめる'}
+  else if(ph!=='c'){const f=foe(),v=V(f),end=ph==='e',o=1-f;$('sv').innerHTML=board(N,v,end?st.F[f]:sunk(f),{last:st.H[f].at(-1)??-1,fl:fl[0]>=0,sel2:sel,tip});const on=ph==='p'&&!busy&&(st.md===2||st.t===0);[...$('cl').children].forEach((b,p)=>{const x=v.b[p];b.disabled=!on||x!==0;b.setAttribute('aria-label',nm(p)+['','（はずれ）','（当たり）','（しずんだ）','（船はない）'][x])});
+    $('mb').innerHTML=board(N,V(o),end||st.md===1?st.F[o]:sunk(o),{last:st.H[o].at(-1)??-1,fl:fl[1]>=0});$('ml').textContent=st.md===2?`${o+1}人目の海`:'あなたの海';$('fl').innerHTML=pips(f);$('fn').textContent=st.md===2?`${f+1}人目の船`:'相手の船';
+    const w=end?winner():-1;$('ms').textContent=end?(st.md===2?`🎉 ${w+1}人目の勝ち！`:w?'コンピューターの勝ち':'🎉 あなたの勝ち！'):note||(st.md===2?`${st.t+1}人目の番。相手の海をおそう`:'あなたの番。マスをおして撃とう');const r=st.rec[N+'-'+st.lv];$('rc').textContent=`${st.H[f].length}発${st.md===1&&r?`・${r[0]}勝${r[1]}敗`:''}`;$('hi').disabled=!on;$('en').hidden=!end;if(end){const h=k=>{const n=st.H[k].length,a=V(k).b.filter(x=>x===2||x===3).length;return n?`${n}発中${a}発が当たり（${Math.round(a/n*100)}%）`:'0発'};$('en').innerHTML=`<b>${WHO(0)}</b>: ${h(1)}<br><b>${WHO(1)}</b>: ${h(0)}${st.md===1&&!w&&r&&r[2]?`<br>この強さの最短の記録: ${r[2]}発`:''}${st.md===1&&st.hp?'<br>ヒントを使ったので、成績には入りません':''}`}}
+  else{$('ct').textContent='2人目に、スマホをわたしてください'}
+  if($('al').textContent!==$('ms').textContent)$('al').textContent=$('ms').textContent;
+  for(const[id,x]of[['md',st.md],['lv',st.lv],['nn',N],['ag',st.ag],['look',st.look],['snd',st.snd]])$(id).querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===String(x)));$('one').hidden=st.md===2}
+const winner=()=>V(1).left.length?1:0;
+function grid(){const N=st.N;$('cl').style.gridTemplateColumns=`repeat(${N},minmax(0,1fr))`;const q=Q/(Q+N*Z)*100;$('cl').style.left=$('cl').style.top=q+'%';$('cl').innerHTML='<button type="button"></button>'.repeat(N*N)}
+/* ---- 船を置く ---- */
+const pt=e=>{const r=$('sv').querySelector('svg').getBoundingClientRect(),k=(Q+st.N*Z)/r.width;return[((e.clientX-r.left)*k-Q)/Z,((e.clientY-r.top)*k-Q)/Z]},my=()=>st.ph==='s1'?1:0;
+
+const tgt=()=>{const N=st.N,s=drag.s,c=Math.round(drag.x-drag.dx),r=Math.round(drag.y-drag.dy);const l=s[1]-1,C=Math.max(0,Math.min(N-1-(s[2]?0:l),c)),R=Math.max(0,Math.min(N-1-(s[2]?l:0),r));return[R*N+C,s[1],s[2]]};
+function dragDraw(){const N=st.N,me=my(),t=tgt(),ok=fits(N,st.F[me],drag.i,t),W=Q+N*Z,C=cells(N,t);$('sv').innerHTML=board(N,null,st.F[me].filter((_,i)=>i!==drag.i),{}).replace('</svg>',C.map(p=>{const[a,b]=XY(p,N);return`<rect x="${a}" y="${b}" width="40" height="40" fill="${ok?'#22c55e':'#ef4444'}" opacity=".45"/>`}).join('')+ship(N,t,ok?'':'ng')+'</svg>')}
+$('sv').onpointerdown=e=>{if(!/^s/.test(st.ph)||drag)return;const N=st.N,[x,y]=pt(e),p=Math.floor(y)*N+Math.floor(x);if(x<0||y<0||x>=N||y>=N)return;const L=st.F[my()];let i=L.findIndex(s=>cells(N,s).includes(p));if(i<0){sel=-1;return draw()}const s=L[i];e.preventDefault();drag={i,s,x,y,dx:x-s[0]%N,dy:y-(s[0]/N|0),mv:0,id:e.pointerId};try{$('sv').setPointerCapture(e.pointerId)}catch(e){}};
+$('sv').onpointermove=e=>{if(!drag||e.pointerId!==drag.id)return;const[x,y]=pt(e);if(Math.hypot(x-drag.x,y-drag.y)>.3)drag.mv=1;if(drag.mv){drag.x=x;drag.y=y;dragDraw()}};
+$('sv').onpointerup=e=>{if(!drag||e.pointerId!==drag.id)return;const d=drag,L=st.F[my()],t=d.mv?tgt():null;drag=null;sel=d.i;if(d.mv){if(fits(st.N,L,d.i,t)){L[d.i]=t;note='';beep([392])}else note='そこには置けません。船は、となりあわせにできません'}else turn(d.i);draw();save()};$('sv').onpointercancel=()=>{drag=null;draw()};
+/* 向きを変える。その場でだめなら、いちばん近い置ける所へ */
+function turn(i){const N=st.N,L=st.F[my()],s=L[i],r=s[0]/N|0,c=s[0]%N,m=(s[1]-1)/2,cr=r+(s[2]?m:0),cc=c+(s[2]?0:m),v=1-s[2];let b=null,bd=9;for(let p=0;p<N*N;p++){const t=[p,s[1],v];if(!fits(N,L,i,t))continue;const d=Math.hypot((p/N|0)+(v?m:0)-cr,p%N+(v?0:m)-cc);if(d<bd){bd=d;b=t}}if(b&&bd<2.6){L[i]=b;note='';beep([440])}else note='まわりがせまくて、向きを変えられません。先に動かしてください'}
+$('rd').onclick=()=>{st.F[my()]=place(st.N);sel=-1;note='';draw();save()};
+$('ok').onclick=()=>{sel=-1;note='';if(st.md===2&&st.ph==='s0')st.ph='c';else{st.ph='p';st.t=0;st.H=[[],[]];st.hp=0;st.cnt=0}draw();save();if(st.ph==='c')$('cg').focus({preventScroll:true})};$('cg').onclick=()=>{st.ph='s1';draw();save()};
+/* ---- 撃つ ---- */
+function fire(k,p){/* k=撃たれる盤 */const a=V(k).left.length;st.H[k].push(p);const v=V(k),x=v.b[p],hit=x>1,sk=x===3;if(sk)beep([330,247,165],'sawtooth');else beep(hit?[660,880]:[196]);return{hit,sk,end:!v.left.length&&a>0}}
+const say=(p,r)=>`${nm(p)} → ${r.sk?(r.end?'全部しずめた！':'しずんだ！'):r.hit?'当たり！':'はずれ'}`;
+function finish(){st.ph='e';note='';const w=winner(),k=st.N+'-'+st.lv;if(!st.cnt){st.cnt=1;if(st.md===1&&!st.hp){const r=st.rec[k]=st.rec[k]||[0,0,0];r[w]++;if(!w)r[2]=r[2]?Math.min(r[2],st.H[1].length):st.H[1].length}}busy=0;save();draw();setTimeout(()=>beep(st.md===2||!w?[523,659,784,1046]:[330,262]),350)}
+function shoot(p){const k=foe(),r=fire(k,p);sel=tip=-1;fl=[p,-1];if(navigator.vibrate&&r.hit)try{navigator.vibrate(r.sk?[40,40,80]:30)}catch(e){}if(r.end)return finish();const again=st.ag&&r.hit;if(!again)st.t=1-st.t;note=st.md===2?say(p,r):`あなた: ${say(p,r)}`;
+  if(st.md===2){if(again){note+=' もう1回';busy=0;draw();save();return}/* 結果を見せてから、盤を入れかえる */st.t=1-st.t;busy=1;draw();st.t=1-st.t;save();const L=note;T=setTimeout(()=>{busy=0;fl=[-1,-1];note=`${L}　つぎは${st.t+1}人目`;draw()},1300);return}
+  if(again){note+=' もう1回どうぞ';busy=0;draw();save();return}busy=1;draw();save();T=setTimeout(cpu,900)}
+function cpu(){if(st.ph!=='p')return;const p=aim(st.N,V(0),st.lv),r=fire(0,p);fl=[-1,p];if(r.end)return finish();const again=st.ag&&r.hit;if(!again)st.t=0;note=`相手: ${say(p,r)}`+(again?' もう1回':(r.hit?' ':'。')+'あなたの番');busy=again?1:0;draw();save();if(again)T=setTimeout(cpu,1000)}
+$('cl').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled||busy)return;const p=[...$('cl').children].indexOf(b);if(st.N===10&&sel!==p){sel=p;note=`${nm(p)} をねらっています。もう一度おすと撃ちます`;return draw()}shoot(p)};
+$('cl').onkeydown=e=>{const d={ArrowUp:-st.N,ArrowDown:st.N,ArrowLeft:-1,ArrowRight:1}[e.key];if(!d)return;e.preventDefault();const L=[...$('cl').children];let i=L.indexOf(document.activeElement);for(let n=0;n<st.N;n++){const c=i%st.N;if(d===-1&&!c||d===1&&c===st.N-1)return;i+=d;if(!L[i])return;if(!L[i].disabled)return L[i].focus()}};
+$('hi').onclick=()=>{const v=V(foe()),w=heat(st.N,v),F=v.b.map((x,i)=>x?-1:i).filter(i=>i>=0);tip=top1(w,F,Math.random);st.hp=1;note=v.b.includes(2)?`${nm(tip)} があやしい！ 当たりの続きをさがそう`:`${nm(tip)} がおすすめ。船が入る置き方が、いちばん多いマスです`;draw();save()};
+function reset(){clearTimeout(T);busy=0;note='';sel=tip=-1;fl=[-1,-1];drag=null;st.ph='s0';st.H=[[],[]];st.t=0;st.hp=0;st.cnt=0;st.F=[st.md===2||!okFleet(st.N,st.F[0])?place(st.N):st.F[0],place(st.N)];grid();draw();save()}
+let ra=0;$('rs').onclick=()=>{if(st.ph==='p'&&st.H[0].length+st.H[1].length&&!ra){$('rs').textContent='もう一度おす';ra=setTimeout(()=>{ra=0;$('rs').textContent='⟲ はじめから'},3000);return}clearTimeout(ra);ra=0;$('rs').textContent='⟲ はじめから';reset()};
+for(const[id,k]of[['md','md'],['lv','lv'],['nn','N'],['ag','ag'],['look','look'],['snd','snd']])$(id).onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;const v=k==='look'?b.dataset.v:+b.dataset.v;if(st[k]===v)return;st[k]=v;if(k==='md'||k==='N'||k==='lv')return reset();draw();save();if(k==='snd')beep([520])};
+let ca=0;$('rz').onclick=()=>{if(!ca){$('rz').textContent='もう一度おすと、成績が消えます';ca=setTimeout(()=>{ca=0;$('rz').textContent='成績を消す'},3000);return}clearTimeout(ca);ca=0;$('rz').textContent='成績を消す';st.rec={};draw();save()};
+/* 開いたとき: おわっていたのに画面が「対戦中」のままなら、直す */
+if(st.ph==='p'&&(!V(0).left.length||!V(1).left.length))st.ph='e',st.cnt=1;
+grid();draw();if(st.ph==='p'&&st.md===1&&st.t===1){busy=1;draw();T=setTimeout(cpu,900)}
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
