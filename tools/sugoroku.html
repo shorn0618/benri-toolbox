@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>すごろくを作って遊ぶ（無料）｜スマホですぐ・A4で印刷もできる | べんりツール箱</title>
+<meta name="description" content="スマホ1台ですぐ遊べて、マスの文も自分で書ける無料のすごろく！お正月・自己紹介・合宿など5つのひな形、サイコロとコマつきで2〜6人用。A4の印刷、切りとって使えるサイコロ、リンクで友だちに送ることも可能です。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.note{font-size:.85rem;color:var(--sub)}
+.opts>div{min-width:0}
+.opts h3{font-size:.95rem;margin:4px 0 0;display:flex;align-items:center;gap:6px}
+.md{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0 12px}
+.md.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.md label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-align:center;min-height:46px;padding:6px 4px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:700;font-size:.9rem;line-height:1.35;cursor:pointer}
+.md small{font-weight:500;font-size:.72rem;color:var(--sub)}
+.md input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0}
+.md label:has(input:checked){background:var(--accent);color:#fff;border-color:var(--accent)}
+.md label:has(input:checked) small{color:#dbeafe}
+.md label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts .md{margin:0}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g2>div{min-width:0}
+.tm{display:flex;align-items:center;gap:6px}
+.opts .tm input{width:100%;min-width:0;font-size:16px}
+.opts select{width:100%;font-size:16px}
+.tm span{flex:none;font-size:.9rem;white-space:nowrap}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.quick button{padding:6px 11px;font-size:.84rem;min-height:36px;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.7rem;font-weight:800;color:#1d4ed8;line-height:1.35;overflow-wrap:anywhere}
+.res .big small{font-size:.95rem;font-weight:600;color:var(--sub)}
+.res .sub{margin:6px 0 0;font-size:.92rem;line-height:1.8}
+.res svg{display:block;width:100%;height:auto;margin:10px 0 2px}
+.res ol,.res ul{margin:8px 0 0;padding-left:1.4em;line-height:1.8;font-size:.95rem}
+.warn{color:#b45309;font-weight:700;line-height:1.6;margin:6px 0 0;font-size:.92rem}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+.tw table{width:100%;border-collapse:collapse;font-size:.9rem}
+.tw th,.tw td{border-bottom:1px solid var(--line);padding:8px;text-align:right;white-space:nowrap}
+.tw th:first-child,.tw td:first-child{text-align:left}
+.tw th{background:#f8fafc;color:var(--sub);font-size:.8rem}
+.tw tr:last-child td{border-bottom:0}
+.tw tr.on td{background:#eff6ff;font-weight:700}
+.md.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g2{align-items:end}
+@media(max-width:350px){.md label{font-size:.8rem}.md small{font-size:.66rem}}
+main{padding-top:6px}.bread{font-size:.78rem}main p.lead{margin:0 0 6px;font-size:.84rem;line-height:1.4}[hidden]{display:none!important}@media(max-width:480px){main p.lead{display:none}}html.nos{overflow:hidden}
+#app{background:#fff;border:1px solid #d7dee8;border-radius:16px;padding:8px;margin:0 -8px 12px;color:#1f2328}#app button{touch-action:manipulation}#app p{margin:0}
+#tb{display:flex;overflow-x:auto;gap:6px;padding:2px;scrollbar-width:none}#tb::-webkit-scrollbar{display:none}#tb button{flex:none;min-height:42px;margin:0;padding:2px 13px;border-radius:21px;background:#e9eef5;color:#1f2328;font-weight:700;font-size:.86rem}#tb [aria-pressed=true]{background:#b91c1c;color:#fff}
+#pv{margin:6px 0}#pv svg{display:block;width:100%;height:auto;max-height:46vh}.pr1{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:center;font-weight:700;font-size:.88rem}
+#app .go{width:100%;min-height:54px;margin:8px 0 0;font-size:1.12rem;font-weight:800;background:#b91c1c;color:#fff}#app .go:disabled{opacity:.45}#app .ct2{width:100%;min-height:46px;margin:6px 0 0;background:#fff;color:#b91c1c;border:2px solid #b91c1c;font-weight:700}#ms{text-align:center;font-size:.84rem;font-weight:700;padding-top:4px;line-height:1.5}#ms:empty{display:none}
+#app.full{position:fixed;inset:0;z-index:60;margin:0;border:0;border-radius:0;background:#fff7e6;padding:max(8px,env(safe-area-inset-top)) 8px max(8px,env(safe-area-inset-bottom))}.full #gm{height:100%;max-width:620px;margin:auto;display:flex;flex-direction:column;position:relative}
+#pl{list-style:none;display:flex;gap:5px;margin:0 0 6px;padding:0}#pl li{flex:1;min-width:0;text-align:center;background:#fff;border:2px solid #e7d9bd;border-radius:10px;font-size:1.05rem;line-height:1.35;padding:2px 0}#pl li.on{border-color:#f59e0b;background:#fffbeb}#pl span{display:block;font-size:.68rem;font-weight:700;white-space:nowrap}
+#gb{flex:1;min-height:0}#gb svg{display:block;width:100%;height:100%}.hop{animation:hop .22s}@keyframes hop{50%{transform:translateY(-16px)}}#sk{min-height:1.5em;text-align:center;font-size:.82rem;font-weight:700;color:#7c2d12;line-height:1.5}
+.ctl{display:grid;grid-template-columns:78px minmax(0,1fr);gap:10px;align-items:center}#dc svg{display:block;width:78px}#dc.spin{animation:sp .28s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}#tn{display:block;text-align:center;font-size:1.02rem;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#app .ctl .go{margin-top:2px}#app #gx{width:100%;min-height:40px;margin:4px 0 0;background:transparent;color:#7a5a30;text-decoration:underline;font-size:.82rem}
+#cd{position:absolute;inset:0;display:grid;place-items:center;background:#0005;border-radius:12px;padding:14px}#cd>div{width:100%;max-width:400px;background:#fff;border:4px solid #b91c1c;border-radius:18px;padding:16px;text-align:center;animation:cin .2s}@keyframes cin{from{transform:scale(.8);opacity:.3}}#ch{font-size:.9rem;font-weight:700;color:#7c2d12}#app #ct{font-size:1.75rem;font-weight:800;line-height:1.4;margin:10px 0;overflow-wrap:anywhere}#app #ct.lg{font-size:1.4rem}#app #ct.rk{white-space:pre-line;font-size:1.2rem;line-height:1.7}#ce{display:inline-block;color:#fff;font-weight:800;border-radius:20px;padding:3px 18px}
+.mk{font-size:1.05rem;margin:0}#nf{display:grid;grid-template-columns:1fr 1fr;gap:6px}#nf label{display:flex;gap:4px;align-items:center}#nf input{flex:1;width:100%;min-width:0;min-height:44px}#nf span{font-size:1.3rem}#ti{width:100%}
+#ls{list-style:none;margin:0;padding:0;display:grid;gap:6px}#ls li{display:grid;grid-template-columns:24px minmax(0,1fr) 40px 40px;gap:4px;align-items:center;background:#f8fafc;border:1px solid #dbe3ee;border-radius:10px;padding:5px}#ls b{text-align:center;font-size:.86rem;grid-row:1/3}#ls input{grid-column:2/-1;width:100%;min-width:0;min-height:42px}#ls select{min-height:40px;width:100%;min-width:0;font-size:16px}#ls button{min-height:40px;margin:0;padding:0;background:#e9eef5;color:#1f2328}#ls button:disabled{opacity:.35}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.r2 button{min-height:46px;margin:0;padding:4px;font-size:.9rem}main #nw,main #ub{width:100%;background:#fff;color:#1d4ed8;border:2px solid #1d4ed8;font-weight:700;min-height:46px}main #ub{margin-top:8px}main #dl{background:#f1f4f8;color:#8a2b2b;font-weight:700;font-size:.82rem;min-height:42px}.ck{display:flex;gap:8px;align-items:center;font-size:.88rem;min-height:40px}.ck input{width:22px;height:22px;flex:none}
+.sg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:3px;background:#e9eef5;border-radius:12px;padding:3px}.sg button{min-height:42px;margin:0;background:transparent;color:#4b5768;font-weight:700;font-size:.84rem;padding:2px}.sg [aria-pressed=true]{background:#fff;color:#1f2328;box-shadow:0 1px 4px #0003}@media(prefers-reduced-motion:reduce){.hop,#dc.spin,#cd>div{animation:none}}#pr{display:none}
+@media print{@page{size:A4 portrait;margin:12mm}body>*,main>*{display:none!important}body>main{display:block!important;max-width:none;margin:0;padding:0}body{background:#fff;margin:0;padding:0}#pr{display:block!important;color:#000}#pr section{height:268mm;break-after:page;overflow:hidden}#pr section:last-child{break-after:auto}#pr h2{text-align:center;font-size:20pt;margin:0 0 5mm;border:0;padding:0;background:none}#pr section:nth-child(2) h2{font-size:13pt}#pr svg{display:block;width:186mm;max-height:232mm;margin:auto}#pr p{font-size:9.500pt;margin:4mm 0 0;text-align:center}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>すごろく</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">サイコロいらず。マスの文も、自分で書けます！</p>
+<div id="app"><div id="hm"><div id="tb" role="group" aria-label="すごろくをえらぶ"></div><div id="pv"></div>
+<div class="pr1"><span>人数 <button type="button" class="i" data-tip="1台のスマホを、順番にまわして遊びます。名前は下の「コマと名前」で入れられます。" aria-label="説明">i</button></span><div id="pn" class="sg "><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button><button type="button" data-v="5">5</button><button type="button" data-v="6">6</button></div></div>
+<button type="button" id="go" class="go">🎲 はじめる</button><button type="button" id="ct2" class="ct2">▶ とちゅうのゲームを続ける</button><p id="ms" role="status"></p></div>
+<div id="gm" hidden><ul id="pl"></ul><div id="gb"></div><p id="sk" role="status"></p><div class="ctl"><div id="dc"></div><div><b id="tn" role="status"></b><button type="button" id="ro" class="go"></button></div></div><button type="button" id="gx">とじる（つづきは残ります）</button>
+<div id="cd" hidden role="dialog" aria-modal="true" aria-labelledby="ch"><div><p id="ch"></p><p id="ct"></p><p id="ce"></p><button type="button" id="co" class="go">OK</button></div></div></div></div>
+<div class="opts"><p class="note" style="margin:0">※入力しなくても、ひな形ですぐ遊べます。文を直すと、自分用のすごろくになります。</p><div><div class="lbl">コマと名前 <button type="button" class="i" data-tip="名前を入れると「○○の番」と出ます。空欄のときは、動物の名前になります。この端末の中だけに残ります。" aria-label="説明">i</button></div><div id="nf"></div></div><div><div class="lbl">あがり方 <button type="button" class="i" data-tip="「ぴったり」では、数が多すぎると、あまった分だけもどります。長く遊びたいときに。" aria-label="説明">i</button></div><div id="xg" class="sg "><button type="button" data-v="0">こえてもあがり</button><button type="button" data-v="1">ぴったりであがり</button></div></div><div><div class="lbl">サイコロの目 <button type="button" class="i" data-tip="「1〜3」にすると、少しずつ進むので、たくさんのマスに止まれます。" aria-label="説明">i</button></div><div id="dm" class="sg "><button type="button" data-v="6">1〜6</button><button type="button" data-v="3">1〜3</button></div></div><div><div class="lbl">盤の見た目 <button type="button" class="i" data-tip="画面と印刷の両方が変わります。白黒は、インクの節約や、色をぬって遊ぶときに。" aria-label="説明">i</button></div><div id="lk" class="sg "><button type="button" data-v="wa">🎍 和風</button><button type="button" data-v="pop">🫧 ポップ</button><button type="button" data-v="mono">⬜ 白黒</button></div></div></div>
+<div class="opts"><h2 class="mk">✏️ 自分で作る・直す</h2><button type="button" id="nw">＋ まっさらから作る</button>
+<div><div class="lbl"><label for="ti">すごろくの名前</label> <button type="button" class="i" data-tip="24文字までです。印刷したときは、いちばん上に大きく出ます。" aria-label="説明">i</button></div><input id="ti" maxlength="24"></div>
+<div><div class="lbl"><span id="sc"></span> <button type="button" class="i" data-tip="左が文（30文字まで）、右が「ききめ」です。着いた人に起こることを選びます。「前の人とチェンジ」は、いちばん前にいる人と場所を入れかえます。" aria-label="説明">i</button></div><ol id="ls"></ol><div class="r2"><button type="button" id="ad">＋ マスを足す</button><button type="button" id="mx">🔀 ならびをまぜる</button></div><button type="button" id="ub" hidden>↩ 消したマスをもどす</button></div><div><div class="lbl">印刷・友だちに送る <button type="button" class="i" data-tip="印刷はA4です。リンクには、すごろくの名前とマスの中みだけが入ります（コマの名前は入りません）。" aria-label="説明">i</button></div><label class="ck"><input type="checkbox" id="pk" checked> サイコロとコマも印刷する（2まい目）</label><div class="r2"><button type="button" id="pb">🖨 印刷する</button><button type="button" id="sh">🔗 リンクで送る</button></div></div><button type="button" id="dl">このすごろくを消す</button></div>
+<div id="pr" aria-hidden="true"></div>
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>「なんでこのマスに止まるの！」が聞きたくて</h2>
+<p>あと2マスであがり。勝ったと思った指の先で、サイコロが止まって「ふりだしへ」。部屋じゅうが、どっと笑う。<b>すごろく</b>のおもしろさは、うまいも下手も関係ないところです。このページには、すぐ遊べる5つのすごろくが入っています。サイコロもコマもいりません。スマホを順番にまわすだけで始められます。</p>
+<h2>遊び方</h2>
+<ol><li>上のボタンで、すごろくと人数を選びます</li><li><b>サイコロをふる</b>を押すと、コマが自動で進みます</li><li>着いたマスの文が大きく出ます。読み上げて、そのとおりにしたら<b>OK</b></li><li>下の帯に「2すすむ」などがあれば、コマが動きます</li></ol>
+<p><mark class="k">帯で動いた先のマスの指示は、しなくて大丈夫です。</mark>同じところを行ったり来たりしないための決まりです。とちゅうで閉じても、続きから遊べます。</p>
+<h2>5つのひな形</h2>
+<table><tr><th style="white-space:nowrap">名前</th><th>向いている場面</th></tr><tr><td>お正月</td><td>家族や親せきの集まりに</td></tr><tr><td>自己紹介</td><td>新しいクラス、サークル、研修のはじめに</td></tr><tr><td>合宿・友だち</td><td>夜の自由時間に。軽いおだいつき</td></tr><tr><td>大学生の1年</td><td>「あるある」で笑いたいときに</td></tr><tr><td>からだを動かす</td><td>小さい子や、雨の日の室内遊びに</td></tr></table>
+<h2>自分だけのすごろくを作る</h2>
+<p>「自分で作る・直す」でマスの文を書きかえると、ひな形はそのままで、<mark class="t">自分用のすごろく</mark>ができます。10こまで残せます。おすすめは、仲間しか知らない思い出を入れること。「部長が財布を忘れた・2もどる」のような1マスで、その日いちばんの笑いが起きます。</p>
+<ul><li><b>文だけのマスを半分くらい</b>残すと、話がはずみます</li><li><b>「ふりだしへ」は1つまで</b>。2つ以上あると、なかなか終わりません</li><li>マスは<b>20〜25こ</b>なら、4人で15分ほどがめやすです</li></ul>
+<p>いやがる人がいそうな命令や、あぶない動きは入れないようにしましょう。「できないときはパスしてOK」と先に決めておくと、だれも困りません。</p>
+<h2>印刷して紙で遊ぶ</h2>
+<p>A4の紙に、盤と、切りとって使う<b>サイコロとコマ</b>を印刷できます。大きくしたいときは、印刷の設定やコンビニのコピー機でA3に拡大してください。「白黒」で印刷すれば、子どもが色をぬって仕上げる遊びにもなります。</p>
+<h2>友だちに送る</h2>
+<p>「リンクで送る」を押すと、作ったすごろくが入ったリンクができます。開いた人の画面にも同じすごろくが入り、すぐ遊べます。内容はリンクの中に入っているだけで、このサイトのサーバーには送りません。</p>
+<p>お正月の遊びには<a href="fukuwarai.html">福笑い</a>、順番決めには<a href="kuji.html">くじ引き</a>、おだいだけほしいときは<a href="wadai.html">話題ガチャ</a>もどうぞ。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>すごろくと人数を選んで「はじめる」を押します。</li><li>「サイコロをふる」を押すと、コマが進みます。</li><li>出た文のとおりにして、OKを押したら次の人へ。</li></ol>
+  <div class="tips">💡 下の「自分で作る・直す」で、マスの文を書きかえられます。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+/* ひな形。[題, [[文, ききめ]…]] */
+const T=[["🎍 お正月すごろく",[["初日の出が見えた！","f2"],["おせちを食べすぎた","r"],["お年玉をもらった","f3"],["今年の目標をひとこと",""],["こたつから出られない","r"],["福笑いで大笑い","a"],["もちがのびた。変顔で10秒",""],["年賀状を出しわすれた","b2"],["おみくじは大吉！","f3"],["右どなりの人をほめる",""],["初ゆめでとんだ","f2"],["寝正月で動けない","r"],["十二支を順番に全部言う","a"],["凧が電線に近い。にげよう","b1"],["初売りに出発！","f1"],["福袋の中みが全部くつ下","b2"],["おぞうにの具を3つ言う",""],["羽根つきで負けた","b1"],["書きぞめが名作になった","f2"],["獅子舞に頭をかんでもらう","a"],["好きなおせちを1つ言う",""],["家のかぎをわすれた","b3"],["初もうでの列に横入りした","s"],["あと少し。深呼吸しよう",""]]],["🙋 自己紹介すごろく",[["呼ばれたい名前は？",""],["好きな食べ物を3つ","f1"],["さいきん笑ったことは？",""],["左の人と同じところをさがす","a"],["小さいころの夢は？",""],["きのうの夜ごはんは？","b1"],["出身地のいいところ","f2"],["朝型？ 夜型？",""],["とくいなことを1つ","f1"],["にがてなものを1つ","b1"],["全員とハイタッチ","a"],["おすすめの曲は？",""],["休みの日のすごし方",""],["1日だけ入れかわるなら？","x"],["ねこ派？ いぬ派？",""],["集めているものは？","f1"],["はじめてのアルバイトは？",""],["飲み物をひと口。ひと休み","r"],["口ぐせは？ まわりの人に聞く",""],["行ってみたい場所は？","f2"],["自分を動物にたとえると？",""],["みんなに質問を1つする","a"],["宝物は？",""],["きょうの感想をひとこと",""]]],["🏕 合宿・友だちすごろく",[["くつ下を忘れた","b2"],["好きな教科の先生のまね","a"],["バスで寝すごした","r"],["早口言葉「なまむぎ」を3回","f1"],["カレーを作った。ほめよう",""],["スマホの写真を1まい見せる","f2"],["しりとりを1しゅう",""],["枕投げで優勝","f3"],["左の人とじゃんけん。勝ったら","a"],["こわい話のとちゅうで寝た","r"],["変顔で5秒","f1"],["財布が見つからない","b3"],["次の番まで語尾に「にゃ」",""],["いちばん前の人とチェンジ！","x"],["きもだめしで先頭になった","f2"],["全員に1回ずつありがとう",""],["朝の集合に間に合った","f2"],["お菓子を1つ配る","a"],["うそを1つまぜて話す",""],["集合写真で目をつぶった","b1"],["無言で10秒。笑ったら負け","b2"],["となりの人の長所を2つ",""],["帰りの電車をまちがえた","s"],["打ち上げの店を決める",""]]],["🎓 大学生の1年すごろく",[["履修登録に成功","f2"],["1限に寝ぼうした","b2"],["サークルの歓迎会で友だち","f1"],["教科書が思ったより高い","b1"],["友だちとノートを見せあう","a"],["レポートを1日早く出した","f3"],["学食の新メニューが当たり",""],["バイト代が入った","f2"],["テスト前にそうじを始める","r"],["単位が全部とれた！","f3"],["夏休みが長すぎてぼんやり","r"],["免許合宿で合格","f2"],["ゼミの発表でほめられた","a"],["学園祭で店長になった","f1"],["保存せずにパソコンが固まる","b3"],["グループ課題で連絡が来ない","b1"],["図書館で席がとれた","f1"],["かぜをひいて1日寝る","r"],["インターンに応募した","f2"],["奨学金の書類を出しわすれ","b2"],["冬の朝、ふとんに負けた","r"],["先輩が助けてくれた","a"],["学籍番号を書きわすれた","s"],["春休みの予定を1つ言う",""]]],["🤸 からだを動かすすごろく",[["その場でジャンプ5回","f1"],["かた足立ちで10秒",""],["ぞうの鳴きまね","f1"],["みんなで手をつなぐ","a"],["おなかをさわって深呼吸",""],["うさぎとびを3回","f2"],["ひと休み。水をのもう","r"],["赤いものを1つさがす","a"],["かかしのポーズで次の番まで",""],["カニ歩きで1しゅう","f1"],["ころんだ！ いたくない","b1"],["好きな歌をひとふし歌う","f2"],["大きな声で「やっほー」",""],["ロボットの動きで5秒","f1"],["ねむくなった","r"],["手をたたいて10まで数える","a"],["くつがぬげた","b2"],["だれかとグータッチ","f1"],["へびのようににょろにょろ",""],["いちばん前の人とチェンジ！","x"],["背のびをしてひこうき","f2"],["おもちゃをかたづけよう","b1"],["おしりで名前を書く",""],["うれしいポーズ！",""]]]];
+/* ききめ: f=すすむ b=もどる r=1回休み a=もう1回 s=ふりだしへ x=いちばん前の人と入れかえ */
+const EF=[['','なし'],['f1','1すすむ'],['f2','2すすむ'],['f3','3すすむ'],['b1','1もどる'],['b2','2もどる'],['b3','3もどる'],['r','1回休み'],['a','もう1回ふる'],['s','ふりだしへ'],['x','前の人とチェンジ']],EN=Object.fromEntries(EF);
+const PC=['🐶','🐱','🐰','🐼','🦊','🐸'],PX=['いぬ','ねこ','うさぎ','パンダ','きつね','かえる'],MAXS=40,MINS=5,MAXL=10,KEY='benri-sugoroku-v1';
+const LK={wa:{bg:'#fdf3dc',ln:'#d9b36c',ed:'#7c2d12',st:'#b91c1c',c:['#fffdf6','#fef9ec']},pop:{bg:'#e0f2fe',ln:'#7dd3fc',ed:'#1e3a5f',st:'#2563eb',c:['#ffffff','#f5fbff']},mono:{bg:'#ffffff',ln:'#999999',ed:'#222222',st:'#222222',c:['#ffffff','#ffffff']}},EC={f:'#15803d',b:'#be185d',r:'#475569',a:'#a16207',s:'#b91c1c',x:'#6d28d9'};
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const cln=o=>{if(!o||!Array.isArray(o[1]))return null;const L=o[1].filter(Array.isArray).slice(0,MAXS).map(a=>[String(a[0]??'').replace(/\s+/g,' ').slice(0,30),EN[a[1]]!==undefined?a[1]:'']);return L.length<MINS?null:[String(o[0]||'すごろく').slice(0,24),L]};
+let st={c:'b0',L:[],n:2,nm:['','','','','',''],ex:0,dm:6,lk:'wa',g:null},busy=0,run=0;
+try{const v=JSON.parse(localStorage.getItem(KEY));if(v){if(Array.isArray(v.L))st.L=v.L.map(cln).filter(Boolean).slice(0,MAXL);if(/^[bm]\d+$/.test(v.c)&&(v.c[0]==='b'?T:st.L)[+v.c.slice(1)])st.c=v.c;if([2,3,4,5,6].includes(v.n))st.n=v.n;if(Array.isArray(v.nm))st.nm=st.nm.map((_,i)=>typeof v.nm[i]==='string'?v.nm[i].slice(0,8):'');st.ex=v.ex?1:0;if(v.dm===3)st.dm=3;if(LK[v.lk])st.lk=v.lk;
+  const g=v.g,s=g&&cln(g.s);if(s&&Array.isArray(g.P)&&g.P.length>1&&g.P.length<7&&g.P.every(p=>p&&Number.isInteger(p.p)&&p.p>=0&&p.p<=s[1].length+1&&Number.isInteger(p.k)&&p.k>=0)&&Number.isInteger(g.t)&&g.P[g.t])st.g={s,t:g.t,ex:g.ex?1:0,dm:g.dm===3?3:6,P:g.P.map(p=>({p:p.p,z:p.z?1:0,k:p.k,n:String(p.n||'').slice(0,8)}))}}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));return 1}catch(e){return 0}},rnd=n=>{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n},cur=()=>(st.c[0]==='b'?T:st.L)[+st.c.slice(1)],msg=x=>$('ms').textContent=x,wait=ms=>new Promise(r=>setTimeout(r,ms));
+/* もらったリンク #l= */
+const b64=s=>btoa(String.fromCharCode(...new TextEncoder().encode(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),unb=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)));
+let got='';function link(){const m=location.hash.match(/^#l=([\w-]+)$/);if(!m)return;try{const o=cln(JSON.parse(unb(m[1])));if(!o)throw 0;const j=JSON.stringify(o);let k=st.L.findIndex(x=>JSON.stringify(x)===j);if(k<0){if(st.L.length>=MAXL){got='もらったすごろくは、入りきりませんでした。自分のすごろくを1つ消してから、もう一度リンクを開いてください。';return}st.L.push(o);k=st.L.length-1}st.c='m'+k;got='もらった「'+o[0]+'」を入れました！';save()}catch(e){got='このリンクは、とちゅうで切れているようです。'}history.replaceState(null,'',location.pathname+location.search)}
+/* ---- 盤の絵。マス0=ふりだし、最後=あがり。1だんごとに向きが変わる ---- */
+const CW=100,CH=84,cols=n=>n<=12?4:n<=30?5:6,xy=(i,c)=>{const r=i/c|0,k=i%c;return[(r%2?c-1-k:k)*CW+CW/2,r*CH+CH/2]};
+const wd=c=>/[ -~｡-ﾟ]/.test(c)?.56:1;
+function wrap(t,w){const o=[''];let n=0;for(const c of t){const k=wd(c);if(n+k>w+.01&&!(/\d/.test(c)&&/\d$/.test(o[o.length-1]))&&!/[、。！？ー」）ぁぃぅぇぉっゃゅょァィゥェォッャュョ!?)]/.test(c)){o.push('');n=0}if(!o[o.length-1]&&c===' ')continue;o[o.length-1]+=c;n+=k}return o}
+function lay(t,h){for(const f of[17,15,13,11.5,10,8.5,7.5]){const L=wrap(t,Math.floor((CW-17)/f*2)/2);if(L.length*f*1.22<=h&&Math.max(...L.map(l=>[...l].reduce((a,c)=>a+wd(c),0)))*f<=88||f===7.5)return[f,L]}}
+function board(s,lk){const K=LK[lk],N=s[1].length+2,c=cols(N),r=Math.ceil(N/c),W=c*CW,H=r*CH;let o=`<rect width="${W}" height="${H}" rx="14" fill="${K.bg}"/><path d="M${[...Array(N).keys()].map(i=>xy(i,c).join(' ')).join('L')}" fill="none" stroke="${K.ln}" stroke-width="16" stroke-linejoin="round"/>`;
+  for(let i=0;i<N;i++){const[x,y]=xy(i,c),X=x-CW/2+5,Y=y-CH/2+5,w=CW-10,h=CH-10;if(!i||i===N-1){o+=`<rect x="${X}" y="${Y}" width="${w}" height="${h}" rx="12" fill="${K.st}"/><text x="${x}" y="${y+7}" font-size="19" font-weight="800" text-anchor="middle" fill="#fff">${i?'あがり':'ふりだし'}</text>`;continue}
+    const[t,e]=s[1][i-1],[f,L]=lay(t,e?36:52),lh=f*1.22,my=Y+16+(e?18:26);
+    o+=`<rect x="${X}" y="${Y}" width="${w}" height="${h}" rx="9" fill="${K.c[i%2]}" stroke="${K.ed}" stroke-width="2"/><text x="${X+6}" y="${Y+13}" font-size="10.500" font-weight="700" fill="${K.ed}" opacity=".7">${i}</text><g font-size="${f}" font-weight="600" text-anchor="middle" fill="#1f2328">${L.map((l,k)=>`<text x="${x}" y="${(my+(k-(L.length-1)/2)*lh+f*.36).toFixed(1)}">${esc(l)}</text>`).join('')}</g>`;
+    if(e){const q=lk==='mono'?'#444':EC[e[0]];o+=`<path d="M${X+1} ${Y+h-18}h${w-2}v9a8 8 0 01-8 8h-${w-18}a8 8 0 01-8 -8z" fill="${q}"/><text x="${x}" y="${Y+h-5}" font-size="${e==='x'?10:11.5}" font-weight="700" text-anchor="middle" fill="#fff">${EN[e]}</text>`}}
+  return{o,W,H,c,N}}
+const svg=(b,x='')=>`<svg viewBox="0 0 ${b.W} ${b.H}" role="img" aria-label="すごろくの盤" font-family="'Hiragino Maru Gothic ProN','Hiragino Sans','Noto Sans JP',sans-serif">${b.o}${x}</svg>`;
+/* ---- 遊ぶ ---- */
+const nmOf=(p,i)=>p.n||PX[i],PIP={1:[[0,0]],2:[[-1,-1],[1,1]],3:[[-1,-1],[0,0],[1,1]],4:[[-1,-1],[1,-1],[-1,1],[1,1]],5:[[-1,-1],[1,-1],[0,0],[-1,1],[1,1]],6:[[-1,-1],[1,-1],[-1,0],[1,0],[-1,1],[1,1]]},pip=(n,x=0,y=0,s=1)=>PIP[n].map(a=>`<circle cx="${x+a[0]*24*s}" cy="${y+a[1]*24*s}" r="${(n===1?14:9)*s}" fill="${n===1?'#dc2626':'#1f2328'}"/>`).join(''),dice=n=>`<svg viewBox="-50 -50 100 100" aria-hidden="true"><rect x="-46" y="-46" width="92" height="92" rx="18" fill="#fff" stroke="#c9b48a" stroke-width="3"/>${pip(n)}</svg>`;
+let B=null;
+function begin(){const s=cln(JSON.parse(JSON.stringify(cur())));st.g={s,t:0,ex:st.ex,dm:st.dm,P:[...Array(st.n)].map((_,i)=>({p:0,z:0,k:0,n:st.nm[i].trim()}))};save();play()}
+function play(){run++;busy=0;$('hm').hidden=true;$('gm').hidden=false;$('app').classList.add('full');document.documentElement.classList.add('nos');B=board(st.g.s,st.lk);$('gb').innerHTML=svg(B,'<g id="pcs"></g>');$('dc').innerHTML=dice(1);pcs();over()?result():ready()}
+function quit(){run++;$('hm').hidden=false;$('gm').hidden=true;$('app').classList.remove('full');document.documentElement.classList.remove('nos');$('cd').hidden=true;home();scrollTo(0,0)}
+const over=()=>st.g.P.filter(p=>!p.k).length<=1;
+function pcs(hot=-1){const P=st.g.P,by={};P.forEach((p,i)=>(by[p.p]=by[p.p]||[]).push(i));$('pcs').innerHTML=P.map((p,i)=>{const g=by[p.p],k=g.indexOf(i),n=g.length,[x,y]=xy(p.p,B.c),dx=n>1?(k%3-(Math.min(n,3)-1)/2)*30:22,dy=n>3?(k/3|0)*30-14:2;return `<g transform="translate(${x+dx} ${y+dy})"><g class="${i===hot?'hop':''}"><circle r="19" fill="#fff" stroke="${i===st.g.t?'#f59e0b':'#475569'}" stroke-width="${i===st.g.t?5:2.5}"/><text y="8.500" font-size="24" text-anchor="middle">${PC[i]}</text></g></g>`}).join('');
+  $('pl').innerHTML=P.map((p,i)=>`<li class="${i===st.g.t&&!over()?'on':''}">${PC[i]}<span>${p.k?p.k+'位':p.z?'休み':'あと'+(B.N-1-p.p)}</span></li>`).join('')}
+function ready(){const p=st.g.P[st.g.t];$('tn').textContent=`${PC[st.g.t]} ${nmOf(p,st.g.t)}の番`;$('ro').disabled=false;$('ro').textContent='🎲 サイコロをふる';pcs()}
+function next(){const g=st.g;if(over()){const i=g.P.findIndex(p=>!p.k);if(i>=0)g.P[i].k=g.P.length;save();result();return}const sk=[];for(let k=0;k<60;k++){g.t=(g.t+1)%g.P.length;const p=g.P[g.t];if(p.k)continue;if(p.z){p.z=0;sk.push(PC[g.t]+nmOf(p,g.t));continue}break}save();ready();$('sk').textContent=sk.length?sk.join('、')+'は、1回休み':''}
+async function hop(i,to,me){const p=st.g.P[i];while(p.p!==to){p.p+=p.p<to?1:-1;pcs(i);await wait(to>9e9?0:230);if(me!==run)return}}
+async function roll(){if(busy||!st.g||over())return;busy=1;const me=run,g=st.g,i=g.t,p=g.P[i],keep=JSON.stringify(g);$('ro').disabled=true;$('sk').textContent='';const n=1+rnd(g.dm);$('dc').classList.add('spin');for(let k=0;k<7;k++){$('dc').innerHTML=dice(1+rnd(g.dm));await wait(80);if(me!==run){st.g=JSON.parse(keep);return}}$('dc').classList.remove('spin');$('dc').innerHTML=dice(n);$('tn').textContent=`${PC[i]} ${n}が出た！`;await wait(350);
+  const G=B.N-1,back=()=>{if(me!==run){if(st.g===g)st.g=JSON.parse(keep);return 1}};if(back())return;let to=p.p+n,ov=0;if(to>G){ov=to-G;to=G}await hop(i,to,me);if(back())return;if(ov&&g.ex){await hop(i,G-ov,me);if(back())return}
+  if(p.p===G){p.k=1+Math.max(0,...g.P.map(q=>q.k));card(`${PC[i]} ${nmOf(p,i)}`,p.k===1?'🎉 1番であがり！':`${p.k}位であがり！`,'','OK',()=>next());save0(keep);return}
+  if(!p.p){card('ふりだし','もういちど、ここから！','','OK',()=>next());save0(keep);return}
+  const[t,e]=g.s[1][p.p-1];card(`${p.p}番のマス`,t||'（なにも起きない）',e,'OK',async()=>{const c=e[0],v=+e[1];$('tn').textContent=e?EN[e]:'';if(c==='f')await hop(i,Math.min(G,p.p+v),me);else if(c==='b')await hop(i,Math.max(0,p.p-v),me);else if(c==='s'){p.p=0;pcs(i);await wait(400)}else if(c==='r')p.z=1;else if(c==='x'){const L=g.P.map((q,k)=>k).filter(k=>!g.P[k].k&&k!==i&&g.P[k].p>p.p).sort((a,b)=>g.P[b].p-g.P[a].p);if(L.length){const q=g.P[L[0]],z=q.p;q.p=p.p;p.p=z;pcs(i);await wait(500)}}
+    if(back())return;if(p.p===G){p.k=1+Math.max(0,...g.P.map(q=>q.k));pcs();card(`${PC[i]} ${nmOf(p,i)}`,p.k===1?'🎉 1番であがり！':`${p.k}位であがり！`,'','OK',()=>next());return}if(c==='a'){save();busy=0;ready();$('sk').textContent='もう1回ふれます';return}next()});save0(keep)}
+/* とちゅうで閉じても、この番のはじめから続けられるように、動く前の形を残しておく */
+function save0(keep){const g=st.g;st.g=JSON.parse(keep);save();st.g=g}
+let cb=null;function card(h,t,e,b,f){$('ch').textContent=h;$('ct').textContent=t;$('ct').className=t.length>16?'lg':'';$('ce').textContent=e?EN[e]:'';$('ce').hidden=!e;$('ce').style.background=e?EC[e[0]]:'';$('co').textContent=b;cb=f;$('cd').hidden=false;$('co').focus({preventScroll:true})}
+$('co').onclick=()=>{if(!cb)return;const f=cb;cb=null;$('cd').hidden=true;busy=1;Promise.resolve(f()).then(()=>{if(!$('ro').disabled)busy=0})};
+function result(){pcs();const P=st.g.P.map((p,i)=>({...p,i})).sort((a,b)=>a.k-b.k);$('tn').textContent='おつかれさまでした！';$('sk').textContent='';$('ro').disabled=false;busy=0;$('ro').textContent='🔄 もう1回あそぶ';card('けっか',P.map(p=>`${p.k}位 ${PC[p.i]}${nmOf(p,p.i)}`).join('\n'),'','盤を見る',()=>{});$('ct').className='rk'}
+$('ro').onclick=()=>{if(st.g&&over()){st.g.P.forEach(p=>{p.p=p.z=p.k=0});st.g.t=0;save();ready();return}roll()};
+$('gx').onclick=()=>{if(over()){st.g=null;save()}else try{const v=JSON.parse(localStorage.getItem(KEY));st.g=v.g}catch(e){}quit()};
+/* ---- えらぶ・作る ---- */
+function home(){$('tb').innerHTML=T.map((s,i)=>['b'+i,s[0]]).concat(st.L.map((s,i)=>['m'+i,'✏️ '+s[0]])).map(a=>`<button type="button" data-c="${a[0]}" aria-pressed="${a[0]===st.c}">${esc(a[0][0]==='b'?a[1].replace('すごろく',''):a[1])}</button>`).join('');view();
+  for(const[id,k]of[['pn','n'],['xg','ex'],['dm','dm'],['lk','lk']])$(id).querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===String(st[k])));
+  $('nf').innerHTML=[...Array(st.n)].map((_,i)=>`<label><span>${PC[i]}</span><input data-i="${i}" maxlength="8" value="${esc(st.nm[i])}" placeholder="${PX[i]}" aria-label="${i+1}人目の名前"></label>`).join('');$('ct2').hidden=!st.g;edit()}
+function view(){$('pv').innerHTML=svg(board(cur(),st.lk));const b=$('tb').querySelector('[aria-pressed=true]');if(b)b.scrollIntoView({block:'nearest',inline:'center'})}
+function edit(){const s=cur();$('ti').value=s[0];$('dl').hidden=st.c[0]==='b';$('sc').textContent=`マス ${s[1].length}こ（${MINS}〜${MAXS}こ）`;$('ls').innerHTML=s[1].map((a,i)=>`<li data-i="${i}"><b>${i+1}</b><input maxlength="30" value="${esc(a[0])}" aria-label="${i+1}番の文" placeholder="ここに文を書く"><select aria-label="${i+1}番のききめ">${EF.map(e=>`<option value="${e[0]}"${e[0]===a[1]?' selected':''}>${e[1]}</option>`).join('')}</select><button type="button" data-a="u" aria-label="${i+1}番を上へ" ${i?'':'disabled'}>↑</button><button type="button" data-a="d" aria-label="${i+1}番を消す">✕</button></li>`).join('')}
+/* ひな形を直しはじめたら、自分用にうつしてから直す */
+function mine(){if(st.c[0]==='m')return st.L[+st.c.slice(1)];if(st.L.length>=MAXL){msg(`自分のすごろくは${MAXL}こまでです。どれかを消してください`);return null}const s=JSON.parse(JSON.stringify(cur()));s[0]=s[0].replace(/^\P{L}+/u,'');st.L.push(s);st.c='m'+(st.L.length-1);msg('自分用にうつしました。もとのひな形はそのままです');return s}
+const done=full=>{if(!save())msg('保存できませんでした。端末のあき容量を確かめてください');if(full)home();else view()};let un=null;
+$('ls').addEventListener('input',e=>{const li=e.target.closest('li');if(!li)return;const nw=st.c[0]==='b',s=mine();if(!s){edit();return}const a=s[1][+li.dataset.i];if(e.target.tagName==='SELECT')a[1]=e.target.value;else a[0]=e.target.value.replace(/\s+/g,' ').slice(0,30);done();if(nw)tabs()});
+function tabs(){const k=document.activeElement,f=$('ls').contains(k)||k===$('ti');if(!f){home();return}$('dl').hidden=false;const L=$('tb');L.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed','false'));const b=document.createElement('button');b.type='button';b.dataset.c=st.c;b.textContent='✏️ '+cur()[0];b.setAttribute('aria-pressed','true');L.append(b);view();if(k===$('ti'))return;$('ti').value=cur()[0]}
+$('ls').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const i=+b.closest('li').dataset.i;if(b.dataset.a==='d'&&cur()[1].length<=MINS){msg(`マスは${MINS}こより少なくできません`);return}const s=mine();if(!s)return;const L=s[1];if(b.dataset.a==='u')[L[i-1],L[i]]=[L[i],L[i-1]];else{un=[st.c,i,L.splice(i,1)[0]];msg('消しました')}done(1);$('ub').hidden=b.dataset.a!=='d'};
+$('ub').onclick=()=>{if(un&&un[0]===st.c){cur()[1].splice(un[1],0,un[2]);done(1);msg('もどしました')}un=null;$('ub').hidden=true};
+$('ti').addEventListener('input',()=>{const v=$('ti').value,nw=st.c[0]==='b',s=mine();if(!s)return;s[0]=v.slice(0,24)||'すごろく';done();if(nw)tabs();else{const b=$('tb').querySelector('[aria-pressed=true]');if(b)b.textContent='✏️ '+s[0]}});
+$('ad').onclick=()=>{if(cur()[1].length>=MAXS){msg(`マスは${MAXS}こまでです`);return}const s=mine();if(!s)return;s[1].push(['','']);done(1);const l=$('ls').lastElementChild.querySelector('input');l.focus()};
+$('mx').onclick=()=>{const s=mine();if(!s)return;const L=s[1];for(let i=L.length-1;i>0;i--){const j=rnd(i+1);[L[i],L[j]]=[L[j],L[i]]}done(1);msg('ならびをまぜました')};
+$('nw').onclick=()=>{if(st.L.length>=MAXL){msg(`自分のすごろくは${MAXL}こまでです。どれかを消してください`);return}st.L.push(['わたしのすごろく',[...Array(16)].map((_,i)=>['',({2:'f2',5:'r',8:'b2',11:'a',14:'b3'})[i]||''])]);st.c='m'+(st.L.length-1);done(1);msg('まっさらなすごろくです。下で文を書きましょう')};
+$('dl').onclick=()=>{const b=$('dl');if(!b._a){b.textContent='もう一度押すと消えます';b._a=setTimeout(()=>{b._a=0;b.textContent='このすごろくを消す'},3500);return}clearTimeout(b._a);b._a=0;b.textContent='このすごろくを消す';st.L.splice(+st.c.slice(1),1);st.c='b0';un=null;$('ub').hidden=true;done(1);msg('消しました')};
+$('tb').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;st.c=b.dataset.c;$('ub').hidden=true;msg('');save();home()};
+const seg=(id,k)=>$(id).onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;st[k]=k==='lk'?b.dataset.v:+b.dataset.v;save();home()};seg('pn','n');seg('xg','ex');seg('dm','dm');seg('lk','lk');
+$('nf').addEventListener('input',e=>{st.nm[+e.target.dataset.i]=e.target.value.slice(0,8);save()});
+$('go').onclick=begin;$('ct2').onclick=()=>{if(st.g)play()};
+$('sh').onclick=async()=>{const s=cur(),u=location.href.split('#')[0]+'#l='+b64(JSON.stringify(s));if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title:s[0],url:u});return}catch(e){if(e.name==='AbortError')return}}try{await navigator.clipboard.writeText(u);msg('リンクをコピーしました。友だちに送ってください')}catch(e){prompt('このリンクをコピーしてください',u)}};
+/* ---- 印刷 ---- */
+function paper(){const s=cur(),q=(x,y,n)=>`<g transform="translate(${x} ${y})"><rect x="-13" y="-13" width="26" height="26" fill="#fff" stroke="#333" stroke-width=".4"/>${pip(n,0,0,.27)}</g>`,tab=d=>`<path d="${d}" fill="#eee" stroke="#333" stroke-width=".3"/>`,X=93;
+  return `<section><h2>${esc(s[0])}</h2>${svg(board(s,st.lk))}<p>サイコロの数だけ進み、着いたマスの文と下の帯のとおりにします。帯で動いた先のマスの指示は、しません。</p></section>`+($('pk').checked?`<section><h2>サイコロとコマ（切りとって使います）</h2><svg viewBox="0 0 186 240">${tab(`M${X-13} 10l4 -7h18l4 7z`)}${tab(`M${X-39} 36l4 -7h18l4 7z`)}${tab(`M${X+13} 36l4 -7h18l4 7z`)}${tab(`M${X-39} 62l4 7h18l4 -7z`)}${tab(`M${X+13} 62l4 7h18l4 -7z`)}${tab(`M${X-13} 88l-7 4v18l7 4z`)}${tab(`M${X+13} 88l7 4v18l-7 4z`)}${q(X,23,1)}${q(X,49,2)}${q(X-26,49,3)}${q(X+26,49,4)}${q(X,75,6)}${q(X,101,5)}<text x="93" y="124" font-size="4.500" text-anchor="middle">線で折って、灰色ののりしろをはります</text>${PC.map((e,i)=>`<g transform="translate(${5+i*30} 134)"><rect width="26" height="84" rx="2" fill="#fff" stroke="#333" stroke-width=".4"/><path d="M0 14H26M0 42H26M0 70H26" stroke="#999" stroke-width=".3" stroke-dasharray="1.500 1"/><text x="13" y="63" font-size="16" text-anchor="middle">${e}</text><text x="-13" y="-21" font-size="16" text-anchor="middle" transform="rotate(180)">${e}</text></g>`).join('')}<text x="93" y="228" font-size="4.500" text-anchor="middle">まん中を山折り、上と下の14mmは内がわに折って重ね、のりではると立ちます</text></svg></section>`:'')}
+$('pb').onclick=()=>{$('pr').innerHTML=paper();setTimeout(()=>print(),80)};addEventListener('beforeprint',()=>{if(!$('pr').innerHTML)$('pr').innerHTML=paper()});addEventListener('afterprint',()=>$('pr').innerHTML='');
+link();home();if(got)msg(got);addEventListener('hashchange',()=>{link();if(got){if(!$('gm').hidden)quit();else home();msg(got)}});
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
