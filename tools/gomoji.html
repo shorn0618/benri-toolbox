@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5文字の言葉当て（無料）｜ひらがなの単語を推理！毎日1問・何回でも | べんりツール箱</title>
+<meta name="description" content="ひらがな5文字の言葉を、色の手がかりで当てる無料の言葉遊び！1日1問のほか、続けて何問でも遊べます。点々や小さい字の「似た字」も色でお知らせ。ヒント、6回・8回・10回の切りかえ、成績の記録つき。アプリも登録もなしで、スマホですぐ始められます。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.note{font-size:.85rem;color:var(--sub)}
+.opts>div{min-width:0}
+.opts h3{font-size:.95rem;margin:4px 0 0;display:flex;align-items:center;gap:6px}
+.md{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0 12px}
+.md.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.md label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-align:center;min-height:46px;padding:6px 4px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:700;font-size:.9rem;line-height:1.35;cursor:pointer}
+.md small{font-weight:500;font-size:.72rem;color:var(--sub)}
+.md input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0}
+.md label:has(input:checked){background:var(--accent);color:#fff;border-color:var(--accent)}
+.md label:has(input:checked) small{color:#dbeafe}
+.md label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts .md{margin:0}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g2>div{min-width:0}
+.tm{display:flex;align-items:center;gap:6px}
+.opts .tm input{width:100%;min-width:0;font-size:16px}
+.opts select{width:100%;font-size:16px}
+.tm span{flex:none;font-size:.9rem;white-space:nowrap}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.quick button{padding:6px 11px;font-size:.84rem;min-height:36px;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.7rem;font-weight:800;color:#1d4ed8;line-height:1.35;overflow-wrap:anywhere}
+.res .big small{font-size:.95rem;font-weight:600;color:var(--sub)}
+.res .sub{margin:6px 0 0;font-size:.92rem;line-height:1.8}
+.res svg{display:block;width:100%;height:auto;margin:10px 0 2px}
+.res ol,.res ul{margin:8px 0 0;padding-left:1.4em;line-height:1.8;font-size:.95rem}
+.warn{color:#b45309;font-weight:700;line-height:1.6;margin:6px 0 0;font-size:.92rem}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+.tw table{width:100%;border-collapse:collapse;font-size:.9rem}
+.tw th,.tw td{border-bottom:1px solid var(--line);padding:8px;text-align:right;white-space:nowrap}
+.tw th:first-child,.tw td:first-child{text-align:left}
+.tw th{background:#f8fafc;color:var(--sub);font-size:.8rem}
+.tw tr:last-child td{border-bottom:0}
+.tw tr.on td{background:#eff6ff;font-weight:700}
+.md.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g2{align-items:end}
+@media(max-width:350px){.md label{font-size:.8rem}.md small{font-size:.66rem}}
+main{padding-top:6px}.bread{font-size:.78rem}.bread span{display:none!important}.h1row{gap:6px;flex-wrap:nowrap}.h1row h1{font-size:1.02rem;white-space:nowrap}.h1btns{flex:none;gap:4px!important}.h1btns button{padding-left:8px!important;padding-right:8px!important;font-size:.76rem!important;white-space:nowrap}main p.lead{display:none}.lbl{margin-bottom:4px}[hidden]{display:none!important}
+#app{margin:0 -8px 12px;user-select:none;-webkit-user-select:none}.sg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;background:#e9eef5;border-radius:12px;padding:3px}.sg button{min-height:44px;background:transparent;color:var(--sub);font-weight:700;font-size:.86rem;padding:2px}.sg [aria-pressed=true]{background:#fff;color:var(--text);box-shadow:0 1px 4px #0003}#tb{margin-bottom:4px;padding:2px}#tb button{min-height:36px}
+#gr{display:grid;grid-template-rows:repeat(var(--r),1fr);gap:3px;height:222px;max-width:330px;margin:0 auto}.rw{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.rw span{position:relative;display:grid;place-items:center;border-radius:6px;background:#fff;border:1.5px solid #cbd5e1;font-weight:800;font-size:1.05rem;line-height:1;color:#1f2328;box-sizing:border-box;min-height:0;overflow:hidden}.cu span{border-color:#64748b}.rw .in{border-color:#1f2328;border-width:2px}.rw .hi{color:#94a3b8;border-style:dashed}
+.rw span i{position:absolute;right:4px;top:50%;transform:translateY(-50%);font-style:normal;font-size:.6rem;font-weight:700}#app .j3{background:#15803d;color:#fff;border-color:#15803d}#app .j2{background:#facc15;color:#1f2328;border-color:#facc15}#app .j1{background:#bfdbfe;color:#1e3a8a;border-color:#93c5fd}#app .j0{background:#64748b;color:#fff;border-color:#64748b}.fr span{animation:fl .3s ease-out both;animation-delay:calc(var(--i)*.09s)}@keyframes fl{from{transform:scaleY(0)}}
+#ac{display:grid;grid-template-columns:1fr 104px;gap:8px;align-items:center;margin:4px 0}#ms{margin:0;font-size:.84rem;font-weight:700;line-height:1.35}#en{min-height:42px;font-weight:800;padding:2px}#en:disabled{opacity:.4}
+#kb{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px 3px}#kb button{position:relative;height:37px;min-height:0;padding:0;background:#fff;color:#1f2328;border:1px solid #cbd5e1;border-radius:7px;font-size:1.02rem;font-weight:700;touch-action:manipulation}#kb i{position:absolute;right:2px;top:0;font-style:normal;font-size:.66rem;line-height:1.3}#kb .fn{background:#dbe3ee;font-size:.92rem}#app #kb .j0{color:#e2e8f0;background:#64748b}
+#rs{background:#fff;border:2px solid var(--main,#2563eb);border-radius:14px;padding:12px;margin-top:10px;text-align:center}#rs h2{margin:0;font-size:1.2rem;border:0;padding:0}#rs p{margin:4px 0;font-size:.92rem}#rw b{font-size:1.25rem}#rx{color:var(--sub)}#rx:empty{display:none}.b2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.b2 button{min-height:48px;font-weight:800;padding:2px 6px;font-size:.92rem}#sh,#hb{background:#e9eef5;color:var(--text)}#hb{width:100%;min-height:46px;font-weight:700}#hb:disabled{opacity:.5}
+.lg{display:grid;gap:5px;font-size:.86rem;line-height:1.5;margin:0;padding:0;list-style:none}.lg li{display:flex;gap:8px;align-items:center;margin:0}.lg span{flex:none;width:46px;height:28px;border-radius:6px;display:grid;place-items:center;grid-auto-flow:column;font-weight:800;gap:0}.lg i{font-style:normal;font-size:.6rem}#tf{display:grid;grid-template-columns:1fr 84px;gap:8px}#tf input{min-width:0;font-size:16px}#tf button{min-height:44px;padding:2px}.nt{font-size:.84rem;color:#b42318;font-weight:700;margin:6px 0 0}.bs{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.84rem;line-height:1.6}#br{background:#e9eef5;color:var(--text);min-height:40px;font-size:.8rem;padding:2px 12px;flex:none}#gf div{display:flex;align-items:center;gap:6px;font-size:.8rem;line-height:1.7}#gf span{width:2.6em;text-align:right}#gf b{height:12px;background:#15803d;border-radius:3px;min-width:2px}#gf em{font-style:normal}
+.guide mark.k{display:inline;box-shadow:none;line-height:inherit}@media(prefers-reduced-motion:reduce){.fr span{animation:none}}@media(max-width:350px){.h1row h1{font-size:.92rem}.h1btns button{padding:0 5px!important;font-size:.7rem!important}#kb button{font-size:.94rem}}
+.k3{background:#15803d;color:#fff}.k2{background:#facc15}.k1{background:#bfdbfe;color:#1e3a8a}.k0{background:#64748b;color:#fff}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>5文字の言葉当て</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">色の手がかりで、かくれた言葉を見つけよう！</p>
+<div id="app"><div id="tb" class="sg" role="group" aria-label="問題のえらび方"><button type="button" data-v="d">📅 今日の1問</button><button type="button" data-v="f">🔁 何回でも</button></div><div id="gr"></div><div id="rs" hidden><h2 id="rt"></h2><p id="rw"></p><p id="rx"></p><div class="b2"><button type="button" id="sh">📋 結果をコピー</button><button type="button" id="nx">次の言葉へ</button></div></div>
+<div id="ac"><p id="ms" role="status"></p><button type="button" id="en">決定</button></div><div id="kb" aria-label="ひらがなのキー"></div></div>
+<div class="opts"><p class="note" style="margin:0">※上のキーを押すだけで遊べます。下は、使いたいときだけどうぞ。</p><div><div class="lbl">色と印の意味 <button type="button" class="i" data-tip="「決定」を押すと、1文字ずつ色が付きます。キーにも同じ色が付くので、使っていない文字がわかります。" aria-label="説明">i</button></div><ul class="lg"><li><span class="k3">あ<i>●</i></span>場所も合っている</li><li><span class="k2">あ<i>▲</i></span>答えにあるが、場所がちがう</li><li id="lgn"><span class="k1">か<i>゛</i></span>似た字がある（「が」や「っ」のような、点々・まる・小さい字のちがい）</li><li><span class="k0">あ</span>答えにない</li></ul></div><div><div class="lbl">ヒント <button type="button" class="i" data-tip="答えの中の1文字を、場所つきで教えます。1問に2回まで。使うと、結果に💡が付きます。" aria-label="説明">i</button></div><button type="button" id="hb"></button></div><div><div class="lbl">ためせる回数 <button type="button" class="i" data-tip="1つの言葉に、何回まで挑戦できるかです。とちゅうで変えたときは、次の問題から変わります。" aria-label="説明">i</button></div><div id="nn" class="sg" role="group" aria-label="ためせる回数"><button type="button" data-v="6">6回（むずかしい）</button><button type="button" data-v="8">8回</button><button type="button" data-v="10">10回</button></div><p class="nt" id="ntx" hidden>次の問題から変わります。</p></div><div><div class="lbl">似た字のおしらせ <button type="button" class="i" data-tip="「か」を入れて、答えに「が」があるとき、水色で知らせます。「なし」にすると灰色になり、むずかしくなります。" aria-label="説明">i</button></div><div id="nr" class="sg" role="group" aria-label="似た字のおしらせ"><button type="button" data-v="1">🟦 あり</button><button type="button" data-v="0">なし</button></div></div><div><div class="lbl">文字で入れる <button type="button" class="i" data-tip="パソコンなどで、ふつうに文字を打って入れたいときに使います。カタカナは、ひらがなに直します。" aria-label="説明">i</button></div><form id="tf"><input id="tx" type="text" autocomplete="off" placeholder="ひらがな5文字" aria-label="ひらがな5文字"><button>入れる</button></form></div><div><div class="lbl">成績 <button type="button" class="i" data-tip="「今日の1問」と「何回でも」を、べつべつに数えます。棒は、何回目で当てたかの数です。" aria-label="説明">i</button></div><div class="bs"><span id="rc"></span><button type="button" id="br">成績を消す</button></div><div id="gf"></div></div></div>
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>1文字の手がかりから、言葉がうかぶ</h2>
+<p>朝のコーヒーがさめるまでの、ほんの数分。「3文字目は『う』。最後は『ん』かもしれない…」と考えているうちに、ぱっと言葉がうかびます。この<b>5文字の言葉当て</b>は、ひらがな5文字の言葉を、色の手がかりだけで当てる遊びです。1日1問をみんな同じ問題で楽しむことも、続けて何問も解くことも可能。無料で、登録もいりません。</p>
+<h2>遊び方</h2>
+<ol><li>思いついた5文字の言葉を入れて、「決定」を押します</li><li>1文字ずつ色が付きます。緑は場所も正解、黄色は場所ちがい、灰色はありません</li><li>色を見て、次の言葉を考えます。8回までに当てたら成功です</li></ol>
+<p><mark class="k">思いつかないときは、言葉になっていない5文字でもためせます。</mark>まだ使っていない文字をまとめて調べるのも、りっぱな作戦です。</p>
+<h2>水色の「似た字」とは</h2>
+<p>日本語には「か」と「が」、「つ」と「っ」のような、形の似た文字があります。このページでは、これらを<mark class="t">似た字</mark>と呼んで、水色で知らせます。たとえば「か」が水色なら、答えのどこかに「が」があります。なれてきたら「なし」にすると、手ごたえが上がります。</p>
+<h2>文字の入れ方</h2>
+<ul><li><b>゛゜</b>: 直前の文字に点々やまるを付けます。「は」は、押すたびに「ば」「ぱ」と変わります</li><li><b>小</b>: 「や」を「ゃ」、「つ」を「っ」に変えます</li><li><b>ー</b>: 「コーヒー」のような、のばす音に使います</li></ul>
+<h2>当てるコツ</h2>
+<table><tr><th>作戦</th><th>理由</th></tr><tr><td>1回目は、ちがう5文字の言葉</td><td>同じ文字を2回使うと、調べられる数がへります</td></tr><tr><td>「う」「ん」「ょ」を早めに調べる</td><td>5文字の言葉には「きょうしつ」のように、よく出てきます</td></tr><tr><td>黄色の文字は、場所を変えて使う</td><td>場所と新しい文字を、同時に調べられます</td></tr></table>
+<h2>同じ文字が2つあるとき</h2>
+<p>答えに「う」が1つしかないのに「う」を2つ入れると、色が付くのは1つだけです。もう1つは灰色になります。灰色でも、その文字がまったくないとはかぎらないので、気をつけてください。</p>
+<h2>答えの言葉について</h2>
+<p>答えは、このサイトで選んだ約420の言葉です。食べ物・学校・季節の行事など、ふだん使う言葉を中心にしました。カタカナの言葉も、ひらがなで入れます。今日の1問は、端末の日づけで毎日0時に変わります。</p>
+<p>成績ととちゅうの問題は端末の中だけに残り、どこにも送りません。「結果をコピー」には色だけが入り、答えは入りません。言葉の遊びは、<a href="shiritori.html">しりとり</a>、<a href="crossword.html">クロスワード</a>、<a href="kotoba.html">ことばさがし</a>もどうぞ。数字で遊ぶなら<a href="kazuate.html">数当てゲーム</a>があります。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>ひらがな5文字の言葉を入れて「決定」を押します。</li><li>緑は場所も正解、黄色は場所ちがい、灰色はない文字です。</li><li>色を手がかりに、8回までに当てましょう。</li></ol>
+  <div class="tips">💡 言葉になっていない5文字でも、ためせます。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+/* 答えの言葉。順番を変えると「今日の1問」と保存が変わるので、足すなら最後に */
+const W='だいみょう|大名 らいしゅう|来週 ぱすぽーと|パスポート ひょうたん りょくちゃ|緑茶 なまたまご|生卵 ぐらうんど|グラウンド いやりんぐ|イヤリング へっどほん|ヘッドホン ぎゃらりー|ギャラリー りゅうこう|流行 やっきょく|薬局 りはつてん|理髪店 ゆきげしき|雪景色 じぇっとき|ジェット機 わたりどり|渡り鳥 ちゃんねる|チャンネル そつぎょう|卒業 まーじゃん|麻雀 みずたまり|水たまり あまやどり|雨宿り れんしゅう|練習 ぽちぶくろ|ぽち袋 わいしゃつ|ワイシャツ じどうしゃ|自動車 ちょうちょ|蝶々 かれーぱん|カレーパン しょくぶつ|植物 らべんだー|ラベンダー ところてん ずっきーに|ズッキーニ せんぷうき|扇風機 おおみそか|大晦日 ぴんせっと|ピンセット ぱーてぃー|パーティー ぽろしゃつ|ポロシャツ かしわもち|柏餅 やまあるき|山歩き りょうがえ|両替 さんぐらす|サングラス びょういん|病院 へるめっと|ヘルメット ぶかつどう|部活動 そーせーじ|ソーセージ たっきゅう|卓球 めんちかつ|メンチカツ おにいさん|お兄さん つくりかた|作り方 にんぎょう|人形 だいびんぐ|ダイビング ぺんらいと|ペンライト のどぼとけ|喉仏 まねきねこ|招き猫 ゆうしょう|優勝 ゆきだるま|雪だるま ばすけっと|バスケット ちゅうしゃ|注射 なぽりたん|ナポリタン めろんぱん|メロンパン さかなつり|魚釣り おさいせん|お賽銭 りょうかい|了解 つうしんぼ|通信簿 ふらみんご|フラミンゴ ばんごはん|晩ご飯 わらびもち|わらび餅 つなさらだ|ツナサラダ ぶんしょう|文章 きーぼーど|キーボード こもりうた|子守唄 ぎゅうどん|牛丼 れんきゅう|連休 りんごあめ|りんご飴 ぐらいだー|グライダー きゅうどう|弓道 ぷらかーど|プラカード たからもの|宝物 すなどけい|砂時計 ようちえん|幼稚園 おつきさま|お月さま ぼくしんぐ|ボクシング はりねずみ そだいごみ|粗大ごみ ぼたんえび げきじょう|劇場 るーれっと|ルーレット まんしょん|マンション ばたふらい|バタフライ ほけんしつ|保健室 たまごやき|卵焼き ぱんやさん|パン屋さん とこやさん|床屋さん おやこどん|親子丼 わんぴーす|ワンピース おとこのこ|男の子 びすけっと|ビスケット はくちょう|白鳥 むらまつり|村祭り おひめさま|お姫様 なつまつり|夏祭り こんばんは れすとらん|レストラン ごまあぶら|ごま油 たんぶらー|タンブラー でんきゅう|電球 ぬりぐすり|塗り薬 きかんしゃ|機関車 ろくろくび|ろくろ首 れもねーど|レモネード すずめばち もーにんぐ|モーニング ものがたり|物語 けっしょう|決勝 あぶらあげ|油揚げ ゆうごはん|夕ご飯 えねるぎー|エネルギー ぎょうれつ|行列 げつようび|月曜日 しおひがり|潮干狩り ぬいぐるみ まにきゅあ|マニキュア べびーかー|ベビーカー でんちゅう|電柱 おとうさん|お父さん どうじょう|道場 さーふぃん|サーフィン ひみつきち|秘密基地 にっちょく|日直 あまのがわ|天の川 ぺんしょん|ペンション わるだくみ|悪だくみ ちょうれい|朝礼 くりすます|クリスマス ねっくれす|ネックレス らずべりー|ラズベリー ふきのとう むじんとう|無人島 わすれもの|忘れ物 じゃんぐる|ジャングル さくらんぼ ふぁすなー|ファスナー うでずもう|腕相撲 あかちゃん|赤ちゃん かのうせい|可能性 とろふぃー|トロフィー こんせんと|コンセント うなじゅう|うな重 ちゃーはん|チャーハン びよういん|美容院 きなこもち|きなこ餅 すいはんき|炊飯器 まほうびん|魔法瓶 らしんばん|羅針盤 とらくたー|トラクター すにーかー|スニーカー ありがとう いなりずし|稲荷寿司 なんきょく|南極 なまけもの がむてーぷ|ガムテープ にぎりずし|握り寿司 きゃんでぃ|キャンディ ひょうしき|標識 がんもどき くろーばー|クローバー よーぐると|ヨーグルト あるばいと|アルバイト ぼうふうう|暴風雨 おにごっこ|鬼ごっこ ぼくじょう|牧場 めだまやき|目玉焼き むしめがね|虫眼鏡 こーとひー|コートヒー じゅうしょ|住所 りさいくる|リサイクル ぶどうえん|ぶどう園 らいきゃく|来客 かんがるー|カンガルー ぼーるぺん|ボールペン いなびかり|稲光 こうさてん|交差点 のうじょう|農場 ぶんぼうぐ|文房具 あーもんど|アーモンド ふくわらい|福笑い ひざまくら|膝枕 ものれーる|モノレール うでどけい|腕時計 ぷらもでる|プラモデル りくじょう|陸上 ぴらみっど|ピラミッド かがみもち|鏡餅 ぴあにすと|ピアニスト うえきばち|植木鉢 れじぶくろ|レジ袋 なつやすみ|夏休み らんどせる|ランドセル えめらるど|エメラルド めんたいこ|明太子 びせいぶつ|微生物 ゆでたまご|ゆで卵 かつおぶし|かつお節 しょくぱん|食パン なつみかん|夏みかん かきごおり|かき氷 ほっちきす|ホッチキス ずわいがに|ズワイガニ ほうがんし|方眼紙 のみぐすり|飲み薬 たんばりん|タンバリン りこーだー|リコーダー ばれりーな|バレリーナ ぷろぐらむ|プログラム ほーむらん|ホームラン ひまつぶし|暇つぶし もどりみち|戻り道 すべりだい|滑り台 ひるやすみ|昼休み こんにちは とーすたー|トースター はーもにか|ハーモニカ おかあさん|お母さん りゅうせい|流星 にちようび|日曜日 ぼうりんぐ|ボウリング あさごはん|朝ごはん けちゃっぷ|ケチャップ ぶんちょう|文鳥 だいりせき|大理石 しゅくだい|宿題 きもだめし|肝試し つうがくろ|通学路 あさねぼう|朝寝坊 くさむしり|草むしり おとしもの|落とし物 おともだち|お友だち ずるやすみ|ずる休み れいぞうこ|冷蔵庫 きょうしつ|教室 ほうじちゃ|ほうじ茶 おかいもの|お買い物 ほたるいか|ホタルイカ おるごーる|オルゴール えいがかん|映画館 おじいさん ぷろぽーず|プロポーズ まつばづえ|松葉杖 じゅぎょう|授業 さふぁいあ|サファイア ねんりょう|燃料 ほいくえん|保育園 ばいおりん|バイオリン うみのいえ|海の家 のこりもの|残り物 まよねーず|マヨネーズ はいきんぐ|ハイキング やまのぼり|山登り みにとまと|ミニトマト おむらいす|オムライス そうりょう|送料 くりごはん|栗ご飯 ゆうえんち|遊園地 もるもっと|モルモット ふくぶくろ|福袋 たからばこ|宝箱 らんきんぐ|ランキング のぼりざか|上り坂 さんちょう|山頂 ちあがーる|チアガール れんたかー|レンタカー にくじゃが|肉じゃが せんたくき|洗濯機 あいことば|合言葉 うるしぬり|漆塗り まんじゅう|饅頭 ほうちょう|包丁 おちばたき|落ち葉たき きんめだる|金メダル きょうだい|兄弟 はなやさん|花屋さん ちへいせん|地平線 ろてんぶろ|露天風呂 そらもよう|空模様 ふゆやすみ|冬休み おっとせい まきじゃく|巻尺 らっきょう さくらもち|桜餅 りはーさる|リハーサル ぺんだんと|ペンダント かくれんぼ あたりまえ|当たり前 ぼんおどり|盆踊り だんごむし|だんご虫 ぺんけーす|ペンケース ひなまつり|ひな祭り あかとんぼ|赤とんぼ ぴーなっつ|ピーナッツ めろでぃー|メロディー せかいちず|世界地図 わらいごえ|笑い声 しゅうまい じゅうたん ぼたんゆき|牡丹雪 どろだんご|泥団子 ももたろう|桃太郎 もくようび|木曜日 ゆきおんな|雪女 ふくのかみ|福の神 もみじがり|紅葉狩り ちょうちん|提灯 ていしょく|定食 おおどおり|大通り むこうがわ|向こう側 にらめっこ おとしだま|お年玉 れいとうこ|冷凍庫 さようなら らんにんぐ|ランニング べんきょう|勉強 むなさわぎ|胸騒ぎ おみそしる|お味噌汁 はむすたー|ハムスター かんきょう|環境 ゆにこーん|ユニコーン とうがらし|唐辛子 かぶとむし たぶれっと|タブレット せんめんき|洗面器 せんちょう|船長 つちけむり|土煙 かみしばい|紙芝居 じゅうどう|柔道 てんじょう|天井 しゃんぷー|シャンプー がっしょう|合唱 おめでとう にわかあめ|にわか雨 うさぎごや|うさぎ小屋 ぶんかさい|文化祭 おべんとう|お弁当 らっかせい|落花生 にゅうがく|入学 きゃらめる|キャラメル おおそうじ|大掃除 つまようじ|爪楊枝 すたじあむ|スタジアム りっきょう|陸橋 わらべうた|童歌 まくのうち|幕の内 じゃがいも のどじまん|のど自慢 だんぷかー|ダンプカー きびだんご てぃっしゅ|ティッシュ とっきゅう|特急 しんごうき|信号機 じゃんけん えびふらい|エビフライ くんしょう|勲章 ぼうはてい|防波堤 ぱいろっと|パイロット ういんなー|ウインナー こんさーと|コンサート ひややっこ|冷ややっこ おにやんま ひょうざん|氷山 りゅうぐう|竜宮 はつもうで|初詣 ほいっする|ホイッスル ひるごはん|昼ご飯 もくひょう|目標 こんにゃく だいどころ|台所 そんちょう|村長 ざんぎょう|残業 かれんだー|カレンダー らいちょう|雷鳥 ながれぼし|流れ星 ふらいぱん|フライパン じゃんぱー|ジャンパー ざいりょう|材料 やきざかな|焼き魚 あらいぐま ひょっとこ だんぼーる|段ボール はるやすみ|春休み おばあさん ひとりごと|ひとり言 はんばーぐ|ハンバーグ おくりもの|贈り物 ぎたりすと|ギタリスト のうぎょう|農業 ねずみとり|ねずみ捕り ろぶすたー|ロブスター たまてばこ|玉手箱 どらいやー|ドライヤー こいのぼり まーけっと|マーケット じてんしゃ|自転車 おんなのこ|女の子 りゅうがく|留学 てまきずし|手巻き寿司 ぴくにっく|ピクニック ほんやさん|本屋さん さぷらいず|サプライズ としょかん|図書館 ぜんりょく|全力 まわりみち|回り道 さんみゃく|山脈 まーがりん|マーガリン おねえさん|お姉さん しょうがつ|正月 どらいばー|ドライバー じょうほう|情報 りれきしょ|履歴書 さつまいも|さつま芋 かざぐるま|風車 ちらしずし|ちらし寿司 ぷれぜんと|プレゼント おしゃべり かたつむり もんすたー|モンスター わかれみち|別れ道 れすりんぐ|レスリング'.split(' ');
+/* なかま（濁点・半濁点・小さい字のちがい）をそろえる */
+const FAM={};for(const s of'かが きぎ くぐ けげ こご さざ しじ すず せぜ そぞ ただ ちぢ つづっ てで とど はばぱ ひびぴ ふぶぷ へべぺ ほぼぽ やゃ ゆゅ よょ あぁ いぃ うぅ えぇ おぉ わゎ'.split(' '))for(const c of s)FAM[c]=s[0];
+const base=c=>FAM[c]||c;
+/* 3=場所も合う 2=ほかの場所にある 1=濁点や小さい字がちがう字がある 0=ない。同じ字は、答えにある数だけ */
+function judge(gs,an){const G=[...gs],A=[...an],r=G.map((c,i)=>c===A[i]?3:0);const L=A.map((c,i)=>r[i]===3?null:c);G.forEach((c,i)=>{if(!r[i]){const j=L.indexOf(c);if(j>=0){r[i]=2;L[j]=null}}});G.forEach((c,i)=>{if(!r[i]){const j=L.findIndex(x=>x!==null&&base(x)===base(c));if(j>=0){r[i]=1;L[j]=null}}});return r}
+const DN=365,day=d=>Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(2026,11,27))/864e5),dayNo=n=>((n%DN)+DN)%DN;
+/* ---- 画面 ---- */
+const $=id=>document.getElementById(id),KEY='benri-gomoji-v1',NT=[6,8,10],KB='あいうえお かきくけこ さしすせそ たちつてと なにぬねの はひふへほ まみむめも や゛ゆ小よ らりるれろ わをんー⌫'.split(' '),MK=['','゛','▲','●'],MN=['ない','にている','場所ちがい','あたり'],EM=['⬜','🟦','🟨','🟩'];
+const DAK={か:'が',き:'ぎ',く:'ぐ',け:'げ',こ:'ご',さ:'ざ',し:'じ',す:'ず',せ:'ぜ',そ:'ぞ',た:'だ',ち:'ぢ',つ:'づ',て:'で',と:'ど'},SML={つ:'っ',や:'ゃ',ゆ:'ゅ',よ:'ょ',あ:'ぁ',い:'ぃ',う:'ぅ',え:'ぇ',お:'ぉ',わ:'ゎ'},HA=['はばぱ','ひびぴ','ふぶぷ','へべぺ','ほぼぽ'];
+const now=()=>{const t=new URLSearchParams(location.search).get('d');return t&&/^\d{4}-\d\d-\d\d$/.test(t)?new Date(t+'T12:00'):new Date()},today=()=>day(now()),rnd=n=>{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n};
+const word=i=>W[i].split('|')[0],mean=i=>W[i].split('|')[1]||'';
+let st={m:'d',n:8,near:1,d:null,f:null,rec:[],s:{d:{n:0,w:0,k:0,last:-9,h:{}},f:{n:0,w:0,h:{}}}},cur='',fresh=-1;
+const okG=(g,isD)=>g&&Number.isInteger(g.i)&&g.i>=0&&g.i<W.length&&NT.includes(g.n)&&Array.isArray(g.g)&&g.g.length<=g.n&&g.g.every(w=>typeof w==='string'&&/^[ぁ-ゖー]{5}$/.test(w))&&Array.isArray(g.h)&&g.h.length<=2&&g.h.every(x=>x>=0&&x<5)&&(!isD||Number.isInteger(g.day));
+const okS=s=>s&&s.n>=0&&s.w>=0&&s.w<=s.n&&s.h&&typeof s.h==='object';
+try{const v=JSON.parse(localStorage.getItem(KEY));if(v){if(v.m==='f')st.m='f';if(NT.includes(v.n))st.n=v.n;if(v.near===0)st.near=0;if(okG(v.d,1))st.d=v.d;if(okG(v.f))st.f=v.f;if(Array.isArray(v.rec))st.rec=v.rec.filter(i=>Number.isInteger(i)).slice(-150);if(v.s){if(okS(v.s.d))st.s.d={k:0,last:-9,...v.s.d};if(okS(v.s.f))st.s.f=v.s.f}}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}},msg=x=>$('ms').textContent=x,G=()=>st[st.m],A=()=>word(G().i),won=g=>g.g[g.g.length-1]===word(g.i),done=g=>won(g)||g.g.length>=g.n;
+function newD(){const t=today();if(!st.d||st.d.day!==t)st.d={day:t,i:dayNo(t),n:st.n,g:[],h:[]}}
+function newF(){const td=dayNo(today()),bad=new Set([...st.rec,td]);let i;do i=rnd(W.length);while(bad.has(i));st.f={i,n:st.n,g:[],h:[]};st.rec.push(i);st.rec=st.rec.slice(-150)}
+const J=(w,g)=>judge(w,word(g.i)).map(x=>x===1&&!st.near?0:x);
+function draw(){const g=G(),R=g.g.length,end=done(g),C=[...cur];$('gr').style.setProperty('--r',g.n);let h='';for(let r=0;r<g.n;r++){const w=r<R?[...g.g[r]]:r===R&&!end?C:[],j=r<R?J(g.g[r],g):null;h+=`<div class="rw${r===R&&!end?' cu':''}${r===fresh?' fr':''}"${j?` role="img" aria-label="${r+1}回目 ${w.map((c,i)=>c+' '+MN[j[i]]).join('、')}"`:''}>`;for(let i=0;i<5;i++){const hi=!w[i]&&r===R&&!end&&g.h.includes(i);h+=`<span class="${j?'j'+j[i]:w[i]?'in':hi?'hi':''}" style="--i:${i}">${w[i]||(hi?word(g.i)[i]:'')}${j&&j[i]?`<i>${MK[j[i]]}</i>`:''}</span>`}h+='</div>'}$('gr').innerHTML=h;fresh=-1;
+  const S={},best={};g.g.forEach(w=>{const j=J(w,g);[...w].forEach((c,i)=>{const b=base(c);if(!st.near&&c!==b&&!j[i])return;if(S[b]===undefined||j[i]>S[b]||j[i]===S[b]&&c===b){S[b]=j[i];best[b]=c}})});g.h.forEach(x=>{const c=word(g.i)[x],b=base(c);if(!(S[b]>=2)){S[b]=2;best[b]=c}});
+  document.querySelectorAll('#kb [data-k]').forEach(b=>{const k=b.dataset.k,s=S[k];b.className=s===undefined?'':'j'+s;const v=s>1&&best[k]!==k?best[k]:'';const t=k+(v?`<i>${v}</i>`:'');if(b._t!==t){b._t=t;b.innerHTML=t}});
+  $('en').disabled=end||C.length<5;$('en').textContent=end?'おしまい':'決定';$('kb').hidden=$('ac').hidden=end;$('rs').hidden=!end;$('hb').disabled=end||g.h.length>=2;$('hb').textContent=`💡 1文字おしえて（あと${2-g.h.length}回）`;if(end)res();rec();$('ntx').hidden=g.n===st.n||end;$('tb').querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===st.m))}
+function hello(){const g=G();msg(done(g)?'':g.g.length?`あと${g.n-g.g.length}回`:'5文字の言葉を入れて「決定」を押そう')}
+function res(){const g=G(),w=won(g),m=mean(g.i),d=now();$('rt').textContent=w?(g.h.length?'🎉 ヒントで正解！':['🎉','🌟 1回で正解！？','👏 すばらしい！','👏 すばらしい！','🎉 おみごと！','🎉 おみごと！','🎉 正解！','😊 正解！','😅 ぎりぎり正解！'][Math.min(8,g.g.length)]):'また次の言葉で！';$('rw').innerHTML=`答えは「<b>${word(g.i)}</b>」${m?`（${m}）`:''}`;$('rx').textContent=st.m==='d'?'次の問題は、明日の0時に変わります':'';$('nx').textContent=st.m==='d'?'何回でもモードへ':'次の言葉へ';$('sh').hidden=false}
+function rec(){const s=st.s[st.m],mx=Math.max(1,...Object.values(s.h)),M=Math.max(8,...Object.keys(s.h).map(Number));$('rc').textContent=s.n?`${st.m==='d'?'今日の1問':'何回でも'}: ${s.n}問中${s.w}問正解（${Math.round(s.w/s.n*100)}%）${st.m==='d'?`　連続${s.last>=today()-1?s.k:0}日`:''}`:'まだ記録がありません';$('gf').innerHTML=s.w?Array.from({length:M},(_,i)=>i+1).map(i=>`<div><span>${i}回</span><b style="width:${(s.h[i]||0)/mx*78}%"></b><em>${s.h[i]||0}</em></div>`).join(''):''}
+function key(k){const g=G();if(done(g))return;const C=[...cur];if(k==='⌫')C.pop();else if(k==='゛'||k==='小'){if(!C.length)return msg('先に文字を入れてから押してね');const c=C.pop(),b=base(c);let n=c;if(k==='゛'){const H=HA.find(s=>s.includes(c));if(H)n=H[(H.indexOf(c)+1)%3];else if(DAK[b])n=DAK[b]===c?b:DAK[b]}else if(SML[b])n=SML[b]===c?b:SML[b];if(n===c)msg(`「${c}」には${k==='小'?'小さい字がありません':'゛や゜が付きません'}`);C.push(n)}else{if(C.length>=5)return;C.push(k)}cur=C.join('');draw()}
+function enter(){const g=G();if(done(g))return;if([...cur].length<5)return msg('5文字になるまで入れてね');if(g.g.includes(cur))return msg('その言葉は、もうためしました');if(st.m==='d'&&g.day!==today()){newD();cur='';draw();return msg('日づけが変わったので、新しい問題になりました')}
+  g.g.push(cur);cur='';fresh=g.g.length-1;if(done(g)){const s=st.s[st.m],w=won(g);s.n++;if(w){s.w++;s.h[g.g.length]=(s.h[g.g.length]||0)+1}if(st.m==='d'){s.k=w?(s.last===g.day-1?s.k+1:1):0;if(w)s.last=g.day}}save();draw();hello()}
+$('kb').innerHTML=[0,1,2,3,4].map(r=>KB.map(c=>c[r]).map(k=>'゛小⌫'.includes(k)?`<button type="button" class="fn" data-f="${k}" aria-label="${{'゛':'てんてん・まる','小':'小さい字にする','⌫':'1文字消す'}[k]}">${k==='゛'?'゛゜':k}</button>`:`<button type="button" data-k="${k}">${k}</button>`).join('')).join('');
+$('kb').addEventListener('click',e=>{const b=e.target.closest('button');if(b)key(b.dataset.k||b.dataset.f)});$('en').onclick=enter;
+const norm=s=>[...s.normalize('NFKC').replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96)).replace(/[-‐―−]/g,'ー')].filter(c=>/[ぁ-ゖー]/.test(c)).slice(0,5).join('');
+$('tf').onsubmit=e=>{e.preventDefault();const w=norm($('tx').value);cur=w;draw();if([...w].length===5){$('tx').value='';enter()}else msg('ひらがな5文字で入れてね')};
+$('hb').onclick=()=>{const g=G();if(done(g)||g.h.length>=2)return;const a=[...A()],ok=new Set(g.h);g.g.forEach(w=>[...w].forEach((c,i)=>{if(c===a[i])ok.add(i)}));const L=[0,1,2,3,4].filter(i=>!ok.has(i));if(!L.length)return msg('もう全部の場所がわかっています');const x=L[rnd(L.length)];g.h.push(x);save();draw();msg(`${x+1}文字目は「${a[x]}」です`);scrollTo({top:0,behavior:'smooth'})};
+$('tb').onclick=e=>{const b=e.target.closest('[data-v]');if(!b||b.dataset.v===st.m)return;st.m=b.dataset.v;cur='';if(st.m==='d')newD();else if(!st.f)newF();save();draw();hello()};
+$('nx').onclick=()=>{if(st.m==='d'){st.m='f';if(!st.f||done(st.f))newF()}else newF();cur='';save();draw();hello()};
+const txt=()=>{const g=G(),d=now();return`5文字の言葉当て ${st.m==='d'?`${d.getMonth()+1}/${d.getDate()} `:''}${won(g)?g.g.length:'×'}/${g.n}${g.h.length?' '+'💡'.repeat(g.h.length):''}\n`+g.g.map(w=>J(w,g).map(x=>EM[x]).join('')).join('\n')+'\nhttps://shorn0618.github.io/benri-toolbox/tools/gomoji.html'};
+$('sh').onclick=async()=>{const b=$('sh'),t=txt();let ok=0;try{await navigator.clipboard.writeText(t);ok=1}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();try{ok=document.execCommand('copy')}catch(e){}a.remove()}b.textContent=ok?'コピーしました':'コピーできませんでした';setTimeout(()=>b.textContent='📋 結果をコピー',1800)};
+const seg=(id,k)=>$(id).onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;st[k]=+b.dataset.v;if(k==='n')for(const g of[st.d,st.f])if(g&&!g.g.length)g.n=st.n;save();opt();draw();hello()};seg('nn','n');seg('nr','near');
+function opt(){for(const[id,k]of[['nn','n'],['nr','near']])$(id).querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===st[k]));$('lgn').hidden=!st.near}
+$('br').onclick=()=>{const b=$('br');if(b._a){clearTimeout(b._a);b._a=0;b.textContent='成績を消す';st.s={d:{n:0,w:0,k:0,last:-9,h:{}},f:{n:0,w:0,h:{}}};save();rec();return}b.textContent='もう一度押すと消えます';b._a=setTimeout(()=>{b._a=0;b.textContent='成績を消す'},3500)};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&st.m==='d'&&st.d.day!==today()){newD();cur='';save();draw();hello()}});
+newD();if(st.m==='f'&&!st.f)newF();save();opt();draw();hello();
+
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
