@@ -35,7 +35,7 @@
 - [ ] timer — ストップウォッチ・タイマー
 - [ ] nissu — 日数計算
 - [ ] kinmu-jikan — 勤務時間計算
-- [ ] waribiki — 割引計算
+- [ ] 🚧 12/28 06:07 waribiki — 割引計算
 - [ ] okozukai — おこづかい帳
 - [ ] kaimono — 買い物リスト
 - [ ] reizouko — 冷蔵庫の中身と期限メモ
