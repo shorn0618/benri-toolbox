@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>フリーセル（無料・登録なし）｜押すだけで動く！ヒントと配り番号つき | べんりツール箱</title>
+<meta name="description" content="アプリ不要ですぐ遊べる無料のフリーセル！カードを押すだけで動き、クリアできると確かめた配りを出題。いちどに動かせる枚数の表示、何手でももどす、つぎの1手がわかるヒント、つづきからも可能。ルールとコツもやさしく説明します。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.note{font-size:.85rem;color:var(--sub)}
+.opts>div{min-width:0}
+.opts h3{font-size:.95rem;margin:4px 0 0;display:flex;align-items:center;gap:6px}
+.md{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0 12px}
+.md.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.md label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-align:center;min-height:46px;padding:6px 4px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:700;font-size:.9rem;line-height:1.35;cursor:pointer}
+.md small{font-weight:500;font-size:.72rem;color:var(--sub)}
+.md input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0}
+.md label:has(input:checked){background:var(--accent);color:#fff;border-color:var(--accent)}
+.md label:has(input:checked) small{color:#dbeafe}
+.md label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts .md{margin:0}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g2>div{min-width:0}
+.tm{display:flex;align-items:center;gap:6px}
+.opts .tm input{width:100%;min-width:0;font-size:16px}
+.opts select{width:100%;font-size:16px}
+.tm span{flex:none;font-size:.9rem;white-space:nowrap}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.quick button{padding:6px 11px;font-size:.84rem;min-height:36px;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.7rem;font-weight:800;color:#1d4ed8;line-height:1.35;overflow-wrap:anywhere}
+.res .big small{font-size:.95rem;font-weight:600;color:var(--sub)}
+.res .sub{margin:6px 0 0;font-size:.92rem;line-height:1.8}
+.res svg{display:block;width:100%;height:auto;margin:10px 0 2px}
+.res ol,.res ul{margin:8px 0 0;padding-left:1.4em;line-height:1.8;font-size:.95rem}
+.warn{color:#b45309;font-weight:700;line-height:1.6;margin:6px 0 0;font-size:.92rem}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+.tw table{width:100%;border-collapse:collapse;font-size:.9rem}
+.tw th,.tw td{border-bottom:1px solid var(--line);padding:8px;text-align:right;white-space:nowrap}
+.tw th:first-child,.tw td:first-child{text-align:left}
+.tw th{background:#f8fafc;color:var(--sub);font-size:.8rem}
+.tw tr:last-child td{border-bottom:0}
+.tw tr.on td{background:#eff6ff;font-weight:700}
+.md.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g2{align-items:end}
+@media(max-width:350px){.md label{font-size:.8rem}.md small{font-size:.66rem}}
+main{padding-top:10px}.h1row h1{font-size:1.3rem}main p.lead{margin:0 0 6px;font-size:.84rem}.lbl{margin-bottom:4px}[hidden]{display:none!important}
+#app{--tb:#1b6b45;--tt:#fff;--sl:#ffffff30;--k:#2563eb;--k2:#1d4ed8;background:var(--tb);color:var(--tt);border-radius:16px;padding:8px;margin:0 -10px 8px;overflow:hidden}#app.l-light{--tb:#e3ebf5;--tt:#1f2328;--sl:#0f172a22}#app.l-night{--tb:#111827;--k:#475569;--k2:#334155;--sl:#ffffff26}
+#hd{display:grid;grid-template-columns:62px 48px minmax(0,1fr) minmax(0,1fr);gap:6px;align-items:center}#hd>div{text-align:center;line-height:1.1}#hd b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}#hd small{font-size:.7rem}#app #hd button{min-height:44px;padding:2px;background:#fff;color:#1f2328;font-size:.9rem;font-weight:700}#hd button:disabled{opacity:.45}
+#ms{font-size:.84rem;font-weight:700;text-align:center;min-height:1.5em;line-height:1.5;margin:4px 0}#rs{background:#fff;color:#1f2328;border-radius:12px;padding:8px 12px;text-align:center;margin-bottom:8px}#rs h2{margin:0;font-size:1.2rem}#rs p{margin:2px 0 6px;font-size:.92rem}#rs button,#fi{width:100%;min-height:48px;font-weight:800}#app #fi{background:#facc15;color:#1f2328;margin-bottom:8px}
+#bd{position:relative;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}.sl,.cd{position:absolute;left:var(--ox);top:0;width:var(--w);height:var(--h);border-radius:7px;box-sizing:border-box}.sl{border:2px solid var(--sl);display:grid;place-items:center;font-size:calc(var(--w)*.5);color:var(--sl)}.sl[data-s="5"]{color:var(--tt);cursor:pointer}
+#app .cd{padding:0;margin:0;min-height:0;min-width:0;border:0;background:none;transition:transform .18s ease-out;touch-action:manipulation;font-weight:400}#app .cd.mv{touch-action:none}#app .cd:focus:not(:focus-visible){outline:0}.nt0 .cd{transition:none!important}.cd.dg{transition:none!important}.cd.dg .fc{box-shadow:0 8px 16px #0007}
+.fc,.bk{position:absolute;inset:0;border-radius:7px;border:1px solid #0f172a44;box-sizing:border-box;overflow:hidden}.fc{background:#fff;color:#111827;display:none}.bk{background:repeating-linear-gradient(45deg,var(--k) 0 5px,var(--k2) 5px 10px);box-shadow:inset 0 0 0 2px #fff}.up .fc{display:block}.up .bk{display:none}
+.fc b{position:absolute;left:3px;top:0;font-size:calc(var(--w)*.46);line-height:1.12;font-weight:800;letter-spacing:-.06em}.fc i{position:absolute;right:3px;top:0;font-style:normal;font-size:calc(var(--w)*.36);line-height:1.45}.fc em{position:absolute;left:0;right:0;bottom:1px;text-align:center;font-style:normal;font-size:calc(var(--w)*.62);line-height:1.1}.u1 .fc,.u3 .fc{color:#d11a2a}.c4 .u2 .fc{color:#15803d}.c4 .u3 .fc{color:#1d4ed8}
+.hl .fc,.hl .bk,.sl.hl{box-shadow:0 0 0 3px #facc15,0 0 10px 3px #f59e0b}.sk .fc{animation:sk .3s}@keyframes sk{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}.party .cd .fc{animation:pt .6s var(--d) 2}@keyframes pt{40%{transform:translateY(-22px) rotate(8deg)}}
+.nb{text-align:center;font-size:.86rem;color:var(--sub);margin:0 0 8px}.b2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}.b2 button{min-height:52px;font-weight:800;font-size:.9rem;padding:2px 6px}.b2 #sm{background:#fff;color:var(--accent);border:2px solid var(--accent)}.nt{font-size:.86rem;color:var(--sub);margin:-4px 0 12px;text-align:center}
+.sg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;background:#e9eef5;border-radius:12px;padding:3px}.sg button{min-height:44px;background:transparent;color:var(--sub);font-weight:700;font-size:.86rem;padding:2px}.sg [aria-pressed=true]{background:#fff;color:var(--text);box-shadow:0 1px 4px #0003}.cv{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.92rem;min-height:44px}.cv input{width:22px;height:22px;margin:0}.nr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.nr input{margin:0;min-height:46px;width:100%;box-sizing:border-box}.nr button{min-height:46px;font-size:.88rem;padding:2px 14px}.bs{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.86rem}#br{background:#e9eef5;color:var(--text);min-height:40px;font-size:.8rem;padding:2px 12px;flex:none}
+@media(max-width:350px){#hd{grid-template-columns:50px 36px minmax(0,1fr) minmax(0,1fr)}.sg button,#app #hd button,.b2 button{font-size:.76rem}}@media(prefers-reduced-motion:reduce){#app .cd{transition:none}.party .cd .fc,.sk .fc{animation:none}}
+main{padding-top:6px}.bread{font-size:.78rem}#ro{margin:4px 0 0;text-align:center;font-size:.76rem;opacity:.85;line-height:1.4;min-height:1.4em}#ms{margin:0 0 4px}.sl.fr{border-style:dashed}.fc b{font-size:calc(var(--w)*.5)}.fc i{font-size:calc(var(--w)*.38)}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>フリーセル</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">全部見えている。だから、読み勝てる！</p>
+<div id="app"><div id="hd"><div><b id="tm">0:00</b><small>時間</small></div><div><b id="mv">0</b><small>手</small></div><button type="button" id="un">↩ もどす</button><button type="button" id="hi">💡 ヒント</button></div>
+<p id="ro"></p><p id="ms" role="status"></p>
+<div id="rs" hidden><h2>🎉 クリア！</h2><p id="rx"></p><button type="button" id="ag">つぎのゲームへ</button></div>
+<button type="button" id="fi" hidden>✨ のこりを自動でしあげる</button>
+<div id="bd"></div></div>
+<p class="nb">配り番号 <b id="no"></b> <button type="button" class="i" data-tip="カードの配り方につけた番号です。同じ番号なら、だれのスマホでも同じ配り方になります。友だちに番号を教えれば、同じゲームで時間をくらべられます。このサイトだけの番号なので、ほかのゲームの番号とはちがいます。" aria-label="説明">i</button></p>
+<div class="b2"><button type="button" id="go">🔀 新しく配る</button><button type="button" id="sm">⟲ 同じ配りで最初から</button></div>
+<div class="opts"><p class="note" style="margin:0">※入力しなくても、すぐ遊べます。</p>
+<div><div class="lbl">組み札へ自動で上げる <button type="button" class="i" data-tip="もう下で使うことのない小さいカードを、自動で右上へ上げます。損をしないカードだけを動かします。全部自分で動かしたいときは「なし」にします。" aria-label="説明">i</button></div><div id="sa" class="sg"><button type="button" data-v="1">✨ 自動</button><button type="button" data-v="0">なし</button></div></div>
+<div><div class="lbl"><label for="ni">番号をえらんで配る</label> <button type="button" class="i" data-tip="1〜2000の番号を入れると、その配り方で始まります。友だちと同じゲームをするときに使います。" aria-label="説明">i</button></div><div class="nr"><input id="ni" type="number" inputmode="numeric" min="1" max="2000" placeholder="例: 128"><button type="button" id="ng">この番号で配る</button></div><p id="nw" class="nt" style="margin:4px 0 0" role="status"></p></div>
+<div><div class="lbl">テーブルの色 <button type="button" class="i" data-tip="背景の色です。夜にすると、暗い部屋でもまぶしくありません。" aria-label="説明">i</button></div><div id="lk" class="sg"><button type="button" data-v="green">🟢 緑</button><button type="button" data-v="light">⚪ 明るい</button><button type="button" data-v="night">🌙 夜</button></div></div>
+<div><div class="lbl">マークの色 <button type="button" class="i" data-tip="4色にすると、クラブが緑、ダイヤが青になって、マークを見分けやすくなります。重ねるときの「赤」は、ハートとダイヤのままです。" aria-label="説明">i</button></div><div id="sc" class="sg"><button type="button" data-v="2">赤と黒</button><button type="button" data-v="4">4色</button></div></div>
+<div class="bs"><span id="be"></span><button type="button" id="br">記録を消す</button></div></div>
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>運のせいにできない、だからおもしろい</h2>
+<p>はじめから、52枚が全部表を向いています。どこに何があるか、かくしごとは一つもありません。それなのに、あと少しで動けなくなる。「あの4を、先に出しておけば」と、もう一度最初から。<b>フリーセル</b>は、運よりも考える力がものをいう、1人用のトランプです。無料で、登録もアプリもいりません。</p>
+<h2>ルール</h2>
+<p><mark class="k">右上の4つの場所に、マークごとにAからKまで積み上げたらクリアです。</mark></p>
+<ul><li><b>列のカード</b>: 赤と黒を交互に、1つずつ小さくなるように重ねます（黒の8の上に、赤の7）</li><li><b>左上の空き場所</b>（<mark class="t">フリーセル</mark>）: 好きなカードを1枚ずつ、4枚まで置いておけます</li><li><b>空いた列</b>: どのカードでも置けます</li></ul>
+<h2>操作のしかた</h2>
+<p>カードを<b>押すだけ</b>で、組み札、ほかの列、空き場所の順に、置けるところへ動きます。行き先が2つあるときは、もう一度押すと別の列へ移ります。自分で決めたいときは、指で引っぱってください。何手でも「もどす」が使えます。</p>
+<h2>いちどに動かせる枚数</h2>
+<p>本当は1枚ずつしか動かせないゲームです。でも、空き場所に仮置きしながら運べる分は、まとめて動かせるようにしました。盤の上に、いまの枚数がいつも出ています。</p>
+<table><tr><th>空き場所</th><th>空いた列なし</th><th>空いた列1つ</th></tr><tr><td>4つ</td><td>5枚</td><td>10枚</td></tr><tr><td>2つ</td><td>3枚</td><td>6枚</td></tr><tr><td>0</td><td>1枚</td><td>2枚</td></tr></table>
+<p>計算は「（空き場所の数＋1）× 空いた列1つにつき2倍」です。空いた列へ動かすときは、その列は数に入れません。</p>
+<h2>クリアするコツ</h2>
+<ul><li><b>Aと2の場所を最初にさがす</b>: 深くうもれているAの列から、ほり出していきます</li><li><b>空き場所を、すぐ全部使わない</b>: 4つうまると、動かせるのは1枚ずつ。<mark class="k">2つは空けておく</mark>つもりで進めましょう</li><li><b>列を1つ空にする</b>: 空いた列は、空き場所よりずっと強い味方です</li><li><b>大きいカードから始まる列を作る</b>: KやQから順に重ねると、長くつなげられます</li></ul>
+<h2>ほとんどの配りは、クリアできます</h2>
+<p>フリーセルは、ほぼ全部の配りがクリアできることで知られています。このページの2,000通りも、コンピューターで先に解いてみました。クリアまでの手順が見つかったのは1,997通り。残りの3つは出しません（番号を自分で入れたときだけ遊べます）。だから止まってしまっても、どこかに道があったということです。</p>
+<h2>止まったら「💡 ヒント」</h2>
+<p>いまの場面からクリアまでの道をその場で計算し、つぎの1手を光らせます。道が見つからないときは、前の場面にもどるようにお知らせします。ヒントを使ったゲームは、自己ベストには入りません。全部の列が大きい順にそろったら、残りを自動でしあげるボタンも出ます。</p>
+<p>途中で閉じても、同じ端末なら続きから遊べます。記録は端末の中だけに残り、どこにも送りません。1人用のトランプなら<a href="solitaire.html">ソリティア</a>、だれかと勝負したいなら<a href="speed.html">スピード</a>や<a href="daifugo.html">大富豪</a>もどうぞ。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>カードを押すと、置けるところへ動きます。</li><li>こまったら、左上の空き場所に4枚まで置けます。</li><li>右上に、マークごとにAからKまでそろえたらクリアです。</li></ol>
+  <div class="tips">💡 行き先を自分で決めたいときは、指で引っぱります。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+const $=id=>document.getElementById(id),KEY='benri-freecell-v1';
+/* 解き方が見つからなかった番号（deck() の式を変えたら調べなおす） */
+const BADNO=[398, 912, 1756];
+/* カードは 0〜51（マーク×13＋数字。♠0 ♥1 ♣2 ♦3、奇数が赤）。t=8列（下のカードが最後）、c=空き場所4つ（-1=空き）、f=組み札の枚数 */
+const su=c=>c/13|0,rk=c=>c%13,NO=2000;
+function deck(no){let a=(no*2654435761)>>>0;const r=()=>{a=(a+0x6D2B79F5)|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296},d=[...Array(52).keys()];for(let i=51;i;i--){const j=Math.floor(r()*(i+1));[d[i],d[j]]=[d[j],d[i]]}return d}
+function dealNo(no){const d=deck(no),t=[[],[],[],[],[],[],[],[]];d.forEach((c,i)=>t[i%8].push(c));return{t,c:[-1,-1,-1,-1],f:[0,0,0,0]}}
+const upF=(s,c)=>s.f[su(c)]===rk(c),on=(c,e)=>rk(e)===rk(c)+1&&!!((su(e)^su(c))&1);
+const upT=(s,c,k)=>{const q=s.t[k];return!q.length||on(c,q[q.length-1])};
+const copy=s=>({t:s.t.map(q=>q.slice()),c:s.c.slice(),f:s.f.slice()});
+/* 列 q の i 枚目から下が、きちんと重なっているか */
+const run0=(q,i)=>{for(let j=i;j<q.length-1;j++)if(!on(q[j+1],q[j]))return false;return i>=0&&i<q.length};
+/* いちどに動かせる枚数。空き場所と空いた列を使って、1枚ずつ運べる分 */
+const room=(s,to)=>{const e=s.c.filter(c=>c<0).length,k=s.t.filter((q,i)=>!q.length&&i!==to).length;return(e+1)*2**k};
+/* 手: ['t',列,位置,行き先] / ['c',空き場所,行き先] / ['f',マーク,行き先]。行き先=列の番号・'f'組み札・'c'空き場所。だめなら null */
+function play(s,m){const n=copy(s),to=m[m.length-1];let g;
+  if(m[0]==='t'){const q=n.t[m[1]];if(to===m[1]||!run0(q,m[2]))return null;g=q.slice(m[2]);if(typeof to==='number'?g.length>room(s,to):g.length>1)return null;q.length=m[2]}
+  else if(m[0]==='c'){const c=n.c[m[1]];if(!(c>=0)||to==='c')return null;g=[c];n.c[m[1]]=-1}
+  else if(m[0]==='f'){const r=n.f[m[1]]-1;if(r<0||to==='f')return null;g=[m[1]*13+r];n.f[m[1]]--}else return null;
+  if(to==='f'){if(!upF(n,g[0]))return null;n.f[su(g[0])]++}else if(to==='c'){const i=n.c.indexOf(-1);if(i<0)return null;n.c[i]=g[0]}else{if(!upT(n,g[0],to))return null;n.t[to].push(...g)}return n}
+const won=s=>s.f[0]+s.f[1]+s.f[2]+s.f[3]===52;
+/* もう下で使わない小さいカードか（組み札へ上げても損をしない） */
+const safeUp=(s,c)=>{if(!upF(s,c))return false;const o=su(c)&1?[0,2]:[1,3];return rk(c)<2||s.f[o[0]]>=rk(c)&&s.f[o[1]]>=rk(c)};
+/* 全部の列がきちんと小さい順なら、あとは上げるだけ */
+const easy=s=>s.t.every(q=>q.every((c,i)=>!i||rk(q[i-1])>rk(c)));
+/* 解く: よさそうな局面から順に調べる。見つかれば手の列、だめなら null */
+function solve(s0,maxN,ms){const key=s=>s.t.map(x=>String.fromCharCode(...x.map(v=>v+48))).sort().join('|')+'/'+s.c.filter(c=>c>=0).sort((a,b)=>a-b).join()+'/'+s.f.join();
+  const Q=[],seen=new Set(),end=ms?Date.now()+ms:0;let top=-1,n=0;
+  const put=(s,par,mv)=>{const k=key(s);if(seen.has(k))return;seen.add(k);const f=s.f,F=f[0]+f[1]+f[2]+f[3];let v=F*5-(Math.max(...f)-Math.min(...f))*2;for(const c of s.c)if(c>=0)v-=4;for(const q of s.t){if(!q.length)v+=7;let mn=99;for(let i=0;i<q.length;i++){if(i&&on(q[i],q[i-1]))v+=1;if(rk(q[i])>mn)v-=2;else mn=rk(q[i])}}
+    for(let u=0;u<4;u++)if(f[u]<13){const c=u*13+f[u];for(const q of s.t){const i=q.indexOf(c);if(i>=0)v-=(q.length-1-i)*2}}v=Math.max(0,v+160);(Q[v]=Q[v]||[]).push({s,par,mv});if(v>top)top=v};
+  put(s0,null,null);
+  while(n++<maxN){while(top>=0&&!(Q[top]&&Q[top].length))top--;if(top<0)return null;if(end&&!(n&127)&&Date.now()>end)return null;const N=Q[top].pop(),s=N.s;
+    if(won(s)){const o=[];for(let x=N;x.par;x=x.par)o.unshift(x.mv);return o}
+    const go=m=>{const a=play(s,m);if(a)put(a,N,m)};let sf=0;
+    for(let k=0;k<8&&!sf;k++){const q=s.t[k];if(q.length&&safeUp(s,q[q.length-1])){go(['t',k,q.length-1,'f']);sf=1}}for(let j=0;j<4&&!sf;j++)if(s.c[j]>=0&&safeUp(s,s.c[j])){go(['c',j,'f']);sf=1}if(sf)continue;
+    const E=s.t.findIndex(q=>!q.length);
+    for(let j=0;j<4;j++){const c=s.c[j];if(c<0)continue;if(upF(s,c))go(['c',j,'f']);for(let k=0;k<8;k++)if((s.t[k].length||k===E)&&upT(s,c,k))go(['c',j,k])}
+    for(let k=0;k<8;k++){const q=s.t[k],L=q.length;if(!L)continue;if(upF(s,q[L-1]))go(['t',k,L-1,'f']);let i0=L-1;while(i0>0&&on(q[i0],q[i0-1]))i0--;for(let to=0;to<8;to++){if(to===k)continue;const w=s.t[to];if(!w.length){if(to!==E)continue;for(let i=Math.max(i0,L-room(s,to));i<L;i++)if(i)go(['t',k,i,to])}else for(let i=i0;i<L;i++)if(on(q[i],w[w.length-1]))go(['t',k,i,to])}go(['t',k,L-1,'c'])}}
+  return null}
+const can=no=>!BADNO.includes(no);
+const SU=['♠\uFE0E','♥\uFE0E','♣\uFE0E','♦\uFE0E'],SN=['スペード','ハート','クラブ','ダイヤ'],RK=['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
+const one=(v,a,d)=>a.includes(v)?v:d,rnd=n=>Math.floor(Math.random()*n),nm=c=>SN[su(c)]+'の'+RK[rk(c)];
+let st={au:1,look:'green',col:2,best:null,n:{p:0,w:0},g:null};
+const ser=s=>JSON.stringify([s.t,s.c,s.f]),de=x=>{const a=JSON.parse(x);return{t:a[0],c:a[1],f:a[2]}};
+const S=()=>st.g.s;
+function okS(s){try{if(s.t.length!==8||s.c.length!==4||s.f.length!==4)return false;const c=[...s.t.flat(),...s.c.filter(x=>x!==-1)];s.f.forEach((n,u)=>{if(!(n>=0&&n<14))throw 0;for(let i=0;i<n;i++)c.push(u*13+i)});return c.length===52&&new Set(c).size===52&&c.every(x=>Number.isInteger(x)&&x>=0&&x<52)}catch(e){return false}}
+function load(){try{const v=JSON.parse(localStorage.getItem(KEY));if(!v)return;st.au=v.au===0?0:1;st.look=one(v.look,['green','light','night'],'green');st.col=one(v.col,[2,4],2);const b=v.best,n=v.n;if(b&&b.s>0&&b.m>0)st.best={s:b.s,m:b.m};if(n&&n.p>=0&&n.w>=0)st.n={p:n.p,w:n.w};
+  const g=v.g;if(g&&okS(g.s)&&g.no>=1&&g.no<=NO)st.g={s:g.s,no:g.no,m:g.m>0?g.m:0,ms:g.ms>0?g.ms:0,h:Array.isArray(g.h)?g.h.filter(x=>{try{return okS(de(x))}catch(e){return false}}):[],hi:g.hi?1:0,end:g.end?1:0}}catch(e){}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+/* ---- 画面 ---- */
+const EL=[];let W=48,H=68,GAP=4,drag=null,busy=false,t0=0,sel=null;
+function build(){const b=$('bd');let h='';for(let i=0;i<16;i++)h+=`<div class="sl${i>3&&i<8?' fr':''}" data-s="${i}">${i<4?SU[i]:''}</div>`;for(let c=0;c<52;c++)h+=`<button type="button" class="cd u${su(c)}" data-c="${c}"><span class="fc"><b>${RK[rk(c)]}</b><i>${SU[su(c)]}</i><em>${SU[su(c)]}</em></span><span class="bk"></span></button>`;b.innerHTML=h;b.querySelectorAll('.cd').forEach(e=>EL.push(e))}
+const colX=k=>k*(W+GAP),TOP=()=>H+12;
+function measure(){const w=$('bd').clientWidth;GAP=w<420?3:8;W=Math.min(80,(w-7*GAP)/8);H=Math.round(W*1.42);$('bd').style.setProperty('--w',W+'px');$('bd').style.setProperty('--h',H+'px');$('bd').style.setProperty('--ox',(w-8*W-7*GAP)/2+'px')}
+const SLX=i=>i<4?colX(i+4):i<8?colX(i-4):colX(i-8);
+/* 列の重ね方。長い列は、画面に収まるようにつめる */
+function fan(q){const u=q.length-1,room=boardH()-TOP()-H;let b=Math.max(24,H*.42);if(u*b>room)b=Math.max(b*.5,room/u);return b}
+const boardH=()=>Math.max(330,Math.min(620,innerHeight-($('bd').getBoundingClientRect().top+scrollY)-10));
+function place(c,x,y,z,up,on){const e=EL[c];e.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;e.style.zIndex=z;e.classList.toggle('up',up);e.tabIndex=on?0:-1;e.dataset.x=x;e.dataset.y=y;e.setAttribute('aria-label',up?nm(c):'うらのカード');e.setAttribute('aria-hidden',!on);e.classList.toggle('mv',!!(up&&on))}
+function draw(){const s=S();
+  s.f.forEach((n,u)=>{for(let i=0;i<n;i++)place(u*13+i,colX(u+4),0,i+1,true,i===n-1)});s.c.forEach((c,j)=>{if(c>=0)place(c,colX(j),0,60+j,true,true)});
+  s.t.forEach((q,k)=>{const b=fan(q);q.forEach((c,i)=>place(c,colX(k),TOP()+i*b,130+i,true,true))});
+  $('bd').style.height=boardH()+'px';document.querySelectorAll('.sl').forEach(e=>{const i=+e.dataset.s;e.style.transform=`translate(${SLX(i)}px,${i<8?0:TOP()}px)`});
+  $('mv').textContent=st.g.m;$('un').disabled=!st.g.h.length||busy;$('no').textContent=st.g.no;const L=s.f.reduce((a,b)=>a+b,0);$('ro').textContent=won(s)?'':`いちどに ${Math.min(13,room(s,-1))}枚まで動かせます`;
+  $('fi').hidden=!(easy(s)&&L<48&&!won(s)&&!st.g.end&&!busy);$('rs').hidden=!won(s);tick()}
+const mmss=ms=>{const s=Math.floor(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')},now=()=>st.g.ms+(t0?performance.now()-t0:0),tick=()=>$('tm').textContent=mmss(now());
+setInterval(()=>{if(t0)tick()},500);const pause=()=>{if(t0){st.g.ms=now();t0=0}},run=()=>{if(!t0&&!won(S()))t0=performance.now()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();save()}else if(st.g.m)run()});addEventListener('pagehide',()=>{pause();save()});
+const msg=x=>$('ms').textContent=x;
+function clearHint(){document.querySelectorAll('.hl').forEach(e=>e.classList.remove('hl'))}
+/* ---- 手を進める ---- */
+const auto=n=>{for(let f=1;st.au&&f;){f=0;n.t.forEach((q,k)=>{if(q.length&&safeUp(n,q[q.length-1])){n=play(n,['t',k,q.length-1,'f']);f=1}});n.c.forEach((c,j)=>{if(c>=0&&n.c[j]===c&&safeUp(n,c)){n=play(n,['c',j,'f']);f=1}})}return n};
+const dead=s=>!s.t.some((q,k)=>q.some((_,i)=>run0(q,i)&&dest(['t',k,i])))&&!s.c.some((c,j)=>c>=0&&dest(['c',j]));
+function act(m,quiet){let n=play(S(),m);if(!n)return false;n=auto(n);clearHint();const g=st.g;g.h.push(ser(S()));if(g.h.length>400)g.h.shift();if(!g.m)count('p');g.s=n;g.m++;run();draw();if(!quiet){msg(!won(n)&&dead(n)?'動かせるカードがありません。「もどす」で考えなおそう':'');save()}if(won(n))win();return true}
+function count(k){st.n[k]++}
+function win(){pause();const g=st.g;g.h=[];if(!g.end){g.end=1;count('w');const s=Math.max(1,Math.round(g.ms/1000)),b=st.best;let x='';if(!g.hi){if(!b)x='はじめての記録です';else if(s<b.s||g.m<b.m)x='🎊 自己ベストを更新！';st.best={s:Math.min(s,b?b.s:s),m:Math.min(g.m,b?b.m:g.m)}}$('rx').innerHTML=`${mmss(g.ms)}・${g.m}手${x?'<br><b>'+x+'</b>':g.hi?'<br>ヒントや自動を使ったので、自己ベストには入りません':''}`}
+  document.querySelectorAll('.cd').forEach((e,i)=>{e.style.setProperty('--d',i%13*40+'ms')});$('bd').classList.add('party');setTimeout(()=>$('bd').classList.remove('party'),1600);draw();best();msg('');save();setTimeout(()=>$('rs').scrollIntoView({block:'nearest',behavior:'smooth'}),900)}
+function best(){const b=st.best,n=st.n;$('be').textContent=(n.p?`${n.p}回中${n.w}回クリア`:'まだ記録がありません')+(b?`、最短${mmss(b.s*1000)}・最少${b.m}手`:'')}
+/* カードがどこにあるか */
+function where(c){const s=S();for(let k=0;k<8;k++){const i=s.t[k].indexOf(c);if(i>=0)return['t',k,i]}const j=s.c.indexOf(c);if(j>=0)return['c',j];if(s.f[su(c)]===rk(c)+1)return['f',su(c)];return null}
+const mvTo=(w,to)=>[...w,to];
+/* 押したカードの行き先。組み札→カードのある列→空いた列→空き場所の順。列が2つあるときは、今より右の列から回す */
+function dest(w){const s=S(),ok=t=>{const m=mvTo(w,t);return play(s,m)?m:null};if(w[0]!=='f'){const m=ok('f');if(m)return m}const from=w[0]==='t'?w[1]:-1;for(const e of[0,1])for(let i=1;i<=8;i++){const k=(from+i+8)%8;if(k===from||!s.t[k].length!==!!e)continue;if(e&&w[0]==='t'&&!w[2])continue;const m=ok(k);if(m)return m}return w[0]==='t'?ok('c'):null}
+function shake(c){const e=EL[c];e.classList.remove('sk');void e.offsetWidth;e.classList.add('sk')}
+function tap(c){if(busy)return;const w=where(c);if(!w)return;const s=S();if(w[0]==='t'&&!run0(s.t[w[1]],w[2])){shake(c);return msg('上に重なっているカードを、先に動かしてください')}const m=dest(w);if(m)return act(m);shake(c);if(w[0]==='f')return;const g=w[0]==='t'?s.t[w[1]].length-w[2]:1;msg(g>1&&s.t.some((q,k)=>k!==w[1]&&upT(s,c,k)&&g>room(s,k))?`${g}枚まとめて動かすには、空き場所がたりません`:nm(c)+'を置けるところが、いまはありません')}
+/* ---- 指の動き（押す・引っぱる） ---- */
+$('bd').addEventListener('pointerdown',e=>{const b=e.target.closest('.cd');if(!b||busy||drag||e.button)return;const c=+b.dataset.c,w=where(c);if(!w||w[0]==='t'&&!run0(S().t[w[1]],w[2]))return;const s=S(),g=w[0]==='t'?s.t[w[1]].slice(w[2]):[c];drag={id:e.pointerId,c,w,g,x:e.clientX,y:e.clientY,on:false,b};try{b.setPointerCapture(e.pointerId)}catch(x){}});
+/* すばやく動かした直後に、次のボタンの1回目が効かなくなるのを防ぐ */$('bd').addEventListener('touchmove',e=>{if(drag)e.preventDefault()},{passive:false});$('bd').addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!drag.on){if(Math.hypot(dx,dy)<9)return;drag.on=true;clearHint();drag.g.forEach((c,i)=>{EL[c].classList.add('dg');EL[c].style.zIndex=900+i})}drag.dx=dx;drag.dy=dy;drag.g.forEach(c=>{const l=EL[c];l.style.transform=`translate(${+l.dataset.x+dx}px,${+l.dataset.y+dy}px)`})});
+let skip=0;
+const drop=e=>{if(!drag||e.pointerId!==drag.id)return;const d=drag;drag=null;if(!d.on)return;skip=Date.now();d.g.forEach(c=>EL[c].classList.remove('dg'));if(e.type==='pointercancel')return draw();
+  const l=EL[d.c],x=+l.dataset.x+d.dx+W/2,y=+l.dataset.y+d.dy;let m=null;if(y<TOP()-H*.35&&d.g.length===1)m=mvTo(d.w,x<colX(4)-GAP/2?'c':'f');else{const c=[...Array(8).keys()].sort((a,b)=>Math.abs(colX(a)+W/2-x)-Math.abs(colX(b)+W/2-x)).slice(0,2);for(const k of c)if(!m&&Math.abs(colX(k)+W/2-x)<W*1.05){const t=mvTo(d.w,k);if(t&&play(S(),t))m=t}}
+  if(!m||!act(m)){draw();msg('そこには置けません')}};
+$('bd').addEventListener('pointerup',drop);$('bd').addEventListener('pointercancel',drop);
+$('bd').addEventListener('click',e=>{if(Date.now()-skip<80)return;const b=e.target.closest('.cd'),s=e.target.closest('.sl');if(b)tap(+b.dataset.c)});
+$('bd').addEventListener('contextmenu',e=>e.preventDefault());
+/* ---- ボタン ---- */
+$('un').onclick=()=>{const g=st.g;if(!g.h.length||busy)return;clearHint();g.s=de(g.h.pop());g.m++;msg('1手もどしました');draw();save()};
+const later=(x,f)=>{msg(x);busy=true;setTimeout(()=>{busy=false;f()},40)};
+/* クリアまでの道をおぼえておく。毎回えらびなおすと、ヒントが同じ所を行ったり来たりすることがあるため */
+let PL={};const way=(s,ms)=>{if(PL[ser(s)])return PL[ser(s)];const r=solve(s,60000,ms);if(!r)return null;PL={};let a=s,b=s;for(const m of r){const c=m[0]==='t'?b.t[m[1]][m[2]]:b.c[m[1]];b=play(b,m);if(a.f[su(c)]>rk(c))continue;const n=play(a,m);if(!n)break;PL[ser(a)]=m;a=auto(n)}return PL[ser(s)]||r[0]};
+$('hi').onclick=()=>{if(busy||won(S()))return;later('考えています…',()=>{clearHint();const s=S(),r=way(s,2500);st.g.hi=1;let m=r,t='';
+  if(!m){for(let k=0;k<8&&!m;k++)for(let i=0;i<s.t[k].length&&!m;i++)if(run0(s.t[k],i))m=dest(['t',k,i]);t=m?'クリアできる道は見つかりませんでした。「もどす」で前の場面にもどるのがおすすめです':'動かせるカードがありません。前の場面にもどしてみてください';m=null}
+  else{const at=m[0]==='t'?s.t[m[1]][m[2]]:s.c[m[1]],to=m[m.length-1],h=e=>e&&e.classList.add('hl'),sl=i=>$('bd').querySelector(`[data-s="${i}"]`),u=su(at);t=nm(at)+(to==='f'?'を、右上の組み札へ':to==='c'?'を、左上の空き場所へ':!s.t[to].length?'を、空いた列へ':'を、'+nm(s.t[to][s.t[to].length-1])+'の下へ');if(m[0]==='t')s.t[m[1]].slice(m[2]).forEach(c=>h(EL[c]));else h(EL[at]);if(to==='f')h(s.f[u]?EL[u*13+s.f[u]-1]:sl(u));else if(to==='c')h(sl(4+s.c.indexOf(-1)));else h(s.t[to].length?EL[s.t[to][s.t[to].length-1]]:sl(to+8))}
+  msg((r?'💡 ':'')+t);draw();save()})};
+$('fi').onclick=()=>{if(busy)return;later('しあげています…',()=>{const r=way(S(),2500);if(!r)return msg('自動ではしあげられませんでした。続きは手で動かしてください');busy=true;const g=st.g;let i=0;const go=()=>{if(st.g!==g)return;const m=way(S(),2500);if(m&&i++<200&&act(m,true)){if(!won(S()))return setTimeout(go,70)}busy=false;draw();save()};go()})};
+function start(no){pause();busy=false;clearHint();if(!no){do no=1+rnd(NO);while(!can(no)||st.g&&no===st.g.no)}st.g={s:dealNo(no),no,m:0,ms:0,h:[],hi:0,end:0};st.g.s=auto(st.g.s);draw();msg(can(no)?'':'この番号は、クリアできるか分かっていません');save()}
+const fresh=no=>{start(no);scrollTo({top:0,behavior:'smooth'})};
+/* まちがって押しても消えないように、途中のときは1回たずねる */
+let ask=0;const sure=(b,f)=>{if(!st.g.m||won(S())||Date.now()-ask<4000&&b.dataset.a){ask=0;delete b.dataset.a;b.textContent=b.dataset.l;f();return}b.dataset.l=b.dataset.l||b.textContent;b.dataset.a=1;ask=Date.now();b.textContent='もう一度押すと、配りなおします';setTimeout(()=>{if(b.dataset.a){delete b.dataset.a;b.textContent=b.dataset.l}},4000)};
+$('go').onclick=()=>sure($('go'),()=>fresh());$('ag').onclick=()=>fresh();$('sm').onclick=()=>sure($('sm'),()=>fresh(st.g.no));
+$('ng').onclick=()=>{const v=Math.floor(+$('ni').value);if(!(v>=1&&v<=NO)){$('nw').textContent='1〜'+NO+'の番号を入れてください';return}$('nw').textContent='';sure($('ng'),()=>fresh(v))};
+const seg=(id,k)=>$(id).onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;st[k]=typeof st[k]==='number'?+b.dataset.v:b.dataset.v;opt();save()};
+function opt(){for(const[id,k]of[['sa','au'],['lk','look'],['sc','col']])$(id).querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===String(st[k])));$('app').className='l-'+st.look+(st.col===4?' c4':'');best()}
+seg('sa','au');seg('lk','look');seg('sc','col');
+$('br').onclick=()=>{st.best=null;st.n={p:0,w:0};best();save()};
+let sz='';const fit=()=>{const k=innerWidth+'/'+(innerWidth>700?innerHeight:0);if(k===sz)return;sz=k;$('bd').classList.add('nt0');measure();draw();requestAnimationFrame(()=>requestAnimationFrame(()=>$('bd').classList.remove('nt0')))};addEventListener('resize',fit);
+load();build();opt();measure();if(!st.g||won(S()))start();else{draw();if(st.g.m)msg('前のつづきです')}addEventListener('load',()=>{sz='';fit()});
+
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
