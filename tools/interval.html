@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>インターバルタイマー（無料）｜筋トレ・タバタ式・HIITの運動と休みを自動でくり返す | べんりツール箱</title>
+<meta name="description" content="運動と休みを自動でくり返す無料のインターバルタイマー！タバタ式・HIIT・プランク・ストレッチは押すだけ。色と音と声で切りかえを知らせ、種目の名前や残り時間を大きく表示、セットの設定や自分のメニューの保存も可能。アプリ不要、スマホですぐ使えます。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.note{font-size:.85rem;color:var(--sub)}
+.opts>div{min-width:0}
+.opts h3{font-size:.95rem;margin:4px 0 0;display:flex;align-items:center;gap:6px}
+.md{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0 12px}
+.md.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.md label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-align:center;min-height:46px;padding:6px 4px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:700;font-size:.9rem;line-height:1.35;cursor:pointer}
+.md small{font-weight:500;font-size:.72rem;color:var(--sub)}
+.md input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0}
+.md label:has(input:checked){background:var(--accent);color:#fff;border-color:var(--accent)}
+.md label:has(input:checked) small{color:#dbeafe}
+.md label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts .md{margin:0}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g2>div{min-width:0}
+.tm{display:flex;align-items:center;gap:6px}
+.opts .tm input{width:100%;min-width:0;font-size:16px}
+.opts select{width:100%;font-size:16px}
+.tm span{flex:none;font-size:.9rem;white-space:nowrap}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.quick button{padding:6px 11px;font-size:.84rem;min-height:36px;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.7rem;font-weight:800;color:#1d4ed8;line-height:1.35;overflow-wrap:anywhere}
+.res .big small{font-size:.95rem;font-weight:600;color:var(--sub)}
+.res .sub{margin:6px 0 0;font-size:.92rem;line-height:1.8}
+.res svg{display:block;width:100%;height:auto;margin:10px 0 2px}
+.res ol,.res ul{margin:8px 0 0;padding-left:1.4em;line-height:1.8;font-size:.95rem}
+.warn{color:#b45309;font-weight:700;line-height:1.6;margin:6px 0 0;font-size:.92rem}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+.tw table{width:100%;border-collapse:collapse;font-size:.9rem}
+.tw th,.tw td{border-bottom:1px solid var(--line);padding:8px;text-align:right;white-space:nowrap}
+.tw th:first-child,.tw td:first-child{text-align:left}
+.tw th{background:#f8fafc;color:var(--sub);font-size:.8rem}
+.tw tr:last-child td{border-bottom:0}
+.tw tr.on td{background:#eff6ff;font-weight:700}
+.md.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g2{align-items:end}
+@media(max-width:350px){.md label{font-size:.8rem}.md small{font-size:.66rem}}
+main{padding-top:10px}.h1row h1{white-space:nowrap;font-size:1.2rem}main p.lead{margin:0 0 6px;font-size:.86rem}.lbl{display:flex;align-items:center;gap:6px;font-size:.84rem;font-weight:700;color:var(--sub);margin-bottom:4px}[hidden]{display:none!important}
+#app{--p:#fff;--t:#1f2328;--tr:#e2e8f0;--c:#1d4ed8;--b:#eef2f7;--g:#1d4ed8;--gt:#fff;background:var(--p);color:var(--t);border:1px solid #cbd5e1;border-radius:16px;padding:10px;margin:0 -8px 14px;text-align:center;transition:background .25s}
+#app.k-w{--c:#dc2626}#app.k-b,#app.k-q{--c:#0284c7}#app.k-p{--c:#d97706}#app.k-e{--c:#16a34a}#app.l-night{--p:#0b1220;--t:#f8fafc;--tr:#24304d;--b:#24304d}#app.l-night.k-w{--c:#f87171}#app.l-night.k-b,#app.l-night.k-q{--c:#38bdf8}#app.l-night.k-p{--c:#fbbf24}
+#app.l-color.k-w{--p:#c81e1e}#app.l-color.k-b,#app.l-color.k-q{--p:#0369a1}#app.l-color.k-p{--p:#92500a}#app.l-color.k-e{--p:#15803d}#app.l-color:not(.k-n){--t:#fff;--c:#fff;--tr:#ffffff45;--b:#ffffff2e;--g:#fff;--gt:#1f2328}
+#ring{position:relative;width:min(100%,290px,40svh);margin:0 auto;aspect-ratio:1}#ring svg{width:100%;height:100%;display:block}#in{position:absolute;inset:11%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}#ph{font-size:1.05rem;line-height:1.3;overflow-wrap:anywhere;max-width:100%}#tm{font-size:4.2rem;font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums}.k-n #tm,.k-e #tm{font-size:3rem}#nx{font-size:.84rem;line-height:1.35;overflow-wrap:anywhere;max-width:88%}#st{margin:4px 0 8px;font-weight:700;font-size:.95rem;font-variant-numeric:tabular-nums;min-height:1.5em}
+#app #go{width:100%;min-height:58px;font-size:1.15rem;font-weight:800;background:var(--g);color:var(--gt)}.b4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:6px}#app .b4 button{min-height:46px;padding:2px;font-size:.84rem;font-weight:700;background:var(--b);color:var(--t)}#app button:disabled{opacity:.4}#lg{margin:6px 0 0;font-size:.82rem;font-weight:700}#lg:empty{display:none}
+#app.big{position:fixed;inset:0;z-index:60;margin:0;border:0;border-radius:0;display:flex;flex-direction:column;justify-content:center;padding:16px max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-bottom))}.big #ring{width:min(94vw,62svh)}.big #tm{font-size:min(30vw,20svh)}.big.k-n #tm,.big.k-e #tm{font-size:min(19vw,13svh)}.big #ph{font-size:min(7vw,5svh)}.big #nx{font-size:min(4.6vw,3svh)}.big #st{font-size:1.15rem}html.bg{overflow:hidden}@media(orientation:landscape) and (max-height:500px){#app.big{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:24px;align-content:center;align-items:center}.big #ring{grid-row:1/5;width:88svh}.big #tm{font-size:34svh}.big #lg{display:none}}
+.pr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.pr button,#my button{background:#fff;color:#1f2328;border:1px solid var(--line);min-height:52px;padding:4px;line-height:1.35}.pr b{display:block;font-size:.86rem}.pr small,#my small{color:var(--sub);font-weight:500;font-size:.76rem}.pr [aria-pressed=true],#my [aria-pressed=true]{border:2px solid var(--accent);background:#eff6ff}.g2{align-items:end}.tm2{display:flex;align-items:center;gap:6px}.opts .tm2 input,.opts #kn{width:100%;min-width:0;font-size:16px;min-height:46px;margin:0}.tm2 span{flex:none;font-size:.88rem}#tl{margin:0;font-weight:700}.opts textarea{width:100%;font-size:16px;height:92px;min-height:92px;margin:0;display:block;padding:8px;border:1px solid var(--line);border-radius:10px;font-family:inherit}.kr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}.kr button{min-height:46px;font-weight:700}#my{display:grid;gap:5px;margin-top:6px}#my>div{display:grid;grid-template-columns:minmax(0,1fr) 56px;gap:5px}#my b{display:block;overflow-wrap:anywhere}#my [data-u]{text-align:left;padding:4px 12px}#my [data-x]{font-size:.8rem}
+.sg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:3px;background:#e9eef5;border-radius:12px;padding:3px}.sg button{min-height:44px;background:transparent;color:#4b5768;font-weight:700;font-size:.86rem;padding:2px}.sg [aria-pressed=true]{background:#fff;color:#1f2328;box-shadow:0 1px 4px #0003}#to{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1f2328;color:#fff;border-radius:999px;padding:10px 18px;font-size:.88rem;z-index:70;width:max-content;max-width:92vw;text-align:center}@media(prefers-reduced-motion:reduce){#app{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>運動タイマー</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">動く・休むを、色と音で教えてくれる！</p>
+<div id="app"><div id="ring"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="88" fill="none" stroke="var(--tr)" stroke-width="12"/><circle id="ar" cx="100" cy="100" r="88" fill="none" stroke="var(--c)" stroke-width="12" stroke-linecap="round" stroke-dasharray="552.9" transform="rotate(-90 100 100)"/></svg><div id="in"><b id="ph" role="status"></b><span id="tm"></span><small id="nx"></small></div></div><p id="st"></p>
+<button type="button" id="go"></button><div class="b4"><button type="button" id="bk" aria-label="1つ前へ">⏮ 前</button><button type="button" id="sk" aria-label="1つとばす">次 ⏭</button><button type="button" id="rs">⟲ 最初</button><button type="button" id="bi"></button></div><p id="lg"></p></div>
+<div class="opts"><p class="note" style="margin:0">※入力しなかった項目は「0」として計算します。</p><div><div class="lbl">メニュー <button type="button" class="i" data-tip="押すだけで、秒数と回数が入ります。体力に自信がないときは、休みの長い「はじめて」から始めてください。" aria-label="説明">i</button></div><div id="pr" class="pr" role="group"><button type="button" data-i="0"><b>タバタ式</b><small>20秒×8</small></button><button type="button" data-i="1"><b>はじめて</b><small>20秒×6</small></button><button type="button" data-i="2"><b>HIIT</b><small>40秒×8</small></button><button type="button" data-i="3"><b>プランク</b><small>30秒×4</small></button><button type="button" data-i="4"><b>ストレッチ</b><small>30秒×8</small></button><button type="button" data-i="5"><b>ボクシング</b><small>3分×3</small></button></div></div>
+<div class="g2"><div><div class="lbl"><label for="fw">運動</label> <button type="button" class="i" data-tip="1回に体を動かす秒数です。3分なら180と入れます。" aria-label="説明">i</button></div><div class="tm2"><input id="fw" type="text" inputmode="numeric" maxlength="4" placeholder="0"><span>秒</span></div></div><div><div class="lbl"><label for="fb">休み</label> <button type="button" class="i" data-tip="運動と運動のあいだに休む秒数です。0にすると、休まず次へ進みます。" aria-label="説明">i</button></div><div class="tm2"><input id="fb" type="text" inputmode="numeric" maxlength="4" placeholder="0"><span>秒</span></div></div><div><div class="lbl"><label for="fs">回数</label> <button type="button" class="i" data-tip="運動をくり返す回数です。99回まで入ります。" aria-label="説明">i</button></div><div class="tm2"><input id="fs" type="text" inputmode="numeric" maxlength="2" placeholder="0"><span>回</span></div></div><div><div class="lbl"><label for="fp">はじめる前</label> <button type="button" class="i" data-tip="はじめるを押してから、最初の運動までの秒数です。スマホを置いて構えるための時間です。" aria-label="説明">i</button></div><div class="tm2"><input id="fp" type="text" inputmode="numeric" maxlength="3" placeholder="0"><span>秒</span></div></div><div><div class="lbl"><label for="fr">セット</label> <button type="button" class="i" data-tip="上の回数のまとまりを、何セットするかです。0か1なら、1セットだけです。" aria-label="説明">i</button></div><div class="tm2"><input id="fr" type="text" inputmode="numeric" maxlength="2" placeholder="0"><span>セット</span></div></div><div id="wr"><div class="lbl"><label for="fq">セットの間の休み</label> <button type="button" class="i" data-tip="セットとセットのあいだに、長めに休む秒数です。" aria-label="説明">i</button></div><div class="tm2"><input id="fq" type="text" inputmode="numeric" maxlength="4" placeholder="0"><span>秒</span></div></div></div><p id="tl" class="note"></p>
+<div><div class="lbl"><label for="nm">種目の名前（なくてもOK）</label> <button type="button" class="i" data-tip="1行に1つ書くと、運動のたびに順番に出ます。回数のほうが多いときは、上からくり返します。" aria-label="説明">i</button></div><textarea id="nm" rows="3" maxlength="400" placeholder="スクワット&#10;うで立て&#10;もも上げ"></textarea></div>
+<div><div class="lbl"><label for="kn">この設定をおぼえる</label> <button type="button" class="i" data-tip="いまの秒数・回数・種目を、名前をつけて残します。12こまで。次からは押すだけで使えます。" aria-label="説明">i</button></div><div class="kr"><input type="text" id="kn" maxlength="16" placeholder="例: 朝の5分"><button type="button" id="ks">おぼえる</button></div><div id="my"></div></div>
+<div><div class="lbl">音 <button type="button" class="i" data-tip="おわりの3秒前からピッピッと鳴り、切りかわるときに長く鳴ります。iPhoneは、マナーモードだと鳴らないことがあります。始める前に「あり」を押して、鳴るか確かめてください。" aria-label="説明">i</button></div><div id="sn" class="sg" role="group"><button type="button" data-v="0">🔇 なし</button><button type="button" data-v="1">🔊 あり</button></div></div><div id="vd"><div class="lbl">声 <button type="button" class="i" data-tip="「スタート」「休み。つぎは、スクワット」のように、声で知らせます。端末に入っている声を使います。" aria-label="説明">i</button></div><div id="vo" class="sg" role="group"><button type="button" data-v="0">なし</button><button type="button" data-v="1">🗣 あり</button></div></div><div id="vbd"><div class="lbl">ふるえ <button type="button" class="i" data-tip="切りかわるときに、スマホがふるえます。" aria-label="説明">i</button></div><div id="vb" class="sg" role="group"><button type="button" data-v="0">なし</button><button type="button" data-v="1">📳 あり</button></div></div>
+<div><div class="lbl">見た目 <button type="button" class="i" data-tip="「カラー」は、運動が赤、休みが青になり、遠くからでも分かります。" aria-label="説明">i</button></div><div id="lk" class="sg" role="group"><button type="button" data-v="color">🎨 カラー</button><button type="button" data-v="plain">⚪ シンプル</button><button type="button" data-v="night">🌙 夜</button></div></div><p id="wn" class="note" hidden>このブラウザでは、動いているあいだに画面が消えることがあります。端末の「自動ロック」を長くしてください。</p></div><div id="to" role="status" hidden></div>
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>床にスマホを置いて、あとは体を動かすだけ</h2>
+<p>スクワットをしながら、横目で時計を見る。「あと何秒？ いま何回目だっけ？」。数えることに気を取られて、フォームがくずれていく。家でのトレーニングは、だいたいここで続かなくなります。</p>
+<p>このタイマーは、<b>運動と休みの切りかえを全部まかせられます</b>。赤い画面なら動く、青い画面なら休む。遠くからでも、色と音と声で分かります。</p>
+<h2>メニューの選び方</h2>
+<table><tr><th>メニュー</th><th>中身</th><th>向いている人</th></tr><tr><td style="white-space:nowrap">はじめて</td><td>運動20秒・休み40秒を6回</td><td>ひさしぶりに運動する人</td></tr><tr><td style="white-space:nowrap">タバタ式</td><td>運動20秒・休み10秒を8回</td><td>なれていて、短時間で追いこみたい人</td></tr><tr><td style="white-space:nowrap">HIIT</td><td>運動40秒・休み20秒を8回</td><td>いろいろな種目をまぜたい人</td></tr><tr><td style="white-space:nowrap">プランク</td><td>30秒・休み30秒を4回</td><td>おなかまわりをきたえたい人</td></tr><tr><td style="white-space:nowrap">ストレッチ</td><td>30秒ずつ8か所</td><td>ねる前や、運動のあと</td></tr><tr><td style="white-space:nowrap">ボクシング</td><td>3分・休み1分を3回</td><td>なわとびやシャドーに</td></tr></table>
+<p>秒数は、どれも自由に変えられます。「この設定をおぼえる」で、自分のメニューを12こまで残せます。</p>
+<h2>インターバルトレーニングとは</h2>
+<p>強い運動と休みを、短くくり返すやり方を<mark class="t">インターバルトレーニング</mark>と呼びます。強度の高いものは<mark class="t">HIIT（ヒート）</mark>とも言います。よく聞く「タバタ式」は、日本の研究者、田畑泉さんの研究がもとになっています。本来のやり方は、20秒の運動と10秒の休みを、疲れきってしまうほどの強さで8回くり返すものです。</p>
+<p>つまり、本物のタバタ式はとてもきつい運動です。<mark class="k">最初からまねをせず、休みを長く、回数を少なくして、少しずつ近づけてください</mark>。</p>
+<h2>安全に続けるために</h2>
+<ul><li>始める前に5分ほど歩くか、軽く体を動かして温めます</li><li>胸の痛み、めまい、強い息苦しさがあれば、すぐにやめます</li><li>持病のある人、妊娠中の人、薬を飲んでいる人は、先に医師に相談してください</li><li>強い運動は毎日ではなく、あいだに休む日を入れます</li><li>すべりにくい床で、まわりの物をどけてから始めましょう</li></ul>
+<h2>勉強や家事にも</h2>
+<p>運動の欄は、ほかのことにも使えます。暗記を60秒・休みを10秒で10回。歯みがきを20秒ずつ、場所を変えて8回。「種目の名前」に「右上」「左上」と書いておけば、声で順番に教えてくれます。25分の勉強と5分の休みなら、<a href="timer.html">ストップウォッチ・タイマー</a>のポモドーロが便利です。</p>
+<h2>よくある質問</h2>
+<h3>音が鳴りません</h3><p>iPhoneは、横のスイッチやボタンでマナーモードになっていると、鳴らないことがあります。マナーモードをはずして、音量を上げてください。</p>
+<h3>ほかのアプリを開いても、動きますか？</h3><p>時間は進みますが、音は止まることがあります。運動中は、このページを開いたままにしてください。</p>
+<p>心拍数のめやすは<a href="shinpaku.html">心拍数ゾーンの計算</a>、重さの決め方は<a href="rm.html">筋トレの最大重量計算</a>、続いた日の記録は<a href="shukan.html">習慣チェック</a>もどうぞ。設定と回数の記録は、この端末の中だけに残り、どこにも送りません。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>下の<b>メニュー</b>から、近いものをえらびます。</li><li><b>はじめる</b>を押して、スマホを見える所に置きます。</li><li>赤のときに動いて、青のときに休みます。</li></ol>
+  <div class="tips">💡 「⛶ 大きく」を押すと、画面いっぱいになり、はなれても見えます。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+/* 運動・休みの順番を作る。最後の運動のあとに休みは入れない */
+function plan(c,names=[]){const L=[],S=Math.max(0,c.s),R=Math.max(1,c.r);if(!c.w||!S)return L;if(c.p)L.push({k:'p',d:c.p,s:0,r:1});for(let r=1;r<=R;r++)for(let s=1;s<=S;s++){L.push({k:'w',d:c.w,s,r,n:names.length?names[(s-1)%names.length]:''});if(s<S){if(c.b)L.push({k:'b',d:c.b,s,r})}else if(r<R&&c.q)L.push({k:'q',d:c.q,s,r})}return L}
+const sum=L=>L.reduce((a,x)=>a+x.d,0);
+/* はじめから t 秒のとき、何番目の、残り何秒か */
+function at(L,t){let a=0;for(let i=0;i<L.length;i++){if(t<a+L[i].d)return{i,left:a+L[i].d-t,a};a+=L[i].d}return{i:L.length,left:0,a}}
+const $=id=>document.getElementById(id),KEY='benri-interval-v1',esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const PR=[['タバタ式','20秒×8',{p:10,w:20,b:10,s:8,r:1,q:0}],['はじめて','20秒×6',{p:10,w:20,b:40,s:6,r:1,q:0}],['HIIT','40秒×8',{p:10,w:40,b:20,s:8,r:1,q:0}],['プランク','30秒×4',{p:10,w:30,b:30,s:4,r:1,q:0}],['ストレッチ','30秒×8',{p:5,w:30,b:5,s:8,r:1,q:0}],['ボクシング','3分×3',{p:10,w:180,b:60,s:3,r:1,q:0}]];
+const FI={p:[600,'fp'],w:[3600,'fw'],b:[3600,'fb'],s:[99,'fs'],r:[20,'fr'],q:[3600,'fq']},NM={p:'じゅんび',w:'運動',b:'休み',q:'長い休み'};
+let st={c:{...PR[0][2]},nm:'',snd:1,vo:0,vb:1,look:'color',my:[],lg:{}};
+const okC=c=>c&&Object.keys(FI).every(k=>Number.isInteger(c[k])&&c[k]>=0&&c[k]<=FI[k][0]);
+try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&typeof v==='object'){if(okC(v.c))st.c={...v.c};if(typeof v.nm==='string')st.nm=v.nm.slice(0,400);for(const k of['snd','vo','vb'])if([0,1].includes(v[k]))st[k]=v[k];if(['color','plain','night'].includes(v.look))st.look=v.look;if(Array.isArray(v.my))st.my=v.my.filter(x=>x&&typeof x.t==='string'&&okC(x.c)).slice(0,12).map(x=>({t:x.t.slice(0,16),c:x.c,nm:typeof x.nm==='string'?x.nm.slice(0,400):''}));if(v.lg&&typeof v.lg==='object')for(const k in v.lg)if(/^\d{4}-\d\d-\d\d$/.test(k)&&Number.isInteger(v.lg[k])&&v.lg[k]>0)st.lg[k]=v.lg[k]}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}},names=()=>st.nm.split('\n').map(x=>x.trim().slice(0,30)).filter(Boolean);
+/* run: 0=まだ 1=動いている 2=止めている 3=おわり  t0=はじめた時刻 el=止めたときの経過(ms) */
+let L=plan(st.c,names()),run=0,t0=0,el=0,li=-1,ls=-1,sp=0,IV=0,lock=null,AC=null,big=0;
+const T=()=>(run===1?Date.now()-t0:el)/1000,ms=s=>{s=Math.max(0,Math.ceil(s-1e-6));return`${s/60|0}:${String(s%60).padStart(2,'0')}`},jp=s=>s>=60?`${s/60|0}分${s%60?s%60+'秒':''}`:`${s}秒`;
+function ac(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state!=='running')AC.resume()}catch(e){}}
+function beep(f,d=.13,n=1){if(!st.snd||!AC)return;try{for(let i=0;i<n;i++){const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+i*(d+.07);o.type='square';o.frequency.value=f;g.gain.setValueAtTime(.16,t);g.gain.setValueAtTime(.16,t+d*.7);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d+.02)}}catch(e){}}
+function say(t){if(!st.vo||!window.speechSynthesis)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';u.rate=1.15;speechSynthesis.speak(u)}catch(e){}}
+const vib=p=>{if(st.vb&&navigator.vibrate)try{navigator.vibrate(p)}catch(e){}};
+async function wake(){const w=run===1&&!document.hidden;try{if(w&&!lock&&navigator.wakeLock){lock=1;const l=await navigator.wakeLock.request('screen');lock=l;l.addEventListener('release',()=>{if(lock===l)lock=null});if(run!==1)l.release()}else if(!w&&lock&&lock!==1){const l=lock;lock=null;await l.release()}}catch(e){lock=null}}
+const next=i=>{const x=L[i+1];return!x?'これで最後':`つぎ: ${x.k==='w'?(x.n||`運動 ${x.s}回目`):NM[x.k]} ${jp(x.d)}`};
+function enter(i){const x=L[i];if(!x)return;if(x.k==='w'){beep(988,.45);vib(300);say(x.n?`${x.n}、スタート`:'スタート')}else if(x.k!=='p'){beep(494,.16,2);vib([120,80,120]);const y=L[i+1];say(NM[x.k]+(y&&y.n?`。つぎは、${y.n}`:''))}else say('はじめます')}
+function paint(){const z=at(L,T()),x=L[z.i],R=2*Math.PI*88;$('app').className=`l-${st.look} k-${run===3?'e':run?x?x.k:'e':'n'}${big?' big':''}`;
+  if(!L.length){$('ph').textContent='運動の秒数と回数を入れてください';$('tm').textContent='0:00';$('nx').textContent='';$('st').textContent='';$('ar').setAttribute('stroke-dashoffset',0)}
+  else if(run===3){$('ph').textContent='🎉 おつかれさま！';$('tm').textContent='おわり';$('nx').textContent=sp?'とばした分は、回数に入りません':`${jp(sum(L))}がんばりました`;$('st').textContent='';$('ar').setAttribute('stroke-dashoffset',0)}
+  else if(!run){$('ph').textContent='はじめるを押してね';$('tm').textContent=ms(sum(L));$('nx').textContent=`運動${jp(st.c.w)}・休み${jp(st.c.b)}`;$('st').textContent=`${st.c.s}回${st.c.r>1?` × ${st.c.r}セット`:''}`;$('ar').setAttribute('stroke-dashoffset',0)}
+  else{$('ph').textContent=x.k==='w'?(x.n||'運動'):NM[x.k];$('tm').textContent=x.d>=60?ms(z.left):Math.ceil(z.left-1e-6);$('nx').textContent=next(z.i);$('st').textContent=`${x.k==='p'?0:x.s} / ${st.c.s}回${st.c.r>1?`・${x.r}/${st.c.r}セット`:''}　のこり ${ms(sum(L)-T())}`;$('ar').setAttribute('stroke-dashoffset',(R*(1-z.left/x.d)).toFixed(1))}
+  $('go').textContent=run===1?'⏸ 止める':run===2?'▶ つづける':run===3?'▶ もう一度':'▶ はじめる';$('go').disabled=!L.length;$('bk').disabled=$('sk').disabled=!(run===1||run===2);$('rs').disabled=!run;$('bi').textContent=big?'✕ もどす':'⛶ 大きく'}
+function tick(){if(run!==1)return;const z=at(L,T());if(z.i>=L.length)return fin();if(z.i!==li){li=z.i;ls=-1;enter(z.i)}const s=Math.ceil(z.left-1e-6);if(s!==ls){if(s<=3&&s>0&&s<L[z.i].d)beep(740,.09);ls=s}paint()}
+const day=(o=0)=>{const d=new Date();d.setDate(d.getDate()-o);return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+function fin(){run=3;el=0;clearInterval(IV);beep(784,.16,3);vib([200,100,200,100,400]);say('おわり。おつかれさまでした');const k=day();if(!sp)st.lg[k]=(st.lg[k]||0)+1;const K=Object.keys(st.lg).sort();while(K.length>400)delete st.lg[K.shift()];save();log();paint();wake()}
+function log(){let w=0,d=0;for(let i=0;i<7;i++){const n=st.lg[day(i)]||0;w+=n;if(n)d++}$('lg').textContent=w?`🔥 今日 ${st.lg[day()]||0}回・この7日で ${w}回（${d}日）`:''}
+const setT=s=>{el=s*1000;if(run===1)t0=Date.now()-el;li=run===1?-1:at(L,s).i;ls=-1;run===1?tick():paint()};
+$('go').onclick=()=>{ac();if(run===1){el=Date.now()-t0;run=2;clearInterval(IV);if(window.speechSynthesis)speechSynthesis.cancel()}else{if(!L.length)return;if(run!==2){sp=0;el=0;li=-1;ls=-1}run=1;t0=Date.now()-el;clearInterval(IV);IV=setInterval(tick,100);tick()}paint();wake()};
+$('rs').onclick=()=>{run=0;el=0;li=-1;clearInterval(IV);if(window.speechSynthesis)speechSynthesis.cancel();paint();wake()};
+$('sk').onclick=()=>{ac();const z=at(L,T()),e=z.a+L[z.i].d;if(L[z.i].k==='w')sp=1;if(e>=sum(L)-1e-9){if(run===2)run=1;return fin()}setT(e)};$('bk').onclick=()=>{ac();const z=at(L,T());setT(L[z.i].d-z.left>2||!z.i?z.a:z.a-L[z.i-1].d)};
+$('bi').onclick=()=>{big=!big;document.documentElement.classList.toggle('bg',big);paint()};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(AC&&AC.state!=='running')AC.resume();tick()}wake()});
+addEventListener('keydown',e=>{if(e.repeat||e.ctrlKey||e.metaKey||/^(INPUT|SELECT|TEXTAREA|BUTTON|SUMMARY)$/.test(e.target.tagName)||document.querySelector('dialog[open]'))return;if(e.key===' '){e.preventDefault();$('go').click()}else if(e.key==='Escape'&&big)$('bi').click()});
+/* ---- 設定 ---- */
+const same=c=>Object.keys(FI).every(k=>c[k]===st.c[k]);
+function opts(skip){for(const k in FI){const e=$(FI[k][1]);if(e!==skip)e.value=st.c[k]||''}$('wr').hidden=st.c.r<2;$('pr').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',same(PR[i][2])));$('my').innerHTML=st.my.map((m,i)=>`<div><button type="button" data-u="${i}" aria-pressed="${same(m.c)&&m.nm===st.nm}"><b>${esc(m.t)}</b><small>${jp(m.c.w)}・休み${jp(m.c.b)}・${m.c.s}回${m.c.r>1?`×${m.c.r}`:''}</small></button><button type="button" data-x="${i}" aria-label="${esc(m.t)}を消す">🗑</button></div>`).join('');$('tl').textContent=L.length?`ぜんぶで ${jp(sum(L))}（運動だけで ${jp(L.reduce((a,x)=>a+(x.k==='w'?x.d:0),0))}）`:'';for(const[id,k]of[['sn','snd'],['vo','vo'],['vb','vb'],['lk','look']])$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===String(st[k])))}
+function change(skip){L=plan(st.c,names());run=0;el=0;li=-1;clearInterval(IV);opts(skip);paint();save();wake()}
+const num=s=>Math.floor(+String(s).normalize('NFKC'))||0;
+for(const k in FI)$(FI[k][1]).oninput=e=>{st.c[k]=Math.min(FI[k][0],Math.max(0,num(e.target.value)));change(e.target)};
+$('pr').onclick=e=>{const b=e.target.closest('button');if(b){st.c={...PR[+b.dataset.i][2]};change()}};$('nm').value=st.nm;$('nm').oninput=()=>{st.nm=$('nm').value;change()};
+const toast=t=>{$('to').textContent=t;$('to').hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>$('to').hidden=true,2400)};
+$('ks').onclick=()=>{if(!L.length)return toast('先に、秒数と回数を入れてください');if(st.my.length>=12)return toast('おぼえられるのは12こまでです');const t=$('kn').value.trim()||`メニュー${st.my.length+1}`;st.my.push({t:t.slice(0,16),c:{...st.c},nm:st.nm});$('kn').value='';opts();save();toast(`「${t}」をおぼえました`)};
+$('my').onclick=e=>{const u=e.target.closest('[data-u]'),x=e.target.closest('[data-x]');if(u){const m=st.my[+u.dataset.u];st.c={...m.c};st.nm=$('nm').value=m.nm;change();$('app').scrollIntoView({block:'start',behavior:'smooth'})}else if(x){if(x.dataset.k){st.my.splice(+x.dataset.x,1);opts();save()}else{x.dataset.k=1;x.textContent='消す？';setTimeout(()=>{x.dataset.k='';x.textContent='🗑'},3000)}}};
+for(const[id,k]of[['sn','snd'],['vo','vo'],['vb','vb'],['lk','look']])$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;st[k]=k==='look'?b.dataset.v:+b.dataset.v;opts();paint();save();ac();if(k==='snd')beep(740);if(k==='vo')say('スタート')};
+if(!window.speechSynthesis)$('vd').hidden=true;if(!navigator.vibrate)$('vbd').hidden=true;if(!navigator.wakeLock)$('wn').hidden=false;
+opts();log();paint();
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
