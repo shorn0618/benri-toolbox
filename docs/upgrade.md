@@ -34,7 +34,7 @@
 - [ ] timer — ストップウォッチ・タイマー
 - [ ] nissu — 日数計算
 - [ ] kinmu-jikan — 勤務時間計算
-- [ ] memo — メモ帳
+- [ ] 🚧 12/28 04:07 memo — メモ帳
 - [ ] waribiki — 割引計算
 - [ ] okozukai — おこづかい帳
 - [ ] kaimono — 買い物リスト
