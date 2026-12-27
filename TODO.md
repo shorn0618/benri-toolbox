@@ -61,7 +61,7 @@
 - [ ] 生理日・排卵日の予測（健康カテゴリ・オーナーと相談中）（前回の生理の開始日・周期・期間から次の予定日を3回分、排卵日・妊娠しやすい時期のめやす、カレンダー表示、記録した開始日から平均周期、.ics。データは端末だけ。「避妊には使えない・周期が不規則なら医師に相談」の注意を目立たせる）※数字は日本産科婦人科学会など公的な資料で確認
 
 # 完成
-- [x] チンチロ（tools/chinchiro.html）: 保存は benri-chinchiro-v1（P=点、R=この回の[目3つ,何投目,こぼれ]、tr=いまの人がふった回数、ph=r/e/f、rec.h=自分たちが出した役の数、rec.g/w=1人での勝負と1位の数。入力保存バー・共有なし）。kit の chinchiro-core.js（ev()＝役、settle()＝点のやりとり、inst()＝親の即決）。目は動く前に決めて保存する。未対応: 倍率を自分で変える、持ち点の設定 — 2026-12-27
+- [x] チンチロ（tools/chinchiro.html）: 保存は benri-chinchiro-v1（P=点、R=この回の[目3つ,何投目,こぼれ]、tr=いまの人がふった回数、ph=r/e/f、rec.h=自分たちが出した役の数、rec.g/w=1人での勝負と1位の数。入力保存バー・共有なし）。kit の chinchiro-core.js（ev()＝役、settle()＝点のやりとり、inst()＝親の即決）。目は動く前に決めて保存する。立体の絵は chinchiro-3d.js（canvas。bowl()＝おわん、pose()＝転がる途中の向きと場所、cube()＝サイコロ）で、chinchiro-3dcheck.js が「上の面＝出た目」を確かめる。未対応: 倍率を自分で変える、持ち点の設定 — 2026-12-27
 - [x] QRコードの読み取り（tools/qryomi.html）: 保存は benri-qryomi-v1（kp=1のときだけ h=[{t 中身,a 時刻}] 30こ。入力保存バー・共有なし）。kit の qryomi-core.py が qr.html の表から qryomi-core.js を作る（scan()＝画素から、grid()＝マス目から、rs()＝誤り訂正）。qryomi-gen.py（segno で作ったQR96こ）と qryomi-check.js で、回転・かたむき・影・白黒反対を確かめた。型番20以上はかたむくと読めないことがある。未対応: マイクロQR、分かれたQRの自動でつなげる、カメラのズーム — 2026-12-27
 - [x] 履歴書を作る（tools/rireki.html）: 保存は benri-rireki-v1（FS の欄、BX の文、E/J/L=[{y 西暦,m,x}]、ph=写真 450×600 のJPEG、tp=種類、sv=0なら保存しない。入力保存バー・共有なし）。kit の rireki-core.js（TP＝種類ごとの欄、lines()＝学歴・職歴のならび、pages()＝mmの絵2ページ、fit()＝字を小さくして入れる）。項目は厚生労働省の様式例（mhlw.go.jp/content/11600000/04.pdf）。未対応: 職務経歴書、2通以上の保存 — 2026-12-27
 - [x] インターバルタイマー（tools/interval.html）: 保存は benri-interval-v1（c={p 前,w 運動,b 休み,s 回数,r セット,q セットの間}（秒）、nm=種目、my=自分のメニュー12こ、lg=日ごとの回数。入力保存バー・共有なし）。kit の interval-core.js（plan()＝順番、at()＝いまどこか）。時間は時計から計算するので、画面を閉じてもずれない — 2026-12-27
