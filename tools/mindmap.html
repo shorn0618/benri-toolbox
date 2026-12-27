@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>マインドマップ作成（無料・登録なし）｜スマホで書くだけ、自動できれいに・画像とPDF | べんりツール箱</title>
+<meta name="description" content="言葉を書いて足すだけで、枝が自動でならぶ無料のマインドマップ作成ツール！スマホでもパソコンでも使えて、色分け、つなぎかえ、左右・右・下の3つの広げ方、画像保存、A4印刷・PDFに対応。箇条書きとの行き来も可能。レポートの構成、自己分析、アイデア出しに。登録なし、データは端末の中だけ。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.note{font-size:.85rem;color:var(--sub)}
+.opts>div{min-width:0}
+.opts h3{font-size:.95rem;margin:4px 0 0;display:flex;align-items:center;gap:6px}
+.md{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0 12px}
+.md.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.md label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-align:center;min-height:46px;padding:6px 4px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:700;font-size:.9rem;line-height:1.35;cursor:pointer}
+.md small{font-weight:500;font-size:.72rem;color:var(--sub)}
+.md input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0}
+.md label:has(input:checked){background:var(--accent);color:#fff;border-color:var(--accent)}
+.md label:has(input:checked) small{color:#dbeafe}
+.md label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts .md{margin:0}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g2>div{min-width:0}
+.tm{display:flex;align-items:center;gap:6px}
+.opts .tm input{width:100%;min-width:0;font-size:16px}
+.opts select{width:100%;font-size:16px}
+.tm span{flex:none;font-size:.9rem;white-space:nowrap}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.quick button{padding:6px 11px;font-size:.84rem;min-height:36px;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.7rem;font-weight:800;color:#1d4ed8;line-height:1.35;overflow-wrap:anywhere}
+.res .big small{font-size:.95rem;font-weight:600;color:var(--sub)}
+.res .sub{margin:6px 0 0;font-size:.92rem;line-height:1.8}
+.res svg{display:block;width:100%;height:auto;margin:10px 0 2px}
+.res ol,.res ul{margin:8px 0 0;padding-left:1.4em;line-height:1.8;font-size:.95rem}
+.warn{color:#b45309;font-weight:700;line-height:1.6;margin:6px 0 0;font-size:.92rem}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+.tw table{width:100%;border-collapse:collapse;font-size:.9rem}
+.tw th,.tw td{border-bottom:1px solid var(--line);padding:8px;text-align:right;white-space:nowrap}
+.tw th:first-child,.tw td:first-child{text-align:left}
+.tw th{background:#f8fafc;color:var(--sub);font-size:.8rem}
+.tw tr:last-child td{border-bottom:0}
+.tw tr.on td{background:#eff6ff;font-weight:700}
+.md.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g2{align-items:end}
+@media(max-width:350px){.md label{font-size:.8rem}.md small{font-size:.66rem}}
+main{padding-top:8px}main p.lead{margin:0 0 6px;font-size:.88rem}[hidden]{display:none!important}.lbl{display:flex;align-items:center;gap:6px;font-size:.84rem;font-weight:700;color:var(--sub);margin-bottom:4px}
+#app{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;margin:0 -8px}#app button:not(.i){touch-action:manipulation}.gh{background:var(--card);color:var(--text);border:1px solid var(--line);font-weight:700}#app button:disabled,.opts button:disabled{opacity:.4}
+.r1{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px}.r1 select{min-height:44px;font-size:16px;font-weight:700;width:100%;min-width:0;text-overflow:ellipsis}.r1 button{min-height:44px;padding:4px 10px;font-size:.86rem;white-space:nowrap}
+#vw{position:relative;height:clamp(240px,41vh,520px);border-radius:14px;box-shadow:0 0 0 1px var(--line);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab}#sv{display:block;position:absolute;inset:0}.nd{cursor:pointer;outline:none}.nd:focus-visible>rect:nth-of-type(2){stroke:#2563eb}
+#em{position:absolute;inset:8px 0 0;text-align:center;pointer-events:none}#em p{margin:0 0 6px;font-weight:700;color:#64748b;font-size:.9rem;line-height:1.5}#em button{pointer-events:auto;position:absolute;left:50%;transform:translateX(-50%);bottom:50px;background:#fff;color:#1d4ed8;border:1px solid #1d4ed8;font-weight:700;min-height:44px;padding:4px 18px;white-space:nowrap}
+.zz{position:absolute;right:6px;bottom:6px;display:flex;gap:4px}#app .zz button,#app #bg{min-height:40px;min-width:40px;padding:2px 10px;background:#fffffff0;color:#1f2328;border:1px solid #94a3b8;font-weight:700;font-size:.84rem;border-radius:10px}#app #bg{position:absolute;left:6px;bottom:6px}
+.ip{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}.wl{display:flex;align-items:center;gap:6px;font-size:.86rem}#wh{margin:0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#wh b{color:#c2410c}.iw{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}.iw input{min-height:48px;font-size:16px;margin:0;width:100%;border:2px solid #f97316;border-radius:10px;padding:4px 10px}.iw button{min-width:86px;min-height:48px;font-weight:700;font-size:1rem}
+.tb{display:grid;grid-template-columns:1.45fr .8fr .8fr 1fr 1fr 1fr;gap:4px}#app .tb button{min-height:44px;padding:2px 1px;background:#eef2f7;color:#1f2328;border:1px solid var(--line);font-weight:700;font-size:.82rem;white-space:nowrap}#app #de{color:#b91c1c}
+#app.big{position:fixed;inset:0;z-index:60;margin:0;background:var(--bg,#fff);padding:8px 8px calc(8px + env(safe-area-inset-bottom));grid-template-rows:auto minmax(0,1fr) auto auto}#app.big #vw{height:auto}
+.tl{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;font-size:.8rem;color:var(--sub);font-weight:700;margin:10px 0}.tl>span{display:inline-flex;align-items:center;gap:5px}
+.sg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.sg button{background:#fff;color:var(--text);border:1px solid var(--line);min-height:44px;padding:4px 2px;font-size:.86rem}.sg button[aria-pressed=true]{border:2px solid var(--accent);font-weight:700}
+.b2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.b2>*{min-height:46px;padding:4px;font-size:.88rem}.opts .fb{justify-content:center;border:1px solid var(--accent);color:var(--accent);border-radius:8px;cursor:pointer;font-size:.88rem;position:relative}.fb input{position:absolute;inset:0;opacity:0;width:100%;height:100%}.fb:focus-within{outline:3px solid #93c5fd}#cn{margin:0 0 6px;font-size:.86rem}#bx{width:100%;min-height:46px}
+#ed,#nl,#tl{width:calc(100% - 24px);max-width:420px;border:0;border-radius:16px;padding:14px;color:var(--text);margin:12vh auto auto}#tl{margin-top:12px}#ed::backdrop,#nl::backdrop,#tl::backdrop{background:#0006}#ed h2,#nl h2,#tl h2{margin:0 0 8px;font-size:1rem}#et{width:100%;min-height:48px;font-size:17px;font-weight:600;margin:0}.cl{margin:10px 0 4px;font-size:.82rem;color:var(--sub);line-height:1.5}#co{display:flex;flex-wrap:wrap;gap:6px}#co button{width:38px;height:38px;min-height:38px;padding:0;border:1px solid #94a3b8}#co .sm{width:auto;padding:0 10px;background:#fff;color:#1f2328;font-size:.8rem;font-weight:700}#co [aria-pressed=true]{outline:3px solid #f97316;outline-offset:2px}#es,#nc{width:100%;min-height:44px;margin-top:10px}#ed .b2,#tl .b2{margin-top:10px}#tp{display:grid;grid-template-columns:1fr 1fr;gap:6px}#tp button{min-height:52px;background:#eef4ff;color:#1e3a8a;border:1px solid #bfdbfe;font-weight:700}#tp button:first-child{grid-column:1/-1;background:var(--accent);color:#fff}#ta{width:100%;font-size:16px;line-height:1.6;margin:0}
+#toast{position:fixed;left:12px;right:12px;top:calc(8px + env(safe-area-inset-top));max-width:480px;margin:0 auto;background:#1f2328;color:#fff;border-radius:14px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;z-index:120;font-size:.9rem;font-weight:700;box-shadow:0 8px 24px #0005;min-height:52px}#toast button{background:transparent;color:#93c5fd;font-weight:700;white-space:nowrap;min-height:40px;padding:4px 6px}#pg{display:none}@media(max-width:350px){#app .tb button{font-size:.74rem}.r1 button{padding:4px 7px;font-size:.8rem}}
+@media print{body>*:not(main),main>*:not(#pg){display:none!important}html,body,main{margin:0!important;padding:0!important;background:#fff!important;max-width:none!important;border:0!important;box-shadow:none!important}#pg{display:block!important}#pg svg{display:block;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>マインドマップ</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">言葉を足すだけ。頭の中が、ひと目で見える！</p>
+<div id="app"><div class="r1"><select id="nm" aria-label="マップをえらぶ"></select><button type="button" id="nb" class="gh">＋ 新しく</button><button type="button" id="un" class="gh">↩ もどす</button></div>
+<div id="vw"><svg id="sv" width="100%" height="100%" role="group" aria-label="マインドマップ"><g id="gv"></g></svg><div id="em"><p>まん中に言葉を1つ置いて、<br>思いつくまま枝をのばそう</p><button type="button" id="sm">見本を見る</button></div>
+<div class="zz"><button type="button" id="zo" aria-label="小さく">−</button><button type="button" id="zi" aria-label="大きく">＋</button><button type="button" id="za">全体</button></div><button type="button" id="bg"></button></div>
+<div class="ip"><div class="wl"><p id="wh" role="status"></p><button type="button" class="i" data-tip="言葉を書いて「足す」かEnterをおすと、オレンジのわくの言葉から枝がのびます。わくは動かないので、続けて何本も足せます。先に枝をのばしたいときは、その言葉をおしてわくをうつします。何行もある文を貼ると、まとめて枝になります。" aria-label="説明">i</button></div><div class="iw"><input type="text" id="tx" maxlength="100" enterkeyhint="done" autocomplete="off" aria-label="言葉"><button type="button" id="ok"></button></div></div>
+<div class="tb"><button type="button" id="ew">直す・色</button><button type="button" id="u1" aria-label="前へ"></button><button type="button" id="u2" aria-label="後ろへ"></button><button type="button" id="mv"></button><button type="button" id="fo"></button><button type="button" id="de">消す</button></div></div>
+<div class="tl"><span>▲▼ じゅんばん <button type="button" class="i" data-tip="えらんでいる枝を、同じ親のならびの中で前後に動かします。" aria-label="説明">i</button></span><span>うつす <button type="button" class="i" data-tip="えらんでいる枝を、先の枝ごと別の言葉につなぎかえます。「うつす」をおしてから、つなぎたい言葉をおします。" aria-label="説明">i</button></span><span>たたむ <button type="button" class="i" data-tip="先の枝をしまって、数だけを出します。数の丸か「ひらく」をおすと元にもどります。画像と印刷も、たたんだままの形になります。" aria-label="説明">i</button></span></div>
+<div class="opts">
+<div><div class="lbl">広げ方 <button type="button" class="i" data-tip="枝がのびる向きです。スマホでは「右へ」が見やすく、「下へ」は組織図や手順の分け方に向いています。" aria-label="説明">i</button></div><div id="sh" class="sg" role="group"><button type="button" data-v="lr">↔ 左右</button><button type="button" data-v="r">→ 右へ</button><button type="button" data-v="d">↓ 下へ</button></div></div><div><div class="lbl">見た目 <button type="button" class="i" data-tip="マップの色です。画像も同じ色になります。「夜」は、印刷のときだけ白い紙になります。" aria-label="説明">i</button></div><div id="lk" class="sg" role="group"><button type="button" data-v="white">⬜ 白</button><button type="button" data-v="soft">🧡 やさしい</button><button type="button" data-v="night">🌙 夜</button></div></div><div><div class="lbl">画像・印刷 <button type="button" class="i" data-tip="画像は、マップ全体を1枚の絵にします。印刷はA4の1枚に入るように、向きと大きさを自動で合わせます。印刷の画面でPDFとしても保存できます。" aria-label="説明">i</button></div><div class="b2"><button type="button" id="im">🖼 画像で保存</button><button type="button" id="pr" class="ghost">🖨 印刷・PDF</button></div></div><div><div class="lbl">箇条書き <button type="button" class="i" data-tip="マップを段つきの文にしてコピーできます。レポートの下書きに使えます。反対に、箇条書きを貼ってマップにすることもできます。" aria-label="説明">i</button></div><div class="b2"><button type="button" id="cp" class="ghost">📋 文でコピー</button><button type="button" id="tb" class="ghost">📝 文から作る</button></div></div><div><div class="lbl">バックアップ <button type="button" class="i" data-tip="全部のマップを1つのファイルにします。機種変更の前や、大事なマップがあるときに。「読みこむ」では、いまのマップを残したまま足します。" aria-label="説明">i</button></div><div class="b2"><button type="button" class="ghost" id="bk">⬇ 全部を保存</button><label class="fb">⬆ 読みこむ<input type="file" id="ir" accept=".json,application/json"></label></div></div><div><div class="lbl">このマップ <button type="button" class="i" data-tip="いま開いているマップを消します。すぐなら「元にもどす」で直せますが、ページを閉じるともどせません。" aria-label="説明">i</button></div><p id="cn"></p><button type="button" id="bx" class="ghost">🗑 このマップを消す</button></div></div>
+<dialog id="ed"><h2>言葉を直す</h2><input type="text" id="et" maxlength="100" autocomplete="off" aria-label="言葉"><div id="cb"><p class="cl">色（先の枝にもつきます）</p><div id="co" role="group" aria-label="色"></div></div><button type="button" id="es" class="ghost"></button><div class="b2"><button type="button" id="ex" class="ghost">やめる</button><button type="button" id="eo">できた</button></div></dialog>
+<dialog id="nl"><h2>どれから始める？</h2><div id="tp"></div><button type="button" id="nc" class="ghost">やめる</button></dialog>
+<dialog id="tl"><h2>箇条書きから作る</h2><p class="cl">1行目がまん中の言葉。頭に空白を入れると、1つ上の行の枝になります。</p><textarea id="ta" rows="9" placeholder="夏の旅行&#10;・行きたい所&#10;　・海&#10;　・水族館&#10;・予算" aria-label="箇条書き"></textarea><div class="b2"><button type="button" id="tc" class="ghost">やめる</button><button type="button" id="to">マップにする</button></div></dialog>
+<div id="toast" role="status" hidden><span id="tm"></span><button type="button" id="tu">元にもどす</button></div><div id="pg"></div>
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>書き出しの1行で、手が止まったら</h2>
+<p>白い画面に、点滅するカーソル。レポートの1行目が決まらないまま、もう15分。そんなときは、文章にする前に、まん中へテーマを1つだけ置いてみませんか。「そういえばこれも」と思いついた順に枝をのばしていくと、頭の中でからまっていたものが、少しずつ形になって見えてきます。</p>
+<p><mark class="t">マインドマップ</mark>は、まん中の言葉から枝を広げて考えを整理する図のことです。イギリスの著述家トニー・ブザンが広めました。このページなら、場所をそろえる手間はいりません。<b>言葉を書いて「足す」をおすだけ</b>で、枝が自動できれいにならびます。</p>
+<h2>使い方</h2>
+<ol><li>まん中に置く言葉を書いて「決める」をおします</li><li>思いついたことを書いて「足す」。続けて何本でも足せます</li><li>先をのばしたい言葉をおすと、オレンジのわくがうつります。そこから、また足します</li><li>わくのついた言葉をもう1回おすと、文字と色を直せます</li></ol>
+<p>指1本で動かし、2本の指で広げたり小さくしたりできます。迷子になったら「全体」をおしてください。パソコンでは、Ctrlキーをおしながらホイールを回すと大きさが変わります。</p>
+<h2>こんなときに</h2>
+<table><tr><th>場面</th><th>まん中の言葉と、枝の例</th></tr><tr><td>レポート</td><td>テーマ → 序論・本論・結論・資料</td></tr><tr><td>自己分析・就活</td><td>自分 → 好き・がんばった・得意・苦手</td></tr><tr><td>テスト勉強</td><td>単元の名前 → 用語・原因・結果・例</td></tr><tr><td>旅行や企画</td><td>行き先 → 食べる・泊まる・予算・持ち物</td></tr></table>
+<p>「＋ 新しく」から、レポートや自己分析の型を選んで始めることもできます。</p>
+<h2>考えが広がる、3つのコツ</h2>
+<ul><li><b>1つの枝に1つの言葉</b>: 長い文にすると、そこで止まってしまいます。短い言葉のほうが、次の枝が出やすくなります</li><li><b>先に出しきる</b>: <mark class="k">よいか悪いかを決めるのは、あとで十分です</mark>。いらない枝は、最後に消せます</li><li><b>つなぎかえてみる</b>: 「うつす」で別の言葉につなぐと、思わぬ組み合わせが見つかることがあります</li></ul>
+<h2>マップから、文章へ</h2>
+<p>「文でコピー」をおすと、枝が段つきの箇条書きになります。そのままレポートの下書きに貼れば、見出しと中身の骨組みができあがり。反対に、<b>箇条書きのメモを「文から作る」に貼ると、マップになります</b>。行の頭の空白の数で段を見分けるので、メモ帳やワードで書いたものも使えます。</p>
+<h2>保存について</h2>
+<p>マップは自動で保存され、次に開いたときも続きから書けます。データはこの端末のブラウザの中だけにあり、どこにも送りません。そのため、ほかのスマホやパソコンからは見られません。<mark class="k">ブラウザの履歴やデータを消すと、マップも消えます。iPhoneのSafariでは、しばらく開かないと消えることがあります。</mark>大事なものは画像かバックアップで残しておくと安心です。作れるのは30枚まで、1枚に枝は299本までです。</p>
+<p>場所を自由に決めて並べたいなら<a href="fusen.html">付せんボード</a>、レポートの長さを数えるなら<a href="moji-count.html">文字数カウント</a>、使った本をまとめるなら<a href="sankou.html">参考文献</a>のツールもどうぞ。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>まん中に置く言葉を決めます。</li><li>思いついたことを書いて「足す」をおすと、枝がのびます。</li><li>言葉をおすと、そこから先に枝をのばせます。</li></ol>
+  <div class="tips">💡 わくのついた言葉をもう1回おすと、文字と色を直せます。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+/* ---- 中身（画面を使わない部分）。枝は {i:番号,t:文字,c:色(-1=親と同じ),s:1なら左,f:1ならたたむ,k:[枝]} ---- */
+const NC=8,MAXN=300,MAXD=15,MAXT=100;let uid=1;
+const cut=t=>[...String(t).replace(/[\u0000-\u001f\u007f\u2028\u2029\ufffe\uffff]+/g,' ').trim()].slice(0,MAXT).join('').trim();
+const nd=(t,c=-1,k=[])=>({i:uid++,t:cut(t),c,s:0,f:0,k});
+const count=n=>n.k.reduce((a,x)=>a+count(x),1),deep=n=>n.k.reduce((a,x)=>Math.max(a,deep(x)),0)+1;
+function find(r,i,p=null,d=0){if(r.i===i)return{n:r,p,d};for(const x of r.k){const a=find(x,i,r,d+1);if(a)return a}return null}
+const leaves=n=>n.f||!n.k.length?1:n.k.reduce((a,x)=>a+leaves(x),0);
+/* 左右のどちらに足すか（少ないほう。同じなら右）と、まだ使っていない色 */
+const side=r=>{const a=[0,0];r.k.forEach(x=>a[x.s]+=leaves(x));return a[1]<a[0]?1:0};
+const color=r=>{const u=Array(NC).fill(0);r.k.forEach(x=>{if(x.c>=0)u[x.c]++});return u.indexOf(Math.min(...u))};
+/* 枝をつなぐ。まん中の下なら、色と左右を決める */
+function join(r,p,n,at){if(p===r){if(n.c<0)n.c=color(r);n.s=side(r)}else{n.s=0}if(at===undefined)p.k.push(n);else p.k.splice(at,0,n);return n}
+function drop(r,i){const a=find(r,i);if(!a||!a.p)return null;a.p.k.splice(a.p.k.indexOf(a.n),1);return a}
+/* 同じ親の中で1つ動かす。左右に広げる形のまん中の枝は、同じ側どうしで */
+function shiftN(r,i,v,lr){const a=find(r,i);if(!a||!a.p)return false;const K=a.p.k,x=K.indexOf(a.n);let y=x+v;while(K[y]&&lr&&a.p===r&&K[y].s!==a.n.s)y+=v;if(!K[y])return false;[K[x],K[y]]=[K[y],K[x]];return true}
+/* 別の枝の下へうつす。だめなら理由を返す */
+function moveTo(r,i,j){const a=find(r,i),b=find(r,j);if(!a||!a.p||!b)return'うつせません';if(find(a.n,j))return'自分より先の枝にはうつせません';if(a.p===b.n)return'もうその枝についています';if(b.d+deep(a.n)>MAXD)return`枝は${MAXD}段までです`;drop(r,i);if(a.d===1&&b.n!==r)a.n.c=-1;join(r,b.n,a.n);b.n.f=0;return''}
+/* 箇条書き ⇔ 枝。行の頭の空白（全角・タブも）と「#」で段を決める。「・」のある行は、同じ空白で「・」のない行の下に入る */
+const MARK=/^(?:[-*+•・●○◯◆◇■□‣▪–]|#{1,6}(?=[\s　]))[\s　]*/;
+function forest(x){const top={k:[]},S=[{v:-1e9,n:top}];let c=0;for(const l of String(x).split(/\r\n|\r|\n/)){let v=0,j=0;for(;j<l.length;j++){if(l[j]==='\t')v+=4;else if(l[j]==='　')v+=2;else if(l[j]===' ')v++;else break}let t=l.slice(j);const h=t.match(/^(#{1,6})[\s　]/);if(h)v=-100+h[1].length;else if(MARK.test(t))v+=.5;t=cut(t.replace(MARK,''));if(!t)continue;if(++c>MAXN)break;while(S.length>1&&(S.at(-1).v>=v||S.length>MAXD))S.pop();const n=nd(t);S.at(-1).n.k.push(n);S.push({v,n})}return top.k}
+function fromText(x,name){const F=forest(x);if(!F.length)return null;const one=F.length===1,r=one?F[0]:nd(name||'テーマ'),K=one?r.k:F.slice(0,MAXN-1);r.k=[];K.forEach(n=>join(r,r,n));r.c=-1;return r}
+function toText(r){const o=[MARK.test(r.t)?'# '+r.t:r.t||'テーマ'],go=(n,d)=>n.k.forEach(x=>{o.push('　'.repeat(d-1)+'・'+x.t);go(x,d+1)});go(r,1);return o.join('\n')}
+/* 保存から読むときの点検 */
+const num=(v,a,b,d)=>Number.isInteger(v)&&v>=a&&v<=b?v:d,SH=['lr','r','d'];
+function fixM(m){if(!m||typeof m!=='object'||!m.r||typeof m.r!=='object')return null;let c=0;const go=(a,d)=>{if(!a||typeof a!=='object'||typeof a.t!=='string'||c>=MAXN||d>MAXD)return null;const n=nd(a.t,num(a.c,0,NC-1,-1));if(!n.t&&d)return null;c++;n.s=a.s===1?1:0;n.f=a.f===1&&d?1:0;n.k=Array.isArray(a.k)?a.k.map(x=>go(x,d+1)).filter(Boolean):[];if(!n.k.length)n.f=0;return n},r=go(m.r,0);if(!r)return null;r.k.forEach(x=>{if(x.c<0)x.c=color(r)});return{sh:SH.includes(m.sh)?m.sh:'lr',r}}
+/* ---- 場所を決める。meas(文字,段)→{w,h,L} ---- */
+const GX=38,GY=9,G1=16;
+function layout(m,meas){const B=[],M=new Map(),V=m.sh==='d',me=(n,d)=>{const z=meas(n.t||'まん中の言葉',Math.min(d,2)),K=n.f?[]:n.k;K.forEach(x=>me(x,d+1));z.d=d;z.a=span(K,V?z.w:z.h,V,d);M.set(n,z)};
+  const gap=d=>d?V?14:GY:V?22:G1,sum=(K,d)=>K.reduce((a,x)=>a+M.get(x).a,0)+Math.max(0,K.length-1)*gap(d);
+  function span(K,own,_,d){return Math.max(own,sum(K,d))}
+  const put=(n,x,y,dir,c,p)=>{const z=M.get(n),b={n,x,y,w:z.w,h:z.h,L:z.L,d:z.d,dir,c,p,more:n.f?count(n)-1:0};B.push(b);if(!n.f)kids(n,n.k,b,dir);return b};
+  function kids(n,K,b,dir){let q=(V?b.x+b.w/2:b.y+b.h/2)-sum(K,b.d)/2;for(const x of K){const z=M.get(x),c=x.c>=0?x.c:b.c,o=q+z.a/2;if(V)put(x,o-z.w/2,b.y+b.h+GX,dir,c,b);else put(x,dir<0?b.x-GX-z.w:b.x+b.w+GX,o-z.h/2,dir,c,b);q+=z.a+gap(b.d)}}
+  me(m.r,0);const z=M.get(m.r),b={n:m.r,x:-z.w/2,y:-z.h/2,w:z.w,h:z.h,L:z.L,d:0,dir:V?0:1,c:-1,p:null,more:0};B.push(b);
+  if(m.sh==='lr'){kids(m.r,m.r.k.filter(x=>!x.s),b,1);kids(m.r,m.r.k.filter(x=>x.s),b,-1)}else kids(m.r,m.r.k,b,b.dir);
+  let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const a of B){const e=a.more?30:0;x0=Math.min(x0,a.x-(a.dir<0?e:0));x1=Math.max(x1,a.x+a.w+(a.dir>0?e:0));y0=Math.min(y0,a.y);y1=Math.max(y1,a.y+a.h+(a.dir===0?e:0))}return{B,x:x0,y:y0,w:x1-x0,h:y1-y0}}
+const $=id=>document.getElementById(id),KEY='benri-mindmap-v1',esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* 色の番号は保存に使う。足すなら最後に: [名前, こい色, うすい色] */
+const CO=[['青','#2563eb','#bfdbfe'],['赤','#dc2626','#fecaca'],['緑','#15803d','#bbf7d0'],['むらさき','#7c3aed','#ddd6fe'],['オレンジ','#c2410c','#fed7aa'],['青緑','#0f766e','#99f6e4'],['ピンク','#be185d','#fbcfe8'],['グレー','#475569','#cbd5e1']];
+const LK={white:{bg:'#ffffff',r:['#1f2937','#ffffff'],a:c=>[CO[c][1],'#ffffff'],b:c=>['#ffffff','#1f2328',CO[c][1]],l:c=>CO[c][1]},soft:{bg:'#fffaf0',r:['#7c4a1e','#ffffff'],a:c=>[CO[c][2],'#1f2328'],b:c=>['#ffffff','#1f2328',CO[c][2]],l:c=>CO[c][2]},night:{bg:'#111a2e',r:['#f8fafc','#111a2e'],a:c=>[CO[c][2],'#111a2e'],b:c=>['#1e2a47','#f1f5f9',CO[c][2]],l:c=>CO[c][2]}};
+/* はじめの型（箇条書きで書く） */
+const TPL=[['まっさら',''],['レポート','レポートのテーマ\n・序論\n　・いまわかっていること\n　・問い\n・本論\n　・理由1\n　・理由2\n　・反対の意見\n・結論\n　・答え\n　・残った課題\n・資料\n　・本\n　・論文や統計'],['自己分析','自分\n・好きなこと\n・がんばったこと\n　・きっかけ\n　・工夫したこと\n　・学んだこと\n・得意なこと\n・苦手なこと\n・大事にしたいこと\n・これからやりたいこと'],['旅行','旅行の計画\n・行きたい所\n・食べたいもの\n・行き方\n・泊まる所\n・予算\n・持ち物'],['企画','企画の名前\n・だれに\n・なにを\n・なぜ今\n・いつまでに\n・いくらで\n・心配なこと']];
+const OWN=(o,k,d)=>Object.prototype.hasOwnProperty.call(o,k)?k:d,blank=()=>({sh:'lr',r:nd('')});
+let st={m:[blank()],k:0,look:'white'},H=[],sel=0,mvg=0,big=0;
+try{const v=JSON.parse(localStorage.getItem(KEY));if(v){const m=Array.isArray(v.m)?v.m.slice(0,30).map(fixM).filter(Boolean):[];if(m.length)st.m=m;st.k=num(v.k,0,st.m.length-1,0);st.look=OWN(LK,v.look,'white')}}catch(e){}
+let warned=0;const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st,(k,v)=>k==='i'?undefined:v))}catch(e){if(!warned){warned=1;toast('保存できませんでした。端末の空きか、ブラウザの設定を見てください')}}};
+const M=()=>st.m[st.k],R=()=>M().r,copy=x=>JSON.parse(JSON.stringify(x));sel=R().i;
+/* 変える前に呼ぶ。いまのマップだけ写しを作り、前の分はそのまま取っておく */
+const keep=()=>{H.push({m:st.m.slice(),k:st.k,sel});if(H.length>60)H.shift();st.m[st.k]=copy(M())};
+function undo(){const h=H.pop();if(!h)return;st.m=h.m;st.k=h.k;sel=h.sel;mvg=0;toastOff();save();draw()}
+let tt;const toastOff=()=>{$('toast').hidden=true};function toast(x,un){$('tm').textContent=x;$('tu').hidden=!un;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(toastOff,un?7000:3500)}$('tu').onclick=undo;
+/* ---- 文字の大きさと折り返し ---- */
+const cx=document.createElement('canvas').getContext('2d'),FF="-apple-system,'Hiragino Sans','Noto Sans JP',sans-serif",NG='、。，．・！？!?)）」』】〉》ー〜ぁぃぅぇぉっゃゅょァィゥェォッャュョ…%％',FS=[18,15,14],MW=[170,155,150],PX=[16,12,10],PY=[11,8,6],FW=[800,700,600];
+function wrap(t,w){const o=[],u=t.match(/[!-~]+|[\s\S]/gu)||[];let l='';const put=c=>{if(l&&cx.measureText(l+c).width>w){if(NG.includes(c)&&[...l].length>1){const a=[...l],e=a.pop();o.push(a.join(''));l=e+c}else{o.push(l);l=c===' '?'':c}}else l+=c};for(const c of u)if(cx.measureText(c).width>w)[...c].forEach(put);else put(c);o.push(l);return o}
+const MC=new Map();function meas(t,d){const q=d+t;let z=MC.get(q);if(!z){cx.font=`${FW[d]} ${FS[d]}px ${FF}`;const L=wrap(t,MW[d]);z={L,w:Math.ceil(Math.max(28,...L.map(l=>cx.measureText(l).width)))+PX[d]*2,h:Math.ceil(L.length*FS[d]*1.35)+PY[d]*2};if(MC.size>3000)MC.clear();MC.set(q,z)}return{...z}}
+/* ---- 絵（画面・画像・印刷で同じ） ---- */
+function art(l,lk,on){const f=v=>+v.toFixed(1);let a='',b='';for(const o of l.B){const i=Math.min(o.d,2),p=o.p;if(p){const V=o.dir===0,x1=V?p.x+p.w/2:o.dir<0?p.x:p.x+p.w,y1=V?p.y+p.h:p.y+p.h/2,x2=V?o.x+o.w/2:o.dir<0?o.x+o.w:o.x,y2=V?o.y:o.y+o.h/2,mx=(x1+x2)/2,my=(y1+y2)/2;a+=`<path d="M${f(x1)} ${f(y1)}C${V?`${f(x1)} ${f(my)} ${f(x2)} ${f(my)}`:`${f(mx)} ${f(y1)} ${f(mx)} ${f(y2)}`} ${f(x2)} ${f(y2)}" fill="none" stroke="${lk.l(o.c)}" stroke-width="${[0,4,2.5][i]||2.5}" stroke-linecap="round"/>`}
+    const[bg,fg,bd]=o.d?o.d===1?lk.a(o.c):lk.b(o.c):lk.r,S=on&&o.n.i===sel;b+=`<g${on?` class="nd" data-i="${o.n.i}" tabindex="${S?0:-1}" role="button" aria-pressed="${S}" aria-label="${esc(o.n.t)||'まん中の言葉（まだ空です）'}${o.d?'、'+o.d+'段目':'、まん中'}${o.more?'、たたんだ枝'+o.more+'こ':''}"`:''}>`;
+    if(on)b+=`<rect x="${f(o.x-7)}" y="${f(o.y-4)}" width="${o.w+14}" height="${o.h+8}" fill="transparent"/>`;
+    if(S)b+=`<rect x="${f(o.x-5)}" y="${f(o.y-5)}" width="${o.w+10}" height="${o.h+10}" rx="${o.d?13:24}" fill="none" stroke="#f97316" stroke-width="3.500"${mvg?' stroke-dasharray="7 5"':''}/>`;
+    b+=`<rect x="${f(o.x)}" y="${f(o.y)}" width="${o.w}" height="${o.h}" rx="${o.d?9:20}" fill="${bg}"${bd?` stroke="${bd}" stroke-width="2"`:''}/><g font-family="${FF}" font-size="${FS[i]}" font-weight="${FW[i]}" fill="${fg}" text-anchor="middle"${o.n.t?'':' opacity=".6"'}>`+o.L.map((t,j)=>`<text x="${f(o.x+o.w/2)}" y="${f(o.y+PY[i]+FS[i]*(1.35*j+1.03))}">${esc(t)}</text>`).join('')+'</g>';
+    if(o.more){const x=o.dir===0?o.x+o.w/2:o.dir<0?o.x-15:o.x+o.w+15,y=o.dir===0?o.y+o.h+15:o.y+o.h/2;b+=`<g${on?' data-o="1"':''}><circle cx="${f(x)}" cy="${f(y)}" r="13" fill="${lk.l(o.c)}"/><text x="${f(x)}" y="${f(y+4)}" font-family="${FF}" font-size="11" font-weight="700" text-anchor="middle" fill="${st.look==='white'?'#fff':'#111a2e'}">+${o.more}</text></g>`}b+='</g>'}return a+b}
+/* ---- 見える場所（動かす・広げる） ---- */
+let V={x:0,y:0,z:1},auto=1,Lo=null;const vw=$('vw'),W=()=>vw.clientWidth,Hh=()=>vw.clientHeight,view=()=>$('gv').setAttribute('transform',`translate(${V.x.toFixed(1)} ${V.y.toFixed(1)}) scale(${V.z.toFixed(3)})`);
+const PADV=14,fitZ=()=>Math.min((W()-PADV*2)/Lo.w,(Hh()-PADV*2)/Lo.h);
+function center(z){V.z=z;V.x=W()/2-(Lo.x+Lo.w/2)*z;V.y=Hh()/2-(Lo.y+Lo.h/2)*z}
+/* えらんだ枝が画面の外なら、見える所まで動かす */
+function show(){const b=Lo.B.find(o=>o.n.i===sel);if(!b)return;const m=18,z=V.z,ax=(p,s,P,T)=>{const a=P+p*z,e=a+s*z;return s*z>T-m*2?T/2-(p+s/2)*z:a<m?P+m-a:e>T-m?P-(e-T+m):P};V.x=ax(b.x,b.w,V.x,W());V.y=ax(b.y,b.h,V.y,Hh())}
+function place(){if(auto){const z=fitZ();center(auto===2?Math.min(z,1.15):Math.min(Math.max(z,.6),1.15));if(auto===1&&z<.6)show()}else show();view()}
+function zoom(f,x=W()/2,y=Hh()/2){const z=Math.min(2.5,Math.max(Math.min(.15,fitZ()),V.z*f)),q=z/V.z;V.x=x-(x-V.x)*q;V.y=y-(y-V.y)*q;V.z=z;auto=0;view()}
+$('zi').onclick=()=>zoom(1.3);$('zo').onclick=()=>zoom(1/1.3);$('za').onclick=()=>{auto=2;place()};
+const P=new Map();let g0=null,skip=0;const pt=e=>{const r=vw.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+const base=()=>{const a=[...P.values()];g0=a.length?{x:a.reduce((s,p)=>s+p[0],0)/a.length,y:a.reduce((s,p)=>s+p[1],0)/a.length,l:a.length>1?Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]):0,on:g0&&g0.on||a.length>1}:null};
+vw.addEventListener('pointerdown',e=>{if(e.button||e.target.closest('button'))return;if(P.size>1)return;P.set(e.pointerId,pt(e));base()});
+vw.addEventListener('pointermove',e=>{if(!P.has(e.pointerId))return;P.set(e.pointerId,pt(e));const o=g0,a=[...P.values()],x=a.reduce((s,p)=>s+p[0],0)/a.length,y=a.reduce((s,p)=>s+p[1],0)/a.length;if(!o.on){if(Math.hypot(x-o.x,y-o.y)<7)return;o.on=true}for(const i of P.keys())try{if(!vw.hasPointerCapture(i))vw.setPointerCapture(i)}catch(q){}auto=0;V.x+=x-o.x;V.y+=y-o.y;const l=a.length>1?Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]):0;if(l&&o.l)zoom(l/o.l,x,y);else view();Object.assign(o,{x,y,l})});
+const up=e=>{if(!P.has(e.pointerId))return;if(g0&&g0.on)skip=Date.now();P.delete(e.pointerId);base()};['pointerup','pointercancel','lostpointercapture'].forEach(t=>vw.addEventListener(t,up));vw.addEventListener('pointerleave',e=>{if(g0&&!g0.on)up(e)});
+vw.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();const[x,y]=pt(e);zoom(Math.exp(-Math.max(-60,Math.min(60,e.deltaY))/140),x,y)},{passive:false});
+/* ---- 画面 ---- */
+function draw(){const m=M();if(!find(m.r,sel))sel=m.r.i;const a=find(m.r,sel),lk=LK[st.look],r=m.r,lr=m.sh==='lr',K=a.p?a.p.k.filter(x=>!(lr&&a.p===r)||x.s===a.n.s):[],x=K.indexOf(a.n),fo=vw.contains(document.activeElement)&&document.activeElement.closest('.nd');
+  Lo=layout(m,meas);vw.style.background=lk.bg;$('app').className=big?'big':'';$('gv').innerHTML=art(Lo,lk,1);place();if(fo){const e=$('gv').querySelector(`[data-i="${sel}"]`);if(e)e.focus({preventScroll:true})}
+  const em=!r.t&&!r.k.length;$('em').hidden=!em;const nm=a.n.t||'まん中';$('wh').innerHTML=mvg?`「<b>${esc(nm)}</b>」のうつす先をおしてください`:!r.t?'まん中に置く言葉は？':`「<b>${esc(nm)}</b>」から枝をのばす`;$('tx').placeholder=!r.t?'例: ゼミの発表、夏の旅行':'思いついたことを書く';$('ok').textContent=!r.t?'決める':'＋ 足す';
+  $('mv').textContent=mvg?'やめる':'うつす';$('mv').disabled=$('de').disabled=!a.p;$('fo').disabled=!a.p||!a.n.k.length;$('fo').textContent=a.n.f?'ひらく':'たたむ';$('u1').textContent=m.sh==='d'?'◀':'▲';$('u2').textContent=m.sh==='d'?'▶':'▼';$('u1').disabled=x<1;$('u2').disabled=x<0||x>=K.length-1;$('un').disabled=!H.length;
+  $('nm').innerHTML=st.m.map((q,i)=>`<option value="${i}"${i===st.k?' selected':''}>${esc(q.r.t)||'（新しいマップ）'}</option>`).join('');$('bg').textContent=big?'✕ 閉じる':'⛶ 大きく';
+  [['sh',m.sh],['lk',st.look]].forEach(([i,v])=>$(i).querySelectorAll('[data-v]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.v===v)));['im','pr','cp'].forEach(i=>$(i).disabled=em);$('cn').textContent=`いまのマップ: 枝 ${count(r)-1}本`}
+const done=()=>{save();draw()};
+/* ---- 足す ---- */
+const room=n=>{const l=MAXN-count(R());if(l<n){toast(`1つのマップは、枝${MAXN-1}本までです`);return false}return true};
+function add(){const t=cut($('tx').value);if(!t){$('tx').focus();return}if(!R().t){keep();R().t=t}else{const a=find(R(),sel);if(!room(1))return;if(a.d>=MAXD)return toast(`枝は${MAXD}段までです`);keep();const p=find(R(),sel).n;join(R(),p,nd(t));p.f=0;last=p.k.at(-1).i}$('tx').value='';done();seeNew()}
+/* 足した枝も見えるように（えらんでいるのは元の枝のまま） */
+let last=0;function seeNew(){if(!last||auto===2)return;const s=sel;sel=last;last=0;if(!auto||fitZ()<.6)show();sel=s;view()}
+$('ok').onclick=()=>{add();$('tx').focus({preventScroll:true})};$('tx').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){e.preventDefault();add()}};
+/* 何行も貼ったら、段ごとまとめて枝にする */
+$('tx').addEventListener('paste',e=>{const t=(e.clipboardData||{getData:()=>''}).getData('text');if(!/\S[\s\S]*[\r\n]+[\s\S]*\S/.test(t))return;e.preventDefault();const F=forest(t),n=F.reduce((s,x)=>s+count(x),0),a=find(R(),sel);if(!n||!room(n))return;if(a.d+F.reduce((s,x)=>Math.max(s,deep(x)),0)>MAXD)return toast(`枝は${MAXD}段までです`);keep();const r=R();if(!r.t)r.t='テーマ';const p=find(r,sel).n;F.forEach(x=>join(r,p,x));p.f=0;done();toast(`${n}本の枝にしました`,1)});
+/* ---- えらぶ・直す・動かす ---- */
+function hit(i,o){if(mvg){if(i===mvg){mvg=0;return draw()}const s=mvg,w=moveTo(copy(R()),s,i);if(w)return toast(w);mvg=0;keep();moveTo(R(),s,i);sel=s;done();return toast('枝をうつしました',1)}if(o){sel=i;return fold()}if(i===sel)return edit();sel=i;draw()}
+$('gv').addEventListener('click',e=>{if(Date.now()-skip<150)return;const g=e.target.closest('.nd');if(g)hit(+g.dataset.i,!!e.target.closest('[data-o]'))});
+vw.addEventListener('keydown',e=>{const g=e.target.closest('.nd');if(!g)return;const k={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key],i=+g.dataset.i;if(k){e.preventDefault();const c=Lo.B.find(o=>o.n.i===sel),cx=c.x+c.w/2,cy=c.y+c.h/2;let b=null,v=1e9;for(const o of Lo.B){if(o===c)continue;const x=o.x+o.w/2-cx,y=o.y+o.h/2-cy,a=x*k[0]+y*k[1],s=Math.abs(x*k[1])+Math.abs(y*k[0]);if(a>4&&a+s*2<v){v=a+s*2;b=o}}if(b){if(mvg){const s=sel;sel=b.n.i;draw();sel=s;return}sel=b.n.i;draw()}}else if(e.key==='Enter'||e.key===' '){e.preventDefault();hit(i)}else if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();del()}else if(e.key==='Escape'&&mvg){mvg=0;draw()}});
+$('mv').onclick=()=>{mvg=mvg?0:sel;draw()};
+function fold(){const a=find(R(),sel);if(!a.p||!a.n.k.length)return;keep();const n=find(R(),sel).n;n.f^=1;done()}$('fo').onclick=fold;
+function del(){const a=find(R(),sel);if(!a||!a.p)return;const n=count(a.n);mvg=0;keep();drop(R(),sel);sel=a.p.i;done();toast(n>1?`「${[...a.n.t].slice(0,10).join('')}」と先の枝、あわせて${n}本を消しました`:'枝を1本消しました',1)}$('de').onclick=del;
+[['u1',-1],['u2',1]].forEach(([i,v])=>$(i).onclick=()=>{keep();if(shiftN(R(),sel,v,M().sh==='lr'))done();else undo()});$('un').onclick=undo;
+const dl=$('ed');let ec=0;function pick(){$('co').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.k===ec))}
+function edit(){const a=find(R(),sel);if(!R().t){$('tx').focus();return}mvg=0;$('et').value=a.n.t;ec=a.n.c;$('cb').hidden=!a.p;$('co').innerHTML=(a.d>1?`<button type="button" data-k="-1" class="sm">元と同じ</button>`:'')+CO.map((c,k)=>`<button type="button" data-k="${k}" style="background:${c[1]}" aria-label="${c[0]}"></button>`).join('');pick();$('es').hidden=!(a.d===1&&M().sh==='lr');$('es').textContent=a.n.s?'右がわへうつす ▶':'◀ 左がわへうつす';dl.showModal()}
+$('ew').onclick=edit;$('co').onclick=e=>{const b=e.target.closest('[data-k]');if(b){ec=+b.dataset.k;pick()}};
+function ok(sw){const t=cut($('et').value),a=find(R(),sel);if(!t)return $('et').focus();if(t!==a.n.t||ec!==a.n.c||sw){keep();const n=find(R(),sel).n;n.t=t;n.c=ec;if(sw)n.s^=1;save()}dl.close();draw()}
+$('eo').onclick=()=>ok(0);$('es').onclick=()=>ok(1);$('ex').onclick=()=>dl.close();$('et').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){e.preventDefault();ok(0)}};
+/* ---- マップ ---- */
+const nl=$('nl'),tl=$('tl'),full=()=>{if(st.m.length>=30){toast('マップは30枚までです。使わないものを消してください');return true}return false};
+const open=(m,t)=>{keep();if(!R().t&&!R().k.length)st.m[st.k]=m;else{st.m.push(m);st.k=st.m.length-1}sel=m.r.i;mvg=0;auto=1;done();if(t)toast(t,1)};
+$('nb').onclick=()=>nl.showModal();$('tp').innerHTML=TPL.map(([t],i)=>`<button type="button" data-k="${i}">${t}</button>`).join('');$('tp').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;nl.close();const x=TPL[+b.dataset.k][1],em=!R().t&&!R().k.length;if(!em&&full())return;if(!x&&em)return $('tx').focus();open(x?{sh:'lr',r:fromText(x)}:blank());if(!x)$('tx').focus()};$('nc').onclick=()=>nl.close();
+$('sm').onclick=()=>open({sh:'lr',r:fromText(TPL[1][1])},'見本を入れました。言葉をおして、自分のテーマに直せます');
+$('nm').onchange=()=>{st.k=+$('nm').value;sel=R().i;mvg=0;auto=1;done()};
+$('bx').onclick=()=>{const n=R().t||'新しいマップ';keep();st.m.splice(st.k,1);if(!st.m.length)st.m.push(blank());st.k=Math.min(st.k,st.m.length-1);sel=R().i;mvg=0;auto=1;done();toast(`「${[...n].slice(0,12).join('')}」を消しました`,1)};
+const pv=(i,f)=>$(i).onclick=e=>{const b=e.target.closest('[data-v]');if(b){f(b.dataset.v);done()}};pv('sh',v=>{if(v!==M().sh){keep();M().sh=v;auto=1}});pv('lk',v=>st.look=v);
+$('bg').onclick=()=>{big^=1;document.documentElement.style.overflow=big?'hidden':'';if(!auto)auto=1;draw()};
+/* ---- 文章・画像・印刷・バックアップ ---- */
+$('cp').onclick=async()=>{try{await navigator.clipboard.writeText(toText(R()));toast('箇条書きをコピーしました')}catch(e){toast('コピーできませんでした')}};
+$('tb').onclick=()=>{tl.showModal();$('ta').focus()};$('tc').onclick=()=>tl.close();$('to').onclick=()=>{const F=forest($('ta').value),n=F.reduce((s,x)=>s+count(x),0),r=fromText($('ta').value);if(!r)return $('ta').focus();const l=$('ta').value.split('\n').filter(x=>x.trim()).length;tl.close();if((R().t||R().k.length)&&full())return;$('ta').value='';open({sh:'lr',r},l>MAXN?`長いので、はじめの${n}行だけ入れました`:'箇条書きからマップを作りました')};
+function pic(lk,mw=0,mh=0){const p=24,l=layout(M(),meas),w=Math.max(l.w+p*2,mw),h=Math.max(l.h+p*2,mh),x=l.x+l.w/2-w/2,y=l.y+l.h/2-h/2;return{w,h,s:(a='')=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x} ${y} ${w} ${h}" ${a}><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${lk.bg}"/>${art(l,lk,0)}</svg>`}}
+const ymd=()=>{const d=new Date();return`${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}`};
+function dlf(b,n){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000)}
+$('im').onclick=async()=>{const p=pic(LK[st.look]),q=Math.min(3,8000/p.w,8000/p.h,Math.sqrt(15e6/(p.w*p.h))),w=Math.round(p.w*q),h=Math.round(p.h*q),u=URL.createObjectURL(new Blob([p.s(`width="${w}" height="${h}"`)],{type:'image/svg+xml'}));let b=null;try{const i=new Image();await new Promise((r,x)=>{i.onload=r;i.onerror=x;i.src=u});const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(i,0,0,w,h);b=await new Promise(r=>c.toBlob(r,'image/png'))}catch(e){}URL.revokeObjectURL(u);if(!b)return toast('画像を作れませんでした');const n=`mindmap-${ymd()}.png`,f=new File([b],n,{type:'image/png'});if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}}dlf(b,n);toast('画像にしました')};
+$('pr').onclick=()=>{let lk=LK[st.look];if(st.look==='night')lk=LK.white;const a=pic(lk),wd=a.w>=a.h,p=pic(lk,wd?700:480,wd?480:700);const o=st.look;if(o==='night')st.look='white';const s=p.s();st.look=o;$('pg').innerHTML=`<style>@media print{@page{size:A4 ${wd?'landscape':'portrait'};margin:0}#pg svg{width:${wd?297:210}mm;height:${wd?209:296}mm}}</style>${s}`;window.print()};
+$('bk').onclick=()=>dlf(new Blob([JSON.stringify({app:'benri-mindmap',m:st.m},(k,v)=>k==='i'?undefined:v)],{type:'application/json'}),`mindmap-${ymd()}.json`);
+$('ir').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const v=JSON.parse(await f.text());if(v.app!=='benri-mindmap'||!Array.isArray(v.m))throw 0;const m=v.m.map(fixM).filter(Boolean),em=st.m.length===1&&!R().t&&!R().k.length,n=Math.min(m.length,30-(em?0:st.m.length));if(!m.length)throw 0;if(n<=0)return full();keep();if(em)st.m=[];st.m.push(...m.slice(0,n));st.k=st.m.length-n;sel=R().i;mvg=0;auto=1;done();toast(`マップを${n}枚、読みこみました`,1)}catch(x){toast('このファイルは読みこめません。ここで保存したファイルを選んでください')}};
+let ww=0;new ResizeObserver(()=>{if(ww!==W()+'x'+Hh()){ww=W()+'x'+Hh();if(Lo)place()}}).observe(vw);draw();
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
