@@ -3,211 +3,391 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>バイト年収計算・年収の壁チェック【2026年対応】| べんりツール箱</title>
-<meta name="description" content="時給と働く時間や、毎月もらったバイト代の記録から、バイトの年収見込みと「年収の壁」（178万円・136万円・130万円・150万円など）まであといくらかを計算する無料ツール。2026年（令和8年分）の税制改正に対応。学生・扶養内で働きたい人向け。">
+<title>バイト年収計算・年収の壁チェック【2026年・2027年対応】| べんりツール箱</title>
+<meta name="description" content="時給と働く時間や、毎月もらったバイト代の記録から、バイトの年収見込みと「年収の壁」（178万円・136万円・130万円・150万円・119万円など）まであといくら、1週間に何時間・1か月いくらまで働けるかを計算する無料ツール。2026年・2027年のルールに対応。学生・扶養内で働きたい人向け。">
 <link rel="stylesheet" href="../style.css">
 <style>
+[hidden]{display:none!important}
 .walls{display:grid;gap:8px;margin:14px 0}
 .wall{background:var(--card);border:1px solid var(--line);border-left:6px solid #16a34a;border-radius:10px;padding:10px 12px}
 .wall.over{border-left-color:#dc2626}
 .wall.near{border-left-color:#f59e0b}
+.wall.aim{outline:2px solid var(--accent)}
 .wall .t{display:flex;align-items:center;gap:6px;font-weight:700}
 .wall .t .amt{margin-left:auto;font-size:.75rem;white-space:nowrap;color:var(--sub);border:1px solid var(--line);border-radius:999px;padding:1px 8px;font-weight:400}
+@media(max-width:480px){.h1row h1{font-size:min(1.28rem,5.2vw);white-space:nowrap}}
 .wall .s{color:var(--sub);font-size:.9rem}
-.wall .st{font-weight:700}
-.wall.over .st{color:#dc2626}.wall.near .st{color:#b45309}.wall .st{color:#15803d}
+.wall .st{font-weight:700;color:#15803d}
+.wall.over .st{color:#dc2626}.wall.near .st{color:#b45309}
 .note{color:var(--sub);font-size:.9rem}
-.seg{display:flex;gap:6px;flex-wrap:wrap}
-.tabs{display:flex;gap:6px;margin:4px 0 12px}
-.tabs button{flex:1;background:var(--card);color:var(--text);border:1px solid var(--line);font-weight:700;padding:10px 6px}
+.tabs{display:flex;gap:6px;margin:4px 0 8px}
+.tabs button{flex:1;background:var(--card);color:var(--text);border:1px solid var(--line);font-weight:700;padding:8px 6px;min-height:44px}
 .tabs button[aria-selected=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.in0{display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}
+.ttl{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:.95rem}
+.iu{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.opts input.yen{width:7em;font-size:1.2rem;font-weight:700;min-height:44px;font-variant-numeric:tabular-nums}
+.opts input.yen::placeholder{font-size:1rem;font-weight:400}
+.rd{font-size:.82rem;color:var(--sub)}.rd b{color:var(--text)}
+.ch{display:flex;flex-wrap:wrap;gap:5px}
+.ch button{flex:1 1 auto;min-width:44px;min-height:40px;padding:4px 6px;font-size:.88rem;font-weight:600;white-space:nowrap;background:#fff;color:var(--text);border:1px solid var(--line)}
+.ch button.my{border-color:#a7f3d0;background:#f0fdf4}
+.ch button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.dw{display:flex;flex-wrap:wrap;align-items:center;gap:3px;font-size:.86rem}
+.dw select{min-height:44px;padding:4px 2px;width:72px;font-size:16px}
+#d-n{width:54px}#qq button{font-size:.84rem;padding:4px 3px}
+.big{position:sticky;top:6px;z-index:5;background:var(--card);border:2px solid #10b981;border-radius:14px;padding:8px 12px;margin:0 0 12px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.big.near{border-color:#f59e0b}.big.over{border-color:#dc2626}
+.aims{display:flex;align-items:center;gap:5px;overflow-x:auto;margin:0 -4px;padding:0 4px 2px;scrollbar-width:none}
+.aims::-webkit-scrollbar{display:none}
+.aims button.a{flex:none;min-height:36px;padding:3px 9px;font-size:.84rem;font-weight:600;white-space:nowrap;background:#fff;color:var(--text);border:1px solid var(--line);border-radius:999px}
+.aims button.a.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;margin-top:4px}
+.big .l{display:flex;align-items:center;gap:4px;font-size:.8rem;color:var(--sub);line-height:1.35}
+.big .n{white-space:nowrap;font-size:clamp(1.1rem,5.6vw,1.55rem);font-weight:800;color:#047857;line-height:1.3;font-variant-numeric:tabular-nums}
+.big.near #o-left{color:#b45309}.big.over #o-left{color:#dc2626}
+.big .n small{font-size:.75rem;font-weight:600}
+#o-hint{font-size:.88rem;line-height:1.5;margin:4px 0 0;border-top:1px solid var(--line);padding-top:4px}
+#o-hint b{font-size:1.02rem}
+.stat .n{font-size:1.25rem}
+.yn{display:flex;align-items:center;justify-content:center;gap:12px;font-weight:700}
+.yn button{min-width:44px;min-height:40px;background:#fff;color:var(--accent);border:1px solid var(--line)}
+.yn button:disabled{opacity:.3}
+.mg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+.mg button{min-height:44px;padding:2px 0;background:#fff;color:var(--text);border:1px solid var(--line);font-size:.8rem;font-weight:700;line-height:1.3;border-radius:8px}
+.mg button small{display:block;font-weight:400;font-size:.74rem;color:var(--sub);white-space:nowrap}
+.mg button.has{background:#ecfdf5;border-color:#a7f3d0}.mg button.has small{color:#047857;font-weight:700}
+.mg button.on{outline:2px solid var(--accent);outline-offset:-1px}
+#q-ok{min-height:44px;font-weight:700;padding:6px 14px}
+details.more{border-top:1px solid var(--line);padding-top:2px}
+details.more summary{cursor:pointer;min-height:42px;display:flex;align-items:center;font-weight:700;font-size:.92rem;color:var(--accent);list-style:none}
+details.more summary::-webkit-details-marker{display:none}
 .rec{display:grid;gap:4px}
 .rh,.rr{display:grid;grid-template-columns:3em 1fr 1fr;gap:6px;align-items:center}
 .rh{font-size:.8rem;color:var(--sub)}
 .rr span{font-weight:700;font-size:.9rem}
-.rr input{width:100%;min-width:0}
+.rr input{width:100%!important;min-width:0}
 .rr.now span{color:var(--accent)}
 .rr.now input{border-color:var(--accent)}
 .chart{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px}
 .chart svg{display:block;width:100%;height:auto}
+#toast{position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));max-width:480px;margin:0 auto;background:#1f2328;color:#fff;border-radius:14px;padding:8px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;z-index:50;font-size:.92rem}
+#toast button{background:#fff;color:#1f2328;font-weight:700;min-height:40px;flex:none}
 </style>
 </head>
 <body>
 <header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
 <main>
 <div class="h1row"><h1>バイト年収計算・年収の壁チェック</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
-<p class="lead">時給と働く時間を入れると、1年でいくらになるかと、「年収の壁」まであといくら・あと何時間働けるかがわかります。<b>2026年（令和8年分）のルール</b>で計算しています。入力内容は送信されません。</p>
+<p class="lead">時給と働く時間をえらぶだけで、「年収の壁」まであといくら、1週間に何時間まで働けるかがわかります。もらった給料を月ごとに記録して、年末までの残りを見ることも可能。<b>2026年・2027年のルール</b>で計算しています。入力内容は送信されません。</p>
 
 <div class="tabs" role="tablist">
   <button type="button" role="tab" id="t-est" aria-selected="true">見込みで計算</button>
   <button type="button" role="tab" id="t-rec" aria-selected="false">📊 毎月の記録</button>
 </div>
-<p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
-<div class="opts">
-  <div id="p-est" class="opts" style="margin:0;padding:0;border:0">
-  <label>入れ方
-    <select id="mode"><option value="hour">時給と時間で計算</option><option value="month">月の給料で計算</option><option value="year">年収を直接入れる</option></select>
-    <button type="button" class="i" data-tip="シフトが決まっている人は「時給と時間」、毎月の給料がだいたい分かっている人は「月の給料」、もう1年分の合計が分かっている人は「年収を直接」を選びます。" aria-label="説明">i</button></label>
-  <div id="m-hour" class="opts" style="margin:0;padding:0;border:0">
-    <label>時給 <button type="button" class="i" data-tip="1時間あたりの給料です。深夜や休日で時給が変わる人は、だいたいの平均を入れてください。" aria-label="説明">i</button> <input type="number" id="wage" inputmode="numeric" min="0" placeholder="例: 1100"> 円</label>
-    <label>1週間に働く時間 <button type="button" class="i" data-tip="1週間で働く時間の合計です。例：1日4時間×週3日なら12時間。休憩時間は入れません。" aria-label="説明">i</button> <input type="number" id="hours" inputmode="decimal" min="0" step="0.5" placeholder="例: 15"> 時間</label>
-    <label>交通費（1か月） <button type="button" class="i" data-tip="お店からもらう通勤の交通費です。税金の壁（178万円など）には入りませんが、社会保険の壁（130万円など）には入ります。ない人は0のままで大丈夫です。" aria-label="説明">i</button> <input type="number" id="commute" inputmode="numeric" min="0" placeholder="0" style="width:7em"> 円</label>
-  </div>
-  <div id="m-month" class="opts" style="margin:0;padding:0;border:0" hidden>
-    <label>月の給料（額面） <button type="button" class="i" data-tip="税金などが引かれる前の金額（給与明細の「支給額」）です。月によってちがう人は平均を入れてください。交通費は入れません。" aria-label="説明">i</button> <input type="number" id="monthly" inputmode="numeric" min="0" placeholder="例: 80000" style="width:8em"> 円</label>
-    <label>交通費（1か月） <button type="button" class="i" data-tip="お店からもらう通勤の交通費です。税金の壁には入りませんが、社会保険の壁には入ります。" aria-label="説明">i</button> <input type="number" id="commute2" inputmode="numeric" min="0" placeholder="0" style="width:7em"> 円</label>
-  </div>
-  <div id="m-year" class="opts" style="margin:0;padding:0;border:0" hidden>
-    <label>1年の給料（1〜12月の合計） <button type="button" class="i" data-tip="1月から12月までにもらう給料の合計（交通費をのぞく、額面）です。税金の壁はこの金額で決まります。" aria-label="説明">i</button> <input type="number" id="yearly" inputmode="numeric" min="0" placeholder="例: 1200000" style="width:9em"> 円</label>
-  </div>
-  </div>
-  <div id="p-rec" hidden>
-    <p class="note" style="margin:0 0 6px"><b id="r-yr">今年</b>の1〜12月に<b>もらった</b>給料を、給与明細を見ながら月ごとに入れます。まだ来ていない月は空欄のままにします（空欄の月は「0円」、今月より後の空欄は「これから働ける月」として数えます）。</p>
-    <div class="rec">
-      <div class="rh"><span>月</span><span>給料（額面） <button type="button" class="i" data-tip="その月に振りこまれた給料の、税金などが引かれる前の金額（給与明細の「支給額」）です。働いた月ではなく、もらった月に入れます。12月に働いた分が1月払いなら、来年の分になります。交通費は入れません。" aria-label="説明">i</button></span><span>交通費 <button type="button" class="i" data-tip="その月にもらった通勤の交通費です。税金の壁には入りませんが、親の健康保険の扶養（130万円・150万円）の判定には入ります。ない人は空欄でOKです。" aria-label="説明">i</button></span></div>
-      <div class="rr"><span>1月</span><input type="number" id="r-g1" inputmode="numeric" min="0" placeholder="0" aria-label="1月の給料"><input type="number" id="r-c1" inputmode="numeric" min="0" placeholder="0" aria-label="1月の交通費"></div>
-      <div class="rr"><span>2月</span><input type="number" id="r-g2" inputmode="numeric" min="0" placeholder="0" aria-label="2月の給料"><input type="number" id="r-c2" inputmode="numeric" min="0" placeholder="0" aria-label="2月の交通費"></div>
-      <div class="rr"><span>3月</span><input type="number" id="r-g3" inputmode="numeric" min="0" placeholder="0" aria-label="3月の給料"><input type="number" id="r-c3" inputmode="numeric" min="0" placeholder="0" aria-label="3月の交通費"></div>
-      <div class="rr"><span>4月</span><input type="number" id="r-g4" inputmode="numeric" min="0" placeholder="0" aria-label="4月の給料"><input type="number" id="r-c4" inputmode="numeric" min="0" placeholder="0" aria-label="4月の交通費"></div>
-      <div class="rr"><span>5月</span><input type="number" id="r-g5" inputmode="numeric" min="0" placeholder="0" aria-label="5月の給料"><input type="number" id="r-c5" inputmode="numeric" min="0" placeholder="0" aria-label="5月の交通費"></div>
-      <div class="rr"><span>6月</span><input type="number" id="r-g6" inputmode="numeric" min="0" placeholder="0" aria-label="6月の給料"><input type="number" id="r-c6" inputmode="numeric" min="0" placeholder="0" aria-label="6月の交通費"></div>
-      <div class="rr"><span>7月</span><input type="number" id="r-g7" inputmode="numeric" min="0" placeholder="0" aria-label="7月の給料"><input type="number" id="r-c7" inputmode="numeric" min="0" placeholder="0" aria-label="7月の交通費"></div>
-      <div class="rr"><span>8月</span><input type="number" id="r-g8" inputmode="numeric" min="0" placeholder="0" aria-label="8月の給料"><input type="number" id="r-c8" inputmode="numeric" min="0" placeholder="0" aria-label="8月の交通費"></div>
-      <div class="rr"><span>9月</span><input type="number" id="r-g9" inputmode="numeric" min="0" placeholder="0" aria-label="9月の給料"><input type="number" id="r-c9" inputmode="numeric" min="0" placeholder="0" aria-label="9月の交通費"></div>
-      <div class="rr"><span>10月</span><input type="number" id="r-g10" inputmode="numeric" min="0" placeholder="0" aria-label="10月の給料"><input type="number" id="r-c10" inputmode="numeric" min="0" placeholder="0" aria-label="10月の交通費"></div>
-      <div class="rr"><span>11月</span><input type="number" id="r-g11" inputmode="numeric" min="0" placeholder="0" aria-label="11月の給料"><input type="number" id="r-c11" inputmode="numeric" min="0" placeholder="0" aria-label="11月の交通費"></div>
-      <div class="rr"><span>12月</span><input type="number" id="r-g12" inputmode="numeric" min="0" placeholder="0" aria-label="12月の給料"><input type="number" id="r-c12" inputmode="numeric" min="0" placeholder="0" aria-label="12月の交通費"></div>
+<p class="note" style="margin:0 0 6px;font-size:.8rem">※入力しなかった項目は「0」として計算します。</p>
+<div class="opts" style="margin-bottom:8px">
+  <div id="p-est" class="in0">
+    <select id="mode" hidden aria-hidden="true"><option value="hour">時給と時間で計算</option><option value="month">月の給料で計算</option><option value="year">年収を直接入れる</option></select>
+    <div class="ch" id="md" style="align-items:center"><button type="button" data-v="hour">時給から</button><button type="button" data-v="month">月の給料から</button><button type="button" data-v="year">年収から</button><button type="button" class="i" data-tip="シフトが決まっている人は「時給から」、毎月の給料がだいたい分かっている人は「月の給料から」、もう1年分の合計が分かっている人は「年収から」を選びます。" aria-label="説明">i</button></div>
+    <div id="m-hour" class="in0">
+      <label>時給 <button type="button" class="i" data-tip="1時間あたりの給料です。深夜や休日で時給が変わる人は、だいたいの平均を入れてください。自分で入れた時給は、次からボタンに残ります。" aria-label="説明">i</button> <span class="iu"><input type="number" class="yen" id="wage" inputmode="numeric" min="0" placeholder="例 1100"> 円</span></label>
+      <div class="ch" id="wq"></div>
+      <div class="dw">1日<select id="d-h" data-nosave aria-label="1日に働く時間"></select>×週<select id="d-n" data-nosave aria-label="1週間に働く日数"></select><label style="display:inline-flex;gap:3px;flex-wrap:nowrap;font-size:.86rem">＝<input type="number" class="yen" id="hours" style="width:50px;padding:4px;font-size:1.05rem;text-align:center" inputmode="decimal" min="0" step="0.5" placeholder="15" aria-label="1週間に働く時間">時間</label> <button type="button" class="i" data-tip="1日に何時間・週に何日働くかをえらぶと、1週間の時間が出ます。日によってちがう人は、1週間の合計の時間を直接入れてもOKです。休憩時間は入れません。" aria-label="説明">i</button></div>
     </div>
-    <label style="margin-top:8px">1か月の交通費（これからの月） <button type="button" class="i" data-tip="これから先の月にもらう予定の交通費です。空欄なら0円として、残りの月で働ける金額を計算します。" aria-label="説明">i</button> <input type="number" id="r-fare" inputmode="numeric" min="0" placeholder="0" style="width:7em"> 円</label>
+    <div id="m-month" class="in0" hidden>
+      <label>月の給料（額面） <button type="button" class="i" data-tip="税金などが引かれる前の金額（給与明細の「支給額」）です。月によってちがう人は平均を入れてください。交通費は入れません。8万円なら「8」だけでも「80000」でもOKです。" aria-label="説明">i</button> <span class="iu"><input type="text" class="yen" id="monthly" inputmode="decimal" autocomplete="off" placeholder="例 8万"> 円</span></label>
+      <span class="rd" id="rd-m"></span>
+      <div class="ch" id="mq"><button type="button" data-v="50000">5万</button><button type="button" data-v="70000">7万</button><button type="button" data-v="80000">8万</button><button type="button" data-v="100000">10万</button><button type="button" data-v="120000">12万</button></div>
+    </div>
+    <div id="m-year" class="in0" hidden>
+      <label>1年の給料（1〜12月の合計） <button type="button" class="i" data-tip="1月から12月までにもらう給料の合計（交通費をのぞく、額面）です。税金の壁はこの金額で決まります。120万円なら「120」だけでもOKです。" aria-label="説明">i</button> <span class="iu"><input type="text" class="yen" id="yearly" inputmode="decimal" autocomplete="off" placeholder="例 120万"> 円</span></label>
+      <span class="rd" id="rd-y"></span>
+    </div>
   </div>
-  <label>12月31日時点の年齢 <button type="button" class="i" data-tip="その年の12月31日に何歳かを入れます。19〜22歳は親の税金の控除が大きく、壁の金額がちがいます。" aria-label="説明">i</button> <input type="number" id="age" inputmode="numeric" min="15" max="99" placeholder="例: 20"> 歳</label>
-  <label><input type="checkbox" id="parent" checked> 親（家族）の扶養に入っている <button type="button" class="i" data-tip="親や家族の税金・健康保険の「扶養」に入っている人はチェックします。一人暮らしでも、親が仕送りしていれば扶養に入っていることが多いです。" aria-label="説明">i</button></label>
-  <label><input type="checkbox" id="student" checked> 学生（昼間の大学・専門・高校など） <button type="button" class="i" data-tip="学生だと「勤労学生控除」が使え、さらに106万円の壁（勤め先の社会保険）は原則関係なくなります。夜間・通信制の学生は対象外のことがあります。" aria-label="説明">i</button></label>
+  <div id="p-rec" class="in0" hidden>
+    <div class="yn" id="yn" hidden><button type="button" id="y-p" aria-label="前の年">◀</button><span id="r-yr"></span><button type="button" id="y-n" aria-label="次の年">▶</button></div>
+    <div class="ttl"><b id="q-t"></b> <button type="button" class="i" data-tip="その月に振りこまれた給料の、税金などが引かれる前の金額（給与明細の「支給額」）です。働いた月ではなく、もらった月に入れます。12月に働いた分が1月払いなら、来年の分になります。交通費は入れません。8万2千円なら「8.2」だけでも「82000」でもOKです。" aria-label="説明">i</button></div>
+    <div class="iu"><input type="text" class="yen" id="q-g" data-nosave inputmode="decimal" autocomplete="off" enterkeyhint="done" placeholder="例 82000" aria-label="もらった給料"> 円 <button type="button" id="q-ok">入れる</button></div>
+    <span class="rd" id="rd-q" hidden></span>
+    <div class="ch" id="qq"></div>
+    <label style="font-size:.88rem">その月の交通費 <span class="iu"><input type="text" id="q-c" data-nosave inputmode="decimal" autocomplete="off" placeholder="0" style="width:6em" aria-label="その月の交通費"> 円</span> <button type="button" class="i" data-tip="その月にもらった通勤の交通費です。税金の壁には入りませんが、親の健康保険の扶養（130万円・150万円）の判定には入ります。ない人は空欄でOKです。" aria-label="説明">i</button></label>
+  </div>
 </div>
 
+<div class="stk">
+<div class="big" id="big">
+  <div class="two">
+    <div><div class="n" id="o-left">—</div><div class="l"><span id="l-left">次の壁まで</span> <button type="button" class="i" data-tip="えらんだ壁まで、あと何円かせげるかです。赤い字は、こえてしまった金額です。" aria-label="説明">i</button></div></div>
+    <div id="b-est"><div class="n" id="o-year">—</div><div class="l">年収の見込み <button type="button" class="i" data-tip="1年間（1〜12月）の給料の見込みです。交通費はふくみません。税金の壁はこの金額でくらべます。" aria-label="説明">i</button></div></div>
+    <div id="b-rec" hidden><div class="n" id="r-per">—</div><div class="l">1か月あたりの上限 <button type="button" class="i" data-tip="「あと働ける金額」を、これから働ける月の数（今月より後の空欄の月と、まだ入れていない今月）で割った金額です。毎月これ以下にすれば、その壁をこえません。" aria-label="説明">i</button></div></div>
+  </div>
+  <p id="o-hint" aria-live="polite"></p>
+  <div class="aims"><span style="font-size:.84rem;font-weight:700;white-space:nowrap">🎯 めざす壁</span><button type="button" class="i" data-tip="「この金額はこえたくない」という壁をえらびます。えらんだ壁まであといくらかが、いつもここに出ます。「自動」は、まだこえていない中でいちばん近い壁です。どれをえらべばいいか迷ったら、下の「年収の壁チェック」に、こえると何が起きるかが書いてあります。" aria-label="説明">i</button><span id="am" style="display:flex;gap:5px"></span></div>
+</div>
+
+<div class="opts" id="p-rec2" hidden>
+  <div class="ttl"><b>月をえらんで見る・直す</b> <button type="button" class="i" data-tip="月を押すと、上の入力らんがその月になります。色のついた月は、もう入れた月です。" aria-label="説明">i</button></div>
+    <div class="mg" id="mg"></div>
+    <details class="more" id="tb"><summary>▼ 12か月の表でまとめて入れる</summary>
+    <p class="note" style="margin:0 0 6px">給与明細を見ながら、<b>もらった</b>月に入れます。まだ来ていない月は空欄のままにします（空欄の月は「0円」、今月より後の空欄は「これから働ける月」として数えます）。</p>
+    <div class="rec">
+      <div class="rh"><span>月</span><span>給料（額面） <button type="button" class="i" data-tip="その月に振りこまれた給料の、税金などが引かれる前の金額（給与明細の「支給額」）です。働いた月ではなく、もらった月に入れます。12月に働いた分が1月払いなら、来年の分になります。交通費は入れません。" aria-label="説明">i</button></span><span>交通費 <button type="button" class="i" data-tip="その月にもらった通勤の交通費です。税金の壁には入りませんが、親の健康保険の扶養（130万円・150万円）の判定には入ります。ない人は空欄でOKです。" aria-label="説明">i</button></span></div>
+      <div class="rr"><span>1月</span><input type="number" data-nosave id="r-g1" inputmode="numeric" min="0" placeholder="0" aria-label="1月の給料"><input type="number" data-nosave id="r-c1" inputmode="numeric" min="0" placeholder="0" aria-label="1月の交通費"></div>
+      <div class="rr"><span>2月</span><input type="number" data-nosave id="r-g2" inputmode="numeric" min="0" placeholder="0" aria-label="2月の給料"><input type="number" data-nosave id="r-c2" inputmode="numeric" min="0" placeholder="0" aria-label="2月の交通費"></div>
+      <div class="rr"><span>3月</span><input type="number" data-nosave id="r-g3" inputmode="numeric" min="0" placeholder="0" aria-label="3月の給料"><input type="number" data-nosave id="r-c3" inputmode="numeric" min="0" placeholder="0" aria-label="3月の交通費"></div>
+      <div class="rr"><span>4月</span><input type="number" data-nosave id="r-g4" inputmode="numeric" min="0" placeholder="0" aria-label="4月の給料"><input type="number" data-nosave id="r-c4" inputmode="numeric" min="0" placeholder="0" aria-label="4月の交通費"></div>
+      <div class="rr"><span>5月</span><input type="number" data-nosave id="r-g5" inputmode="numeric" min="0" placeholder="0" aria-label="5月の給料"><input type="number" data-nosave id="r-c5" inputmode="numeric" min="0" placeholder="0" aria-label="5月の交通費"></div>
+      <div class="rr"><span>6月</span><input type="number" data-nosave id="r-g6" inputmode="numeric" min="0" placeholder="0" aria-label="6月の給料"><input type="number" data-nosave id="r-c6" inputmode="numeric" min="0" placeholder="0" aria-label="6月の交通費"></div>
+      <div class="rr"><span>7月</span><input type="number" data-nosave id="r-g7" inputmode="numeric" min="0" placeholder="0" aria-label="7月の給料"><input type="number" data-nosave id="r-c7" inputmode="numeric" min="0" placeholder="0" aria-label="7月の交通費"></div>
+      <div class="rr"><span>8月</span><input type="number" data-nosave id="r-g8" inputmode="numeric" min="0" placeholder="0" aria-label="8月の給料"><input type="number" data-nosave id="r-c8" inputmode="numeric" min="0" placeholder="0" aria-label="8月の交通費"></div>
+      <div class="rr"><span>9月</span><input type="number" data-nosave id="r-g9" inputmode="numeric" min="0" placeholder="0" aria-label="9月の給料"><input type="number" data-nosave id="r-c9" inputmode="numeric" min="0" placeholder="0" aria-label="9月の交通費"></div>
+      <div class="rr"><span>10月</span><input type="number" data-nosave id="r-g10" inputmode="numeric" min="0" placeholder="0" aria-label="10月の給料"><input type="number" data-nosave id="r-c10" inputmode="numeric" min="0" placeholder="0" aria-label="10月の交通費"></div>
+      <div class="rr"><span>11月</span><input type="number" data-nosave id="r-g11" inputmode="numeric" min="0" placeholder="0" aria-label="11月の給料"><input type="number" data-nosave id="r-c11" inputmode="numeric" min="0" placeholder="0" aria-label="11月の交通費"></div>
+      <div class="rr"><span>12月</span><input type="number" data-nosave id="r-g12" inputmode="numeric" min="0" placeholder="0" aria-label="12月の給料"><input type="number" data-nosave id="r-c12" inputmode="numeric" min="0" placeholder="0" aria-label="12月の交通費"></div>
+    </div>
+    </details>
+</div>
+
+<div class="opts">
+  <div class="ttl">12月31日に何歳？ <button type="button" class="i" data-tip="その年の12月31日時点の年齢です。19〜22歳は親の税金や健康保険の壁が高くなります。17歳以下は、住民税の壁が高くなります。" aria-label="説明">i</button><input type="number" id="age" min="0" max="99" hidden></div>
+  <div class="ch" id="aq"><button type="button" data-v="17">17歳以下</button><button type="button" data-v="18">18歳</button><button type="button" data-v="20">19〜22歳</button><button type="button" data-v="23">23歳以上</button></div>
+  <label><input type="checkbox" id="parent" checked> 親（家族）の扶養に入っている <button type="button" class="i" data-tip="親や家族の税金・健康保険の「扶養」に入っている人はチェックします。一人暮らしでも、親が仕送りしていれば扶養に入っていることが多いです。" aria-label="説明">i</button></label>
+  <label><input type="checkbox" id="student" checked> 学生（昼間の大学・専門・高校など） <button type="button" class="i" data-tip="学生だと「勤労学生控除」が使え、さらに勤め先の社会保険（週20時間の壁）は原則関係なくなります。夜間・通信制の学生は対象外のことがあります。" aria-label="説明">i</button></label>
+  <label id="l-c1">交通費（1か月） <button type="button" class="i" data-tip="お店からもらう通勤の交通費です。税金の壁（178万円など）には入りませんが、社会保険の壁（130万円など）には入ります。ない人は空欄で大丈夫です。" aria-label="説明">i</button> <span class="iu"><input type="number" id="commute" inputmode="numeric" min="0" placeholder="0" style="width:7em"> 円</span></label>
+  <label id="l-c2" hidden>交通費（1か月） <button type="button" class="i" data-tip="お店からもらう通勤の交通費です。税金の壁には入りませんが、社会保険の壁には入ります。" aria-label="説明">i</button> <span class="iu"><input type="number" id="commute2" inputmode="numeric" min="0" placeholder="0" style="width:7em"> 円</span></label>
+  <label id="l-c3" hidden>これからの月の交通費（1か月） <button type="button" class="i" data-tip="これから先の月にもらう予定の交通費です。空欄なら0円として、残りの月で働ける金額を計算します。" aria-label="説明">i</button> <span class="iu"><input type="number" id="r-fare" inputmode="numeric" min="0" placeholder="0" style="width:7em"> 円</span></label>
+  <label id="l-w" hidden>時給 <button type="button" class="i" data-tip="入れておくと、壁まであと何時間働けるかも出ます。「見込みで計算」の時給と同じものです。" aria-label="説明">i</button> <span class="iu"><input type="number" id="r-w" data-nosave inputmode="numeric" min="0" placeholder="例 1100" style="width:7em"> 円</span></label>
+</div>
+
+</div>
 <div class="stats" id="s-est">
-  <div class="stat"><div class="n" id="o-year">0円</div><div class="l">年収の見込み <button type="button" class="i" data-tip="1年間（1〜12月）の給料の見込みです。交通費はふくみません。税金の壁はこの金額でくらべます。" aria-label="説明">i</button></div></div>
   <div class="stat"><div class="n" id="o-month">0円</div><div class="l">月の平均 <button type="button" class="i" data-tip="年収の見込みを12で割った、1か月あたりの給料です。" aria-label="説明">i</button></div></div>
-  <div class="stat"><div class="n" id="o-left">-</div><div class="l">次の壁まで <button type="button" class="i" data-tip="まだ超えていない壁のうち、一番近い壁まであと何円かせげるかです。時給を入れた人は、あと何時間働けるかも出ます。" aria-label="説明">i</button></div></div>
+  <div class="stat"><div class="n" id="o-cap">—</div><div class="l">月にいくらまで？ <button type="button" class="i" data-tip="1年を通して働くとき、毎月の給料をこの金額までにすれば、めざす壁をこえません。社会保険の壁のときは、交通費を引いた金額です。" aria-label="説明">i</button></div></div>
 </div>
 <div class="stats" id="s-rec" hidden>
-  <div class="stat"><div class="n" id="r-sum">0円</div><div class="l">今年もらった給料 <button type="button" class="i" data-tip="記録した月の給料の合計です（交通費はふくみません）。税金の壁はこの金額でくらべます。" aria-label="説明">i</button></div></div>
-  <div class="stat"><div class="n" id="r-left">-</div><div class="l">今年あと働ける金額 <button type="button" class="i" data-tip="まだ超えていない壁のうち一番近い壁まで、今年あといくらもらっても大丈夫かです。" aria-label="説明">i</button></div></div>
-  <div class="stat"><div class="n" id="r-per">-</div><div class="l">1か月あたりの上限 <button type="button" class="i" data-tip="「あと働ける金額」を、これから働ける月の数（今月より後の空欄の月と、まだ入れていない今月）で割った金額です。毎月これ以下にすれば、その壁を超えません。" aria-label="説明">i</button></div></div>
+  <div class="stat"><div class="n" id="r-sum">0円</div><div class="l"><span id="l-sum">今年もらった給料</span> <button type="button" class="i" data-tip="記録した月の給料の合計です（交通費はふくみません）。税金の壁はこの金額でくらべます。" aria-label="説明">i</button></div></div>
   <div class="stat"><div class="n" id="r-pace">0円</div><div class="l">このペースだと年末に <button type="button" class="i" data-tip="記録した月の平均の給料を、これから働ける月にもらい続けたときの、1年の合計の見込みです。" aria-label="説明">i</button></div></div>
 </div>
-<p class="note" id="o-hint"></p>
 <div id="chart-box" hidden>
-  <h2>今年の給料のグラフ <button type="button" class="i" data-tip="濃い棒は、その月までにもらった給料の合計（累計）です。うすい棒は、今のペースで働いたときの見込みです。横の点線が年収の壁で、棒が線に届いたら壁を超えます。交通費はふくみません。" aria-label="説明">i</button></h2>
-  <div class="chart"><svg id="chart" viewBox="0 0 340 230" role="img" aria-label="今年の給料の累計と年収の壁のグラフ"></svg></div>
+  <h2><span id="c-t">今年の給料のグラフ</span> <button type="button" class="i" data-tip="濃い棒は、その月までにもらった給料の合計（累計）です。うすい棒は、今のペースで働いたときの見込みです。横の点線が年収の壁で、棒が線に届いたら壁を超えます。交通費はふくみません。" aria-label="説明">i</button></h2>
+  <div class="chart"><svg id="chart" viewBox="0 0 340 230" role="img" aria-label="給料の累計と年収の壁のグラフ"></svg></div>
   <p class="note" style="margin-top:4px">■ もらった給料の累計　<span style="opacity:.45">■</span> このペースの見込み　┄ 年収の壁</p>
 </div>
 
-<h2>年収の壁チェック <button type="button" class="i" data-tip="緑はまだ大丈夫、黄色はあと少し（10万円以内）、赤は超えています。それぞれの壁を超えると何が起きるかも書いてあります。" aria-label="説明">i</button></h2>
+<h2>年収の壁チェック <button type="button" class="i" data-tip="緑はまだ大丈夫、黄色はあと少し（10万円以内）、赤は超えています。それぞれの壁を超えると何が起きるかも書いてあります。青いわくが、いまめざしている壁です。" aria-label="説明">i</button></h2>
 <div class="walls" id="walls"></div>
-<p class="note">※2026年（令和8年分）の所得税のルールと、2026年12月時点の社会保険のルールにもとづく目安です。アルバイトの給料だけの場合で計算しています。住民税は住んでいる市区町村で少しちがいます。正確なことは勤め先・親の会社・市区町村・税務署で確認してください。</p>
+<p class="note">※所得税は2026年・2027年分（令和8・9年分）、住民税はその翌年度分、社会保険は2026年12月時点のルールにもとづく目安です。アルバイトの給料だけの場合で計算しています。住民税は住んでいる市区町村で少しちがいます。正確なことは勤め先・親の会社・市区町村・税務署で確認してください。</p>
 
 <div class="ad">広告スペース</div>
 <section class="guide">
 <h2>使い方</h2>
-<p>時給と1週間に働く時間を入れると、1年間でいくらかせぐことになるか（<mark class="t">年収の見込み</mark>）を計算し、税金や社会保険の「年収の壁」まであといくらか、あと何時間働けるかを表示します。月の給料や、1年分の合計がわかっている人は「入れ方」を切りかえてください。12月31日時点の年齢と、親の<mark class="t">扶養</mark>に入っているか、学生かどうかを選ぶと、<mark class="k">自分に関係のある壁だけが出てきます</mark>。</p>
-<p><mark class="t">「年収の壁」</mark>とは、その金額を超えると税金がかかり始めたり、親の税金が増えたり、自分で健康保険や年金を払うことになったりする境目のことです。2025年と2026年の税制改正で、<mark class="t">所得税</mark>がかからない上限は<b>103万円</b>から<b>160万円</b>、<mark class="k">さらに2026年分からは178万円に上がりました</mark>。親の<mark class="t">扶養控除</mark>の条件も、給料だけなら年収<b>136万円以下</b>に広がっています。</p>
-<p>とくに19〜22歳の人は「<mark class="t">特定親族特別控除</mark>」という仕組みがあり、<b>年収159万円まで</b>は親の控除が満額のまま、それを超えても197万円までは少しずつ減るだけです。いっぽう、<mark class="t">社会保険</mark>（親の健康保険の扶養）の壁は<mark class="k">税金とは別</mark>で、ふつうは<b>130万円</b>、19〜22歳は<b>150万円</b>です。<mark class="k">こちらは交通費もふくめた金額</mark>で、1年の見込みで判断されるので、月の給料が大きく増えた月が続くと注意が必要です。</p>
-<p>「<b>📊 毎月の記録</b>」タブでは、給与明細を見ながら1月から12月まで<mark class="t">もらった給料</mark>を月ごとに入れていくと、今年すでにいくらもらったか、<mark class="k">年末までにあといくら・1か月あたりいくらまでなら壁を超えないか</mark>がわかります。グラフでは、もらった給料の<mark class="t">累計</mark>を濃い棒、今のペースで働き続けたときの見込みをうすい棒で表し、壁の金額を点線で引いています。税金の壁は「働いた月」ではなく「<mark class="t">もらった月</mark>」で数えるので、12月に働いた分が1月に振りこまれる人は来年の分になる点に気をつけてください。入れた記録は、このスマホのブラウザの中だけに保存できます。</p>
+<p>時給と1週間に働く時間を入れると（ボタンと「1日〇時間 × 週〇日」でえらぶだけでもOK）、1年間でいくらかせぐことになるか（<mark class="t">年収の見込み</mark>）を計算し、税金や社会保険の「年収の壁」まであといくらか、あと何時間働けるかを表示します。月の給料や、1年分の合計がわかっている人は<b>月の給料から</b>・<b>年収から</b>に切りかえてください。12月31日時点の年齢と、親の<mark class="t">扶養</mark>に入っているか、学生かどうかを選ぶと、<mark class="k">自分に関係のある壁だけが出てきます</mark>。「130万円だけはこえたくない」のように決まっている人は、<b>🎯 めざす壁</b>でえらぶと、週に何時間・月にいくらまで働けるかがいつも上に出ます。</p>
+<p><mark class="t">「年収の壁」</mark>とは、その金額を超えると税金がかかり始めたり、親の税金が増えたり、自分で健康保険や年金を払うことになったりする境目のことです。2025年と2026年の税制改正で、<mark class="t">所得税</mark>がかからない上限は<b>103万円</b>から<b>160万円</b>、<mark class="k">さらに2026年分からは178万円に上がりました</mark>（2027年分も同じです）。<mark class="t">住民税</mark>がかかり始める金額も、2026年の収入からは約110万円から<b>約119万円</b>に上がっています。親の<mark class="t">扶養控除</mark>の条件も、給料だけなら年収<b>136万円以下</b>に広がっています。</p>
+<p>とくに19〜22歳の人は「<mark class="t">特定親族特別控除</mark>」という仕組みがあり、<b>年収159万円まで</b>は親の控除が満額のまま、それを超えても197万円までは少しずつ減るだけです。いっぽう、<mark class="t">社会保険</mark>（親の健康保険の扶養）の壁は<mark class="k">税金とは別</mark>で、ふつうは<b>130万円</b>、19〜22歳は<b>150万円</b>です。<mark class="k">こちらは交通費もふくめた金額</mark>で、1年の見込みで判断されるので、月の給料が大きく増えた月が続くと注意が必要です。2026年4月からは、働く時間がはっきり決まっている人は、労働条件通知書などの契約の内容で判断されることもあります。</p>
+<p>学生でない人には、勤め先の社会保険の壁もあります。以前は「月8.8万円以上（<mark class="t">106万円の壁</mark>）」という条件がありましたが、<mark class="k">2026年10月になくなり、いまは「週20時間以上」働くかどうかが目安です</mark>（従業員51人以上の会社などの場合）。</p>
+<p>「<b>📊 毎月の記録</b>」タブでは、<mark class="t">もらった給料</mark>を入れて<b>入れる</b>を押すだけで、次の空いている月に進みます。先月と同じなら<b>前と同じ</b>を押すだけです。今年すでにいくらもらったか、<mark class="k">年末までにあといくら・1か月あたりいくらまでなら壁を超えないか</mark>がわかります。グラフでは、もらった給料の<mark class="t">累計</mark>を濃い棒、今のペースで働き続けたときの見込みをうすい棒で表し、壁の金額を点線で引いています。税金の壁は「働いた月」ではなく「<mark class="t">もらった月</mark>」で数えるので、12月に働いた分が1月に振りこまれる人は来年の分になる点に気をつけてください。年が変わると新しい年の記録が始まり、前の年は◀で見られます。入れた記録は、このスマホのブラウザの中だけに保存できます。</p>
 <p><mark class="k">このツールの結果は目安です。</mark>ほかに収入がある人や、家族の事情によって変わることがあります。税金は毎年のように見直されているので、<mark class="k">大事な判断の前には勤め先や親の会社、市区町村の窓口で確認してください</mark>。</p>
 </section>
 <div id="related"></div>
 </main>
 <dialog id="howto" class="help">
   <h2>かんたん使い方</h2>
-  <ol><li>時給と、1週間に働く時間を入れます（月の給料や年収で入れることもできます）。入れなかった項目は0として計算します。</li><li>12月31日時点の年齢、扶養に入っているか、学生かを選びます。</li><li>年収の見込みと、それぞれの壁まであといくら・あと何時間かが下に出ます。給与明細があるときは「📊 毎月の記録」タブで月ごとに入れると、今年あといくら働けるかがグラフで見られます。</li></ol>
-  <div class="tips">💡 緑＝まだ大丈夫、黄色＝あと少し、赤＝超えています。2026年（令和8年分）のルールで計算しています。</div>
+  <ol><li>時給と、1週間に働く時間をえらびます（月の給料や年収でもOK）。入れなかった項目は0として計算します。</li><li>12月31日に何歳か、扶養に入っているか、学生かをえらびます。</li><li>壁まであといくら・週に何時間までかが、上のわくに出ます。こえたくない壁が決まっていたら「🎯 めざす壁」でえらびます。もらった給料がわかる人は「📊 毎月の記録」で月ごとに入れると、今年の残りがわかります。</li></ol>
+  <div class="tips">💡 緑＝まだ大丈夫、黄色＝あと少し、赤＝超えています。2026年・2027年のルールで計算しています。</div>
   <button class="close">閉じる</button>
 </dialog>
+<div id="toast" role="status" hidden><span id="tm"></span><button type="button" id="tu">元にもどす</button></div>
 <footer>© べんりツール箱</footer>
 <script>
 const $=id=>document.getElementById(id);
 const yen=n=>Math.round(n).toLocaleString()+'円';
-const man=n=>(n/10000).toLocaleString()+'万円';
+const man=n=>(n/10000).toLocaleString('ja-JP',{maximumFractionDigits:1})+'万';
+// 金額の読みとり: 「8.2万」「82,000」「８」も読む。小さい数字だけなら「万円」とみなす（lim 未満）
+function money(t,lim){t=String(t).normalize('NFKC').replace(/[,\s円¥、]/g,'');
+  const w=t.match(/^(\d*\.?\d+)万(\d*)/);if(w)return Math.round(+w[1]*10000+(+w[2]||0));
+  const v=parseFloat(t);if(!(v>0))return 0;return Math.round(v<lim?v*10000:v)}
+const LIM={monthly:200,yearly:1000};
+// v=金額の壁（2026・2027年＝令和8・9年分）。b: tax=交通費をふくまない1〜12月の給料、si=交通費をふくむ見込み。w20 だけは金額でなく時間の壁
 function walls(age,parent,student){
-  const tok=age>=19&&age<=22,w=[];
-  // 税金（交通費をふくまない、1〜12月の給料）
-  w.push({v:1100000,b:'tax',n:'住民税がかかり始める（約110万円）',s:'自分に住民税がかかり始めます（翌年の6月ごろから）。金額は住む市区町村で少しちがいます。'+(student?'学生は勤労学生控除の手続きをすると、約135万円までかからないことが多いです。':''),tip:'住民税は市区町村の税金です。多くの地域で給料が約110万円を超えるとかかり始めます。地域によっては少し低いこともあります。'});
-  if(parent&&!tok)w.push({v:1360000,b:'tax',n:'親の扶養控除が外れる（136万円）',s:'親の税金が増えます（親の年収によって年に数万円〜十数万円）。',tip:'19〜22歳以外の人は、給料が136万円を超えると親の「扶養控除」が使えなくなり、親の税金が増えます。2026年分から123万円→136万円に上がりました。'});
+  const tok=age>=19&&age<=22,ko=age>0&&age<=17,w=[];
+  if(ko)w.push({id:'jumin',v:2090000,b:'tax',n:'住民税がかかり始める（約209万円）',s:'17歳以下の人は、ここまで自分の住民税がかかりません。',tip:'次の年の1月1日に18歳未満の人は、所得135万円（給料だけなら約209万円）まで住民税がかかりません。'});
+  else w.push({id:'jumin',v:1190000,b:'tax',n:'住民税がかかり始める（約119万円）',s:'自分に住民税がかかり始めます（翌年の6月ごろから）。市区町村によっては約112万円からのこともあります。'+(student?'こえても、学生は勤労学生控除の手続きをすると、約143万円までは年5,000円くらいですみます。':''),tip:'住民税は市区町村の税金です。2026年の収入からは、多くの地域で給料が約119万円をこえるとかかり始めます（2025年の収入までは約110万円でした）。'});
+  if(parent&&!tok)w.push({id:'fuyo',v:1360000,b:'tax',n:'親の扶養控除が外れる（136万円）',s:'親の税金が増えます（親の年収によって年に数万円〜十数万円）。',tip:'19〜22歳以外の人は、給料が136万円を超えると親の「扶養控除」が使えなくなり、親の税金が増えます。2026年分から123万円→136万円に上がりました。'});
   if(parent&&tok){
-    w.push({v:1590000,b:'tax',n:'親の控除が減り始める（159万円）',s:'ここまでは親の控除が満額。超えると197万円まで少しずつ減ります。',tip:'19〜22歳は「特定親族特別控除」があり、給料159万円までは親の控除（所得税63万円）が満額のままです。'});
-    w.push({v:1970000,b:'tax',n:'親の控除がなくなる（197万円）',s:'親の控除がゼロになります。',tip:'給料が197万円を超えると、親の特定親族特別控除がなくなります。'});
+    w.push({id:'toku1',v:1590000,b:'tax',n:'親の控除が減り始める（159万円）',s:'ここまでは親の控除が満額。超えると197万円まで少しずつ減ります。',tip:'19〜22歳は「特定親族特別控除」があり、給料159万円までは親の控除（所得税63万円）が満額のままです。'});
+    w.push({id:'toku2',v:1970000,b:'tax',n:'親の控除がなくなる（197万円）',s:'親の控除がゼロになります。',tip:'給料が197万円を超えると、親の特定親族特別控除がなくなります。'});
   }
-  if(student)w.push({v:1630000,b:'tax',n:'勤労学生控除が使えなくなる（163万円）',s:'このラインまでは勤労学生控除で住民税を減らしたり、0にできたりします。',tip:'勤労学生控除は、給料が163万円以下の学生が年末調整や確定申告で使える控除です。主に住民税を減らすのに役立ちます。'});
-  w.push({v:1780000,b:'tax',n:'所得税がかかり始める（178万円）',s:'自分に所得税がかかります（超えた分の約5%）。',tip:'2026年分から、給料だけの人は178万円まで所得税がかかりません（基礎控除104万円＋給与所得控除74万円）。'});
-  // 社会保険（交通費をふくむ見込み）
-  if(parent)w.push({v:tok?1500000:1300000,b:'si',n:tok?'親の健康保険の扶養から外れる（150万円）':'親の健康保険の扶養から外れる（130万円）',s:'自分で国民健康保険・国民年金などに入ることになり、年に数十万円の負担になることがあります。',tip:tok?'親が会社員・公務員の場合、19〜22歳は交通費をふくめた年収の見込みが150万円以上になると、親の健康保険の扶養から外れます（2025年10月から）。':'親が会社員・公務員の場合、交通費をふくめた年収の見込みが130万円以上になると、親の健康保険の扶養から外れます。'});
-  if(!student)w.push({v:1060000,b:'si',n:'勤め先の社会保険に入る（約106万円）',s:'週20時間以上・月8.8万円以上などの条件で、勤め先の健康保険・厚生年金に入ります。保険料が給料から引かれます。',tip:'従業員51人以上の会社などで、週20時間以上・月8.8万円以上・2か月を超えて働く見込みなどの条件を満たすと、勤め先の社会保険に入ります。昼間の学生は原則として対象外です。'});
-  return w.sort((a,b)=>a.v-b.v);
+  if(student)w.push({id:'kinro',v:1630000,b:'tax',n:'勤労学生控除が使えなくなる（163万円）',s:'このラインまでは勤労学生控除で住民税を減らせます。',tip:'勤労学生控除は、給料が163万円以下の学生が年末調整や確定申告で使える控除です。主に住民税を減らすのに役立ちます。'});
+  w.push({id:'shotoku',v:1780000,b:'tax',n:'所得税がかかり始める（178万円）',s:'自分に所得税がかかります（超えた分の約5%）。',tip:'2026年分から、給料だけの人は178万円まで所得税がかかりません（基礎控除104万円＋給与所得控除74万円）。2027年分も同じです。'});
+  if(parent)w.push({id:'si',v:tok?1500000:1300000,b:'si',n:tok?'親の健康保険の扶養から外れる（150万円）':'親の健康保険の扶養から外れる（130万円）',s:'自分で国民健康保険・国民年金などに入ることになり、年に数十万円の負担になることがあります。',tip:(tok?'親が会社員・公務員の場合、19〜22歳は交通費をふくめた年収の見込みが150万円以上になると、親の健康保険の扶養から外れます（2025年10月から）。':'親が会社員・公務員の場合、交通費をふくめた年収の見込みが130万円以上になると、親の健康保険の扶養から外れます。')+'1〜12月の合計ではなく「これから1年の見込み」で見られるので、最後は親の会社に確認してください。'});
+  if(!student)w.push({id:'w20',v:0,o:1060000,b:'si',n:'勤め先の社会保険に入る（週20時間）',s:'従業員51人以上の会社などで週20時間以上働くと、勤め先の健康保険・厚生年金に入り、保険料が給料から引かれます。',tip:'週20時間以上・2か月を超えて働く見込みなどの条件を満たすと、勤め先の社会保険に入ります。以前の「月8.8万円以上（106万円の壁）」の条件は、2026年10月になくなりました。昼間の学生は原則として対象外です。'});
+  return w.sort((a,b)=>(a.o||a.v)-(b.o||b.v));
 }
-let tab='est';
-const NOW=new Date(),CM=NOW.getMonth()+1;
-$('r-yr').textContent=NOW.getFullYear()+'年';
-const rv=id=>{const v=$(id).value.trim();return v===''?null:Math.max(0,+v||0)};
+const KEY='benri-nenshu-v1',NOW=new Date(),NY=NOW.getFullYear();
+const E12=()=>Array(12).fill(null),cln=a=>E12().map((_,i)=>{const v=a&&a[i];return v===null||v===undefined||v===''||!isFinite(+v)?null:Math.max(0,+v)});
+// 記録は年ごと: st.y[2026]={g:[給料12か月],c:[交通費12か月]}（null は空欄）
+let st={y:{},aim:'',w:[],tab:''};
+try{const v=JSON.parse(localStorage.getItem(KEY));
+  if(v&&v.y){for(const k in v.y)if(/^\d{4}$/.test(k))st.y[k]={g:cln(v.y[k].g),c:cln(v.y[k].c)};st.aim=v.aim||'';st.w=(v.w||[]).filter(x=>x>0);st.tab=v.tab||''}
+  else{ // 前の版（年の区別がなかった2026年の記録）を1回だけ引きつぐ
+    const p=JSON.parse(localStorage.getItem('bt-in:nenshu-kabe.html'))||{},a=k=>cln(E12().map((_,i)=>p[k+(i+1)])),g=a('r-g'),c=a('r-c');
+    if(g.concat(c).some(x=>x!==null)){st.y[2026]={g,c};localStorage.setItem(KEY,JSON.stringify(st))}}
+}catch(e){}
+if(!st.y[NY])st.y[NY]={g:E12(),c:E12()};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+let tab='est',Y=NY,Q=1;
+const R=()=>st.y[Y],CM=()=>Y<NY?13:NOW.getMonth()+1; // すぎた年は、全部の月が終わったものとして数える
+const any=y=>st.y[y].g.some(x=>x!==null);
+// 入力欄の中身をプログラムから変える（「入力を覚える」にも伝える）
+function put(id,v){const el=$(id);el.value=v;el.dispatchEvent(new Event('input',{bubbles:true}))}
+const show=v=>v?Math.round(v).toLocaleString():'';
+const nv=id=>Math.max(0,+$(id).value||0);
 function rec(){
-  let sum=0,fare=0,n=0,left=0;
-  for(let i=1;i<=12;i++){
-    const g=rv('r-g'+i),c=rv('r-c'+i);
-    $('r-g'+i).closest('.rr').classList.toggle('now',i===CM);
-    if(g===null&&i>=CM){left++;continue}
-    sum+=g||0;fare+=c||0;if(g!==null)n++;
-  }
-  const ff=rv('r-fare')||0,avg=n?sum/n:0;
-  return{sum,fare,left,avg,pace:sum+avg*left,ff,fareAll:fare+ff*left};
+  let sum=0,fare=0,n=0,left=0;const cm=CM(),d=R();
+  for(let i=1;i<=12;i++){const g=d.g[i-1],c=d.c[i-1];
+    if(g===null&&i>=cm){left++;continue}
+    sum+=g||0;fare+=c||0;if(g!==null)n++}
+  const ff=nv('r-fare'),avg=n?sum/n:0;
+  return{sum,fare,left,avg,n,pace:sum+avg*left,ff,fareAll:fare+ff*left};
 }
+// 社会保険の壁は「以上」で外れるので、ちょうどの金額もだめ
+const room=(w,left)=>w.b==='si'?left-1:left;
+const aimName=w=>man(w.v)+'円';
+let last='';
 function calc(){
-  const mode=$('mode').value;
+  const mode=$('mode').value||'hour',rc=tab==='rec',age=nv('age');
   ['hour','month','year'].forEach(k=>$('m-'+k).hidden=k!==mode);
-  const R=tab==='rec';
-  $('p-est').hidden=$('s-est').hidden=R;$('p-rec').hidden=$('s-rec').hidden=$('chart-box').hidden=!R;
-  let year=0,commute=0,wage=0,r=null;
-  if(R){r=rec();year=r.sum;commute=r.fareAll}
-  else if(mode==='hour'){wage=+$('wage').value||0;year=wage*(+$('hours').value||0)*52;commute=(+$('commute').value||0)*12}
-  else if(mode==='month'){year=(+$('monthly').value||0)*12;commute=(+$('commute2').value||0)*12}
-  else year=+$('yearly').value||0;
-  const age=+$('age').value||0,list=walls(age,$('parent').checked,$('student').checked);
-  $('o-year').textContent=yen(year);
-  $('o-month').textContent=yen(year/12);
+  document.querySelectorAll('#md button[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===mode));
+  $('p-est').hidden=$('s-est').hidden=$('b-est').hidden=rc;$('p-rec').hidden=$('p-rec2').hidden=$('s-rec').hidden=$('chart-box').hidden=$('b-rec').hidden=$('l-c3').hidden=$('l-w').hidden=!rc;
+  $('l-c1').hidden=rc||mode!=='hour';$('l-c2').hidden=rc||mode!=='month';
+  const ab=!age?0:age<=17?17:age===18?18:age<=22?20:23;
+  document.querySelectorAll('#aq button').forEach(b=>b.classList.toggle('on',+b.dataset.v===ab));
+  for(const [id,r] of [['monthly','rd-m'],['yearly','rd-y']]){const v=money($(id).value,LIM[id]);$(r).innerHTML=v?`→ <b>${v.toLocaleString()}円</b> と読みました`:'';$(r).hidden=!v||parseFloat($(id).value.replace(/,/g,''))===v}
+  document.querySelectorAll('#mq button').forEach(b=>b.classList.toggle('on',+b.dataset.v===money($('monthly').value,LIM.monthly)));
+  drawW();
+  let year=0,commute=0,wage=nv('wage'),hours=nv('hours'),r=null;
+  if(rc){r=rec();year=r.sum;commute=r.fareAll;drawM()}
+  else if(mode==='hour'){year=wage*hours*52;commute=nv('commute')*12}
+  else{wage=0;if(mode==='month'){year=money($('monthly').value,LIM.monthly)*12;commute=nv('commute2')*12}
+  else year=money($('yearly').value,LIM.yearly)}
+  const list=walls(age,$('parent').checked,$('student').checked);
   let next=null;
+  list.forEach(w=>{if(!w.v)return;w.base=w.b==='si'?year+commute:year;w.left=w.v-w.base;w.over=w.b==='si'?w.left<=0:w.left<0;
+    if(!w.over&&(!next||w.left<next.left))next=w});
+  const set=list.find(w=>w.v&&w.id===st.aim),A=set||next||list.filter(w=>w.v).pop();
   $('walls').innerHTML=list.map(w=>{
-    // 記録タブ: 税金は今までの給料、社会保険はこれからの交通費もふくめてくらべる
-    const base=w.b==='si'?year+commute:year,left=w.v-base;
-    const over=w.b==='si'?left<=0:left<0;
-    if(!over&&(!next||left<next.left))next={w,left};
-    const paceOver=R&&!over&&r.pace+(w.b==='si'?commute:0)>=w.v;
-    const cls=over?'over':left<=100000||paceOver?'near':'';
-    let st=over?'超えています（'+yen(-left)+'オーバー）':'あと '+yen(left)+(wage?'（約'+Math.floor(left/wage)+'時間）':'');
-    if(R&&!over)st+=r.left?'（1か月 '+yen(Math.floor(left/r.left))+' まで）':'';
-    if(paceOver)st+=' ⚠ このペースだと超えます';
-    return `<div class="wall ${cls}"><div class="t">${w.n} <button type="button" class="i" data-tip="${w.tip}" aria-label="説明">i</button><span class="amt">${w.b==='si'?'社会保険':'税金'}</span></div>
-      <div class="st">${st}</div><div class="s">${w.s}${w.b==='si'?'（交通費もふくめて判定）':''}</div></div>`;
+    let cls,s;
+    if(!w.v){const known=!rc&&mode==='hour'&&hours>0,ov=known&&hours>=20;cls=ov?'over':known&&hours>=18?'near':'';
+      s=known?(ov?`いまは週${hours}時間なので、対象になることがあります`:`いまは週${hours}時間なので、対象外です`):'週20時間未満なら、対象外です'}
+    else{const pv=rc&&!w.over&&r.pace+(w.b==='si'?commute:0),po=rc&&!w.over&&(w.b==='si'?pv>=w.v:pv>w.v);
+      cls=w.over?'over':w.left<=100000||po?'near':'';
+      s=w.over?'超えています（'+yen(-w.left)+'オーバー）':'あと '+yen(w.left)+(wage?'（約'+Math.floor(room(w,w.left)/wage)+'時間）':'');
+      if(rc&&!w.over)s+=r.left?'（1か月 '+yen(Math.floor(room(w,w.left)/r.left))+' まで）':'';
+      if(po)s+=' ⚠ このペースだと超えます'}
+    return `<div class="wall ${cls}${w===A?' aim':''}"><div class="t">${w.n} <button type="button" class="i" data-tip="${w.tip}" aria-label="説明">i</button><span class="amt">${w.b==='si'?'社会保険':'税金'}</span></div>
+      <div class="st">${s}</div><div class="s">${w.s}${w.b==='si'&&w.v?'（交通費もふくめて判定）':''}</div></div>`;
   }).join('');
-  if(R){
+  // めざす壁
+  const mk=['',...list.filter(w=>w.v).map(w=>w.id)],cur=set?st.aim:'',k2=mk.join()+cur+list.map(w=>w.v);
+  if(k2!==last){last=k2;$('am').innerHTML=mk.map(id=>`<button type="button" class="a${id===cur?' on':''}" data-a="${id}">${id?man(list.find(w=>w.id===id).v):'自動'}</button>`).join('');const on=$('am').querySelector('.on'),bx=on.closest('.aims');bx.scrollLeft=cur?on.offsetLeft-bx.offsetLeft-bx.clientWidth/2:0}
+  const empty=rc?!any(Y):!year,near=!A.over&&(A.left<=100000);
+  $('big').className='big'+(empty?'':A.over?' over':near?' near':'');
+  const past=rc&&Y<NY;
+  $('l-left').textContent=A.over?`「${aimName(A)}」をオーバー`:`「${aimName(A)}」まで${rc||empty?'':'あと'}`;
+  $('o-left').innerHTML=empty&&!rc?'—':A.over?'＋'+yen(-A.left):(rc?'<small>あと</small> ':'')+yen(A.left);
+  $('o-year').textContent=empty?'—':yen(year);$('o-month').textContent=yen(year/12);
+  const what={jumin:'住民税',fuyo:'親の扶養控除',toku1:'親の控除が減り始める',toku2:'親の控除がなくなる',kinro:'勤労学生控除',shotoku:'所得税',si:'親の健康保険の扶養'}[A.id];
+  // 1年を通して働くときの、1か月の上限（社会保険は交通費を引く）
+  const mf=rc?(r.ff):commute/12,cap=Math.max(0,Math.floor((room(A,A.v)-(A.b==='si'?mf*12:0))/12));
+  $('o-cap').textContent=yen(cap);
+  let h;
+  if(rc){
+    $('r-yr').textContent=Y+'年の記録';$('yn').hidden=Object.keys(st.y).length<2;
+    $('y-p').disabled=!Object.keys(st.y).some(k=>+k<Y);$('y-n').disabled=Y>=NY;
+    $('l-sum').textContent=past?Y+'年にもらった給料':'今年もらった給料';$('c-t').textContent=past?Y+'年の給料のグラフ':'今年の給料のグラフ';
     $('r-sum').textContent=yen(r.sum);$('r-pace').textContent=yen(r.pace);
-    $('r-left').textContent=next?yen(next.left):'すべて超過';
-    $('r-per').textContent=next&&r.left?yen(Math.floor(next.left/r.left)):'-';
-    $('o-hint').textContent=!next?'表示しているすべての壁を超えています。':
-      '一番近い壁は「'+next.w.n+'」です。'+(r.left?'これから働ける月は'+r.left+'か月なので、1か月あたり約'+yen(Math.floor(next.left/r.left))+'までにすれば超えません。':'今年はもう働ける月が残っていません（今月より後の月が空欄だと、これから働ける月として数えます）。');
-    draw(r,list);return;
+    const per=r.left&&!A.over?Math.floor(room(A,A.left)/r.left):null;
+    $('r-per').textContent=per===null?'—':yen(per);
+    const hr=wage&&!A.over?`（あと約<b>${Math.floor(room(A,A.left)/wage)}時間</b>）`:'';
+    h=past?`${what}の壁：${A.over?'こえました':'こえていません'}。`:
+      A.over?`${what}の壁を、もうこえています。${set?'🎯 で次の壁をえらべます。':''}`:
+      r.left?`これから働ける月は${r.left}か月。毎月 <b>${yen(per)}</b> までなら、${what}の壁をこえません${hr}。`:
+      `今年はこれで終わり。${what}の壁はこえていません。来年は、毎月 <b>${yen(cap)}</b> までならこえません。`;
+    draw(r,list,A);
+  }else{
+    const hw=wage?Math.max(0,Math.floor(((room(A,A.v)-(A.b==='si'?commute:0))/wage/52)*10+1e-9)/10):0;
+    h=mode==='hour'&&wage?`<b>週${hw}時間</b>（月${man(Math.floor(cap/1000)*1000)}円）までなら、${what}の壁をこえません${hours?`。いまは週${hours}時間です`:''}。`:
+      empty?{hour:'時給と時間をえらぶと、壁まであといくらかが出ます。',month:'月の給料を入れると、壁まであといくらかが出ます。',year:'1年の給料を入れると、壁まであといくらかが出ます。'}[mode]:
+      `<b>毎月 ${yen(cap)}</b> までなら、${what}の壁をこえません。`;
   }
-  if(next){$('o-left').textContent=yen(next.left);
-    $('o-hint').textContent='一番近い壁は「'+next.w.n+'」です。'+(wage?'今の時給なら、1年であと約'+Math.floor(next.left/wage)+'時間（1週間あたり約'+(Math.floor(next.left/wage/52*10)/10)+'時間）多く働けます。':'');}
-  else{$('o-left').textContent='すべて超過';$('o-hint').textContent='表示しているすべての壁を超えています。'}
+  if(!age)h+=' <span style="color:#b45309">下で年齢をえらぶと、壁の金額が自分に合います。</span>';
+  $('o-hint').innerHTML=h;
+  S={rc,A,what,year,r,cap,empty};
 }
-// グラフ（SVG・外部ライブラリなし）。濃い棒＝もらった給料の累計、うすい棒＝このペースの見込み、点線＝壁
-function draw(r,list){
-  const W=340,H=230,L=40,T=10,B=22,Rt=6,ph=H-T-B,pw=W-L-Rt,bw=pw/12;
+let S=null;
+// 時給のボタン（自分で入れた時給は前に出して残す）
+const PW=[1100,1200,1300,1500];let wk='';
+function drawW(){const v=nv('wage'),k=st.w.join()+'|'+v;if(k===wk)return;wk=k;
+  $('wq').innerHTML=[...st.w.map(x=>[x,1]),...PW.filter(x=>!st.w.includes(x)).map(x=>[x,0])].slice(0,5).map(([x,m])=>`<button type="button" data-v="${x}" class="${m?'my':''}${x===v?' on':''}">${x.toLocaleString()}円</button>`).join('')}
+$('wq').onclick=e=>{const b=e.target.closest('button');if(b)put('wage',b.dataset.v)};
+$('wage').addEventListener('change',e=>{if(!e.isTrusted)return;setTimeout(()=>{const v=nv('wage');if(v<500||PW.includes(v)||st.w.includes(v))return;st.w=[v,...st.w].slice(0,2);save();calc()},600)});
+// 1日〇時間 × 週〇日
+$('d-h').innerHTML='<option value="">—</option>'+Array.from({length:23},(_,i)=>1+i*.5).map(v=>`<option value="${v}">${v}時間</option>`).join('');
+$('d-n').innerHTML='<option value="">—</option>'+[1,2,3,4,5,6,7].map(v=>`<option value="${v}">${v}日</option>`).join('');
+const dw=()=>{const h=+$('d-h').value,n=+$('d-n').value;if(h&&n)put('hours',h*n)};
+$('d-h').addEventListener('change',dw);$('d-n').addEventListener('change',dw);
+$('hours').addEventListener('input',e=>{const h=+$('d-h').value,n=+$('d-n').value;if(h&&n&&h*n!==nv('hours'))$('d-h').value=$('d-n').value=''});
+$('md').onclick=e=>{const b=e.target.closest('button[data-v]');if(b)put('mode',b.dataset.v)};
+$('mq').onclick=e=>{const b=e.target.closest('button');if(b)put('monthly',show(+b.dataset.v))};
+$('aq').onclick=e=>{const b=e.target.closest('button');if(b)put('age',b.dataset.v)};
+$('am').onclick=e=>{const b=e.target.closest('button');if(b){st.aim=b.dataset.a;save();calc()}};
+for(const id in LIM)$(id).addEventListener('change',()=>{const v=money($(id).value,LIM[id]);if($(id).value!==show(v))put(id,show(v))});
+$('r-w').addEventListener('input',()=>put('wage',$('r-w').value));
+$('wage').addEventListener('input',()=>{if(document.activeElement!==$('r-w'))$('r-w').value=$('wage').value});
+// ---- 毎月の記録 ----
+let undo=null,tt;
+function toast(t,u){undo=u||null;$('tm').textContent=t;$('tu').hidden=!u;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>{$('toast').hidden=true;undo=null},u?8000:3500)}
+$('tu').onclick=()=>{if(undo)undo();undo=null;$('toast').hidden=true};
+// 次に入れる月: 今月までで、最後に入れた月より後の空いている月。なければその前の空き
+function nextM(){const g=R().g,cm=Math.min(12,CM());let l=0;g.forEach((v,i)=>{if(v!==null)l=i+1});
+  for(let i=l+1;i<=cm;i++)if(g[i-1]===null)return i;
+  for(let i=1;i<=cm;i++)if(g[i-1]===null&&g.slice(0,i).some(v=>v!==null))return i;return Math.min(cm,l||cm)}
+function pick(m){Q=m;const d=R();$('q-g').value=d.g[m-1]===null?'':d.g[m-1]?show(d.g[m-1]):'0';$('q-c').value=show(d.c[m-1]||0);rdQ();drawM()}
+const prev=k=>{const a=R()[k];for(let i=Q-2;i>=0;i--)if(a[i])return a[i];if(k==='g'||k==='c'){const p=st.y[Y-1];if(p)for(let i=11;i>=0;i--)if(p[k][i])return p[k][i]}return 0};
+function rdQ(){const t=$('q-g').value,v=money(t,LIM.monthly),d=v&&parseFloat(t.replace(/,/g,''))!==v;$('rd-q').hidden=!d;if(d)$('rd-q').innerHTML=`→ <b>${yen(v)}</b> と読みました`}
+let mk1='';
+function drawM(){const d=R(),cm=CM(),pg=prev('g'),pc=prev('c'),k=JSON.stringify([d,Q,Y,pg,pc]);if(k===mk1)return;mk1=k;
+  $('q-t').textContent=`${Y===NY?'':Y+'年'}${Q}月にもらった給料（額面）`;
+  $('q-ok').textContent=d.g[Q-1]===null?'入れる':'直す';
+  $('qq').innerHTML=(pg?`<button type="button" data-g="${pg}" data-c="${pc}" class="my">前と同じ ${yen(pg)}${pc?`＋交通費${pc.toLocaleString()}円`:''}</button>`:'')+'<button type="button" data-g="0">なし（0円）</button>'+(d.g[Q-1]!==null?'<button type="button" data-g="">空欄にもどす</button>':'');
+  $('mg').innerHTML=d.g.map((v,i)=>`<button type="button" data-m="${i+1}" class="${v!==null?'has':''}${i+1===Q?' on':''}" aria-label="${i+1}月">${i+1}月<small>${v===null?(i+1>=cm?'これから':'—'):v?man(v):'0円'}</small></button>`).join('')}
+function fillT(){const d=R();for(let i=1;i<=12;i++){for(const [k,p] of [['g','r-g'],['c','r-c']]){const el=$(p+i),v=d[k][i-1];if(document.activeElement!==el)el.value=v===null?'':v}$('r-g'+i).closest('.rr').classList.toggle('now',Y===NY&&i===CM())}}
+function putM(g,c){const d=R(),m=Q,y=Y,b=[d.g[m-1],d.c[m-1]];d.g[m-1]=g;d.c[m-1]=c;save();fillT();
+  if(g===null||b[0]!==null)pick(m);else pick(nextM());calc();
+  toast(g===null?`${m}月を空欄にしました`:`${m}月に ${yen(g)} を入れました`,()=>{st.y[y].g[m-1]=b[0];st.y[y].c[m-1]=b[1];save();Y=y;fillT();pick(m);calc()})}
+const okQ=()=>{const t=$('q-g').value.trim();if(!t){$('q-g').focus();return}
+  if(!/\d/.test(t.normalize('NFKC'))){toast('金額を数字で入れてください');return}
+  const c=money($('q-c').value,0);putM(money(t,LIM.monthly),c||null);$('q-g').blur()};
+$('q-ok').onclick=okQ;
+for(const i of ['q-g','q-c'])$(i).addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();okQ()}});
+$('q-g').addEventListener('input',rdQ);
+$('qq').onclick=e=>{const b=e.target.closest('button');if(!b)return;b.dataset.g===''?putM(null,null):putM(+b.dataset.g,+b.dataset.c||null)};
+$('mg').onclick=e=>{const b=e.target.closest('button');if(b){pick(+b.dataset.m);const t=$('p-rec').getBoundingClientRect().top;if(t<0)scrollBy({top:t-70,behavior:'smooth'})}};
+const goY=y=>{Y=y;fillT();pick(nextM());calc()};
+$('y-p').onclick=()=>goY(Math.max(...Object.keys(st.y).map(Number).filter(k=>k<Y)));
+$('y-n').onclick=()=>goY(Math.min(...Object.keys(st.y).map(Number).filter(k=>k>Y)));
+$('tb').addEventListener('input',e=>{const m=e.target.id.match(/^r-([gc])(\d+)$/);if(!m)return;
+  const t=e.target.value.trim();R()[m[1]][m[2]-1]=t===''?null:Math.max(0,+t||0);save();if(+m[2]===Q)pick(Q);calc()});
+// グラフ（SVG・外部ライブラリなし）。濃い棒＝もらった給料の累計、うすい棒＝このペースの見込み、点線＝壁（太い線はめざす壁）
+function draw(r,list,A){
+  const W=340,H=230,L=40,T=10,B=22,Rt=6,ph=H-T-B,pw=W-L-Rt,bw=pw/12,cm=CM(),d=R();
   const cum=[];let c=0,pc=0;
-  for(let i=1;i<=12;i++){const g=rv('r-g'+i);
-    if(g===null&&i>=CM){pc=(pc||c)+r.avg;cum.push({v:c,p:pc})}else{c+=g||0;pc=0;cum.push({v:c,p:0})}}
-  const tw=list;
+  for(let i=1;i<=12;i++){const g=d.g[i-1];
+    if(g===null&&i>=cm){pc=(pc||c)+r.avg;cum.push({v:c,p:pc})}else{c+=g||0;pc=0;cum.push({v:c,p:0})}}
+  const tw=list.filter(w=>w.v);
   let max=Math.max(r.pace,...cum.map(x=>Math.max(x.v,x.p)),1);
-  const nx=tw.find(w=>w.v>max);max=Math.max(max,nx?nx.v:max)*1.08;
+  const nx=tw.find(w=>w.v>max);max=Math.max(max,nx?nx.v:max,st.aim?A.v:0)*1.08;
   const step=max>1500000?500000:max>600000?200000:max>250000?100000:50000;
   const y=v=>T+ph-v/max*ph;
   let g='';
@@ -215,35 +395,32 @@ function draw(r,list){
   cum.forEach((x,i)=>{const X=L+i*bw+bw*.15,w=bw*.7;
     if(x.p)g+=`<rect x="${X}" y="${y(x.p)}" width="${w}" height="${y(0)-y(x.p)}" fill="#2563eb" opacity=".25"/>`;
     else if(x.v)g+=`<rect x="${X}" y="${y(x.v)}" width="${w}" height="${y(0)-y(x.v)}" fill="#2563eb" rx="1"/>`;
-    g+=`<text x="${L+i*bw+bw/2}" y="${H-7}" font-size="9.5" text-anchor="middle" fill="${i+1===CM?'#2563eb':'#6b7280'}" font-weight="${i+1===CM?700:400}">${i+1}</text>`});
+    g+=`<text x="${L+i*bw+bw/2}" y="${H-7}" font-size="9.5" text-anchor="middle" fill="${i+1===cm?'#2563eb':'#6b7280'}" font-weight="${i+1===cm?700:400}">${i+1}</text>`});
   let lastY=-99;
-  tw.filter(w=>w.v<=max).forEach(w=>{const Y=y(w.v),col=r.sum>=w.v?'#dc2626':'#f59e0b';
-    g+=`<line x1="${L}" x2="${W-Rt}" y1="${Y}" y2="${Y}" stroke="${col}" stroke-dasharray="4 3" stroke-width="1.3"/>`;
-    if(Math.abs(Y-lastY)>=12){g+=`<text x="${L+3}" y="${Y-3}" font-size="9.5" fill="${col}" font-weight="700">${(w.v/10000)}万</text>`;lastY=Y}});
+  tw.filter(w=>w.v<=max).forEach(w=>{const yy=y(w.v),col=w.over?'#dc2626':'#f59e0b';
+    g+=`<line x1="${L}" x2="${W-Rt}" y1="${yy}" y2="${yy}" stroke="${col}" stroke-dasharray="4 3" stroke-width="${w===A?2.4:1.2}"/>`;
+    if(Math.abs(yy-lastY)>=12){g+=`<text x="${L+3}" y="${yy-3}" font-size="9.5" fill="${col}" font-weight="700">${w.v/10000}万</text>`;lastY=yy}});
   $('chart').innerHTML=g;
 }
 const setTab=t=>{tab=t;$('t-est').setAttribute('aria-selected',t==='est');$('t-rec').setAttribute('aria-selected',t==='rec');calc()};
-$('t-est').onclick=()=>setTab('est');$('t-rec').onclick=()=>setTab('rec');
-document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',calc));
-calc();
-// 前回、毎月の記録を入れていたら、記録のタブを開く
+$('t-est').onclick=()=>{setTab('est');st.tab='est';save()};$('t-rec').onclick=()=>{setTab('rec');st.tab='rec';save()};
+document.querySelectorAll('main input,main select').forEach(e=>e.addEventListener('input',()=>{if(!e.closest('#p-rec,#p-rec2'))calc()}));
+fillT();pick(nextM());calc();
+// 前回、毎月の記録を入れていたら、記録のタブを開く（見込みのタブを使っていた人はそのまま）
 document.addEventListener('DOMContentLoaded',()=>{
   const q=new URLSearchParams(location.search);
-  if(!q.has('monthly')&&[...Array(12)].some((_,i)=>$('r-g'+(i+1)).value.trim()!==''))setTab('rec');
+  if(!q.has('monthly')&&![...q.keys()].some(k=>k.startsWith('f.'))&&(st.tab?st.tab==='rec':Object.keys(st.y).some(any)))setTab('rec');
 });
-window.btShare=()=>{
-  if(tab!=='rec')return'年収の見込み：'+$('o-year').textContent+'\n月の平均：'+$('o-month').textContent+'\n次の壁まで：'+$('o-left').textContent+'\n'+$('o-hint').textContent;
-  return '今年もらった給料：'+$('r-sum').textContent+'\n今年あと働ける金額：'+$('r-left').textContent+'\n1か月あたりの上限：'+$('r-per').textContent+'\nこのペースだと年末に：'+$('r-pace').textContent+'\n'+$('o-hint').textContent;
-};
+window.btTouched=()=>!!S&&!S.empty;
+window.btShare=()=>{if(!S||S.empty)return'';const {rc,A,r,year,cap}=S,l=A.over?`「${aimName(A)}」の壁：${yen(-A.left)}オーバー`:`「${aimName(A)}」の壁まで：あと${yen(A.left)}`;
+  return (rc?[`${Y}年にもらった給料：${yen(r.sum)}`,l,r.left&&!A.over?'1か月あたりの上限：'+$('r-per').textContent:'',r.left?`このペースだと年末に：${yen(r.pace)}`:'']:['年収の見込み：'+yen(year),'月の平均：'+yen(year/12),l,'月にいくらまで：'+yen(cap)]).filter(Boolean).join('\n')};
 // 「シフト表」の自分用から来たとき（?monthly=給料&commute=交通費）。前回の入力を呼び出したあとで上書きする
 document.addEventListener('DOMContentLoaded',()=>{
   const q=new URLSearchParams(location.search);if(!q.has('monthly'))return;
   const n=k=>Math.max(0,Math.floor(+q.get(k)||0));
-  const set=(id,v)=>{$(id).value=v;$(id).dispatchEvent(new Event('input',{bubbles:true}))};
-  $('mode').value='month';$('mode').dispatchEvent(new Event('change',{bubbles:true}));set('mode',$('mode').value);
-  set('monthly',n('monthly'));set('commute2',n('commute')||'');
-  const p=document.createElement('p');p.className='note';p.textContent='「シフト表」で出した1か月の給料を入れました。毎月この金額をもらうとして、1年分（×12か月）で計算しています。';
-  $('monthly').closest('label').after(p);
+  put('mode','month');put('monthly',show(n('monthly')));put('commute2',n('commute')||'');
+  const p=document.createElement('p');p.className='note';p.style.margin='0';p.textContent='「シフト表」で出した1か月の給料を入れました。毎月この金額をもらうとして、1年分（×12か月）で計算しています。';
+  $('m-month').append(p);
   history.replaceState(null,'',location.pathname);
 });
 </script>
