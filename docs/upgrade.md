@@ -38,7 +38,7 @@
 - [ ] timer — ストップウォッチ・タイマー
 - [ ] nissu — 日数計算
 - [ ] kinmu-jikan — 勤務時間計算
-- [ ] reizouko — 冷蔵庫の中身と期限メモ
+- [ ] 🚧 12/28 12:08 reizouko — 冷蔵庫の中身と期限メモ
 - [ ] ryori — 料理の分量換算
 - [ ] moji-count — 文字数カウント
 - [ ] tani-henkan — 単位変換
