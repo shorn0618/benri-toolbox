@@ -53,6 +53,29 @@
 .out .bt>*{flex:1;min-height:46px;font-weight:700;display:flex;align-items:center;justify-content:center;text-decoration:none;border-radius:8px;font-size:.95rem;text-align:center}
 .out a.dl{background:var(--accent);color:#fff}
 .all{display:flex;gap:8px;margin:0 0 12px}.all button{flex:1;min-height:46px;font-weight:700}
+.has .drop,.has .safe{display:none}
+.more{display:none;gap:8px;margin:0 0 10px;scroll-margin-top:8px}.has .more{display:flex}
+.more label,.more button{flex:1;min-height:44px;display:flex;align-items:center;justify-content:center;position:relative;border:1px solid #bfdbfe;border-radius:10px;background:#eff6ff;color:#1d4ed8;font-weight:700;font-size:.9rem;padding:4px 8px;overflow:hidden}
+.more label:focus-within{outline:2px solid #111827;outline-offset:2px}
+.more input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
+.ps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 6px}
+.ps button{background:#fff;color:#111827;border:1px solid var(--line);border-radius:10px;padding:7px 2px;min-height:50px;font-size:.88rem;font-weight:700;line-height:1.35;overflow-wrap:anywhere}
+.ps button small{display:block;font-weight:400;font-size:.7rem;color:var(--sub)}
+.ps button.on,.quick button.on{background:#2563eb;color:#fff;border-color:#2563eb}.ps button.on small{color:#fff}
+.now{font-size:.84rem;color:var(--sub);line-height:1.6;margin:0 0 12px}
+.bar{position:sticky;bottom:0;z-index:5;display:flex;align-items:center;gap:10px;background:var(--card);border:2px solid #2563eb;border-radius:14px;padding:8px 8px 8px 12px;margin:0 0 14px;box-shadow:0 -2px 12px rgba(0,0,0,.14)}
+.bar[hidden]{display:none}
+.bar>div{flex:1;min-width:0;line-height:1.35}
+.bar b{font-size:1.3rem;color:#1d4ed8;white-space:nowrap}.bar small{display:block;font-size:.76rem;color:var(--sub)}.bar small.w{color:#b45309;font-weight:700}
+.bar button:disabled{opacity:.45}.bar button{flex:none;min-height:48px;padding:8px 16px;font-weight:700}
+.out .hd button{padding:0;background:none;border:0;flex:none;line-height:0;position:relative}
+.out .hd button::after{content:'🔍';position:absolute;right:2px;bottom:2px;font-size:.8rem;line-height:1.3;background:#fff;border-radius:6px;padding:0 3px}
+#big{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#111827;color:#fff}
+#big>div{position:absolute;inset:0 0 64px;overflow:auto;display:flex}#big img{margin:auto;max-width:100%;max-height:100%;display:block}
+#big.full img{max-width:none;max-height:none}
+#big p{position:absolute;left:0;right:0;bottom:0;height:64px;margin:0;display:flex;gap:8px;padding:8px 12px;box-sizing:border-box}#big p button{flex:1;font-weight:700}#big #bz{background:#fff;color:#1d4ed8}
+@media(max-width:350px){.ps button{font-size:.8rem}.ps button small{font-size:.64rem}}
+#msg button{margin-left:8px;padding:5px 12px;font-size:.86rem}
 .hint{font-size:.84rem;color:var(--sub);line-height:1.6;margin:4px 0 0}
 </style>
 </head>
@@ -66,40 +89,47 @@
 <p class="safe">🔒 画像は、この端末の中だけで処理します。どこにも送りません。</p>
 <p id="msg" aria-live="polite"></p>
 
-<div id="ed" hidden>
+<div class="more" id="more"><label>＋ 写真を足す<input type="file" id="file2" accept="image/*" multiple aria-label="写真を足す"></label><label>べつの写真にする<input type="file" id="file3" accept="image/*" multiple aria-label="べつの写真にする"></label></div>
 <div class="ths" id="ths" hidden></div>
+<div class="lbl">どうしたい？ <button type="button" class="i" data-tip="よくある決まりを、1回押すだけで合わせます。下の「こまかく決める」の中身も、いっしょに変わります。自分で決めた設定は、保存すると、ここにボタンで残ります（3つまで）。" aria-label="説明">i</button></div>
+<div class="ps" id="ps"></div>
+<p class="now" id="now"></p>
+<div id="ed" hidden>
 <div class="stage"><canvas id="cv" tabindex="0" aria-label="切り抜く範囲。矢印キーでも動かせます"></canvas></div>
-<div class="tl"><button type="button" class="ghost" id="rot">↻ 90°回す</button><button type="button" class="i" data-tip="写真を右に90度ずつ回します。横向きになってしまった写真を直せます。" aria-label="説明">i</button>
+<div class="tl"><button type="button" class="ghost" id="rot">↻ 90°回す</button><button type="button" class="i" data-tip="写真を右に90度ずつ回します。横向きになってしまった写真を直せます。" aria-label="説明">i</button><button type="button" class="ghost" id="del" hidden>この写真を外す</button>
 <label id="zmw">大きさ <input type="range" id="zm" min="1" max="5" step="0.01" value="1" data-nosave aria-label="切り抜きの大きさ"></label><button type="button" class="i" id="zmi" data-tip="切り抜くとき、写真を大きくします。指2本で広げてもOKです。写真を指で動かすと、位置を変えられます。" aria-label="説明">i</button></div>
 </div>
 
+<h2 class="sub">こまかく決める</h2>
 <p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します（0は「変えない」「制限なし」の意味です）。</p>
 <div class="opts">
   <div><div class="lbl">切り抜き（縦と横の比率） <button type="button" class="i" data-tip="えらんだ比率の形に切り抜きます。履歴書の証明写真は、縦4cm×横3cmが一般的です。提出先に決まりがあるときは、それに合わせてください。「自由」では、数字で比率を決められます。" aria-label="説明">i</button></div>
     <div class="rt" id="rt" role="radiogroup" aria-label="切り抜きの比率"></div>
     <div class="nu" id="frw" hidden style="margin-top:8px"><span>横</span><input id="fx" type="number" inputmode="decimal" min="0" step="any" placeholder="例 5" aria-label="比率の横"><span>: 縦</span><input id="fy" type="number" inputmode="decimal" min="0" step="any" placeholder="例 7" aria-label="比率の縦"><button type="button" class="i" data-tip="横と縦の比率を数字で入れます。「横560×縦420」のように、ピクセルの数をそのまま入れてもOKです。" aria-label="説明">i</button></div></div>
-  <div><div class="lbl"><label for="md">大きさ（ピクセル）</label> <button type="button" class="i" data-tip="ピクセル（px）は、画像を作っている点の数です。「横600px」と決まっているときは「横の長さで決める」、メールやSNS用に小さくしたいだけなら「長いほうの辺で決める」がおすすめです。もう片方の長さは、比率に合わせて自動で決まります。" aria-label="説明">i</button></div>
-    <select id="md"><option value="n">変えない</option><option value="w">横の長さで決める</option><option value="h">縦の長さで決める</option><option value="l">長いほうの辺で決める</option></select>
-    <div class="nu" id="pxw" hidden style="margin-top:8px"><input id="px" type="number" inputmode="numeric" min="0" step="1" placeholder="例 600" aria-label="ピクセル数"><span>px</span><button type="button" class="i" data-tip="仕上がりの長さです。スマホの写真は、長い辺が4000pxくらいあります。画面で見るだけなら1280〜1920pxあれば十分きれいです。" aria-label="説明">i</button></div>
+  <div><div class="lbl"><label for="md">大きさ（ピクセル）</label> <button type="button" class="i" data-tip="ピクセル（px）は、画像を作っている点の数です。「横600px」と決まっているときは「横の長さで決める」、メールやSNS用に小さくしたいだけなら「長いほうの辺で決める」がおすすめです。もう片方の長さは、比率に合わせて自動で決まります。「横600×縦800px」のように両方決まっているときは「横と縦の両方を決める」にすると、その形に切り抜いて、ぴったりの大きさにします。" aria-label="説明">i</button></div>
+    <select id="md"><option value="n">変えない</option><option value="w">横の長さで決める</option><option value="h">縦の長さで決める</option><option value="l">長いほうの辺で決める</option><option value="b">横と縦の両方を決める</option></select>
+    <div class="nu" id="pxw" hidden style="margin-top:8px"><span id="pxl" hidden>横</span><input id="px" type="number" inputmode="numeric" min="0" step="1" placeholder="例 600" aria-label="ピクセル数"><span id="pyw" hidden>× 縦 <input id="py" type="number" inputmode="numeric" min="0" step="1" placeholder="例 800" aria-label="縦のピクセル数"></span><span>px</span><button type="button" class="i" data-tip="仕上がりの長さです。スマホの写真は、長い辺が4000pxくらいあります。画面で見るだけなら1280〜1920pxあれば十分きれいです。" aria-label="説明">i</button></div>
     <div class="quick" id="pq" hidden></div></div>
   <div><div class="lbl"><label for="lim">ファイルの大きさの上限</label> <button type="button" class="i" data-tip="「2MB以下」と決まっているときに入れます。上限におさまる中で、いちばんきれいな画質をさがします。空けておくと制限なしです。ここでは、上限ちょうどで断られないように、1MB＝1000KB（1,000,000バイト）で計算します。" aria-label="説明">i</button></div>
     <div class="nu"><input id="lim" type="number" inputmode="decimal" min="0" step="any" placeholder="なし"><select id="lu" aria-label="上限の単位"><option>MB</option><option>KB</option></select><span>以下</span></div>
-    <div class="quick" id="lq"><button type="button" data-v="5 MB">5MB</button><button type="button" data-v="3 MB">3MB</button><button type="button" data-v="2 MB">2MB</button><button type="button" data-v="1 MB">1MB</button><button type="button" data-v="500 KB">500KB</button></div></div>
+    <div class="quick" id="lq"><button type="button" data-v="5 MB">5MB</button><button type="button" data-v="3 MB">3MB</button><button type="button" data-v="2 MB">2MB</button><button type="button" data-v="1 MB">1MB</button><button type="button" data-v="500 KB">500KB</button><button type="button" data-v="200 KB">200KB</button><button type="button" data-v="100 KB">100KB</button><button type="button" data-v=" MB">なし</button></div></div>
   <div class="two"><div><div class="lbl"><label for="fm">形式</label> <button type="button" class="i" data-tip="写真はJPEG（.jpg）がおすすめで、ほとんどのサイトで使えます。PNGは画質が落ちず、背景が透明な画像やイラスト・スクショ向きですが、写真では大きくなります。WebPは軽いですが、使えないサイトもあります。" aria-label="説明">i</button></div><select id="fm"><option value="jpeg">JPEG（写真）</option><option value="png">PNG（透明OK）</option><option value="webp">WebP（軽い）</option></select></div>
   <div><div class="lbl"><label for="ql">画質</label> <button type="button" class="i" data-tip="JPEGとWebPの画質です。「ふつう」でも、見た目の差はほとんどわかりません。上限を入れたときは、ここから必要なだけ自動で下げます。PNGには関係ありません。" aria-label="説明">i</button></div><select id="ql"><option value="0.92">きれい</option><option value="0.82" selected>ふつう</option><option value="0.6">軽さ優先</option></select></div></div>
 </div>
 
-<h2 class="sub">できあがり <button type="button" class="i" data-tip="変えたあとの画像です。「保存」でこの端末に入ります。iPhoneでは「共有」から「画像を保存」をえらぶと、写真アプリに入れられます。" aria-label="説明">i</button></h2>
+<div class="bar" id="bar" hidden><div aria-live="polite"><b id="bs"></b><small id="bt"></small></div><button type="button" id="bd">⬇ 保存</button></div>
+
+<h2 class="sub">できあがり <button type="button" class="i" data-tip="変えたあとの画像です。「保存」でこの端末に入ります。iPhoneでは「共有」から「画像を保存」をえらぶと、写真アプリに入れられます。小さい絵を押すと、大きく見て画質を確かめられます。" aria-label="説明">i</button></h2>
 <div class="all" id="al" hidden><button type="button" id="dla">全部を保存</button><button type="button" class="ghost" id="sha" hidden>全部を共有</button></div>
 <div id="os"><p class="hint">画像をえらぶと、ここに出ます。</p></div>
 
 <div class="ad">広告スペース</div>
 <section class="guide">
 <h2>使い方</h2>
-<p>「ファイルが大きすぎます」と出て、写真を送れなかったことはありませんか？このツールに写真を入れて、上限を<b>2MB</b>のように決めると、<mark class="k">その大きさにおさまる中で、いちばんきれいな画質</mark>を自動でさがします。Webエントリーの証明写真、学校やバイト先に出す書類の写真、メールの添付などに使えます。20枚までまとめて小さくすることもできます。</p>
-<p>画像の大きさには、2つの意味があります。1つは<mark class="t">ピクセル</mark>（px）で、縦と横に点がいくつ並んでいるか。もう1つは<mark class="t">ファイルの大きさ</mark>（MB・KB）で、送ったり保存したりするときの重さです。<mark class="k">ピクセルを半分にすると、点の数は4分の1になり、ファイルもぐっと軽くなります</mark>。提出先に「横600×縦800px」「3MB以下」のような決まりがあるときは、両方に合わせてください。</p>
+<p>「ファイルが大きすぎます」と出て、写真を送れなかったことはありませんか？このツールに写真を入れて、上限を<b>2MB</b>のように決めると、<mark class="k">その大きさにおさまる中で、いちばんきれいな画質</mark>を自動でさがします。Webエントリーの証明写真、学校やバイト先に出す書類の写真、メールの添付などに使えます。20枚までまとめて小さくすることもできます。よくある決まりは<b>「どうしたい？」</b>のボタンを1回押すだけ。できあがりの大きさは、画面の下にいつも出ています。</p>
+<p>画像の大きさには、2つの意味があります。1つは<mark class="t">ピクセル</mark>（px）で、縦と横に点がいくつ並んでいるか。もう1つは<mark class="t">ファイルの大きさ</mark>（MB・KB）で、送ったり保存したりするときの重さです。<mark class="k">ピクセルを半分にすると、点の数は4分の1になり、ファイルもぐっと軽くなります</mark>。提出先に「横600×縦800px」「3MB以下」のような決まりがあるときは、両方に合わせてください。「大きさ」で<b>「横と縦の両方を決める」</b>をえらぶと、その形に切り抜いて、ぴったりの大きさにします。</p>
 <h2>証明写真を作るとき</h2>
-<p>「証明写真」をえらぶと、<b>縦4：横3</b>の形に切り抜きます。写真を指で動かし、頭の上に少しすき間をあけて、顔が真ん中にくるように合わせましょう。背景の色や服装、いつ撮った写真かなどの決まりは提出先によってちがうので、募集要項を確かめてください。小さい写真を無理に大きくすると、ぼやけてしまいます。できるだけ、もとの大きい写真から作るのがコツです。</p>
+<p>「証明写真」をえらぶと、<b>縦4：横3</b>の形に切り抜きます。上のボタンなら、大きさも<b>横600×縦800px</b>、<b>2MB以下</b>になります（Web用のめやす。提出先の決まりがあれば、そちらに合わせてください）。写真を指で動かし、頭の上に少しすき間をあけて、顔が真ん中にくるように合わせましょう。背景の色や服装、いつ撮った写真かなどの決まりは提出先によってちがうので、募集要項を確かめてください。小さい写真を無理に大きくすると、ぼやけてしまいます。できるだけ、もとの大きい写真から作るのがコツです。</p>
 <h2>形式のえらび方と、位置情報</h2>
 <p>写真は<mark class="t">JPEG</mark>、イラストやスクショ、背景が透明な画像は<mark class="t">PNG</mark>が向いています。iPhoneの<mark class="t">HEIC</mark>形式の写真も、iPhoneで開けばJPEGに変えられます（パソコンのブラウザでは開けないことがあります）。また、スマホの写真には、撮った場所や日時、機種の名前が入っていることがあります。このツールで作り直した画像には、<mark class="k">位置情報などの記録は入りません</mark>。ネットに写真をのせる前の対策にもなります。ただし、写真に写っている看板や景色から場所がわかることはあるので、気をつけてください。</p>
 <p>画像はこのページの中だけで処理していて、サーバーには送りません。もとの写真も変わらず、そのまま残ります。</p>
@@ -108,10 +138,11 @@
 </main>
 <dialog id="howto" class="help">
   <h2>かんたん使い方</h2>
-  <ol><li>写真をえらびます（20枚まで）。</li><li>「2MB以下」などの上限や、切り抜きの形をえらびます。</li><li>できあがりを確かめて「保存」か「共有」を押します。</li></ol>
-  <div class="tips">💡 上限だけ決まっているなら、「ファイルの大きさの上限」だけ入れればOKです。</div>
+  <ol><li>写真をえらびます（20枚まで）。</li><li>「2MB以下」「証明写真」などのボタンを押します。</li><li>画面の下に出る大きさを見て「保存」を押します。</li></ol>
+  <div class="tips">💡 ボタンにない決まりは「こまかく決める」で入れます。保存すると、次からボタンで選べます。</div>
   <button class="close">閉じる</button>
 </dialog>
+<dialog id="big" aria-label="できあがりを大きく見る"><div><img id="bi" alt="できあがった画像"></div><p><button type="button" class="ghost" id="bz">原寸で見る</button><button type="button" id="bc">閉じる</button></p></dialog>
 <footer>© べんりツール箱</footer>
 <script>
 const $=id=>document.getElementById(id);
@@ -125,53 +156,84 @@ async function exif(f){const r={};try{const d=new DataView(await f.slice(0,26214
     dir(u4(t+4),(tag,e)=>{if(tag===0x0110||tag===0x010F)r.cam=1;if(tag===0x8769)dir(u4(e+8),g=>{if(g===0x9003)r.date=1});if(tag===0x8825)dir(u4(e+8),g=>{if(g===2||g===4)r.gps=1})});return r}
   p+=2+l}}catch(e){}return r}
 const say=t=>$('msg').textContent=t;
-async function add(fs){fs=[...fs].filter(f=>f.type.startsWith('image/')||/\.(heic|heif|jpe?g|png|webp|gif|bmp|avif)$/i.test(f.name));if(!fs.length)return say('画像のファイルをえらんでください。');
-  const my=++ld,L=[],ng=[],over=fs.length>20;say('読みこんでいます…');
-  for(const f of fs.slice(0,20)){const u=URL.createObjectURL(f),im=new Image();im.src=u;const ok=await new Promise(r=>{im.onload=()=>r(im.naturalWidth>0);im.onerror=()=>r(false)});if(my!==ld)return;
+async function add(fs,keep){fs=[...fs].filter(f=>f.type.startsWith('image/')||/\.(heic|heif|jpe?g|png|webp|gif|bmp|avif)$/i.test(f.name));if(!fs.length)return say('画像のファイルをえらんでください。');
+  const my=++ld,L=[],ng=[],old=keep?IT:[],over=fs.length+old.length>20;say('読みこんでいます…');
+  for(const f of fs.slice(0,20-old.length)){const u=URL.createObjectURL(f),im=new Image();im.src=u;const ok=await new Promise(r=>{im.onload=()=>r(im.naturalWidth>0);im.onerror=()=>r(false)});if(my!==ld)return;
     if(!ok){URL.revokeObjectURL(u);ng.push(f);continue}L.push({f,u,im,w:im.naturalWidth,h:im.naturalHeight,r:0,z:1,cx:.5,cy:.5,ex:await exif(f)});if(my!==ld)return}
   // 全部読めてから入れかえる（読みこみ中に設定を変えても、とちゅうの分だけで作らないように）
-  run++;IT.forEach(x=>{URL.revokeObjectURL(x.u);if(x.ou)URL.revokeObjectURL(x.ou)});IT=L;sel=0;if(!L.length)$('os').innerHTML='<p class="hint">画像をえらぶと、ここに出ます。</p>';$('al').hidden=true;
-  const m=[];if(ng.length)m.push(`${ng.map(f=>f.name).slice(0,3).join('、')} は、このブラウザでは開けませんでした。${ng.some(f=>/hei[cf]/i.test(f.name+f.type))?'iPhoneのHEIC形式は、iPhoneのSafariで開くか、写真アプリでJPEGに書き出してから使ってください。':'ファイルがこわれているか、対応していない形式です。'}`);if(over)m.push('一度に使えるのは20枚までなので、最初の20枚だけ読みこみました。');say(m.join(' '));
-  $('ed').hidden=!IT.length;thumbs();ui();go()}
+  const m=[];if(ng.length)m.push(`${ng.map(f=>f.name).slice(0,3).join('、')} は、このブラウザでは開けませんでした。${ng.some(f=>/hei[cf]/i.test(f.name+f.type))?'iPhoneのHEIC形式は、iPhoneのSafariで開くか、写真アプリでJPEGに書き出してから使ってください。':'ファイルがこわれているか、対応していない形式です。'}`);if(over)m.push('一度に使えるのは20枚までなので、はじめの20枚だけ読みこみました。');say(m.join(' '));if(!L.length&&IT.length)return;
+  const first=!IT.length;run++;gone=null;if(!keep)IT.forEach(free);IT=[...old.filter(x=>IT.includes(x)),...L];sel=Math.max(0,IT.length-L.length);if(!IT.length)empty();
+  show();if(IT.length&&(first||!keep))$('more').scrollIntoView({block:'start'})}
+let gone=null;const free=x=>{URL.revokeObjectURL(x.u);if(x.ou)URL.revokeObjectURL(x.ou);x.ou=null};
+function empty(){$('os').innerHTML='<p class="hint">画像をえらぶと、ここに出ます。</p>';$('al').hidden=$('bar').hidden=true}
+function show(){const n=IT.length;document.body.classList.toggle('has',!!n);$('ed').hidden=!n;$('del').hidden=n<2;thumbs();ui();if(n)go();else empty()}
 const orient=x=>x.r%2?[x.h,x.w]:[x.w,x.h];
-function ratio(){const v=(document.querySelector('input[name=ra]:checked')||{}).value||'n',r=RT.find(x=>x[0]===v)[3];if(r>=0)return r;const a=parseFloat($('fx').value)||0,b=parseFloat($('fy').value)||0;return a>0&&b>0?Math.min(20,Math.max(.05,a/b)):0}
+const num=(i,m)=>Math.min(m,Math.max(0,Math.floor(parseFloat($(i).value)||0))),both=()=>$('md').value==='b'&&num('px',12000)>0&&num('py',12000)>0;
+function ratio(){if(both())return num('px',12000)/num('py',12000);const v=(document.querySelector('input[name=ra]:checked')||{}).value||'n',r=RT.find(x=>x[0]===v)[3];if(r>=0)return r;const a=parseFloat($('fx').value)||0,b=parseFloat($('fy').value)||0;return a>0&&b>0?Math.min(20,Math.max(.05,a/b)):0}
 // 切り抜く四角（回したあとの写真の中の位置）
 function crop(x){const[W,H]=orient(x),r=ratio();if(!r)return{x:0,y:0,w:W,h:H};let w=W,h=W/r;if(h>H){h=H;w=H*r}w/=x.z;h/=x.z;const hx=w/2/W,hy=h/2/H;x.cx=Math.min(1-hx,Math.max(hx,x.cx));x.cy=Math.min(1-hy,Math.max(hy,x.cy));return{x:x.cx*W-w/2,y:x.cy*H-h/2,w,h}}
 function paint(c,x,k,w,h,bg){const g=c.getContext('2d');c.width=w;c.height=h;if(bg){g.fillStyle='#fff';g.fillRect(0,0,w,h)}g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.scale(w/k.w,h/k.h);g.translate(-k.x,-k.y);
   if(x.r===1){g.translate(x.h,0);g.rotate(Math.PI/2)}else if(x.r===2){g.translate(x.w,x.h);g.rotate(Math.PI)}else if(x.r===3){g.translate(0,x.w);g.rotate(-Math.PI/2)}g.drawImage(x.im,0,0,x.w,x.h);g.setTransform(1,0,0,1,0,0);return g}
 let VS=1;
-function view(){const x=IT[sel];if(!x)return;const k=crop(x),r=ratio(),bw=Math.max(120,$('cv').parentNode.clientWidth-16),bh=360;let w=bw,h=bw*k.h/k.w;if(h>bh){h=bh;w=bh*k.w/k.h}const d=Math.min(2,devicePixelRatio||1),c=$('cv');const g=paint(c,x,k,Math.max(1,Math.round(w*d)),Math.max(1,Math.round(h*d)));c.style.width=w+'px';c.style.height=h+'px';VS=k.w/w;c.classList.toggle('mv',!!r);
+function view(){const x=IT[sel];if(!x)return;const k=crop(x),r=ratio(),bw=Math.max(120,$('cv').parentNode.clientWidth-16),bh=Math.min(360,Math.max(200,innerHeight*.42));let w=bw,h=bw*k.h/k.w;if(h>bh){h=bh;w=bh*k.w/k.h}const d=Math.min(2,devicePixelRatio||1),c=$('cv');const g=paint(c,x,k,Math.max(1,Math.round(w*d)),Math.max(1,Math.round(h*d)));c.style.width=w+'px';c.style.height=h+'px';VS=k.w/w;c.classList.toggle('mv',!!r);
   if(r){g.lineWidth=d;for(const[s,o]of[['rgba(0,0,0,.35)',d],['rgba(255,255,255,.75)',0]]){g.strokeStyle=s;g.beginPath();for(const t of[1/3,2/3]){g.moveTo(c.width*t+o,0);g.lineTo(c.width*t+o,c.height);g.moveTo(0,c.height*t+o);g.lineTo(c.width,c.height*t+o)}g.stroke()}}}
 function thumbs(){const b=$('ths');b.hidden=IT.length<2;b.innerHTML='';if(IT.length>1)IT.forEach((x,i)=>{const e=document.createElement('button');e.type='button';e.className=i===sel?'on':'';e.setAttribute('aria-label',`${i+1}枚目を見る`);const c=document.createElement('canvas'),m=Math.min(x.w,x.h);paint(c,x,x.r%2?{x:(x.h-m)/2,y:(x.w-m)/2,w:m,h:m}:{x:(x.w-m)/2,y:(x.h-m)/2,w:m,h:m},128,128);e.append(c);e.onclick=()=>{sel=i;thumbs();ui()};b.append(e)})}
-function ui(){const v=(document.querySelector('input[name=ra]:checked')||{}).value,m=$('md').value;$('frw').hidden=v!=='f';$('pxw').hidden=$('pq').hidden=m==='n';$('ql').disabled=$('fm').value==='png';
-  $('pq').innerHTML=(m==='l'?[1920,1280,1024,800]:m==='h'?[1200,800,640,472]:[1200,800,600,354]).map(n=>`<button type="button" data-p="${n}">${n}px</button>`).join('');
-  $('zmw').hidden=$('zmi').hidden=!ratio();if(IT[sel])$('zm').value=IT[sel].z;view()}
+function ui(){const v=(document.querySelector('input[name=ra]:checked')||{}).value,m=$('md').value,B=m==='b';$('frw').hidden=v!=='f'||both();$('rt').style.opacity=both()?.45:'';$('pyw').hidden=$('pxl').hidden=!B;$('pxw').hidden=$('pq').hidden=m==='n';$('ql').disabled=$('fm').value==='png';
+  $('pq').innerHTML=(B?['600×800','560×420','400×400','1200×630']:m==='l'?[1920,1280,1024,800]:m==='h'?[1200,800,640,472]:[1200,800,600,354]).map(n=>`<button type="button" data-p="${n}">${n}${B?'':'px'}</button>`).join('');
+  $('zmw').hidden=$('zmi').hidden=!ratio();chips();if(IT[sel])$('zm').value=IT[sel].z;view()}
 const blob=(c,t,q)=>new Promise(r=>c.toBlob(r,'image/'+t,q));
 // 1枚を作る。上限があれば、画質→（大きさを決めていなければ）縦横の順に下げる
-async function make(x,o){const k=crop(x),N=[];let w=k.w,h=k.h;const fix=o.md!=='n'&&o.px>0;if(fix){const s=o.md==='w'?o.px/k.w:o.md==='h'?o.px/k.h:o.px/Math.max(k.w,k.h);w=k.w*s;h=k.h*s;if(s>1.001)N.push(['w','もとの写真より大きくしたので、ぼやけて見えることがあります。'])}
+async function make(x,o){const k=crop(x),N=[];let w=k.w,h=k.h;const fix=o.md!=='n'&&o.px>0;if(fix){const s=o.md==='w'||o.md==='b'?o.px/k.w:o.md==='h'?o.px/k.h:o.px/Math.max(k.w,k.h);w=k.w*s;h=o.py||k.h*s;if(s>1.001)N.push(['w','もとの写真より大きくしたので、ぼやけて見えることがあります。'])}
   if(w*h>MAXPX){const s=Math.sqrt(MAXPX/w/h);w*=s;h*=s;N.push(['w',`大きすぎるとスマホで処理できないので、${NF(w)}×${NF(h)}pxまで小さくしました。`])}
   let W=Math.max(1,Math.round(w)),H=Math.max(1,Math.round(h));const c=document.createElement('canvas'),dr=()=>paint(c,x,k,W,H,o.fm==='jpeg');dr();let q=o.fm==='png'?undefined:o.q,b=await blob(c,o.fm,q);if(!b)throw 0;if(b.type!=='image/'+o.fm){o={...o,fm:b.type.slice(6)};N.push(['w','このブラウザはWebPで保存できないので、PNGにしました。軽くしたいときはJPEGをえらんでください。'])}
   if(o.lim&&b.size>o.lim){const best=async lo0=>{if(o.fm==='png')return null;let lo=lo0,hi=o.q,r=await blob(c,o.fm,lo);if(r.size>o.lim)return null;let bq=lo;for(let i=0;i<6;i++){const m=(lo+hi)/2,t=await blob(c,o.fm,m);if(t.size<=o.lim){lo=bq=m;r=t}else hi=m}q=bq;return r};
     let r=await best(fix?.1:.5);if(!r&&!fix)for(let i=0;i<14&&!r&&W*H>64;i++){const t=await blob(c,o.fm,.5),s=Math.min(.92,Math.max(.25,Math.sqrt(o.lim/t.size)*.97));W=Math.max(1,Math.round(W*s));H=Math.max(1,Math.round(H*s));dr();if(o.fm==='png'){const u=await blob(c,'png');if(u.size<=o.lim)r=u}else r=await best(.5)}
     if(r){b=r;if(!fix&&(W<Math.round(w)||H<Math.round(h)))N.push(['',`${SZ(o.lim)}以下にするため、縦横も小さくしました（${NF(w)}×${NF(h)} → ${NF(W)}×${NF(H)}px）。`]);if(fix&&q<.35)N.push(['w','上限が小さいので、画質がかなり落ちています。'])}
-    else{if(o.fm!=='png')b=await blob(c,o.fm,.1);N.push(['w',`この大きさのままでは ${SZ(o.lim)} 以下にできませんでした。${o.fm==='png'?'形式をJPEGにするか、':''}ピクセルを小さくしてみてください。`])}}
+    else{N.ng=1;if(o.fm!=='png')b=await blob(c,o.fm,.1);N.push(['w',`この大きさのままでは ${SZ(o.lim)} 以下にできませんでした。${o.fm==='png'?'形式をJPEGにするか、':''}ピクセルを小さくしてみてください。`])}}
   c.width=c.height=1;return{b,W,H,N,fm:o.fm}}
 const EXT={jpeg:'jpg',png:'png',webp:'webp'};
 function card(x,i){const o=x.out,d=document.createElement('div');d.className='out';if(!o){d.innerHTML=`<p class="hint">${x.err?'この画像は処理できませんでした。大きすぎるか、メモリがたりないのかもしれません。':'作っています…'}</p>`;return d}
   const df=o.b.size/x.f.size-1,wh=[x.ex.gps&&'位置情報',x.ex.date&&'撮った日時',x.ex.cam&&'機種の名前'].filter(Boolean);
-  d.innerHTML=`<div class="hd"><img alt="できあがった画像"><div class="tx"><div class="sz">${SZ(o.b.size)} <small>もと ${SZ(x.f.size)}${df<-.005?`・${Math.round(-df*100)}%軽く`:''}</small></div><div>${NF(o.W)} × ${NF(o.H)} px <span style="color:var(--sub)">（もと ${NF(x.w)} × ${NF(x.h)}）</span></div><div class="nmx" style="color:var(--sub);font-size:.8rem"></div></div></div>`+o.N.map(n=>`<p class="nt ${n[0]}">${n[1]}</p>`).join('')+(df>.005?'<p class="nt">もとのファイルより大きくなりました。画質を「ふつう」か「軽さ優先」にすると小さくなります。</p>':'')+(wh.length?`<p class="nt">🧹 もとの写真に入っていた <b>${wh.join('・')}</b> は、消してあります。</p>`:'')+`<div class="bt"><a class="dl">⬇ 保存</a></div>`;
-  d.querySelector('img').src=x.ou;d.querySelector('.nmx').textContent=x.nm;const a=d.querySelector('.dl');a.href=x.ou;a.download=x.nm;const F=new File([o.b],x.nm,{type:o.b.type});x.file=F;
-  if(navigator.canShare&&navigator.canShare({files:[F]})){const s=document.createElement('button');s.type='button';s.className='ghost';s.textContent='共有・写真に保存';s.onclick=()=>share([F]);d.querySelector('.bt').append(s)}return d}
+  d.innerHTML=`<div class="hd"><button type="button" aria-label="大きく見る"><img alt="できあがった画像"></button><div class="tx"><div class="sz">${SZ(o.b.size)} <small>もと ${SZ(x.f.size)}${df<-.005?`・${Math.round(-df*100)}%軽く`:''}</small></div><div>${NF(o.W)} × ${NF(o.H)} px <span style="color:var(--sub)">（もと ${NF(x.w)} × ${NF(x.h)}）</span></div><div class="nmx" style="color:var(--sub);font-size:.8rem"></div></div></div>`+o.N.map(n=>`<p class="nt ${n[0]}">${n[1]}</p>`).join('')+(df>.005?'<p class="nt">もとのファイルより大きくなりました。画質を「ふつう」か「軽さ優先」にすると小さくなります。</p>':'')+(wh.length?`<p class="nt">🧹 もとの写真に入っていた <b>${wh.join('・')}</b> は、消してあります。</p>`:'')+`<div class="bt"><a class="dl">⬇ 保存</a></div>`;
+  d.querySelector('img').src=x.ou;d.querySelector('.hd button').onclick=()=>{$('bi').src=x.ou;$('big').classList.remove('full');$('bz').textContent='原寸で見る';$('big').showModal()};d.querySelector('.nmx').textContent=x.nm;const a=d.querySelector('.dl');a.addEventListener('click',keepSet);a.href=x.ou;a.download=x.nm;const F=new File([o.b],x.nm,{type:o.b.type});x.file=F;
+  if(navigator.canShare&&navigator.canShare({files:[F]})){const s=document.createElement('button');s.type='button';s.className='ghost';s.textContent='共有・写真に保存';s.onclick=()=>{keepSet();share([F])};d.querySelector('.bt')[IOS?'prepend':'append'](s)}return d}
 const share=async f=>{try{await navigator.share({files:f})}catch(e){if(e.name!=='AbortError')say('共有できませんでした。「保存」を使ってください。')}};
 let tm=0;const go=()=>{clearTimeout(tm);if(!IT.length)return;const my=++run;tm=setTimeout(()=>build(my),220)};
-async function build(my){const o={md:$('md').value,px:Math.min(12000,Math.max(0,Math.floor(parseFloat($('px').value)||0))),lim:Math.max(0,parseFloat($('lim').value)||0)*($('lu').value==='MB'?1e6:1e3),fm:$('fm').value,q:+$('ql').value},L=IT,os=$('os');os.innerHTML='';$('al').hidden=true;
+async function build(my){let md=$('md').value,px=num('px',12000),py=0;if(md==='b'){py=num('py',12000);if(!px&&py){md='h';px=py;py=0}else if(!py)md='w'}
+  const o={md,px,py,lim:Math.max(0,parseFloat($('lim').value)||0)*($('lu').value==='MB'?1e6:1e3),fm:$('fm').value,q:+$('ql').value},L=IT,os=$('os');os.innerHTML='';$('al').hidden=true;bar(0);
   L.forEach((x,i)=>{x.out=x.err=x.file=null;x.el=card(x,i);os.append(x.el)});
-  for(let i=0;i<L.length;i++){const x=L[i];let r=null;try{r=await make(x,o)}catch(e){x.err=1}if(my!==run)return;if(x.ou)URL.revokeObjectURL(x.ou);x.ou=null;if(r){x.out=r;x.ou=URL.createObjectURL(r.b);x.nm=(x.f.name.replace(/\.[^.]*$/,'')||'image').slice(0,60)+`_${r.W}x${r.H}.`+EXT[r.fm]}const n=card(x,i);x.el.replaceWith(n);x.el=n;await new Promise(r=>setTimeout(r))}
+  for(let i=0;i<L.length;i++){const x=L[i];let r=null;try{r=await make(x,o)}catch(e){x.err=1}if(my!==run)return;if(x.ou)URL.revokeObjectURL(x.ou);x.ou=null;if(r){x.out=r;x.ou=URL.createObjectURL(r.b);x.nm=(x.f.name.replace(/\.[^.]*$/,'')||'image').slice(0,60)+`_${r.W}x${r.H}.`+EXT[r.fm]}const n=card(x,i);x.el.replaceWith(n);x.el=n;bar(i+1);await new Promise(r=>setTimeout(r));if(my!==run)return}
   const F=L.map(x=>x.file).filter(Boolean);$('al').hidden=F.length<2;$('dla').textContent=`${F.length}枚を全部保存`;$('sha').hidden=!(navigator.canShare&&F.length&&navigator.canShare({files:F}))}
-$('dla').onclick=async()=>{for(const x of IT.filter(x=>x.file)){x.el.querySelector('.dl').click();await new Promise(r=>setTimeout(r,350))}};$('sha').onclick=()=>share(IT.map(x=>x.file).filter(Boolean));
-$('file').addEventListener('change',e=>{if(e.target.files.length)add(e.target.files);e.target.value=''});
-const dp=$('drop');['dragenter','dragover'].forEach(t=>addEventListener(t,e=>{if([...(e.dataTransfer?.types||[])].includes('Files')){e.preventDefault();dp.classList.add('ov')}}));addEventListener('dragleave',e=>{if(!e.relatedTarget)dp.classList.remove('ov')});addEventListener('drop',e=>{dp.classList.remove('ov');if(e.dataTransfer?.files.length){e.preventDefault();add(e.dataTransfer.files)}});
-addEventListener('paste',e=>{const f=[...(e.clipboardData?.files||[])];if(f.length){e.preventDefault();add(f)}});
+const saveAll=async()=>{keepSet();for(const x of IT.filter(x=>x.file)){x.el.querySelector('.dl').click();await new Promise(r=>setTimeout(r,350))}};$('dla').onclick=saveAll;
+const files=()=>IT.map(x=>x.file).filter(Boolean),shareAll=()=>{keepSet();share(files())};$('sha').onclick=shareAll;
+// 画面の下にいつも出す、できあがりの大きさと保存ボタン（n=できた枚数）
+const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1;
+function bar(n){const N=IT.length,D=IT.filter(x=>x.out),t=$('bt');$('bar').hidden=!N;const done=n>=N,F=files();$('bd').disabled=!done||!F.length;if(!done){$('bs').textContent='作っています…';t.textContent=N>1?`${n} / ${N}枚`:'';t.className='';return}
+  const a=D.reduce((s,x)=>s+x.out.b.size,0),b=D.reduce((s,x)=>s+x.f.size,0),ng=D.filter(x=>x.out.N.ng).length,er=N-D.length,p=Math.round((1-a/b)*100);$('bs').textContent=D.length?(N>1?`${D.length}枚 `:'')+SZ(a):'作れませんでした';
+  const L=nowLim();t.className=ng||er?'w':'';t.textContent=er?`${er}枚は処理できませんでした`:ng?`⚠ ${N>1?ng+'枚が ':''}${L}以下になりません`:`もと ${SZ(b)}${p>0?`・${p}%軽く`:''}${L?`・${N>1?'1枚ずつ':''}${L}以下 ✓`:''}`;
+  $('bd').textContent=(IOS&&canS(F)?'保存・共有':'⬇ 保存')+(N>1?`（${F.length}枚）`:'')}
+const canS=F=>!!(navigator.canShare&&F.length&&navigator.canShare({files:F}));
+$('bd').onclick=()=>IOS&&canS(files())?shareAll():saveAll();
+$('bc').onclick=()=>$('big').close();$('bz').onclick=()=>{const f=$('big').classList.toggle('full');$('bz').textContent=f?'全体を見る':'原寸で見る'};
+// 「どうしたい？」のボタン。設定は [切り抜き, 大きさの決め方, px, 縦px, 上限, 単位, 形式, 画質, 比率の横, 比率の縦]
+const D0=['n','n','','','','MB','jpeg','0.82','',''],PS=[['軽くするだけ','大きさはそのまま',{}],['2MB以下','応募・書類に',{4:'2'}],['500KB以下','きびしいサイトに',{4:'500',5:'KB'}],['証明写真','600×800・2MB以下',{0:'id',1:'w',2:'600',4:'2'}],['メール・SNS','長い辺 1280px',{1:'l',2:'1280'}],['正方形','アイコン 800px',{0:'sq',1:'w',2:'800'}]].map(p=>[p[0],p[1],D0.map((v,i)=>p[2][i]??v)]);
+const SK='benri-gazou-v1';let H=[];try{H=(JSON.parse(localStorage.getItem(SK))||{}).h||[]}catch(e){}H=Array.isArray(H)?H.filter(a=>Array.isArray(a)&&a.length===10).slice(0,3):[];
+const cur=()=>{const n=i=>{const v=parseFloat($(i).value)||0;return v>0?String(v):''},ra=(document.querySelector('input[name=ra]:checked')||{}).value||'n',md=$('md').value,px=md==='n'?'':n('px'),py=md==='b'?n('py'):'',lim=n('lim');
+  return[ra,px||py?md:'n',px,py,lim,lim?$('lu').value:'MB',$('fm').value,$('fm').value==='png'?'0.82':$('ql').value,ra==='f'?n('fx'):'',ra==='f'?n('fy'):'']};
+const nowLim=()=>{const c=cur();return c[4]?c[4]+c[5]:''};
+const word=c=>{const b=c[1]==='b'&&c[2]&&c[3],r=RT.find(x=>x[0]===c[0]);return[b?'':c[0]==='n'?'':c[0]==='f'?(c[8]&&c[9]?`${c[8]}：${c[9]}`:''):r[1],b?`${c[2]}×${c[3]}px`:c[1]==='n'?'':(c[1]==='l'?'長い辺':c[1]==='h'||!c[2]?'縦':'横')+(c[2]||c[3])+'px',c[4]?c[4]+c[5]+'以下':'',c[6]==='jpeg'?'':c[6]==='png'?'PNG':'WebP',c[7]==='0.82'?'':c[7]==='0.6'?'軽さ優先':'きれい'].filter(Boolean)};
+const esc=t=>String(t).replace(/[&<>"]/g,m=>'&#'+m.charCodeAt()+';');
+function chips(){const c=cur(),k=c.join();$('ps').innerHTML=[...PS,...H.map(h=>{const w=word(h);return[w[0]||'前の設定',w.slice(1).join('・')||'前に使った設定',h]})].map((p,i)=>{const on=p[2].join()===k;return`<button type="button" data-i="${i}" class="${on?'on':''}" aria-pressed="${on}">${esc(p[0])}<small>${esc(p[1])}</small></button>`}).join('');
+  $('now').textContent='いまの設定: '+(word(c).join('・')||'大きさはそのままで軽くする');
+  $('lq').querySelectorAll('button').forEach(b=>{const[a,u]=b.dataset.v.split(' ');b.classList.toggle('on',a===c[4]&&(!a||u===c[5]))})}
+// 保存したときの設定を、ボタンに残す
+function keepSet(){const c=cur(),k=c.join();if(!word(c).length||PS.some(p=>p[2].join()===k))return;H=[c,...H.filter(h=>h.join()!==k)].slice(0,3);try{localStorage.setItem(SK,JSON.stringify({h:H}))}catch(e){}chips()}
+$('ps').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,c=i<PS.length?PS[i][2]:H[i-PS.length],q=document.querySelector(`input[name=ra][value="${c[0]}"]`);
+  ['md','px','py','lim','lu','fm','ql','fx','fy'].forEach((d,j)=>put(d,c[j+1]));if(q){q.checked=true;q.dispatchEvent(new Event('change',{bubbles:true}))}});
+$('del').onclick=()=>{const i=sel,x=IT[i];if(!x||IT.length<2)return;if(gone)free(gone[0]);gone=[x,i];IT.splice(i,1);sel=Math.min(i,IT.length-1);show();say('1枚外しました。');const b=document.createElement('button');b.type='button';b.className='ghost';b.textContent='もどす';b.onclick=()=>{if(gone){IT.splice(gone[1],0,gone[0]);sel=gone[1];gone=null;say('');show()}};$('msg').append(b)};
+['file','file2','file3'].forEach((id,i)=>$(id).addEventListener('change',e=>{if(e.target.files.length)add(e.target.files,i===1);e.target.value=''}));
+const dp=$('drop');['dragenter','dragover'].forEach(t=>addEventListener(t,e=>{if([...(e.dataTransfer?.types||[])].includes('Files')){e.preventDefault();dp.classList.add('ov')}}));addEventListener('dragleave',e=>{if(!e.relatedTarget)dp.classList.remove('ov')});addEventListener('drop',e=>{dp.classList.remove('ov');if(e.dataTransfer?.files.length){e.preventDefault();add(e.dataTransfer.files,true)}});
+addEventListener('paste',e=>{const f=[...(e.clipboardData?.files||[])];if(f.length){e.preventDefault();add(f,true)}});
 // 切り抜きの位置: 1本指（マウス）で動かし、2本指で大きさ
 const PT=new Map(),cv=$('cv');let pd=0;const zoom=z=>{const x=IT[sel];x.z=Math.min(5,Math.max(1,z));$('zm').value=x.z;view()},move=(dx,dy)=>{const x=IT[sel],[W,H]=orient(x);x.cx-=dx*VS/W;x.cy-=dy*VS/H;view()};
 cv.addEventListener('pointerdown',e=>{if(!ratio())return;cv.setPointerCapture(e.pointerId);PT.set(e.pointerId,[e.clientX,e.clientY]);pd=0});
@@ -180,9 +242,9 @@ cv.addEventListener('pointermove',e=>{const p=PT.get(e.pointerId);if(!p)return;c
 cv.addEventListener('keydown',e=>{const d={ArrowLeft:[8,0],ArrowRight:[-8,0],ArrowUp:[0,8],ArrowDown:[0,-8]}[e.key];if(d&&ratio()&&IT[sel]){e.preventDefault();move(...d);go()}});
 $('zm').addEventListener('input',e=>{if(IT[sel]){zoom(+e.target.value);go()}});
 $('rot').onclick=()=>{const x=IT[sel];x.r=(x.r+1)%4;[x.cx,x.cy]=[1-x.cy,x.cx];thumbs();view();go()};
-const ch=()=>{ui();go()};['md','lu','fm','ql'].forEach(i=>$(i).addEventListener('change',ch));$('rt').addEventListener('change',ch);['px','lim','fx','fy'].forEach(i=>$(i).addEventListener('input',()=>{view();if(i[0]==='f')$('zmw').hidden=$('zmi').hidden=!ratio();go()}));
+const ch=()=>{ui();go()};['md','lu','fm','ql'].forEach(i=>$(i).addEventListener('change',ch));$('rt').addEventListener('change',ch);['px','py','lim','fx','fy'].forEach(i=>$(i).addEventListener('input',()=>{view();chips();$('zmw').hidden=$('zmi').hidden=!ratio();$('rt').style.opacity=both()?.45:'';$('frw').hidden=both()||(document.querySelector('input[name=ra]:checked')||{}).value!=='f';go()}));
 const put=(i,v)=>{$(i).value=v;['input','change'].forEach(t=>$(i).dispatchEvent(new Event(t,{bubbles:true})))};
-$('pq').addEventListener('click',e=>{const b=e.target.closest('button');if(b)put('px',b.dataset.p)});$('lq').addEventListener('click',e=>{const b=e.target.closest('button');if(b){const[a,u]=b.dataset.v.split(' ');put('lu',u);put('lim',a)}});
+$('pq').addEventListener('click',e=>{const b=e.target.closest('button');if(b){const[x,y]=b.dataset.p.split('×');put('px',x);if(y)put('py',y)}});$('lq').addEventListener('click',e=>{const b=e.target.closest('button');if(b){const[a,u]=b.dataset.v.split(' ');put('lu',u);put('lim',a)}});
 addEventListener('resize',view);ui();
 </script>
 <script src="../common.js"></script>
