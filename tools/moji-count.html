@@ -25,6 +25,22 @@ body:not(.gkf) .gk-cur{display:none}
 .gk-dl .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 #printArea{display:none}
 @media print{body>*:not(#printArea){display:none!important}#printArea{display:block}.pp{display:flex;align-items:center;justify-content:center;break-after:page;page-break-after:always;overflow:hidden}.pp:last-child{break-after:auto;page-break-after:auto}.pp svg{width:100%;height:100%}}
+#cb{position:sticky;top:0;z-index:6;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 12px 8px;margin:0 0 8px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.cb1{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+#cbn{font-size:1.7rem;font-weight:700;line-height:1.25;white-space:nowrap}#cbn small{font-size:.95rem;margin-left:2px}
+#cbr{font-size:.95rem;font-weight:700;color:var(--sub);text-align:right}#cbr.ok{color:var(--accent)}#cbr.over{color:#dc2626}
+#goalbar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:4px}#goalfill{height:100%;width:0;background:var(--accent)}
+#cbs{font-size:.8rem;color:var(--sub)}#cbs:empty{display:none}
+#docs{display:flex;gap:6px;overflow-x:auto;margin:0 0 8px;padding-bottom:2px;-webkit-overflow-scrolling:touch}
+#docs button{flex:none;min-height:42px;padding:4px 12px;background:var(--card);color:var(--text);border:1px solid var(--line);font-size:.88rem;line-height:1.3;text-align:left}
+#docs button small{display:block;font-size:.75rem;color:var(--sub)}#docs button small.over{color:#dc2626;font-weight:700}
+#docs button[aria-pressed=true]{border:2px solid var(--accent);background:#eff6ff;font-weight:700}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.acts button{min-height:42px;padding:8px 12px}
+#say{font-size:.85rem;color:#047857;margin:4px 0 0}#say:empty{display:none}
+#gq{display:flex;flex-wrap:wrap;gap:6px}#gq button{min-height:40px;padding:6px 11px;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:999px;font-size:.92rem}
+#gq button[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+#over{background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:8px 12px;margin-top:8px;font-size:.9rem;overflow-wrap:anywhere}#over button{min-height:40px;margin-top:4px}
+#t:placeholder-shown{min-height:160px}
 .gk-help{font-size:.8rem;color:var(--sub);margin:6px 0 0}
 </style>
 </head>
@@ -32,11 +48,17 @@ body:not(.gkf) .gk-cur{display:none}
 <header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
 <main>
 <div class="h1row"><h1>文字数カウント</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
-<p class="lead">文章を貼り付けると、すぐに文字数が表示されます。入力内容は保存も送信もされません。</p>
+<p class="lead">貼り付けるだけで、すぐに文字数がわかります。文章はこの端末にだけ残り、どこにも送りません。</p>
 <div class="tabs" id="mode">
   <button type="button" data-m="n" class="on">📝 ふつうに入力</button>
   <button type="button" data-m="g">📜 原稿用紙に書く</button>
   <button type="button" class="i" data-tip="「原稿用紙に書く」にすると、400字詰め（20字×20行）の原稿用紙のマス目に、書いた文字がそのまま並びます。マスをタップするとそこから書けます。改行すると次の行へ、段落の始めは1マスあきます。" aria-label="説明">i</button>
+</div>
+<div id="docs" role="group" aria-label="文章をえらぶ" hidden></div>
+<div id="cb">
+  <div class="cb1"><div id="cbn">0<small>字</small></div><div id="cbr"></div></div>
+  <div id="goalbar" style="display:none"><div id="goalfill"></div></div>
+  <div id="cbs"></div>
 </div>
 <div id="gkw" class="gk v">
   <div class="tabs">
@@ -60,14 +82,21 @@ body:not(.gkf) .gk-cur{display:none}
     <div id="gkmsg" class="note" style="color:var(--sub);font-size:.85rem;margin-top:6px"></div>
   </div>
 </div>
-<textarea id="t" placeholder="ここに文章を入力・貼り付け"></textarea>
-<div style="display:flex;gap:8px;margin-top:8px">
-  <button id="copy" class="ghost">文章をコピー</button>
-  <button id="clear" class="ghost">クリア</button>
+<textarea id="t" data-nosave aria-label="文字数を数える文章" placeholder="ここに文章を入力・貼り付け"></textarea>
+<div class="acts">
+  <button type="button" id="paste">📋 貼り付け</button>
+  <button type="button" id="copy" class="ghost">文章をコピー</button>
+  <button type="button" id="clear" class="ghost">全部消す</button>
+  <button type="button" id="undo" class="ghost" hidden>↩ 元にもどす</button>
+  <button type="button" id="add" class="ghost">＋ べつの文章</button>
+  <button type="button" class="i" data-tip="エントリーシートの設問ごとなど、文章を10こまで分けて書けます。上にならぶ名前を押すと切りかわり、目標の文字数も文章ごとに覚えます。" aria-label="説明">i</button>
 </div>
+<p id="say" role="status"></p>
+<div id="over" hidden></div>
 <div class="opts" style="margin-top:12px">
-  <label>目標の文字数 <input id="goal" type="number" inputmode="numeric" min="0" placeholder="例: 800"> 字 <button type="button" class="i" data-tip="レポートやESの指定文字数を入れると、あと何文字書けばいいか（何文字オーバーか）を表示します。" aria-label="説明">i</button></label>
-  <div id="goalbar" style="display:none"><div style="height:8px;background:var(--line);border-radius:99px;overflow:hidden"><div id="goalfill" style="height:100%;width:0;background:var(--accent)"></div></div><div id="goalmsg" class="note" style="color:var(--sub);font-size:.9rem;margin-top:4px"></div></div>
+  <label>目標の文字数 <input id="goal" data-nosave type="number" inputmode="numeric" min="0" placeholder="例: 800"> 字 <button type="button" class="i" data-tip="レポートやESの指定文字数を入れると、あと何文字書けばいいか（何文字オーバーか）が、文章の上にいつも出ます。下のボタンでも選べます。自分で入れた数は、次からボタンに残ります。" aria-label="説明">i</button></label>
+  <div id="gq" role="group" aria-label="よく使う目標の文字数"></div>
+  <label>数え方 <select id="how"><option value="a">スペースも数える（ふつう）</option><option value="n">スペース・改行は数えない</option><option value="l">改行も1字と数える</option></select> <button type="button" class="i" data-tip="文章の上の大きい数字と、目標までの残りの数え方です。Wordと同じなのは「スペースも数える」です。応募サイトの入力欄には、改行も1字と数えるものがあります。サイトに出る数とちがうときは「改行も1字と数える」をためしてください。" aria-label="説明">i</button></label>
 </div>
 <div class="stats">
   <div class="stat"><div class="n" id="all">0</div><div class="l">文字数（スペース込み）<button type="button" class="i" data-tip="スペースも1文字として数えます。改行は数えません（Wordの文字数と同じ数え方）。「〇〇字以内」の指定は、基本はこの数字で確認すればOKです。" aria-label="説明">i</button></div></div>
@@ -81,6 +110,7 @@ body:not(.gkf) .gk-cur{display:none}
   <div class="stat"><div class="n" id="bytes">0</div><div class="l">バイト数<button type="button" class="i" data-tip="コンピューター上のデータの大きさです。日本語は1文字3バイト、英数字は1バイト。システムの入力欄で「〇バイト以内」と言われたときに使います。" aria-label="説明">i</button></div></div>
   <div class="stat"><div class="n" id="x">280</div><div class="l">Xの残り<button type="button" class="i" data-tip="X（旧Twitter）は日本語などの全角を2、英数字を1として280まで投稿できます。マイナスになったら文字数オーバーです。" aria-label="説明">i</button></div></div>
 </div>
+<p style="margin:0 0 4px"><a id="tocheck" href="bunsho-check.html">🔎 この文章の、長い文や話し言葉をチェックする →</a></p>
 <h2 class="sub">原稿用紙換算 <button type="button" class="i" data-tip="400字詰め（1行20マス×20行）の原稿用紙に書き写したとき、何枚何行になるかを計算します。" aria-label="説明">i</button></h2>
 <div class="opts">
   <label><input type="checkbox" id="indent" checked> 段落の始めを1マスあける <button type="button" class="i" data-tip="作文やレポートの決まりで、段落の1文字目は1マス下げて書きます。チェックを入れると、その空きマスも数えます。すでに全角スペースや「「」で始まる行は、あけずに数えます。" aria-label="説明">i</button></label>
@@ -98,26 +128,76 @@ body:not(.gkf) .gk-cur{display:none}
 <div class="ad">広告スペース</div>
 <section class="guide">
 <h2>使い方</h2>
-<p>大学のレポートや<mark class="t">エントリーシート（ES）</mark>の「〇〇字以内」を確認したいときに使えます。上の枠に文章を貼り付けると、文字数・空白や改行を除いた数・行数・段落数・文の数が、入力したそばから表示されます。多くの指定はスペースを含めて数えるので、<mark class="k">迷ったら「文字数（スペース込み）」を基準にしてください</mark>。「目標の文字数」に<b>800</b>のように入れると、あと何文字書けばいいかがバーで見られます。</p>
+<p>大学のレポートや<mark class="t">エントリーシート（ES）</mark>の「〇〇字以内」を確認したいときに使えます。上の枠に文章を貼り付けると、文字数・空白や改行を除いた数・行数・段落数・文の数が、入力したそばから表示されます。多くの指定はスペースを含めて数えるので、<mark class="k">迷ったら「文字数（スペース込み）」を基準にしてください</mark>。「目標の文字数」は<b>800字</b>などのボタンで選ぶか、自分で入れます。あと何文字書けばいいかが文章のすぐ上に出て、長い文章を書いているあいだも見えたままです。目標をこえたときは、どこからはみ出しているかも出ます。文章の一部をえらぶと、その部分だけの文字数もわかります。</p>
+<h2>ESの設問ごとに分けて書く</h2>
+<p><b>＋ べつの文章</b>を押すと、志望動機と自己PRのように<mark class="t">設問</mark>ごとに文章を分けて書けます。目標の文字数も1つずつ覚えるので、どれがあと何文字かをならべて確かめられます。書きかけはこの端末の中に残り、次に開いたときに続きから書けます。応募サイトの入力欄には改行も1字と数えるものがあるので、<mark class="k">サイトに出る数とちがうときは「数え方」を切りかえてください</mark>。</p>
 <h2><mark class="t">原稿用紙換算</mark>について</h2>
 <p>「原稿用紙<b>3枚</b>以上」のような課題では、文字数を400で割るだけでは足りないことがあります。原稿用紙は1行<b>20マス</b>なので、改行するとその行の残りのマスは空いたままになるからです。このツールでは、行ごとに使うマスを数えて、<mark class="k">実際に書き写したときの「〇枚と〇行」を計算します</mark>。<mark class="t">段落</mark>の始めを1マスあけるかどうかは、チェックで切りかえられます。行の終わりに来た「、」「。」「」」は、次の行の頭に送らず枠の外に書く決まり（<mark class="t">禁則処理</mark>）どおりに数えます。先生によってルールがちがうこともあるので、指定があればそれに合わせてください。</p>
 <h2>原稿用紙に書くように入力する</h2>
 <p>上の<b>📜 原稿用紙に書く</b>を押すと、入力欄が<mark class="t">400字詰め原稿用紙</mark>のマス目に変わります。マスをタップするとキーボードが出て、その場所から書きこめます。<mark class="k">清書する前に、どこで行が変わり何枚目まで行くかを画面で確かめられる</mark>ので、手書きで提出する作文やレポートの下書きに便利です。<b>縦書き</b>と<b>横書き</b>は切りかえられ、行の終わりに来た「、」「。」は枠の外に書く形（ぶら下げ）で表示します。書き終わったら、<b>A4</b>・<b>B4</b>・<b>B5</b>・<b>A3</b>から用紙サイズを選んで、印刷やPDF、画像で保存できます。マス目だけの白紙の原稿用紙を作ることもできます。</p>
 <h2>よく使う言葉と1文の長さ</h2>
-<p>同じ言葉を何度も使うと、文章が単調に見えます。「よく使う言葉」の表で<b>2回以上</b>出てくる言葉を確かめて、多すぎるものは言いかえるのがおすすめです。言葉の区切りはブラウザに入っている機能で自動で判定するので、ときどき区切り方がずれることがあります。また、<mark class="t">1文の平均文字数</mark>が長いと読みにくくなります。<mark class="k">平均が60字をこえていたら、長い文を2つに分けてみましょう</mark>。入力した文章は保存も送信もされず、このページの中だけで数えています。</p>
+<p>同じ言葉を何度も使うと、文章が単調に見えます。「よく使う言葉」の表で<b>2回以上</b>出てくる言葉を確かめて、多すぎるものは言いかえるのがおすすめです。言葉の区切りはブラウザに入っている機能で自動で判定するので、ときどき区切り方がずれることがあります。また、<mark class="t">1文の平均文字数</mark>が長いと読みにくくなります。<mark class="k">平均が60字をこえていたら、長い文を2つに分けてみましょう</mark>。文章はこの端末の中だけで数えていて、どこにも送りません。共用のパソコンでは、上の「端末に入力を覚える」をオフにしてください。</p>
 </section>
 <div id="related"></div>
 </main>
 <dialog id="howto" class="help">
   <h2>かんたん使い方</h2>
-  <ol><li>下の枠に文章を入力するか、コピーした文章を貼り付けます。「📜 原稿用紙に書く」を押すと、原稿用紙のマス目に書くように入力できます。</li><li>入力したそばから、文字数などの数字が自動で変わります。</li><li>指定の文字数があるときは「目標の文字数」に入れます。下にスクロールすると、原稿用紙で何枚何行か、よく使う言葉のランキングも見られます。</li></ol>
-  <div class="tips">💡 数字の横の ⓘ を押すと、それぞれの数え方の説明が出ます。入力した文章は保存も送信もされません。</div>
+  <ol><li>下の枠に文章を入力するか、コピーした文章を「📋 貼り付け」で入れます。「📜 原稿用紙に書く」を押すと、原稿用紙のマス目に書くように入力できます。</li><li>入力したそばから、文章の上の大きい文字数が変わります。</li><li>指定の文字数があるときは「目標の文字数」のボタンを押すと、あと何文字かが出ます。下にスクロールすると、原稿用紙で何枚何行か、よく使う言葉のランキングも見られます。</li></ol>
+  <div class="tips">💡 数字の横の ⓘ を押すと、それぞれの数え方の説明が出ます。書きかけはこの端末にだけ残り、どこにも送りません。</div>
   <button class="close">閉じる</button>
 </dialog>
 <footer>© べんりツール箱</footer>
 <script>
 const t=document.getElementById('t');
 const $=id=>document.getElementById(id);
+// ===== いつも見える文字数・目標・いくつかの文章 =====
+const KEY='benri-moji-v1',MAXDOC=10,GOALS=[200,400,600,800,1000,2000];
+let D={c:0,a:[{t:'',g:''}],gs:[]},back=null,sayT=0; // c=いまの番号 a=文章と目標 gs=自分で入れた目標
+const memoOff=()=>{try{return localStorage.getItem('bt-memo-off')==='1'}catch(e){return false}};
+function loadDocs(){
+  if(memoOff())return;
+  try{
+    const o=JSON.parse(localStorage.getItem(KEY));
+    if(o&&Array.isArray(o.a)&&o.a.length){
+      D.a=o.a.slice(0,MAXDOC).map(x=>({t:String((x&&x.t)||''),g:String((x&&x.g)||'')}));
+      D.c=Math.min(Math.max(0,o.c|0),D.a.length-1);D.gs=(Array.isArray(o.gs)?o.gs:[]).map(Number).filter(n=>n>0).slice(0,3);
+    }else{ // 前の形（共通の「入力を覚える」）から引きつぐ
+      const p=JSON.parse(localStorage.getItem('bt-in:moji-count.html'));
+      if(p)D.a=[{t:String(p.t||''),g:String(p.goal||'')}];
+    }
+  }catch(e){}
+}
+function saveDocs(){if(memoOff())return;try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){say('この端末がいっぱいで、書きかけを残せませんでした。コピーして別の所に残してください。')}}
+function keep(){const d=D.a[D.c];if(d.t===t.value&&d.g===$('goal').value)return;d.t=t.value;d.g=$('goal').value;saveDocs()}
+function show(){const d=D.a[D.c];t.value=d.t;$('goal').value=d.g;count()}
+function say(x){$('say').textContent=x;clearTimeout(sayT);sayT=setTimeout(()=>$('say').textContent='',6000)}
+const HOW={a:c=>c!=='\n',n:c=>!/\s/.test(c),l:()=>true};
+const num=s=>{const f=HOW[$('how').value]||HOW.a;let n=0;for(const c of s)if(f(c))n++;return n};
+const goalOf=v=>Math.max(0,parseInt(v)||0);
+function overAt(s,g){const f=HOW[$('how').value]||HOW.a;let n=0,i=0;for(const c of s){if(f(c)&&++n>g)return i;i+=c.length}return -1}
+function bar(){
+  const s=t.value,n=num(s),g=goalOf($('goal').value),r=$('cbr');
+  const a=t.selectionStart,b=t.selectionEnd,part=b>a&&!(a===0&&b===s.length)&&!document.body.classList.contains('gkm');
+  $('cbn').innerHTML=n.toLocaleString()+'<small>字</small>';
+  r.className=!g?'':n>g?'over':n>=g*.8?'ok':'';
+  r.textContent=!g?'':n>g?`${(n-g).toLocaleString()}字オーバー`:n===g?'ぴったり！':`あと${(g-n).toLocaleString()}字`;
+  $('goalbar').style.display=g?'block':'none';
+  $('goalfill').style.width=g?Math.min(100,n/g*100)+'%':0;$('goalfill').style.background=n>g?'#dc2626':'var(--accent)';
+  const e=Math.ceil(g*.8);
+  $('cbs').textContent=part?`えらんだ所は ${num(s.slice(a,b)).toLocaleString()}字`:!g?'':`目標${g.toLocaleString()}字の${Math.floor(n/g*100)}%`+(n<=g?(n<e?`（8割の${e.toLocaleString()}字まであと${(e-n).toLocaleString()}字）`:'（8割をこえました）'):'');
+  const k=g&&n>g?overAt(s,g):-1,o=$('over');o.hidden=k<0;
+  if(k>=0){const x=s.slice(k).trim().replace(/\s+/g,' '),c=[...x];
+    o.innerHTML=`<b>${g.toLocaleString()}字をこえるのは、ここから</b><br>「${esc(c.slice(0,24).join(''))}${c.length>24?'…':''}」`+(document.body.classList.contains('gkm')?'':'<br><button type="button" class="ghost" id="oversel">はみ出した所をえらぶ</button>')}
+  const gs=[...new Set([...D.gs,...GOALS])].sort((x,y)=>x-y);
+  const gh=gs.map(x=>`<button type="button" data-g="${x}" aria-pressed="${x===g}">${x.toLocaleString()}字</button>`).join('');
+  if($('gq').dataset.k!==gs+'|'+g){$('gq').innerHTML=gh;$('gq').dataset.k=gs+'|'+g}
+  const many=D.a.length>1;$('docs').hidden=!many;$('clear').textContent=many?'この文章を消す':'全部消す';
+  $('add').hidden=D.a.length>=MAXDOC;$('undo').hidden=!back;
+  if(many)$('docs').innerHTML=D.a.map((d,i)=>{const c=[...d.t.trim().replace(/\s+/g,' ')],m=num(d.t),q=goalOf(d.g);
+    return `<button type="button" data-i="${i}" aria-pressed="${i===D.c}">${c.length?esc(c.slice(0,7).join(''))+(c.length>7?'…':''):'（まだ空）'}<small class="${q&&m>q?'over':''}">${m.toLocaleString()}${q?' / '+q.toLocaleString():''}字</small></button>`}).join('');
+}
+const snap=()=>{keep();back=JSON.stringify({c:D.c,a:D.a})};
+function toDoc(i){D.c=i;saveDocs();show();const b=$('docs').children[i];if(b)$('docs').scrollLeft=b.offsetLeft-$('docs').offsetLeft-60}
 function count(){
   const s=t.value;
   const chars=[...s.replace(/\r\n/g,'\n')];
@@ -150,10 +230,7 @@ function count(){
   freq(s);
   $('bytes').textContent=new TextEncoder().encode(s).length.toLocaleString();
   $('x').textContent=280-w;
-  const g=parseInt($('goal').value)||0;
-  $('goalbar').style.display=g?'block':'none';
-  if(g){$('goalfill').style.width=Math.min(100,all/g*100)+'%';$('goalfill').style.background=all>g?'#dc2626':'var(--accent)';
-    $('goalmsg').textContent=all>g?`${(all-g).toLocaleString()}文字オーバーしています`:`あと${(g-all).toLocaleString()}文字（${Math.floor(all/g*100)}%）`}
+  keep();bar();
 }
 const STOP=new Set(['こと','もの','ため','よう','これ','それ','あれ','どれ','ここ','そこ','する','した','して','します','しない','ある','あり','あっ','いる','いた','いて','います','なる','なっ','なり','ない','なく','です','でした','ます','ました','ません','れる','られる','せる','させる','という','とき','ので','から','まで','など','また','そして','しかし','でも','だけ','ほど','より','について','において','による','によって','として','the','and','of','to','a','in','is','it']);
 const seg=('Segmenter' in Intl)?new Intl.Segmenter('ja',{granularity:'word'}):null;
@@ -315,12 +392,36 @@ t.addEventListener('compositionend',()=>{gkIME=false;setTimeout(count,0)});
 $('indent').addEventListener('change',count);
 $('kanji').addEventListener('change',count);
 $('goal').addEventListener('input',count);
-$('clear').onclick=()=>{t.value='';count();t.focus()};
-$('copy').onclick=()=>{navigator.clipboard.writeText(t.value);$('copy').textContent='コピーしました';setTimeout(()=>$('copy').textContent='文章をコピー',1500)};
+$('goal').addEventListener('change',()=>{const g=goalOf($('goal').value);if(g&&!GOALS.includes(g)&&!D.gs.includes(g)){D.gs=[g,...D.gs].slice(0,3);saveDocs();bar()}});
+$('how').addEventListener('change',bar);
+$('gq').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('goal').value=goalOf($('goal').value)===+b.dataset.g?'':b.dataset.g;count()};
+$('docs').onclick=e=>{const b=e.target.closest('button');if(b){keep();toDoc(+b.dataset.i)}};
+$('add').onclick=()=>{
+  if(!t.value.trim()&&D.a.length===1){say('先に1つめの文章を書くと、2つめをふやせます。');t.focus();return}
+  keep();D.a.push({t:'',g:''});toDoc(D.a.length-1);t.focus();say('新しい文章です。上の名前を押すと、前の文章にもどれます。')};
+$('clear').onclick=()=>{
+  if(!t.value&&D.a.length===1){t.focus();return}
+  snap();
+  if(D.a.length>1){D.a.splice(D.c,1);toDoc(Math.min(D.c,D.a.length-1))}else{t.value='';count();t.focus()}
+  say('消しました。「元にもどす」でもどせます。')};
+$('undo').onclick=()=>{if(!back)return;const o=JSON.parse(back);snap();D.c=o.c;D.a=o.a;toDoc(D.c);say('もどしました。')};
+$('paste').onclick=async()=>{
+  let x='';try{x=await navigator.clipboard.readText()}catch(e){t.focus();say('ここからは貼り付けられませんでした。文章の枠を長押しして「ペースト」を選んでください。');return}
+  x=x.replace(/\r\n?/g,'\n');if(!x){say('コピーされた文章がありません。');return}
+  snap();const a=t.selectionStart,b=t.selectionEnd;t.setRangeText(x,a,b,'end');count();say(`${num(x).toLocaleString()}字を貼り付けました。`)};
+$('over').onclick=e=>{if(!e.target.closest('#oversel'))return;const k=overAt(t.value,goalOf($('goal').value));if(k<0)return;
+  t.focus();t.setSelectionRange(k,k);t.blur();t.focus();t.setSelectionRange(k,t.value.length);bar()};
+document.addEventListener('selectionchange',()=>{if(!gkOn()&&document.activeElement===t)bar()});
+// iPhoneでキーボードが出て画面がずれても、文字数が上に見えるようにする
+if(window.visualViewport){const vv=visualViewport,f=()=>{$('cb').style.top=(vv.scale>1.05?0:Math.max(0,vv.offsetTop))+'px'};vv.addEventListener('resize',f);vv.addEventListener('scroll',f)}
+$('tocheck').onclick=()=>{try{sessionStorage.setItem('bt-send-bunsho',t.value)}catch(e){}};
+$('copy').onclick=async()=>{if(!t.value){say('まだ文章がありません。');return}
+  try{await navigator.clipboard.writeText(t.value)}catch(e){t.focus();t.select();say('コピーできませんでした。えらばれた文章を長押ししてコピーしてください。');return}
+  $('copy').textContent='コピーしました';setTimeout(()=>$('copy').textContent='文章をコピー',1500)};
 try{const pp=localStorage.getItem('moji-paper');if(pp)$('paper').value=pp}catch(e){}
 $('paper').addEventListener('change',()=>{try{localStorage.setItem('moji-paper',$('paper').value)}catch(e){}});
 try{const d=localStorage.getItem('moji-dir');if(d==='h')document.querySelector('#gkw button[data-d="h"]').click();if(localStorage.getItem('moji-mode')==='g')setMode('g')}catch(e){}
-count();
+loadDocs();show();
 </script>
 <script src="../common.js"></script>
 </body>
