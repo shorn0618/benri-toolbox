@@ -37,7 +37,7 @@
 - [ ] timer — ストップウォッチ・タイマー
 - [ ] nissu — 日数計算
 - [ ] kinmu-jikan — 勤務時間計算
-- [ ] kaimono — 買い物リスト
+- [ ] 🚧 12/28 10:07 kaimono — 買い物リスト
 - [ ] reizouko — 冷蔵庫の中身と期限メモ
 - [ ] ryori — 料理の分量換算
 - [ ] moji-count — 文字数カウント
