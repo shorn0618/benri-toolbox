@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>睡眠サイクル計算｜起きやすい時間・起きづらい時間と寝る時間（90分周期） | べんりツール箱</title>
-<meta name="description" content="寝る時刻を入れると、起きやすい時間帯と起きづらい時間帯がわかる無料の睡眠サイクル計算。起きたい時刻から寝る時刻の逆算、今すぐ寝た場合にも対応。寝られない日・お酒を飲んだ日の切りかえつきで、何時間ねむれるかもわかります。登録不要・入力はブラウザ内だけで処理します。">
+<meta name="description" content="寝る時刻を入れると、起きやすい時間帯と起きづらい時間帯がわかる無料の睡眠サイクル計算。起きたい時刻から寝る時刻の逆算、今すぐ寝た場合にも対応。寝られない日・お酒を飲んだ日の切りかえ、寝る時間のお知らせ、ねむりの記録つき。登録不要・入力はブラウザ内だけで処理します。">
 <link rel="stylesheet" href="../style.css">
 <style>
 .seg{display:flex;gap:6px;flex-wrap:wrap;width:100%}
@@ -18,9 +18,6 @@
 .qb{display:flex;flex-wrap:wrap;gap:6px;width:100%}
 .qb button{background:#fff;color:var(--text);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:.85rem;min-height:36px;font-weight:600}
 .ttl{display:flex;align-items:center;gap:6px;font-size:.95rem;width:100%}
-.stat .n{font-size:1.4rem}
-.stat .n small{font-size:.78rem;font-weight:400;color:var(--sub)}
-.stat.best .n{color:#4338ca}
 #msg{font-weight:700;line-height:1.6;margin:4px 0 10px;color:#4338ca}
 .tl{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 12px}
 .tl h2,.box h2{display:flex;align-items:center;gap:6px;margin:0 0 8px;font-size:1rem}
@@ -62,38 +59,89 @@
 .care{background:#fffbeb;border:1px solid #fcd34d;border-radius:12px;padding:10px 14px;margin:0 0 14px;font-size:.92rem;line-height:1.65}
 .care h2{margin:0 0 4px;font-size:1rem}.care ul{margin:0;padding-left:1.2em}
 @media(max-width:380px){.it{grid-template-columns:auto 1fr}.it .bd{grid-column:1/-1;justify-self:start}}
+.opts button.i{flex:none}
+.trow{display:flex;align-items:center;gap:8px;width:100%}.trow .seg{flex:1}
+.seg.md label{min-height:42px;padding:5px 2px}
+.qb[data-for=wake],.qb[data-for=bed]{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px;-webkit-overflow-scrolling:touch}
+.qb button{flex:none;min-height:40px}.qb button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+#t1,#t2{width:100%;min-width:0}#t1>div,#t2>div{min-width:0}#t2:empty{display:none}
+.big{position:sticky;top:6px;z-index:5;background:var(--card);border:2px solid #6366f1;border-radius:14px;padding:9px 14px;margin:0 0 10px;box-shadow:0 2px 10px rgba(0,0,0,.08);display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 14px;align-items:center}
+.big .l{display:flex;align-items:center;gap:4px;font-size:.82rem;color:var(--sub);line-height:1.4}
+.big #o1{font-size:2.1rem;font-weight:800;color:#4338ca;line-height:1.15;font-variant-numeric:tabular-nums}
+.big .sub{display:grid;gap:1px}.big .sub b{color:var(--text);font-size:.95rem}
+#nx{grid-column:1/-1;font-size:.88rem;line-height:1.5;border-top:1px solid var(--line);margin-top:6px;padding-top:5px;color:var(--text)}#nx:empty{display:none}#nx b{color:#4338ca}
+.set{width:100%;border-top:1px solid var(--line);padding-top:8px}
+.set summary{cursor:pointer;font-size:.9rem;font-weight:700;line-height:1.5;min-height:32px;display:flex;align-items:center;gap:6px}.set summary::after{content:"変える ▾";margin-left:auto;color:var(--accent);font-size:.82rem;white-space:nowrap}.set[open] summary::after{content:"閉じる ▴"}
+.set .in>*{min-width:0}.set select{max-width:100%}.set .in{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding-top:8px}
+button.it{width:100%;text-align:left;color:var(--text);font-weight:400;font-family:inherit;cursor:pointer}
+button.it span.ds,button.it span.ag{display:block}
+.act{display:flex;gap:8px;margin:0 0 10px}.act button{flex:1 1 0;min-height:48px;min-width:0;font-weight:700;border-radius:12px;padding:6px 8px;line-height:1.35}
+.act .gn{background:#312e81;color:#fff}.act .al{background:#fff;color:var(--text);border:1px solid var(--line)}
+#alb{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 10px;font-size:.9rem;line-height:1.6}
+#alb .act{margin:6px 0 0}
+#mo{background:#fffbeb;border:2px solid #f59e0b;border-radius:14px;padding:10px 14px 12px;margin:0 0 12px}
+#mo h2{margin:0 0 6px;font-size:1.05rem}
+#mo .tms{display:flex;align-items:end;gap:8px}#mo .tms label{flex:1 1 0;min-width:0;font-size:.82rem;color:var(--sub);display:block}#mo .tms input{width:100%;min-width:0;font-size:1.05rem;box-sizing:border-box}
+#mo .fs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}#mo .fs button{background:#fff;color:var(--text);border:1px solid var(--line);border-radius:12px;min-height:60px;font-weight:700;font-size:.85rem;padding:4px;line-height:1.35}#mo .fs button.on{border:2px solid #f59e0b}#mo .fs i{display:block;font-style:normal;font-size:1.5rem}
+#mo .ft{display:flex;justify-content:space-between;gap:8px;margin-top:8px}#mo .ft button,.lk{background:none;color:var(--accent);border:0;padding:6px 4px;font-size:.88rem;font-weight:700;min-height:40px}
+.lr{display:grid;grid-template-columns:4.6em minmax(0,1fr) auto;gap:2px 8px;align-items:center;width:100%;background:none;color:var(--text);border:0;border-top:1px solid var(--line);border-radius:0;padding:8px 0;text-align:left;font-weight:400;font-size:.88rem;font-variant-numeric:tabular-nums}
+.lr .bb{grid-column:1/-1;height:8px;border-radius:4px;background:#f1f5f9;overflow:hidden}.lr .bb i{display:block;height:100%;background:#6366f1}.lr .bb i.s{background:#f59e0b}
+.lr b{white-space:nowrap}.lsum{font-size:.95rem;line-height:1.7;margin:0 0 8px}.lsum b{color:#4338ca;font-size:1.1rem}
+#toast{position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));max-width:480px;margin:0 auto;background:#1f2328;color:#fff;border-radius:14px;padding:8px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;z-index:50;font-size:.92rem;min-height:40px}
+#toast button{background:#fff;color:#1f2328;font-weight:700;min-height:40px;flex:none}
+@media(max-width:350px){.big{grid-template-columns:minmax(0,1fr)}.big .sub{display:flex;flex-wrap:wrap;gap:0 10px}.big .l{white-space:nowrap}}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
 <header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
 <main>
 <div class="h1row"><h1>睡眠サイクル計算</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
-<p class="lead">眠りの「90分サイクル」から、起きやすい時間帯・起きづらい時間帯と、何時に寝ればいいかを計算します。入力内容は送信されません。</p>
+<p class="lead">起きたい時刻を押すだけで、何時に寝ればいいかと、寝る時間まであと何分かがわかります。起きやすい時間帯・起きづらい時間帯と、ねむりの記録も！入力内容は送信されません。</p>
+
+<div id="mo" hidden></div>
 
 <div class="opts">
-  <div class="ttl">計算のしかた <button type="button" class="i" data-tip="「起きる時刻から」＝明日○時に起きたいとき、何時に寝ればいいか。「寝る時刻から」＝○時に寝るとき、何時に起きるとよいか。「今すぐ寝る」＝いまの時刻から、起きるとよい時刻を出します。" aria-label="説明">i</button></div>
-  <div class="seg" id="mode">
+  <div class="trow"><div class="seg md" id="mode">
     <label><input type="radio" name="mode" value="wake" checked>⏰ 起きる<br>時刻から</label>
     <label><input type="radio" name="mode" value="bed">🛏 寝る<br>時刻から</label>
     <label><input type="radio" name="mode" value="now">💤 今すぐ<br>寝る</label>
-  </div>
+  </div><button type="button" class="i" data-tip="「起きる時刻から」＝明日○時に起きたいとき、何時に寝ればいいか。「寝る時刻から」＝○時に寝るとき、何時に起きるとよいか。「今すぐ寝る」＝いまの時刻から、起きるとよい時刻を出します。" aria-label="説明">i</button></div>
+  <div id="t1"><div id="f-wake"><label><span id="lw">起きたい時刻</span> <button type="button" class="i" data-tip="アラームをかけたい時刻（起きなければいけない時刻）です。「起きる時刻から」では、この時刻に眠りが浅くなりやすいように、寝る時刻を逆算します。" aria-label="説明">i</button>
+    <input id="wake" type="time"></label>
+    <div class="qb" style="margin-top:6px" data-for="wake"><button type="button" data-v="06:00">6:00</button><button type="button" data-v="06:30">6:30</button><button type="button" data-v="07:00">7:00</button><button type="button" data-v="07:30">7:30</button><button type="button" data-v="08:00">8:00</button></div></div></div>
+</div>
+
+<div class="stk">
+<div class="big">
+  <div><div class="l"><span id="l1">寝る時刻</span> <button type="button" class="i" data-tip="下の候補の中で、いちばんおすすめの時刻です。年代を選んでいなければ、5サイクル（90分なら7時間30分）を選びます。寝る時刻と起きる時刻の両方を入れたときは、できるだけ長く眠れる時刻を選びます。下の候補を押すと、その時刻にかわります。" aria-label="説明">i</button></div><div id="o1">—</div></div>
+  <div class="sub"><div class="l">眠る時間 <b id="o2">—</b> <button type="button" class="i" data-tip="おすすめの時刻にしたとき、実際に眠っている時間です（寝つくまでの時間はふくみません）。" aria-label="説明">i</button></div>
+    <div class="l">サイクル <b id="o3">—</b> <button type="button" class="i" data-tip="眠っているあいだに、浅い眠りと深い眠りの波が何回くり返すかです。区切りのところで起きると、すっきりしやすいといわれます。" aria-label="説明">i</button></div>
+    <div class="l">布団の中 <b id="o4">—</b> <button type="button" class="i" data-tip="布団に入ってから起きるまでの時間です。眠る時間に、寝つくまでの時間を足したものです。" aria-label="説明">i</button></div></div>
+  <div id="nx"></div>
+</div>
+<p id="msg" aria-live="polite"></p>
+
+<div class="act" id="act" hidden><button type="button" class="gn" id="gn"></button><button type="button" class="al" id="alo">🔔 寝る時間の<br>お知らせ</button></div>
+<div id="alb" hidden><b id="alt"></b>　寝る30分前に、スマホのカレンダーがお知らせします。 <button type="button" class="i" data-tip="寝る時刻の予定が入ったファイルを作ります。ファイルを開いて「追加」を押すと、スマホのカレンダーに入り、30分前にお知らせが出ます。やめたいときは、カレンダーからその予定を消してください。" aria-label="説明">i</button>
+  <div class="act"><button type="button" class="al" data-al="1">つぎの1回だけ</button><button type="button" class="al" data-al="d">毎日</button></div></div>
+
+<div class="box">
+  <h2 id="lh">寝る時刻の候補 <button type="button" class="i" data-tip="サイクルの区切りで起きられる時刻の一覧です。◎は5〜6サイクル（ふつうの長さで7時間30分〜9時間）、○は4サイクル（6時間）、△は短めです。寝る時刻と起きる時刻の両方を入れたときは、その間におさまる候補と、起きる時刻まで眠った場合を出します。" aria-label="説明">i</button></h2>
+  <div class="list" id="list"><p class="note">時刻を入れると、ここに候補が出ます。</p></div>
+</div>
+
+<div class="opts" id="inp">
   <div class="ttl">今日の状態 <button type="button" class="i" data-tip="「普段の日」＝いつもどおり。「寝られない日」＝なかなか眠れない・短くしか眠れない日。「お酒を飲んだ日」＝眠りが乱れやすいので、時間帯の幅を広めに出します。寝られない日とお酒を飲んだ日は、寝る時刻と起きる時刻の両方を入れると、何時間ねむれるかも出ます。" aria-label="説明">i</button></div>
   <div class="seg" id="state">
     <label><input type="radio" name="st" value="n" checked>🙂 普段の日</label>
     <label><input type="radio" name="st" value="s">😣 寝られ<br>ない日</label>
     <label><input type="radio" name="st" value="d">🍺 お酒を<br>飲んだ日</label>
   </div>
-</div>
-
-<p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
-<div class="opts" id="inp">
-  <div id="f-wake"><label><span id="lw">起きたい時刻</span> <button type="button" class="i" data-tip="アラームをかけたい時刻（起きなければいけない時刻）です。「起きる時刻から」では、この時刻に眠りが浅くなりやすいように、寝る時刻を逆算します。" aria-label="説明">i</button>
-    <input id="wake" type="time"></label>
-    <div class="qb" style="margin-top:6px" data-for="wake"><button type="button" data-v="06:00">6:00</button><button type="button" data-v="06:30">6:30</button><button type="button" data-v="07:00">7:00</button><button type="button" data-v="07:30">7:30</button><button type="button" data-v="08:00">8:00</button></div></div>
-  <div id="f-bed" hidden><label><span id="lb">布団に入る時刻</span> <button type="button" class="i" data-tip="布団（ベッド）に入って目をとじる時刻です。この時刻から「寝つくまでの時間」がたってから眠りが始まるとして計算します。" aria-label="説明">i</button>
+  <div id="t2"><div id="f-bed" hidden><label><span id="lb">布団に入る時刻</span> <button type="button" class="i" data-tip="布団（ベッド）に入って目をとじる時刻です。この時刻から「寝つくまでの時間」がたってから眠りが始まるとして計算します。" aria-label="説明">i</button>
     <input id="bed" type="time"></label>
-    <div class="qb" style="margin-top:6px" data-for="bed"><button type="button" data-v="22:00">22:00</button><button type="button" data-v="23:00">23:00</button><button type="button" data-v="00:00">0:00</button><button type="button" data-v="01:00">1:00</button></div></div>
-  <div id="f-now" hidden class="ttl">いまの時刻 <b id="nowt" style="font-size:1.2rem">—</b> <button type="button" class="i" data-tip="このスマホ（パソコン）の時計の時刻です。開いたままにしておくと、自動で新しい時刻に合わせて計算しなおします。" aria-label="説明">i</button></div>
+    <div class="qb" style="margin-top:6px" data-for="bed"><button type="button" data-v="22:00">22:00</button><button type="button" data-v="23:00">23:00</button><button type="button" data-v="00:00">0:00</button><button type="button" data-v="01:00">1:00</button></div></div><div id="f-now" hidden class="ttl">いまの時刻 <b id="nowt" style="font-size:1.2rem">—</b> <button type="button" class="i" data-tip="このスマホ（パソコン）の時計の時刻です。開いたままにしておくと、自動で新しい時刻に合わせて計算しなおします。" aria-label="説明">i</button></div></div>
+  <details class="set"><summary id="ss">寝つくまで 0分・1サイクル90分</summary><div class="in">
   <div><label>寝つくまでの時間 <button type="button" class="i" data-tip="布団に入ってから眠りにつくまでの時間です。ふつうは10〜20分くらいといわれます。空欄は0分（すぐ眠れる）として計算します。" aria-label="説明">i</button>
     <input id="lat" type="number" inputmode="numeric" min="0" max="180" placeholder="例 15"> <span class="u">分</span></label>
     <div class="qb" style="margin-top:6px" data-for="lat"><button type="button" data-v="0">0分</button><button type="button" data-v="10">10分</button><button type="button" data-v="15">15分</button><button type="button" data-v="20">20分</button><button type="button" data-v="30">30分</button></div></div>
@@ -106,15 +154,10 @@
     </div></div>
   <label>年代（任意） <button type="button" class="i" data-tip="選ぶと、その年代にすすめられている睡眠時間に合う時刻に印がつきます（厚生労働省「健康づくりのための睡眠ガイド2023」のめやす）。選ばなくても計算できます。" aria-label="説明">i</button>
     <select id="age"><option value="">選ばない</option><option value="e">小学生（9〜12時間）</option><option value="j">中学生・高校生（8〜10時間）</option><option value="a">大人（6時間以上）</option><option value="s">高齢の人（布団の中は8時間以内）</option></select></label>
+  <p class="note" style="margin:0">※入力しなかった項目は「0」として計算します。</p>
+  </div></details>
 </div>
 
-<div class="stats">
-  <div class="stat best"><div class="n" id="o1">—</div><div class="l" id="l1">おすすめの寝る時刻 <button type="button" class="i" data-tip="下の候補の中で、いちばんおすすめの時刻です。年代を選んでいなければ、5サイクル（90分なら7時間30分）を選びます。寝る時刻と起きる時刻の両方を入れたときは、できるだけ長く眠れる時刻を選びます。" aria-label="説明">i</button></div></div>
-  <div class="stat"><div class="n" id="o2">—</div><div class="l">眠る時間 <button type="button" class="i" data-tip="おすすめの時刻にしたとき、実際に眠っている時間です（寝つくまでの時間はふくみません）。" aria-label="説明">i</button></div></div>
-  <div class="stat"><div class="n" id="o3">—</div><div class="l">サイクルの数 <button type="button" class="i" data-tip="眠っているあいだに、浅い眠りと深い眠りの波が何回くり返すかです。区切りのところで起きると、すっきりしやすいといわれます。" aria-label="説明">i</button></div></div>
-  <div class="stat"><div class="n" id="o4">—</div><div class="l">布団の中にいる時間 <button type="button" class="i" data-tip="布団に入ってから起きるまでの時間です。眠る時間に、寝つくまでの時間を足したものです。" aria-label="説明">i</button></div></div>
-</div>
-<p id="msg" aria-live="polite"></p>
 <div class="sleep1" id="sl" hidden></div>
 
 <div class="tl" id="wbox" hidden>
@@ -145,9 +188,12 @@
   <div class="lg"><span><i style="background:#cbd5e1"></i>寝つくまで</span><span><i style="background:#6366f1"></i>1サイクル（浅い眠り→深い眠り→浅い眠り）</span></div>
 </div>
 
-<div class="box">
-  <h2 id="lh">寝る時刻の候補 <button type="button" class="i" data-tip="サイクルの区切りで起きられる時刻の一覧です。◎は5〜6サイクル（ふつうの長さで7時間30分〜9時間）、○は4サイクル（6時間）、△は短めです。寝る時刻と起きる時刻の両方を入れたときは、その間におさまる候補と、起きる時刻まで眠った場合を出します。" aria-label="説明">i</button></h2>
-  <div class="list" id="list"><p class="note">時刻を入れると、ここに候補が出ます。</p></div>
+</div>
+<div class="tl" id="lgb">
+  <h2>ねむりの記録 <button type="button" class="i" data-tip="寝るときに「🌙 おやすみ」、朝に顔のボタンを押すと、眠った時間が残ります。眠った時間は、布団に入ってから起きるまでの時間から、寝つくまでの時間を引いたものです。スマホが眠りをはかっているわけではありません。記録はこのブラウザの中だけに残り、「入力を消す」では消えません。" aria-label="説明">i</button></h2>
+  <p class="lsum" id="lsum"></p>
+  <div id="ll"></div>
+  <div style="display:flex;flex-wrap:wrap;gap:4px 14px"><button type="button" class="lk" id="ladd">＋ つけ忘れた分を書く</button><button type="button" class="lk" id="lall" hidden></button><button type="button" class="lk" id="ldel" hidden>記録をぜんぶ消す</button></div>
 </div>
 
 <div class="ad">広告スペース</div>
@@ -155,7 +201,8 @@
 <h2>使い方</h2>
 <p>このツールは、<mark class="t">睡眠サイクル</mark>をもとに、起きやすい時間帯と起きづらい時間帯のめやすを出します。眠っているあいだは、<mark class="t">ノンレム睡眠</mark>と<mark class="t">レム睡眠</mark>がセットになって、およそ<b>90分</b>ごとにくり返されます。ノンレム睡眠には浅いものと深いものがあり、<mark class="k">起きづらいのは「深いノンレム睡眠」のとき</mark>です。反対に、レム睡眠や浅いノンレム睡眠のころ、つまりサイクルの区切りのあたりは、比較的起きやすいと考えられています。</p>
 <p>深い眠りは、寝はじめの<b>3時間</b>くらい（最初の1〜2サイクル）に多く、明け方に近づくと少なくなります。だから図では、前半の「<b>× 起きづらい</b>」がこく長く、後半はうすく短くなります。深い眠りの途中で起きたときの、頭がぼーっとする感じは<mark class="t">睡眠慣性</mark>とよばれます。昼寝も、<b>30分</b>をこえると深い眠りに入って起きづらくなるので、<b>20分</b>ほどがめやすです。サイクルの長さは人や日によってちがい、ずれは朝に向かって大きくなるので、時刻は「<b>6:10〜6:40ごろ</b>」のように幅で出しています。</p>
-<p>使い方はかんたんです。明日の朝に起きる時刻が決まっているときは「<b>⏰ 起きる時刻から</b>」を選んで、起きたい時刻を入れます。すると、<b>6サイクル（9時間）</b>から<b>1サイクル（1時間30分）</b>まで、何時に布団に入ればいいかの候補が並びます。寝る時刻が先に決まっているときは「<b>🛏 寝る時刻から</b>」、いますぐ寝るなら「<b>💤 今すぐ寝る</b>」を選ぶと、起きるとよい時刻とアラームをかける時刻がわかります。<mark class="t">寝つくまでの時間</mark>を入れると、その分だけずらして計算します。</p>
+<p>使い方はかんたんです。明日の朝に起きる時刻が決まっているときは「<b>⏰ 起きる時刻から</b>」を選んで、起きたい時刻を入れます。すると、<b>6サイクル（9時間）</b>から<b>1サイクル（1時間30分）</b>まで、何時に布団に入ればいいかの候補が並びます。候補を押すと、その時刻で計算しなおします。寝る時刻が先に決まっているときは「<b>🛏 寝る時刻から</b>」、いますぐ寝るなら「<b>💤 今すぐ寝る</b>」を選ぶと、起きるとよい時刻とアラームをかける時刻がわかります。「<b>変える</b>」を開いて<mark class="t">寝つくまでの時間</mark>を入れると、その分だけずらして計算します。</p>
+<p>夜に開くと、「<b>寝る時間まで、あと1時間20分</b>」のように出ます。もうすぎていたら、今すぐ寝て何時間ねむれるかがわかります。「<b>🔔 寝る時間のお知らせ</b>」を使うと、寝る<b>30分前</b>にスマホのカレンダーが知らせてくれます。寝るときに「<b>🌙 おやすみ</b>」、朝に顔のボタンを押すと、<mark class="t">ねむりの記録</mark>が残ります。記録がたまると、すっきり起きられた日に何時間眠っていたかがわかり、<mark class="k">自分に合う睡眠時間をさがす手がかり</mark>になります。起きる時刻のアラームは、スマホの時計アプリでかけてください。</p>
 <p>「今日の状態」も選べます。「<b>寝られない日</b>」は、布団に入る時刻と起きなければいけない時刻の両方を入れると、<b>何時間ねむれるか</b>と、その中の起きやすい時間帯がわかります。「<b>お酒を飲んだ日</b>」は、時間帯の幅を広げて出します。お酒は寝つきをよく感じさせますが、<mark class="k">眠りの後半が浅くなり、途中で目がさめやすくなる</mark>ため、めやすがふだんより当たりにくいからです。</p>
 <p>サイクルの長さには個人差があり、人によって70〜110分くらいちがうといわれます。<b>90分</b>で合わないと感じたら、<b>80分</b>や<b>100分</b>も試してみてください。どのくらい眠ればよいかは年代でも変わり、<mark class="t">健康づくりのための睡眠ガイド2023</mark>（厚生労働省）では、大人は<b>6時間以上</b>、中学生・高校生は<b>8〜10時間</b>、小学生は<b>9〜12時間</b>がめやすとされています。年代を選ぶと、そのめやすに合う候補に印がつきます。</p>
 <p>テスト前の夜ふかしや、バイトのあとで短くしか眠れない日もあると思います。それでも、<mark class="k">起きやすい時刻に合わせることより、睡眠時間をしっかりとることのほうが大事</mark>です。区切りに合わせるために、眠れる時間を大きくけずらないでください。このツールの時刻は平均をもとにしためやすで、起きたときの頭のはっきり具合と眠りの深さの関係は、研究でも結果が分かれています。毎日同じ時刻に起きる、寝る前にスマホの画面を長く見ない、昼寝は短め（<b>20分</b>ほど）にする、といった習慣もあわせて大切にしてください。眠れない日が続くときは、医師に相談しましょう。入力した時刻はこのページの中だけで計算され、外に送られることはありません。</p>
@@ -165,10 +212,11 @@
 </main>
 <dialog id="howto" class="help">
   <h2>かんたん使い方</h2>
-  <ol><li>「起きる時刻から」「寝る時刻から」「今すぐ寝る」と、今日の状態を選びます。</li><li>時刻と、寝つくまでの時間（分）を入れます。</li><li>緑の「○ 起きやすい」時間帯と、◎の候補を見て、寝る時刻やアラームを決めます。</li></ol>
+  <ol><li>起きたい時刻のボタンを押します（寝る時刻からや、今すぐ寝るときは、上で切りかえます）。</li><li>寝る時刻が大きく出ます。下の候補を押すと、その時刻にかえられます。</li><li>寝るときに「🌙 おやすみ」、朝に顔のボタンを押すと、眠った時間が残ります。</li></ol>
   <div class="tips">💡 眠りは約90分の波。区切りのころは起きやすいといわれますが、長く眠ることのほうが大事です。</div>
   <button class="close">閉じる</button>
 </dialog>
+<div id="toast" role="status" hidden><span id="tm"></span><button type="button" id="tu">元にもどす</button></div>
 <footer>© べんりツール箱</footer>
 <script>
 const $=id=>document.getElementById(id);
@@ -178,7 +226,7 @@ const toMin=v=>{if(!v)return null;const m=v.match(/^(\d{1,2}):(\d{2})/);return m
 const hm=m=>{m=((m%1440)+1440)%1440;return Math.floor(m/60)+':'+pad(m%60)};
 const dur=m=>{const h=Math.floor(m/60),r=m%60;return h?(h+'時間'+(r?r+'分':'')):r+'分'};
 const AGE={e:[9*60,12*60,'小学生のめやす9〜12時間'],j:[8*60,10*60,'中高生のめやす8〜10時間'],a:[6*60,99*60,'大人のめやす6時間以上'],s:[0,8*60,'布団の中8時間以内']};
-let last=null;
+let last=null,pick=null,ST={me:{wake:[],bed:[]}};
 function fit(age,sleep,inbed){if(!age)return null;const a=AGE[age];const v=age==='s'?inbed:sleep;return v>=a[0]&&v<=a[1]}
 function nowMin(){const d=new Date();return d.getHours()*60+d.getMinutes()}
 const NEED={e:540,j:480,a:360,s:360};
@@ -224,8 +272,10 @@ function calc(){
   $('f-wake').hidden=mode!=='wake'&&!both;$('f-bed').hidden=!(mode==='bed'||(mode==='wake'&&both));$('f-now').hidden=mode!=='now';
   $('lw').textContent=mode==='wake'?'起きたい時刻':'起きなければいけない時刻（任意）';
   $('lb').textContent=mode==='wake'?'布団に入れそうな時刻（任意）':'布団に入る時刻';
-  const box=$('inp'),first=mode==='wake'?$('f-wake'):mode==='bed'?$('f-bed'):$('f-now');
-  if(box.firstElementChild!==first)box.prepend(first);
+  // 主役の時刻は上、もう1つの時刻は「今日の状態」の下に出す
+  const first=mode==='wake'?$('f-wake'):mode==='bed'?$('f-bed'):$('f-now');
+  if($('t1').firstElementChild!==first){$('t2').append(...$('t1').children);$('t1').append(first)}
+  chips();$('ss').textContent=`寝つくまで ${lat}分・1サイクル${C}分${age?'・'+$('age').selectedOptions[0].text.split('（')[0]:''}`;
   $('care-s').hidden=st!=='s';$('care-d').hidden=st!=='d';
   let base;
   if(mode==='now'){base=nowMin();$('nowt').textContent=hm(base)}
@@ -235,14 +285,14 @@ function calc(){
   if(both&&base!=null){const w=toMin($('wake').value),bd=mode==='wake'?toMin($('bed').value):base;
     if(w!=null&&bd!=null){win=((w-bd)%1440+1440)%1440;base=bd}}
   const wakeMode=mode==='wake'&&win==null;
-  $('l1').firstChild.textContent=wakeMode?'おすすめの寝る時刻 ':win!=null?'アラームの時刻 ':'おすすめの起きる時刻 ';
+  
   $('lh').firstChild.textContent=wakeMode?'布団に入る時刻の候補 ':'起きる時刻（アラーム）の候補 ';
   const T=win==null?null:win-lat;                       // 眠れる時間
   if(base==null||(T!=null&&T<=0)){
     ['o1','o2','o3','o4'].forEach(i=>$(i).textContent='—');$('tlbox').hidden=$('wbox').hidden=$('sl').hidden=true;last=null;
     $('msg').textContent=base!=null?'寝つくまでの時間を引くと、眠れる時間が残りません。時刻をたしかめてください。'
       :mode==='wake'?'起きたい時刻を入れると、寝る時刻の候補が出ます。':'布団に入る時刻を入れると、起きやすい時間帯と、起きる時刻の候補が出ます。';
-    $('list').innerHTML='<p class="note">時刻を入れると、ここに候補が出ます。</p>';return}
+    $('list').innerHTML='<p class="note">時刻を入れると、ここに候補が出ます。</p>';$('l1').textContent=mode==='wake'?'寝る時刻':'起きる時刻';$('act').hidden=$('alb').hidden=true;next();return}
   let rows=[];
   for(let n=6;n>=1;n--){
     const sleep=n*C,inbed=sleep+lat;
@@ -264,14 +314,18 @@ function calc(){
     if(end.end)rows.push(end);
     if(!long)best=T<=30&&T>20?mk(20,{nap:1}):end;
   }
+  // 候補を押したら、その時刻を主役にする
+  const nap20=!wakeMode&&(T==null||T>20)?(best.nap?best:mk(20,{nap:1})):null,key=r=>r.nap?'nap':r.end?'end':String(r.n);
+  const pk=pick&&(rows.find(r=>key(r)===pick)||(pick==='nap'&&nap20))||null,own=!!pk&&pk!==best;if(own)best=pk;else pick=null;
+  $('l1').textContent=(own?'えらんだ':'おすすめの')+(wakeMode?'寝る時刻':'アラーム');
   const rate=r=>r.end?['s','ぎりぎりまで']:r.n>=5?['g','◎ おすすめ']:r.n===4?['o','○ まあまあ']:r.n>=2?['s','△ 短め']:['n','仮眠向き'];
   let h='';
   rows.forEach(r=>{const [c,l]=rate(r);
-    const ag=age?`<div class="ag${r.ok?'':' ng'}">${r.ok?'✓ '+AGE[age][2]+'に合う':'— '+AGE[age][2]+'からはずれる'}</div>`:'';
-    h+=`<div class="it${r===best?' best':''}"><div class="tm">${hm(r.t)}</div>`+
-      `<div class="ds"><b>${r.end?'起きる時刻まで':r.n+'サイクル'}</b>・眠る時間 ${dur(r.sleep)}${lat?`<br>布団の中 ${dur(r.inbed)}`:''}</div><span class="bd ${c}">${r===best?'★ ':''}${l}</span>${ag}</div>`});
-  if(!wakeMode&&(T==null||T>20)){const nap=base+lat+20;
-    h=`<div class="it${best.nap?' best':''}"><div class="tm">${hm(nap)}</div><div class="ds"><b>20分の仮眠</b>・深く眠る前に起きる</div><span class="bd n">${best.nap?'★ 仮眠':T!=null?'仮眠だけ':'昼寝向き'}</span></div>`+h}
+    const ag=age?`<span class="ag${r.ok?'':' ng'}">${r.ok?'✓ '+AGE[age][2]+'に合う':'— '+AGE[age][2]+'からはずれる'}</span>`:'';
+    h+=`<button type="button" class="it${r===best?' best':''}" data-k="${key(r)}" aria-pressed="${r===best}"><span class="tm">${hm(r.t)}</span>`+
+      `<span class="ds"><b>${r.end?'起きる時刻まで':r.n+'サイクル'}</b>・眠る時間 ${dur(r.sleep)}${lat?`<br>布団の中 ${dur(r.inbed)}`:''}</span><span class="bd ${c}">${r===best?'★ ':''}${l}</span>${ag}</button>`});
+  if(nap20){const nap=base+lat+20;
+    h=`<button type="button" class="it${best.nap?' best':''}" data-k="nap" aria-pressed="${!!best.nap}"><span class="tm">${hm(nap)}</span><span class="ds"><b>20分の仮眠</b>・深く眠る前に起きる</span><span class="bd n">${best.nap?'★ 仮眠':T!=null?'仮眠だけ':'昼寝向き'}</span></button>`+h}
   $('list').innerHTML=h;
   $('o1').textContent=hm(best.t);
   $('o2').textContent=dur(best.sleep);
@@ -280,8 +334,8 @@ function calc(){
   const need=NEED[age]||360,al=st==='d',S=wakeMode?best.t+lat:base+lat;
   const span=T!=null?Math.min(T,6*C+half(6,al)):wakeMode?best.sleep:6*C+half(6,al);
   const z=drawZones(S,C,span,{al,lat,need,due:T!=null&&T===span?S+T:null});
-  let m=wakeMode?`${hm(base)}に起きるなら、${hm(best.t)}ごろに布団に入るのがおすすめです。`
-    :`${mode==='now'?'今から寝る':hm(base)+'に布団に入る'}なら、アラームは${hm(best.t)}がおすすめです。`;
+  let m=wakeMode?`${hm(base)}に起きるなら、${hm(best.t)}ごろに布団に入${own?'ります':'るのがおすすめです'}。`
+    :`${mode==='now'?'今から寝る':hm(base)+'に布団に入る'}なら、アラームは${hm(best.t)}${own?'':'がおすすめ'}です。`;
   if(T!=null){
     m=`${hm(S+T)}に起きるなら、眠れるのは最大で${dur(T)}です。`;
     const at=T<=span?z.find(q=>T>=q.f&&T<=q.t&&q.t===T):null,ea=z.filter(q=>q.k==='e').pop();
@@ -300,21 +354,112 @@ function calc(){
   let b='';if(lat)b+=`<i class="lat" style="width:${lat/tot*100}%">${lat>=20?'寝つく':''}</i>`;
   for(let k=1,rest=best.sleep;rest>0;k++,rest-=C)b+=`<i class="${k%2?'c1':'c2'}" style="width:${Math.min(C,rest)/tot*100}%">${k}</i>`;
   $('bar').innerHTML=b;$('e1').textContent='🛏 '+hm(startBed);$('e2').textContent='⏰ '+hm(startBed+tot);$('tlbox').hidden=false;
-  last={wakeMode,base,best,rows,lat,C,T,S,z,st,need};
+  last={wakeMode,base,best,rows,lat,C,T,S,z,st,need,mode,own};
+  $('act').hidden=false;$('alo').hidden=!wakeMode;if(!wakeMode)$('alb').hidden=true;$('alt').textContent=hm(best.t)+'に寝るなら';next();
 }
 window.btShare=()=>{if(!last)return'';const L=last,ea=L.z.filter(q=>q.k==='e'),ok=ea.filter(q=>q.n*L.C>=L.need),z=ok.length?ok:ea.slice(-1);
-  return (L.wakeMode?`起きる時刻 ${hm(L.base)}\nおすすめの寝る時刻 ${hm(L.best.t)}`
-    :`布団に入る時刻 ${hm(L.base)}\n${L.T!=null?`起きなければいけない時刻 ${hm(L.S+L.T)}（眠れるのは最大${dur(L.T)}）\nアラームの時刻`:'おすすめの起きる時刻'} ${hm(L.best.t)}`)+
+  return (L.wakeMode?`起きる時刻 ${hm(L.base)}\n${L.own?'':'おすすめの'}寝る時刻 ${hm(L.best.t)}`
+    :`布団に入る時刻 ${hm(L.base)}\n${L.T!=null?`起きなければいけない時刻 ${hm(L.S+L.T)}（眠れるのは最大${dur(L.T)}）\nアラームの時刻`:L.own?'起きる時刻':'おすすめの起きる時刻'} ${hm(L.best.t)}`)+
     `（${L.best.end||L.best.nap?'':L.best.n+'サイクル・'}眠る時間${dur(L.best.sleep)}）\n`+
     (z.length?'起きやすい時間帯: '+z.map(q=>hm(L.S+q.f)+'〜'+hm(L.S+q.t)).join(' / ')+'\n':'')+
     (L.T==null?'候補: '+L.rows.filter(r=>r.n>=4).map(r=>hm(r.t)+'('+dur(r.sleep)+')').join(' / ')+'\n':'')+
     `※1サイクル${L.C}分・寝つくまで${L.lat}分で計算しためやす${L.st==='d'?'（お酒を飲んだ日は当たりにくい）':''}`};
 document.querySelectorAll('.qb[data-for]').forEach(q=>q.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   const el=$(q.dataset.for);el.value=b.dataset.v;el.dispatchEvent(new Event('input',{bubbles:true}))}));
-document.querySelector('main').addEventListener('input',e=>{if(!e.target.closest('.memo'))calc()});
-document.querySelector('main').addEventListener('change',e=>{if(!e.target.closest('.memo'))calc()});
-setInterval(()=>{if(rv('mode')==='now')calc()},20000);
-calc();
+const chg=e=>{if(e.target.closest('.memo,#mo'))return;if(e.type==='input'&&/^(wake|bed)$/.test(e.target.id)||e.target.name==='mode')pick=null;calc()};
+document.querySelector('main').addEventListener('input',chg);
+document.querySelector('main').addEventListener('change',chg);
+$('list').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;pick=b.dataset.k;calc();const n=$('list').querySelector(`[data-k="${b.dataset.k}"]`);if(n)n.focus({preventScroll:true})});
+
+// ---- 自分の時刻のボタン（前に入れた時刻を3つまで残す）
+const K1='benri-suimin-v1',K2='benri-suimin-log',memoOff=()=>{try{return localStorage.getItem('bt-memo-off')==='1'}catch(e){return false}};
+const rd=k=>{try{return JSON.parse(localStorage.getItem(k))||{}}catch(e){return{}}},wr=(k,v)=>{if(memoOff())return;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const DEF={};
+function chips(){for(const f of ['wake','bed']){const q=document.querySelector(`.qb[data-for=${f}]`);
+  if(!DEF[f])DEF[f]=[...q.querySelectorAll('button')].map(b=>b.dataset.v);
+  const l=[...ST.me[f],...DEF[f]],k=l.join();
+  if(q.dataset.k!==k){q.dataset.k=k;q.innerHTML=l.map(v=>`<button type="button" data-v="${v}">${hm(toMin(v))}</button>`).join('')}
+  q.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===$(f).value))}}
+for(const f of ['wake','bed'])$(f).addEventListener('blur',()=>{const v=$(f).value;if(toMin(v)==null||DEF[f].includes(v)||ST.me[f].includes(v))return;
+  ST.me[f]=[v,...ST.me[f]].slice(0,3);wr(K1,ST);setTimeout(chips,0)});
+
+// ---- いまの時刻から見て、あとどれくらいか
+const M=1440,mod=x=>((x%M)+M)%M;
+function next(){
+  const L=last,n=nowMin();let t='';
+  if(L&&L.wakeMode){const left=mod(L.base-n),un=mod(L.best.t-n);
+    if(left>=L.best.inbed){if(un<=720)t=un<=10?'🌙 <b>そろそろ寝る時間</b>です。':`🌙 寝る時間まで、あと <b>${dur(un)}</b>`}
+    else if(left-L.lat>20)t=`${hm(L.best.t)}はもうすぎています。今すぐ寝ると、眠れるのは最大<b>${dur(left-L.lat)}</b>です。`
+  }else if(L&&L.mode==='now'&&L.T==null&&!L.best.nap&&n>=660&&n<960)t=`昼寝なら、20分で起きる <b>${hm(L.base+L.lat+20)}</b> がめやすです。`;
+  $('nx').innerHTML=t;
+  if(L)$('gn').innerHTML=LG.b?`🌙 ${clk(LG.b)}に記録ずみ<br><small>取り消す</small>`:'🌙 おやすみ<br><small>今から寝る・記録する</small>';
+}
+
+// ---- 寝る時間のお知らせ（カレンダーのファイル）
+$('alo').onclick=()=>{$('alb').hidden=!$('alb').hidden};
+$('alb').addEventListener('click',e=>{const b=e.target.closest('[data-al]');if(!b||!last)return;const day=b.dataset.al==='d',n=new Date(),un=mod(last.best.t-nowMin())||M;
+  const d=new Date(n.getFullYear(),n.getMonth(),n.getDate(),n.getHours(),n.getMinutes()+un),f=x=>x.getFullYear()+pad(x.getMonth()+1)+pad(x.getDate())+'T'+pad(x.getHours())+pad(x.getMinutes())+'00',s=f(d);
+  const near=!day&&un<=32;
+  const x=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//benri-toolbox//suimin//JA','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:suimin-'+(day?'mainichi':s)+'@benri-toolbox','DTSTAMP:'+n.toISOString().replace(/[-:]|\.\d+/g,''),'DTSTART:'+s,'DURATION:PT5M',...(day?['RRULE:FREQ=DAILY']:[]),
+    'SUMMARY:🌙 寝る時間（'+hm(last.base)+'に起きる）','URL:'+location.href.split(/[?#]/)[0],'TRANSP:TRANSPARENT','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:そろそろ寝る時間です','TRIGGER:'+(near?'PT0M':'-PT30M'),'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n')+'\r\n';
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([x],{type:'text/calendar'}));a.download='suimin-oshirase.ics';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+  toast('ファイルを開いて「追加」を押すと、'+(day?'毎日':`${d.getMonth()+1}/${d.getDate()} の`)+' '+(near?hm(last.best.t):hm(last.best.t-30))+' にお知らせが出ます')});
+
+// ---- ねむりの記録  LG={b:おやすみを押した時刻, l:寝つくまで, z:[{b,w,l,f}]}（f 2=すっきり 1=ふつう 0=ねむい）
+let LG=rd(K2),all=false,ed=null,undo=null,tt=0;LG.z=Array.isArray(LG.z)?LG.z:[];
+const FC=[[2,'😄','すっきり'],[1,'🙂','ふつう'],[0,'😪','ねむい']],HR=36e5,clk=t=>{const d=new Date(t);return hm(d.getHours()*60+d.getMinutes())},v5=t=>{const d=new Date(t);return pad(d.getHours())+':'+pad(d.getMinutes())};
+const lat0=()=>Math.min(Math.max(parseInt($('lat').value,10)||0,0),180),slept=r=>Math.max(0,Math.round((r.w-r.b)/6e4)-(r.l||0));
+const sv=()=>{wr(K2,LG);drawLog();next()};
+function toast(t,u){undo=u||null;$('tm').textContent=t;$('tu').hidden=!u;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>{$('toast').hidden=true;undo=null},u?8000:4500)}
+$('tu').onclick=()=>{const u=undo;undo=null;$('toast').hidden=true;if(u)u()};
+const snap=()=>{const o=JSON.stringify(LG);return()=>{LG=JSON.parse(o);sv();morning()}};
+$('gn').onclick=()=>{const u=snap();if(LG.b){delete LG.b;delete LG.l;sv();morning();toast('「おやすみ」を取り消しました',u);return}
+  LG.b=Math.floor(Date.now()/6e4)*6e4;LG.l=lat0();sv();toast('おやすみなさい。朝ここを開くと、眠った時間が残せます',u)};
+// 朝のカード。mode: g=おやすみのあと / a=つけ忘れ / 番号=直す
+function card(o){ed=o;$('mo').hidden=false;$('mo').innerHTML=`<h2>${o.t}</h2><div class="tms"><label>布団に入った時刻<input type="time" id="m-b" data-nosave value="${v5(o.b)}"></label><label>起きた時刻<input type="time" id="m-w" data-nosave value="${v5(o.w)}"></label></div>
+  <p class="lb-o" id="m-s"></p><div class="fs">${FC.map(f=>`<button type="button" data-f="${f[0]}"${o.f===f[0]?' class="on"':''}><i>${f[1]}</i>${f[2]}</button>`).join('')}</div>
+  <div class="ft"><button type="button" data-x="c">${o.k==='g'?'まだ寝ていない・残さない':'閉じる'}</button>${o.k==='e'?'<button type="button" data-x="d">この記録を消す</button>':''}</div>`;msum()}
+// 時刻2つ → 起きた日をもとに、寝た日時・起きた日時
+function span2(){const b=toMin($('m-b').value),w=toMin($('m-w').value);if(b==null||w==null||b===w)return null;
+  const at=(t,m)=>{const d=new Date(t);return new Date(d.getFullYear(),d.getMonth(),d.getDate(),0,m).getTime()};
+  let W=at(ed.w,w);if(W>Date.now()+6e4)W=at(W-24*HR,w);let B=at(W,b);if(B>=W)B=at(B-12*HR,b);if(B>=W)B-=24*HR;return{b:B,w:W}}
+function msum(){const r=span2(),l=ed.l||0;$('m-s').innerHTML=r?`${dt(r.w)}に起きた分・布団の中 ${dur(Math.round((r.w-r.b)/6e4))}${l?`（寝つくまで${l}分を引くと <b>${dur(slept({...r,l}))}</b>）`:''}。<b>起きたときの感じを押すと残ります。</b>`:'時刻を2つとも入れてください。'}
+const dt=t=>{const d=new Date(t);return `${d.getMonth()+1}/${d.getDate()}(${'日月火水木金土'[d.getDay()]})`};
+$('mo').addEventListener('input',msum);
+$('mo').addEventListener('click',e=>{const f=e.target.closest('[data-f]'),x=e.target.closest('[data-x]');if(!f&&!x)return;const u=snap();
+  if(x){if(ed.k==='g'){delete LG.b;delete LG.l;sv();toast('残しませんでした',u)}else if(x.dataset.x==='d'){LG.z=LG.z.filter(r=>r.b!==ed.b0);sv();toast('記録を消しました',u)}shut();return}
+  const r=span2();if(!r){msum();return}
+  if(r.w-r.b>20*HR){toast('20時間より長くなっています。時刻をたしかめてください');return}
+  const n={b:r.b,w:r.w,l:ed.l||0,f:+f.dataset.f};
+  LG.z=LG.z.filter(q=>q.b!==ed.b0&&(q.w<=n.b||q.b>=n.w)).concat(n).sort((a,b)=>b.w-a.w).slice(0,800);if(ed.k==='g'){delete LG.b;delete LG.l}
+  sv();shut();toast(`${dt(n.w)} 眠った時間 ${dur(slept(n))} を残しました`,u)});
+function shut(){ed=null;$('mo').hidden=true;$('mo').innerHTML='';morning()}
+// 「おやすみ」から1時間以上たっていたら、朝のカードを出す
+function morning(){if(ed&&ed.k!=='g')return;const a=LG.b?Date.now()-LG.b:0;
+  if(a<HR){if(ed){ed=null;$('mo').hidden=true}return}if(ed)return;
+  let w=Date.now();if(a>14*HR){const d=new Date(LG.b),t=toMin($('wake').value);w=LG.b+8*HR;if(t!=null)w=LG.b+mod(t-d.getHours()*60-d.getMinutes())*6e4}
+  card({k:'g',t:a>14*HR?`☀️ ${dt(w)}の眠りを残しますか？`:'☀️ おはようございます',b:LG.b,w,l:LG.l||0})}
+$('ladd').onclick=()=>{const n=new Date(),p=LG.z[0],m=t=>new Date(n.getFullYear(),n.getMonth(),n.getDate(),0,t).getTime();
+  const W=toMin($('wake').value),wm=p?new Date(p.w).getHours()*60+new Date(p.w).getMinutes():W!=null?W:420,bm=p?new Date(p.b).getHours()*60+new Date(p.b).getMinutes():last&&last.wakeMode?mod(last.best.t):1380;
+  let w=m(wm);while(w>Date.now()||LG.z.some(r=>new Date(r.w).toDateString()===new Date(w).toDateString()))w-=24*HR;
+  card({k:'a',t:`${dt(w)}に起きた分を書く`,b:m(bm),w,l:lat0()});$('mo').scrollIntoView({block:'center'})};
+$('ll').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;const r=LG.z[+b.dataset.i];card({k:'e',t:'✏️ '+dt(r.w)+'の記録を直す',b:r.b,b0:r.b,w:r.w,l:r.l,f:r.f});$('mo').scrollIntoView({block:'center'})});
+$('lall').onclick=()=>{all=!all;drawLog()};
+$('ldel').onclick=()=>{const u=snap();LG={z:[],...(LG.b?{b:LG.b,l:LG.l}:{})};sv();toast('記録をぜんぶ消しました',u)};
+function drawLog(){const z=LG.z,need=NEED[$('age').value]||360,av=a=>Math.round(a.reduce((s,r)=>s+slept(r),0)/a.length);
+  if(!z.length)$('lsum').textContent='寝るときに「🌙 おやすみ」、朝に顔のボタンを1回押すだけで、何時間眠れたかが残ります。';
+  else{const a=z.filter(r=>r.w-r.b>=3*HR).slice(0,7),g=z.filter(r=>r.f===2&&r.w-r.b>=3*HR),s=z.filter(r=>r.f===0&&r.w-r.b>=3*HR);
+    $('lsum').innerHTML=(a.length?`${a.length===1?'前の夜':'最近'+a.length+'回の平均'} <b>${dur(av(a))}</b>${av(a)<need?`（めやすの${dur(need)}より短め）`:''}`:'')+
+      (g.length>1&&s.length>1?`<br>😄 すっきりの日 ${dur(av(g))} ／ 😪 ねむい日 ${dur(av(s))}`:'')}
+  $('ll').innerHTML=z.slice(0,all?999:7).map((r,i)=>{const m=slept(r);return `<button type="button" class="lr" data-i="${i}" aria-label="${dt(r.w)}の記録を直す"><span>${dt(r.w)}</span><span>${clk(r.b)} → ${clk(r.w)}</span><b>${dur(m)} ${(FC.find(f=>f[0]===r.f)||['',''])[1]}</b><span class="bb"><i${m<need?' class="s"':''} style="width:${Math.min(100,m/600*100)}%"></i></span></button>`}).join('');
+  $('lall').hidden=z.length<=7;$('lall').textContent=all?'最近の7つだけ':`ぜんぶ見る（${z.length}）`;$('ldel').hidden=!z.length}
+$('age').addEventListener('change',drawLog);
+addEventListener('pagehide',()=>{if(memoOff())try{localStorage.removeItem(K2)}catch(e){}});
+
+{const o=rd(K1).me||{};for(const f of ['wake','bed'])if(Array.isArray(o[f]))ST.me[f]=o[f].filter(v=>/^\d\d:\d\d$/.test(v)).slice(0,3)}
+const tickNow=()=>{if(rv('mode')==='now')calc();else next();morning()};
+setInterval(tickNow,20000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)tickNow()});
+drawLog();calc();addEventListener('load',()=>setTimeout(morning,0));
 </script>
 <script src="../common.js"></script>
 </body>
