@@ -8,24 +8,50 @@
 <link rel="stylesheet" href="../style.css">
 <style>
 .lbl{display:flex;align-items:center;gap:6px;font-weight:700;margin:14px 0 6px}
-#names{min-height:130px}
+#names{min-height:120px}
+.sm{padding:6px 11px;font-size:.88rem;min-height:36px;border-radius:999px;font-weight:600}
+.hb{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0}
+.hb .sp{flex:1}
+.hb .sm{padding:6px 9px}
+.ls{display:flex;gap:6px;overflow-x:auto;margin:8px 0;padding-bottom:2px;-webkit-overflow-scrolling:touch}
+.ls button{flex:none;max-width:15em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pp2{background:#fff;color:var(--text);border:1px solid var(--line)}
+.pp2.on{background:#fdf2f8;border-color:#ec4899;color:#be185d}
+.nm{display:flex;flex-wrap:wrap;gap:6px;max-height:122px;overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px}
+.nm button,.pick button{background:#fff;color:var(--text);border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-size:.92rem;min-height:34px;max-width:100%;word-break:break-all}
+.nm button.off{background:#f3f4f6;color:#9ca3af;text-decoration:line-through;border-style:dashed}
+.pick{background:#eef2ff;border:1px solid #c7d2fe;border-radius:12px;padding:10px;display:grid;gap:8px}
+.pick .in{display:flex;flex-wrap:wrap;gap:6px;max-height:210px;overflow-y:auto}
+.pick button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.pick button.ok{background:var(--accent);color:#fff;border:0}
+.opts .chips{margin:0}
+.cond{display:flex;flex-wrap:wrap;gap:6px}
+.cond button{background:#fffbeb;color:#92400e;border:1px solid #fcd34d;border-radius:999px;padding:5px 11px;font-size:.88rem;min-height:34px}
+.seat.sel{outline:3px solid var(--accent);outline-offset:-1px}
+.hist button.h{display:block;width:100%;text-align:left;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin:6px 0 0;font-size:.92rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hist button.h small{color:var(--sub);margin-right:6px}
+.hist .tx{white-space:pre-wrap;word-break:break-all;background:var(--card);border:1px solid var(--line);border-top:0;border-radius:0 0 10px 10px;padding:10px 12px;font-size:.92rem;max-height:300px;overflow:auto}
+#toast{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);background:#1f2937;color:#fff;border-radius:12px;padding:10px 14px;display:flex;align-items:center;gap:12px;z-index:50;max-width:92vw;font-size:.93rem}
+#toast button{background:#fff;color:#1f2937;padding:6px 12px;flex:none;font-weight:700}
+#stage{scroll-margin-top:8px}
+#err{scroll-margin-top:8px}
 .cnt{color:var(--sub);font-size:.9rem;margin:4px 0 6px}
-.tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:6px 0 4px}
+.tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin:4px 0 6px}
 .tabs label,.fx label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;
   background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:8px 2px;font-size:.82rem;font-weight:700;cursor:pointer;min-height:58px;min-width:0}
 .tabs label span{font-size:1.4rem;line-height:1}
 .tabs input,.fx input{position:absolute;left:0;top:0;opacity:0;width:1px;height:1px}
 .tabs label:has(input:checked){border-color:#ec4899;background:#fdf2f8;color:#be185d}
 .fx{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:4px 0 0}
-.fx label{flex-direction:row;min-height:46px;font-size:.92rem;gap:6px}
+.fx label{flex-direction:row;min-height:42px;padding:4px 2px;font-size:.92rem;gap:6px}
 .fx label:has(input:checked){border-color:var(--accent);background:#eef2ff;color:var(--accent)}
 .fxrow{display:flex;align-items:center;gap:6px}
 .fxrow .fx{flex:1}
-@media(max-width:560px){.tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.tabs label{font-size:.7rem;line-height:1.25;min-height:60px;padding:6px 0;justify-content:flex-start;word-break:keep-all}}
 .opts{margin-top:10px}
 .opts textarea{min-height:90px}
 .opts input[type=text]{flex:1;min-width:8em}
-.go{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px}
+.go{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 10px;position:sticky;bottom:8px;z-index:5}
 .go button{font-size:1.1rem;padding:12px 18px;flex:1;min-width:150px}
 .msg{color:#b45309;font-size:.95rem;margin:6px 0}
 #stage:empty{display:none}
@@ -119,45 +145,54 @@ body.player main>*:not(.h1row):not(#bg-player):not(.ad):not(.guide):not(#related
 <div class="h1row"><h1>くじ引きセット</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
 <p class="lead">名前を1回入れるだけで、名前抽選・あみだくじ・班分け・席替え・当たりはずれのくじが使えます。スマホだけでビンゴ大会も開けます。すぐ結果を出すことも、みんなで画面を見ながら1人ずつめくることもできます。</p>
 
-<p class="note" style="margin:0 0 8px;color:var(--sub);font-size:.9rem">※入力しなかった項目は「0」として計算します。</p>
-<div id="namebox"><p class="lbl">参加者の名前 <button type="button" class="i" data-tip="くじに参加する人の名前を、1行に1人ずつ入れます。カンマ（,）や読点（、）で区切ってもOK。ここに1回入れれば、5つのくじ全部で同じ名前を使えます。LINEやメモから貼り付けもできます。" aria-label="説明">i</button></p>
-<textarea id="names" placeholder="例&#10;さとう&#10;すずき&#10;たかはし&#10;たなか"></textarea>
-<p class="cnt">参加者：<b id="num">0</b> 人 <button type="button" class="i" data-tip="読み取った名前の数です。空の行は数えません。同じ名前を2回書くと、2人として数えます。" aria-label="説明">i</button></p></div>
-
-<p class="lbl">くじの種類 <button type="button" class="i" data-tip="使うくじを選びます。名前抽選＝当たる人を選ぶ、あみだ＝あみだくじ、班分け＝グループに分ける、席替え＝教室の席を決める、当たりはずれ＝スマホを回して1人ずつ引くくじ、ビンゴ＝スマホでビンゴ大会を開くモードです。" aria-label="説明">i</button></p>
+<p class="lbl" style="margin-top:6px">くじの種類 <button type="button" class="i" data-tip="使うくじを選びます。名前抽選＝当たる人を選ぶ、あみだ＝あみだくじ、班分け＝グループに分ける、席替え＝教室の席を決める、当たりはずれ＝スマホを回して1人ずつ引くくじ、ビンゴ＝スマホでビンゴ大会を開くモードです。" aria-label="説明">i</button></p>
 <div class="tabs" role="radiogroup" aria-label="くじの種類">
-  <label><input type="radio" name="kind" value="pick" checked><span>🎯</span>名前抽選</label>
-  <label><input type="radio" name="kind" value="amida"><span>🔀</span>あみだ</label>
-  <label><input type="radio" name="kind" value="group"><span>👥</span>班分け</label>
-  <label><input type="radio" name="kind" value="seat"><span>🪑</span>席替え</label>
-  <label><input type="radio" name="kind" value="atari"><span>🎟️</span>当たりはずれ</label>
-  <label><input type="radio" name="kind" value="bingo"><span>🎱</span>ビンゴ</label>
+  <label><input type="radio" name="kind" id="k-pick" value="pick" checked><span>🎯</span>名前<wbr>抽選</label>
+  <label><input type="radio" name="kind" id="k-amida" value="amida"><span>🔀</span>あみだ</label>
+  <label><input type="radio" name="kind" id="k-group" value="group"><span>👥</span>班分け</label>
+  <label><input type="radio" name="kind" id="k-seat" value="seat"><span>🪑</span>席替え</label>
+  <label><input type="radio" name="kind" id="k-atari" value="atari"><span>🎟️</span>当たり<wbr>はずれ</label>
+  <label><input type="radio" name="kind" id="k-bingo" value="bingo"><span>🎱</span>ビンゴ</label>
 </div>
-<p class="lbl">演出 <button type="button" class="i" data-tip="「すぐ結果」はボタン1つで結果が全部出ます。「ドキドキ」は、みんなで1つの画面を見ながら1人ずつめくったり、あみだを線でたどったり、席が1つずつ埋まったりします。最後に選んだほうをこのブラウザに覚えておきます。" aria-label="説明">i</button></p>
-<div class="fx" role="radiogroup" aria-label="演出">
-  <label><input type="radio" name="fx" value="quick" checked>⚡ すぐ結果</label>
-  <label><input type="radio" name="fx" value="doki">💓 ドキドキ</label>
+<div id="namebox">
+<div class="ls" id="ls" hidden></div>
+<div class="hb"><b>参加者 <span id="num">0</span>人</b><span class="cnt" id="offn" style="margin:0"></span> <button type="button" class="i" data-tip="くじに参加する人の数です。名前は1行に1人ずつでも、「さとう すずき たなか」とスペースや「、」で続けて書いてもOK。LINEやメモからの貼り付けもできます。ここに1回入れれば、全部のくじで使えます。" aria-label="説明">i</button><span class="sp"></span><button type="button" class="ghost sm" id="ed">✏️ 直す</button><button type="button" class="ghost sm" id="nw">＋ 別の名簿</button></div>
+<div id="nv" hidden><div class="nm" id="nm"></div><p class="cnt" style="margin:4px 0 0">休みの人は、名前を押すとはずれます <button type="button" class="i" data-tip="今日いない人の名前を押すと、線が引かれて、くじに入らなくなります。もう一度押すともどります。名簿からは消えません。" aria-label="説明">i</button></p></div>
+<div id="ne"><textarea id="names" aria-label="参加者の名前" placeholder="例&#10;さとう&#10;すずき&#10;たかはし&#10;たなか"></textarea>
+<div class="chips" id="hint" style="margin:6px 0 0"></div>
+<div class="hb"><button type="button" class="ghost sm" id="nb">🔢 番号で作る</button><button type="button" class="i" data-tip="名前のかわりに「1番」「2番」…を人数分ならべます。出席番号で席替えや班分けをするときに。" aria-label="説明">i</button><span id="nbs" hidden class="chips" style="margin:0"></span><span class="sp"></span><button type="button" class="sm" id="edok" hidden>これでOK</button></div>
+<div class="hb" id="lnr" hidden><input id="ln" type="text" maxlength="20" data-nosave placeholder="名簿の名前（例 サークル）" aria-label="名簿の名前" style="flex:1;min-width:9em"><button type="button" class="i" data-tip="名前の一覧に「サークル」「ゼミ」などの名前を付けられます。付けなくても使えます。くじを引くと名簿は自動でこの端末に残り、次から1回押すだけで出せます。" aria-label="説明">i</button><button type="button" class="ghost sm" id="ldel">🗑 この名簿を消す</button></div></div>
 </div>
 
 <div class="opts" id="o-pick">
+  <div class="chips" id="pk-c"></div>
   <label>当たる人数
     <input id="pk-n" type="number" inputmode="numeric" min="0" step="1" placeholder="例 1"> 人
-    <button type="button" class="i" data-tip="何人選ぶかです。同じ人が2回当たることはありません。参加者より多い数のときは全員になります。人数を参加者と同じにすると、全員の順番決めにもなります。" aria-label="説明">i</button></label>
+    <button type="button" class="i" data-tip="何人選ぶかです。同じ人が2回当たることはありません。参加者より多い数のときは全員になります。人数を参加者と同じにすると、全員の順番決めにもなります。空のときは1人です。" aria-label="説明">i</button></label>
+  <div id="pk-w" hidden><label><input type="checkbox" id="pk-ex"> 前に当たった人をのぞく <button type="button" class="i" data-tip="今までこの名簿の名前抽選で当たった人を、くじに入れません。毎週の発表や当番を、同じ人ばかりにしたくないときに。全員が1回ずつ当たったら、また最初から始まります。" aria-label="説明">i</button></label>
+  <div class="cond" id="pk-wl" style="margin-top:6px"></div></div>
 </div>
 <div class="opts" id="o-amida" hidden>
   <label style="display:block">下に書くこと（ゴール）
-    <button type="button" class="i" data-tip="あみだくじの下に書く言葉を、1行に1つずつ入れます（例：当たり、はずれ、そうじ係…）。足りない分は「はずれ」になります。空のときは「1番」「2番」…の順番決めになります。参加者より多い行は使いません。" aria-label="説明">i</button></label>
+    <button type="button" class="i" data-tip="あみだくじの下に書く言葉を、1行に1つずつ入れます（例：当たり、はずれ、そうじ係…）。足りない分は「はずれ」になります。空のときは「1番」「2番」…の順番決めになります。「当たり×2」と書くと2つになります。参加者より多い分は使いません。" aria-label="説明">i</button></label>
+  <div class="chips" id="am-c"></div>
   <textarea id="am-goals" placeholder="例&#10;当たり&#10;はずれ&#10;はずれ&#10;はずれ"></textarea>
 </div>
 <div class="opts" id="o-group" hidden>
-  <label>分けかた
+  <label hidden>分けかた
     <select id="gp-mode"><option value="num">班の数で分ける</option><option value="size">1班の人数で分ける</option></select>
     <button type="button" class="i" data-tip="「班の数」はいくつの班にするか、「1班の人数」は1つの班を何人にするかで分けます。割り切れないときは、人数が1人ちがう班ができます。" aria-label="説明">i</button></label>
+  <div class="chips" id="gp-c"></div>
   <label><span id="gp-l">班の数</span>
     <input id="gp-n" type="number" inputmode="numeric" min="0" step="1" placeholder="例 3"> <span id="gp-u">班</span>
-    <button type="button" class="i" data-tip="班の数、または1班の人数です。例：10人を3班→4人・3人・3人。10人を1班4人→4人・3人・3人（3班）。" aria-label="説明">i</button></label>
+    <button type="button" class="i" data-tip="班の数、または1班の人数です。例：10人を3班→4人・3人・3人。10人を1班4人→4人・3人・3人（3班）。空のときは2班に分けます。" aria-label="説明">i</button><span class="cnt" id="gp-s" style="margin:0"></span></label>
+  <label><input type="checkbox" id="gp-ld"> 班長も決める <button type="button" class="i" data-tip="班ごとに1人、班長をくじで決めて👑を付けます。" aria-label="説明">i</button></label>
+  <label id="gp-avl" hidden><input type="checkbox" id="gp-av"> 前と同じ人となるべく組まない <button type="button" class="i" data-tip="この名簿で前に班分けしたとき（5回前まで）にいっしょだった人と、なるべくちがう班にします。" aria-label="説明">i</button></label>
+  <div class="hb" style="margin:0"><button type="button" class="ghost sm" id="gp-x">↔️ 別の班の人</button><button type="button" class="ghost sm" id="gp-t">🤝 同じ班の人</button><button type="button" class="i" data-tip="「この2人は別々に」「この2人はいっしょに」のように、決めておきたい人を名前を押してえらびます。ほかはくじで決まります。この名簿に覚えておきます。" aria-label="説明">i</button></div>
+  <div class="pick" id="gp-p" hidden></div><div class="cond" id="gp-cd"></div>
 </div>
 <div class="opts" id="o-seat" hidden>
+  <div class="chips" id="st-ch"></div>
   <label>たての列（前から）
     <input id="st-r" type="number" inputmode="numeric" min="0" max="15" step="1" placeholder="例 5"> 行
     <button type="button" class="i" data-tip="前（黒板・教卓）から後ろまで、席が何行あるかです。15行まで。" aria-label="説明">i</button></label>
@@ -166,26 +201,33 @@ body.player main>*:not(.h1row):not(#bg-player):not(.ad):not(.guide):not(#related
     <button type="button" class="i" data-tip="左から右まで、席が何列あるかです。12列まで。" aria-label="説明">i</button></label>
   <label>前の席にしたい人
     <input id="st-front" type="text" placeholder="例 たなか、すずき">
-    <button type="button" class="i" data-tip="目が悪い人など、前の席にしたい人の名前を、読点（、）やスペースで区切って入れます。参加者の名前と同じに書いてください。前の行から順に、空いている席にランダムで入ります。" aria-label="説明">i</button></label>
-  <p class="cnt" style="margin:0">下の席をタップすると「空席」になります（もう一度で戻る） <button type="button" class="i" data-tip="使わない席（机がない場所、休みの人の分など）をタップして空席にします。空席にはだれも入りません。" aria-label="説明">i</button></p>
+    <button type="button" class="i" data-tip="目が悪い人など、前の席にしたい人の名前を、読点（、）やスペースで区切って入れます。参加者の名前と同じに書いてください。前の行から順に、空いている席にランダムで入ります。「👓 前の席の人」からえらべば押すだけです。" aria-label="説明">i</button></label>
+  <div class="hb" style="margin:0"><button type="button" class="ghost sm" id="st-f">👓 前の席の人</button><button type="button" class="ghost sm" id="st-x">↔️ となりにしない人</button><button type="button" class="i" data-tip="「となりにしない人」は、えらんだ人どうしが前後左右のとなりにならないように席を決めます。この名簿に覚えておきます。" aria-label="説明">i</button></div>
+  <div class="pick" id="st-p" hidden></div><div class="cond" id="st-cd"></div>
+  <label id="st-avl" hidden><input type="checkbox" id="st-av"> 前と同じ席にならないようにする <button type="button" class="i" data-tip="この名簿で前に席替えしたときと、同じ席にならないようにします。" aria-label="説明">i</button></label>
+  <label><input type="checkbox" id="st-fl"> 先生から見た向き（教卓を下に） <button type="button" class="i" data-tip="教卓に立って教室を見た向きで、席の図を出します。結果の「前から〇行目・左から〇列目」は、いつも席にすわった人から見た左です。" aria-label="説明">i</button></label>
+  <p class="cnt" style="margin:0">引く前に下の席をタップすると「空席」に。引いたあとは、2つの席をタップすると入れかわります <button type="button" class="i" data-tip="使わない席（机がない場所、休みの人の分など）をタップして空席にします。空席にはだれも入りません。引いたあとは「空席をえらびなおす」を押すと、またえらべます。" aria-label="説明">i</button></p>
 </div>
 <div class="opts" id="o-atari" hidden>
   <label>くじの本数
     <input id="at-total" type="number" inputmode="numeric" min="0" max="500" step="1" placeholder="例 10"> 本
     <button type="button" class="i" data-tip="くじが全部で何本あるかです（500本まで）。名前を入れていれば、その順番で「次は〇〇さん」と出ます。名前がなくても使えます。" aria-label="説明">i</button>
     <button type="button" class="ghost" id="at-fill">名前の人数にする</button></label>
-  <label>当たりの数
+  <div class="chips" id="at-c"></div>
+  <label id="at-wl">当たりの数
     <input id="at-win" type="number" inputmode="numeric" min="0" step="1" placeholder="例 1"> 本
-    <button type="button" class="i" data-tip="当たりが何本入っているかです。のこりは全部はずれです。" aria-label="説明">i</button></label>
+    <button type="button" class="i" data-tip="当たりが何本入っているかです。のこりは全部はずれです。空のときは1本です。" aria-label="説明">i</button></label>
   <label>当たりの名前
-    <input id="at-label" type="text" maxlength="20" placeholder="例 当たり（空欄は「当たり」）">
-    <button type="button" class="i" data-tip="当たりを引いたときに出る言葉です（例：買い出し係、優勝、ジュースおごり）。空欄のときは「当たり」と出ます。" aria-label="説明">i</button></label>
+    <input id="at-label" type="text" maxlength="120" placeholder="例 買い出し係">
+    <button type="button" class="i" data-tip="当たりを引いたときに出る言葉です（例：買い出し係、優勝、ジュースおごり）。空欄のときは「当たり」と出ます。「1等×1、2等×3」のように書くと、何種類もの当たりを入れられます。" aria-label="説明">i</button></label>
+  <div class="chips" id="at-lc"></div>
 </div>
 
 <div id="o-bingo" hidden>
   <div class="bsec">
     <h2>① 大会を作ってシートを配る <button type="button" class="i" data-tip="「大会を作る」を押すと、大会コード入りのURLができます。参加者がこのURLを開くと、その人だけのビンゴシートが1枚出ます。サーバーは使わず、大会コードとカード番号からシートを計算で作るので、どのスマホでも同じシートになります。" aria-label="説明">i</button></h2>
     <div id="bg-none"><button type="button" id="bg-make" style="width:100%;padding:13px;font-size:1.1rem">🎱 大会を作る</button></div>
+    <button type="button" class="ghost" id="bg-op" hidden style="width:100%"></button>
     <div id="bg-have" hidden>
       <p class="cnt" style="margin:0;text-align:center">大会コード <button type="button" class="i" data-tip="この大会の合言葉です。シートはこのコードとカード番号で決まります。参加者のURLにも入っています。" aria-label="説明">i</button></p>
       <div class="bcode" id="bg-code"></div>
@@ -221,11 +263,17 @@ body.player main>*:not(.h1row):not(#bg-player):not(.ad):not(.guide):not(#related
   </div>
 </div>
 
+<div id="fxb"><p class="lbl" style="margin:0 0 4px">演出 <button type="button" class="i" data-tip="「すぐ結果」はボタン1つで結果が全部出ます。「ドキドキ」は、みんなで1つの画面を見ながら1人ずつめくったり、あみだを線でたどったり、席が1つずつ埋まったりします。最後に選んだほうをこのブラウザに覚えておきます。" aria-label="説明">i</button></p>
+<div class="fx" role="radiogroup" aria-label="演出">
+  <label><input type="radio" name="fx" value="quick" checked>⚡ すぐ結果</label>
+  <label><input type="radio" name="fx" value="doki">💓 ドキドキ</label>
+</div></div>
 <div class="go"><button id="go" type="button">🎲 くじを引く</button></div>
 <div id="err" class="msg" aria-live="polite"></div>
 <div id="stage"></div>
-<p class="lbl" id="resl">結果 <button type="button" class="i" data-tip="くじの結果です。ボタンを押すたびに、新しくくじを作り直します。下の「コピー」「LINEで送る」で結果を送れます。" aria-label="説明">i</button></p>
+<p class="lbl" id="resl">結果 <button type="button" class="i" data-tip="くじの結果です。ボタンを押すたびに、新しくくじを作り直します。下の「コピー」「LINEで送る」で結果を送れます。" aria-label="説明">i</button><span style="flex:1"></span><button type="button" class="ghost sm" id="again" hidden>🔁 もう一度</button></p>
 <div id="res"><p class="sub">― まだ引いていません ―</p></div>
+<div class="hist" id="hist" hidden><p class="lbl">前の結果 <button type="button" class="i" data-tip="前に引いたくじの結果です。新しいものから15こまで、この端末のブラウザだけに残ります。押すと中身が出て、コピーもできます。" aria-label="説明">i</button></p><div id="hs"></div></div>
 <div id="bg-player" hidden>
   <p class="cardno">カード番号 <button type="button" class="i" data-tip="あなたのシートの番号です。ビンゴになったら、幹事にこの番号を伝えてください。幹事が番号で本当にビンゴか確かめます。" aria-label="説明">i</button><br><b id="bp-no"></b></p>
   <p class="sub" id="bp-code"></p>
@@ -240,10 +288,12 @@ body.player main>*:not(.h1row):not(#bg-player):not(.ad):not(.guide):not(#related
 <div class="ad">広告スペース</div>
 <section class="guide">
 <h2>使い方</h2>
-<p>このツールは、名前の一覧から5種類のくじを作れる、無料の<mark class="t">くじ引きセット</mark>です。いちばん上に参加者の名前を1行に1人ずつ入れたら、あとは<b>くじの種類</b>を選んで<b>🎲 くじを引く</b>を押すだけ。名前は1回入れれば<mark class="k">5つのくじ全部で使い回せる</mark>ので、「班分けのあとに席替え」のように続けて使うときも入れ直す必要がありません。入力した名前はこのページの中だけで処理し、どこにも送信しません。</p>
+<p>このツールは、名前の一覧から5種類のくじを作れる、無料の<mark class="t">くじ引きセット</mark>です。<b>くじの種類</b>を選んで、参加者の名前を入れたら、<b>🎲 くじを引く</b>を押すだけ。名前は1行に1人ずつでも、「さとう すずき たなか」と続けて書いてもかまいません。人数などを入れなかったときは、<b>1人</b>・<b>2班</b>のようによく使う数で引いて、画面でお知らせします。名前は1回入れれば<mark class="k">5つのくじ全部で使い回せる</mark>ので、「班分けのあとに席替え」のように続けて使うときも入れ直す必要がありません。入力した名前はこのページの中だけで処理し、どこにも送信しません。</p>
+<h2>名簿と、前の結果</h2>
+<p>くじを引くと、そのときの名前は<mark class="t">名簿</mark>としてこの端末に残ります。サークル・ゼミ・クラスのように分けておけば、<mark class="k">次からは名簿を1回押すだけ</mark>で使えます。今日お休みの人は、名前を押すと線が引かれて、くじからはずれます。引いた結果も<b>前の結果</b>に15こまで残るので、うっかりもう一度引いても、前の結果を見なおせます。</p>
 <h2>5つのくじ</h2>
-<p><b>🎯 名前抽選</b>は、当たる人数を決めて、リストからランダムに選びます。人数を参加者と同じにすれば、発表の順番決めにもなります。<b>🔀 あみだ</b>は、横線をランダムに引いた<mark class="t">あみだくじ</mark>を自動で作ります。下に「当たり」「そうじ係」などのゴールを書けます。<b>👥 班分け</b>は、班の数か1班の人数を決めて、できるだけ同じ人数に分けます。</p>
-<p><b>🪑 席替え</b>は、たての行とよこの列を入れると教室のような席の図が出ます。机がない場所は席をタップして<mark class="t">空席</mark>にでき、目が悪い人などは「前の席にしたい人」に名前を書くと、<mark class="k">前の行から順に入るようにできます</mark>。<b>🎟️ 当たりはずれ</b>は、本数と当たりの数を決めて、スマホを回しながら1人ずつ引くくじです。引いたくじは山からなくなるので、本物のくじ引きと同じように、のこりの当たりの数が減っていきます。</p>
+<p><b>🎯 名前抽選</b>は、当たる人数を決めて、リストからランダムに選びます。<b>全員の順番</b>を押せば、発表の順番決めにもなります。「前に当たった人をのぞく」を付けると、全員に1回ずつ回ります。<b>🔀 あみだ</b>は、横線をランダムに引いた<mark class="t">あみだくじ</mark>を自動で作ります。下に「当たり」「そうじ係」などのゴールを書けます。<b>👥 班分け</b>は、班の数か1班の人数を決めて、できるだけ同じ人数に分けます。別の班にしたい人・同じ班にしたい人を決めておくことや、前と同じ人をなるべくさけることも可能です。</p>
+<p><b>🪑 席替え</b>は、たての行とよこの列を入れると教室のような席の図が出ます。机がない場所は席をタップして<mark class="t">空席</mark>にでき、目が悪い人などは「前の席にしたい人」に名前を書くと、<mark class="k">前の行から順に入るようにできます</mark>。引いたあとに2つの席をタップすると、その2人を入れかえられます。<b>🎟️ 当たりはずれ</b>は、本数と当たりの数を決めて、スマホを回しながら1人ずつ引くくじです。引いたくじは山からなくなるので、本物のくじ引きと同じように、のこりの当たりの数が減っていきます。「1等×1、2等×3」のように、当たりを何種類も入れられます。途中でページを閉じても、続きから引けます。</p>
 <h2>「すぐ結果」と「ドキドキ」</h2>
 <p>演出は2つから選べます。<b>⚡ すぐ結果</b>はボタン1つで結果を全部出すので、急いでいるときや1人で決めるときに便利です。<b>💓 ドキドキ</b>は、<mark class="k">みんなで1つの画面を見ながら盛り上がれるモード</mark>です。名前抽選と班分けは名前がくるくる回ってから1人ずつ決まり、あみだくじは名前をタップすると線をたどってゴールが開き、席替えは席が1つずつ埋まっていきます。当たりはずれは、カードをタップすると少しゆれてから結果が出て、「かくして次の人へ」で次の人にスマホを渡せます。最後に選んだ演出はこのブラウザに覚えておくので、次からも同じモードで始まります。</p>
 <h2>スマホだけでビンゴ大会</h2>
@@ -256,8 +306,8 @@ body.player main>*:not(.h1row):not(#bg-player):not(.ad):not(.guide):not(#related
 </main>
 <dialog id="howto" class="help">
   <h2>かんたん使い方</h2>
-  <ol><li>参加者の名前を1行に1人ずつ入れます（5つのくじで共通）。</li><li>くじの種類と演出（すぐ結果／ドキドキ）を選び、人数などを入れます。</li><li>「🎲 くじを引く」を押します。ドキドキでは画面をみんなで見ながら1人ずつめくります。</li></ol>
-  <div class="tips">💡 席替えは、席をタップすると空席にできます。当たりはずれは、引いたら「かくして次の人へ」を押してからスマホを渡しましょう。</div>
+  <ol><li>くじの種類を選んで、参加者の名前を入れます（続けて書いてもOK。5つのくじで共通）。</li><li>人数などのボタンを押し、すぐ結果かドキドキを選びます。</li><li>「🎲 くじを引く」を押します。ドキドキでは画面をみんなで見ながら1人ずつめくります。</li></ol>
+  <div class="tips">💡 休みの人は、名前を押すとはずれます。席替えは、引く前に席をタップすると空席、引いたあとに2つタップすると入れかえです。当たりはずれは、引いたら「かくして次の人へ」を押してからスマホを渡しましょう。</div>
   <button class="close">閉じる</button>
 </dialog>
 <footer>© べんりツール箱</footer>
@@ -267,7 +317,11 @@ const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'
 function rint(n){const a=new Uint32Array(1);const lim=Math.floor(0x100000000/n)*n;let x;do{crypto.getRandomValues(a);x=a[0]}while(x>=lim);return x%n}
 function shuffle(arr){const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=rint(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
 function split(v){v=v.trim();if(!v)return[];const sep=/[\n,，、\t]/.test(v)?/[\n,，、\t]+/:/[ 　]+/;return v.split(sep).map(s=>s.trim()).filter(Boolean)}
-const names=()=>split($('names').value);
+// 名簿: 同じ名前が2人いるときは2人めのkに印を付けて区別する
+const roster=()=>{const c={};return split($('names').value).filter(x=>x!=='と').map(n=>{const i=c['_'+n]=(c['_'+n]||0)+1;return{n,k:i>1?n+'\u0001'+i:n}})};
+const ppl=()=>{const o=new Set(C.off);return roster().filter(p=>!o.has(p.k))};
+const names=()=>ppl().map(p=>p.n),kn=k=>k.split('\u0001')[0];
+const han=s=>s.replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).replace(/[×✕＊]/g,'×');
 const lines=id=>$(id).value.split('\n').map(s=>s.trim()).filter(Boolean);
 function intv(id){const v=Math.floor(Number($(id).value));return isFinite(v)&&v>0?v:0}
 const kind=()=>document.querySelector('input[name=kind]:checked').value;
@@ -275,9 +329,9 @@ const fx=()=>document.querySelector('input[name=fx]:checked').value;
 const stage=$('stage'),res=$('res');
 let lastText='',timers=[];
 const later=(f,ms)=>{const t=setTimeout(f,ms);timers.push(t);return t};
-function stop(){timers.forEach(t=>{clearTimeout(t);clearInterval(t)});timers=[]}
+function stop(){document.querySelectorAll('.amwrap').forEach(w=>w._r=0);timers.forEach(t=>{clearTimeout(t);clearInterval(t)});timers=[]}
 function err(t){$('err').textContent=t||''}
-function clear(){stop();stage.innerHTML='';res.innerHTML='<p class="sub">― まだ引いていません ―</p>';lastText='';err('')}
+function clear(){stop();stage.innerHTML='';res.innerHTML='<p class="sub">― まだ引いていません ―</p>';lastText='';$('again').hidden=true;err('')}
 // 名前がくるくる回ってから止まる
 function roll(el,pool,final,cb,ms=1100){
   el.classList.remove('pop');const t=setInterval(()=>{el.textContent=pool[rint(pool.length)]},70);timers.push(t);
@@ -285,53 +339,143 @@ function roll(el,pool,final,cb,ms=1100){
 }
 // 演出と種類を覚えておく（この端末のブラウザだけ）
 const MEM='benri-kuji-v1';
-function memSave(){try{localStorage.setItem(MEM,JSON.stringify({fx:fx(),kind:kind(),off:[...seatOff],bg:BG}))}catch(e){}}
+// D: ls=名簿（t=名前, n=名簿の名前, off=休み, w=前に当たった人, x=別の班, t2=同じ班, nx=となりにしない, g=前の班, m=前の席）, h=前の結果, at=とちゅうの当たりはずれ
+const blank=()=>({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),t:'',n:'',off:[],w:[],x:[],t2:[],nx:[],g:[],m:null});
+let D={ls:[],cu:'',h:[],at:null},C=blank();
+function loadD(m){const S=a=>Array.isArray(a)?a.filter(x=>typeof x==='string'):[],G=a=>Array.isArray(a)?a.map(S).filter(x=>x.length>1):[];
+  if(Array.isArray(m.ls))D.ls=m.ls.filter(o=>o&&typeof o.t==='string').slice(0,12).map(o=>Object.assign(blank(),{id:String(o.id),t:o.t,n:String(o.n||''),off:S(o.off),w:S(o.w),x:G(o.x),t2:G(o.t2),nx:G(o.nx),g:Array.isArray(o.g)?o.g.slice(0,5).map(d=>Array.isArray(d)?d.map(S):[]):[],m:o.m&&typeof o.m==='object'?o.m:null}));
+  if(Array.isArray(m.h))D.h=m.h.filter(o=>o&&typeof o.x==='string').slice(0,15);
+  if(m.at&&Array.isArray(m.at.deck)&&Array.isArray(m.at.hist)&&Array.isArray(m.at.pz)&&Array.isArray(m.at.n))D.at=m.at;
+  C=D.ls.find(o=>o.id===m.cu)||C}
+function memSave(){try{localStorage.setItem(MEM,JSON.stringify({fx:fx(),kind:kind(),off:[...seatOff],bg:BG,ls:D.ls,cu:C.id,h:D.h,at:D.at}))}catch(e){}}
 let seatOff=new Set(),BG={code:'',drawn:[],cus:false,pool:''};
 try{const m=JSON.parse(localStorage.getItem(MEM))||{};
   if(m.fx){const r=document.querySelector(`input[name=fx][value="${m.fx}"]`);if(r)r.checked=true}
   if(m.kind){const r=document.querySelector(`input[name=kind][value="${m.kind}"]`);if(r)r.checked=true}
   if(Array.isArray(m.off))seatOff=new Set(m.off);
-  if(m.bg&&typeof m.bg==='object')BG=Object.assign(BG,m.bg)}catch(e){}
+  if(m.bg&&typeof m.bg==='object')BG=Object.assign(BG,m.bg);loadD(m)}catch(e){}
 
+/* ---------- 名簿 ---------- */
+let ED=null,tt=0;
+function toast(m,undo){let t=$('toast');if(!t){t=document.createElement('div');t.id='toast';t.setAttribute('role','status');document.body.append(t)}
+  t.innerHTML=`<span>${esc(m)}</span>`;if(undo){const b=document.createElement('button');b.type='button';b.textContent='もどす';b.onclick=()=>{undo();t.remove()};t.append(b)}
+  clearTimeout(tt);tt=setTimeout(()=>t.remove(),undo?7000:3000)}
+const lname=o=>{const a=split(o.t).filter(x=>x!=='と');return(o.n||a.slice(0,2).join('・')+(a.length>2?'…':''))+` ${a.length}人`};
+function setNames(t){$('names').value=t;$('names').dispatchEvent(new Event('input',{bubbles:true}))}
+// くじを引いたとき・ほかの名簿に変えるときに、いまの名前を名簿に残す（半分以上ちがう名前なら別の名簿にする）
+function keep(){const t=$('names').value.trim(),a=roster();if(!a.length)return;
+  const same=D.ls.find(o=>o.t===t);if(same)C=same;
+  else if(D.ls.includes(C)){const old=new Set(split(C.t)),hit=a.filter(p=>old.has(p.n)).length;
+    if(hit*2<Math.max(a.length,old.size)){const off=C.off;C=blank();C.off=off.filter(k=>a.some(p=>p.k===k))}}
+  C.t=t;D.ls=[C,...D.ls.filter(o=>o!==C)].slice(0,12);memSave()}
+function useList(o){if($('names').value.trim()!==o.t)keep();C=o;ED=false;setNames(o.t);clear();seatCache=null;memSave();upd();seatPreview();resume()}
+function drawNames(){const a=roster(),o=new Set(C.off),off=a.filter(p=>o.has(p.k)).length;
+  $('num').textContent=a.length-off;$('offn').textContent=off?`休み${off}人`:'';
+  const ed=ED===null?!a.length:ED;$('ne').hidden=!ed;$('nv').hidden=ed;$('ed').hidden=ed;$('nw').hidden=!a.length;$('edok').hidden=!a.length;
+  if(!ed)$('nm').innerHTML=a.map(p=>`<button type="button" data-k="${esc(p.k)}" class="${o.has(p.k)?'off':''}" aria-pressed="${o.has(p.k)}">${esc(p.n)}</button>`).join('');
+  const s=D.ls.includes(C);$('lnr').hidden=!a.length;$('ldel').hidden=!s;if(document.activeElement!==$('ln'))$('ln').value=C.n;
+  const ls=D.ls;$('ls').hidden=!(ls.length>1||ls.length&&!s);
+  const cur=$('names').value.trim();$('ls').innerHTML=ls.map((l,i)=>`<button type="button" class="pp2 sm${l===C&&(l.t===cur||cur)?' on':''}" data-i="${i}">${esc(lname(l))}</button>`).join('');
+  if(ed)hint(a)}
+// 書き方のたすけ: 1つの名前に見えるものを分ける・番号を作る
+function hint(a){const v=$('names').value,o=[],one=a.length===1?han(a[0].n):'';let m;
+  const num=(x,y)=>Array.from({length:y-x+1},(_,i)=>`${x+i}番`).join('\n');
+  if((m=one.match(/^(\d{1,3})番?[〜～~\-ー－](\d{1,3})番?$/))&&+m[2]>+m[1]&&m[2]-m[1]<500)o.push([`${m[1]}番〜${m[2]}番の${m[2]-m[1]+1}人にする`,num(+m[1],+m[2])]);
+  else if((m=one.match(/^(\d{1,3})(?:人|名)$/))&&+m[1]>1&&+m[1]<=500)o.push([`1番〜${m[1]}番の${m[1]}人にする`,num(1,+m[1])]);
+  else if(one){let p=one.split(/[・･\/／&＆+＋]/).map(x=>x.trim()).filter(Boolean);
+    if(p.length<2){p=[];let r='';const c=[...one];c.forEach((h,i)=>{if(h==='と'&&[...r].length>=2&&c.length-i>2){p.push(r);r=''}else r+=h});p.push(r)}
+    if(p.length>1)o.push([`「${p.slice(0,3).join('」「')}」${p.length>3?'…':''}の${p.length}人に分ける`,p.join('\n')])}
+  const L=v.split('\n').filter(x=>x.trim()),re=/^\s*(?:[\d０-９]+\s*[.．)）:：]|[・•●\-]|[①-⑳])\s*(?=\S)/;
+  if(L.length>1&&L.filter(x=>re.test(x)).length>=L.length*.6)o.push(['頭の番号や「・」を取る',L.map(x=>x.replace(re,'').trim()).join('\n')]);
+  $('hint').innerHTML='';o.forEach(([l,t])=>{const b=document.createElement('button');b.type='button';b.textContent='👉 '+l;b.onclick=()=>{const old=v;setNames(t);toast('直しました',()=>setNames(old))};$('hint').append(b)})}
+function chips(id,list,cur,fn){const e=$(id);e.innerHTML='';list.forEach(([l,v])=>{const b=document.createElement('button');b.type='button';b.textContent=l;if(String(v)===String(cur)&&cur!=='')b.className='on';b.onclick=()=>fn(v);e.append(b)})}
+const put=(id,v)=>{$(id).value=v;$(id).dispatchEvent(new Event('input',{bubbles:true}));$(id).dispatchEvent(new Event('change',{bubbles:true}))};
+// 名前を押してえらぶ箱
+function picker(id,title,min,sel,ok){const e=$(id),s=new Set(sel);e.hidden=false;const a=roster();
+  if(!a.length){e.hidden=true;err('先に参加者の名前を入れてください。');return}err('');
+  e.innerHTML=`<b>${title}</b><div class="in">${a.map(p=>`<button type="button" data-k="${esc(p.k)}" class="${s.has(p.k)?'on':''}">${esc(p.n)}</button>`).join('')}</div><div class="hb" style="margin:0"><button type="button" class="ok" style="flex:1"></button><button type="button" class="no">やめる</button></div>`;
+  const b=e.querySelector('.ok'),t=()=>{b.textContent=s.size<min?`${min}人以上えらんでください`:`決定（${s.size}人）`;b.disabled=s.size<min};t();
+  e.querySelectorAll('[data-k]').forEach(x=>x.onclick=()=>{const k=x.dataset.k;s.has(k)?s.delete(k):s.add(k);x.classList.toggle('on',s.has(k));t()});
+  b.onclick=()=>{e.hidden=true;ok(a.filter(p=>s.has(p.k)))};e.querySelector('.no').onclick=()=>{e.hidden=true}}
+function conds(id,list){const e=$(id);e.innerHTML='';list.forEach(([key,ic])=>C[key].forEach((g,i)=>{const b=document.createElement('button');b.type='button';b.textContent=`${ic} ${g.map(kn).join('・')} ✕`;b.setAttribute('aria-label',b.textContent+' 消す');
+  b.onclick=()=>{const c=C,old=c[key].slice();c[key]=old.filter((_,j)=>j!==i);memSave();upd();toast('決まりを消しました',()=>{c[key]=old;memSave();upd()})};e.append(b)}))}
+const addCond=(key,g)=>{keep();C[key]=[...C[key],g.map(p=>p.k)];memSave();upd()};
+function seatIdeas(n){if(!n)return[];const o=[];for(let c=3;c<=8;c++){const r=Math.ceil(n/c);if(r<=15&&r<=c+3&&c<=r+4)o.push([r,c,r*c-n+Math.abs(r-c)*.6])}
+  if(!o.length)o.push([Math.min(15,Math.ceil(n/Math.min(12,n))),Math.min(12,n),0]);return o.sort((a,b)=>a[2]-b[2]).slice(0,4)}
+const prizes=()=>{const v=han($('at-label').value.trim());if(!v)return null;let f=0;const o=v.split(/[、,，\n]+/).map(x=>x.trim()).filter(Boolean).map(x=>{const m=x.match(/^(.+?)\s*(?:[×xX*]\s*(\d+)\s*本?|(\d+)\s*本)$/);if(m){f=1;return{n:m[1],c:+(m[2]||m[3])}}return{n:x,c:1}}).filter(x=>x.c>0);return f&&o.length?o:null};
 function upd(){
-  $('num').textContent=names().length;
+  drawNames();const N=ppl().length;
   const k=kind();
   ['pick','amida','group','seat','atari','bingo'].forEach(x=>$('o-'+x).hidden=x!==k);
-  const bg=k==='bingo';['namebox','go','stage','resl','res'].forEach(id=>$(id).hidden=bg);
+  const bg=k==='bingo';['namebox','go','stage','resl','res'].forEach(id=>$(id).hidden=bg);histDraw();
   const size=$('gp-mode').value==='size';$('gp-l').textContent=size?'1班の人数':'班の数';$('gp-u').textContent=size?'人':'班';
   $('go').textContent=k==='atari'&&fx()==='doki'?'🎟️ くじの山を作る':k==='seat'?'🎲 席替えする':k==='amida'?'🔀 あみだを作る':k==='group'?'🎲 班に分ける':'🎲 くじを引く';
+  if(k==='pick'){const v=$('pk-n').value;chips('pk-c',[1,2,3,5].filter(x=>x===1||x<N).map(x=>[x+'人',x]).concat(N>1?[['全員の順番',N]]:[]),v,x=>put('pk-n',x));
+    const a=roster().map(p=>p.k),w=C.w.filter(x=>a.includes(x));$('pk-w').hidden=!w.length;$('pk-wl').innerHTML='';
+    if($('pk-ex').checked)w.forEach(x=>{const b=document.createElement('button');b.type='button';b.textContent=kn(x)+' ✕';b.setAttribute('aria-label',kn(x)+'をくじにもどす');b.onclick=()=>{C.w=C.w.filter(y=>y!==x);memSave();upd()};$('pk-wl').append(b)})}
+  if(k==='amida')chips('am-c',[['順番決め',''],['当たり1つ','当たり×1'],['当たり2つ','当たり×2'],['当たり3つ','当たり×3']],$('am-goals').value||'-',x=>put('am-goals',x));
+  if(k==='group'){const v=intv('gp-n');chips('gp-c',[2,3,4,5,6].map(x=>[x+'班','num'+x]).concat([2,3,4,5].map(x=>[x+'人ずつ','size'+x])),(size?'size':'num')+v,x=>{const z=x.startsWith('size');$('gp-mode').value=z?'size':'num';$('gp-mode').dispatchEvent(new Event('change',{bubbles:true}));put('gp-n',x.replace(/\D/g,''))});
+    const G=v&&N?Math.min(N,size?Math.ceil(N/v):v):0,q=G?Math.floor(N/G):0,e=G?N%G:0;$('gp-s').textContent=G?`→ ${e?`${q+1}人×${e}班・${q}人×${G-e}班`:`${q}人×${G}班`}`:'';
+    conds('gp-cd',[['x','↔️'],['t2','🤝']]);$('gp-avl').hidden=!C.g.length}
+  if(k==='seat'){chips('st-ch',seatIdeas(N).map(([r,c])=>[`${r}行×${c}列`,r+'x'+c]),intv('st-r')+'x'+intv('st-c'),x=>{const[r,c]=x.split('x');put('st-r',r);put('st-c',c);upd()});conds('st-cd',[['nx','↔️']]);$('st-avl').hidden=!C.m}
+  if(k==='atari'){const pz=prizes();$('at-wl').hidden=!!pz;chips('at-c',[1,2,3].map(x=>[`当たり${x}本`,x]),$('at-win').value,x=>put('at-win',x));$('at-c').hidden=!!pz;
+    chips('at-lc',[['「当たり」だけ',''],['1等・2等・3等','1等×1、2等×2、3等×3']],$('at-label').value||'-',x=>put('at-label',x));$('at-total').placeholder=N?`空なら ${N}`:'例 10'}
 }
-function needNames(min=1){const n=names();if(n.length<min){err(min>1?`参加者の名前を${min}人以上入れてください。`:'参加者の名前を入れてください。');return null}return n}
+/* ---------- 結果を残す ---------- */
+let RUN=0,WL=null;
+const IC={'名前抽選':'🎯','あみだくじ':'🔀','班分け':'👥','席替え':'🪑','当たりはずれ':'🎟️'};
+function rec(text){lastText=text;$('again').hidden=false;if(!RUN)RUN=Date.now();
+  if(D.h[0]&&D.h[0].i===RUN)D.h[0].x=text;else{D.h.unshift({i:RUN,x:text});D.h=D.h.slice(0,15)}memSave();histDraw()}
+function histDraw(){const a=D.h.filter(o=>o.i!==RUN||!lastText);$('hist').hidden=kind()==='bingo'||!a.length;const e=$('hs');e.innerHTML='';
+  a.forEach(o=>{const d=new Date(o.i),L=o.x.split('\n'),k=(L[0].match(/【(.+?)】/)||[])[1]||'',w=document.createElement('div'),b=document.createElement('button');b.type='button';b.className='h';
+    b.innerHTML=`<small>${d.getMonth()+1}/${d.getDate()} ${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}</small>${IC[k]||''} ${esc(k)}　${esc(L.slice(1).join(' ').replace(/(^| )\d+\. /g,'$1'))}`;
+    b.onclick=()=>{if(w.children.length>1){w.lastChild.remove();return}const t=document.createElement('div');t.innerHTML=`<div class="tx">${esc(o.x)}</div><div class="hb"><button type="button" class="ghost sm">📋 コピー</button><button type="button" class="ghost sm">🗑 消す</button></div>`;
+      const[c,x]=t.querySelectorAll('button');c.onclick=async()=>{try{await navigator.clipboard.writeText(o.x);toast('コピーしました')}catch(_){toast('コピーできませんでした。文を長押ししてください')}};
+      x.onclick=()=>{const old=D.h;D.h=old.filter(y=>y!==o);memSave();histDraw();toast('消しました',()=>{D.h=old;memSave();histDraw()})};w.append(t)};
+    w.append(b);e.append(w)})}
+// くじの間は画面を消さない（使える端末だけ）
+let want=false;async function awake(){want=true;try{if(navigator.wakeLock&&(!WL||WL.released))WL=await navigator.wakeLock.request('screen')}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(want&&document.visibilityState==='visible')awake()});
+const say1=t=>err([$('err').textContent,t].filter(Boolean).join(' '));
+function needNames(min=1){const n=names();if(n.length<min){ED=roster().length?ED:true;err(min>1?`参加者の名前を${min}人以上入れてください。`:'参加者の名前を入れてください。');return null}return n}
 
 /* ---------- 名前抽選 ---------- */
 function doPick(){
-  const n=needNames();if(!n)return;const k=intv('pk-n');
+  const n=needNames();if(!n)return;let k=intv('pk-n');
+  if($('pk-n').value===''){k=1;err('人数が空なので、1人えらびました。')}
   if(!k){err('当たる人数が0人です。1以上の数を入れてください。');return}
-  const out=shuffle(n).slice(0,Math.min(k,n.length));
+  const all=ppl(),c=C,ex=$('pk-ex').checked&&!$('pk-w').hidden;let win,round=false;
+  if(ex){const w=new Set(c.w),rest=all.filter(p=>!w.has(p.k));win=shuffle(rest).slice(0,k);
+    if(win.length<k){round=true;win=win.concat(shuffle(all.filter(p=>w.has(p.k))).slice(0,k-win.length));say1('全員が1回ずつ当たったので、また最初から数えます。')}}
+  else win=shuffle(all).slice(0,Math.min(k,n.length));
+  const out=win.map(p=>p.n);
   if(k>n.length)err(`参加者が${n.length}人なので、全員を選びました。`);
+  const pool=ex&&!round?all.filter(p=>!c.w.includes(p.k)).map(p=>p.n):n;
   const text='【名前抽選】\n'+out.map((x,i)=>`${i+1}. ${x}`).join('\n');
+  const fin=()=>{if(out.length<n.length||n.length===1){c.w=[...(round?[]:c.w),...win.map(p=>p.k)].filter((x,i,a)=>a.indexOf(x)===i)}upd()};
+  const many=out.length>6?`🎉 ${out.length}人が決まりました`:'';
   if(fx()==='quick'){
-    stage.innerHTML=`<div class="big pop">🎉 ${out.map(esc).join('、')}</div>`;
-    showList(out,text);return}
+    stage.innerHTML=`<div class="big pop">${many||'🎉 '+out.map(esc).join('、')}</div>`;
+    showList(out,text);fin();return}
   stage.innerHTML=`<div class="big" id="pk-big">？</div><p class="sub" id="pk-sub">ボタンを押すと1人めがわかります（全${out.length}人）</p><div class="ctl"><button type="button" id="pk-next">🃏 1人めくる</button><button type="button" class="ghost" id="pk-all">のこり全部</button></div>`;
   let i=0,busy=false;const got=[];
   const next=()=>{if(busy||i>=out.length)return;busy=true;const nm=out[i++];
     $('pk-sub').textContent=`${i}人め…`;
-    roll($('pk-big'),n,'🎉 '+nm,()=>{busy=false;got.push(nm);showList(got,i>=out.length?text:'');
+    roll($('pk-big'),pool,'🎉 '+nm,()=>{busy=false;got.push(nm);showList(got,i>=out.length?text:'');
       $('pk-sub').textContent=i>=out.length?`全員決まりました（${out.length}人）`:`${i}人め：${nm}（のこり${out.length-i}人）`;
-      if(i>=out.length){$('pk-next').disabled=true;$('pk-all').disabled=true}})};
+      if(i>=out.length){$('pk-next').disabled=true;$('pk-all').disabled=true;fin()}})};
   $('pk-next').onclick=next;
-  $('pk-all').onclick=()=>{stop();busy=false;i=out.length;$('pk-big').textContent='🎉 '+out.join('、');showList(out,text);
-    $('pk-sub').textContent=`全員決まりました（${out.length}人）`;$('pk-next').disabled=true;$('pk-all').disabled=true};
+  $('pk-all').onclick=()=>{stop();busy=false;i=out.length;$('pk-big').textContent=many||'🎉 '+out.join('、');showList(out,text);
+    $('pk-sub').textContent=`全員決まりました（${out.length}人）`;$('pk-next').disabled=true;$('pk-all').disabled=true;fin()};
 }
-function showList(arr,text){res.innerHTML=arr.length?'<ol class="list">'+arr.map(x=>`<li>${esc(x)}</li>`).join('')+'</ol>':'<p class="sub">― まだ引いていません ―</p>';lastText=text}
+function showList(arr,text){res.innerHTML=arr.length?'<ol class="list">'+arr.map(x=>`<li>${esc(x)}</li>`).join('')+'</ol>':'<p class="sub">― まだ引いていません ―</p>';text?rec(text):lastText=''}
 
 /* ---------- あみだ ---------- */
 const COL=['#ec4899','#2563eb','#16a34a','#f59e0b','#8b5cf6','#0891b2','#dc2626','#65a30d','#db2777','#4f46e5'];
 function doAmida(){
   const n=needNames(2);if(!n)return;
   if(n.length>30){err('あみだくじは30人までです。');return}
-  const N=n.length;let g=lines('am-goals');
+  const N=n.length;let g=goals();
   if(!g.length)g=n.map((_,i)=>`${i+1}番`);
   else{if(g.length>N)err(`ゴールが参加者より多いので、上から${N}つを使いました。`);else if(g.length<N)err('ゴールが足りない分は「はずれ」にしました。');
     g=g.slice(0,N);while(g.length<N)g.push('はずれ')}
@@ -359,129 +503,210 @@ function doAmida(){
   const text='【あみだくじ】\n'+result.map(r=>`${r.nm} → ${r.goal}`).join('\n');
   const done=new Set();
   const listOut=()=>{res.innerHTML=done.size?'<ul class="list" style="list-style:none;padding-left:0">'+result.filter(r=>done.has(r.i)).map(r=>`<li><b style="color:${COL[r.i%COL.length]}">${esc(r.nm)}</b> → ${esc(r.goal)}</li>`).join('')+'</ul>':'<p class="sub">― 上の名前をタップしてください ―</p>';
-    lastText=done.size===N?text:''};
-  const open=(i,anim)=>{if(done.has(i))return;done.add(i);const p=$('am-p'+i);if(!anim)p.style.transition='none';p.style.strokeDashoffset='0';
+    if(done.size===N)rec(text);else lastText='';const b=$('am-next');if(b&&done.size===N){b.disabled=true;$('am-all').disabled=true}};
+  const open=(i,anim)=>{if(done.has(i))return;done.add(i);const p=$('am-p'+i);if(!anim)p.style.transition='none';p.style.strokeDashoffset='0';if(anim)follow(paths[i].p);
     const e=paths[i].end,fin=()=>{$('am-t'+e).textContent=short(g[e]);$('am-g'+e).setAttribute('fill',COL[i%COL.length]+'55');listOut()};
     anim?later(fin,2200):fin()};
   stage.innerHTML=(fx()==='doki'?'<p class="sub">上の名前をタップすると、線をたどってゴールが開きます</p>':'')+`<div class="amwrap">${svg}</div>`+
-    (fx()==='doki'?'<div class="ctl"><button type="button" class="ghost" id="am-all">のこりを全部開く</button></div>':'');
+    (fx()==='doki'?'<div class="ctl"><button type="button" id="am-next">▶ 次の人</button><button type="button" class="ghost" id="am-all">のこりを全部開く</button></div>':'')+(N*W>stage.clientWidth-20?'<div class="ctl"><button type="button" class="ghost" id="am-fit">🔍 全体を見る</button></div>':'');
+  const wrap=stage.querySelector('.amwrap');if($('am-fit'))$('am-fit').onclick=()=>{const v=wrap.firstChild,f=v.style.width==='100%';v.style.width=f?'':'100%';v.style.height=f?'':'auto';$('am-fit').textContent=f?'🔍 全体を見る':'🔍 もとの大きさ'};
   if(fx()==='quick'){n.forEach((_,i)=>open(i,false));listOut()}
   else{listOut();stage.querySelectorAll('.amtop').forEach(t=>t.onclick=()=>open(+t.dataset.i,true));
+    $('am-next').onclick=()=>{const i=n.findIndex((_,j)=>!done.has(j));if(i>=0)open(i,true)};
     $('am-all').onclick=()=>{n.forEach((_,i)=>{if(!done.has(i)){done.add(i);$('am-p'+i).style.transition='none';$('am-p'+i).style.strokeDashoffset='0';const e=paths[i].end;$('am-t'+e).textContent=short(g[e]);$('am-g'+e).setAttribute('fill',COL[i%COL.length]+'55')}});listOut()}}
 }
 
+function goals(){let g=lines('am-goals');if(g.length===1&&/[、,，]/.test(g[0]))g=split(g[0]);
+  return g.flatMap(x=>{const m=han(x).match(/^(.+?)\s*[×xX*]\s*(\d{1,2})$/);return m?Array(Math.min(30,+m[2])).fill(m[1]):[x]})}
+// 横に長いあみだで、線の先を画面のまん中に追いかける
+function follow(p){const w=stage.querySelector('.amwrap');if(!w||w.scrollWidth<=w.clientWidth+2)return;
+  const d=[0];for(let i=1;i<p.length;i++)d.push(d[i-1]+Math.abs(p[i][0]-p[i-1][0])+Math.abs(p[i][1]-p[i-1][1]));
+  const T=d[d.length-1],t0=performance.now(),id=w._r=(w._r||0)+1+Math.random();
+  const f=t=>{if(w._r!==id||!w.isConnected)return;const q=Math.min(1,Math.max(0,(t-t0)/2200)),L=q*T;let i=1;while(i<d.length-1&&d[i]<L)i++;
+    const s=d[i]-d[i-1]||1,x=p[i-1][0]+(p[i][0]-p[i-1][0])*(L-d[i-1])/s;w.scrollLeft=x-w.clientWidth/2;if(q<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+
 /* ---------- 班分け ---------- */
+// 決まり（別の班・同じ班・前と同じ人をさける）があるときの分け方: 何回も作って、いちばん合うものを使う
+function ruleGroups(a,G,av){const has=new Set(a.map(p=>p.k)),cost={},key=(x,y)=>x<y?x+'\u0002'+y:y+'\u0002'+x;
+  const pairs=(g,f)=>{g=g.filter(k=>has.has(k));for(let i=0;i<g.length;i++)for(let j=i+1;j<g.length;j++)f(key(g[i],g[j]))};
+  if(av)C.g.forEach((d,i)=>d.forEach(g=>pairs(g,k=>cost[k]=(cost[k]||0)+(i?1:3))));
+  C.x.forEach(g=>pairs(g,k=>cost[k]=1000));
+  const up={};a.forEach(p=>up[p.k]=p.k);const f=k=>up[k]===k?k:up[k]=f(up[k]);C.t2.forEach(g=>{const h=g.filter(k=>has.has(k));h.forEach(k=>up[f(k)]=f(h[0]))});
+  const by={};a.forEach(p=>(by[f(p.k)]=by[f(p.k)]||[]).push(p));const units=Object.values(by);
+  const cap=Array.from({length:G},(_,i)=>Math.floor(a.length/G)+(i<a.length%G?1:0));let best=null,bc=Infinity;
+  for(let t=0,T=a.length>80?60:300;t<T&&bc>0;t++){const gs=cap.map(()=>[]);let c=0;
+    const place=u=>{let o=[],m=Infinity;gs.forEach((g,i)=>{if(g.length+u.length>cap[i])return;let s=0;u.forEach(p=>g.forEach(q=>s+=cost[key(p.k,q.k)]||0));if(s<m){m=s;o=[i]}else if(s===m)o.push(i)});
+      if(!o.length)return false;gs[o[rint(o.length)]].push(...u);c+=m;return true};
+    shuffle(units).sort((x,y)=>y.length-x.length).forEach(u=>{if(!place(u)){c+=1000;u.forEach(p=>place([p]))}});
+    units.forEach(u=>{if(u.length>1)pairs(u.map(p=>p.k),k=>{if(cost[k]>=1000)c+=1000})});
+    if(c<bc){bc=c;best=gs}}
+  return{gs:best.map(g=>shuffle(g)),bad:bc>=1000}}
 function doGroup(){
-  const n=needNames(2);if(!n)return;const v=intv('gp-n');
+  const n=needNames(2);if(!n)return;let v=intv('gp-n');
+  if($('gp-n').value===''){v=2;const z=$('gp-mode').value==='size';err(z?'人数が空なので、2人ずつに分けました。':'班の数が空なので、2班に分けました。')}
   if(!v){err($('gp-mode').value==='size'?'1班の人数が0人です。1以上の数を入れてください。':'班の数が0です。1以上の数を入れてください。');return}
   let G=$('gp-mode').value==='size'?Math.ceil(n.length/v):v;
   if(G>n.length){G=n.length;err('班の数が人数より多いので、1人ずつの班にしました。')}
-  const sh=shuffle(n),gs=Array.from({length:G},()=>[]);sh.forEach((x,i)=>gs[i%G].push(x));
-  const order=[];gs.forEach((a,gi)=>a.forEach(x=>order.push([gi,x])));
+  const all=ppl(),c=C,av=$('gp-av').checked&&c.g.length>0,ld=$('gp-ld').checked;let gk;
+  if(c.x.length||c.t2.length||av){const r=ruleGroups(all,G,av);gk=r.gs;if(r.bad)say1('決まりを全部は守れない人数なので、いちばん近い分け方にしました。')}
+  else{gk=Array.from({length:G},()=>[]);shuffle(all).forEach((x,i)=>gk[i%G].push(x))}
+  const gs=gk.map(g=>g.map((p,i)=>(ld&&i===0?'👑':'')+p.n));
   // ドキドキは班を順番にまわして1人ずつ入れる
   const turn=[];for(let r=0;r<Math.max(...gs.map(a=>a.length));r++)gs.forEach((a,gi)=>{if(a[r]!=null)turn.push([gi,a[r]])});
   const text='【班分け】\n'+gs.map((a,i)=>`${i+1}班（${a.length}人）：${a.join('、')}`).join('\n');
+  const fin=()=>{c.g=[gk.map(g=>g.map(p=>p.k)),...c.g].slice(0,5);rec(text);upd()};
   const now=gs.map(()=>[]);let last='';
   const draw=()=>{res.innerHTML='<div class="grps">'+now.map((a,i)=>`<div class="grp"><h3>${i+1}班（${a.length}人）</h3><p>${a.map(x=>x===last?`<span class="new">${esc(x)}</span>`:esc(x)).join('、')||'―'}</p></div>`).join('')+'</div>'};
-  if(fx()==='quick'){gs.forEach((a,i)=>now[i]=a);draw();stage.innerHTML=`<div class="big pop">${G}つの班に分けました</div>`;lastText=text;return}
+  if(fx()==='quick'){gs.forEach((a,i)=>now[i]=a);draw();stage.innerHTML=`<div class="big pop">${G}つの班に分けました</div>`;fin();return}
   stage.innerHTML=`<div class="big" id="gp-big">？</div><p class="sub" id="gp-sub">ボタンを押すと1人ずつ班が決まります（全${n.length}人・${G}班）</p><div class="ctl"><button type="button" id="gp-next">🃏 1人めくる</button><button type="button" class="ghost" id="gp-all">のこり全部</button></div>`;
-  draw();let i=0,busy=false;
-  $('gp-next').onclick=()=>{if(busy||i>=turn.length)return;busy=true;const[gi,x]=turn[i++];
-    roll($('gp-big'),n,`${x} → ${gi+1}班`,()=>{busy=false;now[gi].push(x);last=x;draw();
+  draw();let i=0,busy=false,nx=null;
+  $('gp-next').onclick=()=>{if(busy||i>=turn.length)return;busy=true;const[gi,x]=nx=turn[i++];
+    roll($('gp-big'),n,`${x} → ${gi+1}班`,()=>{busy=false;nx=null;now[gi].push(x);last=x;draw();
       $('gp-sub').textContent=i>=turn.length?'全員決まりました':`のこり${turn.length-i}人`;
-      if(i>=turn.length){lastText=text;$('gp-next').disabled=$('gp-all').disabled=true}},800)};
-  $('gp-all').onclick=()=>{stop();busy=false;for(;i<turn.length;i++){const[gi,x]=turn[i];now[gi].push(x)}last='';draw();lastText=text;
+      if(i>=turn.length){fin();$('gp-next').disabled=$('gp-all').disabled=true}},800)};
+  $('gp-all').onclick=()=>{stop();busy=false;if(nx){now[nx[0]].push(nx[1]);nx=null}for(;i<turn.length;i++){const[gi,x]=turn[i];now[gi].push(x)}last='';draw();fin();
     $('gp-big').textContent='全員決まりました';$('gp-sub').textContent='';$('gp-next').disabled=$('gp-all').disabled=true};
 }
 
 /* ---------- 席替え ---------- */
-let seatCache=null; // {r,c,map}
+let seatCache=null; // 引いたあとの席 {map, redraw}
+const rc=()=>[Math.min(intv('st-r'),15),Math.min(intv('st-c'),12)];
 function seatGrid(map,news){
-  const r=Math.min(intv('st-r'),15),c=Math.min(intv('st-c'),12);
+  const[r,c]=rc(),fl=$('st-fl').checked;
   if(!r||!c)return'<p class="sub">たての行とよこの列を入れると、席の図が出ます</p>';
-  let h=`<div class="kyotaku">教卓（前）</div><div class="seats" style="grid-template-columns:repeat(${c},minmax(0,1fr))">`;
-  for(let y=0;y<r;y++)for(let x=0;x<c;x++){const k=y+'-'+x,off=seatOff.has(k),v=map&&map[k];
-    h+=`<button type="button" class="seat${off?' off':v?(news&&news.has(k)?' new':' on'):''}${v&&v.f?' front':''}" data-k="${k}" aria-label="${y+1}行${x+1}列">${off?'空席':v?esc(v.n):map?'<span style="color:#cbd5e1">空き</span>':''}</button>`}
-  return h+'</div>';
+  const K=`<div class="kyotaku">教卓（前）</div>`,ix=n=>{const a=[...Array(n).keys()];return fl?a.reverse():a};
+  let h=`<div class="seats" style="${fl?'margin:0 0 8px;':''}grid-template-columns:repeat(${c},minmax(0,1fr))">`;
+  for(const y of ix(r))for(const x of ix(c)){const k=y+'-'+x,off=seatOff.has(k),v=map&&map[k];
+    h+=`<button type="button" class="seat${off?' off':v?(news&&news.has(k)?' new':' on'):''}${v&&v.f?' front':''}" data-k="${k}" aria-label="${y+1}行${x+1}列${v?' '+esc(v.n):''}">${off?'空席':v?esc(v.n):map?'<span style="color:#cbd5e1">空き</span>':''}</button>`}
+  h+='</div>';return fl?h+K:K+h;
 }
 function seatPreview(){if(kind()!=='seat')return;
-  if(!stage.querySelector('.seats')||!seatCache)stage.innerHTML=`<p class="sub">席の図（タップで空席）</p>`+seatGrid(null)+'<p class="sub" id="st-info"></p>';
-  bindSeats();seatInfo()}
-function seatInfo(){const el=$('st-info');if(!el)return;const r=Math.min(intv('st-r'),15),c=Math.min(intv('st-c'),12);if(!r||!c){el.textContent='';return}
+  if(!stage.querySelector('.seats')||!seatCache){seatCache=null;stage.innerHTML=`<p class="sub">席の図（タップで空席）</p>`+seatGrid(null)+'<p class="sub" id="st-info"></p>';bindSeats()}
+  seatInfo()}
+function seatInfo(){const el=$('st-info');if(!el)return;const[r,c]=rc();if(!r||!c){el.textContent='';return}
   let off=0;for(const k of seatOff){const[y,x]=k.split('-').map(Number);if(y<r&&x<c)off++}
   const s=r*c-off,n=names().length;el.textContent=`使える席：${s}席・参加者：${n}人`+(n>s?`（${n-s}席たりません）`:'')}
 function bindSeats(){stage.querySelectorAll('.seat').forEach(b=>b.onclick=()=>{const k=b.dataset.k;
-  seatOff.has(k)?seatOff.delete(k):seatOff.add(k);memSave();seatCache=null;stop();
-  stage.innerHTML='<p class="sub">席の図（タップで空席）</p>'+seatGrid(null)+'<p class="sub" id="st-info"></p>';bindSeats();seatInfo();
-  res.innerHTML='<p class="sub">― まだ引いていません ―</p>';lastText=''})}
+  seatOff.has(k)?seatOff.delete(k):seatOff.add(k);memSave();seatCache=null;clear();seatPreview()})}
+// 席の人: 1つだけ書いたときは、スペース入りの名前（山田 太郎）もそのまま探す
+const frontNames=a=>{const v=$('st-front').value.trim();return a.some(p=>p.n===v)?[v]:split(v)};
 function doSeat(){
-  const n=needNames();if(!n)return;const r=Math.min(intv('st-r'),15),c=Math.min(intv('st-c'),12);
+  const n=needNames();if(!n)return;
+  if($('st-r').value===''&&$('st-c').value===''){const[a,b]=seatIdeas(n.length+0)[0];put('st-r',a);put('st-c',b);upd();err(`席の数が空なので、${a}行×${b}列にしました。`)}
+  const[r,c]=rc();
   if(!r||!c){err('たての行とよこの列を入れてください（0のままでは席がありません）。');return}
   const seats=[];for(let y=0;y<r;y++)for(let x=0;x<c;x++)if(!seatOff.has(y+'-'+x))seats.push([y,x]);
   if(!seats.length){err('使える席がありません。空席を減らしてください。');return}
-  const fr=split($('st-front').value),pool=n.slice(),front=[],miss=[];
-  fr.forEach(f=>{const j=pool.indexOf(f);if(j>=0){front.push(f);pool.splice(j,1)}else miss.push(f)});
-  const msgs=[];if(miss.length)msgs.push(`「${miss.join('、')}」は参加者の名前にないので、前の席の指定から外しました。`);
-  // 前の席: 行が前の席から（同じ行の中はランダム）
-  const byRow=shuffle(seats).sort((a,b)=>a[0]-b[0]);
-  const map={},fs=byRow.slice(0,front.length);shuffle(front).forEach((f,i)=>{if(fs[i])map[fs[i].join('-')]={n:f,f:1}});
-  const rest=shuffle(seats.filter(s=>!map[s.join('-')])),others=shuffle(pool).concat(front.slice(fs.length));
-  const left=[];others.forEach((p,i)=>{if(rest[i])map[rest[i].join('-')]={n:p};else left.push(p)});
+  const all=ppl(),L=C,fr=frontNames(all),pool0=all.slice(),front=[],miss=[];
+  fr.forEach(f=>{const j=pool0.findIndex(p=>p.n===f);if(j>=0){front.push(pool0[j]);pool0.splice(j,1)}else if(!L.off.map(kn).includes(f))miss.push(f)});
+  const msgs=[$('err').textContent];if(miss.length)msgs.push(`「${miss.join('、')}」は参加者の名前にないので、前の席の指定から外しました。`);
+  const nFront=Math.min(front.length,seats.length);
+  const make=()=>{ // 前の席: 行が前の席から（同じ行の中はランダム）
+    const byRow=shuffle(seats).sort((a,b)=>a[0]-b[0]);
+    const map={},fs=byRow.slice(0,front.length);shuffle(front).forEach((f,i)=>{if(fs[i])map[fs[i].join('-')]={n:f.n,k:f.k,f:1}});
+    const rest=shuffle(seats.filter(s=>!map[s.join('-')])),others=shuffle(pool0).concat(front.slice(fs.length)),left=[];
+    others.forEach((p,i)=>{if(rest[i])map[rest[i].join('-')]={n:p.n,k:p.k};else left.push(p.n)});return{map,left}};
+  const av=$('st-av').checked&&L.m,rule=L.nx.length||av;let got=make();
+  const score=m=>{const at={};let s=0;for(const k in m){const[y,x]=k.split('-').map(Number);at[m[k].k]=[y,x];if(av&&L.m[m[k].k]===k)s++}
+    L.nx.forEach(g=>{for(let i=0;i<g.length;i++)for(let j=i+1;j<g.length;j++){const a=at[g[i]],b=at[g[j]];if(a&&b&&Math.abs(a[0]-b[0])+Math.abs(a[1]-b[1])===1)s+=100}});return s};
+  if(rule){let b=score(got.map);for(let t=0;t<600&&b>0;t++){const g=make(),s=score(g.map);if(s<b){b=s;got=g}}
+    if(b>=100)msgs.push('となりにしない決まりを全部は守れないので、いちばん近い席にしました。');else if(b)msgs.push(`${b}人だけ、前と同じ席になりました。`)}
+  const{map,left}=got;
   if(left.length)msgs.push(`席が${left.length}席たりません。座れない人：${left.join('、')}`);
-  err(msgs.join(' '));
-  const keys=Object.keys(map),text='【席替え】（前から）\n'+Array.from({length:r},(_,y)=>`${y+1}行目：`+Array.from({length:c},(_,x)=>{const k=y+'-'+x;return seatOff.has(k)?'×':map[k]?map[k].n:'空き'}).join(' / ')).join('\n')+(left.length?`\n座れない人：${left.join('、')}`:'');
-  const resOut=()=>{res.innerHTML='<ol class="list">'+keys.map(k=>{const[y,x]=k.split('-').map(Number);return[y,x,map[k].n]}).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(([y,x,p])=>`<li>${esc(p)}：前から${y+1}行目・左から${x+1}列目</li>`).join('')+'</ol>';lastText=text};
-  seatCache={map};
-  if(fx()==='quick'){stage.innerHTML=seatGrid(map)+(fs.length?'<p class="sub">下に緑の線＝前の席にした人</p>':'');resOut();return}
-  const order=shuffle(keys),shown={},news=new Set();let i=0;
-  const paint=()=>{stage.querySelector('#st-g').innerHTML=seatGrid(shown,news)};
-  stage.innerHTML=`<div class="big" id="st-big">？</div><p class="sub" id="st-sub">ボタンを押すと、席が1つずつ埋まります（${keys.length}人）</p><div id="st-g"></div><div class="ctl"><button type="button" id="st-next">🃏 1人めくる</button><button type="button" class="ghost" id="st-auto">▶ 自動で進める</button><button type="button" class="ghost" id="st-all">のこり全部</button></div>`;
+  err(msgs.filter(Boolean).join(' '));
+  const mkText=()=>'【席替え】（前から）\n'+Array.from({length:r},(_,y)=>`${y+1}行目：`+Array.from({length:c},(_,x)=>{const k=y+'-'+x;return seatOff.has(k)?'×':map[k]?map[k].n:'空き'}).join(' / ')).join('\n')+(left.length?`\n座れない人：${left.join('、')}`:'');
+  const resOut=()=>{res.innerHTML='<ol class="list">'+Object.keys(map).map(k=>{const[y,x]=k.split('-').map(Number);return[y,x,map[k].n]}).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(([y,x,p])=>`<li>${esc(p)}：前から${y+1}行目・左から${x+1}列目</li>`).join('')+'</ol>';
+    L.m={};for(const k in map)L.m[map[k].k]=k;rec(mkText())};
+  // 引いたあと: 2つの席をタップすると入れかわる
+  const show=(news)=>{let sel=null;seatCache={map,redraw:()=>show()};
+    stage.innerHTML=seatGrid(map,news)+`<p class="sub" id="st-msg">2つの席をタップすると入れかわります${nFront?'（緑の線＝前の席にした人）':''}</p><div class="ctl"><button type="button" class="ghost" id="st-re">空席をえらびなおす</button></div>`;
+    $('st-re').onclick=()=>{seatCache=null;clear();seatPreview()};
+    stage.querySelectorAll('.seat:not(.off)').forEach(b=>b.onclick=()=>{const k=b.dataset.k;
+      if(sel===k){sel=null;b.classList.remove('sel');return}
+      if(!sel){if(!map[k]){$('st-msg').textContent='先に、動かしたい人の席をタップしてください';return}sel=k;b.classList.add('sel');$('st-msg').textContent=`${map[k].n}さんを、どの席と入れかえますか？`;return}
+      const a=sel,x=map[a],y=map[k],sw=(p,q)=>{const u=map[p],w=map[q];if(w)map[p]=w;else delete map[p];if(u)map[q]=u;else delete map[q]};
+      sw(a,k);resOut();show(new Set([a,k]));toast(y?`${x.n}さんと${y.n}さんを入れかえました`:`${x.n}さんを動かしました`,()=>{if(!seatCache||seatCache.map!==map)return;sw(a,k);resOut();show()})})};
+  if(fx()==='quick'){resOut();show();upd();return}
+  const order=shuffle(Object.keys(map)),shown={},news=new Set();let i=0;
+  const paint=()=>{stage.querySelector('#st-g').innerHTML=seatGrid(shown,news)};seatCache={map:shown,redraw:paint};
+  stage.innerHTML=`<div class="big" id="st-big">？</div><p class="sub" id="st-sub">ボタンを押すと、席が1つずつ埋まります（${order.length}人）</p><div id="st-g"></div><div class="ctl"><button type="button" id="st-next">🃏 1人めくる</button><button type="button" class="ghost" id="st-auto">▶ 自動で進める</button><button type="button" class="ghost" id="st-all">のこり全部</button></div>`;
   paint();res.innerHTML='<p class="sub">― 席替え中… ―</p>';
   const one=()=>{if(i>=order.length)return false;const k=order[i++],[y,x]=k.split('-').map(Number);shown[k]=map[k];news.clear();news.add(k);paint();
     const b=$('st-big');b.textContent=`${map[k].n} → ${y+1}行目・${x+1}列目`;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');
     $('st-sub').textContent=i>=order.length?'全員の席が決まりました':`のこり${order.length-i}人`;
-    if(i>=order.length){resOut();['st-next','st-auto','st-all'].forEach(id=>$(id).disabled=true)}return true};
+    if(i>=order.length){const h=b.outerHTML;resOut();show(new Set([k]));stage.insertAdjacentHTML('afterbegin',h);upd()}return true};
   $('st-next').onclick=()=>{stop();one()};
   $('st-auto').onclick=()=>{stop();const t=setInterval(()=>{if(!one())clearInterval(t)},700);timers.push(t)};
-  $('st-all').onclick=()=>{stop();while(one());news.clear();paint()};
+  $('st-all').onclick=()=>{stop();while(i<order.length)one()};
 }
 
 /* ---------- 当たりはずれ ---------- */
 function doAtari(){
-  const T=intv('at-total'),Wn=intv('at-win'),lab=$('at-label').value.trim()||'当たり',n=names();
+  const n=names(),pz=prizes();let T=intv('at-total'),Wn=intv('at-win');const lab=$('at-label').value.trim()||'当たり';
+  if($('at-total').value===''&&n.length){T=n.length;err(`くじの本数が空なので、参加者と同じ${T}本にしました。`)}
   if(!T){err('くじの本数が0本です。1以上の数を入れてください。');return}
   if(T>500){err('くじは500本までです。');return}
+  if(pz)Wn=pz.reduce((s,p)=>s+p.c,0);else if($('at-win').value===''){Wn=1;say1('当たりの数が空なので、1本にしました。')}
   if(!Wn){err('当たりの数が0本です。1以上の数を入れてください。');return}
-  if(Wn>T){err('当たりの数が、くじの本数より多くなっています。');return}
-  const deck=shuffle(Array.from({length:T},(_,i)=>i<Wn));
-  const who=i=>n[i]?n[i]:`${i+1}本め`;
+  if(Wn>T){err(pz?`当たりが合わせて${Wn}本で、くじの本数（${T}本）より多くなっています。`:'当たりの数が、くじの本数より多くなっています。');return}
+  // deck の数字: 0=はずれ、1から=pz の何番めの当たりか
+  const list=pz||[{n:lab,c:Wn}],flat=list.flatMap((p,i)=>Array(p.c).fill(i+1));
+  const deck=shuffle(Array.from({length:T},(_,i)=>flat[i]||0));
   if(n.length&&n.length!==T)err(`名前が${n.length}人、くじが${T}本です。名前のない分は「〇本め」と出ます。`);
-  const text=()=>`【当たりはずれ】${T}本・${lab}${Wn}本\n`+hist.map(h=>`${h.w} → ${h.ok?lab:'はずれ'}`).join('\n');
-  const hist=[];
-  const out=()=>{res.innerHTML=hist.length?'<ol class="list">'+hist.map(h=>`<li>${esc(h.w)} → ${h.ok?`<span class="win-t">🎉 ${esc(lab)}</span>`:'はずれ'}</li>`).join('')+'</ol>':'<p class="sub">― まだだれも引いていません ―</p>';lastText=hist.length?text():''};
-  if(fx()==='quick'){deck.forEach((ok,i)=>hist.push({w:who(i),ok}));out();
-    const ws=hist.filter(h=>h.ok).map(h=>h.w);stage.innerHTML=`<div class="big pop">🎉 ${esc(lab)}：${ws.map(esc).join('、')}</div>`;return}
-  let i=0,state='ready';
+  runAtari({run:RUN,deck,pz:list,n,hist:[]},fx()==='quick')}
+// ドキドキの山は1本引くたびに残すので、閉じても続きから引ける
+function resume(){const S=D.at;if(!S||kind()!=='atari'||fx()!=='doki'||S.hist.length>=S.deck.length)return;RUN=S.run;runAtari(S,false);if(S.hist.length)err('前のくじの続きです。新しくするときは「くじの山を作る」を押してください。')}
+function runAtari(S,quick){
+  const{deck,pz,n,hist}=S,T=deck.length,Wn=pz.reduce((s,p)=>s+p.c,0),nm=j=>pz[j-1].n;
+  const who=i=>n[i]?n[i]:`${i+1}本め`;
+  const text=()=>`【当たりはずれ】${T}本・${pz.map(p=>p.n+p.c+'本').join('・')}\n`+hist.map((j,i)=>`${who(i)} → ${j?nm(j):'はずれ'}`).join('\n');
+  const out=()=>{res.innerHTML=hist.length?'<ol class="list">'+hist.map((j,i)=>`<li>${esc(who(i))} → ${j?`<span class="win-t">🎉 ${esc(nm(j))}</span>`:'はずれ'}</li>`).join('')+'</ol>':'<p class="sub">― まだだれも引いていません ―</p>';hist.length?rec(text()):lastText=''};
+  if(quick){hist.push(...deck);out();
+    stage.innerHTML='<div class="big pop">'+pz.map((p,j)=>`🎉 ${esc(p.n)}：${hist.map((h,i)=>h===j+1?esc(who(i)):'').filter(Boolean).join('、')}`).join('<br>')+'</div>';return}
+  D.at=S;memSave();let state='ready';
   stage.innerHTML=`<div class="card2" id="at-card" role="button" tabindex="0"></div><div class="left" id="at-left"></div><div class="ctl"><button type="button" id="at-hide">🙈 かくして次の人へ</button></div>`;
-  const card=$('at-card'),left=()=>{const r=deck.slice(i),w=r.filter(Boolean).length;$('at-left').innerHTML=`<span>のこり ${r.length}本</span><span>${esc(lab)} のこり ${w}本</span>`};
-  const ready=()=>{state='ready';card.className='card2';if(i>=T){card.innerHTML='くじは全部引きました<small>おつかれさまでした</small>';card.className='card2 lose';state='end';$('at-hide').disabled=true;left();return}
+  const card=$('at-card'),left=()=>{const r=deck.slice(hist.length);$('at-left').innerHTML=`<span>のこり ${r.length}本</span>`+pz.map((p,j)=>`<span>${esc(p.n)} のこり ${r.filter(x=>x===j+1).length}本</span>`).join('')};
+  const ready=()=>{const i=hist.length;state='ready';card.className='card2';if(i>=T){card.innerHTML='くじは全部引きました<small>おつかれさまでした</small>';card.className='card2 lose';state='end';$('at-hide').disabled=true;left();return}
     card.innerHTML=`🎟️ タップして引く<small>次は ${esc(who(i))}${n[i]?' さん':''}</small>`;$('at-hide').disabled=true;left()};
   const pull=()=>{if(state!=='ready')return;state='busy';card.classList.add('shake');card.innerHTML='ドキドキ…';
-    later(()=>{const ok=deck[i];hist.push({w:who(i),ok});i++;card.classList.remove('shake');card.className='card2 '+(ok?'win':'lose');
-      card.innerHTML=ok?`🎉 ${esc(lab)}！<small>${esc(hist[hist.length-1].w)}</small>`:`はずれ<small>${esc(hist[hist.length-1].w)}</small>`;
-      void card.offsetWidth;card.classList.add('pop');state='shown';$('at-hide').disabled=false;out();left()},1300)};
+    later(()=>{const i=hist.length,j=deck[i];hist.push(j);card.classList.remove('shake');card.className='card2 '+(j?'win':'lose');
+      card.innerHTML=j?`🎉 ${esc(nm(j))}！<small>${esc(who(i))}</small>`:`はずれ<small>${esc(who(i))}</small>`;
+      if(hist.length>=T)D.at=null;void card.offsetWidth;card.classList.add('pop');state='shown';$('at-hide').disabled=false;out();left();memSave()},1300)};
   card.onclick=pull;card.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pull()}};
   $('at-hide').onclick=()=>{if(state==='shown')ready()};
   out();ready();
 }
 
 $('at-fill').onclick=()=>{const n=names().length;if(!n){err('先に参加者の名前を入れてください。');return}$('at-total').value=n;$('at-total').dispatchEvent(new Event('input',{bubbles:true}));err('')};
-$('go').onclick=()=>{stop();err('');({pick:doPick,amida:doAmida,group:doGroup,seat:doSeat,atari:doAtari})[kind()]()};
-document.querySelectorAll('input[name=kind]').forEach(r=>r.addEventListener('change',()=>{memSave();upd();clear();seatCache=null;seatPreview();if(kind()==='bingo')bgRender()}));
-document.querySelectorAll('input[name=fx]').forEach(r=>r.addEventListener('change',()=>{memSave();upd();clear();seatCache=null;seatPreview()}));
+function go(){const old=D.at;stop();err('');keep();if(roster().length)ED=false;RUN=Date.now();if(D.h[0]&&RUN<=D.h[0].i)RUN=D.h[0].i+1;$('again').hidden=true;lastText='';awake();seatCache=null;
+  const mk=stage.innerHTML;({pick:doPick,amida:doAmida,group:doGroup,seat:doSeat,atari:doAtari})[kind()]();
+  drawNames();histDraw();
+  if(kind()==='atari'&&old&&old!==D.at&&old.hist.length&&D.at&&fx()==='doki')toast('新しい山にしました',()=>{D.at=old;stop();err('');resume()});
+  if(kind()==='seat'&&!seatCache)seatPreview();
+  const t=stage.getBoundingClientRect();if(stage.innerHTML&&stage.innerHTML!==mk&&(t.top<0||t.top>innerHeight*.4))($('err').textContent?$('err'):stage).scrollIntoView({behavior:'smooth',block:'start'})}
+$('go').onclick=go;$('again').onclick=go;
+document.querySelectorAll('input[name=kind]').forEach(r=>r.addEventListener('change',()=>{memSave();upd();clear();seatCache=null;seatPreview();if(kind()==='bingo')bgRender();else resume()}));
+document.querySelectorAll('input[name=fx]').forEach(r=>r.addEventListener('change',()=>{memSave();upd();clear();seatCache=null;seatPreview();resume()}));
 $('names').addEventListener('input',()=>{upd();seatInfo()});
 $('gp-mode').addEventListener('change',upd);
-['st-r','st-c'].forEach(id=>$(id).addEventListener('input',()=>{seatCache=null;stop();stage.innerHTML='';res.innerHTML='<p class="sub">― まだ引いていません ―</p>';lastText='';seatPreview()}));
+['st-r','st-c'].forEach(id=>$(id).addEventListener('input',()=>{if(kind()!=='seat')return;seatCache=null;clear();seatPreview()}));
+$('names').addEventListener('focus',()=>{ED=true});
+$('nm').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k;keep();C.off=C.off.includes(k)?C.off.filter(x=>x!==k):[...C.off,k];const y=$('nm').scrollTop;memSave();upd();seatInfo();$('nm').scrollTop=y};
+$('ls').onclick=e=>{const b=e.target.closest('[data-i]');if(b)useList(D.ls[+b.dataset.i])};
+$('ed').onclick=()=>{ED=true;drawNames();$('names').focus()};
+$('edok').onclick=()=>{keep();ED=false;upd()};
+$('nw').onclick=()=>{keep();C=blank();ED=true;setNames('');clear();seatCache=null;upd();seatPreview();memSave();$('names').focus()};
+$('ln').oninput=()=>{keep();C.n=$('ln').value.trim();memSave()};
+$('ldel').onclick=()=>{const c=C,old=D.ls.slice(),t=$('names').value;D.ls=D.ls.filter(o=>o!==c);C=D.ls[0]||blank();ED=D.ls.length?false:null;setNames(C.t);memSave();upd();
+  toast('名簿を消しました',()=>{D.ls=old;C=c;ED=false;setNames(t);memSave();upd()})};
+$('nb').onclick=()=>{const e=$('nbs');e.hidden=!e.hidden;chips('nbs',[10,20,30,35,40].map(x=>[x+'人',x]),'',x=>{const old=$('names').value;setNames(Array.from({length:x},(_,i)=>`${i+1}番`).join('\n'));e.hidden=true;toast(`1番〜${x}番にしました`,()=>setNames(old))})};
+['pk-n','am-goals','gp-n','at-total','at-win','at-label','pk-ex'].forEach(id=>['input','change'].forEach(t=>$(id).addEventListener(t,upd)));
+['st-r','st-c'].forEach(id=>$(id).addEventListener('input',upd));
+$('st-fl').addEventListener('change',()=>{if(kind()==='seat'){if(seatCache)seatCache.redraw();else{stage.innerHTML='';seatPreview()}}});
+$('gp-x').onclick=()=>picker('gp-p','別々の班にしたい人を、2人以上えらぶ',2,[],g=>addCond('x',g));
+$('gp-t').onclick=()=>picker('gp-p','同じ班にしたい人を、2人以上えらぶ',2,[],g=>addCond('t2',g));
+$('st-x').onclick=()=>picker('st-p','となりにしない人を、2人以上えらぶ',2,[],g=>addCond('nx',g));
+$('st-f').onclick=()=>{const a=roster(),f=frontNames(a).slice(),s=a.filter(p=>{const i=f.indexOf(p.n);if(i<0)return false;f.splice(i,1);return true}).map(p=>p.k);picker('st-p','前の席にしたい人をえらぶ',0,s,g=>put('st-front',g.map(p=>p.n).join('、')))};
 // QRコード（このサイトの「QRコード作成」と同じ自作の計算。外部ライブラリなし）
 const QR=(()=>{
   // [L,M,Q,H] ブロックごとの誤り訂正コード語数 と ブロック数（index=型番）
@@ -623,8 +848,9 @@ function parsePool(v){const set=new Set();let bad=0;
   return{set,bad}}
 const poolNow=()=>BG.cus?parsePool(BG.pool).set:new Set(Array.from({length:75},(_,i)=>i+1));
 function bgShare(){if(!BG.code)return'';return`【ビンゴ大会】大会コード ${BG.code}\n参加はこちら：${bgURL()}`+(BG.drawn.length?`\n出た番号（${BG.drawn.length}個）：${BG.drawn.join('、')}`:'')}
+let bgOpen=false;$('bg-op').onclick=()=>{bgOpen=!bgOpen;bgRender()};
 function bgRender(){
-  const has=!!BG.code;$('bg-none').hidden=has;$('bg-have').hidden=!has;
+  const has=!!BG.code;$('bg-none').hidden=has;const fold=has&&BG.drawn.length>0&&!bgOpen;$('bg-have').hidden=!has||fold;$('bg-op').hidden=!(has&&BG.drawn.length);$('bg-op').textContent=fold?`大会コード ${BG.code}・URLとQRを出す ▾`:'▴ たたむ';
   if(has){$('bg-code').textContent=BG.code;$('bg-url').value=bgURL()}
   const pool=poolNow(),left=[...pool].filter(n=>!BG.drawn.includes(n)).length,last=BG.drawn[BG.drawn.length-1];
   const big=$('bg-big');if(!big.dataset.rolling)big.innerHTML=last?`<small>${letter(last)}</small>${last}`:'―';
@@ -650,7 +876,7 @@ function bgInit(){
     const qr=QR.encode([...new TextEncoder().encode(bgURL())],1);if(!qr){m1('QRコードを作れませんでした');return}
     const Q=4,sc=Math.max(2,Math.floor(240/(qr.size+Q*2))),w=(qr.size+Q*2)*sc;c.width=c.height=w;const g=c.getContext('2d');
     g.fillStyle='#fff';g.fillRect(0,0,w,w);g.fillStyle='#000';for(let y=0;y<qr.size;y++)for(let x=0;x<qr.size;x++)if(qr.modules[y][x])g.fillRect((x+Q)*sc,(y+Q)*sc,sc,sc);c.hidden=false};
-  $('bg-draw').onclick=()=>{const big=$('bg-big');if(big.dataset.rolling)return;
+  $('bg-draw').onclick=()=>{awake();if(!BG.drawn.length)bgOpen=true;const big=$('bg-big');if(big.dataset.rolling)return;
     const left=[...poolNow()].filter(n=>!BG.drawn.includes(n));if(!left.length){bgRender();return}
     const n=left[rint(left.length)];BG.drawn.push(n);memSave();
     if(fx()!=='doki'){bgRender();big.classList.remove('pop');void big.offsetWidth;big.classList.add('pop');return}
@@ -680,7 +906,7 @@ function bgInit(){
   bgRender();
 }
 
-upd();seatPreview();bgInit();
+upd();seatPreview();bgInit();histDraw();resume();
 window.btShare=()=>document.body.classList.contains('player')?'':kind()==='bingo'?bgShare():lastText;
 </script>
 <script src="../common.js"></script>
