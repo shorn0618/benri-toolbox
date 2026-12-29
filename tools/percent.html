@@ -4,18 +4,43 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>パーセント・割合の計算｜〇は〇の何%？増減率・前年比、小5の割合の問題は図と式つき | べんりツール箱</title>
-<meta name="description" content="「AはBの何%？」「Aの〇%はいくら？」「〇%増し・〇%引き」「増減率・前年比」をすぐ計算する無料ツール。小5の割合は、もとにする量・くらべる量・割合の見分け方、線の図、3つの公式の選び方つき。百分率・歩合もOK。見分け方の練習問題も！登録不要。">
+<meta name="description" content="「40人のうち12人は何%」「3000円の15%」と書くだけでもOK。何%・いくら・〇%増し・〇%引き・増減率・前年比をすぐ計算する無料ツール。小5の割合は、もとにする量・くらべる量・割合の見分け方、線の図、3つの公式の選び方つき。百分率・歩合もOK。見分け方の練習問題も！登録不要。">
 <link rel="stylesheet" href="../style.css">
 <style>
-.tabs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin:6px 0 12px}
-.tabs button{background:var(--card);color:var(--text);border:1px solid var(--line);font-weight:700;padding:10px 6px;font-size:.88rem;line-height:1.35;min-height:48px}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 9px}
+.tabs button{background:var(--card);color:var(--text);border:1px solid var(--line);font-weight:700;padding:2px;font-size:.88rem;line-height:1.3;min-height:44px}
+.tabs small{font-size:.72rem;font-weight:400}
 .tabs button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
 .pane .sent{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:1rem;line-height:2}
 .pane .sent input[type=number]{width:8.5em;font-size:1.05rem}
 .pane .sent .w{font-weight:700}
 .pane .lbl{display:flex;align-items:center;gap:6px;font-size:.85rem;color:var(--sub);margin:0 0 2px}
 .pane .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
-.pane .row2 input{width:100%}
+.pane .row2 input{width:100%;font-size:1.3rem;font-weight:700}
+.pane .row2 input::placeholder,#w::placeholder{font-size:.95rem;font-weight:400}
+#pa .opts{padding:7px 12px 10px;margin:0 0 9px;gap:4px}
+#pa .res .sub{margin-top:3px;line-height:1.6}
+.pane .lbl{font-weight:700;white-space:nowrap}
+.pane .note{margin:0}
+.pct{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:4px 0 0}
+.pct button{min-height:40px;padding:0;overflow-wrap:anywhere;font-size:.92rem;font-weight:700;background:#fff;color:var(--text);border:1px solid var(--line);border-radius:9px}
+.pct button[aria-pressed=true]{background:#dbeafe;border-color:#2563eb;color:#1d4ed8}
+.pane .seg{margin:0 0 7px}
+.wb{position:relative}.wb input{width:100%;font-size:1.15rem;font-weight:700;padding-right:40px}
+.wb button{position:absolute;right:0;top:0;bottom:0;width:40px;background:none;color:var(--sub);border:0;padding:0;font-size:1.05rem}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0 0}.acts:empty{display:none}
+.acts button{min-height:38px;padding:4px 11px;font-size:.86rem;font-weight:700}
+.ql{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0 6px;font-size:.9rem;font-weight:700;color:var(--sub)}
+.ql button{min-height:36px;padding:4px 11px;font-size:.84rem;font-weight:700}
+.hs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.hs button{min-height:40px;padding:5px 12px;font-size:.88rem;background:#fff;color:var(--text);border:1px solid #bfdbfe;border-radius:999px;max-width:100%;overflow-wrap:anywhere;text-align:left;line-height:1.35}
+.hs button b{color:#1d4ed8}
+#ps .p12{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#ps .p12 .lbl{font-size:.82rem;white-space:nowrap}
+#ps .p12 .pr{grid-template-columns:minmax(0,1fr) 4.6em}#ps .p12 .pr select{padding-left:6px;padding-right:2px}
+#fk0 .lv{margin:0 0 0 auto;font-weight:400}
+@media(max-width:350px){#ps .p12{grid-template-columns:minmax(0,1fr)}.tabs button{font-size:.8rem}.pane .lbl{font-size:.78rem;gap:3px}}
+@media(max-width:480px){.seg2 label small{display:none}.seg2 label{padding:7px 4px}#pa .res,#ps .res{margin-top:0;padding-top:8px}#ps .opts{padding:8px 12px 10px}}
 .seg{display:flex;gap:6px}
 .seg label{flex:1;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 6px;font-weight:700;font-size:.92rem;cursor:pointer}
 .seg input{position:absolute;opacity:0;pointer-events:none}
@@ -26,7 +51,7 @@
 .res .lb{display:flex;align-items:center;gap:6px;font-size:.85rem;color:var(--sub);font-weight:700}
 .res .sub{margin:6px 0 0;font-size:.92rem;line-height:1.7}
 .res .sub b{color:var(--text)}
-.res .fx{margin:8px 0 0;background:#f8fafc;border-radius:8px;padding:6px 10px;font-size:.88rem;color:var(--sub);word-break:break-all}
+.res .fx{margin:6px 0 0;background:#f8fafc;border-radius:8px;padding:6px 10px;font-size:.88rem;color:var(--sub);word-break:break-all}
 .res.up .big{color:#047857}.res.down .big{color:#b91c1c}
 #msg{font-weight:700;line-height:1.6;margin:4px 0 10px;color:#b45309}
 #msg:empty{display:none}
@@ -39,7 +64,7 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 .tw th{background:#f8fafc;color:var(--sub);font-weight:700;font-size:.78rem}
 .tw th:first-child,.tw td:first-child{text-align:left}
 .tw tr:last-child td{border-bottom:0}
-.seg2{display:flex;gap:6px;margin:0 0 12px}
+.seg2{display:flex;gap:6px;margin:0 0 9px}
 .seg2 label,.pk label{flex:1;position:relative;text-align:center;border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 4px;font-size:.95rem;font-weight:700;color:var(--sub);cursor:pointer;line-height:1.35}
 .seg2 small,.pk small{display:block;font-size:.72rem;font-weight:400}
 .seg2 input,.pk input{position:absolute;left:0;opacity:0;width:1px;height:1px}
@@ -95,78 +120,92 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 <header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
 <main>
 <div class="h1row"><h1>パーセント・割合の計算</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
-<p class="lead">「〇は〇の何%？」「〇の〇%はいくら？」「〇%増し・減」「前年比・増減率」をすぐ計算します。割・分・厘の言いかえと計算式つき。小5の割合の問題は、見分け方と図、式の選び方がわかります！</p>
+<p class="lead">何%・いくら・増し引き・前年比をすぐ計算。文で書くだけでもOK。小5の割合の問題は、図と見分け方つき！</p>
 
 <div class="seg2" role="radiogroup" aria-label="使い方の切りかえ"><label><input type="radio" name="mode" id="m1" value="a" checked>すぐ計算<small>%・増減率・前年比</small></label><label><input type="radio" name="mode" id="m2" value="s">算数の割合<small>見分け方・図・練習つき</small></label></div>
 
 <div id="pa">
 
-<div class="tabs" role="tablist">
+<div class="tabs" role="group" aria-label="計算の種類">
   <button type="button" id="t1" data-t="1" class="on">何%？<br><small>AはBの何%</small></button>
-  <button type="button" id="t2" data-t="2">〇%はいくら？<br><small>Bの〇%</small></button>
-  <button type="button" id="t3" data-t="3">〇%増し・減<br><small>値上げ・値下げ</small></button>
-  <button type="button" id="t4" data-t="4">増減率・前年比<br><small>前→今で何%</small></button>
-  <button type="button" id="t5" data-t="5">全体はいくつ？<br><small>〇%が〇なら</small></button>
+  <button type="button" id="t2" data-t="2">いくら？<br><small>Bの〇%は</small></button>
+  <button type="button" id="t3" data-t="3">増し・引き<br><small>アップ・オフ</small></button>
+  <button type="button" id="t4" data-t="4">増減・前年比<br><small>前→今で何%</small></button>
+  <button type="button" id="t5" data-t="5">全体は？<br><small>〇%が〇なら</small></button>
+  <button type="button" id="t6" data-t="6">✏️ 文で書く<br><small>おまかせ</small></button>
 </div>
 
-<p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
-<div class="dig"><label for="dig">小数点以下</label><select id="dig"><option value="0">0けた</option><option value="1">1けた</option><option value="2" selected>2けた</option><option value="3">3けた</option></select><span>まで（四捨五入）</span>
-  <button type="button" class="i" data-tip="結果の数字を、小数点以下何けたまで出すかです。それより下は四捨五入します。" aria-label="説明">i</button></div>
-
 <div class="opts pane" data-p="1">
+  <p class="note">※入力しなかった項目は「0」として計算します。</p>
   <div class="row2">
-    <div><div class="lbl">くらべる数（A） <button type="button" class="i" data-tip="割合を知りたい方の数です。「40人のうち12人は何%？」なら 12 です。" aria-label="説明">i</button></div><input id="a1" type="number" inputmode="decimal" placeholder="例: 12"></div>
-    <div><div class="lbl">もとにする数（B） <button type="button" class="i" data-tip="全体や、くらべるもとになる数です。「40人のうち12人は何%？」なら 40 です。「〜のうち」「〜に対して」の方の数です。" aria-label="説明">i</button></div><input id="b1" type="number" inputmode="decimal" placeholder="例: 40"></div>
+    <div><div class="lbl">くらべる数（A） <button type="button" class="i" data-tip="割合を知りたい方の数です。「40人のうち12人は何%？」なら 12 です。" aria-label="説明">i</button></div><input id="a1" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="next" maxlength="24" placeholder="例: 12"></div>
+    <div><div class="lbl">もとにする数（B） <button type="button" class="i" data-tip="全体や、くらべるもとになる数です。「40人のうち12人は何%？」なら 40 です。「〜のうち」「〜に対して」の方の数です。" aria-label="説明">i</button></div><input id="b1" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" maxlength="24" placeholder="例: 40"></div>
   </div>
 </div>
 <div class="opts pane" data-p="2" hidden>
+  <p class="note">※入力しなかった項目は「0」として計算します。</p>
   <div class="row2">
-    <div><div class="lbl">もとにする数 <button type="button" class="i" data-tip="全体の数や金額です。「3000円の15%はいくら？」なら 3000 です。" aria-label="説明">i</button></div><input id="a2" type="number" inputmode="decimal" placeholder="例: 3000"></div>
-    <div><div class="lbl">割合（%） <button type="button" class="i" data-tip="何%かです。「3000円の15%」なら 15 です。2割なら 20、1割5分なら 15 と入れます。" aria-label="説明">i</button></div><input id="b2" type="number" inputmode="decimal" placeholder="例: 15"></div>
+    <div><div class="lbl">もとにする数 <button type="button" class="i" data-tip="全体の数や金額です。「3000円の15%はいくら？」なら 3000 です。" aria-label="説明">i</button></div><input id="a2" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="next" maxlength="24" placeholder="例: 3000"></div>
+    <div><div class="lbl">割合（%） <button type="button" class="i" data-tip="何%かです。「3000円の15%」なら 15 です。2割なら 20、1割5分なら 15 と入れます。" aria-label="説明">i</button></div><input id="b2" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" maxlength="24" placeholder="例: 15"></div>
   </div>
+  <div class="pct" data-b="b2" role="group" aria-label="よく使う割合"></div>
 </div>
 <div class="opts pane" data-p="3" hidden>
+  <p class="note">※入力しなかった項目は「0」として計算します。</p>
   <div class="seg"><label><input type="radio" name="ud" value="up" checked>＋ 増し（ふやす）</label><label><input type="radio" name="ud" value="down">− 減・引き（へらす）</label></div>
   <div class="row2">
-    <div><div class="lbl">もとの数 <button type="button" class="i" data-tip="変える前の数や金額です。「時給1100円が5%アップ」なら 1100 です。" aria-label="説明">i</button></div><input id="a3" type="number" inputmode="decimal" placeholder="例: 1100"></div>
-    <div><div class="lbl">ふやす・へらす割合（%） <button type="button" class="i" data-tip="何%ふやすか、へらすかです。上のボタンで「増し」か「減・引き」を選びます。" aria-label="説明">i</button></div><input id="b3" type="number" inputmode="decimal" placeholder="例: 5"></div>
+    <div><div class="lbl">もとの数 <button type="button" class="i" data-tip="変える前の数や金額です。「時給1100円が5%アップ」なら 1100 です。" aria-label="説明">i</button></div><input id="a3" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="next" maxlength="24" placeholder="例: 1100"></div>
+    <div><div class="lbl">何%ふやす・へらす <button type="button" class="i" data-tip="何%ふやすか、へらすかです。上のボタンで「増し」か「減・引き」を選びます。" aria-label="説明">i</button></div><input id="b3" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" maxlength="24" placeholder="例: 5"></div>
   </div>
+  <div class="pct" data-b="b3" role="group" aria-label="よく使う割合"></div>
 </div>
 <div class="opts pane" data-p="4" hidden>
+  <p class="note">※入力しなかった項目は「0」として計算します。</p>
   <div class="row2">
-    <div><div class="lbl">前の数（もと） <button type="button" class="i" data-tip="くらべるもとになる、前の数です。「去年の売上」「先月の体重」「前回のテストの点」など。" aria-label="説明">i</button></div><input id="a4" type="number" inputmode="decimal" placeholder="例: 250"></div>
-    <div><div class="lbl">今の数（あと） <button type="button" class="i" data-tip="変わったあとの、今の数です。「今年の売上」「今月の体重」「今回のテストの点」など。" aria-label="説明">i</button></div><input id="b4" type="number" inputmode="decimal" placeholder="例: 300"></div>
+    <div><div class="lbl">前の数（もと） <button type="button" class="i" data-tip="くらべるもとになる、前の数です。「去年の売上」「先月の体重」「前回のテストの点」など。" aria-label="説明">i</button></div><input id="a4" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="next" maxlength="24" placeholder="例: 250"></div>
+    <div><div class="lbl">今の数（あと） <button type="button" class="i" data-tip="変わったあとの、今の数です。「今年の売上」「今月の体重」「今回のテストの点」など。" aria-label="説明">i</button></div><input id="b4" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" maxlength="24" placeholder="例: 300"></div>
   </div>
 </div>
 <div class="opts pane" data-p="5" hidden>
+  <p class="note">※入力しなかった項目は「0」として計算します。</p>
   <div class="row2">
-    <div><div class="lbl">わかっている数 <button type="button" class="i" data-tip="全体の一部の数です。「20%引きで2000円安くなった。もとの値段は？」なら 2000 です。" aria-label="説明">i</button></div><input id="a5" type="number" inputmode="decimal" placeholder="例: 2000"></div>
-    <div><div class="lbl">その割合（%） <button type="button" class="i" data-tip="わかっている数が、全体の何%にあたるかです。上の例なら 20 です。" aria-label="説明">i</button></div><input id="b5" type="number" inputmode="decimal" placeholder="例: 20"></div>
+    <div><div class="lbl">わかっている数 <button type="button" class="i" data-tip="全体の一部の数です。「20%引きで2000円安くなった。もとの値段は？」なら 2000 です。" aria-label="説明">i</button></div><input id="a5" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="next" maxlength="24" placeholder="例: 2000"></div>
+    <div><div class="lbl">その割合（%） <button type="button" class="i" data-tip="わかっている数が、全体の何%にあたるかです。上の例なら 20 です。" aria-label="説明">i</button></div><input id="b5" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" maxlength="24" placeholder="例: 20"></div>
   </div>
+  <div class="pct" data-b="b5" role="group" aria-label="よく使う割合"></div>
+</div>
+
+<div class="opts pane" data-p="6" hidden>
+  <div class="lbl"><label for="w">知りたいことを、そのまま</label> <button type="button" class="i" data-tip="「40人のうち12人」「3000円の15%」「時給1100円 5%アップ」「250から300」「3割引きで1400円」のように書くと、どの計算かを見分けて答えを出します。どう読みとったかは、答えの上に出ます。" aria-label="説明">i</button></div>
+  <div class="wb"><input id="w" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" maxlength="80" placeholder="例 40人のうち12人は何%"><button type="button" id="wx" aria-label="文を消す" hidden>✕</button></div>
 </div>
 
 <div class="res" id="res"><div class="lb"><span id="r-lb">答え</span> <button type="button" class="i" id="r-i" data-tip="入れた数から計算した答えです。下に計算式も出ます。" aria-label="説明">i</button></div>
-  <div class="big" id="r-big">—</div><div class="sub" id="r-sub"></div><div class="fx" id="r-fx" hidden></div></div>
-<p id="msg" aria-live="polite"></p>
+  <div class="big" id="r-big" aria-live="polite">—</div><div class="sub" id="r-sub"></div><p id="msg" aria-live="polite"></p><div class="fx" id="r-fx" hidden></div><div class="acts" id="acts"></div></div>
+<div class="ql"><span id="hl"></span><button type="button" class="ghost" id="hx" hidden>消す</button></div>
+<div class="hs" id="hs"></div>
+<div class="dig"><label for="dig">小数点以下</label><select id="dig"><option value="0">0けた</option><option value="1">1けた</option><option value="2" selected>2けた</option><option value="3">3けた</option></select><span>まで（四捨五入）</span>
+  <button type="button" class="i" data-tip="結果の数字を、小数点以下何けたまで出すかです。それより下は四捨五入します。" aria-label="説明">i</button></div>
 
 <h2 class="sub">割合の言いかえ早見表 <button type="button" class="i" data-tip="同じ割合を、小数・パーセント・歩合（割・分・厘）・分数で書いた表です。1割＝10%、1分＝1%、1厘＝0.1%です。" aria-label="説明">i</button></h2>
 <div class="tw"><table><thead><tr><th>小数</th><th>パーセント</th><th>歩合</th><th>分数</th></tr></thead><tbody id="t-hy"></tbody></table></div>
 
 </div>
 <div id="ps" hidden>
-<span class="lv"><b>小4</b><b>小5</b>で習います</span>
-<p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
+<p class="note" style="margin:0 0 6px">※入力しなかった項目は「0」として計算します。</p>
 <div class="opts">
-  <div><div class="lbl">求めたいもの <button type="button" class="i" data-tip="問題で「何%ですか」「何倍ですか」と聞かれていたら割合、「もとの〇〇は」「全体は」と聞かれていたら、もとにする量のことが多いです。迷ったら下の「見分け方」を見てください。" aria-label="説明">i</button></div><div class="pk" id="fk" role="radiogroup" aria-label="求めたいもの"><label><input type="radio" name="fd" id="f1" value="p" checked>割合<small>何倍・何%</small></label><label><input type="radio" name="fd" id="f2" value="c">くらべる量<small>〇〇の□%は？</small></label><label><input type="radio" name="fd" id="f3" value="b">もとにする量<small>全体は？</small></label></div></div>
+  <div><div class="lbl" id="fk0">求めたいもの <button type="button" class="i" data-tip="問題で「何%ですか」「何倍ですか」と聞かれていたら割合、「もとの〇〇は」「全体は」と聞かれていたら、もとにする量のことが多いです。迷ったら下の「見分け方」を見てください。" aria-label="説明">i</button><span class="lv"><b>小4</b><b>小5</b></span></div><div class="pk" id="fk" role="radiogroup" aria-label="求めたいもの"><label><input type="radio" name="fd" id="f1" value="p" checked>割合<small>何倍・何%</small></label><label><input type="radio" name="fd" id="f2" value="c">くらべる量<small>〇〇の□%は？</small></label><label><input type="radio" name="fd" id="f3" value="b">もとにする量<small>全体は？</small></label></div></div>
+  <div class="p12">
   <div id="ib"><div class="lbl"><span class="dt" style="background:#2563eb"></span><label for="xb">もとにする量</label> <button type="button" class="i" data-tip="割合の「1」（100%）にあたる量です。「クラス全体の30%」なら、クラス全体の人数です。「〜の□%」「〜をもとにすると」の「〜」がこれです。" aria-label="説明">i</button></div><input type="text" id="xb" inputmode="decimal" autocomplete="off" maxlength="12"></div>
   <div id="ic"><div class="lbl"><span class="dt" style="background:#ea580c"></span><label for="xc">くらべる量</label> <button type="button" class="i" data-tip="もとにする量とくらべる量です。教科書では「比べられる量」と書いてあることもあります。「めがねの人は、クラス全体の30%」なら、めがねの人の人数です。" aria-label="説明">i</button></div><input type="text" id="xc" inputmode="decimal" autocomplete="off" maxlength="12"></div>
   <div id="ip"><div class="lbl"><span class="dt" style="background:#059669"></span><label for="xp">割合</label> <button type="button" class="i" data-tip="数を入れて、右で「倍（小数）」「%」「割」をえらびます。0.3倍と30%と3割は同じです。「3割5分」のように、そのまま書いてもOKです。" aria-label="説明">i</button></div><div class="pr"><input type="text" id="xp" autocomplete="off" maxlength="12"><select id="pu" aria-label="割合の書き方"><option value="%">%</option><option value="b">倍（小数）</option><option value="w">割</option></select></div></div>
+  </div>
   <div class="pr" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)"><div><div class="lbl"><label for="kd">引き・増し</label> <button type="button" class="i" data-tip="「20%引きの代金」「10%増しの量」のような問題のときにえらびます。ふつうの問題は「なし」のままでOKです。" aria-label="説明">i</button></div><select id="kd"><option value="0">なし</option><option value="-">〇%引き</option><option value="+">〇%増し</option></select></div>
   <div><div class="lbl"><label for="un">単位</label> <button type="button" class="i" data-tip="人・円・gなど、量の単位です。答えや図に表示します。書かなくても計算できます。" aria-label="説明">i</button></div><input type="text" class="un" id="un" autocomplete="off" maxlength="5" placeholder="例 人" style="width:100%"></div></div>
-  <div class="quick" id="exs"></div>
 </div>
 <p id="wm" aria-live="polite"></p>
 <div class="res"><div class="lb"><span id="al">答え</span> <button type="button" class="i" data-tip="計算した答えです。割合は、小数（倍）・百分率（%）・歩合（割・分・厘）の3つの書き方で出ます。わり切れないときは「約」をつけています。" aria-label="説明">i</button></div><div class="big" id="ra">—</div><div class="sub" id="rb"></div></div>
+<div class="quick" id="exs"></div>
 <h2 class="sub">図で見る <button type="button" class="i" data-tip="上の線が量、下の線が割合です。もとにする量が、いつも割合の「1」のところにきます。同じたての線の上にある量と割合が、1組になっています。" aria-label="説明">i</button></h2>
 <div class="pn"><div id="fg"></div><p class="cap" id="fc"></p></div>
 <h2 class="sub">考え方 <button type="button" class="i" data-tip="どの式を使うかと、計算の順番です。%や割は、小数になおしてから計算します。" aria-label="説明">i</button></h2>
@@ -188,27 +227,35 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 <div class="ad">広告スペース</div>
 <section class="guide">
 <h2>使い方</h2>
-<p>このツールは、パーセント（%）や割合の計算を5つのタブでまとめて行えます。上のタブから、やりたい計算を選んでください。<b>何%？</b>は「40人のうち12人は何%か」、<b>〇%はいくら？</b>は「3000円の15%はいくらか」、<b>〇%増し・減</b>は「時給1100円が5%上がるといくらか」、<b>増減率・前年比</b>は「250から300に変わると何%ふえたか」、<b>全体はいくつ？</b>は「20%にあたる数が2000なら全体はいくつか」を計算します。答えの下には<b>計算式</b>も出るので、レポートや宿題で式を書きたいときにも使えます。</p>
+<p>このツールは、パーセント（%）や割合の計算をまとめて行えます。上のボタンから、やりたい計算を選んでください。どれかわからないときは<b>✏️ 文で書く</b>に「40人のうち12人」「時給1100円 5%アップ」「3割引きで1400円」のように書くだけで、どの計算かを見分けます。<b>何%？</b>は「40人のうち12人は何%か」、<b>いくら？</b>は「3000円の15%はいくらか」、<b>増し・引き</b>は「時給1100円が5%上がるといくらか」、<b>増減・前年比</b>は「250から300に変わると何%ふえたか」、<b>全体は？</b>は「20%にあたる数が2000なら全体はいくつか」を計算します。答えの下には<b>計算式</b>も出るので、レポートや宿題で式を書きたいときにも使えます。</p>
+<p>「%」はボタンでも選べて、自分が使った割合も残ります。数は「1,200円」「3万」「2割」のように書いてもOKです。A と B を反対に入れてしまったら<b>⇄ 2つを入れかえる</b>、時給が2回上がるときのように続けて計算するなら<b>この答えで続ける</b>を押します。計算したものは下に8つまで残るので、アンケートの「40人のうち12人、18人、10人」のように、片方だけ変えてくらべるときも便利です。</p>
 <h2>算数の割合（小4・小5）のとき方</h2>
 <p>「算数の割合」に切りかえると、教科書と同じ言葉で、式と図を見ながら考えられます。割合の問題に出てくるのは、<mark class="t">もとにする量</mark>・<mark class="t">くらべる量</mark>・<mark class="t">割合</mark>の3つだけです。<mark class="k">もとにする量が、いつも割合の「1」（100%）になります</mark>。わかっている2つを使って、のこりの1つを次の式で求めます。割合＝くらべる量÷もとにする量、くらべる量＝もとにする量×割合、もとにする量＝くらべる量÷割合です。</p>
 <p>まちがえやすいのは、数の大きいほうを、いつも「もとにする量」だと思ってしまうことです。定員100人の車両に120人が乗っているとき、もとにする量は定員の<b>100人</b>で、割合は<b>1.2（120%）</b>になります。もう1つは、%のまま計算してしまうことです。<mark class="k">30%は0.3、3割も0.3になおしてから</mark>式に入れましょう。「20%引き」の代金は、もとのねだんの1−0.2＝<b>0.8倍</b>と考えると、1つの式で求められます。</p>
 <h2>「すぐ計算」のコツ</h2>
 <p>割合の計算は、<mark class="t">もとにする数</mark>（全体・基準）と<mark class="t">くらべる数</mark>を見分けるのがポイントです。<mark class="k">「〜のうち」「〜に対して」「〜の」が付く方が、もとにする数</mark>です。式は「割合＝くらべる数÷もとにする数」で、それを100倍するとパーセントになります。たとえば12÷40＝0.3なので<b>30%</b>、歩合でいうと<b>3割</b>です。</p>
 <p>前の数から今の数への変わり方を見るときは、<mark class="t">増減率</mark>と<mark class="t">前年比</mark>の2つの言い方があります。250から300なら、増減率は（300−250）÷250＝<b>＋20%</b>、前年比は300÷250＝<b>120%</b>です。<mark class="k">「20%ふえた」と「前年比120%」は同じ意味</mark>なので、ニュースや資料を読むときは、どちらの言い方かに気をつけましょう。また、増えた差を「ポイント」で言うこともあります（30%→45%なら15ポイント増）。</p>
-<p>値段の計算では、<mark class="k">10%上げてから10%下げても、もとの値段にはもどりません</mark>（1000円→1100円→990円）。「〇%増し・減」のタブでは、もとにもどすには何%変えればいいかも表示します。消費税や〇%オフの計算には、専用の「消費税計算」「割引計算」も便利です。入力した内容はこのページの中だけで計算され、外に送られることはありません。</p>
+<p>値段の計算では、<mark class="k">10%上げてから10%下げても、もとの値段にはもどりません</mark>（1000円→1100円→990円）。「増し・引き」では、もとにもどすには何%変えればいいかも表示します。消費税や〇%オフの計算には、専用の「消費税計算」「割引計算」も便利です。入力した内容はこのページの中だけで計算され、外に送られることはありません。</p>
 </section>
 <div id="related"></div>
 </main>
 <dialog id="howto" class="help">
   <h2>かんたん使い方</h2>
-  <ol><li>ふだんの計算は「すぐ計算」、学校の問題は「算数の割合」をえらびます。</li><li>上のタブや「求めたいもの」で、やりたい計算（何%？・〇%はいくら？など）を選び、2つの数を入れます。</li><li>答えと計算式が出ます。「算数の割合」では、図と見分け方の練習もあります。</li></ol>
+  <ol><li>ふだんの計算は「すぐ計算」、学校の問題は「算数の割合」をえらびます。</li><li>やりたい計算を選んで、2つの数を入れます。迷ったら「✏️ 文で書く」に、そのまま書くだけでOKです。</li><li>答えと計算式が出ます。「算数の割合」では、図と見分け方の練習もあります。</li></ol>
   <div class="tips">💡 「〜のうち」「〜に対して」が付く方が「もとにする数」です。</div>
   <button class="close">閉じる</button>
 </dialog>
 <footer>© べんりツール箱</footer>
 <script>
 const $=id=>document.getElementById(id);
-const val=id=>{const x=parseFloat($(id).value);return isFinite(x)?x:0};
+// 数の読みとり。「1,200円」「3万」「480+120」「2割」もOK。読めないときは NaN
+const N1='(?:\\d+\\.?\\d*|\\.\\d+)',rnd=v=>+v.toPrecision(14);
+function big(s){return s.replace(new RegExp('('+N1+')億','g'),(m,a)=>rnd(a*1e8)).replace(new RegExp('('+N1+')万(?:('+N1+')(千)?)?','g'),(m,a,b,c)=>rnd(a*1e4+(b?b*(c?1e3:1):0))).replace(new RegExp('('+N1+')千','g'),(m,a)=>rnd(a*1e3))}
+const wari=s=>{const m=s.match(new RegExp('^('+N1+')割(?:('+N1+')分)?(?:(\\d)厘)?'));return m?rnd(m[1]*10+(+m[2]||0)+(+m[3]||0)/10):null};
+function num(t){let s=t.normalize('NFKC').replace(/[,、\s]/g,'').replace(/[−‐–ー]/g,'-');if(!s)return 0;if(isFinite(+s)&&/^[-+\d.e]+$/i.test(s))return+s;
+  if(s==='半分')return 50;const w=wari(s);if(w!=null)return w;
+  s=big(s).replace(/[×✕]/g,'*').replace(/÷/g,'/').replace(/[^\d.+\-*\/]/g,'');if(!new RegExp('^[-+]?'+N1+'(?:[-+*/]'+N1+')*$').test(s))return NaN;
+  let r=0;for(const m of s.matchAll(/([-+]?)([\d.*\/]+)/g)){let v=null;for(const k of m[2].matchAll(/([*\/]?)([\d.]+)/g))v=v===null?+k[2]:k[1]==='/'?v/k[2]:v*k[2];r+=m[1]==='-'?-v:v}return rnd(r)}
 const dig=()=>+$('dig').value;
 // 四捨五入してカンマつき（小数点以下はけた数まで、うしろの0は消す）
 const f=(v,d)=>{d=d==null?dig():d;const m=Math.pow(10,d);let r=Math.round(Math.abs(v)*m)/m*(v<0?-1:1);if(Object.is(r,-0))r=0;
@@ -220,16 +267,50 @@ function buai(p){if(!isFinite(p)||Math.abs(p)>=10000)return'';const neg=p<0;let 
   let s=(w?w+'割':'')+(b?b+'分':'')+(r?r+'厘':'')+(m?m+'毛':'');if(!s)s='0割';
   const exact=Math.abs(Math.abs(p)*100-t)<1e-6;return (neg?'−':'')+s+(exact?'':'（約）')}
 let tab='1';
-const LB={1:'AはBの',2:'答え',3:'答え',4:'増減率',5:'全体（もとにする数）'};
-function show(t){tab=t;document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+// 保存: h＝前に計算したもの、p＝自分が入れた割合、t＝開いていた計算
+const SK='benri-percent-v1';let st={h:[],p:[],t:''};try{const o=JSON.parse(localStorage.getItem(SK));if(o&&Array.isArray(o.h)&&Array.isArray(o.p))st=o}catch(e){}
+const keep=()=>{try{if(localStorage.getItem('bt-memo-off')!=='1')localStorage.setItem(SK,JSON.stringify(st))}catch(e){}};
+function show(t){tab=t;document.querySelectorAll('.tabs button').forEach(b=>{b.classList.toggle('on',b.dataset.t===t);b.setAttribute('aria-pressed',b.dataset.t===t)});
   document.querySelectorAll('.pane').forEach(p=>p.hidden=p.dataset.p!==t);calc()}
+// 入れる欄に値を入れて、覚えておく機能（common.js）にも伝える
+const put=(i,v)=>{$(i).value=v;['input','change'].forEach(t=>$(i).dispatchEvent(new Event(t,{bubbles:true})))};
+const isUp=()=>(document.querySelector('input[name=ud]:checked')||{}).value!=='down';
 function out(lb,big,sub,fx,cls,tip){$('r-lb').textContent=lb;$('r-big').innerHTML=big;$('r-sub').innerHTML=sub||'';
   $('r-fx').hidden=!fx;$('r-fx').textContent=fx?'式：'+fx:'';$('res').className='res'+(cls?' '+cls:'');if(tip)$('r-i').dataset.tip=tip}
 const touched=ids=>ids.some(i=>$(i).value.trim()!=='');
-function calc(){
-  $('msg').textContent='';
-  const a=val('a'+tab),b=val('b'+tab);
-  if(!touched(['a'+tab,'b'+tab])){out('答え','—','2つの数を入れると、ここに答えが出ます。');return}
+// ---- 文の読みとり。割合と数を順にひろい、まわりの言葉でどの計算かを決める。{t,a,b,up,n:ひとこと}か null
+const UN='(?:円|人|名|個|こ|点|回|本|枚|問|票|件|冊|匹|台|歩|歳|分(?!の)|時間|ページ|か所|カ所|ポイント|キロ|グラム|メートル|リットル|[a-zA-Z㎡²³]+)?';
+const DN=/引|オフ|off|安|減|ダウン|下が|下げ|へ[っらりる]/i,UPW=/増|アップ|up|上が|上げ|ふえ|ふや|プラス|上乗せ|税|伸び|のび|足/i;
+function rd(t){let s=t.normalize('NFKC').replace(/(\d),(?=\d{3})/g,'$1').replace(/パーセント|ぱーせんと|パー(?![ァ-ヶー])/g,'%').replace(/[−‐–]/g,'-').replace(/[一二三四五六七八九](?=割)/g,c=>'一二三四五六七八九'.indexOf(c)+1).replace(/半額/g,'50%引き').replace(/半分/g,'50%');s=big(s);
+  let T=[...s.matchAll(new RegExp('('+N1+')割(?:('+N1+')分(?!の))?(?:(\\d)厘)?|('+N1+')\\s*%|('+N1+')','g'))].map(m=>({p:m[1]!=null||m[4]!=null,v:m[1]!=null?wari(m[0]):+(m[4]!=null?m[4]:m[5]),i:m.index,e:m.index+m[0].length}));
+  const day=T.filter(x=>x.p||!/^\s*(?:年|月|日|時(?!間)|か月|ヶ月|カ月|回目|位|番|期|週|組)/.test(s.slice(x.e)));if(day.length>=2)T=day;
+  if(T.length!==2)return null;const[x,y]=T,bef=s.slice(0,x.i),cut=(k,z)=>s.slice(k.e,z).replace(new RegExp(k.p?'^\\s*':'^\\s*'+UN+'\\s*'),''),mid=cut(x,y.i),tail=cut(y);
+  if(x.p&&y.p)return{t:'4',a:x.v,b:y.v,n:x.v===y.v?'':`%どうしの差は「ポイント」で言います。${f(x.v,4)}%→${f(y.v,4)}%は、${f(Math.abs(rnd(y.v-x.v)),4)}ポイント${y.v>x.v?'増':'減'}です。`};
+  if(!x.p&&!y.p){const A=x.v,B=y.v,on=(a,b)=>({t:'1',a,b}),W=/^(?:の?うち|の?中(?!学)|に対|満点|をもと)/;
+    if(/^[\/÷]/.test(mid))return on(A,B);if(/^分の/.test(mid))return on(B,A);if(W.test(mid))return on(B,A);if(W.test(tail))return on(A,B);
+    const nw=/今|ことし|現在|最新/,od=/去年|昨年|前年|先月|前月|先週|前回|昨日|きのう|前|もと|元|以前/,all=bef+mid+tail;
+    if(/から|より|→|->|=>|増|減|ふえ|へっ|伸び|のび|上が|下が|前年比|前月比|多い|少ない/.test(all)||nw.test(all)&&od.test(all.replace(/名前/g,''))){
+      const sw=nw.test(bef)&&od.test(mid)||od.test(mid)&&!od.test(bef)&&!/から|→|->/.test(mid)||!/から|より|→|->|=>/.test(mid)&&/^(?:から|より)/.test(tail);return{t:'4',a:sw?B:A,b:sw?A:B}}
+    const al=/全体|全部|ぜんぶ|合計|定員|目標|総数/;
+    if(/^の/.test(tail))return on(A,B);if(/^の/.test(mid))return on(B,A);if(al.test(mid))return on(A,B);if(al.test(bef))return on(B,A);if(/^(?:は|が|って)/.test(mid))return on(A,B);
+    return on(Math.min(A,B),Math.max(A,B))}
+  const back=(n,p,u)=>({t:'5',a:n,b:rnd(u?100+p:100-p),n:`${f(p,4)}%${u?'増し':'引き'}のあとは、もとの${f(u?100+p:100-p,4)}%なので、もとの数を出しました。`});
+  if(x.p){const p=x.v,n=y.v,d=DN.test(mid)||DN.test(bef),u=!d&&(UPW.test(mid)||UPW.test(bef));
+    if(d||u){if(/安く|引かれ|得|増えた分|上がった分/.test(tail))return{t:'5',a:n,b:p};if(/で|の|後|あと|して|→|=/.test(mid)&&(u||p<100))return back(n,p,u);return{t:'3',a:n,b:p,up:u}}
+    if(/^(?:が|は|で|に(?:あた|当た)|=|→|分が)/.test(mid)||/全体の\s*$/.test(bef))return{t:'5',a:n,b:p};
+    if(DN.test(tail)||UPW.test(tail))return{t:'3',a:n,b:p,up:!DN.test(tail)};return{t:'2',a:n,b:p}}
+  const n=x.v,p=y.v,mg=mid.slice(-1),d=DN.test(tail)||mg==='-'||DN.test(mid),u=!d&&(UPW.test(tail)||mg==='+'||UPW.test(mid));
+  if((d||u)&&/もと(?:の|は|ね|値)|元の|元は|元値|定価は|後の|あとの/.test(tail)&&(u||p<100))return back(n,p,u);
+  if(d||u)return{t:'3',a:n,b:p,up:u};
+  if(/^(?:は|が|って)|全体/.test(mid))return{t:'5',a:n,b:p};return{t:'2',a:n,b:p}}
+// いま計算しているもの {t,a,b,up}。まだ何もなければ null
+let C=null,note='';
+function cur(){note='';if(tab==='6'){const s=$('w').value.trim();$('wx').hidden=!s;if(!s)return{e:'「3000円の15%」のように書くと、ここに答えが出ます。'};const r=rd(s);if(!r)return{e:/\d/.test(s.normalize('NFKC'))?'数を2つ入れて書いてください。れい：「40人のうち12人」「3000円の15%」':'「3000円の15%」「250から300」のように、数を入れて書いてください。'};note=r.n||'';return r}
+  if(!touched(['a'+tab,'b'+tab]))return{e:'2つの数を入れると、ここに答えが出ます。'};
+  const a=num($('a'+tab).value),b=num($('b'+tab).value);if(isNaN(a)||isNaN(b))return{e:'数を入れてください（れい：1200）。'};return{t:tab,a,b,up:isUp()}}
+function calc(){C=cur();$('msg').textContent='';if(C.e){out('答え','—',C.e);C=null}else{draw(C.t,C.a,C.b,C.up!==false);if(note)$('msg').textContent=note}acts();pcts()}
+const good=()=>C&&$('r-big').textContent!=='—';
+function draw(tab,a,b,up){
   if(tab==='1'){
     if(!b){out('答え','—');$('msg').textContent='もとにする数（B）が0なので計算できません。';return}
     const p=a/b*100;
@@ -240,7 +321,6 @@ function calc(){
     out(`${f(a,6)}の${f(b,6)}%は`,f(v),`残り（${f(a,6)}から引くと）：<b>${f(a-v)}</b>・足すと：<b>${f(a+v)}</b>`+(b?`<br>歩合でいうと <b>${buai(b)}</b> です。`:''),
       `${f(a,6)} × ${f(b,6)} ÷ 100 ＝ ${f(v)}`,'','もとにする数に、割合（%）をかけた答えです。残りは、もとの数からこの答えを引いた数です。');
   }else if(tab==='3'){
-    const up=(document.querySelector('input[name=ud]:checked')||{}).value!=='down';
     const v=up?a*(1+b/100):a*(1-b/100),d=v-a;
     let back='';
     if(b&&v){const r=(a/v-1)*100;back=`<br>もとの${f(a,6)}にもどすには、ここから <b>${pct(Math.abs(r))}${r<0?'減らす':'増やす'}</b> 必要があります。`}
@@ -263,14 +343,49 @@ function calc(){
 // 早見表
 const FR=[[1,1,'1'],[0.75,3,'3/4'],[2/3,0,'2/3'],[0.5,0,'1/2'],[0.4,0,'2/5'],[1/3,0,'1/3'],[0.3,0,'3/10'],[0.25,0,'1/4'],[0.2,0,'1/5'],[0.15,0,'3/20'],[1/8,0,'1/8'],[0.1,0,'1/10'],[0.05,0,'1/20'],[0.01,0,'1/100'],[0.001,0,'1/1000']];
 $('t-hy').innerHTML=FR.map(x=>{const p=x[0]*100;return `<tr><td>${Math.round(x[0]*10000)/10000===x[0]?x[0]:x[0].toFixed(4)+'…'}</td><td>${Math.round(p*100)/100===p?p:p.toFixed(2)+'…'}%</td><td>${buai(p)}</td><td>${x[2]}</td></tr>`}).join('');
-document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.t)});
-document.querySelector('main').addEventListener('input',e=>{if(e.target.closest('.pane')||e.target.id==='dig')calc()});
-document.querySelector('main').addEventListener('change',e=>{if(e.target.name==='ud'||e.target.id==='dig')calc()});
-// 前回の入力が呼び出されたら、入力のあるタブを開く
-setTimeout(()=>{if(!touched(['a1','b1'])){for(const t of ['2','3','4','5'])if(touched(['a'+t,'b'+t])){show(t);break}}},0);
-window.btShare=()=>{if($('m2').checked)return shareS();if(!touched(['a'+tab,'b'+tab])||$('r-big').textContent==='—')return'';
+// 答えの下のボタン
+function acts(){const g=good(),t=C&&C.t,B=(k,x)=>`<button type="button" class="ghost" data-k="${k}">${x}</button>`;
+  $('acts').innerHTML=!C?'':(t==='1'||t==='4'?B('sw','⇄ 2つを入れかえる'):'')+(g&&(t==='2'||t==='3')?B('nx','この答えで続ける'):'')+(tab==='6'?B('fix','数字を直す'):'')+(g&&C.a>=0&&C.b>=0&&!(t==='4'&&C.a===C.b)?B('zu','図と考え方'):'')}
+const plain=v=>String(rnd(v)),fill=c=>{if(c.t==='3')document.querySelector(`input[name=ud][value=${c.up===false?'down':'up'}]`).click();put('a'+c.t,plain(c.a));put('b'+c.t,plain(c.b))};
+$('acts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!C)return;const c={...C},k=b.dataset.k;
+  if(k==='sw'){fill({t:c.t,a:c.b,b:c.a});show(c.t)}
+  else if(k==='fix'){fill(c);show(c.t);$('a'+c.t).focus()}
+  else if(k==='nx'){const v=num($('r-big').textContent);log();fill({...c,a:v});put('b'+c.t,'');show(c.t);$('b'+c.t).focus()}
+  else{const g=c.t;$('m2').click();load({f:g==='5'?'b':g==='1'||g==='4'?'p':'c',b:g==='1'?c.b:g==='5'?'':c.a,c:g==='1'||g==='5'?c.a:g==='4'?c.b:'',p:g==='1'||g==='4'?'':c.b,u:'%',k:g==='3'?(c.up?'+':'-'):g==='4'?(c.b>c.a?'+':'-'):'0',n:''});$('m2').closest('.seg2').scrollIntoView({block:'start'})}});
+// よく使う割合のボタン。自分が使った割合も3つまで残る
+const PC=[5,10,15,20,30,50];
+function pcts(){document.querySelectorAll('.pct').forEach(x=>{if(x.closest('.pane').hidden)return;const i=$(x.dataset.b),v=i.value.trim()===''?null:num(i.value),h=[...PC,...st.p].map(p=>`<button type="button" data-v="${p}" aria-pressed="${p===v}">${f(p,4)}%</button>`).join('');if(x.innerHTML!==h)x.innerHTML=h})}
+document.querySelectorAll('.pct').forEach(x=>x.addEventListener('click',e=>{const b=e.target.closest('button');if(b)put(x.dataset.b,b.dataset.v)}));
+// 前に計算したもの。打っているとちゅうの数（3→30→300）は、最後のものだけ残す
+const same=(x,y)=>x.t===y.t&&x.a===y.a&&x.b===y.b&&(x.t!=='3'||x.up===y.up),grow=(x,y)=>{const a=String(x),b=String(y);return a===b||a.startsWith(b)||b.startsWith(a)};
+// late: ほかのボタンを押したせいで欄を出たときは、押している間にボタンを作りなおさない（押せなくなるため）
+let ses=null,tm=0,dt=0,on=false,HL=[];
+function log(late){clearTimeout(tm);if(!good()||tab!=='6'&&['a','b'].some(k=>$(k+tab).value.trim()===''))return;const c={t:C.t,a:C.a,b:C.b,up:C.up!==false};
+  st.h=st.h.filter(x=>!same(x,c)&&!(ses&&same(x,ses)&&x.t===c.t&&grow(x.a,c.a)&&grow(x.b,c.b)));st.h.unshift(c);st.h.length=Math.min(st.h.length,8);
+  if('235'.includes(c.t)&&c.b>0&&!PC.includes(c.b)&&c.b!==100&&tab!=='6'){st.p=st.p.filter(p=>p!==c.b&&!(ses&&p===ses.b&&grow(p,c.b)));st.p.unshift(c.b);st.p.length=Math.min(st.p.length,3)}
+  ses=c;keep();clearTimeout(dt);if(late)dt=setTimeout(()=>{hist();pcts()},300);else{hist();pcts()}}
+const word=c=>{const a=f(c.a,4),b=f(c.b,4);return{1:`${a}は${b}の`,2:`${a}の${b}%`,3:`${a}の${b}%${c.up?'増し':'引き'}`,4:`${a}→${b}`,5:`${b}%が${a}なら全体`}[c.t]};
+const ans=c=>{const a=c.a,b=c.b;return c.t==='1'?pct(a/b*100):c.t==='2'?f(a*b/100):c.t==='3'?f(c.up?a*(1+b/100):a*(1-b/100)):c.t==='4'?(b>a?'＋':b<a?'−':'±')+pct(Math.abs((b-a)/a*100)):f(a/b*100)};
+const HX=[{t:'1',a:32,b:40},{t:'2',a:3000,b:15},{t:'3',a:1100,b:5,up:true},{t:'3',a:4980,b:30,up:false},{t:'4',a:250,b:300}];
+function hist(){const h=HL=[...(st.h.length?st.h:HX)];$('hl').textContent=st.h.length?'前に計算したもの（押すともう一度）':'たとえば（押すと答えが出ます）';$('hx').hidden=!st.h.length;$('hs').innerHTML=h.map((c,i)=>`<button type="button" data-i="${i}">${word(c)} <b>${ans(c)}</b></button>`).join('')}
+$('hs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=HL[+b.dataset.i];fill(c);clearTimeout(tm);show(c.t);const r=$('res').getBoundingClientRect();if(r.top<0||r.top>innerHeight-120)$('res').scrollIntoView({block:'center',behavior:'smooth'})});
+$('hx').addEventListener('click',()=>{st.h=[];st.p=[];ses=null;keep();hist();pcts()});
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;log();show(b.dataset.t);st.t=tab;keep()});
+document.querySelector('main').addEventListener('input',e=>{if(e.target.closest('.pane')){calc();if(on){clearTimeout(tm);tm=setTimeout(()=>log(),2000)}}else if(e.target.id==='dig')calc()});
+document.querySelector('main').addEventListener('change',e=>{if(e.target.name==='ud'||e.target.id==='dig'){calc();hist()}});
+// 欄を押すと中の数が全部えらばれ、そのまま打ちかえられる。改行で次の欄へ
+document.querySelectorAll('.pane .row2 input').forEach(i=>{i.addEventListener('focus',()=>{const v=i.value;if(v)setTimeout(()=>{if(document.activeElement===i&&i.value===v)i.select()},0)});i.addEventListener('blur',()=>{if(on)log(true);ses=null})});
+$('w').addEventListener('blur',()=>{if(on)log(true);ses=null});
+document.querySelectorAll('.pane input[type=text]').forEach(i=>i.addEventListener('keydown',e=>{if(e.key!=='Enter'||e.isComposing)return;e.preventDefault();const n=i.id[0]==='a'&&$('b'+i.id[1]);if(n&&!n.value.trim())n.focus();else i.blur()}));
+$('wx').addEventListener('click',()=>{put('w','');$('w').focus()});
+addEventListener('pagehide',()=>{if(on)log()});
+// 「入力を消す」のあとに、いまの計算を書きもどさない
+document.addEventListener('click',e=>{if(e.target.closest('.memo-clr')){on=false;clearTimeout(tm)}},true);
+// 前回の入力が呼び出されたら、前に開いていた計算（なければ入力のある計算）を開く
+setTimeout(()=>{on=true;if(/[?&]f\./.test(location.search))return;const has=t=>t==='6'?touched(['w']):touched(['a'+t,'b'+t]);const t=[st.t,'1','2','3','4','5','6'].find(t=>/^[1-6]$/.test(t)&&has(t));if(t&&t!==tab)show(t)},0);
+window.btShare=()=>{if($('m2').checked)return shareS();if(!good())return'';
   return $('r-lb').textContent+' '+$('r-big').textContent+'\n'+$('r-sub').innerText+(!$('r-fx').hidden?'\n'+$('r-fx').textContent:'')};
-calc();
+calc();hist();
 
 // ---- 算数の割合。数は分数 [分子, 分母]（BigInt）のまま計算するので、わり切れるかどうかを正しく見分けられる
 const gc=(a,b)=>{while(b)[a,b]=[b,a%b];return a},fr=(n,d)=>{const g=gc(n,d)||1n;return[n/g,d/g]};
@@ -353,8 +468,7 @@ function chk(){if(!Q||$('qk').disabled)return;const s=$('qi').value,v=pd(s.repla
   const g=v[0]===Q.ans[0]&&v[1]===Q.ans[1],T=Q.T,m=T.k==='-'?100-Q.p:T.k==='+'?100+Q.p:Q.p,x=D([BigInt(m),100n]);al++;if(g)ok++;$('qk').disabled=true;$('qv').hidden=false;
   $('h3').innerHTML=(g?'⭕ せいかい！ ':`おしい！ 答えは <b>${D(Q.ans)}${T.a}</b>。`)+(T.f==='p'?`${Q.c}÷${Q.b}＝${x}${T.a==='%'?`、${x}×100＝${m}%`:''}`:T.f==='c'?`${Q.b}×${x}＝${Q.c}`:`${Q.c}÷${x}＝${Q.b}`)+' です。';$('qc').textContent=`${al}問中 ${ok}問せいかい`}
 $('qk').addEventListener('click',chk);$('qn').addEventListener('click',newQ);$('qi').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();chk()}});
-// 例や「図で見る」で入力欄に入れる。覚えておく機能（common.js）にも伝わるように input・change を出す
-const put=(i,v)=>{$(i).value=v;['input','change'].forEach(t=>$(i).dispatchEvent(new Event(t,{bubbles:true})))};
+// 例や「図で見る」で入力欄に入れる
 const load=x=>{document.querySelector(`input[name=fd][value=${x.f}]`).click();put('xb',x.b);put('xc',x.c);put('xp',x.p);put('pu',x.u);put('kd',x.k);put('un',x.n)};
 $('qv').addEventListener('click',()=>{const T=Q.T;load({f:T.f,b:T.f==='b'?'':Q.b,c:T.f==='c'?'':Q.c,p:T.f==='p'?'':Q.p,u:'%',k:T.k||'0',n:T.u});$('ra').scrollIntoView({block:'center',behavior:'smooth'})});
 $('exs').innerHTML='<span class="lbl" style="margin:0">例</span>'+EX.map((x,i)=>`<button type="button" data-x="${i}">${x.t}</button>`).join('');
