@@ -192,6 +192,8 @@ const text=()=>'買い物リスト\n'+st.ord.map(k=>{const L=st.items.filter(x=>
 $('sh').onclick=async()=>{if(!st.items.some(x=>!x.d))return toast('まだ買うものが入っていません');const t=text();if(navigator.share)try{await navigator.share({text:t});return}catch(e){if(e.name==='AbortError')return}try{await navigator.clipboard.writeText(t);toast('コピーしました。LINEなどに、はりつけてください')}catch(e){const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();const ok=document.execCommand('copy');a.remove();toast(ok?'コピーしました。LINEなどに、はりつけてください':'コピーできませんでした')}};
 $('ca').onclick=()=>{if(!st.items.length)return;const u=snap();st.items=[];open='';draw();toast('リストを空にしました',u)};
 load();$('bu').value=st.bud||'';draw();wake();
+/* 料理の分量換算（ryori.html）で「買い物リストに入れる」を押したとき、材料と量を受けとる（量はメモに入れる） */
+try{const v=JSON.parse(sessionStorage.getItem('bt-send-kaimono'));sessionStorage.removeItem('bt-send-kaimono');const L=(Array.isArray(v)?v:[]).filter(x=>x&&typeof x.t==='string'&&x.t.trim());if(L.length){const b=snap();let n=0;for(const x of L){const t=x.t.trim().slice(0,60),m=String(x.m||'').slice(0,60),e=st.items.find(i=>!i.d&&cn(i.t)===cn(t));if(e){if(m&&!e.m.includes(m))e.m=(e.m?e.m+'＋':'').concat(m).slice(0,100);n++}else if(st.items.length<MAX){st.items.push({id:uid(),t,q:1,u:'',p:0,s:guess(t),m,d:0});n++}}draw();toast(n+'こ入れました',b)}}catch(e){}
 
 </script>
 <script src="../common.js"></script>
