@@ -4,15 +4,43 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>QRコード作成（Wi-Fi・連絡先・色変更OK／無料・登録不要） | べんりツール箱</title>
-<meta name="description" content="URLや文章、Wi-Fiの接続情報、連絡先（名刺）からQRコードを無料で作成。点と背景の色も変えられ、PNG画像で保存できます。日本語OK。入力内容は端末内だけで処理され、送信されません。">
+<meta name="description" content="URLや文章、Wi-Fiの接続情報、連絡先（名刺）からQRコードを無料で作成。点と背景の色も変えられ、PNG画像で保存・そのまま印刷できます。QRの下に案内の文字、真ん中にマークも。日本語OK。入力内容は端末内だけで処理され、送信されません。">
 <link rel="stylesheet" href="../style.css">
 <style>
-#qrbox{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center;margin:12px 0}
-#qr{max-width:100%;height:auto;image-rendering:pixelated;background:#fff}
-#qrbox .msg{color:var(--sub);font-size:.95rem;padding:24px 0}
-.btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
-.qrinfo{color:var(--sub);font-size:.85rem;margin-top:8px;display:flex;align-items:center;justify-content:center;gap:4px;flex-wrap:wrap}
-#txt{min-height:110px}
+#qrbox{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0}
+#qrbox .msg{color:var(--sub);font-size:.95rem;padding:14px 0;text-align:center}
+.qv{display:grid;grid-template-columns:minmax(0,168px) minmax(0,1fr);gap:12px;align-items:center}
+.qv[hidden]{display:none}
+#im{display:block;width:100%;height:auto;border-radius:6px;cursor:zoom-in}
+.btns{display:grid;gap:7px}
+.btns button{padding:9px 6px;font-size:.93rem;min-height:40px}
+.qrinfo{color:var(--sub);font-size:.82rem;margin-top:6px;display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+#txt{min-height:66px;height:66px;overflow:auto}
+.lh{display:flex;align-items:center;gap:6px;font-weight:600;margin-bottom:6px;flex-wrap:wrap}
+.lh .r{margin-left:auto;display:flex;gap:6px}
+.sb{background:var(--card);color:var(--text);border:1px solid var(--line);padding:6px 10px;font-size:.88rem;min-height:36px}
+.sb.on{border-color:var(--accent);background:#eef2ff;color:var(--accent);font-weight:600}
+.sb.m{border-color:var(--accent);color:var(--accent)}
+#fixn{font-size:.9rem;margin:8px 0 0;display:grid;gap:6px}#fixn:empty{display:none}
+#fixn p{margin:0}#fixn .c,.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#fixn .w{color:#b45309}
+.sec{display:grid;gap:6px}
+.sec>span{display:flex;align-items:center;gap:6px;font-weight:600;font-size:.95rem}
+.sec input[type=text]{width:100%;box-sizing:border-box}
+#mk{width:5.5em!important}
+details.more>summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:.95rem;padding:6px 0}
+#hb{margin:10px 0}#hb[hidden]{display:none}
+#hs{display:grid;gap:6px}
+.hr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}
+.hr button{background:var(--card);color:var(--text);border:1px solid var(--line);min-height:42px;text-align:left}
+.hr button:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hr button+button{color:var(--sub);padding:8px 12px}
+#big{border:0;padding:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;background:#fff;color:#111}
+#big[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+#big img{width:min(88vw,62vh);height:auto;max-height:72vh;object-fit:contain}
+#big p{margin:0;font-weight:700;text-align:center;padding:0 16px;overflow-wrap:anywhere}
+#pr{display:none}
+@media print{body>*:not(#pr){display:none!important}body{background:#fff}#pr{display:flex;flex-wrap:wrap;gap:6mm;align-content:flex-start}#pr img{display:block;height:auto;break-inside:avoid;outline:.2mm dashed #bbb}@page{margin:10mm}}
 .tabs{display:flex;gap:6px;margin:6px 0 12px;flex-wrap:wrap}
 .tabs button{background:var(--card);color:var(--text);border:1px solid var(--line)}
 .tabs button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
@@ -28,34 +56,35 @@
 .preset{display:flex;gap:6px;flex-wrap:wrap}
 .preset button{padding:6px 10px;font-size:.85rem;background:var(--card);color:var(--text);border:1px solid var(--line);display:flex;align-items:center;gap:6px}
 .preset i{display:inline-block;width:16px;height:16px;border-radius:4px;border:3px solid}
-#cwarn{font-size:.85rem;margin-top:6px;display:flex;align-items:center;gap:4px;flex-wrap:wrap}
-#cwarn.ng{color:#b91c1c}
-.kind{font-size:.85rem;color:var(--sub);margin-top:4px}
+#cwarn{font-size:.85rem;display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+#cwarn.ng,#cng{color:#b91c1c}#cng{font-size:.88rem;margin-top:6px}
+.kind{font-size:.9rem;margin-top:8px;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
 <header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
 <main>
 <div class="h1row"><h1>QRコード作成</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
-<p class="lead">URLや文章のほか、Wi-Fiの接続情報や連絡先（名刺）もQRコードにできます。点と背景の色も変えられ、画像（PNG）で保存してチラシやスライドに貼れます。</p>
+<p class="lead">貼るだけでQRコードに。Wi-Fiと連絡先もOK！「LINE追加はこちら」などの文字や色を付けて、保存・印刷・スマホの画面で見せる、がすぐできます。</p>
 <div class="tabs" role="tablist">
-  <button type="button" data-p="text" class="on">📝 URL・文章</button>
-  <button type="button" data-p="wifi">📶 Wi-Fi</button>
-  <button type="button" data-p="card">👤 連絡先</button>
+  <button type="button" id="t-text" data-p="text" class="on">📝 URL・文章</button>
+  <button type="button" id="t-wifi" data-p="wifi">📶 Wi-Fi</button>
+  <button type="button" id="t-card" data-p="card">👤 連絡先</button>
 </div>
 
 <section class="pane on" id="text">
-<label for="txt" style="display:flex;align-items:center;gap:6px;font-weight:600;margin-bottom:6px">QRコードにする内容 <button type="button" class="i" data-tip="URL（https://〜）や文章、メールアドレス、電話番号などを入れます。スマホのカメラで読み取ると、ここに入れた内容がそのまま表示されます。長くするほどQRコードの点が細かくなります。" aria-label="説明">i</button></label>
-<textarea id="txt" placeholder="例：https://example.com"></textarea>
+<div class="lh"><label for="txt">QRコードにする内容</label> <button type="button" class="i" data-tip="URL（https://〜）や文章、メールアドレス、電話番号などを入れます。URLなら読み取るとそのページが、電話番号なら電話の画面が開きます。長くするほどQRコードの点が細かくなります。" aria-label="説明">i</button><span class="r"><button type="button" class="sb m" id="ps">📋 貼り付け</button><button type="button" class="sb" id="cl0" hidden>消す</button></span></div>
+<textarea id="txt" autocapitalize="off" placeholder="例：https://example.com"></textarea>
 </section>
 
 <section class="pane" id="wifi">
 <div class="opts">
   <label class="f"><span>ネットワーク名（SSID） <button type="button" class="i" data-tip="Wi-Fiの名前です。ルーターの横やうらのシールに「SSID」と書いてあります。大文字・小文字も正確に入れてください。" aria-label="説明">i</button></span>
-    <input type="text" id="ws" autocomplete="off" placeholder="例：Benri-Cafe-WiFi"></label>
-  <label class="f"><span>パスワード <button type="button" class="i" data-tip="Wi-Fiのパスワード（暗号化キー・KEY・PASSと書いてあることも）です。このパスワードは「この端末に入力を覚えておく」がオンでも保存しません。" aria-label="説明">i</button></span>
-    <input type="password" id="wp" data-nosave autocomplete="off" placeholder="例：abcd1234"></label>
+    <input type="text" id="ws" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off" placeholder="例：Benri-Cafe-WiFi"></label>
+  <label class="f"><span>パスワード <button type="button" class="i" data-tip="Wi-Fiのパスワード（暗号化キー・KEY・PASSと書いてあることも）です。下の「パスワードもこの端末に残す」を付けないかぎり、保存しません。" aria-label="説明">i</button></span>
+    <input type="password" id="wp" autocapitalize="off" autocorrect="off" spellcheck="false" data-nosave autocomplete="off" placeholder="例：abcd1234"></label>
   <label class="chk"><input type="checkbox" id="wshow"> パスワードを表示する <button type="button" class="i" data-tip="入れたパスワードが合っているか、目で確かめたいときにオンにします。まわりに人がいるときは気をつけてください。" aria-label="説明">i</button></label>
+  <label class="chk"><input type="checkbox" id="wk" data-nosave> パスワードもこの端末に残す <button type="button" class="i" data-tip="付けると、友だちが来るたびに打ちなおさずに、「前に作ったQR」から1回で出せます。パスワードはこのスマホ（パソコン）のブラウザの中だけに残り、どこにも送りません。みんなで使うパソコンでは付けないでください。外すと、残したパスワードは消えます。" aria-label="説明">i</button></label>
   <label class="f"><span>セキュリティの種類 <button type="button" class="i" data-tip="今のWi-Fiはほとんど「WPA/WPA2/WPA3」です。とても古いルーターなら「WEP」、パスワードなしで入れるWi-Fiなら「なし」を選びます。" aria-label="説明">i</button></span>
     <select id="wt"><option value="WPA">WPA/WPA2/WPA3（ふつうはこれ）</option><option value="WEP">WEP（古い機種）</option><option value="nopass">なし（パスワードなし）</option></select></label>
   <label class="chk"><input type="checkbox" id="wh"> ステルス（名前をかくしている）Wi-Fi <button type="button" class="i" data-tip="スマホのWi-Fi一覧に名前が出てこない設定（ステルス）のときだけオンにします。わからなければオフのままで大丈夫です。" aria-label="説明">i</button></label>
@@ -67,11 +96,14 @@
   <div class="row2">
     <label class="f"><span>姓 <button type="button" class="i" data-tip="名字です。例：山田" aria-label="説明">i</button></span><input type="text" id="cl" autocomplete="off" placeholder="山田"></label>
     <label class="f"><span>名 <button type="button" class="i" data-tip="下の名前です。例：花子" aria-label="説明">i</button></span><input type="text" id="cf" autocomplete="off" placeholder="花子"></label>
-    <label class="f"><span>せい（ふりがな） <button type="button" class="i" data-tip="名字の読みがなです。入れておくと、相手の連絡先アプリで五十音順に正しく並びます。" aria-label="説明">i</button></span><input type="text" id="ckl" autocomplete="off" placeholder="やまだ"></label>
-    <label class="f"><span>めい（ふりがな） <button type="button" class="i" data-tip="下の名前の読みがなです。" aria-label="説明">i</button></span><input type="text" id="ckf" autocomplete="off" placeholder="はなこ"></label>
   </div>
   <label class="f"><span>電話番号 <button type="button" class="i" data-tip="携帯電話などの番号です。ハイフン（-）はあってもなくても大丈夫です。" aria-label="説明">i</button></span><input type="tel" id="ctel" autocomplete="off" placeholder="090-1234-5678"></label>
   <label class="f"><span>メールアドレス <button type="button" class="i" data-tip="連絡用のメールアドレスです。" aria-label="説明">i</button></span><input type="email" id="cmail" autocomplete="off" placeholder="hanako@example.com"></label>
+  <details class="more" id="cm"><summary>ふりがな・会社や学校・SNS・住所・メモも入れる</summary>
+  <div class="row2">
+    <label class="f"><span>せい（ふりがな） <button type="button" class="i" data-tip="名字の読みがなです。入れておくと、相手の連絡先アプリで五十音順に正しく並びます。" aria-label="説明">i</button></span><input type="text" id="ckl" autocomplete="off" placeholder="やまだ"></label>
+    <label class="f"><span>めい（ふりがな） <button type="button" class="i" data-tip="下の名前の読みがなです。" aria-label="説明">i</button></span><input type="text" id="ckf" autocomplete="off" placeholder="はなこ"></label>
+  </div>
   <div class="row2">
     <label class="f"><span>会社・学校 <button type="button" class="i" data-tip="会社名や大学名、サークル名などです。なくても作れます。" aria-label="説明">i</button></span><input type="text" id="co" autocomplete="off" placeholder="べんり大学"></label>
     <label class="f"><span>役職・学部 <button type="button" class="i" data-tip="役職や部署、学部・学年などです。なくても作れます。" aria-label="説明">i</button></span><input type="text" id="ct" autocomplete="off" placeholder="法学部2年"></label>
@@ -79,18 +111,30 @@
   <label class="f"><span>URL（SNS・ホームページ） <button type="button" class="i" data-tip="ホームページやSNSのプロフィールのURLです。https:// から入れてください。" aria-label="説明">i</button></span><input type="url" id="curl" autocomplete="off" placeholder="https://example.com"></label>
   <label class="f"><span>住所 <button type="button" class="i" data-tip="お店や会社の住所などです。自宅の住所を人に配るときは気をつけてください。" aria-label="説明">i</button></span><input type="text" id="cadr" autocomplete="off" placeholder="東京都〇〇区〇〇1-2-3"></label>
   <label class="f"><span>メモ <button type="button" class="i" data-tip="「〇〇で会いました」など、相手の連絡先アプリのメモ欄に入る文です。" aria-label="説明">i</button></span><input type="text" id="cnote" autocomplete="off" placeholder="新歓イベントで会いました"></label>
+  </details>
 </div>
 </section>
 
-<div class="opts">
-  <label>読み取りやすさ <button type="button" class="i" data-tip="「誤り訂正レベル」のことです。高くするほど、汚れたり一部が欠けたりしても読み取れますが、点が細かくなります。ふつうは「標準（M）」で大丈夫です。" aria-label="説明">i</button>
-    <select id="ecl"><option value="0">低（L）・点が少ない</option><option value="1" selected>標準（M）</option><option value="2">やや高（Q）</option><option value="3">高（H）・汚れに強い</option></select></label>
-  <label>画像の大きさ <button type="button" class="i" data-tip="保存する画像の1辺のおおよその大きさ（ピクセル）です。印刷するなら大きめ、SNSやスライドなら中くらいがおすすめです。" aria-label="説明">i</button>
-    <select id="px"><option value="256">小（約256px）</option><option value="512" selected>中（約512px）</option><option value="1024">大（約1024px・印刷向け）</option></select></label>
-  <div class="colors">
-    <label>点の色 <input type="color" id="fg" value="#000000"> <button type="button" class="i" data-tip="QRコードの黒い点の色です。読み取りやすくするため、背景より濃い色にしてください。" aria-label="説明">i</button></label>
-    <label>背景の色 <input type="color" id="bg" value="#ffffff"> <button type="button" class="i" data-tip="点のまわりと余白の色です。白や、ごくうすい色がおすすめです。" aria-label="説明">i</button></label>
+<div id="qrbox">
+  <div class="msg" id="msg">上の欄に内容を入れると、ここにQRコードが出ます。</div>
+  <div class="qv" id="qv" hidden>
+    <img id="im" alt="できたQRコード（押すと大きく出ます）">
+    <div class="btns" id="btns">
+      <button type="button" id="dl">⬇ 画像を保存</button>
+      <button type="button" class="ghost" id="sh" hidden>送る・共有</button>
+      <button type="button" class="ghost" id="bg1">📱 大きく見せる</button>
+      <button type="button" class="ghost" id="pb">🖨 印刷</button>
+    </div>
   </div>
+  <div id="fixn" aria-live="polite"></div>
+  <div class="kind" id="kind" hidden></div>
+  <div id="cng" hidden></div>
+</div>
+<div id="hb" hidden><div class="lh">🕘 前に作ったQR <button type="button" class="i" data-tip="保存・印刷・大きく見せる・共有をしたQRコードが、色や文字といっしょに12こまで残ります。押すとまた出ます。このスマホ（パソコン）の中だけに残り、上の「入力を消す」で全部消えます。Wi-Fiのパスワードは、自分で「残す」を付けたときだけ残ります。" aria-label="説明">i</button></div><div id="hs"></div><button type="button" class="sb" id="hm" hidden style="margin-top:6px"></button></div>
+<div class="opts">
+  <div class="sec"><span>下に入れる文字 <button type="button" class="i" data-tip="QRコードのすぐ下に入る案内の文字です。何のQRコードかがわかると、読み取ってもらいやすくなります。空のままなら、QRコードだけの画像になります。" aria-label="説明">i</button></span>
+    <input type="text" id="cap" maxlength="40" autocomplete="off" placeholder="例：LINE追加はこちら"><div class="chips" id="cps"></div></div>
+  <div class="sec"><span>色 <button type="button" class="i" data-tip="押すだけで、点と背景の色が変わります。ここに出ている組み合わせは、どれも読み取りやすい色です。自分で色を選ぶときは、下の「くわしい設定」から。" aria-label="説明">i</button></span>
   <div class="preset" id="preset">
     <button type="button" data-c="#000000,#ffffff"><i style="border-color:#000;background:#fff"></i>黒（もと）</button>
     <button type="button" data-c="#1e3a8a,#ffffff"><i style="border-color:#1e3a8a;background:#fff"></i>紺</button>
@@ -99,33 +143,43 @@
     <button type="button" data-c="#4c1d95,#faf5ff"><i style="border-color:#4c1d95;background:#faf5ff"></i>むらさき</button>
     <button type="button" data-c="#78350f,#fefce8"><i style="border-color:#78350f;background:#fefce8"></i>茶</button>
   </div>
-</div>
-<div id="qrbox">
-  <div class="msg" id="msg">上の欄に内容を入れると、ここにQRコードが出ます。</div>
-  <canvas id="qr" width="0" height="0" hidden></canvas>
-  <div class="qrinfo" id="info" hidden>文字数 <b id="nch">0</b>（<b id="nby">0</b>バイト）／ 型番 <b id="ver">-</b> <button type="button" class="i" data-tip="「型番（バージョン）」はQRコードの細かさで、1〜40まであります。入れる内容が長いほど大きい番号になり、点が細かくなります。10以下なら小さく印刷しても読み取りやすいです。" aria-label="説明">i</button></div>
-  <div class="kind" id="kind" hidden></div>
-  <div id="cwarn" hidden></div>
-  <div class="btns" id="btns" hidden>
-    <button id="dl">⬇ 画像を保存（PNG）</button>
-    <button class="ghost" id="cp">内容をコピー</button>
   </div>
+  <div class="sec"><span>真ん中のマーク <button type="button" class="i" data-tip="QRコードの真ん中に、絵文字や1〜2文字を入れます。かくれた分を読めるように、「読み取りやすさ」は自動で「高（H）」になります。印刷する前に、自分のスマホで読めるか一度ためしてください。" aria-label="説明">i</button></span>
+    <div class="chips" id="mks"></div></div>
+  <details class="more" id="dt"><summary>くわしい設定（読み取りやすさ・大きさ・自分で選ぶ色）</summary><div class="sec" style="gap:10px;padding-top:6px">
+  <label>読み取りやすさ <button type="button" class="i" data-tip="「誤り訂正レベル」のことです。高くするほど、汚れたり一部が欠けたりしても読み取れますが、点が細かくなります。ふつうは「標準（M）」で大丈夫です。" aria-label="説明">i</button>
+    <select id="ecl"><option value="0">低（L）・点が少ない</option><option value="1" selected>標準（M）</option><option value="2">やや高（Q）</option><option value="3">高（H）・汚れに強い</option></select></label>
+  <label>画像の大きさ <button type="button" class="i" data-tip="保存する画像の1辺のおおよその大きさ（ピクセル）です。印刷するなら大きめ、SNSやスライドなら中くらいがおすすめです。" aria-label="説明">i</button>
+    <select id="px"><option value="256">小（約256px）</option><option value="512" selected>中（約512px）</option><option value="1024">大（約1024px・印刷向け）</option><option value="2048">特大（約2048px・ポスター向け）</option></select></label>
+  <div class="colors">
+    <label>点の色 <input type="color" id="fg" value="#000000"> <button type="button" class="i" data-tip="QRコードの黒い点の色です。読み取りやすくするため、背景より濃い色にしてください。" aria-label="説明">i</button></label>
+    <label>背景の色 <input type="color" id="bg" value="#ffffff"> <button type="button" class="i" data-tip="点のまわりと余白の色です。白や、ごくうすい色がおすすめです。" aria-label="説明">i</button></label>
+  </div>
+  <div id="cwarn" hidden></div>
+  <div class="qrinfo" id="info" hidden>文字数 <b id="nch">0</b>（<b id="nby">0</b>バイト）／ 型番 <b id="ver">-</b> <button type="button" class="i" data-tip="「型番（バージョン）」はQRコードの細かさで、1〜40まであります。入れる内容が長いほど大きい番号になり、点が細かくなります。10以下なら小さく印刷しても読み取りやすいです。" aria-label="説明">i</button></div>
+  <button type="button" class="ghost" id="cp">内容をコピー</button>
+  </div></details>
 </div>
 <div class="ad">広告スペース</div>
 <section class="guide">
 <h2>使い方</h2>
-<p>上の欄にURLや文章を入れると、すぐ下に<mark class="t">QRコード</mark>ができます。ボタンを押す必要はなく、文字を直すとその場で作り直されます。できたQRコードは<b>画像を保存（PNG）</b>ボタンで画像として保存でき、サークルの新歓チラシ、ゼミの発表スライド、お店のメニュー、名刺などに貼って使えます。入力した内容はこのページの中（あなたのスマホやパソコンの中）だけで処理され、<mark class="k">どこにも送信・保存されません</mark>。外部のサービスを使っていないので、人に見せたくない内容でも安心です。</p>
+<p>上の欄にURLや文章を入れると、すぐ下に<mark class="t">QRコード</mark>ができます。ボタンを押す必要はなく、文字を直すとその場で作り直されます。URLや番号は、コピーしておいて<b>貼り付け</b>を押すだけです。「https://」がないURLには自動で付けるので、読み取るとちゃんとページが開きます。できたQRコードは<b>画像を保存</b>ボタンで保存でき、サークルの新歓チラシ、ゼミの発表スライド、お店のメニュー、名刺などに貼って使えます。入力した内容はこのページの中（あなたのスマホやパソコンの中）だけで処理され、<mark class="k">どこにも送信されません</mark>。外部のサービスを使っていないので、人に見せたくない内容でも安心です。</p>
 <p>日本語の文章もそのまま入れられます。iPhoneやAndroidのカメラアプリで読み取ると、URLならそのページを開くボタンが、文章ならその文字がそのまま表示されます。作ったQRコードには有効期限がなく、ずっと使えます。</p>
+<h2>見せる・配る・貼る</h2>
+<ul><li><b>📱 大きく見せる</b>: スマホの画面いっぱいに出ます。友だちにその場で読んでもらうときに。画面は消えにくくなります</li>
+<li><b>🖨 印刷</b>: 1つの大きさ（2cm〜15cm）と、1枚だけか用紙いっぱいにならべるかを選べます。切って配るシールや名刺のうらに</li>
+<li><b>🕘 前に作ったQR</b>: 一度使ったQRコードは残るので、次からは押すだけです</li></ul>
+<p>「LINE追加はこちら」「アンケート」のように<b>下に入れる文字</b>を付けると、何のQRコードかがひと目でわかります。<mark class="k">知らないQRコードは読み取ってもらいにくい</mark>ので、ポスターやチラシでは入れておくのがおすすめです。</p>
 <h2>読み取りやすさ（誤り訂正レベル）の選び方</h2>
 <p>QRコードには、一部が汚れたり欠けたりしても読み取れるしくみがあり、その強さを<mark class="t">誤り訂正レベル</mark>といいます。低い順に<b>L・M・Q・H</b>の4段階で、Hにすると約3割が隠れても読み取れます。ただし、レベルを上げるほど点が細かくなるので、<mark class="k">ふつうは「標準（M）」、紙に印刷して外に貼るなら「高（H）」</mark>がおすすめです。</p>
 <h2>きれいに読み取ってもらうコツ</h2>
 <p>入れる内容が長いほど、QRコードの<mark class="t">型番（バージョン）</mark>が大きくなり点が細かくなります。長いURLは、短いページのURLを使うと読み取りやすくなります。印刷するときは、<mark class="k">1辺2cm以上で、まわりに白い余白を残す</mark>のが目安です。この余白（クワイエットゾーン）がないと読み取れないことがあるので、画像のまわりの白い部分は切り取らずに使ってください。</p>
 <h2>Wi-FiのQRコード（📶 Wi-Fiタブ）</h2>
-<p><b>📶 Wi-Fi</b>タブで<mark class="t">SSID</mark>（Wi-Fiの名前）とパスワードを入れると、読み取るだけでWi-Fiにつながるコードができます。友だちが家に来たときや、お店・サークル室にWi-Fiの案内を貼るときに、長いパスワードを1文字ずつ伝える手間がなくなります。iPhoneもAndroidも、標準のカメラで読み取って「接続」を押すだけです。<mark class="k">パスワードは「この端末に入力を覚えておく」がオンでも保存しない</mark>ので、共用のパソコンでも安心して使えます。セキュリティの種類がわからなければ「WPA/WPA2/WPA3」のままで大丈夫です。</p>
+<p><b>📶 Wi-Fi</b>タブで<mark class="t">SSID</mark>（Wi-Fiの名前）とパスワードを入れると、読み取るだけでWi-Fiにつながるコードができます。友だちが家に来たときや、お店・サークル室にWi-Fiの案内を貼るときに、長いパスワードを1文字ずつ伝える手間がなくなります。iPhoneもAndroidも、標準のカメラで読み取って「接続」を押すだけです。<mark class="k">パスワードは、ふつうは保存しません</mark>。家のスマホで何度も使うなら、「パスワードもこの端末に残す」を付けておくと、次から1回で出せます。セキュリティの種類がわからなければ「WPA/WPA2/WPA3」のままで大丈夫です。</p>
 <h2>連絡先のQRコード（👤 連絡先タブ）</h2>
 <p><b>👤 連絡先</b>タブでは、名前・電話番号・メールアドレスなどを<mark class="t">vCard</mark>（連絡先をやりとりするための決まった形式）にしてQRコードにします。相手が読み取ると、連絡先アプリに登録する画面がそのまま開きます。新歓や就活のイベント、名刺のうら面に印刷しておくと便利です。ふりがなを入れておくと、相手のスマホで<mark class="k">五十音順に正しく並ぶ</mark>ようになります。入れなかった項目はQRコードに入らないので、教えたい情報だけを選べます。</p>
 <h2>色を変えるときの注意</h2>
-<p><b>点の色</b>と<b>背景の色</b>を選ぶと、チラシやスライドの雰囲気に合わせたQRコードにできます。ボタンで紺・深緑・ワインなどの組み合わせもワンタップで選べます。ただし、読み取りアプリは「濃い点とうすい背景」を前提にしているものが多いため、<mark class="k">点は背景より濃い色にする</mark>のが大切です。色を選ぶと<mark class="t">コントラスト比</mark>（明るさの差）が表示されるので、7以上を目安にしてください。4より小さいときや、点のほうが明るいときは注意が出ます。</p>
+<p><b>点の色</b>と<b>背景の色</b>を選ぶと、チラシやスライドの雰囲気に合わせたQRコードにできます。紺・深緑・ワインなどの組み合わせは、押すだけで選べます。自分で選ぶときは「くわしい設定」を開きます。ただし、読み取りアプリは「濃い点とうすい背景」を前提にしているものが多いため、<mark class="k">点は背景より濃い色にする</mark>のが大切です。色を選ぶと<mark class="t">コントラスト比</mark>（明るさの差）が表示されるので、7以上を目安にしてください。4より小さいときや、点のほうが明るいときは注意が出ます。</p>
 <p>※QRコードは株式会社デンソーウェーブの登録商標です。</p>
 <p>反対に、画像やカメラからQRコードを読むなら<a href="qryomi.html">QRコードの読み取り</a>をどうぞ。</p>
 </section>
@@ -133,10 +187,17 @@
 </main>
 <dialog id="howto" class="help">
   <h2>かんたん使い方</h2>
-  <ol><li>上のタブで「URL・文章」「Wi-Fi」「連絡先」を選び、内容を入れます。</li><li>必要なら「読み取りやすさ」「画像の大きさ」「色」を選びます。</li><li>「画像を保存（PNG）」を押して、チラシやスライドに貼ります。</li></ol>
-  <div class="tips">💡 スマホなら、できたQRコードを長押ししても画像を保存できます。</div>
+  <ol><li>上のタブで「URL・文章」「Wi-Fi」「連絡先」を選び、内容を入れます。</li><li>すぐ下にQRコードが出ます。文字・色・マークは、付けたいときだけ。</li><li>「画像を保存」「大きく見せる」「印刷」から使います。</li></ol>
+  <div class="tips">💡 一度使ったQRコードは「前に作ったQR」に残るので、次からは押すだけです。</div>
   <button class="close">閉じる</button>
 </dialog>
+<dialog id="pd" class="help"><h2>🖨 印刷する</h2>
+  <p style="margin:0 0 4px;font-weight:600">1つの大きさ</p><div class="chips" id="pz"></div>
+  <p style="margin:12px 0 4px;font-weight:600">数</p><div class="chips" id="pn"></div>
+  <p id="pw" style="font-size:.9rem;margin:12px 0"></p>
+  <button type="button" id="pg" style="width:100%">印刷の画面へ</button> <button class="close ghost">閉じる</button></dialog>
+<dialog id="big"><img id="bi" alt="QRコード"><p id="bt"></p><button type="button" id="bc">閉じる</button></dialog>
+<div id="pr" aria-hidden="true"></div>
 <footer>© べんりツール箱</footer>
 <script>
 // ===== QRコード生成（ライブラリなし。バイトモード・UTF-8、型番1〜40） =====
@@ -165,9 +226,9 @@ const QR=(()=>{
     const step=Math.floor((v*8+n*3+5)/(n*4-4))*2;const r=[6];
     for(let p=size-7;r.length<n;p-=step)r.splice(1,0,p);return r}
 
-  function encode(bytes,e,forceMask){
+  function encode(bytes,e,forceMask,minV){
     // 型番を決める
-    let v=1;
+    let v=minV||1;
     for(;;v++){if(v>40)return null;const cc=v<10?8:16;if(4+cc+bytes.length*8<=dataCw(v,e)*8)break}
     const cap=dataCw(v,e)*8,bits=[];
     const put=(val,len)=>{for(let i=len-1;i>=0;i--)bits.push((val>>>i)&1)};
@@ -230,23 +291,62 @@ const QR=(()=>{
 
 // ===== 画面 =====
 const $=id=>document.getElementById(id);
-const QUIET=4,TABKEY='benri-qr-tab';
-let last=null,mode='text';
+const QUIET=4,KEY='benri-qr-v1',CF=['cl','cf','ckl','ckf','ctel','cmail','co','ct','curl','cadr','cnote'];
+let last=null,mode='text',hold=false,way={t:'',k:''},gone='',curQ=null,all=false;
 const v=id=>$(id).value.trim();
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const off=()=>{try{return localStorage.getItem('bt-memo-off')==='1'}catch(e){return false}};
+// 保存: h=前に作ったQR, tab=開いていたタブ, k=Wi-Fiのパスワードを残すか, z・n=印刷の大きさと数
+let D={h:[],tab:'',k:0,z:3,n:1};
+try{if(!off()){D={...D,...JSON.parse(localStorage.getItem(KEY)||'{}')};if(!Array.isArray(D.h))D.h=[];
+  const o=localStorage.getItem('benri-qr-tab');if(o){D.tab=D.tab||o;localStorage.removeItem('benri-qr-tab');localStorage.setItem(KEY,JSON.stringify(D))}}}catch(e){}
+const save=()=>{try{if(!off())localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}};
+
 // Wi-Fi: \ ; , : " の前に \ をつける（決まった書き方）
-const escW=t=>t.replace(/([\;,:"])/g,'\\$1');
+const escW=t=>t.replace(/([\\;,:"])/g,'\\$1');
 // 連絡先(vCard): \ , ; 改行 を書きかえる
 const escV=t=>t.replace(/\\/g,'\\\\').replace(/([,;])/g,'\\$1').replace(/\r?\n/g,'\\n');
+
+// 書いたものの読みとり。先頭がふつうに使う形、うしろは「〜にする」ボタン
+const DOM=/^(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+(?:com|jp|net|org|io|me|co|app|dev|info|be|ly|gl|link|site|shop|page|gle|tv|edu|biz|xyz|online|store|blog|ai|us|uk|kr|cn|tw|fm|gg|cc|to)(?::\d+)?(?:[\/?#]\S*)?$/i;
+const host=u=>u.replace(/^https?:\/\//i,'').replace(/^www\./i,'').split(/[\/?#]/)[0];
+const TRACK=/^(utm_\w+|fbclid|gclid|yclid|igsh|igshid|mibextid|si|feature|ref_src)$/i;
+function short(u){const m=u.match(/^([^?#]*)\?([^#]*)(#.*)?$/);if(!m)return u;const q=m[2].split('&').filter(x=>!TRACK.test(x.split('=')[0]));return m[1]+(q.length?'?'+q.join('&'):'')+(m[3]||'')}
+function ways(s){
+  const t=s.trim(),n=t.normalize('NFKC'),raw={k:'raw',s,l:'書いた文字のまま',n:''};
+  if(!t)return[raw];
+  const url=(u,note)=>{const a=[{k:'url',s:u,l:'もとのURLにする',n:note||`🌐 読み取ると <b>${esc(host(u))}</b> が開きます。`}],c=short(u);
+    if(c!==u)a.push({k:'short',s:c,l:'短くする（点が大きくなる）',n:`🌐 読み取ると <b>${esc(host(u))}</b> が開きます。広告などの印（?〜）を取って短くしました。`});return a};
+  if(/^https?:\/\/[^\s]+$/i.test(t))return url(t);
+  if(/^https?:\/\/[^\s]+$/i.test(n)&&/^[ｈＨ]/.test(t))return[...url(n),raw];
+  if(DOM.test(n))return[...url('https://'+n,`🌐 読み取ると <b>${esc(host(n))}</b> が開きます（頭に https:// を付けました）。`),raw];
+  if(/^[^\s@<>"]+@[a-z0-9-]+(\.[a-z0-9-]+)+$/i.test(n))return[{k:'mail',s:'mailto:'+n,l:'メールを書く画面が開く形',n:'✉ 読み取ると、メールを書く画面が開きます。'},{...raw,l:'アドレスの文字だけにする'}];
+  const d=n.replace(/[‐‑–—−ー]/g,'-'),g=d.replace(/\D/g,'');
+  if(/^0[5789]0\d{8}$/.test(d)||/^0120\d{6}$/.test(d)||/^(0\d{1,4}[-( ]\d{1,4}[-) ]\d{3,4}|\(0\d{1,4}\) ?\d{1,4}-\d{4}|\+\d[\d -]{8,15})$/.test(d)&&g.length>=10&&g.length<=14)
+    return[{k:'tel',s:'tel:'+(d[0]==='+'?'+':'')+g,l:'電話の画面が開く形',n:'📞 読み取ると、電話をかける画面が開きます。'},{...raw,l:'番号の文字だけにする'}];
+  if(/^@[a-z0-9._]{2,30}$/i.test(n)){const a=n.slice(1);return[raw,{k:'ig',s:'https://www.instagram.com/'+a+'/',l:'Instagramを開くQRに',n:`📷 読み取ると、Instagramの ${esc(n)} が開きます。`},...(/^\w{2,15}$/.test(a)?[{k:'x',s:'https://x.com/'+a,l:'Xを開くQRに',n:`読み取ると、Xの ${esc(n)} が開きます。`}]:[])]}
+  const w=n.match(/(?:SSID|ネットワーク名|Wi-?Fi名)[ \t]*[:=]?[ \t]*(\S.*?)[ \t]*(?:\n|,|、|\/|[ \t])\s*(?:パスワード|PASS(?:WORD)?|暗号化キー|KEY|PW)[ \t]*[:=]?[ \t]*(\S+)/i);
+  if(w)return[raw,{k:'wifi',l:'📶 Wi-FiのQRにする',go:()=>{set({ws:w[1],wp:w[2]});setTab('wifi')}}];
+  const m=t.match(/https?:\/\/[^\s「」『』（）()<>、。]+/i);
+  if(m)return[{...raw,n:'文章とURLがいっしょに入っています。読み取ったあと、ページがすぐに開かないことがあります。'},{k:'only',s:m[0],l:'URLだけにする',n:`🌐 URLだけにしました。読み取ると <b>${esc(host(m[0]))}</b> が開きます。`}];
+  return[raw];
+}
+const LONG='内容が長すぎます';
 function content(){
-  if(mode==='text'){const s=$('txt').value;return s?{s,kind:'',file:'qrcode'}:{err:'上の欄に内容を入れると、ここにQRコードが出ます。'}}
+  if(mode==='text'){const t=$('txt').value;if(!t.trim())return{err:'上の欄に内容を入れると、ここにQRコードが出ます。'};
+    const W=ways(t),w=(way.t===t&&W.find(x=>x.k===way.k&&!x.go))||W[0];
+    return{s:w.s,kind:'',note:w.n,alt:W.filter(x=>x!==w),file:'qrcode',name:w.s.replace(/^(https?:\/\/(www\.)?|mailto:|tel:)/i,'').replace(/\s+/g,' ').slice(0,60)}}
   if(mode==='wifi'){
-    const ss=$('ws').value,pw=$('wp').value,t=$('wt').value;
+    const ss=$('ws').value,pw=$('wp').value,t=$('wt').value,W=[];
     if(!ss)return{err:'ネットワーク名（SSID）を入れると、ここにWi-FiのQRコードが出ます。'};
     if(t!=='nopass'&&!pw)return{err:'パスワードを入れてください（パスワードなしのWi-Fiなら「セキュリティの種類」を「なし」に）。'};
+    if(t==='WPA'&&pw.length<8)W.push(`パスワードが${pw.length}文字です。ふつうは8文字以上なので、打ちまちがいがないか見てください。`);
+    if(t!=='nopass'&&/[^\x20-\x7e]/.test(pw))W.push('パスワードに全角の文字が入っています。半角で入れてください。');
+    if(ss!==ss.trim()||(t!=='nopass'&&pw!==pw.trim()))W.push('頭かうしろに空白が入っています。');
     let s='WIFI:T:'+t+';S:'+escW(ss)+';';
     if(t!=='nopass')s+='P:'+escW(pw)+';';
     if($('wh').checked)s+='H:true;';
-    return{s:s+';',kind:'📶 読み取ると「'+ss+'」に接続できます（iPhone・Androidの標準カメラで読めます）',file:'qrcode-wifi'};
+    return{s:s+';',warn:W,kind:'📶 読み取ると「'+ss+'」に接続できます（iPhone・Androidの標準カメラで読めます）',file:'qrcode-wifi',name:ss};
   }
   const L=v('cl'),F=v('cf'),tel=v('ctel'),mail=v('cmail');
   if(!L&&!F&&!tel&&!mail)return{err:'名前・電話番号・メールアドレスのどれかを入れると、ここに連絡先のQRコードが出ます。'};
@@ -256,13 +356,13 @@ function content(){
   if(v('ckf'))ln.push('X-PHONETIC-FIRST-NAME:'+escV(v('ckf')));
   if(v('co'))ln.push('ORG:'+escV(v('co')));
   if(v('ct'))ln.push('TITLE:'+escV(v('ct')));
-  if(tel)ln.push('TEL;TYPE=CELL:'+tel.replace(/[^\d+\-()]/g,''));
+  if(tel)ln.push('TEL;TYPE=CELL:'+tel.normalize('NFKC').replace(/[‐‑–—−ー]/g,'-').replace(/[^\d+\-()]/g,''));
   if(mail)ln.push('EMAIL;TYPE=INTERNET:'+mail);
-  if(v('curl'))ln.push('URL:'+v('curl'));
+  if(v('curl'))ln.push('URL:'+(DOM.test(v('curl'))?'https://':'')+v('curl'));
   if(v('cadr'))ln.push('ADR:;;'+escV(v('cadr'))+';;;;');
   if(v('cnote'))ln.push('NOTE:'+escV(v('cnote')));
   ln.push('END:VCARD');
-  return{s:ln.join('\r\n'),kind:'👤 読み取ると「'+fn+'」を連絡先に登録できます',file:'qrcode-contact'};
+  return{s:ln.join('\r\n'),kind:'👤 読み取ると「'+fn+'」を連絡先に登録できます',file:'qrcode-contact',name:fn};
 }
 // 色の明るさとコントラスト比（WCAGの計算式）
 function lum(hex){const c=[1,3,5].map(i=>parseInt(hex.substr(i,2),16)/255).map(x=>x<=0.03928?x/12.92:Math.pow((x+0.055)/1.055,2.4));return .2126*c[0]+.7152*c[1]+.0722*c[2]}
@@ -274,41 +374,151 @@ function checkColor(){
   else{t=(r<7?'△ 読み取れますが、もう少し差をつけると安心です。':'✅ 読み取りやすい色です。');ng=false}
   w.className=ng?'ng':'';
   w.innerHTML=`色の差（コントラスト比） <b>${r.toFixed(1)}</b>：1 <button type="button" class="i" data-tip="点と背景の明るさの差です。大きいほど読み取りやすく、7以上なら安心、4より小さいと読み取れないことがあります。白地に黒は21です。" aria-label="説明">i</button> ${t}`;
+  $('cng').hidden=!ng;$('cng').textContent=ng?t:'';
 }
-function draw(){
-  const c=$('qr'),r=content();
-  $('btns').hidden=$('info').hidden=$('kind').hidden=$('cwarn').hidden=c.hidden=true;$('msg').hidden=false;last=null;
-  if(r.err){$('msg').textContent=r.err;return}
-  const s=r.s,bytes=[...new TextEncoder().encode(s)];
-  const q=QR.encode(bytes,+$('ecl').value);
-  if(!q){$('msg').textContent=`内容が長すぎます（いま${bytes.length}バイト）。${$('ecl').value!=='0'?'文章を短くするか、「読み取りやすさ」を低（L）にしてください。':'文章を短くしてください（最大2953バイト）。'}日本語は1文字=約3バイトです。`;return}
-  const total=q.size+QUIET*2,scale=Math.max(1,Math.round(+$('px').value/total)),w=total*scale;
-  c.width=c.height=w;c.style.width=Math.min(w,320)+'px';
-  const g=c.getContext('2d');g.fillStyle=$('bg').value;g.fillRect(0,0,w,w);g.fillStyle=$('fg').value;
+// 下の文字を1〜2行に分けて、はばに入る大きさをきめる
+const FONT='-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif';
+function fit(g,t,w,max){
+  let one=max;const W=(x,z)=>{g.font=`700 ${z}px ${FONT}`;return g.measureText(x).width};
+  while(one>4&&W(t,one)>w)one--;
+  if(one>=max*.7||[...t].length<6)return{z:one,l:[t]};
+  const c=[...t];let best=null;
+  for(let i=2;i<c.length-1;i++){const a=c.slice(0,i).join('').trim(),b=c.slice(i).join('').trim();if(/^[、。ー！？）」ぁぃぅぇぉっゃゅょ]/.test(b))continue;
+    const m=Math.max(W(a,100),W(b,100))*(/[ 　]/.test(c[i]+c[i-1])?.8:/[a-z0-9]{2}/i.test(c[i-1]+c[i])?1.3:1);if(!best||m<best.m)best={m,a,b}}
+  if(!best)return{z:one,l:[t]};
+  let z=max;while(z>4&&Math.max(W(best.a,z),W(best.b,z))>w)z--;
+  return{z,l:[best.a,best.b]};
+}
+function paint(q,px){
+  const total=q.size+QUIET*2,scale=Math.max(1,Math.round(px/total)),w=total*scale,c=document.createElement('canvas'),g=c.getContext('2d'),cap=v('cap'),mk=v('mk');
+  let f=null,h=0;if(cap){f=fit(g,cap,w*.9,Math.round(w*.1));h=Math.round(f.z*1.3*f.l.length+w*.04)}
+  c.width=w;c.height=w+h;
+  g.fillStyle=$('bg').value;g.fillRect(0,0,w,w+h);g.fillStyle=$('fg').value;
   for(let y=0;y<q.size;y++)for(let x=0;x<q.size;x++)if(q.modules[y][x])g.fillRect((x+QUIET)*scale,(y+QUIET)*scale,scale,scale);
-  $('nch').textContent=[...s].length;$('nby').textContent=bytes.length;$('ver').textContent=q.version;
-  $('kind').textContent=r.kind;$('kind').hidden=!r.kind;
-  checkColor();$('cwarn').hidden=false;
-  $('msg').hidden=true;c.hidden=$('info').hidden=$('btns').hidden=false;last=r;
+  g.textAlign='center';g.textBaseline='middle';
+  if(mk){let n=Math.min(15,Math.floor(q.size*.2));if(n%2===0)n--;const z=n*scale,o=(w-z)/2;
+    g.fillStyle=$('bg').value;g.fillRect(o,o,z,z);g.fillStyle=$('fg').value;
+    let k=z*.86;g.font=`700 ${k}px ${FONT}`;const m=g.measureText(mk).width;if(m>z*.92)k*=z*.92/m;g.font=`700 ${k}px ${FONT}`;g.fillText(mk,w/2,w/2+k*.05)}
+  if(f){g.fillStyle=$('fg').value;g.font=`700 ${f.z}px ${FONT}`;f.l.forEach((t,i)=>g.fillText(t,w/2,w-QUIET*scale*.35+f.z*1.3*(i+.5)))}
+  return c;
 }
+const need=q=>Math.max(2,Math.ceil((q.size+QUIET*2)*.1)/2); // 1つの点が0.5mmより小さくならない大きさ(cm)
+let cv=null;
+function draw(){
+  if(hold)return;
+  const r=content(),mk=!!v('mk');
+  $('qv').hidden=$('info').hidden=$('kind').hidden=$('cwarn').hidden=$('cng').hidden=true;$('msg').hidden=false;last=null;curQ=null;
+  $('cp').disabled=true;$('fixn').innerHTML='';looks();
+  if(r.err){$('msg').textContent=r.err;hist();return}
+  notes(r);
+  const s=r.s,bytes=[...new TextEncoder().encode(s)],e=mk?3:+$('ecl').value;
+  const q=QR.encode(bytes,e,undefined,mk?3:1);
+  if(!q){$('msg').textContent=`${LONG}（いま${bytes.length}バイト）。${mk?'「真ん中のマーク」を「なし」にするか、文章を短くしてください。':e?'文章を短くするか、「くわしい設定」の「読み取りやすさ」を低（L）にしてください。':'文章を短くしてください（最大2953バイト）。'}日本語は1文字=約3バイトです。`;hist();return}
+  curQ=q;cv=paint(q,+$('px').value);$('im').src=cv.toDataURL('image/png');
+  $('nch').textContent=[...s].length;$('nby').textContent=bytes.length;$('ver').textContent=q.version;
+  $('kind').innerHTML=(r.kind?esc(r.kind)+'<br>':'')+`<span class="note">印刷するなら <b>${need(q)}cm</b> 以上がめやすです。</span>`;$('kind').hidden=false;
+  checkColor();$('cwarn').hidden=false;$('cp').disabled=false;
+  $('msg').hidden=true;$('qv').hidden=$('info').hidden=false;last=r;
+  const F=file();$('sh').hidden=IOS||!canS(F);$('dl').textContent=IOS&&canS(F)?'保存・送る':'⬇ 画像を保存';
+  hist();
+}
+function notes(r){
+  const b=$('fixn');let h='';(r.warn||[]).forEach(w=>h+=`<p class="w">⚠ ${esc(w)}</p>`);if(r.note)h+=`<p>${r.note}</p>`;
+  if(r.alt&&r.alt.length)h+='<div class="c">'+r.alt.map(a=>`<button type="button" class="sb m" data-w="${a.k}">${esc(a.l)}</button>`).join('')+'</div>';
+  b.innerHTML=h;
+}
+$('fixn').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;const t=$('txt').value,w=ways(t).find(x=>x.k===b.dataset.w);if(!w)return;if(w.go){w.go();return}way={t,k:w.k};draw()};
+// 欄に値を入れる（共通の保存にも伝わるように input を出す）
+function set(o){hold=true;for(const k in o){const el=$(k);if(!el)continue;if(el.type==='checkbox')el.checked=!!o[k];else el.value=o[k];['input','change'].forEach(t=>el.dispatchEvent(new Event(t,{bubbles:true})))}hold=false;size();draw()}
+
+// ----- 下の文字・マーク・色のボタン -----
+const CAPS={text:['くわしくはこちら','LINE追加はこちら','フォローしてね','アンケート','メニュー','参加申し込み'],wifi:['Wi-Fi','Free Wi-Fi','Wi-Fi ご自由にどうぞ'],card:['連絡先','はじめまして！']};
+const MKS=['','💬','📷','📶','🎵','❤️','⭐','🍴'];
+$('mks').innerHTML=MKS.map(m=>`<button type="button" class="sb" data-m="${m}">${m||'なし'}</button>`).join('')+'<input type="text" id="mk" maxlength="8" autocomplete="off" placeholder="自分で" aria-label="真ん中のマーク（絵文字か1〜2文字）">';
+function looks(){
+  const c=CAPS[mode].slice(),x=v('cap'),n=mode==='wifi'&&v('ws');if(n)c.unshift('Wi-Fi：'+n.slice(0,30));
+  $('cps').innerHTML=c.map(t=>`<button type="button" class="sb${t===x?' on':''}" data-t="${esc(t)}">${esc(t)}</button>`).join('');
+  $('mks').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.m===v('mk')));
+  $('preset').querySelectorAll('button').forEach(b=>{const o=b.dataset.c===$('fg').value+','+$('bg').value;b.style.borderColor=o?'var(--accent)':'';b.style.fontWeight=o?'700':''});
+}
+$('cps').onclick=e=>{const b=e.target.closest('button');if(b)set({cap:v('cap')===b.dataset.t?'':b.dataset.t})};
+$('mks').addEventListener('click',e=>{const b=e.target.closest('button');if(b)set({mk:b.dataset.m})});
+$('preset').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const[f,g]=b.dataset.c.split(',');set({fg:f,bg:g})});
+
+// ----- 前に作ったQR -----
+const ICON={text:'🔗',wifi:'📶',card:'👤'},same=(a,b)=>a.m===b.m&&a.s===b.s;
+function snap(){const o={m:mode,n:last.name,s:mode==='wifi'?v('ws'):last.s,fg:$('fg').value,bg:$('bg').value,cap:v('cap'),mk:v('mk')};
+  if(mode==='text'){o.t=$('txt').value;if(way.t===o.t)o.w=way.k}
+  else if(mode==='wifi'){o.f={ws:$('ws').value,wt:$('wt').value,wh:$('wh').checked?1:0};if(D.k)o.p=$('wp').value}
+  else{o.f={};CF.forEach(i=>o.f[i]=$(i).value)}return o}
+function used(){if(!last||off())return;const o=snap();D.h=[o,...D.h.filter(x=>!same(x,o))].slice(0,12);save();hist()}
+function hist(){const n=last?{m:mode,s:mode==='wifi'?v('ws'):last.s}:null,L=D.h.map((x,i)=>[x,i]).filter(([x])=>!(n&&same(x,n))),N=all?L.length:3;$('hb').hidden=!L.length;
+  $('hs').innerHTML=L.slice(0,N).map(([x,i])=>`<div class="hr"><button type="button" data-i="${i}">${ICON[x.m]||''} ${esc(x.cap?x.cap+' — '+x.n:x.n)}</button><button type="button" data-x="${i}" aria-label="これを消す">×</button></div>`).join('')+(bin?`<button type="button" class="sb m" data-u="1">「${esc(bin.o.n.slice(0,20))}」を消しました。元にもどす</button>`:'');
+  if(bin)$('hb').hidden=false;
+  $('hm').hidden=L.length<=3;$('hm').textContent=all?'たたむ':`ほかの${L.length-3}こも見る`}
+let bin=null;
+$('hm').onclick=()=>{all=!all;hist()};
+$('hs').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.u){D.h.splice(bin.i,0,bin.o);bin=null;save();hist();return}
+  if(b.dataset.x){const i=+b.dataset.x;bin={o:D.h[i],i};D.h.splice(i,1);save();hist();return}
+  bin=null;const x=D.h[+b.dataset.i];if(!x)return;const o={fg:x.fg,bg:x.bg,cap:x.cap||'',mk:x.mk||''};
+  if(x.m==='text'){o.txt=x.t;way={t:x.t,k:x.w||''}}else Object.assign(o,x.f);
+  if(x.m==='wifi')o.wp=x.p||'';
+  hold=true;setTab(x.m);tabSave(x.m);set(o);more();
+  if(x.m==='wifi'&&!x.p&&$('wt').value!=='nopass')$('wp').focus();else $('qrbox').scrollIntoView({block:'nearest'})};
+
+// ----- 保存・共有・見せる・印刷 -----
+const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1;
+const canS=F=>{try{return !!(navigator.canShare&&navigator.canShare({files:[F]}))}catch(e){return false}};
+function file(){const b=atob($('im').src.split(',')[1]),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new File([u],(last?last.file:'qrcode')+'.png',{type:'image/png'})}
+async function share(){const F=file();used();try{await navigator.share({files:[F]})}catch(e){}}
+$('dl').onclick=()=>{if(!last)return;if(IOS&&canS(file())){share();return}
+  const a=document.createElement('a');a.download=last.file+'.png';a.href=$('im').src;document.body.appendChild(a);a.click();a.remove();used();
+  $('dl').textContent='✓ 保存しました';setTimeout(()=>$('dl').textContent='⬇ 画像を保存',1800)};
+$('sh').onclick=()=>{if(last)share()};
+$('cp').onclick=async()=>{const b=$('cp'),t0='内容をコピー';try{await navigator.clipboard.writeText(last?last.s:'');b.textContent='コピー済み'}catch{b.textContent='失敗'}setTimeout(()=>b.textContent=t0,1500)};
+let lock=null;
+const wake=async()=>{try{lock=await navigator.wakeLock.request('screen')}catch(e){}};
+$('bg1').onclick=$('im').onclick=()=>{if(!last)return;$('bi').src=paint(curQ,1024).toDataURL('image/png');$('bt').textContent=v('cap')?'':last.name;$('big').style.background=$('bg').value;$('big').showModal();used();wake()};
+$('bc').onclick=()=>$('big').close();$('bi').onclick=()=>$('big').close();
+$('big').addEventListener('close',()=>{if(lock){lock.release().catch(()=>{});lock=null}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&$('big').open)wake()});
+// A4（ふち10mm）に、すき間6mmでならべたときの数
+function count(){const c=paint(curQ,256),h=D.z*10*c.height/c.width;return D.n?1:Math.max(1,Math.floor((190+6)/(D.z*10+6))*Math.floor((275+6)/(h+6)))}
+function prn(){const n=need(curQ),B=(a,on,k)=>a.map(([x,t])=>`<button type="button" class="sb${x===on?' on':''}" data-${k}="${x}">${t}</button>`).join('');
+  $('pz').innerHTML=B([2,3,4,5,8,15].map(x=>[x,x+'cm']),D.z,'z');$('pn').innerHTML=B([[1,'1つだけ'],[0,'A4いっぱいに']],D.n,'n');
+  $('pw').innerHTML=(D.n?`${D.z}cmのQRコードを1つ印刷します。`:`A4の用紙1枚に <b>${count()}こ</b> ならびます。`)+(D.z<n?`<br><span style="color:#b91c1c">⚠ この内容は点が細かいので、${n}cm以上にすると読み取りやすいです。</span>`:'')}
+$('pb').onclick=()=>{if(last){prn();$('pd').showModal()}};
+$('pd').addEventListener('click',e=>{const b=e.target.closest('[data-z],[data-n]');if(!b)return;if(b.dataset.z)D.z=+b.dataset.z;else D.n=+b.dataset.n;save();prn()});
+$('pg').onclick=async()=>{const u=paint(curQ,1024).toDataURL('image/png');$('pr').innerHTML=`<img src="${u}" style="width:${D.z*10}mm" alt="">`.repeat(count());$('pd').close();used();
+  await Promise.all([...$('pr').children].map(i=>i.decode?i.decode().catch(()=>{}):0));print()};
+document.querySelectorAll('#pd .close').forEach(b=>b.onclick=()=>$('pd').close());
+
+// ----- 入力らん -----
+function size(){const t=$('txt');t.style.height='66px';if(t.scrollHeight>66)t.style.height=Math.min(t.scrollHeight+4,180)+'px';const h=!!t.value;$('cl0').hidden=!h&&!gone;$('cl0').textContent=h?'消す':'元にもどす'}
+// 中身を入れかえるときは、前のQR用の「下の文字」とマークもいっしょに外す（もどすと、いっしょにもどる）
+const now=()=>({txt:$('txt').value,cap:v('cap'),mk:v('mk')});
+$('cl0').onclick=()=>{if($('txt').value){gone=now();set({txt:'',cap:'',mk:''})}else{const g=gone;gone='';set(g)}};
+$('ps').onclick=async()=>{let x='';try{x=await navigator.clipboard.readText()}catch(e){$('txt').focus();$('fixn').innerHTML='<p>ここからは貼り付けられませんでした。上の枠を長押しして「ペースト」を選んでください。</p>';return}
+  if(!x.trim()){$('fixn').innerHTML='<p>コピーした文字がありません。先にURLなどをコピーしてください。</p>';return}
+  const o=now();if(o.txt&&o.txt!==x)set({txt:x,cap:'',mk:''});else set({txt:x})};
+function more(){if(CF.some(i=>!['cl','cf','ctel','cmail'].includes(i)&&$(i).value))$('cm').open=true}
 function setTab(p){
-  if(!$(p))p='text';mode=p;
+  if(!CAPS[p])p='text';mode=p;
   document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x.dataset.p===p));
   document.querySelectorAll('.pane').forEach(x=>x.classList.toggle('on',x.id===p));
-  $('cp').textContent=p==='wifi'?'接続情報をコピー':'内容をコピー';
-  draw();
+  size();draw();
 }
-document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{setTab(b.dataset.p);
-  try{if(localStorage.getItem('bt-memo-off')!=='1')localStorage.setItem(TABKEY,b.dataset.p)}catch(e){}});
+const tabSave=p=>{D.tab=p;save()};
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{const p=b.dataset.p;if(p===mode)return;D.l={...D.l,[mode]:[v('cap'),v('mk')]};const[c,m]=D.l[p]||['',''];hold=true;setTab(p);set({cap:c,mk:m});tabSave(p)});
 $('wshow').addEventListener('change',()=>$('wp').type=$('wshow').checked?'text':'password');
-$('preset').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const[f,g]=b.dataset.c.split(',');
-  $('fg').value=f;$('bg').value=g;['fg','bg'].forEach(id=>$(id).dispatchEvent(new Event('input',{bubbles:true})));draw()});
-$('dl').onclick=()=>{const a=document.createElement('a');a.download=(last?last.file:'qrcode')+'.png';a.href=$('qr').toDataURL('image/png');document.body.appendChild(a);a.click();a.remove()};
-$('cp').onclick=async()=>{const b=$('cp'),t0=b.textContent;try{await navigator.clipboard.writeText(last?last.s:'');b.textContent='コピー済み'}catch{b.textContent='失敗'}setTimeout(()=>b.textContent=t0,1500)};
-document.querySelector('main').addEventListener('input',e=>{if(e.target.matches('input,textarea'))draw()});
+$('wk').checked=!!D.k;
+$('wk').addEventListener('change',()=>{D.k=$('wk').checked?1:0;if(!D.k)D.h.forEach(x=>delete x.p);else if(mode==='wifi')D.h.forEach(x=>{if(x.m==='wifi'&&x.s===v('ws')&&$('wp').value)x.p=$('wp').value});save()});
+document.querySelector('main').addEventListener('input',e=>{if(e.target.id==='txt'&&!hold){gone='';size()}if(e.target.matches('input,textarea'))draw()});
 document.querySelector('main').addEventListener('change',e=>{if(e.target.matches('select,input[type=checkbox],input[type=color]'))draw()});
-let t0='text';try{if(localStorage.getItem('bt-memo-off')!=='1')t0=localStorage.getItem(TABKEY)||'text'}catch(e){}
-setTab(t0);
+setTab(D.tab||'text');
+// 共通の「前回の入力」がもどったあとに、かくれている項目をひらく。残したパスワードももどす
+addEventListener('load',()=>{more();size();if(D.k&&v('ws')&&!$('wp').value){const x=D.h.find(x=>x.m==='wifi'&&x.s===v('ws')&&x.p);if(x){$('wp').value=x.p;draw()}}});
 </script>
 <script src="../common.js"></script>
 </body>
