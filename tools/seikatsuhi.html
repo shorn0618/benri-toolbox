@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>一人暮らしの生活費シミュレーション｜1か月の予算と手取りに対する割合 | べんりツール箱</title>
-<meta name="description" content="家賃・食費・水道光熱費・通信費などを入れるだけで、一人暮らしの1か月の生活費の合計、手取り（仕送り・バイト代・奨学金）に対する割合、毎月の残りと1年でたまる金額がわかる無料のシミュレーション。家賃は手取りの何割か、赤字になる項目の見直しのヒント、手取りから予算を作るボタンつき。入力はブラウザ内だけで処理します。">
+<title>一人暮らしの生活費シミュレーション｜手取りと家賃から1か月の予算を自動で | べんりツール箱</title>
+<meta name="description" content="手取り（仕送り・バイト代）と家賃を入れるだけで、食費・光熱費・交際費など残りの予算を自動で配分する無料の生活費シミュレーション。毎月の残り、家賃の割合、1年でたまる金額がすぐわかり、部屋ごとの比較や、おこづかい帳とつないで「今月あといくら」の確認も可能。大学生の平均も見られます。入力はブラウザ内だけで処理します。">
 <link rel="stylesheet" href="../style.css">
 <style>
 .lbl{display:flex;align-items:center;gap:6px;font-size:.85rem;color:var(--sub);margin:0 0 2px}
@@ -48,32 +48,84 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 .hint li{background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:8px 10px;font-size:.9rem;line-height:1.6}
 .hint li.ok{background:#ecfdf5;border-color:#a7f3d0}
 .hint:empty{display:none}
+[hidden]{display:none!important}
+.stk .res{position:sticky;top:6px;z-index:5;margin:0 0 10px;padding:8px 14px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.stk .res .big{font-size:1.7rem;font-variant-numeric:tabular-nums}
+.stk .res .sub{font-size:.82rem;line-height:1.5;margin:0}
+.fst{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;margin:0 0 4px}
+.fst input{min-width:0;font-size:16px;padding:11px 12px;border:1.5px solid #cbd5e1;border-radius:12px;background:#fff;color:var(--text)}
+.fst button{min-height:46px;min-width:64px;font-weight:700}
+.fst-n{display:flex;align-items:center;gap:6px;font-size:.8rem;color:var(--sub);margin:0 0 10px;line-height:1.5}
+.it .uw input{width:100%;min-width:0;min-height:44px;padding-right:2em;text-align:right;font-size:16px;font-variant-numeric:tabular-nums}
+.it.au input{background:#f0fdf4;color:#047857}
+.it .nm em{font-style:normal;font-size:.72rem;font-weight:700;color:#047857;background:#ecfdf5;border-radius:999px;padding:1px 7px;margin-left:4px;white-space:nowrap}
+.it .nm small{font-size:.78rem;color:var(--sub);font-weight:400;margin-left:2px}
+#fp{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:8px;display:grid;gap:6px;margin-top:-2px}
+#fp .c{display:flex;flex-wrap:wrap;gap:5px}
+#fp button:not(.i){flex:1 1 auto;min-width:46px;min-height:42px;padding:4px 7px;font-size:.88rem;font-weight:600;white-space:nowrap;background:#fff;color:var(--text);border:1px solid var(--line)}
+#fp button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+#fp p{margin:0;font-size:.8rem;color:var(--sub);line-height:1.6}
+details.mi summary,.now summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:6px;font-weight:700;font-size:.9rem;color:var(--accent);list-style:none}
+details.mi summary::-webkit-details-marker,.now summary::-webkit-details-marker{display:none}
+details.mi[open] summary{display:none}
+#tm2{margin:4px 0 10px}
+#tm2,#tmpl{width:100%;min-height:48px;font-weight:700;font-size:1rem}
+.tool{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tool .ghost{min-height:40px;background:#fff;color:var(--sub);border-color:var(--line);font-size:.86rem;padding:6px 12px}
+#fit{margin:0 0 12px;width:100%;min-height:46px;font-weight:700;background:#b91c1c}
+.now{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:2px 14px;margin:0 0 10px}
+.now summary{color:var(--text);font-weight:600;justify-content:space-between}
+.now summary b{color:#047857;font-size:1.05rem}.now summary.ov b{color:#b91c1c}
+.now summary::after{content:"くわしく ▾";color:var(--accent);font-size:.78rem;white-space:nowrap}
+.now[open] summary::after{content:"とじる ▴"}
+.now .g{border-top:1px solid var(--line);padding:7px 0;font-size:.88rem}
+.now .g div{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.now .g small{color:var(--sub);font-size:.78rem}
+.now .g u{display:block;height:6px;border-radius:999px;background:#f3f4f6;overflow:hidden;margin-top:4px}
+.now .g u i{display:block;height:100%;background:#6ee7b7}.now .g.ov u i{background:#fca5a5}.now .g.ov b{color:#b91c1c}
+.now p{font-size:.8rem;color:var(--sub);margin:4px 0 8px;line-height:1.6}
+.pl{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin:8px 0}
+.pl input{width:100%;min-width:0;font-size:16px;font-weight:700;border:1px solid var(--line);border-radius:8px;padding:8px 9px;background:#fff;color:var(--text)}
+.pl .v{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:.88rem;margin:6px 0;align-items:baseline}
+.pl .v b{font-size:1.1rem;color:#047857}.pl .v b.m{color:#b91c1c}
+.pl .b{display:flex;gap:6px}.pl .b button{flex:1;min-height:42px;font-size:.88rem;background:#fff;color:var(--accent);border:1px solid var(--line);font-weight:700}
+.pl .b button+button{flex:0 0 72px;color:var(--sub)}
+#kp{width:100%;min-height:46px;font-weight:700}
+#toast{position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));max-width:480px;margin:0 auto;background:#1f2328;color:#fff;border-radius:14px;padding:8px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;z-index:50;font-size:.9rem;line-height:1.5;min-height:52px}
+#toast button{background:#fff;color:#1f2328;font-weight:700;min-height:40px;flex:none}
 </style>
 </head>
 <body>
 <header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
 <main>
 <div class="h1row"><h1>一人暮らしの生活費シミュレーション</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
-<p class="lead">1か月の収入と、家賃・食費・光熱費などの予算を入れると、生活費の合計、収入に対する割合、毎月の残りがわかります。入力内容は送信されません。</p>
+<p class="lead">手取りと家賃を入れて「おまかせ」を押すと、食費や光熱費など、残りの予算ができあがります。毎月いくら残るか、家賃が高すぎないかもすぐわかります！ 入力内容は送信されません。</p>
 
-<p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
+<div class="stk">
+<div class="res" id="res"><div class="lb"><span id="r-lb">毎月の残り</span> <button type="button" class="i" data-tip="収入の合計から支出の合計を引いたお金です。マイナスのときは、毎月足りない（赤字）ということです。" aria-label="説明">i</button></div>
+  <div class="big" id="r-big">—</div><div class="sub" id="r-sub"></div></div>
+<details class="now" id="now" hidden><summary id="now-s"></summary><div id="now-b"></div></details>
+<div class="fst"><input id="ql" type="text" data-nosave enterkeyhint="done" autocomplete="off" placeholder="例: 手取り18万 家賃6万" aria-label="まとめて書く"><button type="button" id="qg">入れる</button></div>
+<button type="button" id="tm2" hidden>✨ 残りはおまかせで予算を作る</button>
+<p class="fst-n" id="fn"><span>続けて書くだけでもOK。下のらんに直接でもOK</span> <button type="button" class="i" data-tip="「バイト8万 仕送り5万 家賃5万5千 スマホ3000」のように、名前と金額を続けて書いて「入れる」を押すと、合うらんに入ります。「電気4000 ガス3000」は水道光熱費に合わせて入ります。「保険 年12000」のように「年」と書くと、12でわって1か月分にします。" aria-label="説明">i</button></p>
 <div class="opts">
   <p class="sec-t">💴 1か月の収入（手取り） <button type="button" class="i" data-tip="1か月に自由に使えるお金です。給料なら、税金や社会保険料を引かれたあとの「手取り」を入れます。学生なら、仕送り・バイト代・奨学金などを分けて入れられます。" aria-label="説明">i</button></p>
   <div class="items" id="inc"></div>
+  <details class="mi" id="mi"><summary>＋ 奨学金・そのほかの収入</summary><div class="items" id="inc2"></div></details>
   <div class="tot"><span>収入の合計</span><span id="inc-t">0円</span></div>
 </div>
-
 <div class="opts">
-  <p class="sec-t">🧾 1か月の支出（予算） <button type="button" class="i" data-tip="1か月にかかるお金や、使う予定のお金です。年に1回のもの（保険料・更新料など）は12でわって入れます。下の線は、収入の何%かを表しています。" aria-label="説明">i</button></p>
-  <div class="qbtn"><button type="button" id="tmpl">手取りから予算を作る</button><button type="button" id="clr" class="ghost" style="background:#fff;color:var(--sub);border-color:var(--line)">空にする</button>
-    <button type="button" class="i" data-tip="「手取りから予算を作る」を押すと、収入の合計をもとに、家賃30%・食費15%・貯金15%などの配分の例で支出の欄をうめます（100円未満は切り捨て、5%ほどは残りになります。入れたあとに自由に直せます）。すでに入れた支出は上書きします。" aria-label="説明">i</button></div>
+  <p class="sec-t">🧾 1か月の支出（予算） <button type="button" class="i" data-tip="1か月にかかるお金や、使う予定のお金です。家賃など決まっているものだけ入れて「おまかせ」を押すと、残りがうまります。下の線は、収入の何%かを表しています。" aria-label="説明">i</button></p>
+  <button type="button" id="tmpl">✨ 残りはおまかせで予算を作る</button>
+  <div class="tool"><button type="button" class="ghost" id="avg">大学生の平均を入れる</button><button type="button" id="clr" class="ghost">空にする</button>
+    <button type="button" class="i" data-tip="「おまかせ」は、入れた金額はそのままにして、空いているらんを、家賃30%・食費15%・貯金15%などの配分の例でうめます（5%ほどは残します）。緑の「おまかせ」のらんは、収入や家賃を変えると自動で合わせなおします。自分で直すと、その金額で決まりになります。使わないものは0と入れてください。「大学生の平均」は、全国大学生協連の第61回学生生活実態調査（2025年）の、一人暮らしの学生の金額です。" aria-label="説明">i</button></div>
   <div class="items" id="exp"></div>
   <div class="tot"><span>支出の合計</span><span id="exp-t">0円</span></div>
 </div>
+<p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。「6万」「60,000」のどちらでも入ります。</p>
 <p id="msg" aria-live="polite"></p>
+<button type="button" id="fit" hidden></button>
 
-<div class="res" id="res"><div class="lb"><span id="r-lb">毎月の残り</span> <button type="button" class="i" data-tip="収入の合計から支出の合計を引いたお金です。マイナスのときは、毎月足りない（赤字）ということです。" aria-label="説明">i</button></div>
-  <div class="big" id="r-big">—</div><div class="sub" id="r-sub"></div></div>
 <div class="stats">
   <div class="stat"><div class="l">生活費の合計 <button type="button" class="i" data-tip="支出のうち、「貯金（先取り）」をのぞいた、1か月の生活にかかるお金の合計です。" aria-label="説明">i</button></div><div class="n" id="s-live">—</div></div>
   <div class="stat"><div class="l">家賃の割合 <button type="button" class="i" data-tip="収入の合計に対する、家賃（管理費・共益費こみ）の割合です。「家賃は手取りの3分の1（約33%）まで」がよく言われるめやすです。" aria-label="説明">i</button></div><div class="n" id="s-rent">—</div></div>
@@ -83,28 +135,36 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 <div class="sbar" id="sbar" hidden></div>
 <div class="blg" id="blg"></div>
 
+</div>
 <h2 class="sub">項目ごとの内訳 <button type="button" class="i" data-tip="支出の項目ごとの金額と、収入に対する割合、1年に直した金額です。多い順に並べています。" aria-label="説明">i</button></h2>
 <div class="tw"><table><thead><tr><th>項目</th><th>1か月</th><th>収入の%</th><th>1年</th></tr></thead><tbody id="tb"><tr><td colspan="4">収入と支出を入れると表示します</td></tr></tbody></table></div>
 
 <h2 class="sub">見直しのヒント <button type="button" class="i" data-tip="入れた金額から、気をつけたいところや、見直すと効果が大きいところを出します。" aria-label="説明">i</button></h2>
 <ul class="hint" id="tips"><li class="ok">収入と支出を入れると、ここにヒントが出ます。</li></ul>
 
+<h2 class="sub">くらべる <button type="button" class="i" data-tip="いまの金額を、名前をつけて残せます。「家賃5万の部屋」と「家賃7万の部屋」のように、条件を変えた形を10こまで残して、毎月の残りをくらべられます。この端末の中だけに残ります。" aria-label="説明">i</button></h2>
+<button type="button" class="ghost" id="kp">＋ いまの金額を残して、別の部屋とくらべる</button>
+<div id="pls"></div>
+<p class="note" id="oko">使った分を<a href="okozukai.html">おこづかい帳</a>につけると、このページの上に「今月あといくら使えるか」が出ます。</p>
+
 <div class="ad">広告スペース</div>
 <section class="guide">
 <h2>使い方</h2>
-<p>このツールは、一人暮らしの<b>1か月の生活費</b>をシミュレーションします。まず<b>収入</b>の欄に、仕送り・バイト代・給料（手取り）・奨学金など、1か月に使えるお金を入れます。次に<b>支出</b>の欄に、家賃・食費・水道光熱費・通信費などの予算を入れると、合計と<mark class="t">収支</mark>（毎月の残り）、収入に対する割合がすぐに出ます。どこから決めればいいかわからないときは、<b>手取りから予算を作る</b>を押すと、配分の例で支出の欄をうめられます。</p>
+<p>このツールは、一人暮らしの<b>1か月の生活費</b>をシミュレーションします。<b>収入</b>（仕送り・バイト代・給料の手取りなど）と<b>家賃</b>を入れて、<b>残りはおまかせで予算を作る</b>を押すと、食費や光熱費など空いているらんがうまり、<mark class="t">収支</mark>（毎月の残り）が上に大きく出ます。<mark class="k">自分で入れた金額はそのままで、緑の「おまかせ」のらんだけが、収入や家賃に合わせて変わります。</mark>「手取り18万 家賃6万 スマホ3000」と続けて書いて入れることもできます。</p>
+<p>金額のらんを押すと、よくある金額のボタンや<b>＋1,000</b>・<b>−1,000</b>、大学生の平均が出ます。部屋を迷っているときは、<b>いまの金額を残して</b>から家賃を変えると、毎月の残りを部屋ごとにくらべられます。<a href="okozukai.html">おこづかい帳</a>に使った分をつけている人は、予算とくらべて「今月あといくら」もわかります。</p>
 <p>いちばん大きな支出になりやすいのが<mark class="t">家賃</mark>です。<mark class="k">「家賃は手取りの3分の1まで」</mark>がよく言われるめやすで、それより高いと、食費や貯金にまわすお金が少なくなります。家賃は一度決めると、引っ越すまで毎月かかり続けるので、部屋探しの前にこのツールで無理のない金額を確かめておくと安心です。管理費・共益費も家賃にふくめて入れましょう。</p>
 <p>年に1回や数か月に1回かかるお金も忘れずに入れましょう。たとえば火災保険・更新料・帰省の交通費・家電の買いかえなどは、<mark class="k">1年分を12でわって毎月の支出に入れておく</mark>と、急な出費で赤字になりにくくなります。貯金をしたいときは「貯金（先取り）」の欄に毎月の額を入れると、使う前に取り分けた形で計算できます。</p>
-<p><mark class="t">固定費</mark>（家賃・通信費・サブスク・保険など毎月同じ額のもの）は、一度見直すとその後ずっと節約になります。スマホを格安プランにする、使っていないサブスクをやめるだけで、年に数万円変わることもあります。引っ越しの初期費用や家電の電気代、給料の手取り額は、関連ツールでくわしく計算できます。入力した内容はこのページの中だけで計算され、外に送られることはありません。</p>
+<p><mark class="t">固定費</mark>（家賃・通信費・サブスク・保険など毎月同じ額のもの）は、一度見直すとその後ずっと節約になります。スマホを格安プランにする、使っていないサブスクをやめるだけで、年に数万円変わることもあります。「大学生の平均」は、全国大学生活協同組合連合会「第61回学生生活実態調査」（2025年）の、一人暮らしをする学生の1か月の金額です（100円未満は四捨五入。住居費には光熱・水道費がふくまれるため、家賃のらんにまとめて入れています）。引っ越しの初期費用や家電の電気代、給料の手取り額は、関連ツールでくわしく計算できます。入力した内容はこのページの中だけで計算され、外に送られることはありません。</p>
 </section>
 <div id="related"></div>
 </main>
 <dialog id="howto" class="help">
   <h2>かんたん使い方</h2>
-  <ol><li>1か月の収入（仕送り・バイト代・給料の手取りなど）を入れます。</li><li>家賃・食費・光熱費などの支出を入れます（「手取りから予算を作る」も使えます）。</li><li>毎月の残り、家賃の割合、項目ごとの内訳と見直しのヒントが出ます。</li></ol>
+  <ol><li>収入（手取り・仕送りなど）と家賃を入れます。「手取り18万 家賃6万」と続けて書いてもOKです。</li><li>「残りはおまかせで予算を作る」を押すと、食費や光熱費などがうまります。</li><li>らんを押して、出てきたボタンで金額を直します。毎月の残りは上にずっと出ています。</li></ol>
   <div class="tips">💡 年に1回の出費は、12でわって毎月の支出に入れるのがコツです。</div>
   <button class="close">閉じる</button>
 </dialog>
+<div id="toast" role="status" hidden><span id="tm"></span><button type="button" id="tu">もどす</button></div>
 <footer>© べんりツール箱</footer>
 <script>
 const $=id=>document.getElementById(id);
@@ -129,29 +189,155 @@ const EXP=[['e-rent','家賃（管理費こみ）','毎月の家賃と、管理�
   ['e-study','勉強・書籍','教科書・参考書・資格の勉強代・習いごとなどです。','#2563eb',0,2],
   ['e-misc','そのほか・予備費','上にない出費や、急な出費のための予備のお金です。','#94a3b8',0,3],
   ['e-save','貯金（先取り）','毎月、使う前に取り分けておく貯金の額です。生活費の合計にはふくめず、「1年でたまるお金」に足します。','#22c55e',0,15]];
-const row=(r,u)=>`<div class="it"><label class="nm" for="${r[0]}"><span>${r[1]}</span> <button type="button" class="i" data-tip="${r[2]}" aria-label="説明">i</button></label><div class="uw"><input id="${r[0]}" type="number" inputmode="numeric" min="0" placeholder="0"><span class="u">円</span></div>${u?`<div class="pc" id="pc-${r[0]}"><i></i></div>`:''}</div>`;
-$('inc').innerHTML=INC.map(r=>row(r,0)).join('');
+const ALL=[...INC,...EXP],IDS=ALL.map(r=>r[0]),NM=id=>ALL.find(r=>r[0]===id)[1].replace(/（.*）/,'');
+const row=(r,u)=>`<div class="it" id="r-${r[0]}"><label class="nm" for="${r[0]}"><span>${r[1]}</span> <button type="button" class="i" data-tip="${r[2]}" aria-label="説明">i</button>${u?`<em hidden>おまかせ</em><small id="pp-${r[0]}"></small>`:''}</label><div class="uw"><input id="${r[0]}" type="text" inputmode="decimal" autocomplete="off" placeholder="0"><span class="u">円</span></div>${u?`<div class="pc" id="pc-${r[0]}"><i></i></div>`:''}</div>`;
+$('inc').innerHTML=INC.slice(0,2).map(r=>row(r,0)).join('');$('inc2').innerHTML=INC.slice(2).map(r=>row(r,0)).join('');
 $('exp').innerHTML=EXP.map(r=>row(r,1)).join('');
-const v=id=>{const x=parseFloat($(id).value);return isFinite(x)&&x>0?x:0};
+const H=(e,h)=>{if(e._h!==h){e._h=h;e.innerHTML=h}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// 金額の読みとり: 60000・60,000・6万・5万5千・1200+800。大きい金額のらんは、100より小さい数字だけなら「万円」とみなす
+const MAN=new Set(['i-pay','i-home','i-sch','e-rent','e-food','e-save']);
+function money(t,man){t=String(t).normalize('NFKC').replace(/[,\s円¥、]/g,'').replace(/^[ー−–]/,'-');
+  if(/\d.*\+.*\d/.test(t))return t.split('+').reduce((a,x)=>a+(money(x,man)||0),0);
+  let m=t.match(/^(\d*\.?\d+)万(?:(\d*\.?\d+)(千)?)?$/);if(m)return Math.round(+m[1]*1e4+(+m[2]||0)*(m[3]?1e3:1));
+  m=t.match(/^(\d*\.?\d+)千$/);if(m)return Math.round(+m[1]*1e3);
+  const v=parseFloat(t);return isFinite(v)?(man&&v>0&&v<100?Math.round(v*1e4):v):0}
+const raw=id=>money($(id).value,MAN.has(id));
+const v=id=>{const x=raw(id);return x>0?Math.min(x,1e10):0};
 const has=id=>$(id).value.trim()!=='';
+const sumI=()=>INC.reduce((s,r)=>s+v(r[0]),0);
+
+// 自分で別に保存する分: au＝おまかせのらん、pl＝くらべる形
+const KEY='benri-seikatsuhi-v1',memoOff=()=>{try{return localStorage.getItem('bt-memo-off')==='1'}catch(e){return false}};
+let au=new Set(),pl=[],ready=false,busy=false,foc='';
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&!memoOff()){if(Array.isArray(s.au))au=new Set(s.au.filter(x=>EXP.some(r=>r[0]===x)));
+  if(Array.isArray(s.pl))pl=s.pl.filter(p=>p&&typeof p.n==='string'&&p.v&&typeof p.v==='object').slice(0,10)}}catch(e){}
+const keep=()=>{if(memoOff())return;try{localStorage.setItem(KEY,JSON.stringify({au:[...au],pl}))}catch(e){}};
+const fmt=n=>n.toLocaleString('ja-JP',{maximumFractionDigits:2});
+// らんに書く（共通の「入力を覚える」にも伝える）
+function put(o){busy=true;for(const id in o){const t=o[id]===''?'':typeof o[id]==='number'?fmt(o[id]):o[id];if($(id).value!==t){$(id).value=t;$(id).dispatchEvent(new Event('input',{bubbles:true}))}}busy=false}
+const snap=()=>({v:Object.fromEntries(IDS.map(i=>[i,$(i).value])),au:[...au],pl:JSON.stringify(pl)});
+let tm,undo=null;
+function toast(t,u){undo=u||null;$('tm').textContent=t;$('tu').hidden=!u;$('toast').hidden=false;clearTimeout(tm);tm=setTimeout(()=>{$('toast').hidden=true;undo=null},u?8000:4000)}
+$('tu').onclick=()=>{if(!undo)return;const u=undo;undo=null;$('toast').hidden=true;au=new Set(u.au);pl=JSON.parse(u.pl);put(u.v);done()};
+function done(){flow();keep();calc();plans();panel()}
+
+// おまかせ: 自分で入れた分はそのまま、おまかせのらんに、残りを配分の例の割合で分ける（全体で収入の95%まで）
+function flow(){if(!au.size)return;const inc=sumI(),A=EXP.filter(r=>au.has(r[0])),fix=EXP.reduce((s,r)=>s+(au.has(r[0])?0:v(r[0])),0),pc=A.reduce((s,r)=>s+r[5],0);
+  let k=inc?(inc*.95-fix)/(inc*pc/100):0;k=k>.9999?1:Math.max(0,k);
+  put(Object.fromEntries(A.map(r=>[r[0],Math.floor(inc*r[5]/100/100*k)*100])))}
+$('tmpl').addEventListener('click',()=>{
+  if(!sumI()){$('msg').textContent='';toast('先に、収入を入れてください');$('i-pay').focus();return}
+  const u=snap(),b=EXP.filter(r=>!has(r[0]));let t;
+  if(b.length){b.forEach(r=>au.add(r[0]));t='空いているらんをうめました'}
+  else if(au.size)t='おまかせのらんは、もう収入に合わせてあります';
+  else{au=new Set(EXP.map(r=>r[0]));t='支出を全部、おまかせで作りなおしました'}
+  done();const f=EXP.reduce((s,r)=>s+(au.has(r[0])?0:v(r[0])),0);
+  toast(f>=sumI()*.95?'決まっている支出だけで、収入のほとんどを使っています':b.length?[...au].filter(i=>/food|save|util/.test(i)).map(i=>NM(i)+' '+yen(v(i))).concat('空いているらんをうめました').join('。'):t,b.length||t.includes('全部')?u:null)});
+$('tm2').onclick=()=>$('tmpl').click();
+$('clr').addEventListener('click',()=>{if(!EXP.some(r=>has(r[0])))return;const u=snap();au.clear();put(Object.fromEntries(EXP.map(r=>[r[0],''])));done();toast('支出を空にしました',u)});
+
+// 全国大学生協連 第61回学生生活実態調査（2025年）一人暮らしの学生。住居費は光熱・水道費こみ
+const AV={'i-pay':37620,'i-home':74652,'i-sch':19515,'i-oth':6283,'e-rent':55452,'e-food':29853,'e-tel':4315,'e-daily':6373,'e-trans':4542,'e-hobby':12480,'e-study':1951,'e-misc':4232,'e-save':18444};
+const r100=n=>Math.round(n/100)*100;
+$('avg').addEventListener('click',()=>{const u=snap(),o={},iE=INC.some(r=>has(r[0]));
+  (iE?EXP:ALL).forEach(r=>{o[r[0]]=AV[r[0]]?r100(AV[r[0]]):r[0]==='e-util'?0:''});au.clear();put(o);if(!iE)$('mi').open=true;done();
+  toast((iE?'支出に':'収入と支出に')+'大学生の平均を入れました（家賃は光熱費こみ）',u)});
+
+// らんを押すと、すぐ下に金額のボタンが出る
+const CH={'i-pay':[5e4,8e4,1e5,15e4,18e4,2e5,22e4,25e4],'i-home':[3e4,5e4,7e4,8e4,1e5],'i-sch':[3e4,5e4,8e4,1e5,12e4],'i-oth':[5e3,1e4,2e4,3e4],
+  'e-rent':[4e4,5e4,6e4,7e4,8e4,9e4],'e-food':[2e4,25e3,3e4,35e3,4e4,5e4],'e-util':[6e3,8e3,1e4,12e3,15e3],'e-tel':[2e3,3e3,5e3,7e3,1e4],'e-sub':[500,1e3,1500,2e3,3e3],'e-daily':[2e3,3e3,5e3,8e3],'e-trans':[2e3,3e3,5e3,1e4],
+  'e-social':[3e3,5e3,1e4,15e3,2e4],'e-hobby':[3e3,5e3,1e4,15e3,2e4],'e-cloth':[2e3,3e3,5e3,1e4],'e-ins':[1e3,2e3,3e3,5e3],'e-study':[1e3,2e3,3e3,5e3],'e-misc':[2e3,3e3,5e3,1e4],'e-save':[5e3,1e4,2e4,3e4,5e4]};
+const sh=n=>n>=1e4&&n%1e3===0?n/1e4+'万':n.toLocaleString();
+// サブスクの合計ツールに入れてある分（読むだけ）
+function subs(){try{const s=JSON.parse(localStorage.getItem('benri-subsc-v1')),C={m:1,y:1/12,h:1/6,q:1/3,w:52/12};
+  return Math.round(s.items.reduce((a,x)=>{const p=parseFloat(String(x.price).replace(/[,，円]/g,''));return a+(p>0?p*(C[x.cyc]||1):0)},0))||0}catch(e){return 0}}
+const fp=document.createElement('div');fp.id='fp';
+function panel(){if(!foc)return;const x=v(foc),e=foc[0]==='e',inc=sumI(),st=foc==='i-pay'||foc==='i-home'?5000:1000,sb=foc==='e-sub'?subs():0,a=AV[foc],t=[];
+  if(foc==='e-rent'&&inc)t.push(`手取りの3分の1は <b>${yen(Math.floor(inc/3))}</b>`);
+  if(a)t.push('大学生の平均 '+yen(r100(a))+(foc==='e-rent'?'（光熱費こみ）':''));
+  if(foc==='e-util')t.push('一人暮らし全体の平均 13,300円（家計調査 2025年）');
+  H(fp,`<div class="c">${CH[foc].map(n=>`<button type="button" data-n="${n}"${x===n?' class="on"':''}>${sh(n)}</button>`).join('')}</div>
+  <div class="c"><button type="button" data-s="${-st}">−${st.toLocaleString()}</button><button type="button" data-s="${st}">＋${st.toLocaleString()}</button>${e?`<button type="button" data-n="0"${has(foc)&&!x&&!au.has(foc)?' class="on"':''}>使わない</button>`:''}${x&&/ins|study|misc|sub|hobby|cloth/.test(foc)?'<button type="button" data-y="1">1年分 → ÷12</button>':''}${e&&!au.has(foc)&&au.size?'<button type="button" data-a="1">✨おまかせ</button>':''}</div>`+
+  (sb?`<div class="c"><button type="button" data-n="${sb}">「サブスクの合計」に入れた ${yen(sb)} にする</button></div>`:'')+(t.length?`<p>${t.join('・')}</p>`:''))}
+fp.addEventListener('mousedown',e=>e.preventDefault());
+fp.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!foc)return;const d=b.dataset,id=foc,u=snap();
+  if(d.a)au.add(id);else{au.delete(id);put({[id]:d.y?Math.round(v(id)/12):d.s?Math.max(0,v(id)+ +d.s):+d.n})}
+  done();if(d.y)toast('12でわって、1か月分 '+yen(v(id))+' にしました',u)});
+const main=document.querySelector('main');
+main.addEventListener('focusin',e=>{const id=e.target.id;if(!CH[id]||id===foc)return;foc=id;$('r-'+id).after(fp);panel()});
+main.addEventListener('input',e=>{const id=e.target.id;if(!CH[id]||busy)return;if(ready&&au.delete(id))keep();if(ready)flow();calc();panel()});
+// らんを出たら「6万」→「60,000」にそろえる
+main.addEventListener('change',e=>{const id=e.target.id;if(!CH[id]||!ready||!has(id))return;const x=raw(id);if(x>=0&&/\d/.test($(id).value))put({[id]:Math.min(x,1e10)})});
+
+// まとめて書く。上から順に合わせる
+const WD=[['i-home',/仕送/],['i-sch',/奨学/],['i-oth',/副業|手当|お?小遣|おこづかい|年金|その(他|ほか)の?収入/],['e-save',/貯金|貯蓄|積立|つみたて|nisa|積み立/i],['i-pay',/給料|給与|手取|バイト|月給|収入|パート/],
+  ['e-sub',/サブスク|ネットフリ|ネトフリ|アマプラ|プライム|spotify|youtube|netflix|動画|音楽|クラウド/i],['e-ins',/保険|医療|病院|薬|コンタクト|歯/],['e-trans',/交通|電車|定期|バス代|ガソリン|タクシー|車検/],
+  ['e-rent',/家賃|管理費|共益|駐車|駐輪|部屋|住居/],['e-util',/光熱|電気|ガス|水道/],['e-tel',/通信|スマホ|携帯|ケータイ|ネット|wi-?fi|電話/i],['e-social',/交際|飲み|友|デート|プレゼント/],
+  ['e-hobby',/趣味|娯楽|遊|ゲーム|推し|旅行|ライブ|映画|漫画|マンガ|ジム/],['e-food',/食|ごはん|ご飯|自炊|コンビニ|ランチ|昼|カフェ/],['e-cloth',/服|美容|化粧|コスメ|髪|靴/],['e-daily',/日用|雑貨|洗剤|消耗/],
+  ['e-study',/勉強|教科書|参考書|資格|書籍|本|習い|学費|塾/],['e-misc',/予備|その他|そのほか|雑費/]];
+function read(t){t=String(t).normalize('NFKC').replace(/(\d),(?=\d{3})/g,'$1');const o={},ot=[];
+  for(const m of t.matchAll(/([^\d\s、,。・:=][^\d]*?)[\s:=]*(\d+(?:\.\d+)?)(?:(万)(?:(\d+)(千)?)?|(千))?\s*円?/g)){
+    const n=m[1].replace(/^[\s、,。・円とで]+|[\s、,。はがを]+$/g,''),hit=WD.find(w=>w[1].test(n)),id=hit?hit[0]:'e-misc';
+    let x=+m[2]*(m[3]?1e4:m[6]?1e3:1)+(+m[4]||0)*(m[5]?1e3:1);if(!m[3]&&!m[6]&&MAN.has(id)&&x>0&&x<100)x*=1e4;
+    if(/年(?!金)/.test(n))x/=12;
+    if(!hit)ot.push(n.replace(/年.*$/,'')||'名前のないもの');o[id]=(o[id]||0)+Math.round(x)}
+  return{o,ot}}
+function qgo(){const t=$('ql').value;if(!t.trim()){$('ql').focus();return}const{o,ot}=read(t),k=Object.keys(o);
+  if(!k.length){toast('「家賃6万 食費3万」のように、名前と金額を書いてください');return}
+  const u=snap();if(ot.length&&!au.has('e-misc'))o['e-misc']+=v('e-misc');k.forEach(i=>au.delete(i));put(o);$('ql').value='';$('ql').blur();if(o['i-sch']||o['i-oth'])$('mi').open=true;done();
+  toast(k.map(i=>NM(i)+' '+yen(o[i])).join('、')+(ot.length?`（「${ot.join('・')}」は、そのほかに）`:''),u)}
+$('qg').onclick=qgo;$('ql').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();qgo()}});
+
+// 赤字のとき: 固定費と光熱費はそのまま、ほかを同じ割合でへらす
+const FX=()=>EXP.filter(r=>!r[4]&&r[0]!=='e-util'&&v(r[0]));
+$('fit').onclick=()=>{const L=EXP.reduce((s,r)=>s+v(r[0]),0)-sumI(),F=FX(),S=F.reduce((s,r)=>s+v(r[0]),0),k=(S-L)/S,u=snap();
+  F.forEach(r=>au.delete(r[0]));put(Object.fromEntries(F.map(r=>[r[0],Math.floor(v(r[0])*k/100)*100])));done();toast('食費や趣味などを、それぞれ約'+Math.max(1,Math.round((1-k)*100))+'%へらしました',u)};
+
+// くらべる
+function plans(){H($('pls'),pl.map((p,i)=>{const g=id=>{const x=money(p.v[id]||'',MAN.has(id));return x>0?x:0},I=INC.reduce((s,r)=>s+g(r[0]),0),T=EXP.reduce((s,r)=>s+g(r[0]),0),l=I-T;
+  return`<div class="pl"><input type="text" value="${esc(p.n)}" maxlength="30" data-nosave data-p="${i}" aria-label="名前"><div class="v"><span>${l<0?'毎月の不足':'毎月の残り'} <b${l<0?' class="m"':''}>${l<0?'−':''}${yen(Math.abs(l))}</b></span><span>家賃 ${yen(g('e-rent'))}${I?`（${(g('e-rent')/I*100).toFixed(1)}%）`:''}</span><span>食費 ${yen(g('e-food'))}</span><span>貯金 ${yen(g('e-save'))}</span></div><div class="b"><button type="button" data-o="${i}">この金額にする</button><button type="button" data-d="${i}">消す</button></div></div>`}).join(''));$('kp').hidden=pl.length>=10}
+$('kp').onclick=()=>{if(!IDS.some(has)){toast('先に、収入や家賃を入れてください');return}const u=snap();let n=v('e-rent')?'家賃'+sh(v('e-rent'))+'の部屋':'いまの金額',k=1,b=n;while(pl.some(p=>p.n===n))n=b+'（'+(++k)+'）';
+  pl.unshift({n,v:u.v,au:u.au});keep();plans();toast('残しました。上で家賃などを変えると、くらべられます',u)};
+$('pls').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const u=snap();
+  if(b.dataset.d){const p=pl.splice(+b.dataset.d,1)[0];keep();plans();toast('「'+p.n+'」を消しました',u)}
+  else if(b.dataset.o){const p=pl[+b.dataset.o];au=new Set((Array.isArray(p.au)?p.au:[]).filter(x=>EXP.some(r=>r[0]===x)));put(Object.fromEntries(IDS.map(i=>[i,String(p.v[i]||'')])));$('mi').open=has('i-sch')||has('i-oth');done();toast('「'+p.n+'」の金額にしました',u)}});
+$('pls').addEventListener('input',e=>{const p=pl[+e.target.dataset.p];if(p){p.n=e.target.value;keep()}});
+
+// おこづかい帳（この端末の benri-okozukai-v1）を読むだけ。今月使った分と予算をくらべる
+const GR=[['食費',['food','out'],['e-food']],['交際費',['meet'],['e-social']],['趣味・娯楽',['fun'],['e-hobby']],['日用品',['daily'],['e-daily']],['交通費',['train'],['e-trans']],['服・美容',['wear'],['e-cloth']],['勉強・書籍',['study'],['e-study']],['そのほか',null,['e-misc']],
+  ['家賃・光熱費',['home'],['e-rent','e-util'],1],['通信費・サブスク',['net'],['e-tel','e-sub'],1],['保険・医療',['med'],['e-ins'],1]];
+function used(){try{const s=JSON.parse(localStorage.getItem('benri-okozukai-v1'));if(!s||!Array.isArray(s.e))return null;const n=new Date(),sd=s.sd>=1&&s.sd<=28?s.sd:1,
+  iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),A=new Date(n.getFullYear(),n.getMonth()-(n.getDate()<sd?1:0),sd),B=new Date(A.getFullYear(),A.getMonth()+1,sd),
+  a=iso(A),b=iso(B),t=GR.map(()=>0);let k=0;
+  for(const x of s.e)if(x&&x.t!=='i'&&x.d>=a&&x.d<b&&x.a>0){k++;let i=GR.findIndex(g=>g[1]&&g[1].includes(x.c));t[i<0?7:i]+=x.a}
+  return k?{t,d:Math.round((B-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5)}:null}catch(e){return null}}
+const US=used();
+function now(){const on=!!US&&EXP.some(r=>v(r[0]));$('now').hidden=!on;$('oko').hidden=!!US;if(!on)return;
+  const R=GR.map((g,i)=>({g,b:g[2].reduce((s,x)=>s+v(x),0),u:US.t[i]})),F=R.filter(r=>!r.g[3]),l=F.reduce((s,r)=>s+r.b-r.u,0);
+  H($('now-s'),l<0?`<span>食費・遊びなど、今月 <b>${yen(-l)}</b> オーバー</span>`:`<span>食費・遊びなど、今月あと <b>${yen(l)}</b><br><small>あと${US.d}日・1日 ${yen(Math.floor(l/US.d))}まで</small></span>`);$('now-s').className=l<0?'ov':'';
+  H($('now-b'),R.filter(r=>r.b||r.u).map(r=>`<div class="g${r.u>r.b?' ov':''}"><div><span>${r.g[0]}</span><span>${r.u>r.b?'オーバー':'あと'} <b>${yen(Math.abs(r.b-r.u))}</b></span></div><small>使った ${yen(r.u)} ／ 予算 ${yen(r.b)}</small><u><i style="width:${r.b?Math.min(100,r.u/r.b*100):100}%"></i></u></div>`).join('')+'<p>使った分は、この端末の<a href="okozukai.html">おこづかい帳</a>から読んでいます。上の「あと」には、家賃・光熱費・通信費・保険と貯金は入れていません。</p>')}
 let last=null;
 function calc(){
-  const inc=INC.reduce((s,r)=>s+v(r[0]),0);
+  const inc=sumI();
   const ex=EXP.map(r=>({r,v:v(r[0])}));
   const total=ex.reduce((s,e)=>s+e.v,0),save=v('e-save'),live=total-save,left=inc-total;
   $('inc-t').textContent=yen(inc);$('exp-t').textContent=yen(total);
-  ex.forEach(e=>{const pc=$('pc-'+e.r[0]);const p=inc?e.v/inc*100:0;pc.firstChild.style.width=Math.min(100,p)+'%';pc.classList.toggle('ov',e.r[0]==='e-rent'&&p>100/3)});
+  ex.forEach(e=>{const pc=$('pc-'+e.r[0]);const p=inc?e.v/inc*100:0;pc.firstChild.style.width=Math.min(100,p)+'%';pc.classList.toggle('ov',e.r[0]==='e-rent'&&p>100/3);const A=au.has(e.r[0]);$('r-'+e.r[0]).classList.toggle('au',A);$('r-'+e.r[0]).querySelector('em').hidden=!A;$('pp-'+e.r[0]).textContent=p?Math.round(p)+'%':''});
+  {const z=inc>0&&EXP.filter(r=>!has(r[0])).length>4;$('tm2').hidden=!z;$('fn').hidden=z}
+  $('tmpl').textContent=EXP.some(r=>has(r[0])&&!au.has(r[0]))||!ex.some(e=>e.v)?'✨ 残りはおまかせで予算を作る':'✨ おまかせで予算を作る';now();
+  const F=FX().reduce((s,r)=>s+v(r[0]),0);$('fit').hidden=!(inc&&left<0&&F>-left);$('fit').textContent='食費や趣味などを '+yen(Math.max(0,-left))+' へらす';
   const touched=[...INC,...EXP].some(r=>has(r[0]));
   const msg=[];last=null;
   if(!touched){$('r-big').textContent='—';$('r-sub').textContent='収入と支出を入れると、ここに出ます。';$('res').className='res';
     ['s-live','s-rent','s-day','s-year'].forEach(i=>$(i).textContent='—');$('sbar').hidden=true;$('blg').innerHTML='';
     $('tb').innerHTML='<tr><td colspan="4">収入と支出を入れると表示します</td></tr>';$('tips').innerHTML='<li class="ok">収入と支出を入れると、ここにヒントが出ます。</li>';$('msg').textContent='';return}
   if(!inc)msg.push('収入が0円です。収入の欄に、1か月に使えるお金を入れてください。');
-  [...INC,...EXP].forEach(r=>{if(parseFloat($(r[0]).value)<0)msg.push(r[1]+'がマイナスになっています（0円として計算）。')});
+  ALL.forEach(r=>{if(raw(r[0])<0)msg.push(r[1]+'がマイナスになっています（0円として計算）。');else if(has(r[0])&&!/\d/.test($(r[0]).value.normalize('NFKC')))msg.push(r[1]+'の金額が読みとれません（0円として計算）。')});
   $('res').className='res'+(left<0?' minus':'');
   $('r-lb').textContent=left<0?'毎月の不足（赤字）':'毎月の残り';
   $('r-big').innerHTML=(left<0?'−':'')+yen(Math.abs(left))+'<small> /月</small>';
-  $('r-sub').innerHTML=`収入 <b>${yen(inc)}</b> − 支出 <b>${yen(total)}</b>`+(inc?`（収入の<b>${(total/inc*100).toFixed(1)}%</b>を使う）`:'');
+  $('r-sub').innerHTML=`収入 <b>${yen(inc)}</b> − 支出 <b>${yen(total)}</b>`+(inc?`（<b>${(total/inc*100).toFixed(1)}%</b>）`:'');
   $('s-live').innerHTML=yen(live)+'<small>/月</small>';
   const rent=v('e-rent'),rp=inc?rent/inc*100:0;
   $('s-rent').innerHTML=inc?rp.toFixed(1)+'%<small>'+(rp>100/3?' ⚠':'')+'</small>':'—';
@@ -179,21 +365,16 @@ function calc(){
   if(inc&&!save&&left>0)T.push(`毎月 <b>${yen(left)}</b> 残る計算です。その一部を「貯金（先取り）」に入れておくと、使いすぎをふせげます。`);
   if(inc&&!v('e-misc')&&touched)T.push('急な出費（病気・冠婚葬祭・家電の故障など）にそなえて、「そのほか・予備費」も少し入れておくと安心です。');
   if(!T.length||(left>=0&&rp<=100/3&&inc))T.unshift(left>=0&&inc?`収入の中でやりくりできています${save?`。貯金は1年で <b>${yen(yr)}</b> たまる計算です`:''}。`:'');
+  if(left>0&&rent)T.push(`いまの予算のままなら、家賃は <b>${yen(rent+left)}</b> まで上がっても赤字になりません。`);
   $('tips').innerHTML=T.filter(Boolean).map((t,i)=>`<li class="${/やりくりできて/.test(t)?'ok':''}">${t}</li>`).join('');
   $('msg').textContent=msg.join('\n');
   last={inc,total,live,left,rp,yr};
 }
-$('tmpl').addEventListener('click',()=>{
-  const inc=INC.reduce((s,r)=>s+v(r[0]),0);
-  if(!inc){$('msg').textContent='先に収入の欄を入れてください。収入の合計をもとに予算を作ります。';return}
-  EXP.forEach(r=>{$(r[0]).value=Math.floor(inc*r[5]/100/100)*100;$(r[0]).dispatchEvent(new Event('input',{bubbles:true}))});
-  calc();
-});
-$('clr').addEventListener('click',()=>{EXP.forEach(r=>{$(r[0]).value='';$(r[0]).dispatchEvent(new Event('input',{bubbles:true}))});calc()});
-document.querySelector('main').addEventListener('input',calc);
 window.btShare=()=>{if(!last)return'';const L=last;
   return `収入 ${yen(L.inc)}／支出 ${yen(L.total)}\n${L.left<0?'毎月の不足':'毎月の残り'}：${yen(Math.abs(L.left))}\n生活費の合計：${yen(L.live)}・家賃の割合：${L.inc?L.rp.toFixed(1)+'%':'—'}\n1年でたまるお金：${L.yr<0?'−':''}${yen(Math.abs(L.yr))}`};
-calc();
+calc();plans();
+// 前回の入力と、さがした文の数字が入ったあとに始める
+addEventListener('DOMContentLoaded',()=>{ready=true;$('mi').open=has('i-sch')||has('i-oth');done()});
 </script>
 <script src="../common.js"></script>
 </body>
