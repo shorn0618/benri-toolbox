@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>西暦⇔和暦 変換（生年月日・まとめて変換・早見表と年齢・干支） | べんりツール箱</title>
-<meta name="description" content="西暦と和暦（令和・平成・昭和・大正・明治）を相互に変換する無料ツール。「H17.4.1」「2005/4/1」など、どの書き方でも日付のまま変換でき、何行でもまとめて可能。干支・年齢つきの早見表も！">
+<meta name="description" content="西暦と和暦（令和・平成・昭和・大正・明治）を相互に変換する無料ツール。「H17.4.1」「2005/4/1」「17」だけでもOK。「2021年3月 高校卒業」のような文の中の年もまとめて変換可能。干支・年齢つきの早見表も！">
 <link rel="stylesheet" href="../style.css">
 <style>
 .conv{display:grid;gap:12px;margin-bottom:12px}
@@ -18,9 +18,9 @@
 .filt{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .filt button{padding:6px 12px}
 .filt button:not(.on){background:transparent;color:var(--accent);border:1px solid var(--accent)}
-.hy{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:.95rem}
+.hy{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;font-size:.95rem}
 .hy th,.hy td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:center}
-.hy th{background:#eef2ff;position:sticky;top:0}
+.hy th{background:#eef2ff;position:sticky;top:0;z-index:1}
 .hy tr.now td{background:#fef9c3;font-weight:700}
 .hy td.w{text-align:left}
 .tw{max-height:70vh;overflow:auto;border-radius:12px}
@@ -34,8 +34,23 @@
 .ttl{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:.95rem;width:100%}
 .dt{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:12px;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
 .dt h2{font-size:1rem;margin:0;display:flex;align-items:center;gap:6px}
-.dt textarea{min-height:110px}
-.dt select{width:100%}
+.dt textarea{min-height:46px;height:46px;padding:9px 12px;line-height:26px;resize:none;border:2px solid #93c5fd;border-radius:10px;overflow:hidden}
+.td{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.92rem;line-height:1.4}.td b{white-space:nowrap}
+.sm{background:#fff;color:var(--accent);border:1px solid #bfdbfe;border-radius:999px;padding:4px 12px;font-size:.82rem;min-height:36px;font-weight:600;white-space:nowrap}
+.er{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.er button{background:#fff7ed;color:#9a3412;border:1px solid #fed7aa;padding:4px 0;min-height:40px;font-size:.92rem;font-weight:700}
+.qb .cl{color:var(--sub)}.qb button{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fm{display:grid;gap:6px}.fm[hidden]{display:none}.fm button{border-radius:10px}.fm button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.dl:empty{display:none}
+.dl .it .bt{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.dl .it .cd{display:grid;gap:6px;margin-top:6px}.dl .it .cd button{background:#fff;color:var(--text);border:1px solid var(--line);text-align:left;font-weight:600;font-size:.95rem;min-height:42px;padding:6px 12px}.cd b{color:#c2410c}
+.kp{display:grid;gap:8px;margin-bottom:12px}.kp .k{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;overflow-wrap:anywhere}
+.kp .nm{font-size:.85rem;font-weight:700;color:#9a3412}.kp .w{font-size:1.15rem;font-weight:800;line-height:1.5}.kp .s{font-size:.85rem;color:var(--sub);line-height:1.6}
+.kp .bt{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.kp .bt .sm{padding:4px 11px}.kp input{width:100%;margin-bottom:6px}
+.fd{display:flex;gap:6px;align-items:center;margin:0 0 6px;font-size:.92rem}.fd span{white-space:nowrap}.fd input{flex:1 1 auto;min-width:0}
+.hy tr.hit td{background:#dbeafe;font-weight:700}.hy tbody tr{cursor:pointer}.hy td{white-space:nowrap}.hy td small{color:var(--sub)}
+@media(max-width:359px){.hy{font-size:.85rem}.hy th,.hy td{padding:7px 3px}}
+#toast{position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));max-width:480px;margin:0 auto;background:#1f2328;color:#fff;border-radius:14px;padding:8px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;z-index:40;font-size:.95rem;min-height:48px}
+#toast[hidden]{display:none}#toast button{background:#fff;color:#1f2328;padding:6px 14px;min-height:36px;font-size:.9rem;white-space:nowrap}#toast button[hidden]{display:none}
 .dl{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
 .dl .it{border:1px solid var(--line);border-left:5px solid #f97316;border-radius:10px;padding:8px 12px;overflow-wrap:anywhere}
 .dl .it .q{font-size:.8rem;color:var(--sub)}
@@ -49,18 +64,24 @@
 <header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
 <main>
 <div class="h1row"><h1>西暦⇔和暦 変換・早見表</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
-<p class="lead">生年月日や書類の日付を、西暦⇔和暦にすぐ変換。「H17.4.1」でも「2005/4/1」でも、好きな書き方でOK！ 何行でもまとめて変換できます。入力は送信されません。</p>
-<p class="note" style="margin:0 0 8px">※入力しなかった項目は計算しません。</p>
+<p class="lead">生年月日や書類の日付を、西暦⇔和暦にすぐ変換。「H17.4.1」でも「2005/4/1」でも「17」だけでもOK！ 履歴書の文や名簿も、貼ればまとめて変換できます。入力は送信されません。</p>
 <div class="dt">
-  <h2>日付をそのまま変換 <button type="button" class="i" data-tip="西暦でも和暦でも、そのまま入れると反対の書き方に直します。1行に1つずつ書けば、何行でもまとめて変換できます。年だけ・年と月だけも使えます。" aria-label="説明">i</button></h2>
-  <textarea id="tx" rows="2" aria-label="変換したい日付" placeholder="例&#10;2005/4/1&#10;H17.4.1&#10;平成17年"></textarea>
-  <div class="qb" id="ex"><button type="button" data-v="2005/4/1">2005/4/1</button><button type="button" data-v="H17.4.1">H17.4.1</button><button type="button" data-v="昭和64年">昭和64年</button><button type="button" data-v="">消す</button></div>
-  <label><span class="ttl">和暦の書き方 <button type="button" class="i" data-tip="西暦を和暦に直すときの形です。書類の見本に合わせて選んでください。" aria-label="説明">i</button></span><select id="fw"><option value="k">令和8年4月1日</option><option value="z">令和08年04月01日</option><option value="r">R8.4.1</option><option value="n">令和八年四月一日</option></select></label>
-  <label><span class="ttl">西暦の書き方 <button type="button" class="i" data-tip="和暦を西暦に直すときの形です。Excelに貼るときは「2026/04/01」が便利です。" aria-label="説明">i</button></span><select id="fs"><option value="k">2026年4月1日</option><option value="s">2026/04/01</option><option value="h">2026-04-01</option></select></label>
+  <div class="td"><span>今日は <b id="td"></b></span><button type="button" class="sm" id="tdc">コピー</button></div>
+  <textarea id="tx" rows="1" aria-label="変換したい日付" placeholder="2005/4/1、H17.4.1、17 など"></textarea>
+  <div class="er" id="er"><button type="button">令和</button><button type="button">平成</button><button type="button">昭和</button><button type="button">大正</button><button type="button">明治</button></div>
+  <div class="qb" id="ex"></div>
   <div class="dl" id="dl"></div>
   <button type="button" id="cpd" hidden>答えだけをまとめてコピー</button>
+  <div class="fm" id="mw" hidden><span class="ttl">和暦の書き方 <button type="button" class="i" data-tip="西暦を和暦に直すときの形です。書類の見本に合わせて押してください。次からも同じ形で出ます。" aria-label="説明">i</button></span><div class="qb" data-s="fw"></div></div>
+  <div class="fm" id="ms" hidden><span class="ttl">西暦の書き方 <button type="button" class="i" data-tip="和暦を西暦に直すときの形です。Excelに貼るときは「2026/04/01」が便利です。" aria-label="説明">i</button></span><div class="qb" data-s="fs"></div></div>
+  <select id="fw" hidden><option value="k">令和8年4月1日</option><option value="z">令和08年04月01日</option><option value="r">R8.4.1</option><option value="n">令和八年四月一日</option></select>
+  <select id="fs" hidden><option value="k">2026年4月1日</option><option value="s">2026/04/01</option><option value="h">2026-04-01</option></select>
+  <div><span class="ttl" style="margin-bottom:6px">どちらに直す？ <button type="button" class="i" data-tip="「反対に」は、西暦なら和暦に、和暦なら西暦に直します。西暦と和暦がまざった履歴書や名簿は、「全部和暦に」「全部西暦に」でそろえられます。" aria-label="説明">i</button></span>
+  <div class="seg"><label><input type="radio" name="to" value="" checked>反対に</label><label><input type="radio" name="to" value="w">全部和暦に</label><label><input type="radio" name="to" value="s">全部西暦に</label></div></div>
 </div>
+<div id="kpb" hidden><h2 style="margin-top:1em">残した日付 <button type="button" class="i" data-tip="「☆ 残す」を押した日付です。家族の生年月日や入学の日を残しておくと、書類を書くときにすぐ写せます。このスマホの中だけに保存されます。" aria-label="説明">i</button></h2><div class="kp" id="kp"></div></div>
 <h2 style="margin-top:1em">年だけ変換</h2>
+<p class="note" style="margin:0 0 8px">※入力しなかった項目は計算しません。</p>
 <div class="conv">
   <div class="box">
     <h2>西暦 → 和暦</h2>
@@ -75,6 +96,7 @@
   </div>
 </div>
 <h2 style="margin-top:1em">早見表 <button type="button" class="i" data-tip="明治元年（1868年）から10年先までの一覧です。黄色の行が今年です。元号のボタンで表を絞りこめます。" aria-label="説明">i</button></h2>
+<label class="fd"><span>年をさがす</span> <button type="button" class="i" data-tip="「1970」「S45」「20歳」のように入れると、表のその年まで動いて青くなります。表の行を押すと、コピーのボタンが出ます。" aria-label="説明">i</button><input type="text" id="fy" data-nosave autocomplete="off" placeholder="1970、S45、20歳 など"></label>
 <div class="filt" id="filt"></div>
 <div class="tw"><table class="hy"><thead><tr>
 <th>西暦</th>
@@ -85,9 +107,10 @@
 <div class="ad">広告スペース</div>
 <section class="guide">
 <h2>使い方</h2>
-<p>いちばん上の欄に日付を入れると、西暦は<mark class="t">和暦</mark>に、和暦は西暦に自動で直します。<b>2005/4/1</b>、<b>平成17年4月1日</b>、<b>H17.4.1</b>、<b>20050401</b> のどれでも読みとれます。Excelの列や名簿をコピーして貼れば、<mark class="k">1行ずつまとめて変換して、答えだけをコピーできます</mark>。曜日・干支・その日に生まれた人のいまの年齢も一緒に出ます。</p>
-<p>年だけ知りたいときは「年だけ変換」が早いです。履歴書やエントリーシートの学歴欄、役所や銀行の書類、契約書など、<mark class="k">和暦で書くように決められている書類を書くときに便利です</mark>。「平成17年生まれは西暦で何年？」「2008年は平成何年？」といった、ふとした疑問もすぐに解決できます。</p>
-<p>下の<mark class="t">早見表</mark>には、明治元年（1868年）から10年先までの西暦・和暦・<mark class="t">干支</mark>・今年の年齢をまとめています。<b>令和</b>・<b>平成</b>などのボタンを押すと、その元号の年だけに絞りこめます。今年の行は黄色になっているので、自分や家族の生まれ年を探すときの目印になります。</p>
+<p>いちばん上の欄に日付を入れると、西暦は<mark class="t">和暦</mark>に、和暦は西暦に自動で直します。<b>2005/4/1</b>、<b>平成17年4月1日</b>、<b>H17.4.1</b>、<b>20050401</b> のどれでも読みとれます。元号を忘れて<b>17</b>や<b>17.4.1</b>とだけ入れたときは、令和・平成・昭和などの候補がならぶので、合うものを押してください。<b>20歳</b>（生まれた年）、<b>へび年</b>、<b>2025年度</b>、<b>10年前</b> もそのまま書けます。</p>
+<p>履歴書の「2021年3月 〇〇高等学校 卒業」のような文は、<mark class="k">日付のところだけを直して、ほかの言葉はそのまま残します</mark>。Excelの列や名簿も、コピーして貼れば1行ずつまとめて変換できます。西暦と和暦がまざっているときは「<b>全部和暦に</b>」か「<b>全部西暦に</b>」でそろえましょう。書き方は「R8.4.1」や漢数字にも変えられます。</p>
+<p>年月日まで入れた答えには「<b>☆ 残す</b>」が付きます。家族の生年月日や入学した日に名前をつけて残しておくと、<mark class="k">役所や病院の書類を書くときに、和暦と西暦といまの年齢がすぐ見られます</mark>。今日の日付は、いつもいちばん上に和暦で出ています。</p>
+<p>下の<mark class="t">早見表</mark>には、明治元年（1868年）から10年先までの西暦・和暦・<mark class="t">干支</mark>・今年の年齢をまとめています。<b>令和</b>・<b>平成</b>などのボタンを押すと、その元号の年だけに絞りこめます。今年の行は黄色になっているので、自分や家族の生まれ年を探すときの目印になります。「年をさがす」に<b>1970</b>や<b>S45</b>と入れると、その年まで動きます。</p>
 <h2>元号が変わった年に注意</h2>
 <p>元号はその年の1月1日ではなく、途中の日から切り替わっています。たとえば2019年は4月30日までが平成31年、<b>5月1日</b>からが令和元年です。1989年は1月7日までが昭和64年、<b>1月8日</b>からが平成元年です。<mark class="k">切り替わった年に生まれた人は、誕生日で和暦が変わる</mark>ので、書類に書くときは月日まで確認しましょう。日付まで入れれば、このツールが正しい元号を選びます。「平成31年5月1日」のような、<b>本当はない日付</b>も知らせます。</p>
 <p>大正と昭和が始まった日（1912年7月30日・1926年12月25日）は、前の元号の最後の日でもあります。また、<mark class="t">旧暦</mark>が使われていた1872年（明治5年）までは、いまの暦と月日がずれるため、年だけのめやすを出します。</p>
@@ -98,10 +121,11 @@
 </main>
 <dialog id="howto" class="help">
   <h2>かんたん使い方</h2>
-  <ol><li>上の欄に、変換したい日付を入れます（西暦でも和暦でもOK）。</li><li>すぐに答えが出ます。何行か書けばまとめて変換します。</li><li>下の早見表で、干支や今年の年齢もまとめて確認できます。</li></ol>
+  <ol><li>上の欄に、変換したい日付を入れます（西暦でも和暦でも、「17」だけでもOK）。</li><li>すぐ下に答えが出ます。「コピー」で写せて、「☆ 残す」で名前をつけて残せます。</li><li>下の早見表で、干支や今年の年齢もまとめて確認できます。</li></ol>
   <div class="tips">💡 元号が変わった年（2019年・1989年など）は、月日によって和暦がちがいます。</div>
   <button class="close">閉じる</button>
 </dialog>
+<div id="toast" role="status" hidden><span id="tm"></span><button type="button" id="tu">もどす</button></div>
 <footer>© べんりツール箱</footer>
 <script>
 const $=id=>document.getElementById(id);
@@ -132,17 +156,20 @@ function w2s(){const v=$('wy').value.trim(),k=Number(v),era=ERAS.find(x=>x[0]===
   else if(era[2]!==null&&k===era[2]){const nx=ERAS[ERAS.indexOf(era)-1];s+=`・この年の${nx[3]}から${nx[0]}元年`}
   else if(k===1&&era[3])s+=`・${era[3]}から${era[0]}`;
   $('wSub').textContent=s;}
-let cur='すべて';
+let cur='すべて',hit=0;
 function table(){const rows=[];
   for(let y=NOW+10;y>=1868;y--){const e=erasOf(y);
     if(cur!=='すべて'&&!e.some(x=>x[0]===cur))continue;
     const [a,k]=etoOf(y),age=NOW-y;
-    rows.push(`<tr${y===NOW?' class="now"':''}><td>${y}</td><td class="w">${e.map(([n,k])=>n+nen(k)).join('／')}</td><td>${a}（${k}）</td><td>${age>=0?age+'歳':'-'}</td></tr>`)}
+    rows.push(`<tr data-y="${y}"${y===hit?' class="hit"':y===NOW?' class="now"':''}><td>${y}</td><td class="w">${e.map(([n,k])=>n+nen(k)).join('／<wbr>')}</td><td>${a}<small>（${k}）</small></td><td>${age>=0?age+'歳':'-'}</td></tr>`)}
   $('tb').innerHTML=rows.join('');}
+// 表の中だけを動かして、その年が見えるようにする（ページは動かさない）
+function see(y){const r=$('tb').querySelector(`[data-y="${y}"]`),w=document.querySelector('.tw');if(r)w.scrollTop=Math.max(0,r.offsetTop-w.clientHeight/3)}
+function mark(y){if(y<1868||y>NOW+10)y=0;if(y===hit)return;hit=y;if(y&&cur!=='すべて'&&!erasOf(y).some(x=>x[0]===cur))pick('すべて');else table();see(y||NOW)}
+function pick(n){cur=n;$('filt').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.e===n));table()}
 $('we').innerHTML=ERAS.map(e=>`<option>${e[0]}</option>`).join('');
 $('filt').innerHTML=['すべて',...ERAS.map(e=>e[0])].map(n=>`<button type="button" data-e="${n}"${n===cur?' class="on"':''}>${n}</button>`).join('');
-$('filt').addEventListener('click',e=>{const b=e.target.closest('button[data-e]');if(!b)return;cur=b.dataset.e;
-  $('filt').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));table();});
+$('filt').addEventListener('click',e=>{const b=e.target.closest('button[data-e]');if(!b)return;pick(b.dataset.e);see(hit||NOW)});
 $('sy').addEventListener('input',s2w);$('wy').addEventListener('input',w2s);$('we').addEventListener('change',w2s);
 // ---- 日付をそのまま変換 ----
 const p2=n=>String(n).padStart(2,'0');
@@ -153,11 +180,17 @@ const toKan=n=>n<10?KN[n]:(n>=20?KN[Math.floor(n/10)]:'')+'十'+(n%10?KN[n%10]:'
 function kanNum(t){if(!t.includes('十'))return [...t].map(c=>KN.indexOf(c)).join('');
   const [a,b]=t.split('十');return String((a?KN.indexOf(a):1)*10+(b?KN.indexOf(b):0))}
 const dim=(y,m)=>new Date(Date.UTC(y,m,0)).getUTCDate();
+const norm=line=>line.normalize('NFKC').replace(/[（(].*?[）)]/g,'').replace(/\s+/g,'').replace(/元年/,'1年').replace(/〇|零/g,'〇').replace(/[〇一二三四五六七八九十]+/g,kanNum).replace(/(生まれ|生)$/,'').replace(/日$/,'');
+const eraOf=x=>ED.find(e=>e[0].startsWith(x)||e[1]===x.toUpperCase());
+const mk=(e,k,m,d)=>({w:e,k,y:ERAS.find(x=>x[0]===e[0])[1]+k-1,m,d});
 function read(line){
-  let t=line.normalize('NFKC').replace(/[（(].*?[）)]/g,'').replace(/\s+/g,'').replace(/元年/,'1年').replace(/〇|零/g,'〇').replace(/[〇一二三四五六七八九十]+/g,kanNum).replace(/(生まれ|生)$/,'').replace(/日$/,'');
-  let m=t.match(/^(令和|平成|昭和|大正|明治|令|平|昭|大|明|[RHSTM])\.?(\d{1,2})(?:(?:年|[.\/\-])(?:(\d{1,2})(?:(?:月|[.\/\-])(\d{1,2})?)?)?)?$/i);
-  if(m){const e=ED.find(x=>x[0].startsWith(m[1])||x[1]===m[1].toUpperCase());const b=ERAS.find(x=>x[0]===e[0])[1];
-    return {w:e,k:+m[2],y:b+ +m[2]-1,m:m[3]?+m[3]:0,d:m[4]?+m[4]:0}}
+  // 「H17 4 1」のように空白で区切ったもの
+  if(/\d\s+\d/.test(line.normalize('NFKC'))){const r=read1(line.normalize('NFKC').replace(/(\d)\s+(?=\d)/g,'$1.'));if(r)return r}
+  return read1(line)}
+function read1(line){
+  const t=norm(line);
+  let m=t.match(/^(令和|平成|昭和|大正|明治|令|平|昭|大|明|[RHSTM])\.?(\d{1,2}|\d{3}(?=年))(?:(?:年|[.\/\-])(?:(\d{1,2})(?:(?:月|[.\/\-])(\d{1,2})?)?)?)?$/i)||t.match(/^(令和|平成|昭和|大正|明治|[RHSTM])(\d{2})(\d{2})(\d{2})$/i);
+  if(m)return mk(eraOf(m[1]),+m[2],m[3]?+m[3]:0,m[4]?+m[4]:0);
   m=t.match(/^(?:西暦)?(\d{4})(\d{2})(\d{2})$/)||t.match(/^(?:西暦)?(\d{4})(?:(?:年|[.\/\-])(?:(\d{1,2})(?:(?:月|[.\/\-])(\d{1,2})?)?)?)?$/);
   return m?{y:+m[1],m:m[2]?+m[2]:0,d:m[3]?+m[3]:0}:null}
 function fmtW(n,y,m,d){const e=ED.find(x=>x[0]===n),k=y-ERAS.find(x=>x[0]===n)[1]+1,f=$('fw').value;
@@ -166,40 +199,150 @@ function fmtW(n,y,m,d){const e=ED.find(x=>x[0]===n),k=y-ERAS.find(x=>x[0]===n)[1
   return n+(k===1?'元':g(k))+'年'+(m?g(m)+'月':'')+(d?g(d)+'日':'')}
 function fmtS(y,m,d){const f=$('fs').value;if(f==='k')return y+'年'+(m?m+'月':'')+(d?d+'日':'');
   return [y,m&&p2(m),d&&p2(d)].filter(Boolean).join(f==='s'?'/':'-')}
+const NG='日付として読みとれませんでした。「2005/4/1」や「H17.4.1」のように入れてください。';
+const to=()=>document.querySelector('input[name=to]:checked').value;
+const both=y=>`${y}年（${erasOf(y).map(([n,k])=>n+nen(k)).join('／')}）`;
 function one(line){
-  const r=read(line);if(!r)return {ng:'日付として読みとれませんでした。「2005/4/1」や「H17.4.1」のように入れてください。'};
+  const r=read(line);if(r)return calc(r);
+  return word(line)||cand(line)||inText(line)||{ng:NG}}
+// 「20歳」「へび年」「去年」「10年前」「4/1」「2025年度」
+const NEAR={'今年':0,'ことし':0,'去年':-1,'昨年':-1,'きょねん':-1,'来年':1,'らいねん':1,'おととし':-2,'一昨年':-2,'再来年':2,'さらいねん':2},DAYS={'今日':0,'きょう':0,'本日':0,'明日':1,'あした':1,'昨日':-1,'きのう':-1};
+function word(line){
+  const raw=line.normalize('NFKC').replace(/\s+/g,''),n=new Date();let t=norm(line),m;
+  if(raw in NEAR)return calc({y:NOW+NEAR[raw],m:0,d:0});
+  if(raw in DAYS){const q=new Date(n.getFullYear(),n.getMonth(),n.getDate()+DAYS[raw]);return calc({y:q.getFullYear(),m:q.getMonth()+1,d:q.getDate()})}
+  if(m=t.match(/^(\d{1,3})年(前|後)$/)){const y=NOW+(m[2]==='前'?-1:1)*m[1];return y<1868||y>2200?null:calc({y,m:0,d:0})}
+  if(m=t.match(/^(?:(?:いま|今|満)?)(\d{1,3})[歳才](?:の人|になる|です)?$/)){const y=NOW-m[1];if(y<1869)return null;
+    const [a,k]=etoOf(y);return {y,m:0,d:0,a:both(y)+'生まれ',s:[`今年の誕生日で${+m[1]}歳になる人`,`${a}年（${k}）`],c:`今年の誕生日がまだの人は、${both(y-1)}生まれです。`}}
+  if(m=raw.match(/^(.+?)(?:年|どし)(?:生まれ)?$/)){const i=Math.max(ANI.indexOf(m[1]),[...SHI].indexOf(m[1]),'鼠牛虎兎竜蛇馬羊猿鳥犬猪'.indexOf(m[1].length===1?m[1]:'?'));
+    if(i>=0){const l=[];for(let y=NOW+12;y>=1868&&l.length<9;y--)if(((y-4)%12+12)%12===i)l.push(y);
+      return {y:0,m:0,d:0,a:l.slice(0,2).map(both).join('・'),s:[`${ANI[i]}年（${SHI[i]}）の年です`],c:'その前: '+l.slice(2).map(both).join('・')}}}
+  if(m=t.match(/^(?:西暦)?(\d{4})年度$/)){const y=+m[1];if(y<1873||y>2200)return null;return nendo(y,to()==='s'?'s':'w')}
+  if(m=t.match(/^(令和|平成|昭和|大正|明治|[RHSTM])(\d{1,3})年度$/i)){const x=mk(eraOf(m[1]),+m[2],0,0);if(x.k<1||x.y<1873||x.y>2200)return null;const o=nendo(x.y,to()==='w'?'w':'s'),L=ERAS.find(e=>e[0]===x.w[0])[2];
+    if(L!==null&&x.k>L)o.c=`⚠ ${x.w[0]}は${L}年までです。${fmtNd(x.y)}のことです。`;return o}
+  if((m=t.match(/^(\d{1,2})(?:月|[.\/\-])(\d{1,2})$/))&&+m[1]>0&&+m[1]<13&&+m[2]>0&&+m[2]<=dim(NOW,+m[1])){const o=calc({y:NOW,m:+m[1],d:+m[2]});o.c=`年がないので、今年（${NOW}年）として出しています。`+(o.c||'');return o}
+  return null}
+// 年度は4月から。3月までに終わった元号（昭和64年）は使わない
+const fmtNd=y=>erasOf(y).filter(([n])=>ED.find(e=>e[0]===n)[3]>=y*10000+401).map(([n,k])=>n+(k===1?'元':k)+'年度').join('／');
+const nendo=(y,dir)=>({y,m:0,d:0,dir,a:dir==='s'?y+'年度':fmtNd(y),s:[`${y}年4月1日〜${y+1}年3月31日`],c:''});
+// 元号がない「17」「17.4.1」「170401」は、候補をならべて選んでもらう
+function cand(line){
+  const t=norm(line),m=t.match(/^(\d{1,2})(?:(?:年|[.\/\-])(?:(\d{1,2})(?:(?:月|[.\/\-])(\d{1,2}))?)?)?$/)||t.match(/^(\d{2})(\d{2})(\d{2})$/);if(!m)return null;
+  const k=+m[1],mo=+m[2]||0,d=+m[3]||0,L=[];
+  for(const e of ED)L.push(mk(e,k,mo,d));
+  if(m[1].length===2)L.push({y:2000+k,m:mo,d},{y:1900+k,m:mo,d});
+  const f=t=>t+(mo?mo+'月':'')+(d?d+'日':''),c=[];
+  for(const r of L){if(r.w&&r.k<1)continue;const o=calc(r,'');if(o.ng||/^⚠/.test(o.c)||(o.old&&mo))continue;
+    const q=f(r.w?r.w[0]+nen(r.k):r.y+'年');c.push({q,a:r.w?f(r.y+'年'):o.a,age:NOW-r.y,o:Math.abs(NOW-r.y)+(r.w?0:15)})}
+  c.sort((x,y)=>(x.age<0)-(y.age<0)||x.o-y.o);
+  return c.length?{cd:c}:null}
+// 文の中の日付だけを直す
+const KJ='〇零一二三四五六七八九十',N='[0-9０-９'+KJ+']',SEP='[.．/／\\-－]';
+const IN=new RegExp(`(?:令和|平成|昭和|大正|明治|[RHSTMＲＨＳＴＭ])[ 　]*(?:元|${N}{1,4})[ 　]*(?:年度|年(?![代間半])(?:[ 　]*${N}{1,3}[ 　]*月(?![間])(?:[ 　]*${N}{1,3}[ 　]*日(?!間))?)?|[.．/／]${N}{1,2}[.．/／]${N}{1,2}(?!${N}))|(?:西暦[ 　]*)?${N}{4}[ 　]*(?:年度|年(?![代間半])(?:[ 　]*${N}{1,3}[ 　]*月(?!間)(?:[ 　]*${N}{1,3}[ 　]*日(?!間))?)?|${SEP}${N}{1,2}${SEP}${N}{1,2}(?!${N}))`,'g');
+function inText(line){
+  const hit=[],bad=[];let left=line;
+  const a=line.replace(IN,(x,...z)=>{const at=z[z.length-2],b=line[at-1]||'';
+    if(/^[A-Za-zＡ-Ｚ]/.test(x)&&/[A-Za-zＡ-Ｚａ-ｚ]/.test(b)||/^[0-9０-９〇-九]/.test(x)&&/[0-9０-９.．/／\-]/.test(b))return x;
+    const q=read(x),o=q?calc(q):word(x);if(!o||o.ng||!o.a){if(o&&o.ng)bad.push(`「${x}」: ${o.ng}`);return x}
+    hit.push(o);left=left.replace(x,' ');return o.a});
+  if(!hit.length)return bad.length?{ng:bad.join(' ')}:null;
+  const h=hit[0];return {y:h.y,m:h.m,d:h.d,dirs:hit.map(o=>o.dir),a,s:hit.length===1?h.s:[`日付を${hit.length}か所なおしました`],c:hit.map(o=>o.c).filter(Boolean).concat(bad).filter((x,i,l)=>l.indexOf(x)===i).join(' '),
+    old:h.old,one:hit.length===1,nm:left.replace(/生年月日|誕生日|生まれ|[:：、。,・（）()]/g,' ').replace(/[\s　]+/g,' ').trim().slice(0,20)}}
+function calc(r,go=to()){
   const {y,m,d,w}=r;
   if(w&&r.k<1)return {ng:'元号の年は1（元年）から入れてください。'};
   if(y<1868||y>2200)return {ng:'1868年（明治元年）から2200年までに対応しています。'};
   if(m>12||(r.m===0&&d)||(m&&d>dim(y,m)))return {ng:`${y}年に、その日付はありません。`};
   const lo=y*10000+(m||1)*100+(d||1),hi=y*10000+(m||12)*100+(d||(m?dim(y,m):31));
   const old=y<1873,es=ED.filter(e=>e[2]<=hi&&e[3]>=lo).reverse(); // 古い順
-  const o={y,m,d,s:[],c:''};
+  const dir=go||(w?'s':'w'),o={y,m,d,dir,old,s:[],c:''};
   // 旧暦のころの月日は、いまの暦と合わないので年だけ
-  if(old&&m){o.c='1872年（明治5年）までは旧暦なので、月日はいまの暦とずれます。年だけのめやすです。';o.a=w?fmtS(y,0,0):fmtW('明治',y,0,0)}
-  else if(w){o.a=fmtS(y,m,d);
+  if(old&&m){o.c='1872年（明治5年）までは旧暦なので、月日はいまの暦とずれます。年だけのめやすです。';o.a=dir==='s'?fmtS(y,0,0):fmtW('明治',y,0,0)}
+  else if(w){o.a=dir==='s'?fmtS(y,m,d):(es.includes(w)?[w]:es).map(e=>fmtW(e[0],y,m,d)).join('／');
     if(!es.includes(w))o.c=`⚠ ${fmtW(w[0],y,m,d)}という日付はありません。正しくは ${es.map(e=>fmtW(e[0],y,m,d)).join('／')} です。`;}
+  else if(dir==='s')o.a=fmtS(y,m,d);
   else if(d&&es.length>1){o.a=fmtW(es[1][0],y,m,d);o.c=`元号が変わった日です。${fmtW(es[0][0],y,m,d)} とも書けます。`}
   else o.a=es.map(e=>fmtW(e[0],y,m,d)).join('／');
-  if(!d&&!old&&es.length>1&&!o.c){const e=es[1];o.c=`${Math.floor(e[2]/100)%100}月${e[2]%100}日から${e[0]}です。日まで入れると、どちらか決まります。`}
+  if(!d&&!old&&es.length>1&&!o.c&&!(go==='s'&&!w)){const e=es[1];o.c=`${Math.floor(e[2]/100)%100}月${e[2]%100}日から${e[0]}です。日まで入れると、どちらか決まります。`}
   if(d&&!old)o.s.push('日月火水木金土'[new Date(Date.UTC(y,m-1,d)).getUTCDay()]+'曜日');
   const [a,k]=etoOf(y);o.s.push(`${a}年（${k}）`);
   if(d&&!old){const n=new Date(),v=n.getFullYear()*10000+(n.getMonth()+1)*100+n.getDate();
     if(lo<=v)o.s.push(`この日に生まれた人は、いま${Math.floor((v-lo)/10000)}歳`)}
+  if(!m&&y<=NOW&&NOW-y<=120)o.s.push(`この年に生まれた人は、今年${NOW-y}歳`);
   return o}
 let ANS=[];
-function dates(){const ls=$('tx').value.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,300);
-  ANS=ls.map(l=>[l,one(l)]);$('dl').textContent='';
-  for(const [l,o] of ANS){const it=document.createElement('div');it.className='it'+(o.ng?' ng':'');
-    const add=(c,t)=>{if(!t)return;const e=document.createElement('div');e.className=c;e.textContent=t;it.append(e)};
-    add('q',l);add('a',o.a);add('s',o.s&&o.s.join('・'));add('c',o.ng||o.c);$('dl').append(it)}
-  $('cpd').hidden=!ANS.some(x=>x[1].a)}
-$('tx').addEventListener('input',dates);$('fw').addEventListener('change',dates);$('fs').addEventListener('change',dates);
-$('ex').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.v,t=$('tx');
-  t.value=v?(t.value.trim()?t.value.replace(/\s+$/,'')+'\n':'')+v:'';t.dispatchEvent(new Event('input',{bubbles:true}))});
-$('cpd').addEventListener('click',async()=>{let m='コピーしました';try{await navigator.clipboard.writeText(ANS.map(x=>x[1].a||'').join('\n'))}catch(e){m='コピーできませんでした'}
-  $('cpd').textContent=m;setTimeout(()=>$('cpd').textContent='答えだけをまとめてコピー',1500)});
-s2w();w2s();table();dates();
+// 保存（最近の入力 h・残した日付 p）
+const SK='benri-wareki-v1';let st={h:[],p:[]};
+try{const x=JSON.parse(localStorage.getItem(SK));if(x)st={h:Array.isArray(x.h)?x.h:[],p:Array.isArray(x.p)?x.p:[]}}catch(e){}
+const keep=()=>{try{localStorage.setItem(SK,JSON.stringify(st))}catch(e){}};
+let undo=null,tt;function toast(m,f,n){undo=f||null;$('tm').textContent=m;$('tu').hidden=!f;$('tu').textContent=n||'もどす';$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>{$('toast').hidden=true;undo=null},f?8000:2500)}
+$('tu').addEventListener('click',()=>{const f=undo;$('toast').hidden=true;undo=null;if(f)f()});
+async function copy(t){let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){
+  try{const a=document.createElement('textarea');a.value=t;a.readOnly=true;a.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}catch(e){}}
+  toast(ok?`コピーしました: ${t.length>24?t.slice(0,24)+'…':t}`:'コピーできませんでした。文字を長押ししてコピーしてください');return ok}
+const El=(c,t,g='div')=>{const e=document.createElement(g);if(c)e.className=c;if(t!==undefined)e.textContent=t;if(g==='button')e.type='button';return e};
+const btn=(c,t,f)=>{const b=El(c,t,'button');b.addEventListener('click',f);return b};
+const lines=()=>$('tx').value.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,300);
+function grow(){const t=$('tx');t.style.height='46px';const h=t.scrollHeight+4;t.style.height=Math.max(46,Math.min(h,260))+'px';t.style.overflow=h>260?'auto':'hidden'}
+function setTx(v){$('tx').value=v;$('tx').dispatchEvent(new Event('input',{bubbles:true}));dates()}
+let wt;
+function dates(ev){clearTimeout(wt);grow();const A=lines().map(l=>[l,one(l)]);
+  // 打っているとちゅうの「20」などで、候補や注意がちらつかないように少し待つ
+  if(ev&&ev.isTrusted&&A.some(x=>x[1].ng||x[1].cd)){wt=setTimeout(()=>show(A),500);return}
+  show(A)}
+function show(A){
+  ANS=A;$('dl').textContent='';
+  ANS.forEach(([l,o],i)=>{const it=El('it'+(o.ng?' ng':''));
+    const add=(c,t)=>{if(t)it.append(El(c,t))};
+    add('q',l);
+    if(o.cd){add('s','どれですか？ 押すと決まります。');const g=El('cd');
+      for(const x of o.cd){const b=btn('','',()=>{const L=lines();L[i]=x.q;setTx(L.join('\n'));push()});b.append(x.q+' → ',El('',x.a,'b'));g.append(b)}it.append(g)}
+    else{add('a',o.a);add('s',o.s&&o.s.join('・'));add('c',o.ng||o.c)}
+    if(o.a){const g=El('bt');g.append(btn('sm','コピー',()=>copy(o.a)));
+      if(o.d&&!o.old&&(o.nm===undefined||o.one)&&!st.p.some(p=>p.y===o.y&&p.m===o.m&&p.d===o.d&&(!o.nm||p.n===o.nm)))g.append(btn('sm','☆ 残す',()=>{
+        const p={n:o.nm||'',y:o.y,m:o.m,d:o.d};st.p.unshift(p);st.p=st.p.slice(0,30);keep();push();ed=p;kept();dates();$('kpb').scrollIntoView({block:'center'});const n=$('kp').querySelector('input');if(n&&!p.n)n.focus()}));
+      it.append(g)}
+    $('dl').append(it)});
+  $('cpd').hidden=ANS.filter(x=>x[1].a).length<2;
+  const ds=ANS.flatMap(x=>x[1].dirs||[x[1].dir]);$('mw').hidden=!ds.includes('w');$('ms').hidden=!ds.includes('s');
+  const y=(ANS.filter(x=>x[1].y).pop()||[0,{y:0}])[1].y;if(!$('fy').value)mark(y);recent()}
+// 使ったものをボタンに残す（まだないときは例）
+function push(quiet){const ok=ANS.filter(x=>x[1].a&&!/^⚠/.test(x[1].c)).map(x=>x[0]).filter(x=>x.length<=24).slice(-3);if(!ok.length)return;st.h=[...ok.slice().reverse(),...st.h.filter(x=>!ok.includes(x))].slice(0,6);keep();if(quiet!==true)recent()}
+function recent(){const g=$('ex'),now=lines();g.textContent='';
+  if(navigator.clipboard&&navigator.clipboard.readText&&!now.length)g.append(btn('','📋 貼り付け',async()=>{try{const t=await navigator.clipboard.readText();if(t.trim()){setTx(t.trim());push()}else toast('コピーした文字がありません')}catch(e){$('tx').focus();toast('欄を長押しして「ペースト」を押してください')}}));
+  if(now.length)g.append(btn('cl','✕ 消す',()=>{const v=$('tx').value;push();setTx('');toast('消しました',()=>setTx(v))}));
+  for(const v of (st.h.length?st.h:['2005/4/1','H17.4.1','昭和64年']).filter(x=>!now.includes(x)).slice(0,4))g.append(btn('',v,()=>{push();setTx(v)}))}
+$('er').addEventListener('mousedown',e=>e.preventDefault());
+$('er').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const n=b.textContent,t=$('tx'),L=t.value.replace(/\s+$/,'').split('\n');let x=L[L.length-1].trim();
+  const m=x.match(/^(?:令和|平成|昭和|大正|明治|[RHSTM](?=\d))\s*(.*)$/i);
+  if(m)x=n+m[1];else if(!x||/^\d{1,2}(\D.*)?$/.test(x.normalize('NFKC'))||/^\d{6}$/.test(x))x=n+x;else{L.push('');x=n}
+  L[L.length-1]=x;const v=L.join('\n'),bare=/^(令和|平成|昭和|大正|明治)$/.test(x);t.value=v;t.dispatchEvent(new Event('input',{bubbles:true}));
+  if(bare){clearTimeout(wt);show(ANS.slice(0,L.length-1));t.focus();t.setSelectionRange(v.length,v.length)}else push()});
+// 残した日付
+let ed=null;
+function kept(){$('kpb').hidden=!st.p.length;const g=$('kp');g.textContent='';
+  for(const p of st.p){const k=El('k'),o=calc({y:p.y,m:p.m,d:p.d},'w'),w=o.a,s=calc({y:p.y,m:p.m,d:p.d},'s').a;
+    if(ed===p){const i=El('','','input');i.type='text';i.value=p.n;i.maxLength=20;i.placeholder='名前（例: 母、高校入学）';i.setAttribute('data-nosave','');i.setAttribute('aria-label','名前');
+      i.addEventListener('input',()=>{p.n=i.value;keep()});i.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){ed=null;kept()}});
+      const q=El('qb');for(const n of['自分','母','父','子ども','祖母','祖父','入学','入社'])q.append(btn('',n,()=>{p.n=n;ed=null;keep();kept()}));k.append(i,q)}
+    else k.append(El('nm',p.n||'（名前なし）'));
+    k.append(El('w',w),El('s',s+'・'+o.s.join('・')));
+    const b=El('bt');b.append(btn('sm','和暦コピー',()=>copy(w)),btn('sm','西暦コピー',()=>copy(s)),ed===p?btn('sm','決定',()=>{ed=null;kept()}):btn('sm','名前',()=>{ed=p;kept();$('kp').querySelector('input').focus()}),
+      btn('sm','消す',()=>{const at=st.p.indexOf(p);st.p.splice(at,1);ed=null;keep();kept();dates();toast('消しました',()=>{st.p.splice(at,0,p);keep();kept();dates()})}));
+    k.append(b);g.append(k)}}
+// 書き方のボタン（選んだ形は、かくれた select に入れて覚える）
+document.querySelectorAll('[data-s]').forEach(g=>{const s=$(g.dataset.s);const on=()=>[...g.children].forEach((b,i)=>b.classList.toggle('on',i===s.selectedIndex));
+  [...s.options].forEach(o=>g.append(btn('',o.textContent,()=>{s.value=o.value;s.dispatchEvent(new Event('change',{bubbles:true}))})));s.addEventListener('change',()=>{on();dates();kept();today()});on()});
+function today(){const n=new Date(),o=calc({y:n.getFullYear(),m:n.getMonth()+1,d:n.getDate()},'w');$('td').textContent=o.a+'（'+o.s[0][0]+'）';return o.a}
+$('tdc').addEventListener('click',()=>copy(today()));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)today()});
+$('tx').addEventListener('input',dates);$('tx').addEventListener('change',()=>push(true)); // ここで作りなおすと、押そうとしたボタンが消える
+document.querySelectorAll('input[name=to]').forEach(r=>r.addEventListener('change',()=>dates()));
+$('cpd').addEventListener('click',()=>copy(ANS.map(x=>x[1].a||'').join('\n')));
+$('fy').addEventListener('input',()=>{const v=$('fy').value.trim(),o=v?one(v):null;mark(o&&o.y||0)});
+$('tb').addEventListener('click',e=>{const r=e.target.closest('tr');if(!r)return;const y=+r.dataset.y,w=erasOf(y).map(([n,k])=>n+nen(k)).join('／');toast(`${y}年 ＝ ${w}`,()=>copy(w),'コピー')});
+s2w();w2s();table();today();dates();kept();see(NOW);
+addEventListener('load',()=>{grow();const v=new URLSearchParams(location.search).get('f.tx');if(v)setTx(v.slice(0,30))});
 window.btShare=()=>{const g=(o,s)=>{const t=$(o).textContent.trim();if(!t||t==='-')return'';const u=$(s).textContent.trim();return t+(u?'（'+u+'）':'')};
   const a=g('sOut','sSub'),b=g('wOut','wSub'),r=ANS.filter(x=>x[1].a).map(x=>x[0]+' → '+x[1].a);if(a)r.push('西暦'+$('sy').value+'年 → '+a);if(b)r.push($('we').selectedOptions[0].textContent+$('wy').value+'年 → '+b);return r.join('\n')};
 </script>
