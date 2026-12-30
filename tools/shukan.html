@@ -263,6 +263,7 @@ $('ic').onclick=()=>{const t=($('al').value||'21:00').replace(':','')+'00',d=iso
 $('cv').onclick=()=>{const D=[...new Set(st.h.flatMap(h=>Object.keys(h.d)))].sort();if(!D.length){toast('まだ記録がありません');return}const q=s=>'"'+(/^[=+\-@\t]/.test(s)?"'":'')+s.replace(/"/g,'""')+'"';dl('shukan-'+today()+'.csv','\ufeff'+[['日にち',...st.h.map(h=>h.n)].map(q).join(','),...D.map(d=>[d,...st.h.map(h=>h.d[d]===1?'〇':h.d[d]===2?'休':'')].join(','))].join('\r\n'),'text/csv')};
 $('im').onchange=async()=>{const f=$('im').files[0];$('im').value='';if(!f)return;try{const v=JSON.parse(await f.text());if(v.app!=='benri-shukan')throw 0;const bk=mark();let n=0,over=0;for(const x of tidy(v.h)){const y=st.h.find(z=>z.id===x.id);if(y){y.d={...x.d,...y.d};if(y.g){const q={...x.q,...y.q};y.q=cnt({g:y.g,q},y.d).q}}else if(st.h.length<MAXH)st.h.push(x);else{over++;continue}n++}toast(n+'この習慣を読みこみました'+(over?'（'+over+'こは、20こをこえるので入りませんでした）':''),bk);draw()}catch(e){toast('このファイルは読みこめません。「保存」で作ったファイルを選んでください')}};
 addEventListener('storage',e=>{if(e.key===KEY&&!open){load();draw()}});
+addEventListener('pageshow',e=>{if(e.persisted){load();draw()}}); // 「今日のまとめ」で印を付けて、もどってきたとき
 let day='';const tick=()=>{const t=today();if(day&&day!==t)draw();day=t};document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});setInterval(tick,30000);
 load();ym=today().slice(0,7);draw();tick();
 

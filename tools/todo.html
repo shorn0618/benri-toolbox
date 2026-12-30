@@ -287,6 +287,7 @@ $('cp').onclick=async()=>{const t=out();if(!t){toast('やることがありま�
 $('ex').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'benri-todo',items:st.items})],{type:'application/json'}));a.download='todo-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
 $('im').onchange=async()=>{const f=$('im').files[0];$('im').value='';if(!f)return;try{const v=JSON.parse(await f.text());if(v.app!=='benri-todo')throw 0;const bk=mark(),have=new Set(st.items.map(x=>x.id)),n=tidy(v.items).filter(x=>!have.has(x.id));const all=st.items.concat(n);st.items=all.filter(x=>!x.done).slice(0,MAX).concat(all.filter(x=>x.done).slice(0,MAXD));toast(n.length?n.length+'こ読みこみました':'新しいものは、ありませんでした',bk);draw()}catch(e){toast('このファイルは読みこめません。「保存」で作ったファイルを選んでください')}};
 addEventListener('storage',e=>{if(e.key===KEY&&!open){load();draw()}});
+addEventListener('pageshow',e=>{if(e.persisted){load();draw()}}); // 「今日のまとめ」で印を付けて、もどってきたとき
 let day=today();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&day!==today()){day=today();draw()}});
 load();setWhen('');draw();
 
