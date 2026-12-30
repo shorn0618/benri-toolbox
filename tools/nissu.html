@@ -4,15 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>日数計算｜〇日後・〇日以内はいつまで？期間・締め切りカウントダウン | べんりツール箱</title>
-<meta name="description" content="〇日後・〇日前の日付、「14日以内」「3か月以内」がいつまでか、2つの日付の間の日数、締め切りまであと何日かを計算する無料ツール。課題・試験・支払いの締め切りを複数登録して、近い順のカウントダウン一覧も作れます。土日や祝日を除いた日数にも対応。">
+<meta name="description" content="「30日後」「3か月以内」「1/20 レポート」と書くだけ。〇日後・〇日前の日付、「14日以内」「3か月以内」がいつまでか、2つの日付の間の日数、締め切りまであと何日かを計算する無料ツール。課題・試験・支払いの締め切りをまとめて、近い順のカウントダウン一覧も作れます。土日や祝日を除いた日数にも対応。">
 <link rel="stylesheet" href="../style.css">
 <style>
-.tabs{display:flex;gap:6px;margin:6px 0 12px;flex-wrap:wrap}
-@media(max-width:480px){.tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}.tabs button{grid-column:span 2;padding:10px 2px;font-size:.84rem;white-space:nowrap}.tabs button:nth-child(n+4){grid-column:span 3}}
+.tabs{display:grid;grid-template-columns:1.2fr 1.1fr 1fr 1.1fr 1.1fr;gap:5px;margin:6px 0 10px}
+.tabs button{padding:10px 1px;font-size:.82rem;white-space:nowrap;min-height:42px;min-width:0;letter-spacing:-.02em}
+@media(max-width:359px){.tabs{grid-template-columns:repeat(6,minmax(0,1fr))}.tabs button{grid-column:span 2}.tabs button:nth-child(n+4){grid-column:span 3}}
 .tabs button{background:var(--card);color:var(--text);border:1px solid var(--line)}
 .tabs button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
 .pane{display:none}.pane.on{display:block}
-.big{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.big{background:var(--card);border:1px solid #bfdbfe;border-radius:12px;padding:10px 14px;margin:8px 0}
+.big .n{line-height:1.35}#w-out{font-size:1.45rem}.big .ex{font-size:.9rem;margin-top:2px}.big .ex:empty{display:none}.big .ex.w{color:#b45309}
+.big .add{margin-top:8px;padding:8px 12px;font-size:.9rem;min-height:40px}
+.qb{display:flex;gap:6px;align-items:center}.qb input{flex:1 1 auto;min-width:0;height:46px;border:2px solid #93c5fd;border-radius:10px}.qb .clr{background:var(--card);color:var(--sub);border:1px solid var(--line);height:46px;padding:0 12px;white-space:nowrap}
+.qh{font-size:.85rem;color:#b45309;margin:4px 0 0}
+.nx{display:flex;width:100%;gap:6px;align-items:center;background:#fff7ed;color:#7c2d12;border:1px solid #fdba74;text-align:left;font-size:.88rem;padding:8px 10px;margin:0 0 8px}.nx b{white-space:nowrap}.nx span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1}
+.cs{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.cs:empty{display:none}.cs button:not(.i){background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;padding:7px 10px;font-size:.88rem;min-height:38px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cs button.on:not(.i){background:var(--accent);color:#fff;border-color:var(--accent)}
+.nr{display:flex;gap:6px;align-items:center}.nr input{flex:1 1 4em;min-width:0;width:4em!important}.nr select{flex:0 1 auto;min-width:0;padding:8px 6px}
+.dl-addbtn{height:46px;white-space:nowrap;padding:0 12px;font-weight:700}#l-cs button{padding:7px 8px;font-size:.84rem}.dl-msg:empty{display:none}.dl-msg{font-weight:700;color:#1d4ed8}.dl-add .r2{display:grid!important;grid-template-columns:1.3fr 1fr}.dl-add .r2 label{gap:4px}.dl-add .r2 input,.dl-add .r2 select{width:100%;min-width:0}
+.t0{background:transparent;color:var(--accent);border:1px solid var(--accent);padding:7px 10px;font-size:.85rem}
+.how{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 14px;margin:0 0 12px}.how ol{margin:4px 0 0;padding-left:1.4em;font-size:.93rem;line-height:1.8}.how b.h{font-size:.9rem}
+.ed{grid-column:1/-1;display:grid;gap:8px;border-top:1px dashed var(--line);padding-top:10px}.ed label{display:grid;grid-template-columns:5em minmax(0,1fr);gap:6px;align-items:center;font-size:.9rem}
+#toast{position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));max-width:480px;margin:0 auto;background:#1f2328;color:#fff;border-radius:14px;padding:8px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;z-index:40;font-size:.92rem;font-weight:700;box-shadow:0 8px 24px #0005;min-height:52px}#toast button{background:transparent;color:#93c5fd;font-weight:700;white-space:nowrap;min-height:40px}
 .big .n{font-size:1.7rem;font-weight:700}
 .big .s{color:var(--sub);font-size:.9rem}
 .dl-add{display:grid;gap:8px}
@@ -40,8 +53,6 @@
 .dl-item.done .nm{text-decoration:line-through}
 .dl-empty{color:var(--sub);text-align:center;padding:16px;border:1px dashed var(--line);border-radius:10px}
 .w-n{display:flex;gap:8px;align-items:center}.w-n input{flex:1 1 5em;min-width:0}.w-n select{flex:1 1 6em;min-width:0}
-#within .big ol{margin:10px 0 0;padding-left:1.4em;font-size:.93rem;line-height:1.8}
-#w-add{margin-top:10px}
 </style>
 </head>
 <body>
@@ -50,68 +61,76 @@
 <div class="h1row"><h1>日数計算</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
 <p class="lead">「〇日後は何日？」「3か月以内っていつまで？」「締め切りまであと何日？」「この期間は何日間？」がすぐわかります。入力内容は送信されません。</p>
 
+<button type="button" class="nx" id="nx" hidden></button>
 <div class="tabs">
-  <button data-p="after" class="on">〇日後・〇日前</button>
+  <button data-p="after" id="tab-a" class="on">〇日後・前</button>
   <button data-p="within" id="tab-w">〇日以内</button>
-  <button data-p="between">2つの日付の間</button>
-  <button data-p="until">あと何日</button>
-  <button data-p="list">📋 締め切り一覧</button>
+  <button data-p="between" id="tab-b">何日間</button>
+  <button data-p="until" id="tab-u">あと何日</button>
+  <button data-p="list" id="tab-l">📋 一覧</button>
+</div>
+<div id="qw">
+  <div class="qb"><input type="text" id="q" data-nosave maxlength="120" autocomplete="off" enterkeyhint="done" placeholder="書くだけ 例: 30日後 / 1/20 レポート" aria-label="知りたいことを書く"><button type="button" class="clr" id="q-c" hidden>消す</button>
+    <button type="button" class="i" data-tip="知りたいことを、そのまま書く所です。「3か月後」「5営業日後」「14日以内」「4/1から5/3まで」「1/20 民法レポート」のように書くと、下に答えが出ます。書かずに、下のボタンや欄だけでも使えます。" aria-label="説明">i</button></div>
+  <p class="qh" id="q-h" hidden></p>
 </div>
 
 <section class="pane on" id="after">
+  <div class="big"><div class="n" id="a-out">-</div><div class="s" id="a-sub"></div><div class="ex" id="a-ex"></div><div class="ex w" id="a-nt"></div><button type="button" class="ghost add" id="a-add" hidden>＋ 締め切り一覧に入れる</button></div>
   <p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
   <div class="opts">
-    <label>基準の日 <button type="button" class="i" data-tip="ここから数え始める日です。最初は今日の日付が入っています。" aria-label="説明">i</button> <input type="date" id="a-base"></label>
-    <label><input type="number" id="a-n" inputmode="numeric" min="0" placeholder="例: 30" style="width:6em"> 日
-      <select id="a-dir"><option value="1">後</option><option value="-1">前</option></select>
-      <button type="button" class="i" data-tip="何日後（何日前）かを入れます。例えば「30日後」なら、基準の日の翌日を1日目として30日目の日付が出ます。" aria-label="説明">i</button></label>
-    <label><input type="checkbox" id="a-biz"> 土日を数えない（平日だけ） <button type="button" class="i" data-tip="「5営業日後」のように、土曜・日曜をとばして数えます。祝日もとばしたいときは、下に出る「祝日も数えない」にもチェックを入れます。" aria-label="説明">i</button></label>
+    <div class="nr"><input type="number" id="a-n" inputmode="numeric" min="0" placeholder="例: 30" aria-label="いくつ"><select id="a-u" aria-label="単位"><option value="d">日</option><option value="w">週間</option><option value="m">か月</option><option value="y">年</option></select>
+      <select id="a-dir" aria-label="後か前か"><option value="1">後</option><option value="-1">前</option></select>
+      <button type="button" class="i" data-tip="何日後（何日前）かを入れます。例えば「30日後」なら、基準の日の翌日を1日目として30日目の日付が出ます。か月・年は、カレンダーの同じ日付です（同じ日付がない月は、その月の最後の日）。" aria-label="説明">i</button></div>
+    <div class="cs" id="a-cs"></div>
+    <label>基準の日 <button type="button" class="i" data-tip="ここから数え始める日です。最初は今日の日付が入っています。" aria-label="説明">i</button> <input type="date" id="a-base" data-nosave><button type="button" class="t0" data-t="a-base" hidden>今日にもどす</button></label>
+    <label id="a-bl"><input type="checkbox" id="a-biz"> 土日を数えない（平日だけ） <button type="button" class="i" data-tip="「5営業日後」のように、土曜・日曜をとばして数えます。祝日もとばしたいときは、下に出る「祝日も数えない」にもチェックを入れます。" aria-label="説明">i</button></label>
     <label id="a-hl" hidden><input type="checkbox" id="a-hol"> 祝日も数えない <button type="button" class="i" data-tip="国民の祝日と振替休日もとばします。会社だけの休み（年末年始や夏休みなど）は入っていません。" aria-label="説明">i</button></label>
   </div>
-  <div class="big"><div class="n" id="a-out">-</div><div class="s" id="a-sub"></div></div>
 </section>
 
 <section class="pane" id="within">
+  <div class="big"><div class="n" id="w-out">-</div><div class="s" id="w-sub"></div><button type="button" class="ghost add" id="w-add" hidden>＋ 締め切り一覧に入れる</button></div>
   <p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
   <div class="opts">
-    <label>始まりの日 <button type="button" class="i" data-tip="「受け取った日から」「買った日から」などの、もとになる日です。最初は今日の日付が入っています。" aria-label="説明">i</button> <input type="date" id="w-base"></label>
-    <div><label for="w-n" style="margin-bottom:4px">から、どのくらい以内？ <button type="button" class="i" data-tip="「14日以内」なら14と日、「3か月以内」なら3とか月をえらびます。" aria-label="説明">i</button></label>
-      <div class="w-n"><input type="number" id="w-n" inputmode="numeric" min="0" placeholder="例: 14"><select id="w-u" aria-label="単位"><option value="d">日以内</option><option value="w">週間以内</option><option value="m">か月以内</option><option value="y">年以内</option></select></div></div>
+    <div class="w-n"><input type="number" id="w-n" inputmode="numeric" min="0" placeholder="例: 14" aria-label="いくつ"><select id="w-u" aria-label="単位"><option value="d">日以内</option><option value="w">週間以内</option><option value="m">か月以内</option><option value="y">年以内</option></select><button type="button" class="i" data-tip="「14日以内」なら14と日、「3か月以内」なら3とか月をえらびます。" aria-label="説明">i</button></div>
+    <div class="cs" id="w-cs"></div>
+    <label>始まりの日 <button type="button" class="i" data-tip="「受け取った日から」「買った日から」などの、もとになる日です。最初は今日の日付が入っています。" aria-label="説明">i</button> <input type="date" id="w-base" data-nosave><button type="button" class="t0" data-t="w-base" hidden>今日にもどす</button></label>
     <label><input type="checkbox" id="w-inc"> 始まりの日を1日目と数える <button type="button" class="i" data-tip="ふつうは、始まりの日は数えず、次の日を1日目とします（チェックなし）。クーリング・オフのように、書類を受け取った日を1日目と数える決まりのときは、チェックを入れます。" aria-label="説明">i</button></label>
     <label>最後の日が休みのとき <button type="button" class="i" data-tip="役所や銀行の手続きは、最後の日が休みだと次の平日までのびることが多めです。レポートや支払いなど、のびない決まりもあるので、迷ったら「のばさない」で早めに動くと安心です。" aria-label="説明">i</button>
       <select id="w-off"><option value="0">のばさない</option><option value="1">土日・祝日なら、次の平日まで</option><option value="2">土日・祝日・年末年始なら、次の平日まで</option></select></label>
   </div>
-  <div class="big"><div class="n" id="w-out">-</div><div class="s" id="w-sub"></div><ol id="w-how" hidden></ol><button type="button" class="ghost" id="w-add" hidden>＋ 締め切り一覧に入れる</button></div>
+  <div class="how" id="w-hb" hidden><b class="h">数え方</b><ol id="w-how"></ol></div>
 </section>
 
 <section class="pane" id="between">
+  <div class="big"><div class="n" id="b-out">-</div><div class="s" id="b-sub"></div><div class="ex" id="b-ex"></div></div>
   <div class="opts">
-    <label>開始日 <button type="button" class="i" data-tip="期間の始まりの日です。" aria-label="説明">i</button> <input type="date" id="b-from"></label>
-    <label>終了日 <button type="button" class="i" data-tip="期間の終わりの日です。開始日より前でも計算できます。" aria-label="説明">i</button> <input type="date" id="b-to"></label>
+    <label>開始日 <button type="button" class="i" data-tip="期間の始まりの日です。" aria-label="説明">i</button> <input type="date" id="b-from" data-nosave><button type="button" class="t0" data-t="b-from" hidden>今日にする</button></label>
+    <label>終了日 <button type="button" class="i" data-tip="期間の終わりの日です。開始日より前でも計算できます。" aria-label="説明">i</button> <input type="date" id="b-to"><button type="button" class="t0" data-t="b-to" hidden>今日にする</button></label>
     <label><input type="checkbox" id="b-inc"> 初日も数える（両端を含める） <button type="button" class="i" data-tip="チェックなし：4/1〜4/3は2日（差の日数）。チェックあり：4/1〜4/3は3日間（旅行の日数や、契約期間など）。" aria-label="説明">i</button></label>
   </div>
-  <div class="big"><div class="n" id="b-out">-</div><div class="s" id="b-sub"></div></div>
 </section>
 
 <section class="pane" id="until">
+  <div class="big"><div class="n" id="u-out">-</div><div class="s" id="u-sub"></div><div class="ex" id="u-ex"></div><button type="button" class="ghost add" id="u-add" hidden>＋ 締め切り一覧に入れる</button></div>
   <div class="opts">
     <label>締め切り・イベントの日 <button type="button" class="i" data-tip="試験日、レポートの提出日、誕生日など、数えたい日を入れます。今日から何日あるかを出します。" aria-label="説明">i</button> <input type="date" id="u-to"></label>
+    <div class="cs" id="u-cs"></div>
+    <label>なんの日？（なくてもOK） <button type="button" class="i" data-tip="「英検」「ライブ」など、その日の名前です。一覧に入れるときや、結果を送るときに使います。" aria-label="説明">i</button> <input type="text" id="u-nm" maxlength="40" placeholder="例: 英検" style="flex:1 1 8em;min-width:0"></label>
   </div>
-  <div class="big"><div class="n" id="u-out">-</div><div class="s" id="u-sub"></div></div>
 </section>
 
 <section class="pane" id="list">
   <div class="opts dl-add">
-    <label>やること・予定の名前 <button type="button" class="i" data-tip="「民法レポート提出」「英語の小テスト」「スマホ代の支払い」など、わかりやすい名前を入れます。空のままだと「（名前なし）」になります。" aria-label="説明">i</button></label>
-    <input type="text" class="dl-name" maxlength="40" placeholder="例: 民法レポート提出" enterkeyhint="done">
+    <div class="qb"><input type="text" class="dl-name" maxlength="120" placeholder="例: 民法レポート 1/20" enterkeyhint="done" autocomplete="off" aria-label="やること・予定の名前"><button type="button" class="dl-addbtn">＋ 追加</button><button type="button" class="i" data-tip="「民法レポート 1/20」「スマホ代 毎月27日」のように、名前と日にちを続けて書けます。名前だけ書いて、日にちを下のボタンで選んでもOKです。何行かまとめて貼り付けると、1行ずつ入ります。「＋ 追加」で、下の一覧に締め切りが近い順にならびます。" aria-label="説明">i</button></div>
+    <div class="cs" id="l-cs"></div>
     <div class="r2">
       <label>締め切り日 <button type="button" class="i" data-tip="提出日・試験日・支払い期限など、その日を入れます。日付を押すとカレンダーが出ます。" aria-label="説明">i</button> <input type="date" class="dl-date"></label>
-      <label>種類 <button type="button" class="i" data-tip="課題・試験・支払い・予定から選びます。一覧で種類ごとにしぼりこめます。" aria-label="説明">i</button>
+      <label>種類 <button type="button" class="i" data-tip="課題・試験・支払い・予定から選びます。名前から自動でも選ばれます。一覧で種類ごとにしぼりこめます。" aria-label="説明">i</button>
         <select class="dl-cat"><option>課題</option><option>試験</option><option>支払い</option><option>予定</option></select></label>
     </div>
-    <div class="r2"><button type="button" class="dl-addbtn">＋ 一覧に追加</button>
-      <button type="button" class="i" data-tip="入れた締め切りを下の一覧に追加します。一覧は締め切りが近い順に自動で並びます。" aria-label="説明">i</button>
-      <span class="dl-msg note" aria-live="polite"></span></div>
+    <div class="dl-msg note" aria-live="polite"></div>
   </div>
 
   <div class="dl-sum">
@@ -125,24 +144,28 @@
     <button type="button" class="i" data-tip="押した種類の締め切りだけを表示します。赤は3日以内、オレンジは7日以内、青はそれより先、灰色は過ぎたものと「済」にしたものです。" aria-label="説明">i</button>
   </div>
   <ul class="dl-list" id="dl-list"></ul>
+  <div class="cs" id="l-ic" style="margin-top:10px" hidden><button type="button" id="l-ics">📅 スマホのカレンダーに入れる</button><button type="button" class="i" data-tip="これからの締め切りを、スマホのカレンダーに入れるファイルを作ります。前の日の朝9時にお知らせが出るようにしてあります（カレンダーアプリの設定によっては出ないことがあります）。" aria-label="説明">i</button></div>
   <p class="note" style="margin-top:10px">※一覧はこのスマホ（パソコン）のブラウザの中だけに保存されます。上の「この端末に入力を覚えておく」をオフにすると、ページを閉じたときに消えます。 <button type="button" class="ghost" id="dl-clean" style="padding:4px 10px;font-size:.8rem">過ぎた・済のものをまとめて消す</button> <button type="button" class="i" data-tip="締め切り日が過ぎたものと「済」にしたものを、一覧からまとめて消します。" aria-label="説明">i</button></p>
 </section>
+
+<input type="text" id="k-st" hidden aria-hidden="true" tabindex="-1">
+<div id="toast" role="status" hidden><span id="tm"></span><button type="button" id="tu">もどす</button></div>
 
 <div class="ad">広告スペース</div>
 <section class="guide">
 <h2>使い方</h2>
-<p>上のボタンで計算したい内容を選びます。「〇日後・〇日前」は、基準の日から何日たつと何月何日になるかを出します。支払い期限が「30日後」、薬を飲み終わる日、契約の更新日などを調べるときに便利です。<mark class="k">「土日を数えない」にチェックを入れる</mark>と、仕事でよく使う<mark class="t">「〇営業日後」</mark>の目安がわかります。</p>
+<p>いちばん上のらんに「<b>30日後</b>」「<b>5営業日後</b>」「<b>14日以内</b>」「<b>4/1から5/3まで</b>」「<b>1/20 民法レポート</b>」のように書くと、<mark class="k">どの計算かを自動でえらんで、すぐ下に答えが出ます</mark>。上のボタンで計算したい内容を選んで、欄に数字を入れてもかまいません。「〇日後・前」は、基準の日から何日（何週間・何か月・何年）たつと何月何日になるかを出します。支払い期限が「30日後」、薬を飲み終わる日、契約の更新日などを調べるときに便利です。<mark class="k">「土日を数えない」にチェックを入れる</mark>と、仕事でよく使う<mark class="t">「〇営業日後」</mark>の目安がわかります。</p>
 <p>「<b>〇日以内</b>」は、「届いた日から14日以内」「3か月以内に申しこむ」のような期限が、何月何日までかを出します。<mark class="k">ふつうは始まりの日を数えず、次の日を1日目とします</mark>。1日に受け取って「7日以内」なら、8日までです。か月や年は日数に直さず、カレンダーのとおりに数えるので、1月31日から「1か月以内」は2月の最後の日までになります。この数え方は、民法という法律（140条〜143条）の考え方に合わせています。ただし、法律や契約、学校の決まりで別の数え方をすることもあるので、大事な期限は、書類に書いてある日付か窓口で確かめてください。</p>
-<p>「2つの日付の間」は、開始日と終了日の間が何日あるかを、週数や月数のめやすと一緒に表示します。旅行や実習のように「〇日間」と数えるときは<mark class="k">「初日も数える」にチェックを入れてください</mark>。年齢や記念日から何日たったかを調べるのにも使えます。</p>
+<p>「何日間」は、開始日と終了日の間が何日あるかを、週数や月数のめやす、「1か月と3日」のような数え方と一緒に表示します。旅行や実習のように「〇日間」と数えるときは<mark class="k">「初日も数える」にチェックを入れてください</mark>。年齢や記念日から何日たったかを調べるのにも使えます。</p>
 <p>「あと何日」は、今日から締め切りやイベントの日まであと何日かを表示します。試験やレポートの提出日、誕生日やライブの日までのカウントダウンに使えます。<mark class="k">うるう年や月ごとの日数の違いも自動で計算されます</mark>。</p>
-<p>「📋 締め切り一覧」は、課題・試験・支払いなどの締め切りをいくつも登録して、<mark class="t">カウントダウン</mark>の一覧にできる機能です。名前と締め切り日、種類を入れて<b>＋ 一覧に追加</b>を押すと、<mark class="k">締め切りが近い順に自動で並び、3日以内は赤、7日以内はオレンジで表示</mark>されます。終わったものは<b>済</b>を押すと灰色になり、数から外れます。種類のボタンで「試験だけ」「支払いだけ」のようにしぼりこめるので、テスト期間やレポートが重なる時期の予定の整理に役立ちます。</p>
+<p>「📋 一覧」は、課題・試験・支払いなどの締め切りをいくつも登録して、<mark class="t">カウントダウン</mark>の一覧にできる機能です。「民法レポート 1/20」と書いて（または名前を書いて日にちのボタンを押して）<b>＋ 追加</b>を押すと、<mark class="k">締め切りが近い順に自動で並び、3日以内は赤、7日以内はオレンジで表示</mark>されます。終わったものは<b>済</b>を押すと灰色になり、数から外れます。「スマホ代 毎月27日」のようにくり返すものは、<b>済</b>を押すと次の月の日付に変わります。日にちが変わったときは<b>直す</b>から、名前も日にちも直せます。種類のボタンで「試験だけ」「支払いだけ」のようにしぼりこめるので、テスト期間やレポートが重なる時期の予定の整理に役立ちます。</p>
 <p>登録した一覧は、このスマホやパソコンのブラウザの中だけに保存され、インターネットには送られません。次にこのページを開いたときも、そのまま続きから使えます。<mark class="t">ブラウザ</mark>の履歴やサイトのデータを消すと一覧も消えるので、大事な締め切りは<b>📋 結果をコピー</b>でメモアプリにも残しておくと安心です。</p>
 </section>
 <div id="related"></div>
 </main>
 <dialog id="howto" class="help">
   <h2>かんたん使い方</h2>
-  <ol><li>上のボタンで「〇日後」「〇日以内」「2つの日付の間」「あと何日」「締め切り一覧」から選びます。</li><li>日付と日数を入れます（日付は押すとカレンダーが出ます）。締め切り一覧では名前と日付を入れて「＋ 一覧に追加」を押します。</li><li>答えが大きな数字で表示されます。締め切り一覧は近い順に並び、色で急ぎかどうかがわかります。</li></ol>
+  <ol><li>「30日後」「14日以内」「1/20 レポート」のように書きます。上のボタンで選んで、数字のボタンや日付を押してもOKです。</li><li>答えがすぐ下に大きく出ます。</li><li>忘れたくない日は「＋ 締め切り一覧に入れる」。近い順に並び、色で急ぎかどうかがわかります。</li></ol>
   <div class="tips">💡 わからない項目は横の ⓘ を押すと説明が出ます。</div>
   <button class="close">閉じる</button>
 </dialog>
@@ -156,10 +179,12 @@ function iso(t){return new Date(t).toISOString().slice(0,10)}
 function fmt(t){const d=new Date(t);return `${d.getUTCFullYear()}年${d.getUTCMonth()+1}月${d.getUTCDate()}日（${W[d.getUTCDay()]}）`}
 function today(){const n=new Date();return Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())}
 
-document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+let tab='after';
+function show(p){const b=document.querySelector(`.tabs button[data-p="${p}"]`);if(!b)return;tab=p;
   document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
-  document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id===b.dataset.p));
-});
+  document.querySelectorAll('.pane').forEach(x=>x.classList.toggle('on',x.id===p));
+  $('qw').hidden=p==='list';chips();next()}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{if(b.dataset.p!==tab)clearQ();show(b.dataset.p);keep()});
 
 const U=(y,m,d)=>{const t=new Date(Date.UTC(2000,0,1));t.setUTCFullYear(y,m-1,d);return t};// 0〜99年も正しく
 const wdOf=(y,m,d)=>U(y,m,d).getUTCDay();
@@ -222,7 +247,7 @@ const offOf=(t,md)=>{const d=new Date(t),w=d.getUTCDay(),h=holOf(t),k=(d.getUTCM
 let wEnd=null,wName='';
 function calcW(){
   const base=parse($('w-base').value),n=Math.floor(Math.abs(parseFloat($('w-n').value)||0)),u=$('w-u').value,inc=$('w-inc').checked,md=$('w-off').value;
-  const no=t=>{wEnd=null;$('w-out').textContent='-';$('w-sub').textContent=t;$('w-how').hidden=$('w-add').hidden=true};
+  const no=t=>{wEnd=null;$('w-out').textContent='-';$('w-sub').textContent=t;$('w-hb').hidden=$('w-add').hidden=true};
   if(base===null)return no('始まりの日を入れてください');if(!n)return no('「14日以内」の14のように、数字を入れてください');
   if(n>{d:36500,w:5200,m:1200,y:100}[u])return no('数字が大きすぎます（100年分まで）');
   const r=limit(base,n,u,inc),un={d:'日',w:'週間',m:'か月',y:'年'}[u];let e=r.e;const mv=[];
@@ -231,99 +256,277 @@ function calcW(){
   $('w-out').textContent=fmt(e)+'まで';$('w-sub').textContent=`${fmt(base)}から${n}${un}以内（${L>0?`あと${L.toLocaleString()}日`:L===0?'今日までです':`${(-L).toLocaleString()}日前に過ぎました`}）`;
   $('w-how').innerHTML=`<li>${inc?'始まりの日を1日目とします':'始まりの日は数えず、次の日を1日目とします'}: <b>${fmt(r.s)}</b></li>`+(r.k==='d'?`<li>そこから${u==='w'?`${n}週間＝${n*7}`:n}日目が最後の日です: <b>${fmt(r.e)}</b></li>`:r.k==='m'?`<li>${n}${un}後の同じ日付は ${fmt(r.o)}。その前の日が最後の日です: <b>${fmt(r.e)}</b></li>`:`<li>${n}${un}後には同じ日付がないので、その月の終わりが最後の日です: <b>${fmt(r.e)}</b></li>`)+
     (mv.length?`<li>最後の日が休み（${[...new Set(mv)].join('・')}）なので、次の平日までのびます: <b>${fmt(e)}</b></li>`:md!=='0'?'<li>最後の日は休みではないので、そのままです</li>':offOf(r.e,'2')?`<li>最後の日は休み（${offOf(r.e,'2')}）です。窓口が閉まっていないか、早めに確かめてください</li>`:'');
-  $('w-how').hidden=$('w-add').hidden=false;
+  $('w-hb').hidden=false;$('w-add').hidden=L<0;
 }
+// 〇か月後・〇年後は、カレンダーの同じ日付（ない月は最後の日）
+function plusM(t,k,day){const d=new Date(t),y=d.getUTCFullYear(),m=d.getUTCMonth()+k,last=new Date(Date.UTC(y,m+1,0)).getUTCDate();return Date.UTC(y,m,Math.min(day||d.getUTCDate(),last))}
+const md=t=>{const d=new Date(t);return `${d.getUTCMonth()+1}/${d.getUTCDate()}（${W[d.getUTCDay()]}）`};
+const agoT=t=>{const L=Math.round((t-today())/DAY);return L>0?`今日から あと${L.toLocaleString()}日`:L===0?'今日です':`今日より ${(-L).toLocaleString()}日前`};
+// 休みの日なら、前後の平日も知らせる
+function offNote(t){const h=offOf(t,'2');if(!h)return'';let a=t,b=t;while(offOf(a,'2'))a-=DAY;while(offOf(b,'2'))b+=DAY;return `${h==='年末年始'?'年末年始の時期':h}です。前の平日は ${md(a)}、次の平日は ${md(b)}`}
+let aEnd=null;
 function calcA(){
-  const HO=$('a-hol').checked;$('a-hl').hidden=!$('a-biz').checked;
-  const base=parse($('a-base').value),n=Math.min(100000,Math.floor(Math.abs(parseFloat($('a-n').value)||0))),dir=+$('a-dir').value;
-  if(base===null){$('a-out').textContent='-';$('a-sub').textContent='';return}
+  const u=$('a-u').value,BZ=u==='d'&&$('a-biz').checked,HO=$('a-hol').checked;$('a-bl').hidden=u!=='d';$('a-hl').hidden=!BZ;
+  const base=parse($('a-base').value),n=Math.min({d:100000,w:5200,m:1200,y:100}[u],Math.floor(Math.abs(parseFloat($('a-n').value)||0))),dir=+$('a-dir').value;
+  aEnd=null;$('a-add').hidden=true;$('a-ex').textContent=$('a-nt').textContent='';
+  if(base===null){$('a-out').textContent='-';$('a-sub').textContent='基準の日を入れてください';return}
   let t=base;
-  if($('a-biz').checked){let k=0;while(k<n){t+=dir*DAY;const w=new Date(t).getUTCDay();if(w!==0&&w!==6&&!(HO&&holOf(t)))k++}}
-  else t=base+dir*n*DAY;
+  if(BZ){let k=0;while(k<n){t+=dir*DAY;const w=new Date(t).getUTCDay();if(w!==0&&w!==6&&!(HO&&holOf(t)))k++}}
+  else t=u==='d'||u==='w'?base+dir*n*(u==='w'?7:1)*DAY:plusM(base,dir*n*(u==='y'?12:1));
   $('a-out').textContent=fmt(t);
-  $('a-sub').textContent=`${fmt(base)}の${n}${$('a-biz').checked?'営業':''}日${dir>0?'後':'前'}${$('a-biz').checked&&HO?'（祝日ものぞく）':''}`;
+  $('a-sub').textContent=`${fmt(base)}の${n}${BZ?'営業':''}${{d:'日',w:'週間',m:'か月',y:'年'}[u]}${dir>0?'後':'前'}${BZ&&HO?'（祝日ものぞく）':''}`;
+  if(!n)return;
+  if(base!==today()||BZ||u!=='d')$('a-ex').textContent=agoT(t);
+  $('a-nt').textContent=offNote(t);aEnd=t;$('a-add').hidden=t<today();
 }
+// 「1年2か月3日」の形
+function span(s,e){let k=0;while(plusM(s,k+1)<=e)k++;const d=Math.round((e-plusM(s,k))/DAY),y=Math.floor(k/12),m=k%12;return k?[y?y+'年':'',m?m+'か月':'',d?d+'日':''].filter(Boolean).join('と'):''}
 function calcB(){
   const f=parse($('b-from').value),t=parse($('b-to').value);
-  if(f===null||t===null){$('b-out').textContent='-';$('b-sub').textContent='';return}
+  $('b-ex').textContent='';if(f===null||t===null){$('b-out').textContent='-';$('b-sub').textContent=f===null?'開始日を入れてください':'終了日を入れてください';return}
   let d=Math.round((t-f)/DAY);const neg=d<0;d=Math.abs(d);
   if($('b-inc').checked)d+=1;
   let biz=0,hd=0;const s=Math.min(f,t),e=Math.max(f,t);
   for(let x=s+($('b-inc').checked?0:DAY);x<=e;x+=DAY){const w=new Date(x).getUTCDay();if(w!==0&&w!==6){biz++;if(holOf(x))hd++}}
   $('b-out').textContent=`${d.toLocaleString()}日${$('b-inc').checked?'間':''}`;
   $('b-sub').textContent=`約${(d/7).toFixed(1)}週・約${(d/30.44).toFixed(1)}か月／うち平日${biz}日${hd?`（祝日をのぞくと${biz-hd}日）`:''}${neg?'（終了日が開始日より前です）':''}`;
+  const sp=e-s<146100*DAY?span(s,e+($('b-inc').checked?DAY:0)):'';if(sp)$('b-ex').textContent='カレンダーで数えると '+sp;
 }
 function calcU(){
   const t=parse($('u-to').value);
-  if(t===null){$('u-out').textContent='-';$('u-sub').textContent='';return}
+  $('u-ex').textContent='';$('u-add').hidden=true;
+  if(t===null){$('u-out').textContent='-';$('u-sub').textContent='日にちを入れるか、下のボタンを押してください';return}
   const d=Math.round((t-today())/DAY);
   $('u-out').textContent=d>0?`あと${d.toLocaleString()}日`:d===0?'今日です！':`${(-d).toLocaleString()}日前に過ぎました`;
   $('u-sub').textContent=`${fmt(t)}まで（今日は${fmt(today())}）`;
+  $('u-add').hidden=d<0;
+  if(d>0&&d<40000){let b=0;for(let x=today()+DAY;x<=t;x+=DAY)if(!offOf(x,'0'))b++;const w=Math.floor(d/7),q=d%7;$('u-ex').textContent=`${w?`${w}週間${q?`と${q}日`:''}・`:''}平日${b}日・土日祝日${d-b}日（明日からその日まで）`}
 }
 const td=iso(today());
-$('a-base').value=td;$('w-base').value=td;
-['w-base','w-n','w-u','w-inc','w-off'].forEach(id=>['input','change'].forEach(e=>$(id).addEventListener(e,calcW)));$('b-from').value=td;
-['a-base','a-n','a-dir','a-biz','a-hol'].forEach(id=>$(id).addEventListener('input',calcA));
-['b-from','b-to','b-inc'].forEach(id=>$(id).addEventListener('input',calcB));
-$('u-to').addEventListener('input',calcU);
-$('a-biz').addEventListener('change',calcA);$('a-hol').addEventListener('change',calcA);$('b-inc').addEventListener('change',calcB);$('a-dir').addEventListener('change',calcA);
-calcA();calcB();calcU();calcW();
+/* ---- 書いた文の読みとり ---- */
+const KN={'〇':0,'一':1,'二':2,'三':3,'四':4,'五':5,'六':6,'七':7,'八':8,'九':9};
+function kan(s){let v=0,c=0;for(const h of s){if(h==='百'||h==='十'){v+=(c||1)*(h==='百'?100:10);c=0}else c=c*10+KN[h]}return v+c}
+function norm(s){return String(s).replace(/[〜～]/g,'~').normalize('NFKC').replace(/\s+/g,' ').trim()
+  .replace(/([0-9一二三四五六七八九十])\s?[ヶケヵカ箇ケヵか]\s?月/g,'$1か月').replace(/([0-9])\s+(?=(営業日|日|週|か月|年)(?!\S*曜))/g,'$1')
+  .replace(/[〇一二三四五六七八九十百]+(?=(営業日|日|週間|か月|年)(後|ご|前|まえ|以内|いない|間|目|$))/g,kan)
+  .replace(/半年(?=後|前|以内|間|$)/g,'6か月').replace(/(\d+)年半(?=後|前|以内|間|$)/g,(a,b)=>b*12+6+'か月')}
+const ok=(y,m,d)=>{const t=Date.UTC(y,m-1,d);if(y<1000||y>9999)return null;const x=new Date(t);return x.getUTCMonth()===m-1&&x.getUTCDate()===d?t:null};
+const WX='(?:\\s?\\([日月火水木金土]\\)| ?[日月火水木金土]曜日?)?',mon=t=>t-((new Date(t).getUTCDay()+6)%7)*DAY;
+// 日にちを1つさがす。near=年がないとき今日にいちばん近い年（ふつうは、これから来る年）
+function fd(s,ref,near){
+  const R=ref===undefined?today():ref,D=new Date(R),Y=D.getUTCFullYear(),M=D.getUTCMonth()+1;
+  const yr=(m,d)=>{let b=null;for(let y=Y-1;y<Y+9;y++){const t=ok(y,m,d);if(t===null)continue;if(near){if(b===null||Math.abs(t-R)<Math.abs(b-R))b=t}else if(t>=R)return t}return b};
+  const dm=(d,k)=>{for(let i=k||0;i<(k===undefined?14:k+1);i++){const x=new Date(Date.UTC(Y,M-1+i,1)),t=ok(x.getUTCFullYear(),x.getUTCMonth()+1,d);if(t!==null&&(k!==undefined||t>=R))return t}return null};
+  const end=k=>Date.UTC(Y,M+k,0),wd=c=>W.indexOf(c),P=[
+    ['(\\d{4})\\s?[/.\\-年]\\s?(\\d{1,2})\\s?[/.\\-月]\\s?(\\d{1,2})(?!\\d)日?'+WX,m=>ok(+m[1],+m[2],+m[3])],
+    ['(?:令和|R)\\s?(\\d{1,2}|元)[年.]\\s?(\\d{1,2})[月.]\\s?(\\d{1,2})日?'+WX,m=>ok(2018+(m[1]==='元'?1:+m[1]),+m[2],+m[3])],
+    ['毎年\\s?(\\d{1,2})[/月]\\s?(\\d{1,2})日?',m=>yr(+m[1],+m[2]),'y'],
+    ['毎月\\s?(\\d{1,2})日',m=>+m[1]<1||+m[1]>31?null:(x=>x>=R?x:plusM(Date.UTC(Y,M-1,1),1,+m[1]))(plusM(Date.UTC(Y,M-1,1),0,+m[1])),'m'],
+    ['毎月(?:末日?|の?最後の日)',()=>end(0),'m',31],
+    ['毎週\\s?([日月火水木金土])曜日?',m=>R+((wd(m[1])-D.getUTCDay()+7)%7)*DAY,'w'],
+    ['(?<![\\d/])(\\d{1,2})/(\\d{1,2})(?![\\d/])'+WX,m=>yr(+m[1],+m[2])],
+    ['(?<!\\d)(\\d{1,2})月\\s?(\\d{1,2})日'+WX,m=>yr(+m[1],+m[2])],
+    ['(今月|来月|再来月)の?\\s?(?:(\\d{1,2})日|末日?)',m=>{const k=['今月','来月','再来月'].indexOf(m[1]);return m[2]?dm(+m[2],k):end(k)}],
+    ['(再来週|来週|今週)の?\\s?([日月火水木金土])曜日?',m=>mon(R)+(['今週','来週','再来週'].indexOf(m[1])*7+(wd(m[2])+6)%7)*DAY],
+    ['(?<![\\d月])(\\d{1,2})日(?=まで|に|締|〆|は|が| )',m=>near&&+m[1]<=D.getUTCDate()?dm(+m[1],0):dm(+m[1])],
+    ['([日月火水木金土])曜日?(?!日)',m=>R+((wd(m[1])-D.getUTCDay()+7)%7)*DAY],
+    ['今日|本日|きょう',()=>today()],['明後日|あさって',()=>today()+2*DAY],['明日|あした',()=>today()+DAY],
+    ['一昨日|おととい',()=>today()-2*DAY],['昨日|きのう',()=>today()-DAY],
+    ['年度末',()=>yr(3,31)],['今月末|月末',()=>end(0)],['大晦日|大みそか|年末(?!調整|年始)',()=>yr(12,31)],['元日|元旦',()=>yr(1,1)],['クリスマス ?イブ',()=>yr(12,24)],['クリスマス(?!会|パ|カ|プ|ツ)',()=>yr(12,25)],['来週(?!の)',()=>today()+7*DAY]];
+  for(const [p,f,r,k] of P){const m=s.match(new RegExp(p));if(!m)continue;const t=f(m);if(t===null)continue;
+    return {t,i:m.index,l:m[0].length,r:r||'',k:r==='m'?k||+m[1]:r==='y'?+m[2]:0}}
+  return null}
+const DU='(\\d+)(営業日|平日|日|週間?|か月|年)',tail=s=>s.replace(/^(?:まで(?:に|の|は)?|に|は|の|が|から|、|,|:|・)+\s*/,'').replace(/\s*(?:まで)?(?:は|って)?\s*(?:あと)?何日(?:間)?(?:ある|です|後|か)*[?。]*$/,'').replace(/\s*(?:は|って)?(?:いつ|何月何日)(?:まで|です|か)*[?。]*$/,'').replace(/[?。、]+$/,'').trim();
+const head=s=>s.trim().replace(/\s*(?:は|が|、|,|:|・|あと)$/,'').trim();
+function rd(s0){
+  let s=norm(s0).replace(/^あと\s?(?=\d)/,'').replace(/^今から\s?/,'今日から');if(!s)return null;
+  if(/^\d{1,5}$/.test(s))s+='日後';
+  const dur=(m,base,from,nm)=>{const n=+m[1],u=m[2]==='営業日'||m[2]==='平日'?'b':m[2]==='日'?'d':m[2][0]==='週'?'w':m[2]==='年'?'y':'m',x=m[3]||'';
+    if(!n)return null;const o={base,n,nm:tail(nm)};
+    if(u!=='b'&&/以内|いない/.test(x))return{...o,p:'within',u,inc:false};
+    if(u!=='b'&&/間|目/.test(x)&&(u==='d'||x==='間'))return{...o,p:'within',u,inc:true};
+    return{...o,p:'after',u:u==='b'?'d':u,biz:u==='b',dir:/前|まえ/.test(x)?-1:1}};
+  const SF='\\s?(以内|いない|間|目|後|ご(?![ぁ-ん])|前|まえ|たったら|経ったら)';
+  // 頭が日にち: 「4/1から5/3まで」「1/20の2週間前」「4/1から30日以内」
+  const a=fd(s.split(/から|より|~/)[0],undefined,true)||fd(s,undefined,true);
+  if(a&&a.i===0){const rest=s.slice(a.l),sp=rest.match(/^\s?(?:から|より|の|~|–|-|ー)\s?/),x=sp?rest.slice(sp[0].length):rest;let m;
+    if(sp){const st=/から|より/.test(sp[0]);
+      if(m=x.match(new RegExp('^'+DU+SF+'?(?:に|は|の|まで)?(?!\\d)(.*)$')))if(m[3]||st&&!/^\d+日(まで|に)/.test(x))return dur(m,a.t,1,m[4]);
+      if(!/の/.test(sp[0])){const y=x.replace(/^(\d{1,2}日)$/,'$1まで'),b=fd(y,a.t);
+        if(b&&b.i===0){const e=y.slice(b.l);return{p:'between',f:a.t,t:b.t,inc:/日間|何日め/.test(e),nm:tail(e)}}
+        if(st&&(/^(?:今日まで)?\s?(?:で|は)?(?:何日|どのくらい|どれくらい|$)/.test(x)))return{p:'between',f:a.t>today()&&/^\d{1,2}[/月]/.test(s)?plusM(a.t,-12):a.t,t:today(),inc:/日間|日目/.test(x),nm:''}}}}
+  // 数だけ: 「30日後」「返品 14日以内」「10日間」
+  let m=s.match(new RegExp('^'+DU+'$'));if(m)return dur([0,m[1],m[2],'後'],today(),0,'');
+  const b=fd(s);
+  if(!b||/^\d+日$/.test(s.substr(b.i,b.l))||/^\D+$/.test(s.substr(b.i,b.l))){m=s.match(new RegExp('^(.*?)(?<![\\d/])'+DU+SF+'(?:に|は|の|まで)?(.*)$'));
+    if(m&&!(b&&b.r)&&(m[4]!=='間'&&m[4]!=='目'||!b)){const h=head(m[1]).replace(/^今日から$|今日から$/,'');return dur([0,m[2],m[3],m[4]],today(),0,(h+' '+tail(m[5])).trim())}}
+  if(b){const nm=(head(s.slice(0,b.i))+' '+tail(s.slice(b.i+b.l))).trim();return{p:'until',t:b.t,nm:nm.slice(0,40),r:b.r,k:b.k}}
+  return null}
+
+/* ---- 画面 ---- */
+let nm='',H=[],prog=0;
+const put=(id,v)=>{const e=$(id);if(e.type==='checkbox'){if(e.checked===v)return;e.checked=v}else{if(e.value===String(v))return;e.value=v}prog=1;e.dispatchEvent(new Event('input',{bubbles:true}));prog=0};
+function use(r){if(!r)return;nm=r.nm||'';rep={r:r.r||'',k:r.k||0};
+  if(r.p==='after'){put('a-base',iso(r.base));put('a-u',r.u);put('a-dir',r.dir);put('a-biz',!!r.biz);put('a-n',r.n);calcA()}
+  else if(r.p==='within'){put('w-base',iso(r.base));put('w-u',r.u);put('w-inc',r.inc);put('w-n',r.n);calcW()}
+  else if(r.p==='between'){put('b-from',iso(r.f));put('b-to',iso(r.t));put('b-inc',r.inc);calcB()}
+  else{put('u-to',iso(r.t));put('u-nm',nm);nm=r.nm;rep={r:r.r||'',k:r.k||0};calcU()}
+  if(tab!==r.p)show(r.p);else chips();keep()}
+let rep={r:'',k:0};
+function readQ(done){const v=$('q').value,r=v.trim()?rd(v):null;$('q-c').hidden=!v;
+  const bad=v.trim()&&!r;$('q-h').hidden=!(bad&&(done||v.trim().length>5));if(bad)$('q-h').textContent='日にちか数を足してください（例: 30日後、1/20、来週金曜）';
+  if(r)use(r);return r}
+$('q').addEventListener('input',e=>{if(!e.isComposing)readQ()});$('q').addEventListener('compositionend',()=>readQ());
+$('q').addEventListener('change',()=>readQ(1));
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();if(readQ(1))$('q').blur()}});
+$('q').addEventListener('paste',e=>many(e));
+$('q-c').onclick=()=>{$('q').value='';$('q-c').hidden=$('q-h').hidden=true;$('q').focus()};
+// タブ・基準の日・前に使った数を覚える（基準の日が今日のままなら、次に開いた日の「今日」になる）
+const BF=['a-base','w-base','b-from'];
+function keep(){const t=iso(today()),o={tab,h:H};BF.forEach(id=>{if($(id).value&&$(id).value!==t)o[id]=$(id).value});const e=$('k-st'),v=JSON.stringify(o);if(e.value!==v){busy=1;e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));busy=0}}
+let busy=0;
+$('k-st').addEventListener('input',()=>{if(busy)return;let o;try{o=JSON.parse($('k-st').value)}catch(e){return}if(!o||typeof o!=='object')return;
+  H=(Array.isArray(o.h)?o.h:[]).filter(x=>typeof x==='string').slice(0,8);BF.forEach(id=>{if(typeof o[id]==='string'&&parse(o[id])!==null)$(id).value=o[id]});all();if(typeof o.tab==='string'&&$(o.tab))show(o.tab)});
+// 使った数を覚える: 「45日後」「21日以内」
+const DEF={after:['7日後','10日後','30日後','100日後','3か月後','1年後','5営業日後'],within:['7日以内','14日以内','30日以内','3か月以内','1年以内']};
+const nowT=p=>{if(p==='after'){const n=Math.floor(Math.abs(+$('a-n').value||0)),u=$('a-u').value;return n?`${n}${u==='d'&&$('a-biz').checked?'営業日':{d:'日',w:'週間',m:'か月',y:'年'}[u]}${+$('a-dir').value>0?'後':'前'}`:''}
+  const n=Math.floor(Math.abs(+$('w-n').value||0));return n?`${n}${{d:'日',w:'週間',m:'か月',y:'年'}[$('w-u').value]}以内`:''};
+function used(p){const t=nowT(p);if(!t||DEF[p].includes(t)||t.length>10)return;H=[t,...H.filter(x=>x!==t)].slice(0,8);keep()}
+[['a-n','after'],['w-n','within']].forEach(([i,p])=>$(i).addEventListener('change',()=>used(p)));
+addEventListener('pagehide',()=>{if(tab==='after'||tab==='within')used(tab)});
+function plans(){try{const a=iso(today()),e=iso(today()+120*DAY),o=JSON.parse(localStorage.getItem('benri-yotei-v1'));return o.L.filter(x=>x&&typeof x.t==='string'&&/^\d{4}-\d\d-\d\d$/.test(x.d)&&x.d>a&&x.d<=e&&!x.r).sort((x,y)=>x.d<y.d?-1:1).slice(0,3)}catch(e){return[]}}
+const setH=(id,h)=>{if($(id).dataset.h!==h){$(id).dataset.h=h;$(id).innerHTML=h}};
+function chips(){
+  ['after','within'].forEach(p=>{const c=nowT(p),mine=H.filter(x=>/以内$/.test(x)===(p==='within')).slice(0,3);
+    setH(p[0]+'-cs',[...mine,...DEF[p]].map(x=>`<button type="button" data-q="${esc(x)}"${x===c?' class="on"':''}>${esc(x)}</button>`).join(''))});
+  const y=new Date(today()).getUTCFullYear(),L=plans().map(x=>[parse(x.d),x.t.slice(0,16)]),e=fd('今月末').t;
+  if(e>today())L.push([e,'今月末']);L.push([fd('大晦日').t,'大晦日'],[fd('年度末').t,'年度末']);
+  setH('u-cs',L.filter((x,i)=>x[0]>today()&&L.findIndex(z=>z[0]===x[0])===i).map(x=>`<button type="button" data-d="${iso(x[0])}" data-n="${esc(x[1])}">${esc(x[1])} ${md(x[0]).replace(/（.*/,'')}</button>`).join(''));
+  const v=dlq('.dl-date').value,ds=[[0,'今日'],[1,'明日'],[7,'1週間後'],[14,'2週間後']].map(([k,t])=>[today()+k*DAY,t]);ds.push([plusM(today(),1),'1か月後']);
+  setH('l-cs',ds.map(([t,n])=>`<button type="button" data-d="${iso(t)}"${iso(t)===v?' class="on"':''}>${n}</button>`).join(''));
+  document.querySelectorAll('.t0').forEach(b=>b.hidden=$(b.dataset.t).value===iso(today()))}
+$('a-cs').onclick=$('w-cs').onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;const r=rd(b.dataset.q),i=tab==='after'?'a-base':'w-base';r.base=parse($(i).value)??today();if(r.p==='within')r.inc=$('w-inc').checked;clearQ();use(r)};
+$('u-cs').onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;clearQ();use({p:'until',t:parse(b.dataset.d),nm:b.dataset.n})};
+document.querySelectorAll('.t0').forEach(b=>b.onclick=e=>{e.preventDefault();$(b.dataset.t).value=iso(today());$(b.dataset.t).dispatchEvent(new Event('input',{bubbles:true}));all();chips();keep()});
+function clearQ(){$('q').value='';$('q-c').hidden=$('q-h').hidden=true}
+function all(){calcA();calcB();calcU();calcW()}
+$('a-base').value=$('w-base').value=$('b-from').value=td;
+// 手で直したら、書いた文は消す（文と答えが食いちがわないように）
+document.querySelectorAll('.pane:not(#list) input,.pane:not(#list) select').forEach(el=>['input','change'].forEach(t=>el.addEventListener(t,e=>{
+  if(!prog){clearQ();if(el.id!=='u-nm'){nm='';rep={r:'',k:0}}}all();if(!prog){keep();document.querySelectorAll('.t0').forEach(b=>b.hidden=$(b.dataset.t).value===iso(today()))}})));
 
 // 締め切り一覧（このブラウザの中だけに保存。外部には送らない）
 const DLK='benri-nissu-dl';
-let dl=[];try{dl=JSON.parse(localStorage.getItem(DLK))||[]}catch(e){dl=[]}
-if(!Array.isArray(dl))dl=[];
-dl=dl.filter(x=>x&&typeof x.d==='string'&&parse(x.d)!==null).slice(0,200);
+let dl=[];
+const okL=a=>(Array.isArray(a)?a:[]).filter(x=>x&&typeof x.d==='string'&&/^\d{4,6}-\d\d-\d\d$/.test(x.d)&&!isNaN(parse(x.d))).slice(0,200);
+function dlLoad(){try{dl=okL(JSON.parse(localStorage.getItem(DLK)))}catch(e){dl=[]}}
+dlLoad();
 let dlCat='';
 const dlq=c=>document.querySelector('#list '+c);
 function dlSave(){try{localStorage.setItem(DLK,JSON.stringify(dl))}catch(e){}}
 function esc(t){return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function left(x){return Math.round((parse(x.d)-today())/DAY)}
 function leftTxt(d){return d>0?`あと${d}日`:d===0?'今日まで':`${-d}日前に過ぎた`}
-function dlMsg(t){const m=dlq('.dl-msg');m.textContent=t;clearTimeout(dlMsg.t);dlMsg.t=setTimeout(()=>m.textContent='',2500)}
+function dlMsg(t){const m=dlq('.dl-msg');m.textContent=t;clearTimeout(dlMsg.t);dlMsg.t=setTimeout(()=>m.textContent='',4000)}
+let undo=null,tt;function toast(m,b){undo=b||null;$('tm').textContent=m;$('tu').hidden=!b;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>{$('toast').hidden=true;undo=null},b?8000:4000)}
+$('tu').onclick=()=>{if(!undo)return;dl=JSON.parse(undo);undo=null;ed=0;$('toast').hidden=true;dlSave();dlRender()};
+let ed=0;const RP={'':'なし',w:'毎週',m:'毎月',y:'毎年'};
+// 開いたときに、いちばん近い締め切りを上に出す
+function next(){const a=dl.filter(x=>!x.done&&left(x)>=0).sort((x,y)=>x.d<y.d?-1:x.d>y.d?1:0),b=$('nx');b.hidden=!a.length||tab==='list';if(a.length)b.innerHTML=`📋<span>${esc(a[0].n)}</span><b>${leftTxt(left(a[0]))}</b>${a.length>1?`<small>ほか${a.length-1}件</small>`:''}`}
+$('nx').onclick=()=>{show('list');keep()};
 function dlRender(){
   const rk=x=>x.done?2:left(x)<0?1:0; // これから → 過ぎた → 済 の順
   dl.sort((a,b)=>(rk(a)-rk(b))||(a.d<b.d?-1:a.d>b.d?1:a.id-b.id));
-  const act=dl.filter(x=>!x.done&&left(x)>=0);
+  const act=dl.filter(x=>!x.done&&left(x)>=0);next();$('l-ic').hidden=!act.length;
   $('dl-cnt').textContent=act.length+'件';
   $('dl-week').textContent=act.filter(x=>left(x)<=7).length+'件';
   $('dl-next').textContent=act.length?leftTxt(left(act[0])):'-';
   const show=dl.filter(x=>!dlCat||x.c===dlCat);
   const ul=$('dl-list');
-  if(!show.length){ul.innerHTML=`<li class="dl-empty">${dl.length?'この種類の締め切りはありません':'まだ登録がありません。上で名前と日付を入れて「＋ 一覧に追加」を押してください'}</li>`;return}
+  if(!show.length){ul.innerHTML=`<li class="dl-empty">${dl.length?'この種類の締め切りはありません':'まだ登録がありません。上に「レポート 1/20」のように書いて「＋ 追加」を押してください'}</li>`;return}
   ul.innerHTML=show.map(x=>{const d=left(x);
     const cls=x.done?'done':d<0?'past':d<=3?'soon':d<=7?'week':'later';
     const big=x.done?'<b>済</b>':d<0?`<small>${-d}日前に</small><b>終了</b>`:d===0?'<b>今日</b><small>まで</small>':`<small>あと</small><b>${d}</b><small>日</small>`;
-    return `<li class="dl-item ${cls}"><div class="left">${big}</div><div><div class="nm">${esc(x.n)}</div><div class="dt"><span class="tag">${esc(x.c)}</span>${fmt(parse(x.d))}</div></div>
-      <div class="ops"><button type="button" class="${x.done?'ghost':''}" data-done="${x.id}">${x.done?'もどす':'済'}</button><button type="button" class="ghost" data-del="${x.id}" aria-label="${esc(x.n)}を消す">消す</button></div></li>`}).join('');
+    return `<li class="dl-item ${cls}"><div class="left">${big}</div><div><div class="nm">${esc(x.n)}</div><div class="dt"><span class="tag">${esc(x.c)}</span>${RP[x.r]&&x.r?`<span class="tag">🔁 ${RP[x.r]}</span>`:''}${fmt(parse(x.d))}</div></div>
+      <div class="ops"><button type="button" class="${x.done?'ghost':''}" data-done="${x.id}">${x.done?'もどす':'済'}</button><button type="button" class="ghost" data-ed="${x.id}" aria-label="${esc(x.n)}を直す">${ed===x.id?'閉じる':'直す'}</button></div>${ed===x.id?edit(x):''}</li>`}).join('');
 }
+const edit=x=>`<div class="ed" data-id="${x.id}"><label>名前<input type="text" data-f="n" maxlength="40" value="${esc(x.n)}"></label><label>日にち<input type="date" data-f="d" value="${x.d}"></label>
+  <div class="cs"><button type="button" data-mv="-1">−1日</button><button type="button" data-mv="1">＋1日</button><button type="button" data-mv="7">＋1週間</button></div>
+  <label>種類<select data-f="c">${['課題','試験','支払い','予定'].map(c=>`<option${c===x.c?' selected':''}>${c}</option>`).join('')}</select></label><label>くり返し<select data-f="r">${Object.keys(RP).map(k=>`<option value="${k}"${k===(x.r||'')?' selected':''}>${RP[k]}</option>`).join('')}</select></label>
+  <div class="cs"><button type="button" data-ed="${x.id}">できた</button><button type="button" data-del="${x.id}" style="background:#fff;color:#b91c1c;border-color:#fca5a5">この締め切りを消す</button></div></div>`;
+// 名前から種類をえらぶ
+const catOf=n=>/試験|テスト|検定|模試|英検|漢検|TOEIC|受験/i.test(n)?'試験':/払|代(?:$|\s)|料金|家賃|会費|学費|振込|振り込み|引き落とし|税|ローン|返済|カード/.test(n)?'支払い':/レポート|課題|提出|宿題|ES|エントリー|論文|レジュメ|感想文/.test(n)?'課題':'予定';
+const setK=x=>{const d=new Date(parse(x.d));x.k=x.r==='m'||x.r==='y'?d.getUTCDate():0};
+let catT=0,fix='',lr={r:'',k:0};
+function put1(n,d,c,r,k){n=(n||'（名前なし）').slice(0,40);const old=dl.find(x=>!x.done&&x.n===n&&x.d===d);if(old)return{it:old,was:1};if(dl.length>=200)return null;
+  let id=Date.now()+Math.floor(Math.random()*1000);while(dl.some(x=>x.id===id))id++;const it={id,n,d,c:c||catOf(n),done:false};if(r){it.r=r;it.k=k||0;if(!k)setK(it)}dl.push(it);return{it}}
+// 1行（または何行か）を読んで入れる
+const lineOf=s=>s.replace(/^\s*(?:[・●○■□☐☑*\-–]|\d+[.)．）])\s*/,'').trim();
+function many(e){const t=(e.clipboardData||{getData:()=>''}).getData('text'),L=t.split(/\r?\n/).map(lineOf).filter(Boolean);if(L.length<2)return;e.preventDefault();
+  const b=JSON.stringify(dl);let k=0,w=0;const bad=[];for(const l of L){const r=dated(l);if(!r||!r.nm){bad.push(l);continue}const q=put1(r.nm,iso(r.t),'',r.r,r.k);if(!q){bad.push(l);continue}q.was?w++:k++}
+  dlSave();dlRender();show('list');keep();toast(`${k}件入れました`+(w?`（${w}件はもうあります）`:'')+(bad.length?`。${bad.length}行は日にちか名前がわからず、入れていません`:''),k?b:null);if(bad.length)dlMsg('入れていない行: '+bad.slice(0,3).join(' / ').slice(0,80))}
+// 名前＋日にち。「レポート 2週間後」「返品 14日以内」も日にちに直す
+function dated(s){const r=rd(s);if(!r)return null;if(r.p==='until')return r;if(!r.nm)return null;
+  if(r.p==='between')return{nm:r.nm,t:r.t};if(r.p==='within')return{nm:r.nm,t:limit(r.base,r.n,r.u,r.inc).e};
+  let t=r.base;if(r.biz){for(let k=0;k<r.n&&k<5000;){t+=r.dir*DAY;if(!offOf(t,'0'))k++}}else t=r.u==='d'||r.u==='w'?t+r.dir*r.n*(r.u==='w'?7:1)*DAY:plusM(t,r.dir*r.n*(r.u==='y'?12:1));return{nm:r.nm,t}}
+function readN(){const v=dlq('.dl-name').value,r=v.trim()?dated(v):null;
+  if(r){dlq('.dl-date').value=iso(r.t);fix=v;lr={r:r.r||'',k:r.k||0};dlMsg.keep=1;dlq('.dl-msg').textContent=`${r.nm||'（名前なし）'}：${lr.r?RP[lr.r]+' ':''}${md(r.t)} ${leftTxt(Math.round((r.t-today())/DAY))}`}
+  else if(fix){dlq('.dl-date').value='';dlq('.dl-msg').textContent='';fix='';lr={r:'',k:0}}
+  if(!catT)dlq('.dl-cat').value=v.trim()?catOf(r?r.nm:v):'課題';chips();return r}
+dlq('.dl-name').addEventListener('input',e=>{if(!e.isComposing)readN()});dlq('.dl-name').addEventListener('compositionend',readN);dlq('.dl-name').addEventListener('paste',many);
+dlq('.dl-cat').addEventListener('change',()=>catT=1);
+// 日にちを手で選んだら、そちらを使う
+dlq('.dl-date').addEventListener('input',()=>{lr={r:'',k:0};chips()});
+$('l-cs').onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;dlq('.dl-date').value=b.dataset.d;lr={r:'',k:0};dlq('.dl-msg').textContent='';chips()};
 dlq('.dl-addbtn').addEventListener('click',()=>{
-  const n=dlq('.dl-name').value.trim()||'（名前なし）',d=dlq('.dl-date').value;
-  if(!d||parse(d)===null){dlMsg('締め切り日を入れてください');dlq('.dl-date').focus();return}
+  const v=dlq('.dl-name').value.trim(),r=v?dated(v):null,n=r?r.nm:v,d=dlq('.dl-date').value;
+  if(!d||parse(d)===null){dlMsg('いつまでか、日にちのボタンを押してください');return}
   if(dl.length>=200){dlMsg('登録は200件までです。終わったものを消してください');return}
-  dl.push({id:Date.now()+Math.floor(Math.random()*1000),n:n.slice(0,40),d,c:dlq('.dl-cat').value,done:false});
-  dlSave();dlRender();dlq('.dl-name').value='';dlMsg('「'+n.slice(0,40)+'」を追加しました');
-});
+  const b=JSON.stringify(dl),q=put1(n,d,dlq('.dl-cat').value,lr.r,lr.k);dlSave();dlRender();
+  dlq('.dl-name').value='';dlq('.dl-date').value='';dlq('.dl-cat').value='課題';catT=0;fix='';lr={r:'',k:0};chips();
+  if(q.was){dlMsg('「'+q.it.n+'」はもう入っています');return}dlMsg('「'+q.it.n+'」を追加しました');toast(`「${q.it.n}」 ${md(parse(d))} を入れました`,b)});
 dlq('.dl-name').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();dlq('.dl-addbtn').click()}});
+// くり返すものは、済にすると次の日にちへ
+function step(x){let t=parse(x.d),i=0;const k=x.k||new Date(t).getUTCDate(),s=t;do{i++;t=x.r==='w'?s+i*7*DAY:plusM(s,i*(x.r==='y'?12:1),k)}while(t<=today()&&i<3000);x.d=iso(t)}
 $('dl-list').addEventListener('click',e=>{
-  const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.del){const x=dl.find(v=>String(v.id)===b.dataset.del);dl=dl.filter(v=>v!==x);}
-  else if(b.dataset.done){const x=dl.find(v=>String(v.id)===b.dataset.done);if(x)x.done=!x.done;}
+  const b=e.target.closest('button');if(!b)return;const D=b.dataset,bk=JSON.stringify(dl);
+  if(D.mv){const x=dl.find(v=>v.id===ed);if(x){x.d=iso(parse(x.d)+D.mv*DAY);if(x.r)setK(x)}}
+  else if(D.ed){ed=String(ed)===D.ed?0:(dl.find(v=>String(v.id)===D.ed)||{}).id||0}
+  else if(D.del){const x=dl.find(v=>String(v.id)===D.del);dl=dl.filter(v=>v!==x);ed=0;toast(`「${x.n}」を消しました`,bk)}
+  else if(D.done){const x=dl.find(v=>String(v.id)===D.done);if(!x)return;if(!x.done&&x.r){step(x);toast(`済にしました。次は ${md(parse(x.d))} です`,bk)}else{x.done=!x.done;if(x.done)toast(`「${x.n}」を済にしました`,bk)}}
   else return;
   dlSave();dlRender();
 });
-$('dl-clean').addEventListener('click',()=>{const n=dl.length;dl=dl.filter(x=>!x.done&&left(x)>=0);dlSave();dlRender();dlMsg(n-dl.length?`${n-dl.length}件を消しました`:'消すものはありませんでした')});
+$('dl-list').addEventListener('change',e=>{const f=e.target.dataset.f,x=dl.find(v=>v.id===ed);if(!f||!x)return;const v=e.target.value;
+  if(f==='n')x.n=v.trim().slice(0,40)||'（名前なし）';else if(f==='d'){if(parse(v)===null||!v)return;x.d=v;if(x.r)setK(x)}else if(f==='c')x.c=v;else{if(v)x.r=v;else delete x.r;setK(x)}
+  dlSave();if(f==='n'){next();const m=e.target.closest('.dl-item').querySelector('.nm');m.textContent=x.n}else dlRender()});
+// スマホのカレンダーに入れるファイル
+function ics(){const f=n=>iso(n).replace(/-/g,''),X=s=>s.replace(/([\\;,])/g,'\\$1').replace(/\n/g,'\\n'),st=new Date().toISOString().replace(/[-:]|\.\d+/g,''),
+  fold=l=>{let o=[],c='',b=0;for(const h of l){const k=new TextEncoder().encode(h).length;if(b+k>73){o.push(c);c=' '+h;b=1+k}else{c+=h;b+=k}}o.push(c);return o.join('\r\n')},
+  L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//benri-toolbox//nissu//JA','CALSCALE:GREGORIAN'];
+  dl.filter(x=>!x.done&&left(x)>=0).forEach(x=>{const t=parse(x.d);L.push('BEGIN:VEVENT','UID:nissu-'+x.id+'@benri-toolbox','DTSTAMP:'+st,'DTSTART;VALUE=DATE:'+f(t),'DTEND;VALUE=DATE:'+f(t+DAY),'TRANSP:TRANSPARENT',fold('SUMMARY:'+X('【締め切り】'+x.n)),
+    'BEGIN:VALARM','ACTION:DISPLAY',fold('DESCRIPTION:'+X('明日まで：'+x.n)),'TRIGGER:-PT15H','END:VALARM','END:VEVENT')});L.push('END:VCALENDAR');return L.join('\r\n')+'\r\n'}
+$('l-ics').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics()],{type:'text/calendar'}));a.download='shimekiri.ics';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800);toast('ファイル（.ics）を保存しました。開くとカレンダーに入ります')};
+$('dl-clean').addEventListener('click',()=>{const n=dl.length,bk=JSON.stringify(dl);dl=dl.filter(x=>!x.done&&left(x)>=0);ed=0;dlSave();dlRender();if(n>dl.length)toast(`${n-dl.length}件を消しました`,bk);else dlMsg(n-dl.length?`${n-dl.length}件を消しました`:'消すものはありませんでした')});
 document.querySelectorAll('.dl-filter button[data-c]').forEach(b=>b.addEventListener('click',()=>{
   dlCat=b.dataset.c;document.querySelectorAll('.dl-filter button[data-c]').forEach(x=>x.classList.toggle('on',x===b));dlRender()}));
-dlq('.dl-date').value=td;
-$('w-add').addEventListener('click',()=>{if(wEnd===null)return;if(dl.length>=200){$('w-sub').textContent='登録は200件までです。一覧で、終わったものを消してください';return}
-  const d=iso(wEnd);if(!dl.some(x=>x.d===d&&x.n===wName))dl.push({id:Date.now()+Math.floor(Math.random()*1000),n:wName,d,c:'予定',done:false});
-  dlSave();dlRender();document.querySelector('.tabs button[data-p=list]').click();dlMsg('一覧に入れました')});
+// 答えを一覧に入れる
+function toList(t,n,auto){if(t===null)return;if(dl.length>=200){toast('登録は200件までです。一覧で、終わったものを消してください');return}
+  const b=JSON.stringify(dl),q=put1(n,iso(t),auto?'予定':'',rep.r,rep.k);dlCat='';document.querySelectorAll('.dl-filter button[data-c]').forEach(x=>x.classList.toggle('on',!x.dataset.c));ed=auto&&!q.was?q.it.id:0;
+  dlSave();dlRender();show('list');keep();toast(q.was?'もう一覧に入っています':auto?'一覧に入れました。名前を変えられます':`「${q.it.n}」を一覧に入れました`,q.was?null:b);if(ed)document.querySelector('.ed').scrollIntoView({block:'center'})}
+$('a-add').onclick=()=>toList(aEnd,nm||nowT('after'),!nm);
+$('w-add').onclick=()=>toList(wEnd,nm||wName,!nm);
+$('u-add').onclick=()=>{const n=$('u-nm').value.trim();if(n!==nm)rep=rep.r?rep:{r:'',k:0};toList(parse($('u-to').value),n||'その日',!n)};
 // 「入力を消す」やオフにしたときの削除は common.js（EXTRA）が行う
-dlRender();
-// 日付が変わったら残り日数を更新
-setInterval(()=>{if(document.visibilityState==='visible')dlRender()},60000);
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){dlRender();calcU();calcW()}});
+all();dlRender();chips();
+// 前の版で覚えていた基準の日を1回だけ引きつぐ
+try{if(localStorage.getItem('bt-memo-off')!=='1'){const o=JSON.parse(localStorage.getItem('bt-in:nissu.html'))||{};if(!o['k-st'])BF.forEach(id=>{if(typeof o[id]==='string'&&parse(o[id])!==null)$(id).value=o[id]});all();chips()}}catch(e){}
+// 日付が変わったら、今日のままの基準の日と残り日数を更新
+let dayN=today();
+function roll(){const t=today();if(t!==dayN){const o=iso(dayN);BF.forEach(id=>{if($(id).value===o)$(id).value=iso(t)});dayN=t;chips()}all();if(!ed&&!(document.activeElement&&document.activeElement.closest('#dl-list')))dlRender()}
+setInterval(()=>{if(document.visibilityState==='visible'&&today()!==dayN)roll()},30000);
+addEventListener('storage',e=>{if(e.key===DLK){dlLoad();ed=0;dlRender()}});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')roll()});
 
 // 「結果をコピー」の文章（いま開いているタブの内容）
 window.btShare=()=>{
@@ -334,7 +537,7 @@ window.btShare=()=>{
     return '締め切り一覧（'+fmt(today())+'時点）\n'+act.map(x=>`・${x.n}［${x.c}］${fmt(parse(x.d))} … ${leftTxt(left(x))}`).join('\n');
   }
   const n=on.querySelector('.big .n').textContent.trim(),s=on.querySelector('.big .s').textContent.trim();
-  return n&&n!=='-'?n+(s?'（'+s+'）':''):'';
+  const u=on.id==='until'?$('u-nm').value.trim():'';return n&&n!=='-'?(u?u+'：':'')+n+(s?'（'+s+'）':''):'';
 };
 </script>
 <script src="../common.js"></script>
