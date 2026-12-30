@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>サブスクの合計と見直し｜毎月・1年いくら？やめたら浮くお金と年払いの得も計算 | べんりツール箱</title>
-<meta name="description" content="動画・音楽・アプリ・ジムなどのサブスク（定額サービス）を月額・年額で入れて、1か月・1年・10年の合計と1日あたりを計算する無料ツール。使っていないものをやめたら浮くお金、月払いと年払いの差、ジャンル別の割合、手取りの何%かもわかります。サブスクの見直し・節約に。入力はブラウザ内だけで処理します。">
+<title>サブスクの合計と見直し｜毎月・1年いくら？次の支払日と無料体験の終わり、やめたら浮くお金 | べんりツール箱</title>
+<meta name="description" content="「ネットフリックス 1590」のように1行で書くだけで、サブスク（定額サービス）の1か月・1年の合計がわかる無料ツール。次の支払日、無料体験の終わる日のお知らせ、やめたら浮くお金、月払いと年払いの差、手取りの何%かもわかります。サブスクの見直し・節約に。入力はブラウザ内だけで処理します。">
 <link rel="stylesheet" href="../style.css">
 <style>
 .lbl{display:flex;align-items:center;gap:6px;font-size:.82rem;color:var(--sub);font-weight:700;margin:0 0 3px}
@@ -12,14 +12,39 @@
 .tm input,.it .tm input[type=number],.opts .tm input[type=number]{width:100%;min-width:0;max-width:none}
 .tm span{white-space:nowrap;font-size:.9rem}
 .tm select{flex:none;width:auto;padding:8px 4px}
-.items{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:10px 0}
-.it{background:var(--card);border:1px solid var(--line);border-left:6px solid #a7f3d0;border-radius:14px;padding:10px 12px}
+.add{display:flex;gap:8px;margin:0}
+.add input{flex:1;min-width:0;min-height:50px;font-size:1.02rem;border:2px solid #a7f3d0;border-radius:12px;padding:8px 12px}
+.add button{flex:none;min-height:50px;font-weight:800;background:#047857;border-radius:12px}
+#pv{font-size:.86rem;line-height:1.6;color:#047857;font-weight:700;margin:4px 2px 0}#pv:empty{display:none}
+.items{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin:8px 0 12px}
+.it{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c,#a7f3d0);border-radius:14px;overflow:clip}
 .it.stop{border-left-color:#f59e0b;background:#fffbeb}
-.it .hd{display:flex;gap:8px;align-items:center}
-.it .hd .no{flex:none;width:28px;height:28px;border-radius:50%;background:#d1fae5;color:#047857;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:.85rem}
-.it.stop .hd .no{background:#f59e0b;color:#fff}
-.it .hd input{flex:1;min-width:0;font-weight:700}
-.it .hd button.del{background:#fff;color:#94a3b8;border:1px solid var(--line);padding:6px 10px;font-size:.8rem;flex:none}
+.it.open{border-color:#34d399;border-left-color:var(--c,#a7f3d0)}
+.rw{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:2px 8px;align-items:center;background:transparent;color:var(--text);text-align:left;border-radius:0;padding:9px 10px 9px 12px;min-height:56px}
+.rw b{font-size:1rem;overflow-wrap:anywhere;line-height:1.4}.rw .s{display:block;font-size:.8rem;color:var(--sub);font-weight:400;line-height:1.5}
+.rw .p{text-align:right;font-weight:800;font-size:1.08rem;white-space:nowrap}.rw .p small{display:block;font-size:.72rem;font-weight:400;color:var(--sub);line-height:1.3}
+.rw .p.q{color:#b45309;font-size:.9rem}.rw .v{color:#94a3b8;font-size:.8rem}
+.rw em{font-style:normal;font-size:.74rem;font-weight:700;border-radius:999px;padding:1px 8px;margin-right:4px;background:#fef3c7;color:#92400e;white-space:nowrap}.rw em.f{background:#dbeafe;color:#1d4ed8}
+.ed{border-top:1px solid var(--line);padding:4px 12px 12px;background:var(--card)}
+.ed .lbl{margin:10px 0 4px}
+.ed>input[type=text]{width:100%;font-weight:700}
+.ed input[type=date]{width:100%;min-width:0;-webkit-appearance:none;appearance:none;min-height:42px}
+.cs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.cs button:not(.i),.ub{background:#fff;color:var(--text);border:1px solid var(--line);border-radius:10px;font-size:.88rem;padding:6px 10px;min-height:40px}
+.cs[data-k=cyc]{gap:4px}.cs[data-k=cyc] button:not(.i){padding:6px 7px;font-size:.84rem}
+.cs button[aria-pressed=true]{background:#d1fae5;border-color:#34d399;color:#065f46;font-weight:800}
+.eb{display:flex;gap:8px;margin-top:12px}.eb button{flex:1;min-height:44px;padding:6px 4px;font-size:.9rem;font-weight:700}
+.eb .g{background:#fff;color:#b45309;border:1px solid #fcd34d}.eb .d{background:#fff;color:#64748b;border:1px solid var(--line)}
+#top{position:relative}
+.nx{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:10px 0}
+.nx .r{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 10px;align-items:baseline;padding:6px 0;border-top:1px solid var(--line);font-size:.93rem}
+.nx .r b{white-space:nowrap}.nx .r span{overflow-wrap:anywhere}.nx .r i{font-style:normal;white-space:nowrap;font-weight:700}.nx .r small{grid-column:2/-1;color:var(--sub);font-size:.8rem}
+.nx .r.f{color:#1d4ed8}.nx .r.f small{color:#1d4ed8}.nx .r.now b{color:#b45309}
+.nx p{margin:6px 0 0;font-size:.86rem;color:var(--sub);line-height:1.6}
+.nx .end{background:#dbeafe;border-radius:10px;padding:8px 10px;margin:6px 0;font-weight:700;font-size:.92rem;line-height:1.5}
+.qt{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding:6px 0;font-size:.9rem}
+.qt span{min-width:0;overflow-wrap:anywhere}
+#toast{position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));max-width:480px;margin:0 auto;background:#1f2328;color:#fff;border-radius:14px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;z-index:40;font-size:.92rem;font-weight:700;box-shadow:0 8px 24px #0005;min-height:52px}#toast button{background:transparent;color:#93c5fd;font-weight:700;white-space:nowrap;min-height:40px;padding:4px 6px}
 .g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:8px;align-items:end}
 .g2>div{min-width:0}
 .g2[hidden]{display:none}
@@ -31,16 +56,15 @@
 .out b{font-size:1.02rem}
 .out .ng{color:#b45309}
 .out .ok{color:#047857;font-weight:700}
-button.add{width:100%;background:#fff;color:var(--accent);border:2px dashed #c7d2fe;font-weight:800;min-height:48px}
 .pre{display:flex;gap:6px;overflow-x:auto;padding:2px 0 6px;margin:6px 0 0}
-.pre button{flex:none;background:#fff;color:var(--text);border:1px solid var(--line);font-size:.82rem;padding:6px 10px;border-radius:999px}
+.pre button{flex:none;background:#fff;color:var(--text);border:1px solid var(--line);font-size:.82rem;padding:6px 12px;min-height:40px;border-radius:999px}
 .inc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:10px 0}
 .inc .tm{max-width:16em}
-.res{background:var(--card);border:2px solid #a7f3d0;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res{position:sticky;top:6px;z-index:6;background:var(--card);border:2px solid #a7f3d0;border-radius:14px;padding:7px 14px;margin:10px 0 0;box-shadow:0 4px 12px #0001}
 .res .lb{display:flex;align-items:center;gap:6px;font-size:.85rem;color:var(--sub);font-weight:700}
-.res .big{font-size:1.55rem;font-weight:800;color:#047857;line-height:1.4;word-break:break-word}
+.res .big{font-size:1.3rem;font-weight:800;color:#047857;line-height:1.35;word-break:break-word}
 .res .big small{font-size:.9rem;font-weight:600;color:var(--sub)}
-.res .sub{margin:6px 0 0;font-size:.92rem;line-height:1.7}
+#r-sub{margin:6px 2px 0;font-size:.92rem;line-height:1.7}
 .save{background:#fffbeb;border:2px solid #fcd34d;border-radius:14px;padding:10px 14px;margin:12px 0}
 .save .lb{display:flex;align-items:center;gap:6px;font-size:.85rem;color:#92400e;font-weight:700}
 .save .big{font-size:1.35rem;font-weight:800;color:#b45309;line-height:1.4}
@@ -70,23 +94,34 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 <header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
 <main>
 <div class="h1row"><h1>サブスクの合計と見直し</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
-<p class="lead">動画・音楽・アプリなどのサブスクを入れると、1か月・1年の合計と、やめたら浮くお金がわかります。入力内容は送信されません。</p>
+<p class="lead">「ネットフリックス 1590」と書いて足すだけで、サブスクの1か月・1年の合計と、やめたら浮くお金がわかります。入力内容は送信されません。</p>
 
-<p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
+<div class="lbl"><label for="ql">サブスクを足す</label> <button type="button" class="i" data-tip="名前と値段を続けて書いて「足す」を押します。「ジム 7700 毎月27日」「アマプラ 年5900」のように、払う日や年額も書けます。いくつか続けて書いても大丈夫です。名前だけでも足せて、値段はあとから入れられます。" aria-label="説明">i</button></div>
+<form class="add" id="af"><input type="text" id="ql" placeholder="例: ネットフリックス 1590" autocomplete="off" enterkeyhint="done" data-nosave><button id="add">足す</button></form>
+<div id="pv" aria-live="polite"></div>
+<div class="pre" id="pre" aria-label="よくあるサブスク"></div>
 
-<div class="lbl" style="margin-top:6px">よくあるサブスクから追加 <button type="button" class="i" data-tip="押すと、その名前とジャンルの行が下に1つふえます。値段はサービスやプランでちがうので、自分の明細やアプリの画面を見て入れてください。" aria-label="説明">i</button></div>
-<div class="pre" id="pre"></div>
+<div id="top">
+<div class="res"><div class="lb">サブスクの合計 <button type="button" class="i" data-tip="入れたサブスクをすべて1か月あたり・1年あたりになおして足した金額です。年額のものは12でわって1か月にしています。" aria-label="説明">i</button></div>
+  <div class="big" id="r-big">—</div></div>
+<div class="sub" id="r-sub"></div>
+<p id="msg" aria-live="polite"></p>
+<p class="note" style="margin:4px 2px 0">※入力しなかった項目は「0」として計算します。</p>
+
+<div class="nx" id="nx" hidden></div>
 <div class="items" id="items"></div>
-<button type="button" class="add" id="add">＋ サブスクを追加</button>
+
+<div class="save" id="save"><div class="lb">やめたら浮くお金 <button type="button" class="i" data-tip="名前を押してえらぶと、それをやめたときに浮く金額が出ます。もう一度押すとえらぶのをやめます。押しただけでは解約になりません。" aria-label="説明">i</button></div>
+  <div class="cs" id="sv-c"></div>
+  <div class="big" id="sv-big">—</div><div class="sub" id="sv-sub"></div>
+  <button type="button" class="ub" id="sv-q" style="margin-top:8px" hidden>✓ 解約がすんだ（合計から外す）</button></div>
+
+<div class="nx" id="qs" hidden></div>
 
 <div class="inc">
   <div class="lbl"><label for="inc">1か月の手取り（あれば）</label> <button type="button" class="i" data-tip="給料やバイト代、仕送りなど、1か月に自由に使えるお金です。入れると、サブスクの合計が手取りの何%かを出します。空欄なら出しません。" aria-label="説明">i</button></div>
   <div class="tm"><input id="inc" type="number" inputmode="numeric" min="0" placeholder="例: 120000" data-nosave><span>円</span></div>
 </div>
-
-<div class="res"><div class="lb">サブスクの合計 <button type="button" class="i" data-tip="入れたサブスクをすべて1か月あたり・1年あたりになおして足した金額です。年額のものは12でわって1か月にしています。" aria-label="説明">i</button></div>
-  <div class="big" id="r-big">—</div><div class="sub" id="r-sub"></div></div>
-<p id="msg" aria-live="polite"></p>
 
 <div class="stats">
   <div class="stat"><div class="n" id="s-m">—</div><div class="l">1か月 <button type="button" class="i" data-tip="1か月あたりの合計です。年額は÷12、3か月ごとは÷3、半年ごとは÷6、毎週は×52÷12で計算しています。" aria-label="説明">i</button></div></div>
@@ -97,9 +132,6 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
   <div class="stat"><div class="n" id="s-p">—</div><div class="l">手取りの何% <button type="button" class="i" data-tip="1か月の合計が、1か月の手取りの何%かです。手取りを入れると出ます。" aria-label="説明">i</button></div></div>
 </div>
 
-<div class="save" id="save"><div class="lb">やめたら浮くお金 <button type="button" class="i" data-tip="「やめる候補」にチェックしたサブスクをやめたときに、浮く金額です。下の各サブスクのチェックで選びます。" aria-label="説明">i</button></div>
-  <div class="big" id="sv-big">—</div><div class="sub" id="sv-sub"></div></div>
-
 <h2 class="sub">ジャンルごとの割合 <button type="button" class="i" data-tip="1か月あたりの金額を、ジャンルごとにまとめた割合です。どこにお金を使っているかがひと目でわかります。" aria-label="説明">i</button></h2>
 <div class="stk" id="stk"></div><div class="lg" id="lg"></div>
 
@@ -108,23 +140,27 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 
 <h2 class="sub">見直しのヒント <button type="button" class="i" data-tip="入れた内容から、見直すときに気をつけたいところを出しています。" aria-label="説明">i</button></h2>
 <ul class="tips" id="tips"><li>サブスクを入れると出ます。</li></ul>
+</div>
 
 <div class="ad">広告スペース</div>
 <section class="guide">
 <h2>使い方</h2>
-<p>このツールは、毎月や毎年お金がかかる<mark class="t">サブスク</mark>（サブスクリプション＝定額サービス）の合計を計算して、見直しを手伝います。上の「よくあるサブスクから追加」を押すか、<b>＋ サブスクを追加</b>で行をふやし、名前・値段・払い方（月額・年額・3か月ごと・半年ごと・毎週）を入れてください。年額のものも1か月あたりになおして、<b>1か月</b>・<b>1年</b>・<b>10年</b>の合計と<b>1日あたり</b>をまとめて出します。</p>
-<p>サブスクは1つ1つは数百円でも、いくつも入っていると1年で数万円になることがよくあります。<mark class="k">「ほぼ使わない」ものに「やめる候補」のチェックを入れると、やめたら1か月・1年でいくら浮くかがわかります。</mark>無料体験のあとに自動で有料になったものや、同じジャンル（動画配信が2つ以上など）がかさなっているものは、見直しのチャンスです。</p>
-<p>月払いのサブスクに<mark class="t">年払い</mark>のプランがある場合は、「年払いの値段」に入れると、年払いにしたら1年でいくら得かも出ます。<mark class="k">年払いは1か月あたりが安くなることが多い一方、とちゅうでやめても返金されないことがある</mark>ので、1年つづけるものだけにするのが安心です。値段や解約のルールはサービスごとにちがうので、くわしくは各サービスの画面で確認してください。</p>
-<p>1か月の<mark class="t">手取り</mark>を入れると、サブスクの合計が手取りの何%かもわかります。一人暮らしの生活費全体を考えたいときは「一人暮らしの生活費シミュレーション」、給料日までのやりくりは「給料日まで1日いくら使える？」も便利です。入力した内容はこの端末の中だけに保存され、外に送られることはありません。</p>
+<p>このツールは、毎月や毎年お金がかかる<mark class="t">サブスク</mark>（サブスクリプション＝定額サービス）の合計を計算して、見直しを手伝います。上のらんに「<b>ネットフリックス 1590</b>」のように名前と値段を続けて書いて<b>足す</b>を押すか、下の名前のボタンを押して値段を入れてください。「ジム 7700 毎月27日」「アマプラ 年5900」のように、払う日や<mark class="t">年額</mark>も書けます。年額のものも1か月あたりになおして、<b>1か月</b>・<b>1年</b>・<b>10年</b>の合計と<b>1日あたり</b>をまとめて出します。</p>
+<p>足したサブスクを押すと、値段・払い方（月額・年額・3か月ごと・半年ごと・毎週）・払う日などを直せます。払う日を入れておくと、<b>次に払う日</b>と、今月これから出ていくお金がわかります。<mark class="t">無料体験</mark>は「<b>音楽アプリ 980 30日間無料</b>」と書くと、終わる日が出ます。<mark class="k">終わる日や年に1回の更新日は「カレンダーに入れる」でスマホのカレンダーに入れておくと、気づかないうちにお金がかかるのをふせげます。</mark></p>
+<p>サブスクは1つ1つは数百円でも、いくつも入っていると1年で数万円になることがよくあります。<mark class="k">「やめたら浮くお金」で名前を押すと、やめたら1か月・1年でいくら浮くかがわかります。</mark>本当に解約したら「解約がすんだ」を押すと、合計から外れて、やめた記録として残ります。無料体験のあとに自動で有料になったものや、同じジャンル（動画配信が2つ以上など）がかさなっているものは、見直しのチャンスです。</p>
+<p>月払いのサブスクに<mark class="t">年払い</mark>のプランがある場合は、「年払いの値段」に入れると、年払いにしたら1年でいくら得かも出ます。<mark class="k">年払いは1か月あたりが安くなることが多い一方、とちゅうでやめても返金されないことがある</mark>ので、1年つづけるものだけにするのが安心です。値段や解約のルールはサービスごとにちがい、変わることもあるので、くわしくは各サービスの画面で確認してください。</p>
+<p>1か月の<mark class="t">手取り</mark>を入れると、サブスクの合計が手取りの何%かもわかります。一人暮らしの生活費全体を考えたいときは<a href="seikatsuhi.html">一人暮らしの生活費シミュレーション</a>（ここに入れた合計を1回で入れられます）、給料日までのやりくりは<a href="kyuryobi.html">給料日まで1日いくら使える？</a>も便利です。入力した内容はこの端末の中だけに保存され、外に送られることはありません。</p>
+<p class="note">サービスの名前は、入れやすくするために書いてあります。各サービスの会社とは関係ありません。</p>
 </section>
 <div id="related"></div>
 </main>
 <dialog id="howto" class="help">
   <h2>かんたん使い方</h2>
-  <ol><li>「よくあるサブスクから追加」か「＋ サブスクを追加」で行をふやします。</li><li>名前・値段・払い方（月額・年額など）を入れます。</li><li>1か月・1年の合計が出ます。やめたいものに「やめる候補」のチェックを入れると、浮くお金がわかります。</li></ol>
+  <ol><li>「ネットフリックス 1590」のように名前と値段を書いて「足す」を押します。下の名前のボタンでもOKです。</li><li>1か月・1年の合計が出ます。足したものを押すと、払い方や払う日を直せます。</li><li>「やめたら浮くお金」で名前を押すと、いくら浮くかがわかります。</li></ol>
   <div class="tips">💡 クレジットカードの明細やスマホの「サブスクリプション」の画面を見ながら入れると、もれが少なくなります。</div>
   <button class="close">閉じる</button>
 </dialog>
+<div id="toast" role="status" hidden><span id="tm"></span><button type="button" id="tu">もどす</button></div>
 <footer>© べんりツール箱</footer>
 <script>
 const $=id=>document.getElementById(id);
@@ -136,56 +172,155 @@ const CYC={m:['月額',1],y:['年額',1/12],h:['半年ごと',1/6],q:['3か月�
 const CATS={video:['動画','#10b981'],music:['音楽','#3b82f6'],game:['ゲーム','#8b5cf6'],app:['アプリ・クラウド・AI','#06b6d4'],book:['本・ニュース','#f97316'],shop:['通販・会員','#ec4899'],life:['ジム・生活','#eab308'],study:['勉強','#6366f1'],other:['そのほか','#94a3b8']};
 const USE={a:'よく使う',b:'ときどき',c:'ほぼ使わない'};
 const PRE=[['動画配信','video'],['音楽配信','music'],['クラウド保存','app'],['AIチャット','app'],['ゲーム','game'],['電子書籍・マンガ','book'],['ニュース・新聞','book'],['通販の会員','shop'],['ジム・フィットネス','life'],['学習アプリ','study'],['スマホのオプション','other']];
+const TIP=t=>`<button type="button" class="i" data-tip="${t}" aria-label="説明">i</button>`;
+// よくある名前 → ジャンル（ジャンルは自動でえらぶ。値段は変わるので書かない）
+const SV=[[/netflix|ネットフリックス|ネトフリ/i,'video'],[/(amazon|アマゾン)?\s*(prime|プライム)|アマプラ/i,'shop'],[/youtube\s?music/i,'music'],[/youtube|ユーチューブ|ようつべ/i,'video'],[/disney|ディズニー/i,'video'],[/u-?\s?next|ユーネクスト/i,'video'],[/hulu|フールー/i,'video'],[/dazn|ダゾーン/i,'video'],[/abema|アベマ/i,'video'],[/d\s?アニメ/i,'video'],[/lemino|レミノ/i,'video'],[/ニコニコ/,'video'],[/apple\s?tv/i,'video'],[/spotify|スポティファイ/i,'music'],[/apple\s?music|アップルミュージック/i,'music'],[/line\s?music|ラインミュージック/i,'music'],[/amazon\s?music/i,'music'],[/awa(?![a-z])/i,'music'],
+[/icloud|アイクラウド/i,'app'],[/google\s?one|グーグルワン/i,'app'],[/chat\s?gpt|チャットgpt/i,'app'],[/claude/i,'app'],[/gemini/i,'app'],[/copilot/i,'app'],[/adobe|アドビ/i,'app'],[/canva|キャンバ/i,'app'],[/microsoft|office|オフィス/i,'app'],[/notion/i,'app'],[/dropbox/i,'app'],
+[/nintendo|ニンテンドー|任天堂|スイッチ/i,'game'],[/ps\s?plus|playstation|プレステ/i,'game'],[/xbox|game\s?pass/i,'game'],[/kindle|キンドル/i,'book'],[/dマガジン/i,'book'],[/audible|オーディブル/i,'book'],[/ジャンプ/,'book'],[/duolingo|デュオリンゴ/i,'study'],[/スタディサプリ|スタサプ/,'study'],[/コストコ/,'shop'],[/lyp|yahoo|ヤフー/i,'shop'],[/チョコザップ|chocozap/i,'life']];
+const GC=[[/動画|映画|アニメ|テレビ|配信/,'video'],[/音楽|ミュージック|music/i,'music'],[/ゲーム|game/i,'game'],[/クラウド|保存|\bAI\b|アプリ|ソフト|バックアップ/i,'app'],[/本|書籍|マンガ|漫画|まんが|ニュース|新聞|雑誌|日経/,'book'],[/通販|会員|年会費/,'shop'],[/ジム|フィットネス|ヨガ|脱毛|サロン|水|コンタクト|花|弁当/,'life'],[/学習|英会話|英語|塾|勉強|講座|習い事|教材/,'study']];
+const svi=n=>SV.findIndex(x=>x[0].test(n));
+const catOf=n=>{const p=PRE.find(x=>x[0]===n);if(p)return p[1];const i=svi(n);if(i>=0)return SV[i][1];const g=GC.find(x=>x[0].test(n));return g?g[1]:'other'};
+const key=n=>n.normalize('NFKC').toLowerCase().replace(/[\s・+\-]/g,'');
+// 同じサービスか（「ネトフリ」と「Netflix」、「YouTube」と「YouTube Premium」）
+const same=(a,b)=>{const x=key(a),y=key(b),i=svi(a);if(x===y)return true;if(i<0||i!==svi(b))return false;const L=/[a-z]/;return L.test(x)!==L.test(y)||(!L.test(x)&&!/アドビ|ジャンプ/.test(a+b))||/^\D/.test(x.startsWith(y)?x.slice(y.length):y.startsWith(x)?y.slice(x.length):'0')};
+// 日にちは 1970年からの日数で計算する
+const p2=n=>String(n).padStart(2,'0'),dn=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||'');return m?Date.UTC(+m[1],m[2]-1,+m[3])/864e5:NaN};
+const D=n=>{const d=new Date(n*864e5);return{y:d.getUTCFullYear(),m:d.getUTCMonth(),d:d.getUTCDate(),w:'日月火水木金土'[d.getUTCDay()]}};
+const iso=n=>{const d=D(n);return d.y+'-'+p2(d.m+1)+'-'+p2(d.d)},md=n=>{const d=D(n);return `${d.m+1}/${d.d}(${d.w})`};
+const today=()=>{const d=new Date();return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5};
+const ymd=(y,m,d)=>Date.UTC(y,m,Math.min(d,new Date(Date.UTC(y,m+1,0)).getUTCDate()))/864e5;
+const left=n=>n===0?'今日':n===1?'明日':'あと'+n+'日';
+const STEP={y:12,h:6,q:3};
+// t 日以後で、つぎに払う日（わからなければ null）
+function next(it,t){const tr=dn(it.tr);if(tr>=t)t=tr+1;
+  if(it.cyc==='m'){const k=+it.dy;if(!k)return null;const c=D(t),a=ymd(c.y,c.m,k);return a>=t?a:ymd(c.y,c.m+1,k)}
+  const b=dn(it.nd);if(isNaN(b))return null;if(b>=t)return b;
+  if(it.cyc==='w')return b+7*Math.ceil((t-b)/7);
+  const c=D(b),k=STEP[it.cyc];for(let i=1;i<2000;i++){const a=ymd(c.y,c.m+i*k,c.d);if(a>=t)return a}return null}
+// 1行の読みとり: 「ジム 7700 毎月27日」「ネトフリ1590 アマプラ年5900」「音楽 980 30日間無料」
+function read(src){const T=today(),K=[];const put=o=>{K.push(o);return String.fromCharCode(0xE000+K.length-1)};
+  let t=String(src).normalize('NFKC').replace(/[\uE000-\uF8FF]/g,'').replace(/(\d),(?=\d{3}(?!\d))/g,'$1').replace(/[\n、。,]+/g,()=>put({br:1})).replace(/(microsoft|office|マイクロソフト|オフィス)\s*365/ig,m=>put({tx:m}));
+  const DT='(?:(\\d{4})[\\/年-])?(\\d{1,2})(?:\\/|月)(\\d{1,2})日?',FR='(?:無料|お試し|おためし|トライアル)(?:体験|期間|トライアル|お試し)*中?',UN='(\\d{1,3})\\s*(日間?|週間?|[かヶカケヵ]月間?)';
+  const day=(y,m,d)=>{m=+m;d=+d;if(m<1||m>12||d<1||d>31)return null;const c=D(T);let n=ymd(y?+y:c.y,m-1,d);if(!y&&n<T)n=ymd(c.y+1,m-1,d);return n};
+  const span=(n,u)=>{n=+n;if(/日/.test(u))return T+n-1;if(/週/.test(u))return T+n*7-1;const c=D(T);return ymd(c.y,c.m+n,c.d)-1};
+  const trD=(m,y,a,b)=>{const n=day(y,a,b);return n===null?m:put({tr:iso(n)})},trS=(m,n,u)=>put({tr:iso(span(n,u))});
+  t=t.replace(new RegExp(DT+'\\s*(?:まで|終了)?(?:は|の)?\\s*'+FR,'g'),trD).replace(new RegExp(FR+'(?:は|が|で)?\\s*'+DT+'(?:\\s*(?:まで|に?終了|に?終わる|で終わり))?','g'),trD)
+   .replace(new RegExp(UN+'(?:は|の)?\\s*'+FR,'g'),trS).replace(new RegExp(FR+'(?:は|が|で)?\\s*'+UN,'g'),trS).replace(/(初月|最初の月)(?:は)?無料/g,()=>put({tr:iso(span(1,'月'))}))
+   .replace(new RegExp(DT+'\\s*(?:に?(?:更新|払い|支払い|払う|引き落とし)|に|から)?','g'),(m,y,a,b)=>{const n=day(y,a,b);return n===null?m:put({nd:iso(n)})});
+  t=t.replace(/(円|えん|\d)\s*(?:です|くらい|ぐらい|ほど|税込|税抜|[(（]税込[)）])+/g,'$1').replace(/3\s*[かヶカケヵ]月(?:ごと|毎|に1回|払い|プラン)*(?:で|に)?/g,()=>put({c:'q'})).replace(/(?:半年|6\s*[かヶカケヵ]月)(?:ごと|毎|に1回|払い|プラン|額)*(?:で|に)?/g,()=>put({c:'h'}))
+   .replace(/毎週|週額|1週間(?:で|に)?|\/\s*週|週(?=\s*\d)/g,()=>put({c:'w'})).replace(/(20\d\d)年/g,'$1').replace(/年額|年間|年払い|年会費|毎年|1年(?:で|に|間)*|\/\s*年|年(?:に|で)?(?=\s*(?:\d|$|[\uE000-\uF8FF]))/g,()=>put({c:'y'}))
+   .replace(/(?:毎月|月の)?\s*(\d{1,2})日(?:ごろ|頃)?(?:に)?(?:払い|支払い|払う|引き落とし)?/g,(m,d)=>+d>=1&&+d<=31?put(/毎月/.test(m)?{dy:+d,c:'m'}:{dy:+d}):m).replace(/(?:毎月)?月末(?:に)?(?:払い|引き落とし)?/g,()=>put({dy:31}))
+   .replace(/月額|月々|毎月|月払い|1\s*[かヶカケヵ]月(?:で|に)?|\/\s*月|月(?:に|で)?(?=\s*\d)/g,()=>put({c:'m'}));
+  t=t.replace(/([¥$]?\s*)(\d+(?:\.\d+)?)\s*(万|千)?\s*(円|えん)?/g,(m,y,n,u,e,i,all)=>{const a=all.slice(i+m.length),b=all[i-1]||'';
+    if(/\$/.test(y)||/^\s*(ドル|\$|[GMTgmt][Bb]|人|回|台|個|歳|%|[かヶカケヵ]月|日|月|年|週)/.test(a)&&!e)return m;const x=Math.round(+n*(u==='万'?1e4:u==='千'?1e3:1));
+    if(!e&&!u&&!/¥/.test(y)&&(x<50||/[A-Za-z]/.test(b)&&x<100||/^[A-Za-z]/.test(a)&&x<100))return m;return put({p:x,raw:m})});
+  const S=[];let c={n:'',o:{}},L=[...t];const end=()=>{if(c.n.trim()||c.o.p)S.push(c);c={n:'',o:{}}};
+  L.forEach((ch,i)=>{const k=ch.charCodeAt(0),o=k>=0xE000&&k<=0xF8FF?K[k-0xE000]:null;
+    if(!o){if(c.l){c.n+=ch;return}if(c.o.p!==undefined&&c.n.trim()&&!/[\s・()をはがでとのに]/.test(ch))end();if(c.o.p!==undefined&&c.n.trim())return;c.n+=ch;return}
+    if(o.br){end();return}
+    if(o.tx){if(c.o.p!==undefined&&c.n.trim())end();c.n+=o.tx;return}
+    if('p' in o){ // 数字が続くときは、前の数字は名前（「Windows 365 1490」など）
+      const j=L.slice(i+1).findIndex(x=>!/\s/.test(x)),q=j>=0?L[i+1+j].charCodeAt(0)-0xE000:-1;
+      if(q>=0&&K[q]&&'p' in K[q]&&!/円|万/.test(o.raw)&&c.n.trim()){c.n+=o.raw+' ';return}
+      if(c.o.p!==undefined)end();c.l=!c.n.trim();c.o.p=o.p;return}
+    Object.assign(c.o,o)});end();
+  const out=[];S.forEach(x=>{const W='(?:税込|税抜|くらい|ぐらい|ほど|です|払ってる|払っている|かかる|かかってる|入ってる|契約中|のサブスク)';
+    let n=x.n.replace(new RegExp('\\s*'+W+'\\s*$'),'').replace(/\s+/g,' ').replace(/^[\s・:はがをでとのに]+(?=[^ぁ-ん]|$)/,'').replace(/[\s・:]+$/,'').trim();n=n.replace(/([^ぁ-ん]|..)[はがをでとのに]$/,'$1').replace(/^約|約$/,'').trim();
+    const w=n.split(' '),o=x.o;
+    if(o.p===undefined&&w.length>1&&w.every(v=>svi(v)>=0||PRE.some(q=>q[0]===v)||/^(ジム|新聞|ゲーム)$/.test(v))&&new Set(w.map(svi)).size===w.length){w.forEach(v=>out.push({n:v}));return}
+    const cy=o.c||'m',r={n:n.slice(0,30)};if(o.p!==undefined)r.p=o.p;if(o.c)r.c=o.c;if(o.tr)r.tr=o.tr;
+    if(cy==='m'){if(o.dy||o.nd)r.dy=o.dy||D(dn(o.nd)).d}else if(o.nd)r.nd=o.nd;
+    out.push(r)});return out}
 const blank=(name,cat)=>({id:uid(),name:name||'',price:'',cyc:'m',cat:cat||'other',use:'a',yp:'',stop:false});
-let state={items:[blank()],inc:''};
+let state={items:[],inc:'',q:[]},open='';
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.items)&&!memoOff())state=Object.assign(state,s)}catch(e){}
-if(!state.items.length)state.items=[blank()];
+state.items=state.items.filter(x=>x&&(String(x.name||'').trim()||x.price));if(!Array.isArray(state.q))state.q=[];
+state.items.forEach(x=>{for(const k in blank())if(x[k]===undefined)x[k]=blank()[k];x.name=String(x.name);if(!CYC[x.cyc])x.cyc='m';if(!CATS[x.cat])x.cat='other';if(!USE[x.use])x.use='a'});
 function save(){if(memoOff())return;try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
 const n0=v=>{const x=parseFloat(String(v).replace(/[,，円]/g,''));return isFinite(x)&&x>0?x:0};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const yen=n=>Math.round(n).toLocaleString('ja-JP')+'円';
 const label=(it,i)=>it.name.trim()||('サブスク'+(i+1));
 const opt=(o,v)=>Object.keys(o).map(k=>`<option value="${k}"${v===k?' selected':''}>${Array.isArray(o[k])?o[k][0]:o[k]}</option>`).join('');
-function render(){
-  $('items').innerHTML=state.items.map((it,i)=>`<div class="it${it.stop?' stop':''}" data-id="${it.id}" id="it-${it.id}">
-  <div class="hd"><span class="no">${i+1}</span><input type="text" data-k="name" value="${esc(it.name)}" placeholder="名前（例: 動画配信）" aria-label="サブスクの名前" maxlength="30" data-nosave>
-  ${state.items.length>1?'<button type="button" class="del" data-act="del">消す</button>':''}</div>
-  <div class="g2">
-    <div><div class="lbl">値段 <button type="button" class="i" data-tip="1回に払う金額です（税込）。明細やアプリの「サブスクリプション」の画面で確かめられます。" aria-label="説明">i</button></div>
-      <div class="tm"><input type="number" inputmode="numeric" min="0" data-k="price" value="${esc(it.price)}" placeholder="例: 990" aria-label="値段" data-nosave><span>円</span></div></div>
-    <div><div class="lbl">払い方 <button type="button" class="i" data-tip="毎月払うなら「月額」、1年に1回なら「年額」です。半年ごと・3か月ごと・毎週も選べます。1か月あたりになおして合計します。" aria-label="説明">i</button></div>
-      <select data-k="cyc" aria-label="払い方" data-nosave>${opt(CYC,it.cyc)}</select></div>
-  </div>
-  <div class="g2">
-    <div><div class="lbl">ジャンル <button type="button" class="i" data-tip="ジャンルごとの割合のグラフに使います。同じジャンルが2つ以上あると、見直しのヒントでお知らせします。" aria-label="説明">i</button></div>
-      <select data-k="cat" aria-label="ジャンル" data-nosave>${opt(CATS,it.cat)}</select></div>
-    <div><div class="lbl">使っている？ <button type="button" class="i" data-tip="どのくらい使っているかです。「ほぼ使わない」にすると、見直しのヒントでやめる候補としてお知らせします。" aria-label="説明">i</button></div>
-      <select data-k="use" aria-label="使っている？" data-nosave>${opt(USE,it.use)}</select></div>
-  </div>
-  <div class="g2" ${it.cyc==='y'?'hidden':''}>
-    <div><div class="lbl">年払いの値段（あれば） <button type="button" class="i" data-tip="同じサービスに年払いのプランがあれば、その1年分の値段を入れます。今の払い方を1年つづけたときとくらべて、いくら得かを出します。" aria-label="説明">i</button></div>
-      <div class="tm"><input type="number" inputmode="numeric" min="0" data-k="yp" value="${esc(it.yp)}" placeholder="例: 9800" aria-label="年払いの値段" data-nosave><span>円</span></div></div>
-  </div>
-  <div class="stopc"><label><input type="checkbox" data-k="stop"${it.stop?' checked':''} data-nosave> やめる候補</label><button type="button" class="i" data-tip="チェックを入れると、やめたら浮くお金に入ります。本当にやめるときは、そのサービスのアプリやWebサイトで解約してください（アプリを消すだけでは解約になりません）。" aria-label="説明">i</button></div>
+let undo=null,tt;function toast(m,b){undo=b||null;$('tm').textContent=m;$('tu').hidden=!b;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>{$('toast').hidden=true;undo=null},b?8000:4000)}
+$('tu').onclick=()=>{if(!undo)return;state=JSON.parse(undo);undo=null;$('toast').hidden=true;save();render();chips()};
+function act(fn){const b=JSON.stringify(state),m=fn();save();render();chips();if(m)toast(m,b)}
+// 1つ分の行（押すと、すぐ下で直せる）
+function rowH(it){const i=state.items.indexOf(it),m=monthly(it),t=today(),tr=dn(it.tr),n=next(it,t),s=[];
+  if(m)s.push(CYC[it.cyc][0]+(it.cyc==='m'?'':' '+yen(n0(it.price))));
+  if(it.cyc==='m'&&+it.dy)s.push(+it.dy===31?'毎月 月末':'毎月'+it.dy+'日');else if(n!==null)s.push('次は '+md(n));
+  if(it.use!=='a')s.push(USE[it.use]);
+  return `<span><b>${esc(label(it,i))}</b><span class="s">${tr>=t?`<em class="f">無料 ${md(tr)}まで</em>`:''}${it.stop?'<em>やめる候補</em>':''}${s.join('・')}</span></span>`+
+    (m?`<span class="p">${yen(m)}${it.cyc==='m'?'':'<small>1か月あたり</small>'}</span>`:'<span class="p q">値段を入れる</span>')+`<span class="v">${open===it.id?'▲':'▼'}</span>`}
+function row(it){const b=$('it-'+it.id);if(!b)return;const r=b.querySelector('.rw'),h=rowH(it);if(r._h!==h){r._h=h;r.innerHTML=h}b.classList.toggle('stop',!!it.stop);b.style.setProperty('--c',it.stop?'#f59e0b':CATS[it.cat][1])}
+const PR=[500,980,1000,1280,1500,1980,3000];
+const seg=(k,o,v)=>`<div class="cs" data-k="${k}">${Object.keys(o).map(x=>`<button type="button" data-set="${k}" data-v="${x}" aria-pressed="${x===v}">${Array.isArray(o[x])?o[x][0]:o[x]}</button>`).join('')}</div>`;
+const edH=it=>`<div class="ed">
+  <div class="lbl">値段 ${TIP('1回に払う金額です（税込）。明細やアプリの「サブスクリプション」の画面で確かめられます。家族や友だちと分けて払っているときは、下の「2人で割る」などで自分の分になります。')}</div>
+  <div class="tm"><input type="text" inputmode="numeric" data-k="price" value="${esc(it.price)}" placeholder="例: 990" aria-label="値段" autocomplete="off" enterkeyhint="done" data-nosave><span>円</span></div>
+  <div class="cs" data-pc>${pcH(it)}</div>
+  <div class="lbl">払い方 ${TIP('毎月払うなら「月額」、1年に1回なら「年額」です。1か月あたりになおして合計します。')}</div>${seg('cyc',CYC,it.cyc)}
+  <div class="g2"><div>${it.cyc==='m'?`<div class="lbl">毎月 払う日 ${TIP('お金が引き落とされる日です。入れると「次に払う日」と、今月これから出ていくお金が出ます。わからなければ空のままで大丈夫です。')}</div><select data-k="dy" aria-label="毎月払う日" data-nosave><option value="">わからない</option>${Array.from({length:31},(_,i)=>`<option value="${i+1}"${+it.dy===i+1?' selected':''}>${i===30?'31日・月末':i+1+'日'}</option>`).join('')}</select>`
+    :`<div class="lbl">次に払う日 ${TIP('つぎにお金が引き落とされる日（更新日）です。すぎたら、払い方に合わせて自動でその次の日になります。わからなければ空のままで大丈夫です。')}</div><input type="date" data-k="nd" value="${esc(it.nd||'')}" aria-label="次に払う日" data-nosave>`}</div>
+  <div><div class="lbl">無料体験の終わり ${TIP('無料で使える最後の日です。入れると、終わる日が近づいたことがこのページの上に出て、スマホのカレンダーにも入れられます。無料体験でなければ空のままにします。')}</div><input type="date" data-k="tr" value="${esc(it.tr||'')}" aria-label="無料体験の終わる日" data-nosave></div></div>
+  <div class="lbl">使っている？ ${TIP('どのくらい使っているかです。「ほぼ使わない」にすると、見直しのヒントでやめる候補としてお知らせします。')}</div>${seg('use',USE,it.use)}
+  <div class="lbl">名前</div><input type="text" data-k="name" value="${esc(it.name)}" placeholder="名前（例: 動画配信）" aria-label="サブスクの名前" maxlength="30" data-nosave>
+  <div class="g2"><div><div class="lbl">ジャンル ${TIP('ジャンルごとの割合のグラフに使います。名前から自動でえらびます。同じジャンルが2つ以上あると、見直しのヒントでお知らせします。')}</div><select data-k="cat" aria-label="ジャンル" data-nosave>${opt(CATS,it.cat)}</select></div>
+  <div ${it.cyc==='y'?'hidden':''}><div class="lbl">年払いなら ${TIP('同じサービスに年払いのプランがあれば、その1年分の値段を入れます。今の払い方を1年つづけたときとくらべて、いくら得かを出します。')}</div><div class="tm"><input type="text" inputmode="numeric" data-k="yp" value="${esc(it.yp)}" placeholder="例: 9800" aria-label="年払いの値段" autocomplete="off" data-nosave><span>円</span></div></div></div>
+  <div class="stopc"><label><input type="checkbox" data-k="stop"${it.stop?' checked':''} data-nosave> やめる候補</label>${TIP('チェックを入れると、やめたら浮くお金に入ります。本当にやめるときは、そのサービスのアプリやWebサイトで解約してください（アプリを消すだけでは解約になりません）。')}</div>
   <div class="out" id="o-${it.id}"></div>
-</div>`).join('');
-  $('add').hidden=state.items.length>=MAX;$('inc').value=state.inc||'';
+  <div class="eb"><button type="button" class="d" data-act="del">消す</button><button type="button" class="g" data-act="quit">解約した</button><button type="button" data-act="ok">とじる</button></div></div>`;
+const pcH=it=>{const x=n0(it.price);return x?[2,3,4].map(n=>`<button type="button" data-div="${n}">${n}人で割る</button>`).join(''):PR.map(n=>`<button type="button" data-p="${n}">${n.toLocaleString()}</button>`).join('')};
+function render(){
+  if(open&&!state.items.some(x=>x.id===open))open='';
+  $('items').innerHTML=state.items.map(it=>`<div class="it${open===it.id?' open':''}" data-id="${it.id}" id="it-${it.id}"><button type="button" class="rw" aria-expanded="${open===it.id}"></button>${open===it.id?edH(it):''}</div>`).join('');
+  $('inc').value=state.inc||'';
   calc();
 }
+function out(r,M){const o=$('o-'+r.it.id);if(!o)return;
+  if(!r.m){o.innerHTML='値段を入れると、1か月・1年あたりが出ます。';return}
+  let h=`1か月 <b>${yen(r.m)}</b>・1年 <b>${yen(r.m*12)}</b>`+(M?`（合計の ${Math.round(r.m/M*1000)/10}%）`:'');
+  const yp=n0(r.it.yp);if(yp&&r.it.cyc!=='y'){const d=r.m*12-yp;h+=d>0?`<br><span class="ok">年払いにすると1年で ${yen(d)} 得</span>`:d<0?`<br><span class="ng">年払いのほうが1年で ${yen(-d)} 高い</span>`:'<br>年払いと同じ金額です'}
+  if(r.it.use==='c'&&!r.it.stop)h+='<br><span class="ng">ほぼ使っていないなら、やめる候補かも</span>';
+  o.innerHTML=h}
+// 次に払う日・無料体験の終わり
+const nmo=it=>esc(label(it,state.items.indexOf(it)));
+function nexts(){const t=today(),c=D(t),me=ymd(c.y,c.m,31),L=[],E=[],N=[];let sum=0;
+  state.items.forEach(it=>{const p=n0(it.price),tr=dn(it.tr);
+    if(tr<t)E.push(it);else if(tr>=t)L.push([tr,1,it]);
+    const n=next(it,t);if(n===null){if(p&&!(tr>=t))N.push(it);return}
+    if(n<=t+35)L.push([n,0,it]);let k=n,g=0;while(k!==null&&k<=me&&g++<9){sum+=p;k=next(it,k+1)}});
+  L.sort((a,b)=>a[0]-b[0]||b[1]-a[1]);const cal=calList().length;
+  $('nx').hidden=!(L.length||E.length||cal);if($('nx').hidden){$('nx').innerHTML='';return}
+  $('nx').innerHTML=E.map(it=>`<div class="end">「${nmo(it)}」の無料体験は ${md(dn(it.tr))} に終わりました<div class="cs"><button type="button" data-e="on" data-i="${it.id}">つづけている</button><button type="button" data-e="quit" data-i="${it.id}">解約した</button></div></div>`).join('')+
+    (L.length||cal?`<div class="lbl">次に払うもの ${TIP('払う日を入れたサブスクを、近い順にならべています（35日先まで）。青は、無料体験の終わる日です。土日や休みで引き落としが次の日になることは入れていません。')}</div>`:'')+
+    L.slice(0,8).map(([n,f,it])=>`<div class="r${f?' f':''}${n-t<=3?' now':''}"><b>${md(n)}</b><span>${nmo(it)}</span><i>${f?left(n-t):yen(n0(it.price))}</i><small>${f?'この日まで無料'+(n0(it.price)?`。つづけると${CYC[it.cyc][0]} ${yen(n0(it.price))}`:''):left(n-t)}</small></div>`).join('')+
+    (L.length>8?`<p>ほかに ${L.length-8}件</p>`:'')+(sum?`<p>今月これから払うのは <b>${yen(sum)}</b>${N.length?'（払う日を入れたものだけ）':''}</p>`:'')+
+    (cal?`<div class="cs"><button type="button" data-e="ics">📅 カレンダーに入れる</button>${TIP('無料体験の終わる日と、年額などの更新日を、スマホのカレンダーに入れるファイルを作ります。無料体験は2日前、更新日は1週間前の朝9時にお知らせが出るようにしてあります（カレンダーアプリの設定によっては出ないことがあります）。毎月のものは入りません。')}</div>`:'')}
+const calList=()=>{const t=today();return state.items.flatMap(it=>dn(it.tr)>=t?[[dn(it.tr),1,it]]:STEP[it.cyc]&&next(it,t)!==null?[[next(it,t),0,it]]:[])};
+function ics(){const f=n=>iso(n).replace(/-/g,''),X=s=>s.replace(/([\\;,])/g,'\\$1').replace(/\n/g,'\\n'),st=new Date().toISOString().replace(/[-:]|\.\d+/g,'');
+  const fold=l=>{let o=[],c='',b=0;for(const ch of l){const k=new TextEncoder().encode(ch).length;if(b+k>73){o.push(c);c=' '+ch;b=1+k}else{c+=ch;b+=k}}o.push(c);return o.join('\r\n')};
+  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//benri-toolbox//subsc//JA','CALSCALE:GREGORIAN'];
+  calList().forEach(([n,tr,it])=>{const nm=label(it,state.items.indexOf(it)),p=n0(it.price)?yen(n0(it.price)):'';
+    L.push('BEGIN:VEVENT','UID:subsc-'+(tr?'t-':'r-')+it.id+'@benri-toolbox','DTSTAMP:'+st,'DTSTART;VALUE=DATE:'+f(n),'DTEND;VALUE=DATE:'+f(n+1),'TRANSP:TRANSPARENT',fold('SUMMARY:'+X(tr?`無料体験の終わり：${nm}`:`${nm} の更新日${p?'（'+p+'）':''}`)));
+    if(tr&&p)L.push(fold('DESCRIPTION:'+X(`つづけると${CYC[it.cyc][0]} ${p}`)));if(!tr)L.push('RRULE:FREQ=MONTHLY;INTERVAL='+STEP[it.cyc]);
+    L.push('BEGIN:VALARM','ACTION:DISPLAY',fold('DESCRIPTION:'+X(tr?`もうすぐ無料体験が終わります：${nm}`:`もうすぐ更新日です：${nm}`)),'TRIGGER:-PT'+(tr?39:159)+'H','END:VALARM','END:VEVENT')});
+  L.push('END:VCALENDAR');return L.join('\r\n')}
+// やめたもの
+function quits(){const q=state.q,t=today(),M=q.reduce((a,x)=>a+monthly(x),0);$('qs').hidden=!q.length;
+  $('qs').innerHTML=q.length?`<div class="lbl">🎉 やめたもの ${TIP('「解約した」を押したサブスクです。やめた日から今日までの日数で、これまでに浮いたお金のめやすを出しています（1か月あたりの金額×12÷365×日数）。')}</div><p style="color:var(--text);font-size:.95rem">1か月 <b>${yen(M)}</b> 浮いています。これまでに 約<b>${yen(q.reduce((a,x)=>a+monthly(x)*12/365*Math.max(0,t-dn(x.qd)),0))}</b></p>`+
+    q.map((x,i)=>`<div class="qt"><span>${esc(x.name||'サブスク')}　${yen(monthly(x))}/月<br><small style="color:var(--sub)">${D(dn(x.qd)).y}/${md(dn(x.qd))} にやめた</small></span><button type="button" class="ub" data-back="${i}">またはじめる</button></div>`).join(''):''}
+function svc(has){$('save').hidden=false;const h=has.map(r=>`<button type="button" data-st="${r.it.id}" aria-pressed="${!!r.it.stop}">${esc(r.nm)}</button>`).join('');if($('sv-c')._h!==h)$('sv-c').innerHTML=$('sv-c')._h=h;$('sv-q').hidden=!has.some(r=>r.it.stop)}
 function monthly(it){return n0(it.price)*CYC[it.cyc||'m'][1]}
 function calc(){
   const rs=state.items.map((it,i)=>({it,i,nm:label(it,i),m:monthly(it)}));
   const has=rs.filter(r=>r.m>0),M=has.reduce((a,r)=>a+r.m,0),Y=M*12,inc=n0(state.inc);
-  rs.forEach(r=>{const o=$('o-'+r.it.id),box=$('it-'+r.it.id);if(!o)return;box.classList.toggle('stop',!!r.it.stop);
-    if(!r.m){o.innerHTML='値段を入れると、1か月・1年あたりが出ます。';return}
-    let h=`1か月 <b>${yen(r.m)}</b>・1年 <b>${yen(r.m*12)}</b>`+(M?`（合計の ${Math.round(r.m/M*1000)/10}%）`:'');
-    const yp=n0(r.it.yp);if(yp&&r.it.cyc!=='y'){const d=r.m*12-yp;h+=d>0?`<br><span class="ok">年払いにすると1年で ${yen(d)} 得</span>`:d<0?`<br><span class="ng">年払いのほうが1年で ${yen(-d)} 高い</span>`:'<br>年払いと同じ金額です'}
-    if(r.it.use==='c'&&!r.it.stop)h+='<br><span class="ng">ほぼ使っていないなら、やめる候補かも</span>';
-    o.innerHTML=h});
+  rs.forEach(r=>{out(r,M);row(r.it)});nexts();quits();
   $('msg').textContent=rs.some(r=>r.it.price!==''&&n0(r.it.price)===0&&String(r.it.price).trim()!=='0')?'値段は0以上の数で入れてください。':'';
-  if(!has.length){$('r-big').textContent='—';$('r-sub').textContent='値段を入れると、ここに合計が出ます。';['s-m','s-y','s-d','s-10','s-c','s-p'].forEach(i=>$(i).textContent='—');
-    $('sv-big').textContent='—';$('sv-sub').textContent='やめたいサブスクに「やめる候補」のチェックを入れると、浮くお金が出ます。';$('stk').innerHTML='';$('lg').innerHTML='';
+  if(!has.length){$('r-big').textContent='—';$('r-sub').textContent='名前と値段を書いて足すと、ここに合計が出ます。';['s-m','s-y','s-d','s-10','s-c','s-p'].forEach(i=>$(i).textContent='—');
+    $('save').hidden=true;$('stk').innerHTML='';$('lg').innerHTML='';
     $('tbl').innerHTML='<tbody><tr><td>—</td></tr></tbody>';$('tips').innerHTML='<li>サブスクを入れると出ます。</li>';return}
+  svc(has);
   $('r-big').innerHTML=`1か月 ${yen(M)} <small>／</small> 1年 ${yen(Y)}`;
   $('r-sub').innerHTML=`${has.length}つのサブスクで、毎日 <b>${yen(Y/365)}</b> ずつ払っているのと同じです。`+(inc?`手取りの <b>${Math.round(M/inc*1000)/10}%</b> です。`:'');
   $('s-m').textContent=yen(M);$('s-y').textContent=yen(Y);$('s-d').textContent=yen(Y/365);$('s-10').textContent=yen(Y*10);$('s-c').textContent=has.length+'つ';
@@ -194,7 +329,7 @@ function calc(){
   const st=has.filter(r=>r.it.stop),SM=st.reduce((a,r)=>a+r.m,0);
   if(st.length){$('sv-big').innerHTML=`1か月 ${yen(SM)} ／ 1年 ${yen(SM*12)}`;
     $('sv-sub').innerHTML=`${st.map(r=>esc(r.nm)).join('・')} をやめると、10年で <b>${yen(SM*120)}</b> 浮きます。のこりのサブスクは1か月 <b>${yen(M-SM)}</b>（1年 ${yen((M-SM)*12)}）になります。`}
-  else{$('sv-big').textContent='—';$('sv-sub').textContent='やめたいサブスクに「やめる候補」のチェックを入れると、浮くお金が出ます。'}
+  else{$('sv-big').textContent='—';$('sv-sub').textContent='やめようか迷っているものを押すと、浮くお金が出ます。'}
   // ジャンル
   const cm={};has.forEach(r=>{const c=CATS[r.it.cat]?r.it.cat:'other';cm[c]=(cm[c]||0)+r.m});
   const cs=Object.keys(cm).sort((a,b)=>cm[b]-cm[a]);
@@ -214,27 +349,62 @@ function calc(){
   const yg=has.filter(r=>r.it.cyc!=='y'&&n0(r.it.yp)&&r.m*12>n0(r.it.yp)),yd=yg.reduce((a,r)=>a+r.m*12-n0(r.it.yp),0);
   if(yg.length)T.push(`年払いにすると1年で <b>${yen(yd)}</b> 得になります（${yg.map(r=>esc(r.nm)).join('・')}）。1年つづけるものだけにしましょう。`);
   if(inc&&M/inc>=0.1)T.push(`サブスクが手取りの <b>${Math.round(M/inc*100)}%</b> です。生活費全体とのバランスを見直してみましょう。`);
+  T.push('入れわすれは、カードやスマホ代の明細と、<a href="https://support.apple.com/ja-jp/118428" target="_blank" rel="noopener noreferrer">iPhoneのサブスクリプション</a>・<a href="https://support.google.com/googleplay/answer/2476088?hl=ja" target="_blank" rel="noopener noreferrer">Androidの定期購入</a>の画面（公式の見方のページが開きます）で見つかります。');
   T.push('解約は、アプリを消すだけではなく、サービスのアプリやWebサイト（App Store・Google Playの「サブスクリプション」など）で手続きします。');
-  T.push('無料体験は、終わる日の前にカレンダーに予定を入れておくと、気づかないうちに有料になるのをふせげます。');
+  T.push('無料体験は、終わる日を入れて「カレンダーに入れる」を押しておくと、気づかないうちに有料になるのをふせげます。');
   $('tips').innerHTML=T.map(t=>`<li>${t}</li>`).join('');
 }
-function addItem(name,cat){if(state.items.length>=MAX)return;
-  // 空の1行目だけなら、それを使う
-  const e=state.items.length===1&&!state.items[0].name&&!state.items[0].price?state.items[0]:null;
-  let it;if(e){it=e;it.name=name||'';it.cat=cat||'other'}else{it=blank(name,cat);state.items.push(it)}
-  save();render();const box=$('it-'+it.id);if(box){box.scrollIntoView({behavior:'smooth',block:'center'});const f=box.querySelector(name?'[data-k=price]':'[data-k=name]');f&&f.focus({preventScroll:true})}}
-$('pre').innerHTML=PRE.map(p=>`<button type="button" data-n="${p[0]}" data-c="${p[1]}">＋ ${p[0]}</button>`).join('');
-$('pre').addEventListener('click',e=>{const b=e.target.closest('button');if(b)addItem(b.dataset.n,b.dataset.c)});
-$('add').addEventListener('click',()=>addItem('','other'));
-$('items').addEventListener('click',e=>{const b=e.target.closest('[data-act=del]');if(!b)return;const id=b.closest('.it').dataset.id;state.items=state.items.filter(x=>x.id!==id);save();render()});
-function onEdit(e){const el=e.target,box=el.closest('.it');if(!box||!el.dataset.k)return;const it=state.items.find(x=>x.id===box.dataset.id);if(!it)return;
-  it[el.dataset.k]=el.type==='checkbox'?el.checked:el.value;save();
-  if(el.dataset.k==='cyc'&&e.type==='change'){render();return}calc()}
+const show=(id,f)=>{open=id;render();const b=$('it-'+id);if(!b)return;const x=b.querySelector('[data-k=price]');if(f&&x)x.focus({preventScroll:true});
+  const h=document.querySelector('.res').offsetHeight+14;scrollTo({top:b.getBoundingClientRect().top+scrollY-h,behavior:'smooth'})};
+// 書いたものを足す。もうあるものは、書いた所だけ直す
+function put(r){const was=state.items.find(x=>r.n&&same(x.name,r.n));
+  const it=was||blank(r.n,catOf(r.n)),bp=it.price,bc=it.cyc;if(!was)state.items.unshift(it);
+  if(r.c)it.cyc=r.c;if(r.p!==undefined)it.price=String(r.p);if(r.dy)it.dy=r.dy;if(r.nd)it.nd=r.nd;if(r.tr)it.tr=r.tr;
+  return{it,was:!!was,up:was&&n0(bp)&&r.p!==undefined&&(String(bp)!==String(r.p)||bc!==it.cyc)?bp:0}}
+function addText(s){const L=read(s);if(!L.length){toast('サブスクの名前と値段を書いてください');$('ql').focus();return}
+  if(state.items.length+L.filter(r=>!state.items.some(x=>same(x.name,r.n))).length>MAX){toast('入れられるのは'+MAX+'こまでです');return}
+  const b=JSON.stringify(state),R=[...L].reverse().map(put),z=R.find(x=>!n0(x.it.price));save();$('ql').value='';pre();chips();
+  if(z)show(z.it.id,1);else{open='';render()}
+  const one=R.length===1&&R[0];
+  toast(one?(one.was?(one.up?`「${one.it.name}」を ${yen(n0(one.up))} → ${yen(n0(one.it.price))} に直しました`:`「${one.it.name}」はもうあります`+(L[0].dy||L[0].nd||L[0].tr?'。日にちを直しました':'')):`「${label(one.it,0)}」を足しました`+(z?'。値段を入れてください':'')):`${R.length}こ足しました`+(R.some(x=>x.was)?'（もうあるものは直しました）':''),b)}
+const say=r=>`${r.n||'（名前なし）'}${r.p!==undefined?' '+CYC[r.c||'m'][0]+yen(r.p):r.c?' '+CYC[r.c][0]:''}${r.dy?' '+(r.dy===31?'月末':r.dy+'日'):''}${r.nd?' 次は'+md(dn(r.nd)):''}${r.tr?' 無料は'+md(dn(r.tr))+'まで':''}`;
+function pre(){const L=read($('ql').value);$('pv').textContent=L.length?'→ '+L.map(say).join(' ／ '):''}
+$('ql').addEventListener('input',pre);
+// 何行も貼ったときは、改行を区切りにする
+$('ql').addEventListener('paste',e=>{const t=(e.clipboardData||{getData(){return''}}).getData('text');if(!/\n/.test(t.trim()))return;e.preventDefault();const q=$('ql');q.setRangeText(t.trim().replace(/\s*\n+\s*/g,'、'),q.selectionStart,q.selectionEnd,'end');pre()});
+$('af').addEventListener('submit',e=>{e.preventDefault();addText($('ql').value)});
+const BR=['Netflix','Amazonプライム','YouTube Premium','Spotify','Apple Music','iCloud+','ChatGPT','Disney+','U-NEXT','LINE MUSIC','Nintendo Switch Online','ジム'];
+function chips(){$('pre').innerHTML=[...BR,...PRE.map(p=>p[0]).filter(n=>n!=='ジム・フィットネス')].filter(n=>!state.items.some(x=>same(x.name,n))).map(n=>`<button type="button" data-n="${n}">＋ ${n}</button>`).join('')}
+$('pre').addEventListener('click',e=>{const b=e.target.closest('button');if(b)addText(b.dataset.n)});
+function quit(ids){const t=iso(today()),L=state.items.filter(x=>ids.includes(x.id));state.items=state.items.filter(x=>!ids.includes(x.id));state.q=[...L.map(x=>({...x,stop:false,tr:'',qd:t})),...state.q].slice(0,50);
+  const m=L.reduce((a,x)=>a+monthly(x),0);return`${L.length===1?`「${L[0].name||'サブスク'}」`:L.length+'こ'}をやめました`+(m?`。1年で ${yen(m*12)} 浮きます`:'')}
+$('items').addEventListener('click',e=>{const box=e.target.closest('.it');if(!box)return;const it=state.items.find(x=>x.id===box.dataset.id),b=e.target.closest('button');if(!it||!b||b.classList.contains('i'))return;const d=b.dataset;
+  if(b.classList.contains('rw')){if(open===it.id){open='';render()}else show(it.id,!n0(it.price))}
+  else if(d.act==='ok'){open='';render();const r=$('it-'+it.id);if(r&&r.getBoundingClientRect().top<90)scrollTo({top:r.getBoundingClientRect().top+scrollY-110})}
+  else if(d.act==='del')act(()=>{const n=label(it,state.items.indexOf(it));state.items=state.items.filter(x=>x!==it);return`「${n}」を消しました`});
+  else if(d.act==='quit')act(()=>quit([it.id]));
+  else if(d.p){it.price=d.p;save();render()}
+  else if(d.div)act(()=>{const p=n0(it.price);it.price=String(Math.round(p/d.div));return`${yen(p)} → 1人分 ${yen(it.price)}`});
+  else if(d.set){it[d.set]=d.v;if(d.set==='cyc'&&d.v!=='m'&&!it.nd&&+it.dy){const n=next({cyc:'m',dy:it.dy},today());it.nd=iso(n)}else if(d.set==='cyc'&&d.v==='m'&&!it.dy&&it.nd)it.dy=D(dn(it.nd)).d;save();render()}});
+$('items').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&/^(price|yp|name)$/.test(e.target.dataset.k||'')){e.preventDefault();if(e.target.dataset.k==='price'){open='';render()}else e.target.blur()}});
+function onEdit(e){const el=e.target,box=el.closest('.it');if(!box||!el.dataset.k)return;const it=state.items.find(x=>x.id===box.dataset.id),k=el.dataset.k;if(!it||(el.type==='text'&&e.type==='change'))return;
+  if(k==='price'||k==='yp'){const v=el.value.normalize('NFKC').replace(/[,\s円¥]/g,''),m=/^(\d+(?:\.\d+)?)万$/.exec(v);it[k]=m?String(Math.round(m[1]*1e4)):v}
+  else it[k]=el.type==='checkbox'?el.checked:el.value;
+  if(k==='name'&&(it.cat==='other'||box._auto)){const c=catOf(it.name);if(c!=='other'){box._auto=1;it.cat=c;const s=box.querySelector('[data-k=cat]');if(s)s.value=c}}
+  save();if(k==='price'){const p=box.querySelector('[data-pc]'),h=pcH(it);if(p&&p._h!==h)p.innerHTML=p._h=h}calc()}
 $('items').addEventListener('input',onEdit);$('items').addEventListener('change',onEdit);
+$('nx').addEventListener('click',e=>{const b=e.target.closest('[data-e]');if(!b)return;const it=state.items.find(x=>x.id===b.dataset.i);
+  if(b.dataset.e==='ics'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics()],{type:'text/calendar'}));a.download='subsc.ics';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800);toast(calList().length+'件のファイル（.ics）を保存しました。開くとカレンダーに入ります');return}
+  if(!it)return;if(b.dataset.e==='quit')act(()=>quit([it.id]));
+  else act(()=>{const n=dn(it.tr)+1;it.tr='';if(it.cyc==='m'){if(!+it.dy)it.dy=D(n).d}else if(!it.nd)it.nd=iso(n);return`つづける形にしました。払う日は ${it.cyc==='m'?'毎月'+it.dy+'日':md(next(it,today()))} にしてあります`})});
+$('sv-c').addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(!b)return;const it=state.items.find(x=>x.id===b.dataset.st);if(!it)return;it.stop=!it.stop;save();const c=document.querySelector('#it-'+it.id+' [data-k=stop]');if(c)c.checked=it.stop;calc()});
+$('sv-q').addEventListener('click',()=>act(()=>quit(state.items.filter(x=>x.stop).map(x=>x.id))));
+$('qs').addEventListener('click',e=>{const b=e.target.closest('[data-back]');if(!b||state.items.length>=MAX)return;act(()=>{const x=state.q.splice(+b.dataset.back,1)[0];delete x.qd;state.items.unshift(x);return`「${x.name||'サブスク'}」を合計にもどしました`})});
 $('inc').addEventListener('input',()=>{state.inc=$('inc').value;save();calc()});
+window.btTouched=()=>state.items.some(x=>n0(x.price));
 window.btShare=()=>{const rs=state.items.map((it,i)=>({nm:label(it,i),m:monthly(it)})).filter(r=>r.m>0);if(!rs.length)return'';
   const M=rs.reduce((a,r)=>a+r.m,0);return `サブスクの合計：1か月 ${yen(M)}／1年 ${yen(M*12)}\n`+rs.sort((a,b)=>b.m-a.m).map(r=>`・${r.nm} 月${yen(r.m)}`).join('\n')};
-render();
+render();chips();
 </script>
 <script src="../common.js"></script>
 </body>
