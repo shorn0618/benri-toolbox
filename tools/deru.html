@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>何時に出れば間に合う？｜家を出る時間・準備を始める時間を逆算 | べんりツール箱</title>
+<meta name="description" content="着きたい時刻と移動時間を入れるだけで、家を出る時刻と準備を始める時刻を逆算する無料ツール。余裕の時間を足せて、夜中や早朝で日をまたぐときは「前の日」と表示。登録不要・入力はブラウザ内だけで処理します。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.opts .fl{display:flex;align-items:center;gap:6px;font-weight:700;font-size:.95rem;margin:0 0 6px}
+.opts .fl label{display:block}
+.opts input[type=time],.opts .c3 input[type=number]{display:block;width:100%;min-width:0;height:52px;font-size:1.15rem;font-weight:700;border:2px solid #fdba74;border-radius:12px;padding:0 12px;text-align:left}
+.c3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.c3 .in{position:relative}.c3 .in span{position:absolute;right:10px;top:0;line-height:52px;font-size:.85rem;color:var(--sub);pointer-events:none}
+.opts .c3 input[type=number]{padding-right:28px;-moz-appearance:textfield;appearance:textfield}
+.c3 input::-webkit-inner-spin-button,.c3 input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.c3 input::placeholder{font-weight:400;font-size:.95rem;color:#9ca3af}
+.pm{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.pm button{min-height:44px;padding:0;background:#fff7ed;color:#9a3412;border:1px solid #fdba74;border-radius:10px;font-weight:700;font-size:.95rem}
+.ans{background:var(--card);border:2px solid #f97316;border-radius:16px;padding:12px 16px 14px;text-align:center;margin:0 0 12px}
+.ans .l{display:flex;justify-content:center;align-items:center;gap:6px;font-size:.92rem;color:var(--sub)}
+.ans .l+.t{margin-top:0}.ans .t+.l{margin-top:8px}
+.ans .t{font-size:2.75rem;font-weight:800;line-height:1.2;color:#c2410c;font-variant-numeric:tabular-nums}
+.ans .t small{font-size:.95rem;font-weight:700;margin-left:4px}
+.flow{list-style:none;margin:0;padding:8px 16px;background:var(--card);border:1px solid #fed7aa;border-radius:16px;font-size:.95rem}
+.flow li{display:grid;grid-template-columns:1.6em 3.2em minmax(0,1fr);gap:0 6px;padding:5px 0;line-height:1.6}
+.flow b{font-variant-numeric:tabular-nums}.flow small{color:var(--sub);font-size:.85rem}
+.flow li.ex{display:block;color:var(--sub);font-size:.9rem}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>何時に出れば間に合う？</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">着きたい時刻から、準備を始める時刻と家を出る時刻を出します。</p>
+
+<div class="opts">
+  <p class="note" style="margin:0">※入力しなかった項目は「0」として計算します。</p>
+  <div>
+    <div class="fl"><label for="arrive">着きたい時刻</label><button type="button" class="i" data-tip="目的地に着いていたい時刻です。授業や面接なら、始まる時刻ではなく、席や受付に着きたい時刻を入れてください。" aria-label="説明">i</button></div>
+    <input type="time" id="arrive">
+  </div>
+  <div class="c3">
+    <div>
+      <div class="fl"><label for="travel">移動</label><button type="button" class="i" data-tip="家を出てから着くまでにかかる時間（分）です。駅まで歩く時間や、乗りかえを待つ時間もふくめてください。電車の時刻や道の混み具合は、このツールでは調べられません。" aria-label="説明">i</button></div>
+      <div class="in"><input type="number" id="travel" min="0" inputmode="numeric" placeholder="例40"><span>分</span></div>
+      <div class="pm"><button type="button" data-for="travel" data-d="-5" aria-label="移動を5分へらす">−5</button><button type="button" data-for="travel" data-d="5" aria-label="移動を5分ふやす">＋5</button></div>
+    </div>
+    <div>
+      <div class="fl"><label for="prep">準備</label><button type="button" class="i" data-tip="着がえ、朝ごはん、荷物の用意など、家を出るまでにかかる時間（分）です。" aria-label="説明">i</button></div>
+      <div class="in"><input type="number" id="prep" min="0" inputmode="numeric" placeholder="例30"><span>分</span></div>
+      <div class="pm"><button type="button" data-for="prep" data-d="-5" aria-label="準備を5分へらす">−5</button><button type="button" data-for="prep" data-d="5" aria-label="準備を5分ふやす">＋5</button></div>
+    </div>
+    <div>
+      <div class="fl"><label for="margin">余裕</label><button type="button" class="i" data-tip="電車のおくれや道にまよったときのために、早めに出ておく時間（分）です。この分だけ、家を出る時刻が早くなります。" aria-label="説明">i</button></div>
+      <div class="in"><input type="number" id="margin" min="0" inputmode="numeric" placeholder="例10"><span>分</span></div>
+      <div class="pm"><button type="button" data-for="margin" data-d="-5" aria-label="余裕を5分へらす">−5</button><button type="button" data-for="margin" data-d="5" aria-label="余裕を5分ふやす">＋5</button></div>
+    </div>
+  </div>
+</div>
+
+<div class="ans" aria-live="polite">
+  <div class="l">準備を始める時刻 <button type="button" class="i" data-tip="家を出る時刻から、準備の時間を引いた時刻です。" aria-label="説明">i</button></div>
+  <div class="t" id="prepTime">--:--</div>
+  <div class="l">家を出る時刻 <button type="button" class="i" data-tip="着きたい時刻から、移動の時間と余裕の時間を引いた時刻です。" aria-label="説明">i</button></div>
+  <div class="t" id="leaveTime">--:--</div>
+</div>
+<ul class="flow" id="flow"></ul>
+
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>使い方</h2>
+<p>「明日の1限、何時に起きて何時に出ればいいんだっけ」。夜、布団の中で指を折りながら引き算したこと、ありませんか？このツールは、その引き算を代わりにします。<b>着きたい時刻</b>を選んで、<b>移動</b>・<b>準備</b>・<b>余裕</b>の分数を入れると、<mark class="t">準備を始める時刻</mark>と<mark class="t">家を出る時刻</mark>が大きく出ます。分数は「<b>−5</b>」「<b>＋5</b>」を押すだけでも変えられます。</p>
+<h2>計算のしかた</h2>
+<p>家を出る時刻は「着きたい時刻 − 移動 − 余裕」、準備を始める時刻は、そこからさらに準備の時間を引いたものです。たとえば<b>10:00</b>に着きたくて、移動<b>40分</b>、準備<b>30分</b>、余裕<b>10分</b>なら、家を出るのは<b>9:10</b>、準備を始めるのは<b>8:40</b>です。夜中や早朝の予定で日をまたぐときは、時刻の横に「<b>前の日</b>」と出ます。</p>
+<h2>間に合わせるコツ</h2>
+<p><mark class="t">移動時間</mark>には、駅まで歩く時間、ホームで待つ時間、駅から目的地まで歩く時間もふくめてください。<mark class="k">電車の時刻や道の混み具合は、このツールでは調べられません。</mark>乗る電車が決まっているときは、乗換案内で調べた時間を入れると、ずれが小さくなります。面接や試験、はじめて行く場所の日は、<mark class="t">余裕</mark>を多めにしておくと安心です。</p>
+<p>準備を始める時刻がわかったら、<a href="suimin.html">睡眠サイクル計算</a>に起きる時刻を入れると、何時に寝ればいいかもわかります。入力した内容はこの端末のブラウザの中だけに保存され、外に送られることはありません。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>着きたい時刻を選びます。</li><li>移動・準備・余裕の分数を入れます（−5、＋5でも変えられます）。</li><li>準備を始める時刻と、家を出る時刻が大きく出ます。</li></ol>
+  <div class="tips">💡 はじめて行く場所や面接の日は、余裕を多めにすると安心です。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+// もとの作り: りゅちぇ（Muse）。計算の考え方・大きな2つの時刻・時間の流れはそのまま
+const KEY='benri-deru-v1',$=id=>document.getElementById(id),ids=['arrive','travel','prep','margin'];
+const memoOff=()=>{try{return localStorage.getItem('bt-memo-off')==='1'}catch(e){return false}};
+const num=id=>Math.min(99999,Math.max(0,Math.round(Number($(id).value)||0)));
+
+// mins: 着く日の0:00からの分（マイナスなら前の日）
+function fmt(mins){
+  const d=Math.floor(mins/1440),m=mins-d*1440,p=n=>String(n).padStart(2,'0');
+  return{time:p(Math.floor(m/60))+':'+p(m%60),day:d===0?'':d===-1?'前の日':-d+'日前'};
+}
+function result(){
+  const a=/^(\d\d):(\d\d)/.exec($('arrive').value);if(!a)return null;
+  const travel=num('travel'),prep=num('prep'),margin=num('margin'),A=a[1]*60+ +a[2],L=A-travel-margin;
+  return{travel,prep,margin,A:fmt(A),L:fmt(L),P:fmt(L-prep)};
+}
+function calc(){
+  const r=result(),big=t=>t.time+(t.day?`<small>${t.day}</small>`:'');
+  $('prepTime').innerHTML=r?big(r.P):'--:--';
+  $('leaveTime').innerHTML=r?big(r.L):'--:--';
+  const li=(ic,t,s,n)=>`<li><span aria-hidden="true">${ic}</span><b>${t.time}</b><span>${s}${t.day?`（${t.day}）`:''}${n?` <small>${n}</small>`:''}</span></li>`;
+  $('flow').innerHTML=r?li('🕐',r.P,'準備を始める',`準備${r.prep}分`)+li('🚪',r.L,'家を出る',`移動${r.travel}分＋余裕${r.margin}分`)+li('🎯',r.A,'着く')
+    :'<li class="ex">着きたい時刻を入れると、ここに流れが出ます。<br>例: 10:00に着きたい、移動40分・準備30分・余裕10分 → 8:40に準備を始めて、9:10に家を出る</li>';
+}
+function save(){if(memoOff())return;const d={};ids.forEach(id=>d[id]=$(id).value);try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}}
+
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)ids.forEach(id=>{if(typeof s[id]==='string')$(id).value=s[id]})}catch(e){}
+ids.forEach(id=>['input','change'].forEach(t=>$(id).addEventListener(t,()=>{calc();save()})));
+document.querySelectorAll('.pm button').forEach(b=>b.addEventListener('click',()=>{const e=$(b.dataset.for);e.value=Math.max(0,num(e.id)+ +b.dataset.d);calc();save()}));
+window.btShare=()=>{const r=result();if(!r)return'';const f=t=>(t.day?t.day+'の':'')+t.time;
+  return`${f(r.P)} 準備を始める（${r.prep}分）\n${f(r.L)} 家を出る（移動${r.travel}分＋余裕${r.margin}分）\n${r.A.time} 着く`};
+calc();
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
