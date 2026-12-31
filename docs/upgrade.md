@@ -197,7 +197,7 @@
 - [ ] gijiroku — 議事録メモ
 - [ ] fusen — 付せんボード
 - [ ] mindmap — マインドマップ
-- [ ] moji-board — 文字ボード
+- [ ] 🚧 作業中（開始 12/31 09:49 JST） moji-board — 文字ボード
 - [ ] oekaki — お絵かき・手書きメモ
 - [ ] kakizome — 書き初め・習字
 - [ ] nurie — ぬりえ
