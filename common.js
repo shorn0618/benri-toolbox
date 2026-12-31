@@ -822,11 +822,21 @@
       let e=g.groups.find(x=>x[0]==='そのほか');if(!e)g.groups.push(e=['そのほか',[]]);e[1].push(t[0])});
     GENRE.forEach(g=>{g.groups.forEach(x=>{x[1]=x[1].filter(known)});g.files=g.groups.flatMap(x=>x[1])});
     GENRE.forEach(g=>{g.kids=GENRE.filter(k=>k.up===g.id);g.all=[...new Set(g.files.concat(...g.kids.map(k=>k.files)))]})} // all: 中のジャンルもふくめた全部（検索と数に使う）
+  // トップの「場面」。[id, 名前, 定番10こ（ファイル名:短い名前）]。たたんだときは、はじめの4こだけ出る
+  const SCENE=[
+    ['univ','大学生','jikanwari:時間割 gpa:GPA・単位 moji-count:文字数 benkyo-keikaku:勉強計画 anki:暗記カード sankou:参考文献 mail-bun:メール文面 shusseki:出席の記録 happyo:発表の練習 warikan:割り勘'],
+    ['baito','バイト','shift:シフト表 nenshu-kabe:年収の壁 tedori:手取り jikyu-gekkyu:時給⇔月給 kyuryobi:給料日まで yukyu:有給の日数 okozukai:おこづかい kakutei:確定申告 mail-bun:休む連絡 rirekisho:履歴書'],
+    ['hitori','一人暮らし','shokuji:食事と買い物 reizouko:冷蔵庫 ryori:料理の分量 seikatsuhi:生活費 sentaku:洗濯 kaji:家事 denki:電気代 tanka:どっちが安い hikkoshi:引っ越し代 sonae:災害の備え'],
+    ['shukatsu','就活','shukatsu:締め切り mensetsu:面接練習 rirekisho:履歴書 mail-bun:メール文面 tekisei:適性検査 moji-count:ESの文字数 atena:封筒の宛名 shoumei:証明写真 keigo:敬語 speech:話す時間'],
+    ['asobu','あそぶ・ゲーム','nanpure:ナンプレ solitaire:ソリティア gomoji:5文字あて shogi:将棋 jigsaw:ジグソー crossword:クロスワード wadai:話題ガチャ roulette:ルーレット omikuji:おみくじ kuji:くじ引き']
+  ].map(s=>{const L=s[2].split(' ').map(x=>x.split(':')).map(x=>[x[0]+'.html',x[1]]).filter(x=>known(x[0]));return{id:s[0],name:s[1],files:L.map(x=>x[0]),lab:Object.fromEntries(L)}});
+  // 「いつもの」に出す短い名前。場面にないツールは、もとの名前のまま
+  const SHORT={'nissu.html':'日数計算'};SCENE.slice().reverse().forEach(s=>Object.assign(SHORT,s.lab));SHORT['moji-count.html']='文字数';SHORT['shukatsu.html']='就活の締め切り';
   const genreOf=f=>GENRE.find(g=>g.files.includes(f));
   const upOf=g=>g&&GENRE.find(x=>x.id===g.up);
   const card=(t,pre)=>`<a class="card has-ic" href="${pre}${t[0]}">${icon(t[0])}<div class="ct"><b>${t[1]}</b><span>${t[2]}</span></div></a>`;
   if(isTool){
-    ls.set('bt-recent',[me].concat(ls.get('bt-recent').filter(f=>f!==me)).slice(0,6));
+    ls.set('bt-recent',[me].concat(ls.get('bt-recent').filter(f=>f!==me)).slice(0,12));
     const row=document.querySelector('.h1row');
     if(row){
       const fb=document.createElement('button');fb.type='button';fb.className='fav';
@@ -845,13 +855,81 @@
   if(h1el&&myG){const nv=document.createElement('nav');nv.className='bread';nv.setAttribute('aria-label','いまの場所');
     nv.innerHTML=`<a href="../index.html">🧰 ツール箱</a>${upOf(myG)?`<a href="../index.html#${myG.up}">${upOf(myG).name}</a>`:''}<a href="../index.html#${myG.id}">${myG.name}</a><span>${mine?mine[1]:'学年からさがす'}</span>`;h1el.before(nv)}
   const home=document.getElementById('home-favs');
+  let front=()=>{},starBtn=()=>'',topLead=null; // front(v): トップだけの部分を出す・かくす
   if(home){
-    // お気に入り（★）と最近使ったツールを小さいアイコンで。どちらもないときは、はじめての人向けの4つ
-    const pick=k=>ls.get(k).filter(known).map(f=>TOOLS.find(t=>t[0]===f));
-    const fav=pick('bt-fav'),rec=pick('bt-recent').filter(t=>!fav.includes(t)).slice(0,4),any=fav.length||rec.length;
-    const app=(t,s)=>`<a class="app" href="tools/${t[0]}">${icon(t[0])}${s?'<i aria-label="お気に入り">★</i>':''}<span>${t[1]}</span></a>`;
-    home.innerHTML=`<h2>${any?'🕘 最近使った・お気に入り':'✨ まずはこの4つから'}</h2><div class="apps">`+
-      (any?fav.map(t=>app(t,1)).concat(rec.map(t=>app(t))):['moji-count.html','warikan.html','nissu.html','nenshu-kabe.html'].map(f=>app(TOOLS.find(t=>t[0]===f)))).join('')+'</div>';
+    // トップの上のほう: 「次にすること」「いつもの」「場面」。使うほど自動で合い、☆と「…」でその場で変えられる（オーナーが選んだ形 2026-12-31。設定の画面は作らない）
+    // 保存は bt-home-v1: {sc: 場面, hide: [かくした所], ord: [手でならべた順。空なら自動]}
+    const HK='bt-home-v1',PART={next:'次にすること',mine:'いつもの',scene:'場面からさがす',genre:'ジャンルからさがす'};
+    const main=document.querySelector('main'),el=(t,c)=>{const e=document.createElement(t);e.className=c;return e};
+    let S,open,edit=false,NX=null,vis=true,tm=0,sig='';
+    const load=()=>{const v=ls.get(HK)||{};S={sc:SCENE.some(s=>s.id===v.sc)?v.sc:SCENE[0].id,hide:Array.isArray(v.hide)?v.hide.filter(k=>PART[k]):[],ord:Array.isArray(v.ord)?[...new Set(v.ord)].filter(known):[]}};
+    const save=()=>ls.set(HK,S),off=k=>S.hide.includes(k),nameOf=f=>SHORT[f]||TOOLS.find(t=>t[0]===f)[1],favs=()=>ls.get('bt-fav').filter(known);
+    // いつもの: 手でならべた順 → ☆ → 最近使った順。1行5こがうまるまで出す
+    const mine=()=>{const fav=favs(),b=S.ord.concat(fav.filter(f=>!S.ord.includes(f))),n=b.length;let k=Math.max(5,Math.ceil(n/5)*5);if(!S.ord.length&&n&&k-n<2)k+=5;
+      return b.concat(ls.get('bt-recent').filter(f=>known(f)&&!b.includes(f)).slice(0,k-n))};
+    const NB=el('section','hs nx-w'),MB=el('section','hs'),SB=el('section','hs'),BK=el('div','backs'),TS=el('div','h-toast');TS.setAttribute('role','status');TS.hidden=true;document.body.appendChild(TS);
+    const dots=k=>`<button type="button" class="dots" data-dots="${k}" aria-label="「${PART[k]}」を変える" aria-haspopup="menu" aria-expanded="false">…</button>`;
+    starBtn=f=>{const on=ls.get('bt-fav').includes(f);return`<button type="button" class="st${on?' on':''}" data-st="${f}" aria-pressed="${on}" aria-label="${esc0(nameOf(f))}を「いつもの」に固定">${on?'★':'☆'}</button>`};
+    const esc0=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+    let undo=null;
+    const toast=(t,u)=>{clearTimeout(tm);undo=u||null;TS.innerHTML=`<span>${t}</span>${u?'<button type="button">元にもどす</button>':''}`;TS.hidden=false;tm=setTimeout(()=>{TS.hidden=true},6000)};
+    TS.onclick=e=>{if(!e.target.closest('button')||!undo)return;const u=undo;undo=null;TS.hidden=true;u()};
+    const dMine=()=>{const L=mine(),fav=favs();MB.hidden=!vis||!L.length||off('mine');if(!L.length)edit=false;
+      MB.innerHTML=!L.length?'':`<div class="m-h"><h2>いつもの</h2>${edit?'<button type="button" class="done">できた</button>':dots('mine')}</div><div class="apps${edit?' edit':''}">`+
+        L.map(f=>edit?`<div class="app" tabindex="0" role="button" aria-label="${esc0(nameOf(f))}。左右の矢印キーで動かす" data-f="${f}">${icon(f)}<button type="button" class="rm" aria-label="${esc0(nameOf(f))}をはずす">×</button><span>${nameOf(f)}</span></div>`:
+          `<a class="app" href="tools/${f}">${icon(f)}${fav.includes(f)?'<i aria-label="固定">★</i>':''}<span>${nameOf(f)}</span></a>`).join('')+'</div>'+(edit?'<p class="hint">指で動かして、好きな順に</p>':'');
+      if(topLead)topLead.hidden=!vis||L.length>0};
+    const dScene=()=>{const s=SCENE.find(x=>x.id===S.sc),L=s.files,less=!open&&mine().length>0&&!off('mine');SB.hidden=!vis||off('scene');
+      SB.innerHTML=`<div class="m-h"><h2>${less||mine().length?'場面からさがす':'どの場面で使う？'}</h2>${mine().length?'':'<small>☆を押すと上に固定</small>'}${dots('scene')}</div><div class="tabs" role="group" aria-label="場面">${SCENE.map(x=>`<button type="button" data-sc="${x.id}" aria-pressed="${x.id===S.sc}">${x.name}</button>`).join('')}</div>`+
+        `<div class="tcs">${(less?L.slice(0,4):L).map(f=>`<div class="tc"><a href="tools/${f}">${icon(f)}<span>${s.lab[f]}</span></a>${starBtn(f)}</div>`).join('')}</div>${less?`<button type="button" class="more">あと${L.length-4}こ見る</button>`:''}`};
+    const dBack=()=>{BK.hidden=!vis||!S.hide.length;BK.innerHTML=S.hide.map(k=>`<div class="back"><span>かくしたもの: ${PART[k]}</span><button type="button" data-back="${k}">もどす</button></div>`).join('');
+      const d=document.querySelector('.doors-w:not(.kids)');if(d)d.hidden=!vis||off('genre')};
+    // 次にすること: 時間割や予定などの記録があるときだけ、「今日のまとめ」と同じ計算（kyou-core.js）を読みこむ
+    const dNext=()=>{let q=null;if(NX&&!off('next'))try{q=nextNow()}catch(e){}NB.hidden=!vis||!q;const h=q?`<a href="tools/kyou.html"><span class="g"><small>${q[0]}</small><b>${esc0(q[1])}</b>${q[3]?`<small class="s">${q[3]}</small>`:''}</span><span class="r">${q[2]}<small>今日のまとめ ›</small></span></a>${dots('next')}`:'';if(h!==sig)NB.innerHTML=sig=h};
+    const needNext=()=>{if(NX!==null||!['jikanwari','yotei','shift','todo','shukan'].some(k=>{try{return localStorage.getItem('benri-'+k+'-v1')}catch(e){return null}}))return;NX=false;const s=document.createElement('script');s.src='kyou-core.js?v=1';s.onload=()=>{NX=true;dNext()};document.head.appendChild(s)};
+    const all0=()=>{dNext();dMine();dScene();dBack()};
+    front=v=>{vis=v;if(!v){shut();edit=false}all0()};
+    // ☆は、押した所が指の下から動かないようにする
+    const sync=()=>document.querySelectorAll('button.st').forEach(b=>{const on=ls.get('bt-fav').includes(b.dataset.st);b.classList.toggle('on',on);b.textContent=on?'★':'☆';b.setAttribute('aria-pressed',on)});
+    const star=b=>{const f=b.dataset.st,y=b.getBoundingClientRect().top,fv=ls.get('bt-fav'),on=!fv.includes(f);open=open||!mine().length;
+      ls.set('bt-fav',on?fv.concat(f):fv.filter(x=>x!==f));if(!on&&S.ord.includes(f)){S.ord=S.ord.filter(x=>x!==f);save()}
+      dMine();sync();scrollBy(0,b.getBoundingClientRect().top-y);toast(on?`★ ${esc0(nameOf(f))}を「いつもの」に固定しました`:`${esc0(nameOf(f))}の固定をはずしました`)};
+    // 「…」のメニュー
+    let mu=null;const shut=()=>{if(!mu)return;const b=mu.b;mu.m.remove();b.setAttribute('aria-expanded','false');mu=null};
+    const menu=b=>{const k=b.dataset.dots,had=mu&&mu.b===b;shut();if(had)return;const m=el('div','menu');m.setAttribute('role','menu');
+      m.innerHTML=(k==='mine'?`<button type="button" role="menuitem" data-m="edit">ならべかえる・はずす</button>${S.ord.length?'<button type="button" role="menuitem" data-m="auto">自動の順にもどす</button>':''}`:'')+'<button type="button" role="menuitem" data-m="hide">ここをかくす</button>';
+      m.dataset.k=k;b.after(m);b.setAttribute('aria-expanded','true');mu={b,m};m.firstChild.focus({preventScroll:true})};
+    const pick0=b=>{const k=b.parentNode.dataset.k,a=b.dataset.m;shut();
+      if(a==='edit'){edit=true;dMine()}
+      if(a==='auto'){const o=S.ord;S.ord=[];save();dMine();toast('使った順にもどしました',()=>{S.ord=o;save();dMine()})}
+      if(a==='hide'){S.hide.push(k);save();all0();toast(`「${PART[k]}」をかくしました`,()=>back(k))}};
+    const back=k=>{S.hide=S.hide.filter(x=>x!==k);save();all0()};
+    const keepOrd=()=>{S.ord=[...MB.querySelectorAll('.app')].map(x=>x.dataset.f);save()};
+    main.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+      if(b.dataset.st){e.preventDefault();star(b)}else if(b.dataset.dots)menu(b);else if(b.dataset.m)pick0(b);
+      else if(b.dataset.sc){S.sc=b.dataset.sc;save();dScene();SB.querySelector(`[data-sc="${S.sc}"]`).focus({preventScroll:true})}
+      else if(b.dataset.back)back(b.dataset.back);
+      else if(b.classList.contains('more')){open=true;dScene();SB.querySelectorAll('.tc a')[4].focus({preventScroll:true})}
+      else if(b.classList.contains('done')){edit=false;dMine();MB.querySelector('.dots').focus({preventScroll:true})}
+      else if(b.classList.contains('rm')){const f=b.parentNode.dataset.f,o={ord:S.ord,fav:ls.get('bt-fav'),rec:ls.get('bt-recent')};
+        S.ord=[...MB.querySelectorAll('.app')].map(x=>x.dataset.f).filter(x=>x!==f);save();ls.set('bt-fav',o.fav.filter(x=>x!==f));ls.set('bt-recent',o.rec.filter(x=>x!==f));dMine();dScene();sync();
+        toast(`${esc0(nameOf(f))}をはずしました`,()=>{S.ord=o.ord;save();ls.set('bt-fav',o.fav);ls.set('bt-recent',o.rec);dMine();dScene();sync()})}});
+    document.addEventListener('click',e=>{if(mu&&!e.target.closest('.menu,.dots'))shut()});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mu){const b=mu.b;shut();b.focus()}});
+    // ならべかえ: 指（マウス）で動かす。キーボードは左右の矢印
+    let dg=null;
+    MB.addEventListener('pointerdown',e=>{const a=edit&&!e.target.closest('.rm')&&e.target.closest('.app');if(!a||dg||e.button)return;e.preventDefault();const r=a.getBoundingClientRect();dg={a,id:e.pointerId,x:e.clientX-r.left,y:e.clientY-r.top};a.classList.add('drag');try{MB.setPointerCapture(e.pointerId)}catch(_){}});
+    MB.addEventListener('pointermove',e=>{if(!dg||e.pointerId!==dg.id)return;const a=dg.a,g=a.parentNode;a.style.transform='';
+      const cs=[...g.children],i=cs.indexOf(a),j=cs.findIndex(c=>{const r=c.getBoundingClientRect();return e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom});
+      if(j>=0&&j!==i){g.insertBefore(a,j>i?cs[j].nextSibling:cs[j]);dg.mv=1}
+      const r=a.getBoundingClientRect();a.style.transform=`translate(${e.clientX-dg.x-r.left}px,${e.clientY-dg.y-r.top}px) scale(1.1)`});
+    const drop=e=>{if(!dg||e.pointerId!==dg.id)return;dg.a.classList.remove('drag');dg.a.style.transform='';if(dg.mv)keepOrd();dg=null};
+    MB.addEventListener('pointerup',drop);MB.addEventListener('pointercancel',drop);
+    MB.addEventListener('keydown',e=>{const a=edit&&e.target.classList.contains('app')&&e.target,d={ArrowLeft:-1,ArrowRight:1}[e.key];if(!a||!d)return;e.preventDefault();const o=d<0?a.previousElementSibling:a.nextElementSibling;if(!o)return;d<0?o.before(a):o.after(a);a.focus();keepOrd()});
+    load();open=!mine().length;home.append(MB,SB);home.before(NB);home.after(BK);needNext();
+    // ツールからもどったとき・別のタブで変わったとき・時間がすすんだとき
+    const again=()=>{if(edit||dg)return;load();needNext();all0();sync()};
+    addEventListener('pageshow',e=>{if(e.persisted)again()});addEventListener('storage',again);document.addEventListener('visibilitychange',()=>{if(!document.hidden)again()});setInterval(()=>{if(!document.hidden&&NX&&!mu)dNext()},15000);
     document.querySelectorAll('main .grid > a.card[href^="tools/"]:not(.has-ic)').forEach(a=>{
       const f=a.getAttribute('href').slice(6);if(!ICONS[f])return;
       const ct=document.createElement('div');ct.className='ct';while(a.firstChild)ct.appendChild(a.firstChild);
@@ -1678,7 +1756,8 @@
         const label=CATS.filter(c=>cs.includes(c[0])).map(c=>c[1]).join(' ');
         const hay=norm([t[1],t[2],t[4],label,a.textContent].join(' '));
         const ct=a.querySelector('.ct')||a;const why=document.createElement('small');why.className='why';why.hidden=true;ct.appendChild(why);
-        return {a,f,i,cs,why,nm:norm(t[1]),desc:t[2]||'',hay,toks:norm([t[1],t[2],t[4]].join(' ')).split(/[\s・、（）()?？⇔]+/).filter(w=>w.length>=2)}});
+        const w=document.createElement('div');w.className='cw';a.before(w);w.append(a);w.insertAdjacentHTML('beforeend',starBtn(f));
+        return {a,w,f,i,cs,why,nm:norm(t[1]),desc:t[2]||'',hay,toks:norm([t[1],t[2],t[4]].join(' ')).split(/[\s・、（）()?？⇔]+/).filter(w=>w.length>=2)}});
       // 短い言葉だけで探したときに、上に出す順番（ぴったり同じ言葉のときだけ効く。文で探したときは score のまま）
       const PIN={};('世界時計:jisa|カラーコード:iro ohm|色:iro|色の組み合わせ:iro|車:kuruma gasoline loan|くるま:kuruma gasoline loan|マイカー:kuruma loan gasoline|自動車:kuruma loan gasoline|保険:kenpo-hikaku tedori kougaku shitsugyo|'+
         '健康保険:kenpo-hikaku shobyo kougaku|税金:tedori juminzei kakutei shohizei|確定申告:kakutei iryohi furusato|パーセント:percent waribiki|%:percent waribiki|割合:percent hi|確率:kakuritsu gacha saikoro|サイコロ:saikoro kakuritsu|'+
@@ -1763,12 +1842,12 @@
       const door=g=>`<a class="door" href="#${g.id}">${icon(g.ic)}<em aria-label="${g.all.length}ツール">${g.all.length}</em><b>${g.name}</b><span>${g.sub}</span></a>`;
       const kids=mk('nav','doors-w kids');kids.setAttribute('aria-label','中のジャンル');
       const doors=mk('nav','doors-w');doors.setAttribute('aria-label','ジャンル');
-      doors.innerHTML='<h2>ジャンルからさがす</h2><div class="doors">'+GENRE.filter(g=>!g.up).map(door).join('')+'</div>';
-      const about=mk('section','about');H1.before(bc,gh,gl,fd,gk,chips,home,doors,kids);
+      doors.innerHTML='<div class="m-h"><h2>ジャンルからさがす</h2><button type="button" class="dots" data-dots="genre" aria-label="「ジャンルからさがす」を変える" aria-haspopup="menu" aria-expanded="false">…</button></div><div class="doors">'+GENRE.filter(g=>!g.up).map(door).join('')+'</div>';
+      const about=mk('section','about');const NB=document.querySelector('.nx-w'),BK=document.querySelector('.backs');H1.before(bc,gh,gl,NB,fd,LD,gk,chips,home,doors,kids,BK);topLead=LD;LD.classList.add('t-lead');
       const nores=mk('p','note find-none');nores.hidden=true;
       nores.innerHTML='合うツールが見つかりませんでした。「割り勘」「締め切り」「バイト」のように、短い言葉にしてみてください。<a href="tools/ai.html">ツール箱AIに聞いてみる →</a> <button type="button" class="find-reset">条件を消す</button>';
-      all.after(nores,about);about.append(H1,LD);
-      about.insertAdjacentHTML('beforeend','<p class="note">💡 ツールのページで「☆ お気に入り」を押すと、トップの上のほうにすぐ開けるように並びます（この端末だけに保存・登録不要）。</p>');
+      all.after(nores,about);about.append(H1);
+      about.insertAdjacentHTML('beforeend','<p>登録しなくても、開いてすぐ使えます。入力した内容は、この端末の中だけで使います。出欠の共有のように送る機能があるツールでは、送るボタンを押したときだけ、画面に書いてある内容を送ります。</p><p class="note">お気に入り・最近使ったツール・ならべた順は、この端末のブラウザの中だけに残ります。</p>');
       all.classList.add('list');
       const q=fd.querySelector('#find-q'),st=fd.querySelector('.find-st'),exs=fd.querySelector('.find-ex'),exb=[...fd.querySelectorAll('button.ex')],title0=document.title;
       const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -1798,7 +1877,7 @@
         let n=0,sub='';
         list.forEach(o=>{const x=o.x,base='tools/'+x.f;
           if(o.ok&&!on){const s=G.groups.find(g=>g[1].includes(x.f))[0];if(s&&s!==sub){const h=mk('h2','gsub');h.textContent=sub=s;all.appendChild(h)}}
-          all.appendChild(x.a);x.a.hidden=!o.ok;x.a.classList.remove('best');
+          all.appendChild(x.w);x.w.hidden=!o.ok;x.a.classList.remove('best');
           let href=base,why='';
           if(o.ok)n++;
           if(o.ok&&on){
@@ -1813,7 +1892,7 @@
         chips.querySelectorAll('button').forEach(b=>{const s=b.dataset.c===cat;b.classList.toggle('on',s);b.setAttribute('aria-pressed',s)});
         gk.hidden=!(G?G.id==='math'||G.id==='study':/算数|数学|単元|小学|中学|高校|[小中高][1-6]|数[1-3iabc]/.test(text));
         if(!gk.hidden){const m=text.match(/小[1-6]|中[1-3]/);gk.href='tools/sansu-sugaku.html'+(m?'#'+m[0]:'#gakunen');gk.innerHTML='<b>📚 '+(G&&G.id==='study'?'算数・数学を学年からさがす':'学年と単元からさがす')+'</b><span>小1〜高校まで、習う順にならべた一覧 →</span>'}
-        home.hidden=doors.hidden=on||!!G;kids.hidden=on||!kids.innerHTML; // 探しているあいだは、結果だけを見せる
+        front(!on&&!G);kids.hidden=on||!kids.innerHTML; // 探しているあいだは、結果だけを見せる
         all.classList.toggle('rows-g',!on);all.hidden=!n;
         st.hidden=!on;st.innerHTML=on?`「${esc(q.value.trim().slice(0,30))}」に合いそうなツール <b>${n}</b> 件（合う順）`+(n?' <button type="button" class="find-reset">検索をやめる</button>':''):'';
         nores.hidden=!on||n>0;
@@ -1821,7 +1900,7 @@
       q.addEventListener('input',run);
       q.addEventListener('focus',()=>{exs.hidden=false}); // 例は、検索の箱を押したときに出す（ふだんはすっきり見せる）
       // 結果の先頭が見えるところまで動かす（スマホでは検索ボックスの下に隠れやすいため）
-      const toRes=()=>{const f=all.querySelector('a.card:not([hidden])')||nores;const r=f.getBoundingClientRect();
+      const toRes=()=>{const f=all.querySelector('.cw:not([hidden]) a.card')||nores;const r=f.getBoundingClientRect();
         if(r.top>innerHeight*0.45||r.top<0)scrollTo({top:scrollY+r.top-90,behavior:'smooth'})};
       q.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();q.blur();toRes()}});
       exs.addEventListener('click',e=>{const b=e.target.closest('button.ex');if(!b)return;q.value=b.textContent;run();toRes()});
