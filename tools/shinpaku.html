@@ -46,14 +46,23 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 #n-txt{font-size:.95rem;line-height:1.7;margin:8px 0 0}
 .tips2{margin:10px 0 0;padding-left:1.2em;font-size:.9rem;line-height:1.7}
 .tips2:empty{display:none}
+main p.lead{margin:0 0 6px}
+.res.top{position:sticky;top:0;z-index:5;background:#fef2f2;border:2px solid #fca5a5;padding:7px 12px 6px;margin:0 0 8px;box-shadow:0 2px 8px #0000000f}
+.res.top .big{font-size:1.55rem;line-height:1.25}.res.top .big.w{font-size:1rem;color:#475569;padding:3px 0}.res.top .sub{margin:2px 0 0;font-size:.85rem;line-height:1.5}.res.top .sub:empty{display:none}.res.top .sub br{display:none}
+.one{margin:0 0 8px}.one .lbl{margin-bottom:3px}.one input{width:100%;box-sizing:border-box;min-height:50px;font-size:1.1rem;border:2px solid #fca5a5;border-radius:12px;padding:8px 12px;background:#fff}
+.one .got{font-size:.82rem;color:#b91c1c;font-weight:700;margin:3px 2px 0;line-height:1.5}.one .got:empty{display:none}
+.res.top{border-radius:14px}.res.top .big{font-size:1.35rem;font-weight:800;color:#b91c1c}.res.top .lb{font-size:.85rem;color:var(--sub);font-weight:700}.res.top .sub{color:var(--ink,#1f2328)}
 </style>
 </head>
 <body>
 <header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
 <main>
 <div class="h1row"><h1>心拍数ゾーンの計算</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
-<p class="lead">年齢と安静時心拍数から、カルボーネン法で運動の目標心拍数と、強さごとの心拍数ゾーンを出します。運動中の心拍数から今の強さもわかります。入力内容は送信されません。</p>
+<p class="lead">「20歳 安静65」と書くだけで、運動にちょうどいい心拍数がわかる！運動中の心拍数から、今の強さもわかります。</p>
 
+<div class="res top" aria-live="polite"><div class="lb" id="t-l">健康づくりの心拍数</div><div class="big" id="t-n">—</div><div class="sub" id="t-s"></div></div>
+<div class="one"><div class="lbl"><label for="tx">1行で書く</label> <button type="button" class="i" data-tip="年齢、じっとしているときの心拍数（1分）、運動の強さ（%）を書きます。「15秒で16回」と書くと1分に直します。運動中の心拍数は「いま140」。" aria-label="説明">i</button></div>
+<input id="tx" data-nosave type="text" autocomplete="off" enterkeyhint="done" maxlength="200" placeholder="例: 20歳 安静65 60%"><div class="got" id="got" aria-live="polite"></div></div>
 <p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
 
 <div class="opts">
@@ -114,7 +123,7 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 </main>
 <dialog id="howto" class="help">
   <h2>かんたん使い方</h2>
-  <ol><li>年齢と、じっとしているときの心拍数（安静時心拍数）を入れます。</li><li>目標の運動の強さ（40%〜80%）を選びます。</li><li>目標心拍数と、強さごとの心拍数ゾーンの表が出ます。運動中の心拍数を入れると、今の強さもわかります。</li></ol>
+  <ol><li>「20歳 安静65」のように、年齢と、じっとしているときの心拍数を書きます。</li><li>目標の運動の強さ（40%〜80%）は「60%」と書くか、ボタンで選びます。</li><li>目標心拍数と、強さごとの心拍数ゾーンの表が出ます。運動中の心拍数を入れると、今の強さもわかります。</li></ol>
   <div class="tips">💡 安静時心拍数は、朝起きてすぐ、ねたまま1分間測るのがいちばん正確です。</div>
   <button class="close">閉じる</button>
 </dialog>
@@ -189,8 +198,18 @@ document.querySelectorAll('.quick').forEach(q=>q.addEventListener('click',e=>{co
   const el=$(q.dataset.for);el.value=b.dataset.v;el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}))}));
 $('tb').addEventListener('click',e=>{const r=e.target.closest('tr[data-p]');if(!r)return;$('pct').value=r.dataset.p;
   $('pct').dispatchEvent(new Event('input',{bubbles:true}));$('pct').dispatchEvent(new Event('change',{bubbles:true}));$('res').scrollIntoView({behavior:'smooth',block:'center'})});
+const nk=s=>s.normalize('NFKC').replace(/(\d),(?=\d{3}(?!\d))/g,'$1').replace(/(\d+(?:\.\d+)?)万(?:(\d+)千)?(\d+)?/g,(m,a,b,c)=>String(Math.round(a*10000)+(b||0)*1000+(+c||0))).replace(/(\d+(?:\.\d+)?)千円/g,(m,a)=>a*1000+'円').replace(/[、,，。]/g,' ');
+let own=false;const setv=(id,v)=>{const el=$(id);if(el.value===String(v))return;el.value=v;own=true;el.dispatchEvent(new Event('input',{bubbles:true}));if(el.tagName==='SELECT'||el.type==='date')el.dispatchEvent(new Event('change',{bubbles:true}));own=false};
+document.querySelector('main').addEventListener('input',e=>{if(!own&&e.target.id!=='tx'&&e.target.closest('.opts')){$('tx').value='';$('got').textContent=''}});
+function rd(s){let x=nk(s),o={};const eat=(re,f)=>{let h=false;x=x.replace(re,(...a)=>{h=true;f(...a);return' '});return h};eat(/(\d+(?:\.\d+)?)\s*%/,(m,a)=>{o.pct=+a});eat(/(\d{1,3})\s*[歳才]/,(m,a)=>{o.age=+a});eat(/(15|30)\s*秒\s*(?:で|に)?\s*(\d+)\s*回?/,(m,a,b)=>{o.sec=a;o.rest=+b});
+  eat(/最大(?:心拍数?)?[はがの:\s]*(\d{2,3})/,(m,a)=>{o.mx=+a});eat(/(?:運動中|今|いま|現在)(?:の?心拍数?)?[はがの:\s]*(\d{2,3})/,(m,a)=>{o.cur=+a});if(!o.rest)eat(/(?:安静時?|じっと\S*?|ふだん|普段)(?:の?心拍数?)?[はがの:\s]*(\d{2,3})/,(m,a)=>{o.rest=+a});if(!o.age&&!o.mx)eat(/(?<!\d)(\d{2})(?!\d)/,(m,a)=>{o.age=+a});if(!o.rest)eat(/(?<!\d)(\d{2,3})(?!\d)/,(m,a)=>{o.rest=+a});return o}
+$('tx').addEventListener('input',()=>{const s=$('tx').value;if(!s.trim()){$('got').textContent='';return}const o=rd(s);if(!o.age&&!o.mx){$('got').textContent='「20歳 安静65」のように、年齢から書いてください。';return}
+  setv('age',o.age??'');if(o.mx){setv('fm','2');setv('mx',o.mx)}else if($('fm').value==='2')setv('fm','0');setv('rest',o.rest??'');setv('sec',o.sec||'60');setv('pct',o.pct??'');setv('cur',o.cur??'');calc();
+  $('got').textContent='読みとり: '+[o.age?o.age+'歳':'',o.mx?'最大'+o.mx+'回':'',o.rest?'安静時'+(o.sec?o.sec+'秒で':'')+o.rest+'回':'安静時の心拍数も書くと、より正確です',o.pct?'強さ'+o.pct+'%':'',o.cur?'いま'+o.cur+'回':''].filter(Boolean).join('・')});
+function top1(){const p=num('pct'),h=$('s-hl').textContent,ok=h!=='—';$('t-l').textContent=p?'目標心拍数（強さ'+f1(Math.min(p,100))+'%）':'健康づくりの心拍数（強さ40〜70%）';$('t-n').textContent=!ok?'—':p?$('r-big').textContent.replace(/\s*（.*/,''):h+'/分';const z=/今の強さ\s*([\d.]+%)（(.*?)のゾーン/.exec($('n-txt').textContent);$('t-s').textContent=!ok?'':z?'いまの強さは '+z[1]+'（'+z[2]+'）':p?'15秒で '+$('s-15').textContent:''}
+new MutationObserver(top1).observe($('n-txt'),{childList:true});
 window.btShare=()=>{if($('r-big').textContent==='—')return'';return `目標心拍数：${$('r-big').textContent}\n${$('r-sub').textContent}`};
-calc();
+calc();top1();
 window.addEventListener('load',calc);
 </script>
 <script src="../common.js"></script>
