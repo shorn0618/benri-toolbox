@@ -47,6 +47,18 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 .tw td .dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:middle}
 .tips2{margin:10px 0 0;padding-left:1.2em;font-size:.9rem;line-height:1.7}
 .tips2:empty{display:none}
+.ans{position:sticky;top:0;z-index:5;background:#fff7ed;border:2px solid #fdba74;border-radius:14px;padding:7px 12px 6px;margin:0 0 8px;box-shadow:0 2px 8px #0000000f}
+.ans .lb{display:flex;align-items:center;gap:6px;font-size:.8rem;color:#475569;font-weight:700}
+.ans .ab{font-size:1.6rem;font-weight:800;color:#c2410c;line-height:1.25}.ans .ab small{font-size:.9rem;margin-left:8px;color:var(--text)}.ans .ab.w{font-size:1rem;color:#475569;padding:3px 0}
+.ans .sb{font-size:.86rem;line-height:1.45;color:#334155}.ans .sb:empty{display:none}
+#tx{width:100%;min-height:48px;font-size:16px;margin:0 0 4px}
+.ex{font-size:.8rem;color:var(--sub);margin:0 0 8px;line-height:1.5}
+.rw{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin:0 0 8px}
+.rw .dot{display:inline-block;flex:none;width:10px;height:10px;border-radius:50%}.rw .t{display:flex;align-items:center;gap:6px;font-weight:700}.rw .t .p{margin-left:auto;color:#475569;font-size:.9rem}
+.rw .s{display:flex;align-items:center;gap:8px;margin-top:6px}.rw .s button{width:48px;min-height:44px;padding:0;font-size:1.3rem;background:var(--card);color:var(--text);border:1px solid var(--line);font-weight:700}.rw .s b{min-width:4.6em;text-align:center}
+.rw .c{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.rw .c button{min-height:42px;background:var(--card);color:var(--text);border:1px solid var(--line);font-weight:700;font-size:.86rem;padding:5px 9px}.rw .c button.on{border:2px solid #f97316;background:#fff7ed;color:#9a3412}
+#mv{width:100%;min-height:48px;font-weight:700;margin:0 0 6px}#mvt{font-size:.9rem;font-weight:700;line-height:1.5;margin:0 0 10px;color:#047857}#mvt:empty{display:none}#mvt button{min-height:38px;margin-left:8px;padding:4px 12px;font-size:.85rem}
+details.fd{margin:0 0 10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 12px}details.fd>summary{cursor:pointer;font-weight:700;padding:11px 0;font-size:.92rem;line-height:1.5}details.fd .opts{border:0;padding:0 0 12px;margin:0}
 </style>
 </head>
 <body>
@@ -55,6 +67,13 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 <div class="h1row"><h1>自炊と外食の食費くらべ</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
 <p class="lead">外食・コンビニ・自炊の1食の値段と1週間の回数から、1か月・1年の食費と、自炊にするといくら浮くかを計算します。作る時間をふくめた「自炊の時給」もわかります。入力内容は送信されません。</p>
 
+<div class="ans" aria-live="polite"><div class="lb">1か月の食費 <button type="button" class="i" data-tip="下の「1食の値段×週の回数」を足して、1か月（約4.35週）に直した金額です。" aria-label="説明">i</button></div><div class="ab w" id="ab"></div><div class="sb" id="asub"></div></div>
+<input id="tx" type="text" data-nosave autocomplete="off" enterkeyhint="done" maxlength="200" aria-label="食事の値段と回数を書く" placeholder="例: 外食900円 週5回">
+<p class="ex">「外食900円 週5、コンビニ600円 週5、自炊300円 週7」とまとめて書いてもOK。だいたいで大丈夫です。</p>
+<div id="rws"></div>
+<button type="button" id="mv" hidden></button><p id="mvt"></p>
+
+<details class="fd" id="dt"><summary>くわしく入れる（ぴったりの値段・かかる時間・時給）</summary>
 <p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
 
 <div class="opts">
@@ -86,6 +105,7 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
   <div><div class="lbl"><label for="wage">あなたの時給（くらべる用）</label> <button type="button" class="i" data-tip="バイトの時給などを入れると、自炊の時給換算とくらべて「料理する時間でバイトしたほうが得か」がわかります。空欄なら、くらべません。" aria-label="説明">i</button></div>
     <div class="tm" style="max-width:12em"><input id="wage" type="number" inputmode="numeric" min="0" step="1" placeholder="例: 1100"><span>円</span></div></div>
 </div>
+</details>
 
 <div id="msg" role="status"></div>
 
@@ -128,6 +148,7 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 <div class="ad">広告スペース</div>
 <section class="guide">
 <h2>使い方</h2>
+<p>外食・コンビニ・自炊の値段をボタンでえらび、「<b>−</b>」「<b>＋</b>」で1週間の回数を合わせると、1か月の食費がすぐに出ます。「<b>外食900円 週5回</b>」と書いて入れることもできます。「<b>1回を自炊に変えてみる</b>」を押すと、<mark class="k">週に1回変えるだけで月にいくら浮くか</mark>を、押した回数だけ試せます。試したあとは「もとにもどす」で最初の回数にもどせます。</p>
 <p>このツールは、<b>外食</b>・<b>コンビニ（お弁当）</b>・<b>自炊</b>の3つについて、1食のだいたいの値段と、1週間に何回かを入れるだけで、1か月と1年の食費を出すツールです。外食とコンビニを自炊に変えたら、1か月・1年でいくら浮くかもわかります。一人暮らしを始めた大学生や、食費をへらしたい社会人の家計の見直しに使えます。</p>
 <p>コンビニやスーパーのお弁当、テイクアウトのように、買ってきて家などで食べる食事を<mark class="t">中食（なかしょく）</mark>といいます。外食や中食は、1回の差が数百円でも、毎日だと大きな差になります。<mark class="k">1食500円の差でも、週5回なら1か月で約1万円、1年で約13万円になります</mark>。下の「週に何回、自炊に変えたら？」の表では、1回ずつ自炊に変えたときの差を見られるので、無理のない回数から始められます。</p>
 <p>自炊はお金がへるかわりに、料理・片づけ・買い物の時間がかかります。そこで、浮いたお金をふえた時間でわった<mark class="t">時給換算</mark>も出しています。たとえば、自炊で1食600円浮いて、そのために30分ふえるなら、自炊の時給は1,200円です。<mark class="k">自炊の時給がバイトの時給より高ければ、料理の時間はお金の面でも「得」といえます</mark>。作り置きやまとめ買いで1食の時間をへらすと、時給はもっと上がります。</p>
@@ -137,7 +158,7 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 </main>
 <dialog id="howto" class="help">
   <h2>かんたん使い方</h2>
-  <ol><li>外食・コンビニ・自炊の、1食のだいたいの値段を入れます。</li><li>それぞれ1週間に何回かと、用意にかかる時間を入れます。</li><li>1か月・1年の食費と、自炊にすると浮くお金・時給換算が出ます。</li></ol>
+  <ol><li>外食・コンビニ・自炊の、だいたいの値段をえらびます。</li><li>「−」「＋」で、1週間の回数を合わせます。</li><li>1か月・1年の食費と、自炊にすると浮くお金・時給換算が出ます。</li></ol>
   <div class="tips">💡 全部を変えなくても、週に数回自炊にするだけで1年では大きな差になります。</div>
   <button class="close">閉じる</button>
 </dialog>
@@ -150,7 +171,8 @@ const yen=x=>Math.round(x).toLocaleString('ja-JP')+'円';
 const man=x=>Math.abs(x)>=100000?(Math.round(x/1000)/10).toLocaleString('ja-JP')+'万円':yen(x);
 const hm=min=>{min=Math.round(min);if(min<60)return min+'分';const h=Math.floor(min/60),m=min%60;return h+'時間'+(m?m+'分':'')};
 const C={e:'#f97316',c:'#8b5cf6',j:'#10b981'},NM={e:'外食',c:'コンビニ・お弁当',j:'自炊'};
-function calc(){
+function calc(){calc0();top1()}
+function calc0(){
   const ep=num('ep'),en=num('en'),et=num('et'),cp=num('cp'),cn=num('cn'),ct=num('ct'),jp=num('jp'),jn=num('jn'),jt=num('jt'),js=num('js'),wage=num('wage'),m=[];
   const N=en+cn+jn,week=ep*en+cp*cn+jp*jn;
   const jmeal=jt+(jn?js/jn:0);// 自炊1食の時間
@@ -202,7 +224,45 @@ function tips(o){const t=[];
   t.push('食費は「1か月の予算」を決めて、週ごとに分けて管理すると使いすぎに気づきやすくなります。');
   $('tips').innerHTML=t.map(x=>`<li>${x}</li>`).join('')}
 document.querySelectorAll('.chips[data-for]').forEach(c=>c.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const el=$(c.dataset.for);el.value=b.dataset.v;el.dispatchEvent(new Event('input',{bubbles:true}))}));
-document.addEventListener('input',calc);document.addEventListener('change',calc);
+// ---- 1行で書く・回数のボタン・自炊に変えてみる ----
+const KD=[['e',[500,700,900,1200]],['c',[400,500,600,800]],['j',[200,300,400]]];
+let base=null,moved=0,busy=false;
+function setV(id,v){const e=$(id);e.value=v===0&&!/n$/.test(id)?'':v;busy=true;e.dispatchEvent(new Event('input',{bubbles:true}));busy=false}
+$('rws').innerHTML=KD.map(([k,P])=>`<div class="rw"><div class="t"><span class="dot" style="background:${C[k]}"></span>${NM[k]}<span class="p" id="p-${k}"></span></div><div class="c">${P.map(v=>`<button type="button" data-k="${k}p" data-v="${v}">${v.toLocaleString()}円</button>`).join('')}</div><div class="s"><button type="button" data-k="${k}n" data-d="-1" aria-label="${NM[k]}をへらす">−</button><b id="n-${k}"></b><button type="button" data-k="${k}n" data-d="1" aria-label="${NM[k]}をふやす">＋</button></div></div>`).join('');
+$('rws').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;stop();
+  setV(k,b.dataset.v?b.dataset.v:Math.max(0,Math.min(21,num(k)+(+b.dataset.d))))});
+function RD(raw){let t=String(raw).normalize('NFKC').replace(/(\d),(?=\d{3})/g,'$1').replace(/[、。,]/g,' '),m;const o={};
+  if(m=t.match(/時給(?:は|が)?\s*(\d+)\s*円?/)){o.wage=+m[1];t=t.replace(m[0],' ')}
+  const H=[...t.matchAll(/(外食|ランチ|学食|社食|定食|ファミレス|牛丼)|(コンビニ|お?弁当|惣菜|テイクアウト|デリバリー|出前|ウーバー)|(自炊|手作り|作る|家で)/g)],hit=[];
+  H.forEach((h,i)=>{const k=h[1]?'e':h[2]?'c':'j',p=hit[hit.length-1];let g=t.slice(h.index+h[0].length,i+1<H.length?H[i+1].index:undefined);if(!i)g=t.slice(0,h.index)+' '+g;if(p&&p.k===k)p.g+=' '+g;else hit.push({k,g})});
+  hit.forEach(({k,g})=>{let m;const cut=()=>{g=g.replace(m[0],' ')};
+    if(m=g.match(/(\d+)\s*円/)){o[k+'p']=+m[1];cut()}
+    if(m=g.match(/買い物\s*(\d+)\s*分/)){if(k==='j')o.js=+m[1];cut()}
+    if(m=g.match(/(\d+)\s*分/)){o[k+'t']=+m[1];cut()}
+    if(m=g.match(/(?:週に?)\s*(\d+(?:\.\d+)?)\s*(?:回|日|食)?|(\d+(?:\.\d+)?)\s*回/)){o[k+'n']=Math.min(99,+(m[1]||m[2]));cut()}
+    else if(m=g.match(/1日\s*(\d)\s*食/)){o[k+'n']=m[1]*7;cut()}else if(m=g.match(/毎日/)){o[k+'n']=7;cut()}else if(m=g.match(/平日/)){o[k+'n']=5;cut()}
+    if(o[k+'p']==null&&(m=g.match(/(?:^|\s)(\d{3,4})(?=\s|$)/))){o[k+'p']=+m[1];cut()}
+    if(o[k+'n']==null&&(m=g.match(/(?:^|\s)(\d{1,2})(?=\s|$)/))&&+m[1]<=21)o[k+'n']=+m[1]});
+  return o}
+function read(){const o=RD($('tx').value);if(Object.keys(o).length){stop();for(const k in o)setV(k,o[k])}}
+$('tx').addEventListener('input',e=>{if(!e.isComposing)read()});$('tx').addEventListener('compositionend',()=>setTimeout(read,0));
+$('tx').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){read();$('tx').blur()}});
+const wk=()=>num('ep')*num('en')+num('cp')*num('cn')+num('jp')*num('jn');
+function stop(){base=null;moved=0}
+// 高いほうから1回、自炊へ
+const nxt=()=>[['e',num('ep'),num('en')],['c',num('cp'),num('cn')]].filter(x=>x[2]>=1&&x[1]).sort((a,b)=>b[1]-a[1])[0];
+$('mv').addEventListener('click',()=>{const x=nxt();if(!x)return;if(!base)base={en:num('en'),cn:num('cn'),jn:num('jn'),w:wk()};moved++;setV(x[0]+'n',x[2]-1);setV('jn',num('jn')+1)});
+$('mvt').addEventListener('click',e=>{if(!e.target.closest('button')||!base)return;const b=base;stop();setV('en',b.en);setV('cn',b.cn);setV('jn',b.jn)});
+function top1(){const w=wk(),N=num('en')+num('cn')+num('jn'),a=$('ab'),jp=num('jp'),out=num('en')+num('cn'),sv=num('ep')*num('en')+num('cp')*num('cn')-jp*out;
+  KD.forEach(([k,P])=>{const p=num(k+'p'),n=num(k+'n');$('p-'+k).textContent=p&&n?`月 ${yen(p*n*WM)}`:p&&!P.includes(p)?yen(p):'';$('n-'+k).textContent=`週 ${+n.toFixed(1)}回`});
+  $('rws').querySelectorAll('[data-v]').forEach(b=>b.classList.toggle('on',+b.dataset.v===num(b.dataset.k)));
+  a.className='ab'+(w?'':' w');if(!w){a.textContent=N?'下で1食の値段をえらんでください':['ep','cp','jp'].some(num)?'「＋」で1週間の回数を入れてください':'値段と週の回数をえらぶと、ここに出ます';$('asub').textContent=''}
+  else{a.innerHTML=yen(w*WM)+`<small>1日 ${yen(w/7)}</small>`;
+    $('asub').textContent=out&&jp&&sv>0?`全部自炊なら、月に${yen(sv*WM)}浮きます`:out&&!jp?'自炊の値段もえらぶと、いくら浮くかが出ます':''}
+  const x=nxt(),d=x?x[1]-jp:0;$('mv').hidden=!(x&&jp&&d>0);if(x)$('mv').textContent=`${NM[x[0]].replace('・お弁当','')}1回を自炊に変えてみる（月 −${yen(d*WM)}）`;
+  const t=base?`週${moved}回を自炊に変えて、月に${yen((base.w-w)*WM)}・1年で${man((base.w-w)*WY)}浮きます`:'';
+  $('mvt').innerHTML=t?t+'<button type="button" class="ghost">もとにもどす</button>':''}
+document.addEventListener('input',e=>{if(!busy&&e.target.closest&&e.target.closest('.opts'))stop();calc()});document.addEventListener('change',e=>{if(e.target.id!=='tx')calc()});
 calc();window.addEventListener('load',calc);
 </script>
 <script src="../common.js"></script>
