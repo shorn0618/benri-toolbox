@@ -22,6 +22,9 @@ const rseed=()=>crypto.getRandomValues(new Uint32Array(1))[0];
 const STAY='$stay',U={h,esc,str,STAY,
   btn:(a,l,o={})=>h`<button type="button" data-a="${a}" ${o.v!==undefined?h`data-v="${o.v}"`:''} class="${o.c===undefined?'go':o.c}" ${o.dis?h`disabled`:''}>${l}</button>`,
   input:(n,o={})=>o.area?h`<textarea name="${n}" maxlength="${o.max||200}" placeholder="${o.ph||''}" ${o.opt?'':h`required`}></textarea>`:h`<input name="${n}" type="text" ${o.num?h`inputmode="numeric"`:''} maxlength="${o.max||40}" placeholder="${o.ph||''}" autocomplete="off" enterkeyhint="done" ${o.opt?'':h`required`}>`,
+  /* ボードゲームの「だれの番か」のならび。c=色、v=右に出す数など */
+  seats:(g,t,c,v)=>h`<div class="ts">${g.p.map((x,i)=>h`<div class="${!g.over&&i===t?'on':''}"><i style="background:${c[i]}"></i><span>${x}</span>${v?h`<b>${v(i)}</b>`:''}</div>`)}</div>`,
+  turn:(g,t,me,x)=>h`<p class="st" role="status">${g.cpu.includes(t)?'コンピューターが考えています…':me===t&&(g.room||g.solo>=0)?'あなたの番です':`${g.p[t]} さんの番です`}${x?'　'+x:''}</p>`,
   seg:(n,L,cur)=>h`<div class="sg" data-f="${n}">${L.map(([v,l])=>h`<button type="button" data-c="${v}" aria-pressed="${String(v===cur)}">${l}</button>`)}</div>`,
   pick:(a,L,one)=>h`<div class="ps ${one?'one':''}">${L.map(([v,l,dis])=>h`<button type="button" data-a="${a}" data-v="${v}" ${dis?h`disabled`:''}>${l}</button>`)}</div>`,
   who:(g,a,o={})=>U.pick(a,(o.from||g.all()).filter(i=>!(o.ex||[]).includes(i)).map(i=>[i,g.p[i]])),
@@ -39,14 +42,14 @@ const STAY='$stay',U={h,esc,str,STAY,
 /* ---- 乱数（番号が同じなら、だれのスマホでも同じ結果） ---- */
 function rng(a){return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 /* ---- 記録からゲームを作る ---- */
-function make(def,c){const r=rng(c.seed>>>0),g={room:!!c.room,p:c.names,n:c.names.length,o:c.opts||{},s:{},sc:Array(c.names.length).fill(0),ph:'',wait:null,in:{},out:[],k:0,now:c.t||0,t0:0,ext:0,pz:0,round:0,used:[],over:false,
+function make(def,c){const r=rng(c.seed>>>0),g={room:!!c.room,p:c.names,n:c.names.length,o:c.opts||{},s:{},sc:Array(c.names.length).fill(0),ph:'',wait:null,in:{},out:[],k:0,now:c.t||0,t0:0,ext:0,pz:0,round:0,used:[],over:false,cpu:c.cpu||[],solo:-1,
     R:m=>Math.floor(r()*m),pick:a=>a[g.R(a.length)],mix:a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=g.R(i+1);[a[i],a[j]]=[a[j],a[i]]}return a},
     all:()=>[...Array(g.n).keys()].filter(i=>!g.out.includes(i)),
     draw(list,key=''){const own=(g.o._own||'').split('\n').map(x=>x.trim().slice(0,80)).filter(Boolean),src=g.o._src;if(def.own&&key===''&&own.length&&(src==='own'||src==='both'&&g.R(2))){let L=own.filter(x=>!g.used.includes('o'+x));if(!L.length){g.used=g.used.filter(x=>x[0]!=='o');L=own}const x=g.pick(L);g.used.push('o'+x);return def.own.parse?def.own.parse(x):x}
       const no=new Set([...(c.seen||[]),...g.used]);let L=list.map((_,i)=>i).filter(i=>!no.has(key+i));if(!L.length){L=list.map((_,i)=>i).filter(i=>!g.used.includes(key+i));if(!L.length)L=list.map((_,i)=>i)}const i=g.pick(L);g.used.push(key+i);return list[i]},
     go(ph){const P=def.ph[ph];g.ph=ph;g.k++;g.t0=g.now;g.ext=0;g.pz=0;g.in={};g.wait=null;g.over=ph==='end';if(P.init)P.init(g);if(g.ph!==ph)return;if(P.to){g.wait=P.to(g).filter(i=>!g.out.includes(i));if(!g.wait.length)P.done(g)}},
     left(){const P=def.ph[g.ph];if(!P||!P.time)return null;const s=P.time(g);if(!s)return null;return s*1000+g.ext-((g.pz||now())-g.t0)}};
-  g.def=def;def.start(g);return g}
+  g.def=def;{const H=g.p.map((_,i)=>i).filter(i=>!g.cpu.includes(i));if(g.cpu.length&&H.length===1)g.solo=H[0]}def.start(g);return g}
 function act(g,e,room){g.now=e.t||g.now;const P=g.def.ph[g.ph],i=e.i,v=e.v&&typeof e.v==='object'?e.v:{};
   if(e.a==='$skip'){const j=e.j;if(!(j>=0&&j<g.n)||g.out.includes(j)||g.all().length<2)return;g.out.push(j);if(g.def.gone)g.def.gone(g,j);if(g.wait&&g.wait.includes(j)){g.wait=g.wait.filter(x=>x!==j);if(!g.wait.length){g.k++;g.def.ph[g.ph].done(g)}}return}
   if(e.a==='$back'){g.out=g.out.filter(x=>x!==i);return}
@@ -69,27 +72,33 @@ const opts=()=>{const o={};(def.opts||[]).forEach(x=>{const c=st.o[x.k];o[x.k]=x
 const str2=s=>typeof s==='string'?s.slice(0,4000):'';
 function begin(){const o=opts();if(def.own&&o._src==='own'&&!o._own.trim()){msg='「自分のお題」を、下のらんに1行に1つ書いてください';draw();return}
   if(def.check){const m=def.check(size(),o);if(m){msg=m;draw();return}}
-  msg='';cfg={names:names(),opts:o,seed:rseed(),t:now(),seen:st.seen.slice(-300)};log=[];open=false;peek=-1;drafts={};if(replay()){remember();save()}draw(1)}
+  msg='';const nm=names(),cp=[];if(def.seats){const k=Math.max(nm.length,def.seats(nm.length,o));for(let j=1;nm.length<k;j++){cp.push(nm.length);nm.push('コンピューター'+(k-size()>1?j:''))}}
+  msg='';cfg={names:nm,cpu:cp,opts:o,seed:rseed(),t:now(),seen:st.seen.slice(-300)};log=[];open=false;peek=-1;drafts={};if(replay()){remember();save()}draw(1)}
 function send(e){e.t=now();if(G){e.k=G.k}if(room.on){room.send(e);return}
   const r=act(G,e,false);if(r===false){msg=badMsg();draw();return}
-  msg='';log.push(e);open=r===STAY;peek=-1;remember();save();draw(1)}
+  msg='';log.push(e);open=r===STAY;peek=-1;sel='';remember();save();draw(1)}
+/* コンピューターの番なら、少し待ってから打つ（手は記録に入るので、あとから同じ画面を作れる） */
+let sel='',ctm=0;U.sel=()=>sel;
+const cpuNow=()=>{if(!G||G.over||!G.cpu.length)return-1;const P=def.ph[G.ph];if(!P.cpu)return-1;if(G.wait){const i=G.wait.find(x=>G.cpu.includes(x));return i===undefined?-1:i}const b=P.by?P.by(G):[];return b.length&&G.cpu.includes(b[0])?b[0]:-1};
+const cpuTurn=()=>{clearTimeout(ctm);const i=cpuNow();if(i<0||room.on&&!room.host())return;const g=G,k=G.k,P=def.ph[G.ph];ctm=setTimeout(()=>{if(G!==g||g.k!==k)return;const v=P.cpu(g,i);if(v)send({a:'i',i,v,c:1})},P.wait||550)};
 const badMsg=()=>{const P=def.ph[G.ph];return P.bad?typeof P.bad==='function'?P.bad(G):P.bad:'もう一度、確かめてください'};
-const undo=()=>{if(log.length){log.pop();open=false;peek=-1;msg='';replay();save()}else{cfg=null;G=null;save()}draw(1)};
-const quit=()=>{G=null;cfg=null;log=[];open=false;peek=-1;save();draw(1)};
+const undo=()=>{sel='';if(log.length){while(log.length>1&&log[log.length-1].c)log.pop();log.pop();open=false;peek=-1;msg='';replay();save()}else{cfg=null;G=null;save()}draw(1)};
+const quit=()=>{sel='';G=null;cfg=null;log=[];open=false;peek=-1;save();draw(1)};
 function setDraft(){const b=$('gb');if(!b||!lastKey)return;const d=drafts[lastKey]=drafts[lastKey]||{};b.querySelectorAll('input[name],textarea[name]').forEach(e=>d[e.name]=e.value);b.querySelectorAll('[data-f]').forEach(e=>{const c=e.querySelector('[aria-pressed=true]');if(c)d[e.dataset.f]=c.dataset.c})}
 function getDraft(){const d=drafts[lastKey];if(!d)return;const b=$('gb');b.querySelectorAll('input[name],textarea[name]').forEach(e=>{if(d[e.name])e.value=d[e.name]});b.querySelectorAll('[data-f]').forEach(e=>{if(d[e.dataset.f]!==undefined)e.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.c===d[e.dataset.f]))})}
 function draw(top){clearInterval(tmr);if(room.on)return room.draw(top);if(!G)return setup();
-  const P=def.ph[G.ph];let body,key,foot=[];if(G.n===1&&G.wait)open=true;
+  const P=def.ph[G.ph];let body,key,foot=[];if((G.n===1||G.solo>=0)&&G.wait)open=true;
   if(peek>=0)body=open?h`<p class="st">${G.p[peek]} さんだけ見てください</p>${def.mine(G,peek)}<button type="button" class="go" data-x="unpeek">かくしてもどる</button>`:passV(G.p[peek],'自分の情報を見る');
   else if(peek===-2)body=h`<p class="nm">だれが見直しますか？</p><div class="ps">${G.p.map((x,i)=>h`<button type="button" data-x="peek" data-v="${i}">${x}</button>`)}</div><button type="button" class="gs" data-x="unpeek">やめる</button>`;
-  else if(G.wait){const i=G.wait[0];body=open||P.face?(key=G.k+':'+i,h`${P.face?'':h`<p class="st">${G.p[i]} さんの番</p>`}${P.show(G,i)}`):h`${P.head?P.head(G):''}${passV(G.p[i],P.pass||'自分の番を始める')}`}
-  else{body=P.show(G,-1);key=G.k+':';if(!G.over&&def.mine&&(!def.hasMine||def.hasMine(G)))foot.push(h`<button type="button" data-x="peek" data-v="-2">🔎 ${def.mineLabel||'自分の情報'}を見直す</button>`)}
+  else if(G.wait&&G.wait.every(x=>G.cpu.includes(x))){key=G.k+':';body=P.watch?P.watch(G,G.solo):h`<p class="nm">コンピューターが考えています…</p>`}
+  else if(G.wait){const i=G.wait.find(x=>!G.cpu.includes(x));body=open||P.face?(key=G.k+':'+i,h`${P.face||G.solo>=0?'':h`<p class="st">${G.p[i]} さんの番</p>`}${P.show(G,i)}`):h`${P.head?P.head(G):''}${passV(G.p[i],P.pass||'自分の番を始める')}`}
+  else{body=P.show(G,G.solo);key=G.k+':';if(!G.over&&def.mine&&(!def.hasMine||def.hasMine(G)))foot.push(h`<button type="button" data-x="peek" data-v="-2">🔎 ${def.mineLabel||'自分の情報'}を見直す</button>`)}
   foot.push(h`<button type="button" data-x="undo">↩ 1つもどす</button>`,h`<button type="button" data-x="quit">設定にもどる</button>`);
-  paint(body,key,foot,G.over?h`<button type="button" class="go" data-x="again">もう一度遊ぶ</button>`:'',top)}
+  paint(body,key,foot,G.over?h`<button type="button" class="go" data-x="again">もう一度遊ぶ</button>`:'',top&&!def.board);cpuTurn()}
 const passV=(n,l)=>h`<div class="pass">📱</div><p class="nm">${n} さんに<br>スマホを渡してください</p><p class="sm">ほかの人は、画面を見ないでね</p><button type="button" class="go" data-x="open">${n}です。${l}</button>`;
 function timeV(){const P=def.ph[G.ph];if(!P.time||!P.time(G)||G.wait&&!open&&!room.on)return'';return h`<div class="tb"><div class="tk" id="tk"></div><button type="button" data-x="time" data-v="p">${G.pz?'再開':'止める'}</button><button type="button" data-x="time" data-v="m">＋1分</button></div>`}
 function paint(body,key,foot,tail,top){const A=$('app');setDraft();const f=document.activeElement,fn=f&&f.closest&&f.closest('#gb')&&f.name;lastKey=key||'';
-  A.innerHTML=fl(h`<div id="gb">${G&&key?timeV():''}${body}${tail}<p class="err" role="status">${msg}</p></div><div class="ft">${foot}</div>`);getDraft();mount(A);
+  A.innerHTML=fl(h`<div id="gb">${G&&key?timeV():''}${body}${tail}<p class="err" role="status">${msg}</p></div><div class="ft">${foot}</div>`).replace(/(コンピューター\d?) さん/g,'$1');getDraft();mount(A);
   if(fn){const e=A.querySelector(`#gb [name="${CSS.escape(fn)}"]`);if(e)e.focus()}
   $('po').hidden=true;if(def&&def.after)def.after($('gb'),G);
   if($('tk')){tick();tmr=setInterval(tick,250)}
@@ -136,10 +145,11 @@ function mount(A){A.querySelectorAll('[data-draw]').forEach(drawUI);A.querySelec
 function collect(b){const E=$('gb'),v={a:b.dataset.a};if(b.dataset.v!==undefined)v.v=b.dataset.v;let ng=null;if(!b.classList.contains("nc"))E.querySelectorAll('input[name],textarea[name]').forEach(e=>{v[e.name]=e.value.trim();if(e.required&&!v[e.name]&&!ng)ng=e});E.querySelectorAll('[data-f]').forEach(e=>{const c=e.querySelector('[aria-pressed=true]');if(c)v[e.dataset.f]=c.dataset.c;else ng=ng||e});E.querySelectorAll('[data-draw]').forEach(e=>{v[e.dataset.draw]=e._v();if(!okPic(v[e.dataset.draw]))ng=ng||e});E.querySelectorAll('[data-rec]').forEach(e=>{v[e.dataset.rec]=e._v();if(!v[e.dataset.rec])ng=ng||e});
   if(ng&&!b.classList.contains("nc")){msg=ng.dataset.draw?'絵をかいてから押してください':ng.dataset.rec?'録音してから押してください':ng.dataset.f?'えらんでから押してください':'書いてから押してください';E.querySelector(':scope>.err').textContent=msg;if(ng.focus)ng.focus();return null}return v}
 let arm='';
-function click(e){const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
+function click(e){const b=e.target.closest('button,[data-l],svg [data-a]');if(!b||b.disabled)return;const d=b.dataset;
+  if(d.l!==undefined&&b.closest('#gb')){if(cpuNow()>=0&&!G.wait)return;sel=sel===d.l?'':d.l;msg='';draw();return}
   if(d.c!==undefined&&b.closest('[data-f]')){b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));return}
   if(d.play!==undefined){playS(d.play,!!d.rev);return}
-  if(d.a!==undefined&&b.closest('#gb')){const v=collect(b);if(!v)return;try{ac()}catch(_){}const i=room.on?room.me():G.wait?G.wait[0]:-1;send({a:'i',i,v});return}
+  if(d.a!==undefined&&b.closest('#gb')){const v=collect(b);if(!v)return;try{ac()}catch(_){}if(!G.wait&&cpuNow()>=0)return;const i=room.on?room.me():G.wait?G.wait.find(x=>!G.cpu.includes(x)):-1;if(i===undefined)return;send({a:'i',i,v});return}
   const x=d.x;if(!x){if(d.r2)room.click(d.r2,b);return}
   if(x==='quit'||x==='again'&&!G.over){if(arm!==x){arm=x;b.textContent='もう一度押すと、やめます';setTimeout(()=>arm='',3000);return}arm=''}
   if(x==='n'){st.n=Math.min(def.max,Math.max(def.min,size()+ +d.v));msg='';save();setup()}
@@ -150,7 +160,7 @@ function click(e){const b=e.target.closest('button');if(!b||b.disabled)return;co
   if(x==='time')send({a:'$time',i:room.on?room.me():-1,v:{v:d.v}});
   if(x==='one'||x==='far'){room.ui=x==='far';msg='';setup()}}
 /* ---- 部屋コード（party-room.js が入ると使える） ---- */
-const room=window.btRoomUI||{on:false,ui:false,me:()=>-1,draw(){},send(){},start(){},click(){},form:()=>''};
+const room=window.btRoomUI||{on:false,ui:false,host:()=>false,me:()=>-1,draw(){},send(){},start(){},click(){},form:()=>''};
 function Party(d){def=window.partyDef=d;KEY='benri-party-'+d.id;const v=ls.get(KEY)||{},nm=ls.get(NAMES);st={n:Number.isInteger(v.n)?v.n:d.d||Math.max(d.min,4),o:v.o&&typeof v.o==='object'?v.o:{},nm:Array.isArray(nm)?nm.map(x=>str(x,10)).slice(0,20):[],seen:Array.isArray(v.seen)?v.seen.filter(x=>typeof x==='string').slice(-600):[]};
   const A=$('app');if(d.bg){A.style.setProperty('--a',d.bg[0]);A.style.setProperty('--b',d.bg[1])}
   if(v.g&&v.g.cfg&&Array.isArray(v.g.cfg.names)&&Array.isArray(v.g.log)){cfg=v.g.cfg;log=v.g.log;if(!replay()||cfg.names.length<d.min){G=null;cfg=null;log=[]}}
@@ -160,5 +170,5 @@ function Party(d){def=window.partyDef=d;KEY='benri-party-'+d.id;const v=ls.get(K
   P.addEventListener('input',e=>{if(e.target.id==='own')st.o._own=e.target.value;if(e.target.dataset.nm)st.nm[+e.target.dataset.nm]=e.target.value;save()});
   document.addEventListener('visibilitychange',()=>{if(document.hidden&&open&&!room.on){setDraft();open=false;draw()}});
   if(room.init)room.init();draw()}
-Object.assign(window,{Party,PU:U,PartyCore:{make,act,H,fl,h,esc,str,ls,rng,rseed,paint,optsV,opts,tip,now,$,get st(){return st},get def(){return def},get G(){return G},set G(x){G=x},set cfg(x){cfg=x},get cfg(){return cfg},set log(x){log=x},get log(){return log},set msg(x){msg=x},get msg(){return msg},set off(x){off=x},badMsg,remember,save,setup,draw,replay,rangeT,ENDPOINT,quitLocal(){G=null;cfg=null;log=[]}}});
+Object.assign(window,{Party,PU:U,PartyCore:{get sel(){return sel},set sel(x){sel=x},cpuTurn,cpuNow,make,act,H,fl,h,esc,str,ls,rng,rseed,paint,optsV,opts,tip,now,$,get st(){return st},get def(){return def},get G(){return G},set G(x){G=x},set cfg(x){cfg=x},get cfg(){return cfg},set log(x){log=x},get log(){return log},set msg(x){msg=x},get msg(){return msg},set off(x){off=x},badMsg,remember,save,setup,draw,replay,rangeT,ENDPOINT,quitLocal(){G=null;cfg=null;log=[]}}});
 })();
