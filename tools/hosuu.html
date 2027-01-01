@@ -47,6 +47,18 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 .tw tr.me td{background:#fdf2f8;font-weight:700}
 .tips2{margin:10px 0 0;padding-left:1.2em;font-size:.9rem;line-height:1.7}
 .tips2:empty{display:none}
+.res{position:sticky;top:0;z-index:5;margin:0 0 8px;padding:7px 12px 6px;background:#fdf2f8;border-color:#f9a8d4;box-shadow:0 2px 8px #0000000f}
+.res .big{font-size:1.55rem;line-height:1.3}.res .big.w{display:none}.res .big.w+.sub{font-size:1rem;font-weight:700;color:#475569}.res .sub{margin:2px 0 0;font-size:.85rem;line-height:1.45}.res .sub:empty{display:none}
+#tx{width:100%;min-height:48px;font-size:16px;margin:0 0 4px}
+.ex{font-size:.8rem;color:var(--sub);margin:0 0 8px;line-height:1.5}
+.cl{display:flex;align-items:center;gap:4px;font-size:.84rem;font-weight:700;color:#475569;margin:8px 0 4px}
+.cp{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}.cp button{min-height:44px;background:var(--card);color:#be185d;border:1px solid #fbcfe8;font-weight:700;padding:6px 11px}.cp button.on{border:2px solid #ec4899;background:#fdf2f8}
+#bh{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:4px 12px 4px;margin:0 0 10px}#bh[hidden]{display:none}
+details.fd{margin:0 0 8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 12px}details.fd>summary{cursor:pointer;font-weight:700;padding:11px 0;font-size:.92rem;overflow-wrap:anywhere}
+#lg{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 10px}#lg p{margin:0 0 6px;font-size:.88rem;line-height:1.5}
+.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;align-items:end;margin:0 0 6px}.wk div{text-align:center;font-size:.7rem;color:var(--sub);line-height:1.3}.wk i{display:block;background:#f9a8d4;border-radius:4px 4px 0 0;min-height:2px;margin:2px auto 3px;width:70%}.wk .ok i{background:#10b981}.wk .td{font-weight:700;color:#be185d}
+#lg .bt{display:flex;flex-wrap:wrap;gap:6px}#lg .bt button{min-height:44px}#lg .bt .sb2{background:var(--card);color:var(--text);border:1px solid var(--line)}
+#und{position:fixed;left:12px;right:12px;bottom:14px;z-index:40;max-width:560px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:8px;background:#1e293b;color:#fff;border-radius:12px;padding:6px 6px 6px 14px;font-size:.92rem;font-weight:700;box-shadow:0 4px 16px #0004}#und[hidden]{display:none}#und span{min-width:0;line-height:1.4}#und button{flex:none;min-height:42px;background:#fff;color:#1e293b}
 </style>
 </head>
 <body>
@@ -55,6 +67,16 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 <div class="h1row"><h1>歩数⇔距離・カロリーの換算</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
 <p class="lead">歩数から歩いた距離・時間・消費カロリーを出します。距離や時間から何歩かもわかり、目標の歩数まであと何歩かも出ます。入力内容は送信されません。</p>
 
+<div class="res" id="res"><div class="lb"><span id="r-lb">歩いた距離</span> <button type="button" class="i" id="r-i" data-tip="計算の答えです。歩幅×歩数で出しています。" aria-label="説明">i</button></div>
+  <div class="big" id="r-big">—</div><div class="sub" id="r-sub"></div>
+</div>
+<input id="tx" type="text" data-nosave autocomplete="off" enterkeyhint="done" maxlength="100" aria-label="歩数・距離・時間を書く" placeholder="例: 8000歩　5km　30分">
+<p class="ex" id="hint">歩数・距離・時間のどれか1つを書くだけ。「8000歩 165cm 55kg」とまとめて書いてもOK。</p>
+<div class="cp" id="qk"><button type="button">5000歩</button><button type="button">8000歩</button><button type="button">1万歩</button><button type="button">5km</button><button type="button">30分</button></div>
+<div id="bh" hidden><div class="cl">身長をえらぶと、距離が出ます <button type="button" class="i" data-tip="歩幅（1歩の長さ）を「身長×0.45」で出すために使います。1回えらべば、次からは聞きません。ぴったりの数字は、下の「からだと歩く速さ」で入れられます。" aria-label="説明">i</button></div><div class="cp" id="hq"></div></div>
+<div id="lg"></div>
+
+<details class="fd" id="dt"><summary>数字を1つずつ入れる</summary>
 <div class="tabs" role="tablist">
   <button type="button" id="t-1" data-t="1" class="on">歩数から<br><small>→ 距離・時間</small></button>
   <button type="button" id="t-2" data-t="2">距離から<br><small>→ 何歩？</small></button>
@@ -79,12 +101,16 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
       <div class="t2" style="max-width:20em"><div class="tm"><input id="th" type="number" inputmode="decimal" min="0" step="any" placeholder="0" aria-label="時間"><span>時間</span></div><div class="tm"><input id="tmn" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 30" aria-label="分"><span>分</span></div></div>
       <div class="quick" data-for="tmn"><button type="button" data-v="10">10分</button><button type="button" data-v="20">20分</button><button type="button" data-v="30">30分</button><button type="button" data-v="60">60分</button></div></div>
   </div>
+</div>
+</details>
+<details class="fd" id="bd"><summary id="bs">からだと歩く速さ</summary>
+<div class="opts">
   <div><div class="lbl"><label for="ht">身長</label> <button type="button" class="i" data-tip="歩幅を出すのに使います。歩幅のめやすは「身長×0.45」です（身長170cmなら約77cm）。下の「歩幅」を入れた場合は、そちらを使います。" aria-label="説明">i</button></div>
     <div class="tm vu"><input id="ht" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 165"><span>cm</span></div></div>
   <div><div class="lbl"><label for="sl">歩幅（わかれば）</label> <button type="button" class="i" data-tip="1歩で進む長さです。10歩歩いた長さをはかって10でわるとわかります。空欄のときは「身長×0.45」で計算します。" aria-label="説明">i</button></div>
     <div class="tm vu"><input id="sl" type="number" inputmode="decimal" min="0" step="any" placeholder="空欄なら身長×0.45"><span>cm</span></div></div>
   <div><div class="lbl"><label for="wt">体重</label> <button type="button" class="i" data-tip="消費カロリーの計算に使います。同じ距離でも、体重が重いほど使うカロリーは多くなります。" aria-label="説明">i</button></div>
-    <div class="tm vu"><input id="wt" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 55"><span>kg</span></div></div>
+    <div class="tm vu"><input id="wt" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 55"><span>kg</span></div><div class="quick" id="wq"></div></div>
   <div><div class="lbl"><label for="sp">歩く速さ</label> <button type="button" class="i" data-tip="歩く時間とカロリーの計算に使います。ふだんの歩き方は「ふつう」（時速4km、分速約67m）くらいです。速く歩くほど、同じ距離でも時間は短く、1分あたりのカロリーは多くなります。" aria-label="説明">i</button></div>
     <select id="sp" style="max-width:20em">
       <option value="0">ゆっくり（時速3.2km・散歩）</option>
@@ -94,10 +120,8 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
       <option value="4">とても速い（時速6.4km）</option>
     </select></div>
 </div>
+</details>
 
-<div class="res" id="res"><div class="lb"><span id="r-lb">歩いた距離</span> <button type="button" class="i" id="r-i" data-tip="計算の答えです。歩幅×歩数で出しています。" aria-label="説明">i</button></div>
-  <div class="big" id="r-big">—</div><div class="sub" id="r-sub"></div>
-</div>
 <p id="msg" aria-live="polite"></p>
 
 <div class="stats">
@@ -126,6 +150,7 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 <div class="ad">広告スペース</div>
 <section class="guide">
 <h2>使い方</h2>
+<p>いちばん上のらんに「<b>8000歩</b>」「<b>5km</b>」「<b>30分</b>」のどれかを書くだけで、残りの数字がすぐに出ます。身長は最初に1回ボタンでえらべば、次からは聞きません。スマホの歩数計の数字を入れて「<b>今日の歩数に残す</b>」を押すと、<mark class="k">1週間のグラフと1日の平均</mark>が見られます。同じ日にもう一度押すと、新しい数字に入れかわります。記録はこの端末の中だけに残ります。</p>
 <p>このツールは、<mark class="t">歩数</mark>を歩いた距離（km）・歩く時間・<mark class="t">消費カロリー</mark>に換算します。上のタブで「歩数から」を選んで歩数を入れ、身長と体重を入れると、「8,000歩は何km？」「1万歩で何kcal？」がすぐわかります。「距離から」では駅まで<b>2km</b>なら何歩か、「時間から」では<b>30分</b>歩くと何歩かを出せます。下の早見表の行を押すと、その歩数で計算しなおします。</p>
 <p>距離は<b>歩数×歩幅</b>で計算します。<mark class="t">歩幅</mark>は人によってちがいますが、よく使われるめやすは<b>身長×0.45</b>で、身長160cmなら約72cm、1万歩で約7.2kmです。<mark class="k">自分の歩幅をはかって入れると、距離がぐっと正確になります</mark>。はかり方は、ふつうに10歩歩いた長さを10でわるだけです。歩く時間は、選んだ歩く速さ（ふつうは時速4km）で距離をわって出しています。</p>
 <p>消費カロリーは、運動の強さを表す<mark class="t">メッツ</mark>を使い、<b>メッツ×体重（kg）×時間×1.05</b>で計算します。歩く速さのメッツは、国立健康・栄養研究所の「改訂版 身体活動のメッツ表」の値（時速4kmで3.0メッツ、時速5.6kmで4.3メッツなど）です。この数字には、じっとしていても使うカロリーもふくまれるので、「歩いて増えた分」として1メッツ分を引いた数字も出しています。<mark class="k">カロリーはあくまでめやすで、坂道や荷物、体の状態で変わります</mark>。</p>
@@ -135,10 +160,11 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 </main>
 <dialog id="howto" class="help">
   <h2>かんたん使い方</h2>
-  <ol><li>上のタブで「歩数から」「距離から」「時間から」を選び、数字を入れます。</li><li>身長（または歩幅）と体重、歩く速さを入れます。</li><li>距離・時間・消費カロリーと、目標の歩数まであと何歩かが出ます。</li></ol>
+  <ol><li>「8000歩」「5km」「30分」のどれかを書きます。</li><li>最初だけ、身長をボタンでえらびます。体重も入れるとカロリーが出ます。</li><li>「今日の歩数に残す」を押すと、1週間のグラフに入ります。</li></ol>
   <div class="tips">💡 自分の歩幅（10歩の長さ÷10）を入れると、距離がより正確になります。</div>
   <button class="close">閉じる</button>
 </dialog>
+<div id="und" hidden><span id="ut"></span><button type="button" id="undo">もどす</button></div>
 <footer>© べんりツール箱</footer>
 <script>
 const $=id=>document.getElementById(id);
@@ -155,16 +181,17 @@ function show(t){tab=t;document.querySelectorAll('.tabs button').forEach(b=>b.cl
 function stride(){const s=num('sl');if(s)return{cm:s,src:'入れた歩幅'};const h=num('ht');return{cm:h*0.45,src:h?'身長×0.45':''}}
 const touched=ids=>ids.some(id=>$(id).value!=='');
 function setStats(o){for(const k in o)$(k).textContent=o[k]}
-function clear(t){$('r-big').textContent='—';$('r-sub').textContent=t||'';
+function clear(t){cur={steps:0};$('r-big').textContent='—';$('r-sub').textContent=t||'';
   setStats({'s-st':'—','s-d':'—','s-t':'—','s-kc':'—','s-ex':'—','s-rice':'—','s-sl':'—','s-cad':'—'});goal(0,0,0);table();tips(0,0)}
 let cur={steps:0};
-function calc(){$('msg').textContent='';
+function calc(){calc0();after()}
+function calc0(){$('msg').textContent='';
   const S=SP[+$('sp').value],sd=stride(),cm=sd.cm,w=num('wt');
   const lb={1:'歩いた距離',2:'歩数',3:'歩数'}[tab];$('r-lb').textContent=lb;
   $('r-i').dataset.tip={1:'歩数×歩幅で出した、歩いた道のりです。',2:'距離÷歩幅で出した、その距離を歩くのに必要な歩数のめやすです。',3:'歩く速さ×時間で距離を出し、それを歩幅でわった歩数のめやすです。'}[tab];
   const ids={1:['st'],2:['dk'],3:['th','tmn']}[tab];
   if(!touched(ids))return clear({1:'歩数を入れると、ここに距離が出ます。',2:'距離を入れると、ここに何歩かが出ます。',3:'時間を入れると、ここに何歩かが出ます。'}[tab]);
-  if(!cm){$('msg').textContent='身長か歩幅が0なので計算できません。身長（または歩幅）を入れてください。';return clear('')}
+  if(!cm){$('msg').textContent='身長か歩幅が0なので計算できません。身長（または歩幅）を入れてください。';cur={steps:tab==='1'?Math.floor(num('st')):0};const c0=cur;clear('');cur=c0;return}
   let steps,km,min;
   if(tab==='1'){steps=Math.floor(num('st'));km=steps*cm/100000;min=km/S[0]*60}
   else if(tab==='2'){km=num('dk');steps=Math.ceil(km*100000/cm);min=km/S[0]*60}
@@ -209,9 +236,74 @@ document.querySelectorAll('.quick').forEach(q=>q.addEventListener('click',e=>{co
   const el=$(q.dataset.for);el.value=b.dataset.v;if(q.dataset.for==='tmn')$('th').value='';
   el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}))}));
 $('tb').addEventListener('click',e=>{const r=e.target.closest('tr[data-s]');if(!r)return;$('st').value=r.dataset.s;
-  $('st').dispatchEvent(new Event('input',{bubbles:true}));$('st').dispatchEvent(new Event('change',{bubbles:true}));show('1');$('res').scrollIntoView({behavior:'smooth',block:'center'})});
+  $('st').dispatchEvent(new Event('input',{bubbles:true}));$('st').dispatchEvent(new Event('change',{bubbles:true}));$('tx').value='';show('1')});
 window.addEventListener('load',()=>{if(!touched(['st'])){if(touched(['dk']))show('2');else if(touched(['th','tmn']))show('3')}});
 window.btShare=()=>{if($('r-big').textContent==='—')return'';return `${$('r-lb').textContent}：${$('r-big').textContent}\n${$('r-sub').textContent}`};
+// ---- 1行で書く・1週間の記録 ----
+const KEY='benri-hosuu-v1';let D={},snap0='',ut0;
+const memoOff=()=>{try{return localStorage.getItem('bt-memo-off')==='1'}catch(e){return false}};
+try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&o.d&&typeof o.d==='object')for(const k in o.d)if(/^\d{4}-\d{2}-\d{2}$/.test(k)&&+o.d[k]>0)D[k]=Math.floor(+o.d[k])}catch(e){}
+const save=()=>{if(memoOff())return;try{localStorage.setItem(KEY,JSON.stringify({d:D}))}catch(e){}};
+const day=n=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-n);return d};
+const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+function toast(t,u){snap0=u||'';$('ut').textContent=t;$('undo').hidden=!u;$('und').hidden=false;clearTimeout(ut0);ut0=setTimeout(()=>{$('und').hidden=true},9000)}
+$('undo').addEventListener('click',()=>{if(!snap0)return;D=JSON.parse(snap0);snap0='';$('und').hidden=true;save();after()});
+// 文の読みとり → らんに入れる値
+function RD(raw){let t=String(raw).normalize('NFKC').replace(/(\d),(?=\d{3})/g,'$1').toLowerCase(),m;const o={};
+  const cut=()=>{t=t.replace(m[0],' ')},k=(a,b)=>+(a*({万:1e4,千:1e3}[b]||1)).toFixed(3);
+  if(m=t.match(/目標(?:は|が)?\s*(\d+(?:\.\d+)?)\s*(万|千)?\s*歩?/)){o.gl=k(m[1],m[2]);cut()}
+  if(m=t.match(/歩幅(?:は|が)?\s*(\d+(?:\.\d+)?)\s*(?:cm|センチ)?/)){o.sl=+m[1];cut()}
+  if(m=t.match(/身長(?:は|が)?\s*(\d+(?:\.\d+)?)\s*(?:cm|センチ)?|(\d+(?:\.\d+)?)\s*(?:cm|センチ)/)){o.ht=+(m[1]||m[2]);cut()}
+  if(m=t.match(/体重(?:は|が)?\s*(\d+(?:\.\d+)?)\s*(?:kg|キロ)?|(\d+(?:\.\d+)?)\s*kg/)){o.wt=+(m[1]||m[2]);cut()}
+  if(/とても速/.test(t))o.sp=4;else if(/速歩き|早歩き/.test(t))o.sp=3;else if(/やや速/.test(t))o.sp=2;else if(/ゆっくり|散歩/.test(t))o.sp=0;else if(/ふつう|普通/.test(t))o.sp=1;
+  if(m=t.match(/(\d+(?:\.\d+)?)\s*(万|千)?\s*(\d+)?\s*(千)?\s*歩/)){o.k='st';o.v=m[2]?k(m[1],m[2])+(m[3]?k(m[3],m[4]):0):+(m[1]+(m[3]||''))}
+  else if(m=t.match(/(\d+(?:\.\d+)?)\s*(?:km|キロ)/)){o.k='dk';o.v=+m[1]}
+  else if(m=t.match(/(\d+(?:\.\d+)?)\s*(?:m(?![a-z])|メートル)/)){o.k='dk';o.v=+m[1]/1000}
+  else if(/ハーフ/.test(t)){o.k='dk';o.v=21.0975}else if(/フルマラソン/.test(t)){o.k='dk';o.v=42.195}
+  else if(m=t.match(/(\d+(?:\.\d+)?)\s*時間\s*(?:(半)|(\d+)\s*分)?/)){o.k='tmn';o.v=Math.round(m[1]*60)+(m[2]?30:0)+(+m[3]||0)}
+  else if(m=t.match(/(\d+(?:\.\d+)?)\s*分/)){o.k='tmn';o.v=+m[1]}
+  else if(m=t.match(/(\d+(?:\.\d+)?)\s*(万|千)/)){o.k='st';o.v=k(m[1],m[2])}
+  else if(m=t.match(/(\d+(?:\.\d+)?)/)){if(+m[1]>=200){o.k='st';o.v=+m[1]}else o.ask=m[1]}
+  return o}
+let busy=false;
+function set(id,v){const e=$(id);e.value=v;busy=true;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));busy=false}
+const HINT=$('hint').innerHTML;
+function read(){const t=$('tx').value;if(!t.trim()){$('hint').innerHTML=HINT;return}
+  const o=RD(t);['gl','sl','ht','wt'].forEach(i=>{if(o[i]>0)set(i,o[i])});if(o.sp!=null)set('sp',o.sp);
+  if(o.k){['st','dk','th','tmn'].forEach(i=>{if(i!==o.k&&$(i).value!=='')set(i,'')});set(o.k,o.v);show({st:'1',dk:'2',tmn:'3'}[o.k])}else calc();
+  const H=$('hint');
+  if(o.ask)H.innerHTML='どれのことですか？ '+['歩','km','分'].map(u=>`<button type="button" data-u="${o.ask+u}" style="min-height:44px;margin:2px 4px 2px 0">${o.ask}${u}</button>`).join('');
+  else if(!o.k&&!['gl','sl','ht','wt','sp'].some(i=>o[i]!=null))H.textContent='「8000歩」「5km」「30分」のように、数字を書いてください。';
+  else H.innerHTML=HINT}
+$('tx').addEventListener('input',e=>{if(!e.isComposing)read()});$('tx').addEventListener('compositionend',()=>setTimeout(read,0));
+$('tx').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){read();$('tx').blur()}});
+$('qk').addEventListener('click',e=>{const b=e.target.closest('button');if(b){$('tx').value=b.textContent;read()}});
+$('hint').addEventListener('click',e=>{const b=e.target.closest('[data-u]');if(b){$('tx').value=b.dataset.u;read()}});
+$('hq').innerHTML=[150,155,160,165,170,175,180].map(h=>`<button type="button" data-h="${h}">${h}cm</button>`).join('');
+$('hq').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(b)set('ht',b.dataset.h)});
+// 体重の記録（taiju.html）は読むだけ
+let tw=0;try{if(!memoOff()){const E=(JSON.parse(localStorage.getItem('benri-taiju-v1'))||{}).e||{},k=Object.keys(E).sort().pop(),v=k&&(typeof E[k]==='object'&&E[k]?+(E[k].w||E[k][0]):+E[k]);if(v>=20&&v<=300)tw=v}}catch(e){}
+if(tw)$('wq').innerHTML=`<button type="button" id="wb">体重の記録の ${tw}kg を使う</button>`;
+if(tw)$('wb').addEventListener('click',()=>set('wt',tw));
+function after(){
+  const typed=touched({1:['st'],2:['dk'],3:['th','tmn']}[tab]),cm=stride().cm;
+  $('bh').hidden=!(typed&&!cm);if(typed&&!cm&&$('ht').value===''&&$('sl').value==='')$('msg').textContent='';
+  const none=$('r-big').textContent==='—';$('r-big').classList.toggle('w',none);
+  if(none)$('r-sub').textContent=$('r-sub').textContent||(typed&&!cm?'下で身長をえらんでください':'');
+  const w=num('wt');$('bs').textContent=(cm||w?[num('sl')?'歩幅'+f(num('sl'),1)+'cm':num('ht')?f(num('ht'),1)+'cm':'',w?f(w,1)+'kg':'体重なし',SP[+$('sp').value][2]].filter(Boolean).join('・')+' を変える':'からだと歩く速さ');
+  document.querySelectorAll('#qk button').forEach(b=>{const o=RD(b.textContent);b.classList.toggle('on',typed&&{st:'1',dk:'2',tmn:'3'}[o.k]===tab&&num(o.k)===o.v&&!(o.k==='tmn'&&num('th')))});
+  week()}
+function week(){const g=Math.floor(num('gl')),T=key(day(0)),L=[6,5,4,3,2,1,0].map(n=>{const d=day(n);return{d,k:key(d),v:D[key(d)]||0}}),has=L.filter(x=>x.v),mx=Math.max(1,...L.map(x=>x.v));
+  const s=cur.steps||0;let h='';
+  if(has.length)h+='<div class="wk">'+L.map(x=>`<div class="${x.k===T?'td':''}${g&&x.v>=g?' ok':''}">${x.v?x.v>=1e4?f(x.v/1e4,1)+'万':fi(x.v):''}<i style="height:${Math.round(x.v/mx*56)}px"></i>${'日月火水木金土'[x.d.getDay()]}<br>${x.d.getDate()}</div>`).join('')+'</div>'+`<p>この7日の平均 <b>${fi(has.reduce((a,x)=>a+x.v,0)/has.length)}歩</b>（書いた${has.length}日分）${g?`・目標の${fi(g)}歩に届いた日 <b>${has.filter(x=>x.v>=g).length}日</b>`:''} <button type="button" class="i" data-tip="残した歩数の、きょうまで7日分です。平均は、歩数を残した日だけで計算しています。目標に届いた日は緑になります。" aria-label="説明">i</button></p>`;
+  const Y=key(day(1));
+  if(s)h+=`<div class="bt"><button type="button" data-d="0">${D[T]?'今日の歩数を入れかえる':'今日の歩数に残す'}</button>${D[Y]?'':'<button type="button" class="sb2" data-d="1">きのうの分に残す</button>'}</div>`;
+  else if(!has.length)h='';
+  if(D[T]===s&&s)h=h.replace(/<div class="bt">.*$/,`<p>✓ 今日の分は残してあります。</p>`);
+  $('lg').innerHTML=h;$('lg').hidden=!h}
+$('lg').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b||!cur.steps)return;const u=JSON.stringify(D),k=key(day(+b.dataset.d));D[k]=cur.steps;save();after();toast(`${b.dataset.d==='0'?'今日':'きのう'}の歩数を ${fi(cur.steps)}歩にしました`,u)});
+// らんを直接変えたら、上の文は消す
+document.querySelectorAll('.pane input').forEach(e=>e.addEventListener('input',()=>{if(!busy)$('tx').value=''}));
 show('1');
 </script>
 <script src="../common.js"></script>
