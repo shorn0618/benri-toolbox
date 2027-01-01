@@ -3,26 +3,58 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>時給⇔月給換算（残業代・深夜手当・年収もわかる）| べんりツール箱</title>
-<meta name="description" content="時給から月給・年収を、月給から時給を計算する無料ツール。1日の勤務時間と勤務日数（週・月どちらでもOK）を入れるだけ。残業代・深夜手当・休日出勤の割増にも対応。バイトと正社員の比較や、求人の給料チェックに便利です。">
+<title>時給⇔月給換算｜「時給1200円 5時間 週3日」と書くだけで月給・年収を計算（残業代・深夜手当も） | べんりツール箱</title>
+<meta name="description" content="「時給1200円 17時〜22時 週3日」と1行書くだけで、月給・日給・年収がわかる無料の計算ツール。月給から時給、「月5万円かせぐには何時間？」の計算、求人どうしのくらべっこも可能。残業代・深夜手当・休日出勤の割増にも対応。入力はブラウザ内だけで処理します。">
 <link rel="stylesheet" href="../style.css">
 <style>
 .form{display:grid;gap:10px;margin-top:8px}
 .form label{display:grid;gap:4px;font-weight:600}
 .row2{display:grid;grid-template-columns:1fr 8.5em;gap:6px}
 .row2 input,.row2 select,.form input,.form select{min-width:0;width:100%}
+.ans{position:sticky;top:0;z-index:5;background:#ecfdf5;border:2px solid #6ee7b7;border-radius:14px;padding:7px 12px;margin:0 0 8px;min-height:78px;box-shadow:0 2px 8px #0000000f}
+.ans .lb{display:flex;align-items:center;gap:6px;font-size:.8rem;color:#475569;font-weight:700}
+.ans .ab{font-size:1.5rem;font-weight:800;color:#047857;line-height:1.3;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.ans .ab.w{font-size:1rem;color:#475569;font-weight:700;padding:3px 0}
+.ans .sub{font-size:.85rem;line-height:1.45;color:#334155}
+.tb3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 8px}
+.tb3 button{background:#fff;color:var(--text);border:1px solid var(--line);min-height:44px;padding:4px;font-size:.9rem;font-weight:700}
+.tb3 button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.lbl{display:flex;align-items:center;gap:6px;font-size:.82rem;color:var(--sub);font-weight:700;margin:0 0 3px}
+.ln{display:flex;gap:6px}.ln input{flex:1;min-width:0;font-size:1.06rem;font-weight:700;min-height:48px}
+.ln button{flex:none;background:#fff;color:#475569;border:1px solid var(--line);min-height:48px;padding:4px 12px}
+.qr{display:flex;align-items:center;gap:5px;margin:6px 0 0}.qr[hidden]{display:none}.qr>span{flex:none;width:3.1em;font-size:.8rem;font-weight:700;color:var(--sub)}
+.qr button{flex:1 1 0;min-width:0;background:#fff;color:var(--text);border:1px solid var(--line);min-height:42px;padding:2px 0;font-size:.9rem;white-space:nowrap}
+.qr button[data-id=hrs]{font-size:.84rem;letter-spacing:-.02em}@media(max-width:359px){.qr{gap:3px}.qr>span{width:2.4em}.qr button,.qr button[data-id=hrs]{font-size:.78rem}}
+.qr button[aria-pressed=true]{border:2px solid var(--accent);color:var(--accent);font-weight:800}
+#msg{font-size:.86rem;line-height:1.55;color:#475569;margin:8px 0 0}#msg:empty{display:none}#msg button{min-height:42px;margin-top:4px}
+#und{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#eff6ff;border-radius:12px;padding:6px 6px 6px 12px;margin:8px 0 0;font-size:.9rem;font-weight:700}#und[hidden]{display:none}#und button{min-height:42px}
+.go{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 6px}.go a,.go button{flex:1 1 9em;display:flex;align-items:center;justify-content:center;min-height:46px;border:1px solid var(--accent);border-radius:8px;background:#fff;color:var(--accent);text-decoration:none;font-weight:700;font-size:.92rem;padding:4px 8px;text-align:center}.go [hidden]{display:none}
+.cw{display:flex;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:0 0 8px;padding:6px}
+.cw .ld{flex:1;min-width:0;background:transparent;color:var(--text);text-align:left;padding:4px 6px;line-height:1.5}
+.cw .ld b{display:block;overflow-wrap:anywhere}.cw .ld small{display:block;color:var(--sub);font-size:.8rem;overflow-wrap:anywhere}.cw .ld span{font-size:.92rem;font-variant-numeric:tabular-nums}
+.cw .ld i{font-style:normal;color:#047857;font-weight:800}
+.cw .dl{flex:none;align-self:center;background:#fff;color:#64748b;border:1px solid var(--line);min-width:44px;min-height:44px;padding:0}
+main p.lead{margin:0 0 8px}
 </style>
 </head>
 <body>
 <header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
 <main>
 <div class="h1row"><h1>時給⇔月給換算</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
-<p class="lead">時給から月給・年収を、月給から時給を計算します。バイトと正社員の給料をくらべたいときに便利です。</p>
-
+<p class="lead">1行書くだけで、月給も時給もすぐわかる！</p>
+<div class="ans" aria-live="polite"><div class="lb"><span id="al">月給のめやす</span> <button type="button" class="i" data-tip="いま入れた数字から出した答えです。税金や保険料を引く前の金額（額面）です。くわしい内訳は、下のほうに出ます。" aria-label="説明">i</button></div>
+  <div class="ab w" id="ab"></div><div class="sub" id="as"></div></div>
+<div class="tb3" id="tb3"><button type="button" data-v="h">時給から</button><button type="button" data-v="m">月給から</button><button type="button" data-v="g">目標から</button></div>
+<div class="lbl">1行で書く <button type="button" class="i" data-tip="「コンビニ 時給1200円 17時〜22時 週3日」「月給22万 8時間 週5日」「時給1200円で月5万円ほしい」のように、わかることだけ続けて書きます。順番は自由です。上のボタンは、書いた文に合わせて自動で切りかわります。" aria-label="説明">i</button></div>
+<div class="ln"><input id="tx" type="text" maxlength="80" autocomplete="off" enterkeyhint="done" aria-label="条件を1行で書く" data-nosave><button type="button" id="clear">消す</button></div>
+<div id="qs"></div>
+<div id="msg" aria-live="polite"></div>
+<div id="und" hidden><span id="undt">消しました</span><button type="button" id="undo">もどす</button></div>
+<div class="go"><button type="button" id="keep">＋ 残してくらべる</button><a id="l-t" href="tedori.html">手取りを見る</a><a id="l-k" href="nenshu-kabe.html">年収の壁を見る</a></div>
+<div id="cmp" hidden><h2 style="margin:1em 0 .4em">くらべる <button type="button" class="i" data-tip="「残してくらべる」を押した条件がならびます。押すと、その条件が上のらんにもどります。時給と月給がいちばん高いものに印がつきます。このスマホの中だけに保存します。" aria-label="説明">i</button></h2><div id="cl"></div></div>
+<h2 style="margin:1.1em 0 .2em">数字で入れる・なおす</h2>
 <p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
+<select id="mode" hidden aria-label="計算する向き"><option value="h">時給 → 月給・年収</option><option value="m">月給 → 時給</option><option value="g">目標の金額 → 必要な時間</option></select>
 <div class="form">
-  <label><span>計算する向き <button type="button" class="i" data-tip="時給がわかっていて月給や年収を知りたいなら「時給→月給」、月給がわかっていて時給になおすといくらかを知りたいなら「月給→時給」、「月に5万円かせぐには何時間？」を知りたいなら「目標の金額→必要な時間」を選びます。" aria-label="説明">i</button></span>
-    <select id="mode"><option value="h">時給 → 月給・年収</option><option value="m">月給 → 時給</option><option value="g">目標の金額 → 必要な時間</option></select></label>
   <label id="lab-pay"><span><span id="pay-name">時給（円）</span> <button type="button" class="i" id="pay-tip" data-tip="求人やシフト表に書いてある1時間あたりの給料です。" aria-label="説明">i</button></span>
     <input id="pay" type="number" inputmode="numeric" min="0" placeholder="例：1100"></label>
   <label id="lab-gw" hidden><span>時給（円） <button type="button" class="i" data-tip="いま働いている（または応募したい）仕事の、1時間あたりの給料です。" aria-label="説明">i</button></span>
@@ -42,7 +74,6 @@
   <label><span>休日出勤の時間（時間） <button type="button" class="i" data-tip="法律で決まった休日（週1日の休み）に働いた時間です。時給の1.35倍になります。上の勤務日数にはふくめずに入れてください。土曜など会社の休みでも、法定休日でない日は残業の扱いになることがあります。" aria-label="説明">i</button></span>
     <input id="hol" type="number" inputmode="decimal" min="0" step="0.25" placeholder="例：0"></label>
 </div>
-<div style="display:flex;gap:8px;margin-top:8px"><button id="clear" class="ghost">クリア</button></div>
 
 <div class="stats" id="stats-h">
   <div class="stat"><div class="n" id="o-day">0円</div><div class="l">日給 <button type="button" class="i" data-tip="1日働いたときの給料です（時給×1日の勤務時間）。" aria-label="説明">i</button></div></div>
@@ -67,18 +98,19 @@
 <div class="ad">広告スペース</div>
 <section class="guide">
 <h2>使い方</h2>
-<p>このツールは、<mark class="t">時給</mark>と<mark class="t">月給</mark>をおたがいに換算する計算機です。「時給→月給・年収」を選んで時給・1日の勤務時間・勤務日数を入れると、日給、月給、年収の目安がすぐに出ます。「月給→時給」を選べば、正社員や契約社員の月給を時給になおすといくらになるかがわかります。<mark class="k">バイトと正社員の求人をくらべるときは、時給にそろえると比べやすくなります</mark>。</p>
+<p>このツールは、<mark class="t">時給</mark>と<mark class="t">月給</mark>をおたがいに換算する計算機です。上のらんに「<b>時給1200円 5時間 週3日</b>」と書くと、月給・日給・年収の目安がすぐに出ます。「<b>17時〜22時 休憩30分</b>」のようにシフトの時刻で書いても大丈夫です。「<b>月給22万 8時間 週5日</b>」と書けば、時給になおすといくらかがわかります。数字は「5時間」「週3日」などのボタンでも変えられます。</p>
+<p>求人をいくつか見ているときは、「<b>コンビニ 時給1150円 5時間 週3日</b>」のようにお店の名前もいっしょに書いて、「<b>残してくらべる</b>」を押してください。条件がならんで、時給と月給がいちばん高いものに印がつきます。<mark class="k">バイトと正社員の求人をくらべるときは、時給にそろえると比べやすくなります</mark>。</p>
 <p>勤務日数は「1週間あたり」と「1か月あたり」を切りかえられます。週の日数で入れたときは、1年を<b>52週</b>として1か月を平均<b>約4.33週</b>で計算します。たとえば時給<b>1,100円</b>で1日<b>5時間</b>、週<b>3日</b>働くと、月給はおよそ<b>71,500円</b>です。1日の勤務時間には休憩時間を入れず、実際に働いた時間を入れてください。</p>
-<p>「来月の旅行までに月5万円ほしい」というときは、<b>目標の金額 → 必要な時間</b>を選んでください。時給と1日の勤務時間から、<mark class="k">1か月に何時間・何日シフトに入ればいいか</mark>がわかります。シフトを出す前に、授業やテストの予定とくらべて、無理がないか確かめておきましょう。</p>
-<p>残業や夜勤がある人は、「残業・深夜・休日」に1か月の時間を入れてください。<mark class="t">残業代</mark>は時給の<b>1.25倍</b>（1か月<b>60時間</b>をこえた分は<b>1.5倍</b>）、夜10時〜朝5時の<mark class="t">深夜手当</mark>は<b>0.25倍</b>の上乗せ、法定休日の<mark class="t">休日出勤</mark>は<b>1.35倍</b>で計算します。これは労働基準法で決まった最低の割増率です。<mark class="k">深夜に残業したときは、残業時間と深夜の時間の両方に入れると1.5倍になります</mark>。月給→時給のモードでは、残業1時間あたりの単価もわかります。</p>
+<p>「来月の旅行までに月5万円ほしい」というときは、「<b>時給1200円で月5万円ほしい 5時間</b>」と書くか、<b>目標から</b>を選んでください。時給と1日の勤務時間から、<mark class="k">1か月に何時間・何日シフトに入ればいいか</mark>がわかります。シフトを出す前に、授業やテストの予定とくらべて、無理がないか確かめておきましょう。</p>
+<p>残業や夜勤がある人は、「残業・深夜・休日」に1か月の時間を入れてください。<mark class="t">残業代</mark>は時給の<b>1.25倍</b>（1か月<b>60時間</b>をこえた分は<b>1.5倍</b>）、夜10時〜朝5時の<mark class="t">深夜手当</mark>は<b>0.25倍</b>の上乗せ、法定休日の<mark class="t">休日出勤</mark>は<b>1.35倍</b>で計算します。これは労働基準法で決まった最低の割増率です。「17時〜23時」のように書くと、夜10時をすぎた分は自動で深夜の時間に入ります。<mark class="k">深夜に残業したときは、残業時間と深夜の時間の両方に入れると1.5倍になります</mark>。月給から計算するときは、残業1時間あたりの単価もわかります。</p>
 <p>ここで出る金額は、税金や社会保険料を引く前の<mark class="t">額面</mark>です。<mark class="k">実際に振り込まれる手取りは、額面より少なくなります</mark>。また、交通費・ボーナスはふくんでいません。扶養や「年収の壁」が気になる人は、「バイト年収計算・年収の壁」ツールもあわせて使うと安心です。入力した数字はブラウザの中だけで計算し、どこにも送信しません。</p>
 </section>
 <div id="related"></div>
 </main>
 <dialog id="howto" class="help">
   <h2>かんたん使い方</h2>
-  <ol><li>「時給→月給」「月給→時給」「目標の金額→必要な時間」から選びます。</li><li>時給（または月給）、1日の勤務時間、勤務日数を入れます。残業や深夜勤務があれば、その時間も入れます。</li><li>日給・月給・年収（または時給）が下に出ます。</li></ol>
-  <div class="tips">💡 勤務日数は「週〇日」でも「月〇日」でも入れられます。</div>
+  <ol><li>「時給1200円 5時間 週3日」のように、わかることを続けて書きます。ボタンで選んでもOKです。</li><li>画面の上に、月給（または時給・必要な時間）が大きく出ます。</li><li>「残してくらべる」を押すと、ほかの求人とくらべられます。</li></ol>
+  <div class="tips">💡 「17時〜22時」「月21日」「土日」「残業10時間」「月5万円ほしい」も読みとれます。</div>
   <button class="close">閉じる</button>
 </dialog>
 <footer>© べんりツール箱</footer>
@@ -87,7 +119,8 @@ const $=id=>document.getElementById(id);
 const num=id=>{const v=parseFloat($(id).value);return v>0?v:0};
 const yen=v=>Math.floor(v+1e-9).toLocaleString()+'円';
 const WPM=52/12;
-function calc(){
+function calc(){calc0();top1()}
+function calc0(){
   const mode=$('mode').value,pay=num('pay'),h=num('hrs'),d=num('days');
   const dm=$('unit').value==='w'?d*WPM:d; // 1か月の勤務日数
   const mh=h*dm; // 1か月の勤務時間
@@ -122,9 +155,156 @@ $('mode').onchange=()=>{const m=$('mode').value==='m',g=$('mode').value==='g';
   $('pay').placeholder=g?'例：50000':m?'例：220000':'例：1100';
   $('pay-tip').dataset.tip=g?'1か月に手に入れたい給料（額面）です。交通費はのぞいて考えます。':m?'1か月の給料（額面＝税金などを引く前の金額）です。残業代や交通費はのぞいて入れると正確です。':'求人やシフト表に書いてある1時間あたりの給料です。';
   calc()};
-['pay','hrs','days','ot','night','hol','gw'].forEach(id=>$(id).addEventListener('input',calc));
-$('unit').onchange=calc;
-$('clear').onclick=()=>{['pay','hrs','days','ot','night','hol','gw'].forEach(id=>$(id).value='');calc()};
+/* ---- 1行で書く ---- */
+const KEY='benri-jikyu-v1',IDS=['pay','hrs','days','ot','night','hol','gw'],esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const memoOff=()=>{try{return localStorage.getItem('bt-memo-off')==='1'}catch(e){return false}};
+// tx=書いた文 nm=名前 rg=[はじめ,おわり](分) br=休憩(分) dp=日給 na=深夜を自動で入れた時間 / w=使った時給 l=残した条件
+let st={tx:'',nm:'',rg:null,br:0,dp:0,na:0,w:[],l:[]},ready=false,ghost=null;
+try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&typeof v==='object'&&!memoOff())st={...st,...v}}catch(e){}
+if(!Array.isArray(st.w))st.w=[];if(!Array.isArray(st.l))st.l=[];
+const save=()=>{if(memoOff())return;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const r2=v=>Math.round(v*100)/100,hmT=m=>Math.floor(m/60)%24+'時'+(m%60===30?'半':m%60?m%60+'分':'');
+const YN='(\\d+(?:\\.\\d+)?)\\s*(万|千)?(\\d{1,4}(?=\\s*円))?\\s*円?',yv=(a,u,c)=>Math.round((+a*(u==='万'?1e4:u==='千'?1e3:1)+ +(c||0))*100)/100;
+// 1か月の時間や週の時間だけ書いてあるとき、1日の時間×日数に分ける（合計は同じ）
+function split(t,max){for(let d=Math.max(1,Math.ceil(t/8-1e-9));d<=max;d++)if(Math.abs(t/d*4-Math.round(t/d*4))<1e-9)return[t/d,d];const d=Math.min(max,Math.max(1,Math.ceil(t/8-1e-9)));return[t/d,d]}
+function rd(tx,cur){
+  let s=' '+String(tx).normalize('NFKC').replace(/(\d),(?=\d{3}(?!\d))/g,'$1').replace(/[、。,「」]/g,' ').replace(/一日/g,'1日').replace(/[〜～]/g,'~')+' ';
+  const o={mode:'',wage:0,mon:0,goal:0,dp:0,yr:0,h:0,d:0,unit:'w',ot:0,night:0,hol:0,rg:null,br:0,nm:'',wh:0};
+  const eat=(re,f)=>{const m=re.exec(s);if(!m||f(m)===false)return false;s=s.slice(0,m.index)+' '+s.slice(m.index+m[0].length);return true};
+  const H='(\\d+(?:\\.\\d+)?)\\s*(?:時間|h(?![a-z]))\\s*(?:(半)|(\\d{1,2})\\s*分)?',hv=(a,b,c)=>+a+(b?.5:0)+(c?+c/60:0);
+  const X=w=>new RegExp('(?:'+w+')\\s*(?:は|が|に)?\\s*(?:月に?|毎月)?\\s*'+H,'i');
+  eat(X('残業(?:時間)?'),m=>{o.ot=hv(m[1],m[2],m[3])});eat(X('深夜(?:勤務|残業)?'),m=>{o.night=hv(m[1],m[2],m[3])});eat(X('休日(?:出勤|勤務)?'),m=>{o.hol=hv(m[1],m[2],m[3])});
+  eat(/休憩\s*(?:は|が)?\s*(?:なし|無し|ない|(\d+(?:\.\d+)?)\s*(分|時間)\s*(半)?)/,m=>{o.br=m[1]?Math.round(m[2]==='分'?+m[1]:(+m[1]+(m[3]?.5:0))*60):0;o.brs=1});
+  // 17時〜22時 / 9:00-18:00 / 夜6時から10時半
+  const C='(午前|朝|午後|夕方|夜|昼|深夜)?\\s*(\\d{1,2})(?::(\\d{2})|時(?!間)(?:(半)|(\\d{1,2})分)?)?';
+  eat(new RegExp('(?<![\\d.])'+C+'\\s*(?:~|-|ー|−|から)\\s*(?:翌日?の?)?\\s*'+C+'(?![\\d.]|\\s*(?:万|円|日|時間|回))\\s*(?:まで)?'),m=>{
+    const mk=m[3]||m[4]||m[5]||m[8]||m[9]||m[10]||/時(?!間)/.test(m[0]);if(!mk&&/から/.test(m[0]))return false;
+    const pm=x=>/午後|夕方|夜/.test(x||'');let a=+m[2],b=+m[7];if(a>29||b>36)return false;
+    if(pm(m[1])&&a<12)a+=12;if(pm(m[6])&&b<12)b+=12;else if(!m[6]&&pm(m[1])&&b<12&&b+12>a)b+=12;
+    let p=a*60+(m[3]?+m[3]:m[4]?30:+(m[5]||0)),q=b*60+(m[8]?+m[8]:m[9]?30:+(m[10]||0));
+    if(q<=p)q+=1440;if(q-p>960&&q-720>p)q-=720;if(q-p>1440)return false;o.rg=[p,q]});
+  const K='\\s*(?:は|が|で)?\\s*';
+  eat(new RegExp('時給'+K+YN),m=>{o.wage=yv(m[1],m[2],m[3])})||eat(new RegExp(YN+'\\s*の時給'),m=>{o.wage=yv(m[1],m[2],m[3])});
+  eat(new RegExp('日給'+K+YN),m=>{o.dp=yv(m[1],m[2],m[3])});
+  eat(new RegExp('(?:年収|年俸)'+K+YN),m=>{o.yr=yv(m[1],m[2],m[3]);if(o.yr<3000)o.yr*=1e4});
+  const WANT='\\s*(?:を|くらい|ぐらい|は|が)?\\s*(?:ほしい|欲しい|稼ぎたい|稼ぐ(?:に?は)?|かせぎたい|かせぐ(?:に?は)?|貯めたい|ためたい|必要|目標|いきたい|には)';
+  const big=(v,u)=>u||v>=1000?v:v*1e4;
+  eat(new RegExp('(?:目標)'+K+'(?:月に?|毎月)?\\s*'+YN),m=>{o.goal=big(yv(m[1],m[2],m[3]),m[2])})||eat(new RegExp('(?:月に?|毎月|ひと月)?\\s*'+YN+WANT),m=>{const v=yv(m[1],m[2],m[3]);if(!m[2]&&v<1000)return false;o.goal=v});
+  eat(new RegExp('(?:月給|月収|基本給|初任給|給料|給与)'+K+YN),m=>{o.mon=big(yv(m[1],m[2],m[3]),m[2])});
+  const un=(t,mx,u)=>{o.wh=t;const[a,b]=o.d&&o.unit===u?[t/o.d,o.d]:split(t,mx);o.h=a;o.d=b;o.unit=u;o.sp=1};
+  const days=()=>{eat(/(?:1\s*)?週(?:間)?(?:に|あたり)?\s*(\d(?:\.\d+)?)(?![\d.]|\s*(?:時間|h|週|万|円))\s*(?:日|回)?(?:間)?/,m=>+m[1]<=7?void(o.d=+m[1],o.unit='w'):false)||eat(/(?:1\s*か?)?月(?:に|あたり)?\s*(\d{1,2}(?:\.\d+)?)\s*(?:日|回)(?:間)?/,m=>+m[1]<=31?void(o.d=+m[1],o.unit='m'):false)||eat(/(\d(?:\.\d+)?)\s*(?:日|回)\s*[\/／]\s*週/,m=>{o.d=+m[1]})};
+  days();
+  eat(new RegExp('週(?:間)?(?:に|あたり)?\\s*'+H),m=>{const t=hv(m[1],m[2],m[3]);if(t>168)return false;un(t,7,'w')})||eat(new RegExp('月(?:に|あたり)?\\s*'+H),m=>{const t=hv(m[1],m[2],m[3]);if(t>744)return false;un(t,31,'m')});
+  if(!o.sp)eat(new RegExp('(?:1日(?:に|あたり)?)?\\s*'+H),m=>{const t=hv(m[1],m[2],m[3]);if(t>24)return false;o.h=t});
+  if(!o.d)eat(/(?:毎週)?\s*([月火水木金土日](?:\s*[・と\/]?\s*[月火水木金土日])+)(?![給収\d])(?:曜日?)?/,m=>{const n=new Set(m[1].match(/[月火水木金土日]/g)).size;if(n<2)return false;o.d=n;o.unit='w'})||eat(/平日/,()=>{o.d=5})||eat(/毎日/,()=>{o.d=7});
+  // 「月5万」「22万」「1200円」「1200 5 3」
+  eat(new RegExp('(?:月に?|毎月)\\s*'+YN),m=>{const v=yv(m[1],m[2],m[3]);if(v<5000)return false;if(o.wage||o.dp||cur==='g')o.goal=o.goal||v;else o.mon=o.mon||v});
+  const put=v=>{const has=o.wage||o.dp;if(v>=50000){if(o.goal||o.mon||o.yr)return false;if(has||cur==='g')o.goal=v;else if(v>=1.2e6)o.yr=v;else o.mon=v}
+    else if(v>=500&&!has){if(v>=5000&&cur!=='g')o.dp=v;else if(v>=5000)o.goal=v;else o.wage=v}
+    else if(v>=5000&&!o.goal&&!o.mon)o.goal=v;else return false};
+  for(let i=0;i<3;i++)eat(new RegExp('(?<![\\d.])(\\d+(?:\\.\\d+)?)\\s*(万|千)(\\d{1,4}(?=\\s*円))?\\s*円?'),m=>put(yv(m[1],m[2],m[3])));
+  for(let i=0;i<3;i++)eat(/(?<![\d.])(\d{3,7}(?:\.\d+)?)\s*円/,m=>put(+m[1]));
+  for(let i=0;i<4;i++)eat(/(?<=\s)(\d+(?:\.\d+)?)(?=\s)/,m=>{const v=+m[1];if(v>=500)return put(v);if(!o.h&&!o.rg&&v>0&&v<=24)o.h=v;else if(!o.d&&v>0&&v<=7)o.d=v;else return false});
+  if(o.rg&&!o.h){o.h=Math.max(0,o.rg[1]-o.rg[0]-o.br)/60}else o.rg=null;
+  if(o.dp&&!o.wage&&o.h)o.wage=Math.ceil(o.dp/o.h*1e4-1e-6)/1e4;
+  if(o.yr&&!o.mon&&!o.goal)o.mon=Math.round(o.yr/12);
+  if(o.mon&&o.wage&&!o.goal){o.goal=o.mon;o.mon=0}
+  o.mode=o.goal?'g':o.mon&&!o.wage?'m':cur==='g'&&!o.d?'g':o.wage?'h':cur||'h';
+  o.nm=s.split(/\s+/).filter(x=>x&&!/^[\d.円:~\-+=×*\/]+$/.test(x)&&!/^(で|が|の|は|と|を|に|なら|だと|から|まで|くらい|ぐらい|日|週|月|時給|月給|日給|年収|目標|毎週|毎月|働く|働いて|働くと|勤務|バイト代|いくら|何時間|残業|深夜|休日|休憩|なし)$/.test(x)).join(' ').slice(0,20);
+  return o}
+// 夜10時〜朝5時に入る時間（1日分・時間）。休憩は深夜の外でとるものとして計算
+const nightOf=g=>{if(!g)return 0;let n=0;for(let k=-1;k<3;k++)n+=Math.max(0,Math.min(g[1],k*1440+1740)-Math.max(g[0],k*1440+1320));return n/60};
+const dmNow=()=>num('days')*($('unit').value==='w'?WPM:1),autoN=()=>$('mode').value==='h'&&st.rg?r2(Math.min(nightOf(st.rg),num('hrs'))*dmNow()):0;
+let busy=false;
+function set(id,v){const e=$(id),x=v?String(v):'';if(e.value===x)return;busy=true;e.value=x;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));busy=false}
+const rgH=()=>st.rg?Math.max(0,st.rg[1]-st.rg[0]-st.br)/60:0;
+const manS=v=>v>=1e4&&v%1000===0?v/1e4+'万円':v+'円';
+function wr(){const m=$('mode').value,p=num('pay'),h=num('hrs'),d=num('days'),g=num('gw'),a=[];if(st.nm)a.push(st.nm);
+  if(m==='g'){if(g)a.push('時給'+g+'円');if(p)a.push('目標 月'+manS(p))}else if(p)a.push(m==='m'?'月給'+manS(p):st.dp?'日給'+st.dp+'円':'時給'+p+'円');
+  if(h)a.push(st.rg?hmT(st.rg[0])+'〜'+hmT(st.rg[1])+(st.br?' 休憩'+st.br+'分':''):r2(h)+'時間');
+  if(m!=='g'&&d)a.push(($('unit').value==='w'?'週':'月')+d+'日');
+  if(m==='h'){if(num('ot'))a.push('残業'+num('ot')+'時間');if(num('night')&&!(st.na&&num('night')===st.na))a.push('深夜'+num('night')+'時間');if(num('hol'))a.push('休日'+num('hol')+'時間')}
+  return a.join(' ')}
+// らんやボタンで変えたあと: 合わなくなった「時刻」「日給」は忘れて、1行の文も合わせる
+function fit(){if(st.rg&&Math.abs(rgH()-num('hrs'))>.005){st.rg=null;st.br=0}
+  if(st.dp){const h=num('hrs');if($('mode').value!=='h'||!h||Math.abs(st.dp/h-num('pay'))>.001)st.dp=0}
+  nightFit();st.tx=$('tx').value=wr();calc();save()}
+function nightFit(){const n=autoN();if(num('night')===(st.na||0)){if(n!==(st.na||0))set('night',n);st.na=n}else st.na=0}
+let info='';
+function fromTx(){const t=$('tx').value;st.tx=t;info='';
+  if(!t.trim()){IDS.forEach(i=>set(i,''));st.nm='';st.rg=null;st.br=st.dp=st.na=0;calc();save();return}
+  const o=rd(t,$('mode').value);if($('mode').value!==o.mode)set('mode',o.mode);
+  set('pay',o.mode==='g'?o.goal:o.mode==='m'?o.mon:o.wage);set('gw',o.mode==='g'?o.wage:0);
+  set('hrs',o.h?Math.round(o.h*1e4)/1e4:0);set('unit',o.unit);set('days',o.d);
+  st.nm=o.nm;st.rg=o.rg;st.br=o.rg?o.br:0;st.dp=o.mode==='h'&&o.dp&&o.wage?o.dp:0;
+  set('ot',o.ot);set('hol',o.hol);st.na=0;if(o.night)set('night',o.night);else{const n=autoN();set('night',n);st.na=n}
+  if(o.yr&&o.mode!=='h')info='年収'+Math.round(o.yr).toLocaleString()+'円は、12か月で割って計算しています（ボーナスなしの場合）。';
+  if(o.dp&&!o.h)info='日給から出すには、1日の時間もいります。下の「1日」を押してください。';
+  if(o.sp)info=(o.unit==='w'?'週':'月')+r2(o.wh)+'時間を、1日'+r2(o.h)+'時間×'+o.d+'日として計算しています（合計は同じです）。';
+  if(o.dp&&!o.h)st.dw=o.dp;else st.dw=0;
+  calc();save()}
+const offU=()=>{$('und').hidden=true;ghost=null};$('tx').oninput=()=>{offU();fromTx()};$('tx').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();e.target.blur()}};
+/* ---- ボタン ---- */
+const PH={h:'例: 時給1200円 5時間 週3日',m:'例: 月給22万 8時間 週5日',g:'例: 時給1200円 月5万円 5時間'};
+function wages(){let a=st.w.slice();try{const v=JSON.parse(localStorage.getItem('benri-nenshu-v1'));if(v&&Array.isArray(v.w))a=a.concat(v.w.map(Number))}catch(e){}
+  return[...new Set(a.concat([1100,1200,1300,1500]))].filter(x=>x>=100&&x<1e5).slice(0,4).sort((x,y)=>x-y)}
+const man=v=>v/1e4+'万';
+function row(l,id,a,f,cur){return`<div class="qr"><span>${l}</span>${a.map(v=>`<button type="button" data-id="${id}" data-v="${v}" aria-pressed="${cur===v}">${f(v)}</button>`).join('')}</div>`}
+let qk='';
+function chips(){const m=$('mode').value,p=num('pay'),k=x=>x.toLocaleString()+'円';
+  const h=(m==='g'?row('目標','pay',[3e4,5e4,8e4,1e5],man,p):'')+(m==='m'?row('月給','pay',[2e5,2.2e5,2.5e5,3e5],man,p):row('時給',m==='g'?'gw':'pay',wages(),k,m==='g'?num('gw'):p))
+   +row('1日','hrs',[3,4,5,6,7,8],v=>v+'時間',num('hrs'))
+   +(st.rg?row('休憩','br',[0,30,45,60],v=>v?v===60?'1時間':v+'分':'なし',st.br):'')+(m==='g'?'':row('週','days',[1,2,3,4,5,6],v=>v+'日',$('unit').value==='w'?num('days'):-1));
+  if(h!==qk){qk=h;$('qs').innerHTML=h}
+  $('tb3').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===m));$('tx').placeholder=PH[m]}
+$('qs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.id,v=+b.dataset.v;info='';offU();
+  if(id==='br'){st.br=v;set('hrs',Math.round(rgH()*1e4)/1e4);if(st.dp)set('pay',Math.ceil(st.dp/num('hrs')*1e4-1e-6)/1e4);fit();return}
+  const on=num(id)===v&&(id!=='days'||$('unit').value==='w');
+  if(id==='days')set('unit','w');
+  if(id==='hrs'&&!on&&(st.dp||st.dw)){st.dp=st.dp||st.dw;st.dw=0;st.rg=null;st.br=0;set('hrs',v);set('pay',Math.ceil(st.dp/v*1e4-1e-6)/1e4)}else set(id,on?0:v);fit()};
+$('tb3').onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=$('mode').value,z=b.dataset.v;if(a===z)return;info='';offU();const p=num('pay'),w=a==='g'?num('gw'):a==='h'?p:0;
+  st.dp=0;set('mode',z);if(z==='g'){set('gw',w);set('pay',0)}else if(z==='h'){set('gw',0);set('pay',w)}else{set('gw',0);set('pay',0)}fit()};
+IDS.concat('unit').forEach(i=>$(i).addEventListener(i==='unit'?'change':'input',()=>{if(!ready||busy)return;info='';offU();if(i==='night')st.na=0;fit()}));
+/* ---- 上の答え ---- */
+function top1(){if(!chips)return;const m=$('mode').value,p=num('pay'),h=num('hrs'),d=num('days'),dm=dmNow(),mh=h*dm;let l,b,s='',w=false;const T=i=>$(i).textContent,wt=(x,y)=>{b=x;s=y||'';w=true};
+  if(m==='h'){l='月給のめやす';if(p&&mh){b='月 '+T('o-mon');s=`日給 ${T('o-day')}・年収 ${T('o-year')}<br>1か月 約${Math.round(mh*10)/10}時間${num('ot')||num('night')||num('hol')?'・うち手当 '+T('o-extra'):''}`}
+    else if(p&&h){l='日給';b=T('o-day');s='週に何日かを押すと、月給も出ます。'}else if(p)wt('あと、1日の時間と日数を押すだけ','「17時〜22時」と書いてもOKです。');else if(h||d)wt('時給を入れると、答えが出ます');else wt('書くか押すと、ここに答えが出ます','例: 時給1,200円で1日5時間、週3日なら、月78,000円')}
+  else if(m==='m'){l='時給になおすと';if(p&&mh){b='時給 '+T('o-hour');s=`日給 ${T('o-day2')}・年収 ${T('o-year2')}<br>残業1時間 ${T('o-ot2')}`}else if(p)wt('あと、1日の時間と日数を押すだけ','正社員なら、1日8時間・週5日が多いです。');else wt('月給を入れると、答えが出ます','例: 月給22万円で1日8時間、週5日なら、時給1,269円')}
+  else{const g=num('gw');l='目標までに必要な時間';if(p&&g){b='月 '+T('g-m');s=h?`月に${T('g-d')}入ると届きます（週に${T('g-w')}）`:`週に${T('g-w')}。1日の時間を押すと、回数も出ます。`}else wt(p?'時給を入れると、答えが出ます':'目標の金額を入れると、答えが出ます','例: 時給1,200円で月5万円なら、月41時間40分')}
+  $('al').textContent=l;$('ab').textContent=b;$('ab').classList.toggle('w',w);$('as').innerHTML=s;
+  let q=info?`<div>${esc(info)}</div>`:'';
+  if(m==='h'&&st.na)q+=`<div>夜10時〜朝5時の分は、深夜手当に自動で入れました（月 約${st.na}時間）。</div>`;
+  if(m==='h'&&p&&mh)q+=`<div>時給が100円上がると、月に約${yen((100*mh)+100*(Math.min(num('ot'),60)*1.25+Math.max(num('ot')-60,0)*1.5+num('night')*.25+num('hol')*1.35))}ふえます。</div>`;
+  if(m==='h'&&h>8&&d)q+=`<div><button type="button" class="ghost" id="ov">1日8時間をこえた分を、残業にする</button></div>`;
+  $('msg').innerHTML=q;const ok=p&&mh&&m!=='g';$('keep').hidden=m==='g';$('keep').disabled=!ok;$('keep').style.opacity=ok?1:.5;
+  const mon=m==='h'?monOf(now()):p;$('l-t').href='tedori.html'+(mon>=1000?'?f.m='+Math.floor(mon+1e-9):'');
+  $('l-k').href='nenshu-kabe.html'+(m==='h'&&p&&mh?`?f.tab=t-est&f.mode=hour&f.wage=${p}&f.hours=${Math.round(mh/WPM*10)/10}`:'');
+  chips();cmp()}
+$('msg').onclick=e=>{if(e.target.id!=='ov')return;snap('8時間をこえた分を、残業に入れました');const x=num('hrs')-8,n=num('night');st.na=0;st.rg=null;st.br=0;st.dp=0;set('ot',r2(num('ot')+x*dmNow()));set('hrs',8);set('night',n);fit()};
+/* ---- くらべる ---- */
+const now=()=>{const o={m:$('mode').value,u:$('unit').value};IDS.forEach(i=>o[i]=num(i));return o};
+const mhOf=o=>o.hrs*o.days*(o.u==='w'?WPM:1),monOf=o=>o.m==='m'?o.pay:o.pay*mhOf(o)+o.pay*(Math.min(o.ot,60)*1.25+Math.max(o.ot-60,0)*1.5+o.night*.25+o.hol*1.35),hrOf=o=>o.m==='m'?o.pay/mhOf(o):o.pay;
+let ck='';
+function cmp(){const L=st.l;$('cmp').hidden=!L.length;const A=L.map(x=>[hrOf(x.o),monOf(x.o)]),mx=i=>L.length>1?Math.max(...A.map(a=>Math.floor(a[i]+1e-9))):-1,a=mx(0),b=mx(1),t=(v,M)=>{const y=yen(v);return Math.floor(v+1e-9)===M?`<i>${y} ★</i>`:y};
+  const h=L.map((x,i)=>`<div class="cw"><button type="button" class="ld" data-i="${i}"><b>${esc(x.nm||'条件'+(i+1))}</b><small>${esc(x.nm?x.tx.replace(x.nm,'').trim():x.tx)}</small><span>時給 ${t(A[i][0],a)}・月 ${t(A[i][1],b)}</span></button><button type="button" class="dl" data-d="${i}" aria-label="消す">✕</button></div>`).join('')+(L.length?`<p class="note" style="margin:0">${L.length>1?'★ がいちばん高いものです。':'もう1つ残すと、高いほうに★がつきます。'}押すと、上のらんにもどります。</p>`:'');
+  if(h!==ck){ck=h;$('cl').innerHTML=h}}
+function hist(v){if(v>=100&&v<1e5&&v%1===0){st.w=[v,...st.w.filter(x=>x!==v)].slice(0,4)}}
+$('keep').onclick=()=>{const o=now();if(o.m==='g'||!o.pay||!mhOf(o))return;const x={nm:st.nm,tx:wr(),o,s:{rg:st.rg,br:st.br,dp:st.dp,na:st.na}};snap('残しました');
+  const i=st.l.findIndex(y=>y.tx===x.tx);if(i>=0)$('undt').textContent='同じ条件は、もう残っています';else{st.l.push(x);if(st.l.length>8)st.l.shift()}if(o.m==='h')hist(o.pay);save();calc()};
+$('cl').onclick=e=>{const d=e.target.closest('.dl'),b=e.target.closest('.ld');if(d){const i=+d.dataset.d;snap('1つ消しました');st.l.splice(i,1);save();calc()}
+  else if(b){const x=st.l[+b.dataset.i];snap('「'+(x.nm||'条件'+(+b.dataset.i+1))+'」を出しました');load(x);scrollTo({top:0,behavior:'smooth'})}};
+function load(x){info='';set('mode',x.o.m);set('unit',x.o.u);IDS.forEach(i=>set(i,x.o[i]));st={...st,rg:null,br:0,dp:0,na:0,...x.s,nm:x.nm};$('tx').value=st.tx=x.tx;calc();save()}
+/* ---- もどす ---- */
+function snap(t){ghost={x:{nm:st.nm,tx:$('tx').value,o:now(),s:{rg:st.rg,br:st.br,dp:st.dp,na:st.na}},l:st.l.slice()};$('undt').textContent=t;$('und').hidden=false}
+$('undo').onclick=()=>{if(!ghost)return;st.l=ghost.l;load(ghost.x);ghost=null;$('und').hidden=true};
+$('clear').onclick=()=>{if(!$('tx').value&&!IDS.some(i=>$(i).value))return;snap('消しました');const m=$('mode').value;$('tx').value='';info='';fromTx();set('mode',m);calc();$('tx').focus()};
+// 使った時給は、らんから出たときにボタンへ残す
+['tx','pay','gw'].forEach(i=>$(i).addEventListener('change',()=>{if(!ready||busy)return;const m=$('mode').value;hist(m==='g'?num('gw'):m==='h'&&!st.dp?num('pay'):0);save();setTimeout(chips,250)}));
+// 前回の入力は common.js が先にらんへもどす。書いた文と合うときは文のまま、ちがうときは、らんから書きなおす
+addEventListener('load',()=>{const o=st.tx?rd(st.tx,$('mode').value):null,eq=(a,b)=>Math.abs((a||0)-(b||0))<.006,m=$('mode').value;
+  if(o&&o.mode===m&&eq(num('pay'),m==='g'?o.goal:m==='m'?o.mon:o.wage)&&eq(num('hrs'),o.h)&&eq(num('days'),o.d)&&(m!=='g'||eq(num('gw'),o.wage)))$('tx').value=st.tx;
+  else{st.nm='';st.rg=null;st.br=st.dp=st.na=0;st.tx=$('tx').value=wr()}
+  ready=true;calc()});
 calc();
 </script>
 <script src="../common.js"></script>
