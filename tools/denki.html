@@ -46,6 +46,20 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 .tw tr.pick:active td{background:#eef2ff}
 .tw td .addb{background:#eef2ff;color:var(--accent);border:1px solid #c7d2fe;padding:3px 8px;font-size:.78rem;border-radius:999px}
 .note2{font-size:.82rem;color:var(--sub);margin:6px 0 0}
+.ans{position:sticky;top:0;z-index:5;background:#fffbeb;border:2px solid #fcd34d;border-radius:14px;padding:7px 12px 6px;margin:0 0 8px;box-shadow:0 2px 8px #0000000f}
+.ans .lb{display:flex;align-items:center;gap:6px;font-size:.8rem;color:#475569;font-weight:700}
+.ans .ab{font-size:1.6rem;font-weight:800;color:#b45309;line-height:1.25}.ans .ab small{font-size:.9rem;margin-left:8px;color:var(--text)}.ans .ab.w{font-size:1rem;color:#475569;padding:3px 0}
+.ans .sb{font-size:.86rem;line-height:1.45;color:#334155;overflow-wrap:anywhere}.ans .sb:empty{display:none}
+.in1{display:flex;gap:6px;margin:0 0 4px}.in1 input{flex:1;min-width:0;min-height:48px;font-size:16px}.in1 button{flex:none;min-height:48px}
+.ex{font-size:.8rem;color:var(--sub);margin:0 0 8px;line-height:1.5}
+.cp{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.cp button{min-height:44px;background:var(--card);color:var(--text);border:1px solid var(--line);font-weight:700;padding:6px 11px}
+.ap-s{display:flex;align-items:center;gap:8px}.ap-s .tx{flex:1;min-width:0;overflow-wrap:anywhere;line-height:1.4}.ap-s .tx small{display:block;color:var(--sub);font-size:.8rem}.ap-s .yn{flex:none;font-weight:800;font-size:1.1rem;color:#b45309}
+.ap-b2{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.ap-b2 button{min-height:44px;background:var(--card);color:var(--text);border:1px solid var(--line);font-weight:700;padding:5px 8px;font-size:.85rem}
+.ap-o{margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}.ap-o[hidden]{display:none}
+.dq{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}.dq button{min-height:40px;background:#fff;color:var(--text);border:1px solid var(--line);border-radius:999px;font-weight:600;font-size:.85rem;padding:5px 12px}.dq button.on{background:#eef2ff;border-color:var(--accent);color:var(--accent)}
+#pd{margin:0 0 10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 12px}#pd>summary{cursor:pointer;font-weight:700;padding:11px 0;font-size:.9rem;line-height:1.5}#pd .opts{border:0;padding:0 0 10px;margin:0}
+.bl{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:.88rem;margin:0 0 12px;line-height:1.5}.bl input{width:6.5em}
+#und{position:fixed;left:12px;right:12px;bottom:14px;z-index:40;max-width:560px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:8px;background:#1e293b;color:#fff;border-radius:12px;padding:6px 6px 6px 14px;font-size:.92rem;font-weight:700;box-shadow:0 4px 16px #0004}#und[hidden]{display:none}#und span{min-width:0;line-height:1.4;overflow-wrap:anywhere}#und button{flex:none;min-height:42px;background:#fff;color:#1e293b}
 </style>
 </head>
 <body>
@@ -54,15 +68,23 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 <div class="h1row"><h1>電気代計算</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
 <p class="lead">家電のW数（消費電力）と使う時間から、1日・1か月・1年の電気代を計算します。家電を足していくと合計もわかります。入力内容は送信されません。</p>
 
+<div class="ans" aria-live="polite"><div class="lb">1か月の電気代 <button type="button" class="i" data-tip="下に入れた家電の、1か月の電気代の合計です。W数÷1000×時間×日数×単価で計算しています。" aria-label="説明">i</button></div><div class="ab w" id="ab"></div><div class="sb" id="asub"></div></div>
+<div class="in1"><input id="tx" type="text" data-nosave autocomplete="off" enterkeyhint="done" maxlength="200" aria-label="家電と時間を書く" placeholder="例: エアコン 8時間"><button type="button" id="ta">足す</button></div>
+<p class="ex">「ドライヤー 10分」「こたつ5時間 週3日」など。W数は自動で入ります。表にない家電は「加湿器 300W 8時間」と書いてください。</p>
+<div class="cp" id="qk" aria-label="よく使う家電を足す"></div>
+
+<div class="aps" id="aps"></div>
+<button type="button" class="ghost" id="add" style="margin:0 0 12px">＋ 自分で数字を入れる（10個まで）</button>
+
+<details id="pd"><summary id="ps">電気料金の単価</summary>
 <p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
 <div class="opts">
   <div><label>電気料金の単価 <button type="button" class="i" data-tip="電気1kWh（キロワットアワー）あたりの値段です。電気の明細に「電力量料金」として書いてあります。わからなければ、家電のカタログで使われている目安の「31円」を押してください。" aria-label="説明">i</button>
     <input id="price" type="number" inputmode="decimal" min="0" step="0.01" placeholder="例: 31"> <span class="u">円/kWh</span></label>
     <div class="qb" id="qp" style="margin-top:6px"><button type="button" data-v="31">31円（目安）</button><button type="button" data-v="35">35円</button><button type="button" data-v="40">40円</button></div></div>
 </div>
-
-<div class="aps" id="aps"></div>
-<button type="button" class="ghost" id="add">＋ 家電を追加（10個まで）</button>
+<div class="bl">明細から出す <button type="button" class="i" data-tip="電気の明細の「請求金額」と「ご使用量（kWh）」を入れると、わり算して自分の家の単価を出し、上のらんに入れます。基本料金もふくんだ単価になります。" aria-label="説明">i</button> 請求 <input id="bl1" type="number" data-nosave inputmode="numeric" min="0" placeholder="例: 6200" aria-label="請求金額"> 円 ÷ <input id="bl2" type="number" data-nosave inputmode="decimal" min="0" placeholder="例: 180" aria-label="使用量"> kWh <b id="blo"></b></div>
+</details>
 
 <div class="stats" style="margin-top:14px">
   <div class="stat"><div class="n" id="o-day">—</div><div class="l">1日の電気代 <button type="button" class="i" data-tip="入れた家電を、それぞれ1日に入れた時間だけ使ったときの電気代の合計です（使う日の1日分）。" aria-label="説明">i</button></div></div>
@@ -82,6 +104,7 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 <div class="ad">広告スペース</div>
 <section class="guide">
 <h2>使い方</h2>
+<p>いちばん上のらんに「<b>エアコン 8時間</b>」と書いて「足す」を押すか、家電のボタンを押すだけで、1か月の電気代が出ます。「エアコン8時間 こたつ5時間 ドライヤー10分」と続けて書けば、まとめて足せます。足したあとは「<b>−</b>」「<b>＋</b>」で使う時間を変えられるので、<mark class="k">1時間へらすといくら安くなるか</mark>をその場で試せます。単価をまだ入れていないときは、目安の31円で計算します。</p>
 <p>このツールは、家電の<mark class="t">消費電力</mark>（W・ワット）と、1日に使う時間、1か月に使う日数から電気代を計算します。まず<b>電気料金の単価</b>を入れ、次に家電を選んでW数と時間を入れてください。家電は<b>＋ 家電を追加</b>で10個まで足せるので、「エアコンとこたつ、どっちが高い？」のように比べたり、部屋全体の電気代を出したりできます。</p>
 <p>電気代は<b>W数 ÷ 1000 × 使った時間 × 単価</b>で計算します。W数を1000で割ったものが<mark class="t">kW</mark>（キロワット）で、それに時間をかけたものが電気の量の<mark class="t">kWh</mark>（キロワットアワー）です。たとえば1200Wのドライヤーを1日10分使うと、1.2kW × 1/6時間 = 0.2kWhで、単価31円なら<b>約6.2円</b>、30日で約186円になります。<mark class="k">W数が大きい家電は、短い時間でも電気代がかかる</mark>のがポイントです。</p>
 <p>単価がわからないときは、家電のカタログなどで使われている<mark class="t">目安単価</mark>の<b>31円/kWh</b>（全国家庭電気製品公正取引協議会、2022年7月改定）を使うと便利です。実際の電気料金は、電力会社やプラン、燃料費調整額、再エネ賦課金などで毎月変わります。<mark class="k">正確に知りたいときは、電気の明細の「請求金額 ÷ 使用量（kWh）」で自分の単価を出して入れる</mark>と、より近い金額になります。</p>
@@ -91,10 +114,11 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 </main>
 <dialog id="howto" class="help">
   <h2>かんたん使い方</h2>
-  <ol><li>電気料金の単価を入れます（わからなければ「31円（目安）」）。</li><li>家電を選んで、W数・1日に使う時間・1か月に使う日数を入れます。</li><li>1日・1か月・1年の電気代と、家電ごとの割合が出ます。</li></ol>
-  <div class="tips">💡 早見表の「＋」で、よく使う家電をすぐ追加できます。</div>
+  <ol><li>「エアコン 8時間」と書くか、家電のボタンを押します。</li><li>「−」「＋」で、使う時間を合わせます。</li><li>1日・1か月・1年の電気代と、いちばんかかっている家電がわかります。</li></ol>
+  <div class="tips">💡 明細の金額と使用量を入れると、自分の家の単価で計算できます。</div>
   <button class="close">閉じる</button>
 </dialog>
+<div id="und" hidden><span id="ut"></span><button type="button" id="undo">もどす</button></div>
 <footer>© べんりツール箱</footer>
 <script>
 const $=id=>document.getElementById(id);
@@ -113,21 +137,25 @@ let state={price:'',rows:[{n:'',w:'',h:'',m:'',d:''}]};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.rows)&&s.rows.length&&!memoOff())state={price:String(s.price||''),rows:s.rows.slice(0,MAX)}}catch(e){}
 function save(){if(memoOff())return;try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
 const num=v=>{const x=parseFloat(v);return x>0?x:0};
+let opened=-1;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const opt=PRESETS.map((p,i)=>`<option value="${i}">${p[0]}（${p[1]}W）</option>`).join('');
 
 function render(){
-  $('aps').innerHTML=state.rows.map((r,i)=>`<div class="ap" data-i="${i}">
-    <div class="ap-h"><span class="no">${i+1}</span><select data-k="pre" aria-label="家電を選ぶ"><option value="">家電を選ぶ（W数が入ります）</option>${opt}</select>
-      ${state.rows.length>1?'<button type="button" class="del" aria-label="この家電を消す">消す</button>':''}</div>
+  $('aps').innerHTML=state.rows.map((r,i)=>blank(r)&&opened!==i?'':`<div class="ap" data-i="${i}">
+    <div class="ap-s"><div class="tx" id="a${i}"></div><div class="yn" id="y${i}"></div></div>
+    <div class="ap-b2"><button type="button" data-t="-1" aria-label="時間をへらす">− 時間</button><button type="button" data-t="1" aria-label="時間をふやす">＋ 時間</button><button type="button" data-o="1">${opened===i?'とじる':'くわしく'}</button><button type="button" class="del" aria-label="この家電を消す">消す</button></div>
+    <div class="ap-o"${opened===i?'':' hidden'}>
+    <div class="ap-h"><span class="no">${i+1}</span><select data-k="pre" aria-label="家電を選ぶ"><option value="">家電を選ぶ（W数が入ります）</option>${opt}</select></div>
     <div class="ap-g">
       <label class="nm"><span>家電の名前 <button type="button" class="i" data-tip="わかりやすい名前です（「リビングのエアコン」など）。空欄なら「家電${i+1}」になります。上の「家電を選ぶ」で選ぶと自動で入ります。" aria-label="説明">i</button></span><input type="text" data-k="n" maxlength="30" placeholder="例: エアコン" value="${esc(r.n)}"></label>
       <label><span>消費電力 <button type="button" class="i" data-tip="家電が使う電気の強さ（W・ワット）です。本体のシールや説明書の「消費電力」に書いてあります。1kWなら1000Wです。" aria-label="説明">i</button></span><span class="f"><input type="number" data-k="w" inputmode="decimal" min="0" placeholder="例: 1200" value="${esc(r.w)}"><span class="u">W</span></span></label>
       <label><span>1か月に使う日数 <button type="button" class="i" data-tip="1か月のうち何日使うかです。毎日なら30、週3日なら13くらいです。空欄は0日として計算します。" aria-label="説明">i</button></span><span class="f"><input type="number" data-k="d" inputmode="numeric" min="0" max="31" placeholder="例: 30" value="${esc(r.d)}"><span class="u">日</span></span></label>
       <label><span>1日に使う時間 <button type="button" class="i" data-tip="使う日の1日に、何時間使うかです。冷蔵庫のように1日中なら24です。" aria-label="説明">i</button></span><span class="f"><input type="number" data-k="h" inputmode="decimal" min="0" max="24" placeholder="例: ${r.ph!=null?Math.floor(r.ph):2}" value="${esc(r.h)}"><span class="u">時間</span></span></label>
       <label><span>＋ 分 <button type="button" class="i" data-tip="時間に足す分です。ドライヤーを10分なら「時間」は空欄、ここに10と入れます。" aria-label="説明">i</button></span><span class="f"><input type="number" data-k="m" inputmode="numeric" min="0" max="59" placeholder="例: ${r.ph!=null?Math.round((r.ph%1)*60):30}" value="${esc(r.m)}"><span class="u">分</span></span></label>
+      <div class="dq">${[[30,'毎日'],[22,'平日'],[13,'週3日'],[4,'週1日']].map(x=>`<button type="button" data-dd="${x[0]}">${x[1]}</button>`).join('')}</div>
     </div>
-    <div class="ap-r" id="r${i}"></div></div>`).join('');
+    <div class="ap-r" id="r${i}"></div></div></div>`).join('');
   $('add').hidden=state.rows.length>=MAX;
   calc();
 }
@@ -136,7 +164,8 @@ function rowCalc(r,p){
   const hour=w/1000*p,day=w/1000*h*p,mon=day*d,kwh=w/1000*h*d;
   return {w,h,d,hour,day,mon,kwh};
 }
-function calc(){
+function calc(){calc0();top1()}
+function calc0(){
   const p=num(state.price);
   let day=0,mon=0,kwh=0;const res=state.rows.map((r,i)=>{const c=rowCalc(r,p);day+=c.day;mon+=c.mon;kwh+=c.kwh;
     const el=$('r'+i);if(el)el.innerHTML=c.w&&c.h?`1日 <b>${yen(c.day)}</b>（${hm(c.h)}）・1か月 <b>${yen(c.mon)}</b>（${c.d}日）・1年 <b>${yen(c.mon*12)}</b>`:'W数と時間を入れると、この家電の電気代が出ます';
@@ -165,28 +194,89 @@ function hy(){
   $('t-hy').innerHTML=PRESETS.map((x,i)=>{const hour=x[1]/1000*p;
     return `<tr><td>${x[0]}</td><td>${x[1].toLocaleString()}W</td><td>${p?yen(hour):'—'}</td><td>${p?hm(x[2])+' '+yen(hour*x[2]):hm(x[2])}</td><td><button type="button" class="addb" data-p="${i}" aria-label="${x[0]}を追加">＋</button></td></tr>`}).join('');
 }
+const empty=()=>({n:'',w:'',h:'',m:'',d:''});
+function blank(r){return !(r.n||r.w||r.h||r.m||r.d)}
+let snap0='',ut0;
+function toast(t,u){snap0=u||'';$('ut').textContent=t;$('undo').hidden=!u;$('und').hidden=false;clearTimeout(ut0);ut0=setTimeout(()=>{$('und').hidden=true},u?9000:6000)}
+// 家電の名前の書き方 → PRESETS の番号（長い言葉から先に見る）
+const AL=[['衣類乾燥機|乾燥機',21],['ホットカーペット|電気カーペット|カーペット',8],['デスクトップ(?:パソコン|pc)?',13],['ノート(?:パソコン|pc)|パソコン|pc',12],['ヘアアイロン|コテ',20],['電気毛布|毛布',9],['電気ストーブ|ストーブ|ヒーター',7],['電気ケトル|ケトル|ポット',4],['電子レンジ|レンジ',3],['炊飯器|炊飯',5],['こたつ|コタツ|炬燵',6],['冷蔵庫',10],['テレビ|tv',11],['ゲーム機?|ps[45]|switch|スイッチ',14],['スマホ(?:の?充電)?|携帯|iphone',15],['led照明|led|照明|電球',16],['扇風機|サーキュレーター',17],['除湿機?',18],['掃除機',19],['ドライヤー',2],['エアコン[(（ ]*(?:の)?(?:冷房)[)）]?|冷房|クーラー',0],['エアコン[(（ ]*(?:の)?(?:暖房)[)）]?|暖房',1],['エアコン',-1]];
+const ALR=new RegExp(AL.map(x=>'('+x[0]+')').join('|'),'gi');
+const season=()=>{const m=new Date().getMonth()+1;return m>=6&&m<=9?0:1};
+function mk(k,o){const x=PRESETS[k]||['',0,0],min=o.min!=null?o.min:Math.round(x[2]*60);
+  return{n:o.n||x[0],w:String(o.w||x[1]||''),h:min>=60?String(Math.floor(min/60)):'',m:min%60?String(min%60):'',d:String(o.d||30),ph:x[2]||undefined}}
+// 1つ分の文 → W・分・日数
+function val(t){const o={};let m;const cut=()=>{t=t.replace(m[0],' ')};
+  if(m=t.match(/(\d+(?:\.\d+)?)\s*(kw|キロワット|w|ワット)(?!h)/i)){o.w=+(m[1]*(/^k|キロ/i.test(m[2])?1000:1)).toFixed(1);cut()}
+  if(m=t.match(/(?:1|一)?日中|つけっぱなし|ずっと|24h/)){o.min=1440;cut()}
+  else if(m=t.match(/(\d+(?:\.\d+)?)\s*(?:時間|h)\s*(?:(半)|(\d+)\s*分)?/i)){o.min=Math.min(1440,Math.round(m[1]*60)+(m[2]?30:0)+(+m[3]||0));cut()}
+  else if(m=t.match(/(\d+(?:\.\d+)?)\s*分/)){o.min=Math.min(1440,Math.round(+m[1]));cut()}
+  t=t.replace(/(^|[^\d])(?:1|一)日(?:に|あたり)?/g,'$1 ');
+  if(m=t.match(/週に?\s*(\d)\s*(?:日|回)?/)){o.d=Math.max(1,Math.round(Math.min(7,+m[1])*30/7));cut()}
+  else if(m=t.match(/(?:月に?|ひと月)\s*(\d+)\s*(?:日|回)|(\d+)\s*日/)){o.d=Math.min(31,+(m[1]||m[2]));cut()}
+  else if(m=t.match(/平日/)){o.d=22;cut()}else if(m=t.match(/毎日|1日/)){o.d=30;cut()}
+  o.rest=t;return o}
+function RD(raw){let t=String(raw).normalize('NFKC').replace(/(\d),(?=\d{3})/g,'$1').replace(/[、。,]/g,' '),m;const o={rows:[]};
+  if(m=t.match(/(?:単価(?:は|が)?\s*)?(\d+(?:\.\d+)?)\s*円(?:\/?\s*kwh)?/i)){o.price=+m[1];t=t.replace(m[0],' ')}
+  const H=[...t.matchAll(ALR)];
+  if(H.length)H.forEach((h,i)=>{let k=AL[h.slice(1).findIndex(x=>x!=null)][1];if(k<0)k=season();
+    const seg=(i?'':t.slice(0,h.index)+' ')+t.slice(h.index+h[0].length,i+1<H.length?H[i+1].index:undefined),v=val(seg);
+    if(v.min==null&&(m=v.rest.match(/(?:^|\s)(\d+(?:\.\d+)?)(?:\s|$)/))&&+m[1]>0&&+m[1]<=24)v.min=Math.round(m[1]*60);
+    o.rows.push(mk(k,v))});
+  else{const v=val(t),n=v.rest.replace(/(^|\s)[をにでのはと](?=\s|$)/g,' ').replace(/\s+/g,' ').trim();
+    if(v.w)o.rows.push(Object.assign(mk(-1,{...v,min:v.min||0,n:/^[\d\s.]*$/.test(n)?'':n.slice(0,30)}),{ph:undefined}));else if(n&&!/^[\d\s.]*$/.test(n))o.no=n}
+  return o}
+function put(rows,price){const s0=JSON.stringify(state),free=state.rows.filter(r=>!blank(r));let msg='';
+  if(free.length+rows.length>MAX){toast('家電は10個までです。いらない家電を消してから足してください');return false}
+  if(price)state.price=String(price);else if(!num(state.price)&&rows.length){state.price='31';msg='（単価は目安の31円）'}
+  $('price').value=state.price;if(rows.length)state.rows=free.concat(rows);
+  opened=rows.length===1&&!num(rows[0].h)&&!num(rows[0].m)?state.rows.length-1:-1;save();render();
+  toast(rows.length?rows.map(r=>r.n||'家電').join('・')+' を足しました'+msg:'単価を'+price+'円にしました',s0);return true}
+function go(){const t=$('tx').value;if(!t.trim())return;const o=RD(t);
+  if(!o.rows.length&&!o.price){toast(o.no?`「${o.no.slice(0,12)}」のW数がわかりません。「${o.no.slice(0,12)} 300W 8時間」のように書いてください`:'家電の名前か、W数を書いてください');return}
+  if(put(o.rows,o.price)){$('tx').value='';$('tx').blur()}}
+// 上の答え
+function top1(){const p=num(state.price),res=state.rows.map(r=>rowCalc(r,p)),a=$('ab'),mon=res.reduce((x,c)=>x+c.mon,0),has=p&&res.some(c=>c.w&&c.h);
+  state.rows.forEach((r,i)=>{const c=res[i],e=$('a'+i);if(!e)return;e.innerHTML=`<b>${esc(r.n||'家電'+(i+1))}</b><small>${c.w?c.w.toLocaleString()+'W':'W数がまだ'}・${c.h?hm(c.h):'時間がまだ'}・${c.d>=30?'毎日':'月'+c.d+'日'}</small>`;$('y'+i).textContent=p&&c.w&&c.h?yen(c.mon):'';
+    e.closest('.ap').querySelectorAll('[data-dd]').forEach(b=>b.classList.toggle('on',+b.dataset.dd===c.d))});
+  a.className='ab'+(has?'':' w');
+  if(!has){a.textContent=state.rows.every(blank)?'使っている家電を1つ足すと、ここに出ます':!p?'下で電気料金の単価を入れてください':'W数と時間を入れると、ここに出ます';$('asub').textContent=''}
+  else{const day=res.reduce((x,c)=>x+c.day,0);a.innerHTML=yen(mon)+`<small>1年 ${yen(mon*12)}</small>`;
+    let t='';const k=res.reduce((x,c,i)=>c.mon>res[x].mon?i:x,0),c=res[k],nm=state.rows[k].n||'家電'+(k+1);
+    if(c.mon){const many=res.filter(x=>x.mon).length>1;if(many)t=`いちばんは${nm}（${Math.round(c.mon/mon*100)}%）。`;
+      if(c.h>=2&&c.h<24)t+=`${many?'':nm+'を'}1日1時間へらすと、1か月で約${yen(c.hour*c.d)}安くなります`}
+    $('asub').textContent=t}
+  $('ps').textContent=p?`電気料金の単価：${p}円/kWh${p===31?'（目安）':''} を変える`:'電気料金の単価（わからなければ、目安の31円で計算します）'}
 function setPreset(i,k){const x=PRESETS[k];if(!x)return;const r=state.rows[i];r.n=x[0];r.w=String(x[1]);r.ph=x[2];}
 $('aps').addEventListener('input',e=>{const box=e.target.closest('.ap'),k=e.target.dataset.k;if(!box||!k||k==='pre')return;
   state.rows[+box.dataset.i][k]=e.target.value;save();calc()});
 $('aps').addEventListener('change',e=>{const box=e.target.closest('.ap');if(!box||e.target.dataset.k!=='pre'||e.target.value==='')return;
   setPreset(+box.dataset.i,+e.target.value);save();render()});
-$('aps').addEventListener('click',e=>{const b=e.target.closest('.del');if(!b)return;state.rows.splice(+b.closest('.ap').dataset.i,1);save();render()});
-$('add').addEventListener('click',()=>{if(state.rows.length>=MAX)return;state.rows.push({n:'',w:'',h:'',m:'',d:''});save();render();
-  const last=$('aps').lastElementChild;if(last){last.scrollIntoView({behavior:'smooth',block:'center'})}});
+$('aps').addEventListener('click',e=>{const b=e.target.closest('button'),box=e.target.closest('.ap');if(!b||!box||b.classList.contains('i'))return;const i=+box.dataset.i,r=state.rows[i];
+  if(b.classList.contains('del')){const s0=JSON.stringify(state);state.rows.splice(i,1);if(!state.rows.length)state.rows=[empty()];opened=-1;save();render();toast(`「${r.n||'家電'}」を消しました`,s0);return}
+  if(b.dataset.o){opened=opened===i?-1:i;render();return}
+  if(b.dataset.dd){r.d=b.dataset.dd;save();render();return}
+  if(b.dataset.t){let m=Math.round(num(r.h)*60+num(r.m));const up=+b.dataset.t>0,st=(up?m<60:m<=60)?5:(up?m<120:m<=120)?30:60;
+    m=Math.max(0,Math.min(1440,m+(up?st:-st)));r.h=m>=60?String(Math.floor(m/60)):'';r.m=m%60?String(m%60):'';save();
+    const a=box.querySelector('[data-k=h]'),c=box.querySelector('[data-k=m]');a.value=r.h;c.value=r.m;calc()}});
+$('add').addEventListener('click',()=>{if(state.rows.length>=MAX&&!blank(state.rows[state.rows.length-1]))return;
+  if(!blank(state.rows[state.rows.length-1]))state.rows.push(empty());opened=state.rows.length-1;save();render();
+  const last=$('aps').lastElementChild;if(last)last.scrollIntoView({behavior:'smooth',block:'center'})});
 $('price').value=state.price;
 $('price').addEventListener('input',()=>{state.price=$('price').value;save();calc()});
 $('qp').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('price').value=b.dataset.v;state.price=b.dataset.v;save();calc()});
-$('t-hy').addEventListener('click',e=>{const b=e.target.closest('.addb');if(!b)return;
-  // 最後の行が空ならそこに入れる。なければ新しく足す
-  let i=state.rows.length-1;const L=state.rows[i];
-  if(L.n||L.w||L.h||L.m||L.d){if(state.rows.length>=MAX){$('msg').className='warn';$('msg').textContent='家電は10個までです。いらない家電を消してから追加してください。';$('msg').scrollIntoView({block:'center'});return}
-    state.rows.push({n:'',w:'',h:'',m:'',d:''});i++}
-  setPreset(i,+b.dataset.p);save();render();
-  const box=$('aps').children[i];if(box){box.scrollIntoView({behavior:'smooth',block:'center'});const h=box.querySelector('[data-k=h]');if(h)setTimeout(()=>h.focus({preventScroll:true}),350)}});
+$('t-hy').addEventListener('click',e=>{const b=e.target.closest('.addb');if(b)put([mk(+b.dataset.p,{})])});
 // 結果をコピー・LINEで送る用の文
 window.btShare=()=>{const p=num(state.price);if(!p)return'';const L=[];let mon=0;
   state.rows.forEach((r,i)=>{const c=rowCalc(r,p);if(!c.w||!c.h)return;mon+=c.mon;L.push(`・${r.n||'家電'+(i+1)}（${c.w}W・${hm(c.h)}・${c.d}日）：1か月 ${yen(c.mon)}`)});
   if(!L.length)return'';return `単価 ${p}円/kWh\n`+L.join('\n')+`\n合計：1か月 ${yen(mon)}・1年 ${yen(mon*12)}`};
+$('qk').innerHTML=[[season(),'エアコン'],[2,'ドライヤー'],...(season()?[[6,'こたつ'],[7,'電気ストーブ']]:[[17,'扇風機'],[18,'除湿機']]),[3,'電子レンジ'],[10,'冷蔵庫'],[11,'テレビ'],[12,'パソコン']].map(x=>`<button type="button" data-p="${x[0]}">${x[1]}</button>`).join('');
+$('qk').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b)put([mk(+b.dataset.p,{})])});
+$('ta').addEventListener('click',go);
+$('tx').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){e.preventDefault();go()}});
+$('undo').addEventListener('click',()=>{if(!snap0)return;state=JSON.parse(snap0);snap0='';$('und').hidden=true;opened=-1;$('price').value=state.price;save();render()});
+const bill=()=>{const a=num($('bl1').value),b=num($('bl2').value);if(!a||!b){$('blo').textContent='';return}const x=Math.round(a/b*100)/100;
+  $('blo').textContent=`＝ ${x}円`+(x<15||x>80?'（数字を確かめてください）':' を入れました');$('price').value=x;state.price=String(x);save();calc()};
+$('bl1').addEventListener('input',bill);$('bl2').addEventListener('input',bill);
 render();
 </script>
 <script src="../common.js"></script>
