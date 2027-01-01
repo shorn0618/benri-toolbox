@@ -44,14 +44,27 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 .hint li{margin:.3em 0;font-size:.9rem}
 .hint li b{color:#b45309}
 .note2{font-size:.82rem;color:var(--sub);margin:6px 0 0}
+main p.lead{margin:0 0 6px}
+.res.top{position:sticky;top:0;z-index:5;background:#ecfdf5;border:2px solid #6ee7b7;padding:7px 12px 6px;margin:0 0 8px;box-shadow:0 2px 8px #0000000f}
+.res.top .big{font-size:1.55rem;line-height:1.25}.res.top .big.w{font-size:1rem;color:#475569;padding:3px 0}.res.top .sub{margin:2px 0 0;font-size:.85rem;line-height:1.5}.res.top .sub:empty{display:none}.res.top .sub br{display:none}
+.one{margin:0 0 8px}.one .lbl{margin-bottom:3px}.one input{width:100%;box-sizing:border-box;min-height:50px;font-size:1.1rem;border:2px solid #6ee7b7;border-radius:12px;padding:8px 12px;background:#fff}
+.one .got{font-size:.82rem;color:#047857;font-weight:700;margin:3px 2px 0;line-height:1.5}.one .got:empty{display:none}
+.res.top{border-radius:14px}.res.top .big{font-weight:800;color:#047857}.res.top .lb,.one .lbl{display:flex;align-items:center;gap:6px;font-size:.85rem;color:var(--sub);font-weight:700}
+.qk{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.qk button{min-height:42px}.qk [hidden]{display:none}
+.rm{list-style:none;margin:0 0 10px;padding:0}.rm li{display:flex;gap:6px;border-bottom:1px solid var(--line)}.rm button{background:none;border:0;color:var(--text);min-height:46px;padding:4px 2px;text-align:left}.rm .g{flex:1;min-width:0;display:flex;justify-content:space-between;align-items:center;gap:8px}.rm .g span{min-width:0;overflow-wrap:anywhere;font-size:.92rem}.rm .g b{flex:none;color:#047857}.rm .x{flex:none;width:44px;text-align:center;color:#64748b}
 </style>
 </head>
 <body>
 <header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
 <main>
 <div class="h1row"><h1>引っ越し初期費用の計算</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
-<p class="lead">賃貸の部屋を借りるときに払う初期費用を、家賃から計算します。敷金・礼金・仲介手数料・日割り家賃などを合計し、家賃の何か月分かもわかります。入力内容は送信されません。</p>
+<p class="lead">「家賃6万 敷1 礼1」と書くだけで、部屋を借りるときに払うお金がわかる！</p>
 
+<div class="res top" aria-live="polite"><div class="lb">初期費用の合計 <button type="button" class="i" data-tip="部屋の契約のときに払うお金の合計です。くわしい内訳は下に出ます。" aria-label="説明">i</button></div><div class="big" id="t-n">—</div><div class="sub" id="t-s"></div></div>
+<div class="one"><div class="lbl"><label for="tx">1行で書く</label> <button type="button" class="i" data-tip="「中野の部屋 家賃6万 管理費3000 敷1 礼0 仲介1 保証50% 前家賃1 火災2万 鍵1.5万 1/20入居」のように、わかる所だけ書きます。書いていない所は、今のらんの数字のまま使います。" aria-label="説明">i</button></div>
+<input id="tx" data-nosave type="text" autocomplete="off" enterkeyhint="done" maxlength="200" placeholder="例: 家賃6万 管理費3千円 敷1 礼1"><div class="got" id="got" aria-live="polite"></div></div>
+<div class="qk"><button type="button" class="ghost" id="std">よくある条件を入れる</button><button type="button" class="ghost" id="keep">この部屋を残す</button><button type="button" class="ghost" id="und" hidden>もどす</button></div>
+<ul class="rm" id="rm"></ul>
 <p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
 
 <div class="sec-t">🏠 家賃</div>
@@ -136,8 +149,8 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 </main>
 <dialog id="howto" class="help">
   <h2>かんたん使い方</h2>
-  <ol><li>家賃と管理費を入れます。</li><li>敷金・礼金・仲介手数料などを、ボタンか数字で入れます（入居日を入れると日割り家賃も出ます）。</li><li>初期費用の合計・家賃の何か月分・内訳が出ます。</li></ol>
-  <div class="tips">💡 早見表の行を押すと、その家賃ですぐ計算しなおせます。</div>
+  <ol><li>「家賃6万 敷1 礼1」のように1行で書くか、家賃と管理費を入れます。</li><li>敷金・礼金・仲介手数料などを、ボタンか数字で入れます（入居日を入れると日割り家賃も出ます）。</li><li>初期費用の合計・家賃の何か月分・内訳が出ます。</li></ol>
+  <div class="tips">💡 「この部屋を残す」で、いくつかの部屋をくらべられます。早見表の行を押すと、その家賃ですぐ計算しなおせます。</div>
   <button class="close">閉じる</button>
 </dialog>
 <footer>© べんりツール箱</footer>
@@ -206,6 +219,33 @@ function hy(){
   for(let r=30000;r<=120000;r+=10000){const c=cost(r,0,false);L.push(`<tr class="pick${r===r0?' cur':''}" data-r="${r}"><td>${(r/10000)}万円</td><td>${yen(c.sum)}</td><td>${(Math.round(c.sum/r*10)/10)}か月分</td></tr>`)}
   $('t-hy').innerHTML=L.join('');
 }
+const nk=s=>s.normalize('NFKC').replace(/(\d),(?=\d{3}(?!\d))/g,'$1').replace(/(\d+(?:\.\d+)?)万(?:(\d+)千)?(\d+)?/g,(m,a,b,c)=>String(Math.round(a*10000)+(b||0)*1000+(+c||0))).replace(/(\d+(?:\.\d+)?)千円/g,(m,a)=>a*1000+'円').replace(/[、,，。]/g,' ');
+let own=false;const setv=(id,v)=>{const el=$(id);if(el.value===String(v))return;el.value=v;own=true;el.dispatchEvent(new Event('input',{bubbles:true}));if(el.tagName==='SELECT'||el.type==='date')el.dispatchEvent(new Event('change',{bubbles:true}));own=false};
+document.querySelector('main').addEventListener('input',e=>{if(!own&&e.target.id!=='tx'&&e.target.closest('.opts')){$('tx').value='';$('got').textContent=''}});
+const AL=[['kanri','管理費|共益費|管理','y'],['shiki','敷金|敷','m'],['rei','礼金|礼','m'],['chukai','仲介手数料|仲介','m'],['hoshou','保証会社|保証料|保証','p'],['mae','前家賃','m'],['kasai','火災保険料?|火災|保険','y'],['kagi','鍵の?交換代?|カギ|鍵','y'],['gyosha','引っ?越し代?|引越代?|業者','y'],['kagu','家具・?家電|家電|家具','y'],['sonota','その他|そのほか|クリーニング代?|消毒代?|サポート代?','y'],['rent','家賃|賃料','y']];
+function rd(s){let x=nk(s).replace(/ゼロ/g,'0'),o={};const eat=(re,f)=>{x=x.replace(re,(...a)=>{const r=f(...a);return r===false?a[0]:' '})};
+  eat(/敷礼(?:金)?\s*(なし|無し|\d+(?:\.\d)?)(?:\s*[かヶケカヵ]月分?)?/,(m,a)=>{o.shiki=o.rei=+a||0});
+  eat(/(?:(\d{4})\s*[\/.年-]\s*)?(\d{1,2})\s*[\/月]\s*(\d{1,2})日?(?:に|から)?\s*(?:入居)?/,(m,y,a,b)=>{const n=new Date(),t=new Date(n.getFullYear(),n.getMonth(),n.getDate());let Y=y?+y:n.getFullYear(),q=new Date(Y,a-1,b);if(!y&&q<t)q=new Date(++Y,a-1,b);if(q.getMonth()!==a-1)return false;o.nyukyo=Y+'-'+String(a).padStart(2,'0')+'-'+String(b).padStart(2,'0')});
+  for(const[k,w,u]of AL)eat(new RegExp('(?:'+w+')[はがの:\\s]*(?:(なし|無し)|(\\d+(?:\\.\\d+)?)\\s*(円|%|[かヶケカヵ]月分?)?)'),(m,z,a,un)=>{let v=z?0:+a;if(u==='m'&&(un==='円'||v>12)){const r=o.rent||+(/(?:家賃|賃料)[はがの:\s]*(\d+)/.exec(nk(s))||[])[1]||num('rent');if(!r)return false;v=Math.round(v/r*100)/100;if(k==='chukai')v=Math.round(a/1.1/r*100)/100}if(u==='p'&&un!=='%'&&un!=='円'&&v<=3&&un)v*=100;if(u==='p'&&(un==='円'||v>300))return false;o[k]=v});
+  if(o.rent===undefined)eat(/(?<!\d)(\d{5,7})\s*円?/,(m,a)=>{o.rent=+a});
+  o.nm=x.replace(/入居|円/g,' ').replace(/(?:^|\s)[はがの:]+(?=\s|$)/g,' ').replace(/\s+/g,' ').trim().slice(0,20);if(/^\d*$/.test(o.nm))o.nm='';return o}
+const LB={rent:['家賃','円'],kanri:['管理費','円'],shiki:['敷金','か月'],rei:['礼金','か月'],chukai:['仲介','か月'],hoshou:['保証','%'],mae:['前家賃','か月'],kasai:['火災','円'],kagi:['鍵','円'],sonota:['そのほか','円'],gyosha:['引っ越し代','円'],kagu:['家具','円']};
+let nm='',B=null;const snap=()=>Object.fromEntries(IDS.map(i=>[i,$(i).value])),load=v=>IDS.forEach(i=>setv(i,v[i]||''));
+$('tx').addEventListener('input',()=>{const s=$('tx').value;if(!s.trim()){$('got').textContent='';B=null;nm='';return}if(!B)B=snap();const o=rd(s),k=Object.keys(LB).filter(i=>o[i]!==undefined);nm=o.nm;load({...B,...Object.fromEntries(IDS.filter(i=>o[i]!==undefined).map(i=>[i,String(o[i])]))});
+  $('got').textContent=k.length||o.nyukyo?'読みとり: '+[o.nm?'「'+o.nm+'」':'',...k.map(i=>LB[i][0]+(LB[i][1]==='円'?yen(o[i]):o[i]+LB[i][1])),o.nyukyo?o.nyukyo.slice(5).replace('-','/')+'入居':''].filter(Boolean).join('・'):'「家賃6万 敷1 礼1」のように書いてください。'});
+document.querySelector('main').addEventListener('input',e=>{if(!own&&e.target.id!=='tx')B=null});
+function top1(){const r=num('rent'),c=cost(r,num('kanri'),true),ex=num('gyosha')+num('kagu');$('t-n').textContent=c.sum?yen(c.sum):'—';$('t-s').textContent=c.sum?[r?`家賃の${Math.round(c.sum/r*10)/10}か月分`:'',ex?`引っ越し全体 ${yen(c.sum+ex)}`:''].filter(Boolean).join('・'):'家賃と、敷金・礼金などを入れると出ます。'}
+document.querySelector('main').addEventListener('input',top1);document.querySelector('main').addEventListener('change',top1);addEventListener('load',top1);
+// よくある条件と、残した部屋
+let U=null;const undo=f=>{U=f;$('und').hidden=false};$('und').addEventListener('click',()=>{if(U){U();U=null;$('und').hidden=true}});
+const clr=()=>{$('tx').value='';$('got').textContent='';B=null};
+$('std').addEventListener('click',()=>{const v=snap();undo(()=>{clr();load(v)});clr();const d={shiki:1,rei:1,chukai:1,hoshou:50,mae:1,kasai:20000,kagi:16500};for(const k in d)if($(k).value==='')setv(k,d[k]);$('got').textContent='空いていた所に、よくある条件（敷金1・礼金1・仲介1・保証50%・前家賃1・火災2万・鍵1.65万）を入れました。物件に合わせて直してください。'});
+const KEY='benri-hikkoshi-v1',memoOff=()=>{try{return localStorage.getItem('bt-memo-off')==='1'}catch(e){return false}};let RM=[];try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&Array.isArray(v.r)&&!memoOff())RM=v.r.filter(x=>x&&x.v&&typeof x.v==='object').slice(0,8)}catch(e){}
+const svr=()=>{if(memoOff())return;try{localStorage.setItem(KEY,JSON.stringify({r:RM}))}catch(e){}};
+function rooms(){const mn=Math.min(...RM.map(x=>x.s));$('rm').replaceChildren(...RM.map((x,i)=>{const l=document.createElement('li'),g=document.createElement('button'),q=document.createElement('button'),s=document.createElement('span'),b=document.createElement('b');g.type=q.type='button';g.className='g';q.className='x';s.textContent=x.n;b.textContent=(RM.length>1&&x.s===mn?'👑 ':'')+yen(x.s);g.append(s,b);g.onclick=()=>{const v=snap();undo(()=>{clr();load(v)});clr();load(x.v);nm=x.n};q.textContent='✕';q.setAttribute('aria-label',x.n+'を消す');q.onclick=()=>{const o=RM.slice();undo(()=>{RM=o;svr();rooms()});RM.splice(i,1);svr();rooms()};l.append(g,q);return l}))}
+$('keep').addEventListener('click',()=>{const r=num('rent'),c=cost(r,num('kanri'),true);if(!c.sum){$('got').textContent='家賃を入れてから押してください。';return}const o=RM.slice();let n=nm||'家賃'+(r/10000).toLocaleString('ja-JP',{maximumFractionDigits:2})+'万円の部屋';const same=RM.findIndex(x=>x.n===n);if(same<0&&RM.length>=8){$('got').textContent='残せるのは8つまでです。いらない部屋を✕で消してください。';return}
+  const it={n,s:c.sum,v:snap()};if(same>=0&&JSON.stringify(RM[same].v)!==JSON.stringify(it.v)&&!nm){let k=2;while(RM.some(x=>x.n===n+k))k++;it.n=n+k;RM.push(it)}else if(same>=0)RM[same]=it;else RM.push(it);undo(()=>{RM=o;svr();rooms()});svr();rooms();$('got').textContent='「'+it.n+'」を残しました。次の部屋の家賃を書くと、くらべられます。'});
+rooms();
 const fire=el=>{el.dispatchEvent(new Event('input',{bubbles:true}))};
 IDS.forEach(id=>$(id).addEventListener('input',calc));
 $('nyukyo').addEventListener('change',calc);
