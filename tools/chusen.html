@@ -7,7 +7,7 @@
 <meta name="description" content="名前を入れてボタンを押すだけで、当選者をランダムに決める無料の抽選ツール。発表の順番決め、班・チーム分けにも使えます。重複なしで公平、登録不要。入力した名前はブラウザ内だけで処理し、送信・保存しません。">
 <link rel="stylesheet" href="../style.css">
 <style>
-#names{min-height:160px}
+#names{min-height:104px}
 .lbl{display:flex;align-items:center;gap:6px;font-weight:700;margin:0 0 6px}
 .cnt{color:var(--sub);font-size:.9rem;margin:4px 0 10px}
 .btns{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 14px}
@@ -35,6 +35,13 @@
 .hist ol{margin:0;padding-left:1.6em}.hist li{padding:4px 0;overflow-wrap:anywhere}
 .kj{font-size:.92rem;line-height:1.7}
 .smsg{color:var(--sub);font-size:.9rem;margin:6px 0 0;min-height:1.2em}
+#sg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:12px 0 8px}#sg button{min-height:48px;padding:4px;background:var(--card);color:var(--text);border:1px solid var(--line);font-weight:700;font-size:.88rem;line-height:1.3}#sg [aria-pressed=true]{background:#be185d;color:#fff;border-color:#be185d}
+.qn{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}.qn button{min-height:44px;padding:4px 14px;background:var(--card);color:#be185d;border:1px solid #fbcfe8;font-weight:700}.qn [aria-pressed=true]{background:#fce7f3;border-color:#be185d}.qn[hidden]{display:none}
+#draw{min-height:54px;font-size:1.08rem;flex:1 1 12em}
+#ofb{width:100%;min-height:46px;margin:8px 0 0}
+.fold{margin:6px 0}.fold>summary{cursor:pointer;font-weight:700;font-size:.9rem;padding:9px 0}
+.lists .chip button{min-height:44px;min-width:44px}
+#und{position:fixed;left:12px;right:12px;bottom:14px;z-index:40;max-width:560px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:8px;background:#1e293b;color:#fff;border-radius:12px;padding:6px 6px 6px 14px;font-size:.92rem;font-weight:700;box-shadow:0 4px 16px #0004}#und[hidden]{display:none}#und span{min-width:0;overflow-wrap:anywhere}#und button{flex:none;min-height:42px;background:#fff;color:#1e293b}
 </style>
 </head>
 <body>
@@ -44,24 +51,28 @@
 <p class="lead">名前を入れてボタンを押すだけで、当選者をランダムに決めます。発表の順番決めや、班・チーム分けにも使えます。</p>
 
 <p class="note" style="margin:0 0 8px;color:var(--sub);font-size:.9rem">※入力しなかった項目は「0」として計算します。</p>
-<p class="lbl">参加者の名前 <button type="button" class="i" data-tip="くじに参加する人の名前を入れます。1行に1人、またはカンマ（,）・読点（、）で区切ってもOK。1行だけのときはスペース区切りでも読み取ります（「さとう たろう」のように名字と名前の間にスペースを入れたいときは、1行に1人で書いてください）。LINEやメモからそのまま貼り付けられます。番号でも大丈夫です。" aria-label="説明">i</button></p>
-<textarea id="names" placeholder="例&#10;さとう&#10;すずき&#10;たかはし&#10;たなか"></textarea>
+<p class="lbl">参加者の名前 <button type="button" class="i" data-tip="くじに参加する人の名前を入れます。1行に1人、またはカンマ（,）・読点（、）で区切ってもOK。1行だけのときはスペース区切りでも読み取ります（「さとう たろう」のように名字と名前の間にスペースを入れたいときは、1行に1人で書いてください）。LINEやメモからそのまま貼り付けられます。「1〜40」と書けば、出席番号のように40人分になります。" aria-label="説明">i</button></p>
+<textarea id="names" placeholder="例: さとう すずき たかはし&#10;（「1〜40」なら出席番号40人分）"></textarea>
 <p class="cnt">参加者：<b id="num">0</b> 人 <button type="button" class="i" data-tip="読み取った名前の数です。空の行は数えません。同じ名前が2回あると、別の人として2人に数えます（くじの本数を増やしたいときに使えます）。" aria-label="説明">i</button></p>
 
 <div class="saved">
   <p class="lbl">保存したメンバー <button type="button" class="i" data-tip="よく使うメンバー（ゼミの班、サークル、家族など）を名前つきで保存しておき、次からはボタンをワンタップするだけで参加者の欄に呼び出せます。保存先はこのスマホ（パソコン）のブラウザの中だけで、インターネットには送りません。最大20組まで。" aria-label="説明">i</button></p>
+  <div class="lists" aria-label="保存したメンバーの一覧"></div>
+  <details class="fold"><summary>＋ 今のメンバーを保存する</summary>
   <div class="saverow">
     <input class="lname" type="text" maxlength="20" placeholder="例 ゼミの班" aria-label="メンバーの名前">
     <button type="button" class="ghost save">💾 今のメンバーを保存</button>
     <button type="button" class="i" data-tip="左の欄にメンバーの呼び名（例：ゼミの班）を入れて押すと、いま参加者の欄にある名前をまとめて保存します。呼び名を空にすると「メンバー1」のように自動で名前を付けます。同じ呼び名で保存すると、新しい内容に上書きします。" aria-label="説明">i</button>
   </div>
-  <div class="lists" aria-label="保存したメンバーの一覧"></div>
+  </details>
   <p class="smsg" aria-live="polite"></p>
-  <p class="cnt" style="margin:4px 0 0">ボタンをタップで呼び出し、✕で削除 <button type="button" class="i" data-tip="「ゼミの班（5人）」のようなボタンをタップすると、参加者の欄がそのメンバーに入れかわります（今の欄の内容は消えるので注意）。✕を1回押すと赤くなり、もう1回押すと削除します。" aria-label="説明">i</button></p>
+  <p class="cnt" style="margin:4px 0 0">ボタンをタップで呼び出し、✕で削除 <button type="button" class="i" data-tip="「ゼミの班（5人）」のようなボタンをタップすると、参加者の欄がそのメンバーに入れかわります（まちがえたら「もどす」で前の内容にもどせます）。✕を1回押すと赤くなり、もう1回押すと削除します。" aria-label="説明">i</button></p>
 </div>
 
+<div id="sg" role="group" aria-label="決めかた"><button type="button" data-v="pick">当たりを<br>えらぶ</button><button type="button" data-v="order">全員の<br>順番</button><button type="button" data-v="group">グループ<br>分け</button></div>
+<div class="qn" id="qw"></div><div class="qn" id="qg"></div>
 <div class="opts">
-  <label>決めかた
+  <label id="l-mode" hidden>決めかた
     <select id="mode"><option value="pick">当選者を選ぶ</option><option value="order">全員の順番を決める</option><option value="group">グループに分ける</option></select>
     <button type="button" class="i" data-tip="「当選者を選ぶ」は指定した人数だけ当たりを出します。「全員の順番を決める」は発表順などを1番から最後まで決めます。「グループに分ける」は班やチームにできるだけ同じ人数で分けます。" aria-label="説明">i</button></label>
   <label id="l-win">当選人数
@@ -74,17 +85,18 @@
     <input id="pz" type="text" maxlength="20" placeholder="例 1等" style="flex:1;min-width:8em">
     <button type="button" class="i" data-tip="「1等」「お菓子セット」のように名前をつけると、結果と下の「これまでの結果」にいっしょに出ます。空欄でも抽選できます。" aria-label="説明">i</button></label>
   <label id="l-rm"><input type="checkbox" id="rm"> 当たった人を次の抽選から外す
-    <button type="button" class="i" data-tip="オンにすると、抽選のあとに当たった人の名前を一覧から消します。1等・2等・3等のように、何回か続けて抽選するときに便利です。" aria-label="説明">i</button></label>
+    <button type="button" class="i" data-tip="オンにすると、抽選のあとに当たった人の名前を一覧から外します。外した人は「外した人をもどす」でいつでももどせます。1等・2等・3等のように、何回か続けて抽選するときに便利です。" aria-label="説明">i</button></label>
 </div>
 
 <div class="btns">
   <button id="draw">🎲 抽選する</button>
   <button id="copy" class="ghost">結果をコピー</button>
 </div>
+<button type="button" class="ghost" id="ofb" hidden></button>
 <p class="lbl">結果 <button type="button" class="i" data-tip="抽選の結果です。ボタンを押すたびに、新しくくじを引き直します。上から順に1番目・2番目…です。" aria-label="説明">i</button></p>
 <div id="roll">―</div>
 <div id="res"></div>
-<div class="hist" id="hist" hidden><p class="lbl">これまでの結果 <button type="button" class="i" data-tip="このページを開いてから行った「当選者を選ぶ」の結果です。1等、2等、3等と続けて抽選したときに、まとめて見返せます。ページを閉じると消えます。" aria-label="説明">i</button></p><ol id="hl"></ol>
+<div class="hist" id="hist" hidden><p class="lbl">これまでの結果 <button type="button" class="i" data-tip="「当選者を選ぶ」の結果です。1等、2等、3等と続けて抽選したときに、まとめて見返せます。この端末の中だけに、新しいほうから30回分残ります。" aria-label="説明">i</button></p><ol id="hl"></ol>
 <div class="btns" style="margin:8px 0 0"><button type="button" class="ghost" id="hcp">全部コピー</button><button type="button" class="ghost" id="hcl">記録を消す</button></div></div>
 <p class="kj">🎪 みんなで画面を見ながら盛り上がりたいときは、<a href="kuji.html">くじ引きセット</a>へ。あみだくじ・席替え・ビンゴも可能です。</p>
 
@@ -103,25 +115,42 @@
 </main>
 <dialog id="howto" class="help">
   <h2>かんたん使い方</h2>
-  <ol><li>参加者の名前を1行に1人ずつ入れます（貼り付けOK）。保存したメンバーがあれば、ボタンをタップで呼び出せます。</li><li>「決めかた」と当選人数（またはグループの数）を決めます。</li><li>「🎲 抽選する」を押すと結果が出ます。「結果をコピー」でLINEに貼れます。</li></ol>
+  <ol><li>名前を続けて書くか貼りつけます。「1〜40」なら番号で40人分です。</li><li>「当たりをえらぶ」「全員の順番」「グループ分け」を選び、人数のボタンを押します。</li><li>大きいボタンを押すと結果が出ます。「結果をコピー」でLINEに貼れます。</li></ol>
   <div class="tips">💡 続けて抽選するときは「当たった人を次の抽選から外す」をオンにすると便利です。いつものメンバーは「💾 今のメンバーを保存」で次から一瞬で呼び出せます。</div>
   <button class="close">閉じる</button>
 </dialog>
+<div id="und" hidden role="status"><span id="ut"></span><button type="button" id="ub">もどす</button></div>
 <footer>© べんりツール箱</footer>
 <script>
 const $=id=>document.getElementById(id);
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 function rint(n){const a=new Uint32Array(1);const lim=Math.floor(0x100000000/n)*n;let x;do{crypto.getRandomValues(a);x=a[0]}while(x>=lim);return x%n}
 function shuffle(arr){const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=rint(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
-function names(){const v=$('names').value.trim();const sep=/[\n,，、\t]/.test(v)?/[\n,，、\t]+/:/[ 　]+/;return v.split(sep).map(s=>s.trim()).filter(Boolean)}
+function names(){const v=$('names').value.trim();const r=v.normalize('NFKC').match(/^(\d{1,4})\s*(?:番)?\s*(?:〜|~|-|から)\s*(\d{1,4})\s*(?:番|まで)*$/);if(r){let a=+r[1],b=+r[2];if(a>b)[a,b]=[b,a];if(b-a<500)return Array.from({length:b-a+1},(_,i)=>String(a+i))}const sep=/[\n,，、\t]/.test(v)?/[\n,，、\t]+/:/[ 　]+/;return v.split(sep).map(s=>s.trim()).filter(Boolean)}
 function intv(id){const v=Math.floor(Number($(id).value));return isFinite(v)&&v>0?v:0}
 let lastText='';
+/* 外した人と、これまでの結果（この端末の中だけ） */
+const V='benri-chusen-v1';let off=[];const hist=[];
+try{const o=JSON.parse(localStorage.getItem(V));if(o){if(Array.isArray(o.off))off=o.off.map(String);if(Array.isArray(o.h))o.h.slice(-30).forEach(x=>{if(x&&Array.isArray(x.n))hist.push({p:String(x.p||''),n:x.n.map(String)})})}}catch(e){}
+function keep(){if(hist.length>30)hist.splice(0,hist.length-30);try{if(localStorage.getItem('bt-memo-off')==='1')return;localStorage.setItem(V,JSON.stringify({off,h:hist}))}catch(e){}}
+let bk=null,ut0;function toast(m,f){bk=f;$('ut').textContent=m;$('und').hidden=false;clearTimeout(ut0);ut0=setTimeout(()=>$('und').hidden=true,7000)}
+const setNames=v=>{$('names').value=v;$('names').dispatchEvent(new Event('input',{bubbles:true}))};
 function upd(){
   $('num').textContent=names().length;
   const m=$('mode').value;
   $('l-win').hidden=m!=='pick';$('l-grp').hidden=m!=='group';$('l-rm').hidden=$('l-pz').hidden=m!=='pick';
-  $('draw').textContent=m==='pick'?'🎲 抽選する':m==='order'?'🎲 順番を決める':'🎲 グループに分ける';
+  const k=intv('win'),g=intv('grp'),N=names().length;
+  $('draw').textContent=m==='pick'?(k?'🎲 '+k+'人を決める':'🎲 抽選する'):m==='order'?'🎲 順番を決める':g?'🎲 '+g+'組に分ける':'🎲 グループに分ける';
+  document.querySelectorAll('#sg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===m));
+  $('qw').hidden=m!=='pick';$('qg').hidden=m!=='group';
+  $('qw').innerHTML=[1,2,3,5].map(x=>`<button type="button" data-n="${x}" aria-pressed="${x===k}">${x}人</button>`).join('');
+  $('qg').innerHTML=[2,3,4].map(x=>`<button type="button" data-n="${x}" aria-pressed="${x===g}">${x}組</button>`).join('')+(N>3?[3,4,5].filter(x=>x<N).map(x=>`<button type="button" data-n="${Math.ceil(N/x)}">${x}人ずつ</button>`).join(''):'');
+  $('ofb').hidden=!off.length;$('ofb').textContent='外した'+off.length+'人をもどす（'+off.slice(0,3).join('、')+(off.length>3?'…':'')+'）';
 }
+$('ub').onclick=()=>{$('und').hidden=true;const f=bk;bk=null;if(f)f()};
+$('sg').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('mode').value=b.dataset.v;$('mode').dispatchEvent(new Event('change',{bubbles:true}))};
+for(const [q,i] of [['qw','win'],['qg','grp']]){$(q).onclick=e=>{const b=e.target.closest('button');if(!b)return;$(i).value=b.dataset.n;$(i).dispatchEvent(new Event('input',{bubbles:true}))};$(i).addEventListener('input',upd)}
+$('ofb').onclick=()=>{const o=off;off=[];const L=names().concat(o);setNames(L.join('\n'));keep();upd()};
 function show(html,text){$('res').innerHTML=html;lastText=text}
 function draw(){
   const list=names(),m=$('mode').value;
@@ -129,11 +158,11 @@ function draw(){
   let out;
   if(m==='pick'){
     const k=intv('win');
-    if(!k){$('roll').textContent='―';show('<p class="msg">当選人数が0人です。1以上の数を入れてください。</p>','');return}
+    if(!k){$('roll').textContent='―';show('<p class="msg">何人当たりにするか、上の「1人」「2人」などのボタンを押してください。</p>','');return}
     out=shuffle(list).slice(0,Math.min(k,list.length));
   }else if(m==='group'){
     const g=intv('grp');
-    if(!g){$('roll').textContent='―';show('<p class="msg">グループの数が0です。1以上の数を入れてください。</p>','');return}
+    if(!g){$('roll').textContent='―';show('<p class="msg">いくつに分けるか、上の「2組」「4人ずつ」などのボタンを押してください。</p>','');return}
     out=shuffle(list);
   }else out=shuffle(list);
   animate(list,()=>finish(list,out,m));
@@ -145,13 +174,13 @@ function animate(list,done){
 }
 function finish(list,out,m){
   if(m==='pick'){
-    const pz=$('pz').value.trim();$('roll').textContent='🎉 '+(pz?pz+'：':'')+out.join('、');hist.push({p:pz,n:out});drawHist();
+    const pz=$('pz').value.trim();$('roll').textContent='🎉 '+(pz?pz+'：':'')+out.join('、');hist.push({p:pz,n:out});drawHist();setTimeout(keep);
     let h='<ol>'+out.map(n=>`<li>${esc(n)}</li>`).join('')+'</ol>';
     if(intv('win')>list.length)h+='<p class="msg">当選人数が参加者より多いので、全員が当たりです。</p>';
     show(h,'【'+(pz||'抽選結果')+'】\n'+out.map((n,i)=>`${i+1}. ${n}`).join('\n'));
     if($('rm').checked){
-      const left=list.slice();out.forEach(n=>{const i=left.indexOf(n);if(i>=0)left.splice(i,1)});
-      $('names').value=left.join('\n');upd();
+      const left=list.slice();out.forEach(n=>{const i=left.indexOf(n);if(i>=0)left.splice(i,1)});off=off.concat(out);
+      setNames(left.join('\n'));
     }
   }else if(m==='order'){
     $('roll').textContent='1番は '+out[0];
@@ -165,10 +194,10 @@ function finish(list,out,m){
     show(h,'【グループ分け】\n'+gs.map((a,i)=>`グループ${i+1}：${a.join('、')}`).join('\n'));
   }
 }
-// これまでの結果（ページを開いているあいだだけ）
-const hist=[],hline=(x,i)=>(x.p||(i+1)+'回目')+'：'+x.n.join('、');
+// これまでの結果
+const hline=(x,i)=>(x.p||(i+1)+'回目')+'：'+x.n.join('、');
 function drawHist(){$('hist').hidden=!hist.length;$('hl').innerHTML=hist.map((x,i)=>`<li>${esc(hline(x,i))}</li>`).join('')}
-$('hcl').onclick=()=>{hist.length=0;drawHist()};
+$('hcl').onclick=()=>{const o=hist.slice();hist.length=0;drawHist();keep();toast('これまでの結果を消しました',()=>{hist.push(...o);drawHist();keep()})};drawHist();
 $('hcp').onclick=async()=>{const b=$('hcp');try{await navigator.clipboard.writeText('【抽選結果】\n'+hist.map(hline).join('\n'));b.textContent='コピーしました'}catch(e){b.textContent='コピーできませんでした'}setTimeout(()=>b.textContent='全部コピー',1500)};
 $('copy').onclick=async()=>{const b=$('copy');if(!lastText){b.textContent='まだ結果がありません';setTimeout(()=>b.textContent='結果をコピー',1500);return}
   try{await navigator.clipboard.writeText(lastText);b.textContent='コピーしました'}catch{b.textContent='コピーできませんでした'}
@@ -187,7 +216,7 @@ $('draw').onclick=draw;upd();
     a.forEach((it,i)=>{
       const c=document.createElement('span');c.className='chip';
       const b=document.createElement('button');b.type='button';b.textContent=`${it.n}（${it.m.length}人）`;
-      b.onclick=()=>{$('names').value=it.m.join('\n');upd();$('names').dispatchEvent(new Event('input',{bubbles:true}));
+      b.onclick=()=>{const ov=$('names').value,oo=off;off=[];keep();$('names').value=it.m.join('\n');upd();if(ov.trim()&&ov!==$('names').value)toast('「'+it.n+'」に入れかえました',()=>{off=oo;keep();setNames(ov);say('')});$('names').dispatchEvent(new Event('input',{bubbles:true}));
         $('roll').textContent='―';show('','');say(`「${it.n}」の${it.m.length}人を呼び出しました`)};
       const d=document.createElement('button');d.type='button';d.className='del';d.textContent='✕';d.setAttribute('aria-label',it.n+'を削除');
       d.onclick=()=>{if(!d.classList.contains('warn')){lists.querySelectorAll('.del.warn').forEach(x=>{x.classList.remove('warn');x.textContent='✕'});
