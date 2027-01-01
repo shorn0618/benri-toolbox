@@ -59,14 +59,45 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 .tw tr.done td{color:#94a3b8}
 .tips2{margin:10px 0 0;padding-left:1.2em;font-size:.9rem;line-height:1.7}
 .tips2:empty{display:none}
+#d-big{font-size:1.5rem;font-weight:800;color:#0369a1;line-height:1.35;margin:0}#d-big small{font-size:.9rem;font-weight:600;color:var(--sub)}#d-m{margin:8px 0 12px}
+.cups button{min-height:52px}
+#my{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}#my:empty{display:none}#my li{display:flex;gap:6px}#my button{background:#fff;color:#be185d;border:1px solid #fbcfe8;font-weight:700;min-height:46px;overflow-wrap:anywhere}#my [data-ml]{flex:1;min-width:0;text-align:left}#my [data-rm]{flex:none;width:46px;padding:0;color:#64748b;border-color:var(--line)}
+.own input,.own button#ownadd{min-height:46px}.own .i{padding:0}#undo{min-height:44px}
+#ld>summary,#sd>summary{cursor:pointer;font-weight:700;font-size:.92rem;padding:8px 0}#sd{margin:14px 0}#sd .opts{border:0;padding:0;margin:0}.log li button{min-height:40px;min-width:52px}
+#wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center;font-size:.72rem;color:var(--sub)}#wk .b{height:70px;display:flex;align-items:flex-end}#wk .b i{display:block;width:100%;background:#38bdf8;border-radius:5px 5px 0 0}#wk .ok i{background:#10b981}#wk b{display:block;color:var(--text);font-size:.72rem}
+#swn{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 0;background:#fefce8;border:1px solid #fde68a;border-radius:12px;padding:8px 12px;font-size:.88rem}#swn[hidden]{display:none}#swn button{min-height:42px;background:#fff;color:#92400e;border:1px solid #fde68a;font-weight:700}
+#und{position:fixed;left:12px;right:12px;bottom:14px;z-index:40;max-width:560px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:8px;background:#1e293b;color:#fff;border-radius:12px;padding:6px 6px 6px 14px;font-size:.92rem;font-weight:700;box-shadow:0 4px 16px #0004}#und[hidden]{display:none}#und span{min-width:0;overflow-wrap:anywhere}#und button{flex:none;min-height:42px;background:#fff;color:#1e293b}
 </style>
 </head>
 <body>
 <header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
 <main>
 <div class="h1row"><h1>1日に飲む水の量</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
-<p class="lead">1日に飲む水のめやす（約1.2リットル）に、運動や暑さでかいた汗の分を足して、今日飲む量を出します。飲んだ量をボタンで記録すると、あと何mlかがわかります。入力内容は送信されません。</p>
+<p class="lead">飲んだらボタンを押すだけで、今日あと何mlかがわかります。めやすは1日に約1.2リットルです。</p>
 
+<p id="msg" aria-live="polite"></p>
+
+<h2 class="sub">今日飲んだ量の記録 <button type="button" class="i" data-tip="飲んだらボタンを押して記録します。今日の合計と、目標まであと何mlかが出ます。記録はこの端末の中だけに保存し、日付が変わると新しい日になります。" aria-label="説明">i</button></h2>
+<div class="box">
+  <p id="d-big"></p>
+  <div class="meter" id="d-m"><i style="width:0"></i><b id="d-pace" hidden></b></div>
+  <div class="cups">
+    <button type="button" data-ml="200">🥛 コップ1杯<small>200ml</small></button>
+    <button type="button" data-ml="150">🍵 湯のみ1杯<small>150ml</small></button>
+    <button type="button" data-ml="350">🥤 小さいペットボトル<small>350ml</small></button>
+    <button type="button" data-ml="500">🧴 ペットボトル<small>500ml</small></button>
+  </div>
+  <ul id="my"></ul>
+  <div class="own"><input id="ownml" type="text" maxlength="30" autocomplete="off" enterkeyhint="done" placeholder="例: 水筒 600" aria-label="ほかの量" data-nosave><button type="button" id="ownadd">足す</button> <button type="button" class="i" data-tip="「300」「1.5L」のように書いて「足す」を押します。「水筒 600」のように名前も書くと、次からはボタンになります（6こまで）。水筒やマグカップの量は、目もりや容器の表示で確かめてください。" aria-label="説明">i</button></div>
+  <p id="d-txt">飲んだらボタンを押してください。</p>
+  <div class="lbtn" style="margin-bottom:4px"><button type="button" id="undo">1つ取り消す</button></div>
+  <details id="ld"><summary id="ls">今日の記録を見る</summary><ul class="log" id="log"></ul>
+  <div class="lbtn"><button type="button" id="reset">今日の記録を消す</button></div></details>
+</div>
+
+<div id="wkb" hidden><h2 class="sub">この1週間 <button type="button" class="i" data-tip="この7日間に飲んだ量です。目標にとどいた日は緑になります（いまの目標でくらべています）。記録はこの端末の中だけに90日分残ります。" aria-label="説明">i</button></h2><div class="box"><div id="wk"></div></div></div>
+<div id="swn" hidden><span>運動でかいた汗の分も、目標に入っています。</span><button type="button" id="swx">今日は汗なしにする</button></div>
+<details id="sd" class="box"><summary id="ss">目標・汗の量・起きる時刻を変える</summary>
 <p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
 
 <div class="opts">
@@ -87,12 +118,11 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
       <div class="tm"><input id="bed" type="time"></div></div>
   </div>
 </div>
+</details>
 
 <div class="res" id="res"><div class="lb">今日飲む量のめやす <button type="button" class="i" data-tip="食事にふくまれる水分とは別に、飲みものとしてとる量のめやすです。基本の約1.2リットルに、汗で出た分の7〜8割（多いほうの8割）を足しています。" aria-label="説明">i</button></div>
   <div class="big" id="r-big">—</div><div class="sub" id="r-sub"></div>
 </div>
-<p id="msg" aria-live="polite"></p>
-
 <div class="stats">
   <div class="stat"><div class="n" id="s-base">—</div><div class="l">基本の飲み水 <button type="button" class="i" data-tip="ふつうに過ごす日に、飲みものとしてとりたい量のめやす（約1.2リットル）です。食事の水分（約1リットル）と体の中でできる水（約0.3リットル）は別です（環境省「熱中症環境保健マニュアル」）。" aria-label="説明">i</button></div></div>
   <div class="stat"><div class="n" id="s-sweat">—</div><div class="l">汗の量 <button type="button" class="i" data-tip="運動の前の体重−後の体重＋運動中に飲んだ量です。体重1kgの減りは、水分約1リットルとして計算しています。" aria-label="説明">i</button></div></div>
@@ -100,21 +130,6 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
   <div class="stat"><div class="n" id="s-cup">—</div><div class="l">コップ何杯分 <button type="button" class="i" data-tip="今日飲む量を、コップ1杯＝200mlで何杯分かにしたものです。" aria-label="説明">i</button></div></div>
   <div class="stat"><div class="n" id="s-hour">—</div><div class="l">1時間あたり <button type="button" class="i" data-tip="起きている時間で今日飲む量をわった、1時間あたりの量です。起きる時刻と寝る時刻を入れると出ます。" aria-label="説明">i</button></div></div>
   <div class="stat"><div class="n" id="s-pct">—</div><div class="l">体重の何%減 <button type="button" class="i" data-tip="運動で減った体重が、運動の前の体重の何%かです。数字が大きいほど、体から水分が出ています。" aria-label="説明">i</button></div></div>
-</div>
-
-<h2 class="sub">今日飲んだ量の記録 <button type="button" class="i" data-tip="飲んだらボタンを押して記録します。今日の合計と、目標まであと何mlかが出ます。記録はこの端末の中だけに保存し、日付が変わると新しい日になります。" aria-label="説明">i</button></h2>
-<div class="box">
-  <div class="cups">
-    <button type="button" data-ml="200">🥛 コップ1杯<small>200ml</small></button>
-    <button type="button" data-ml="150">🍵 湯のみ1杯<small>150ml</small></button>
-    <button type="button" data-ml="350">🥤 小さいペットボトル<small>350ml</small></button>
-    <button type="button" data-ml="500">🧴 ペットボトル<small>500ml</small></button>
-  </div>
-  <div class="own"><input id="ownml" type="number" inputmode="numeric" min="0" step="any" placeholder="ほかの量（ml）" aria-label="ほかの量（ml）" data-nosave><button type="button" id="ownadd">足す</button> <button type="button" class="i" data-tip="ボタンにない量を飲んだときは、mlを入れて「足す」を押します。水筒やマグカップの量は、目もりや容器の表示で確かめてください。" aria-label="説明">i</button></div>
-  <div class="meter" id="d-m"><i style="width:0"></i><b id="d-pace" hidden></b></div>
-  <p id="d-txt">飲んだらボタンを押してください。</p>
-  <ul class="log" id="log"></ul>
-  <div class="lbtn"><button type="button" id="undo">1つ取り消す</button><button type="button" id="reset">今日の記録を消す</button></div>
 </div>
 
 <h2 class="sub">飲む時間割 <button type="button" class="i" data-tip="起きてから寝るまでに、今日飲む量を時刻ごとに分けた表です。のどがかわく前に、少しずつ飲むのがコツです。今の時刻の行に色がつきます。" aria-label="説明">i</button></h2>
@@ -140,10 +155,11 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 </main>
 <dialog id="howto" class="help">
   <h2>かんたん使い方</h2>
-  <ol><li>汗をかいた日は、運動の前と後の体重を入れます（ふつうの日は空欄でOK）。</li><li>起きる時刻と寝る時刻を入れると、1時間あたりの量と飲む時間割が出ます。</li><li>飲んだらコップやペットボトルのボタンを押して、あと何mlかを確かめます。</li></ol>
+  <ol><li>飲んだら、コップやペットボトルのボタンを押します。あと何mlかが上に出ます。</li><li>「水筒 600」のように書くと、自分の入れもののボタンが残ります。</li><li>汗をかいた日や、飲む時間割を見たい日は「目標・汗の量・起きる時刻を変える」を開きます。</li></ol>
   <div class="tips">💡 のどがかわく前に、コップ1杯ずつこまめに飲むのがコツです。</div>
   <button class="close">閉じる</button>
 </dialog>
+<div id="und" hidden role="status"><span id="ut"></span><button type="button" id="ub">もどす</button></div>
 <footer>© べんりツール箱</footer>
 <script>
 const $=id=>document.getElementById(id);
@@ -158,7 +174,8 @@ const tmin=v=>{if(!v)return null;const [h,m]=v.split(':').map(Number);return h*6
 const hhmm=m=>{m=((Math.round(m)%1440)+1440)%1440;return Math.floor(m/60)+':'+pad(m%60)};
 let S={date:today(),log:[],prev:null};
 try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&Array.isArray(o.log))S=o}catch(e){}
-function roll(){const t=today();if(S.date!==t){const tot=S.log.reduce((a,x)=>a+x.ml,0);S={date:t,log:[],prev:tot?{date:S.date,ml:tot}:S.prev||null};save()}}
+const obj=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{};
+function roll(){const t=today();if(S.date!==t){const tot=S.log.reduce((a,x)=>a+x.ml,0);const h=obj(S.h);if(S.prev&&S.prev.ml&&!h[S.prev.date])h[S.prev.date]=S.prev.ml;if(tot)h[S.date]=tot;Object.keys(h).sort().slice(0,-90).forEach(k=>delete h[k]);S={date:t,log:[],prev:tot?{date:S.date,ml:tot}:S.prev||null,h,my:S.my};save()}}
 function save(){try{if(localStorage.getItem('bt-memo-off')==='1')return;localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 let G=0;
 function plan(){const w1=num('w1'),w2=num('w2'),dr=num('drank');
@@ -181,6 +198,7 @@ function calc(){$('msg').textContent='';const p=plan();G=p.goal;const aw=awake()
   if(p.w1&&p.w1<20)m.push('体重が20kg未満です。単位（kg）を確かめてください。');
   if(aw&&aw.len<8*60)m.push('起きている時間が8時間より短くなっています。起きる時刻と寝る時刻を確かめてください。');
   $('msg').textContent=m.join(' ');
+  $('swn').hidden=!p.sweat;if(m.length)$('sd').open=true;
   day();table(aw);tips(p)}
 const sweatLo=p=>p.sweat*0.7;
 function total(){return S.log.reduce((a,x)=>a+x.ml,0)}
@@ -195,11 +213,23 @@ function day(){roll();const t=total(),m=$('d-m'),p=G?t/G*100:0,aw=awake();
   else txt=`今日は <b>${fi(t)}ml</b>（${fi(p)}%）。あと <b>${fi(G-t)}ml</b>（コップ約${f1((G-t)/CUP)}杯）です。`;
   if(pace!=null&&t<G){txt+=t>=pace?' 今の時刻までのペースどおりです。':` 今の時刻までのペース（約${fi(pace)}ml）より <b>${fi(pace-t)}ml</b> 少なめです。`}
   if(S.prev&&S.prev.ml)txt+=`<br><small style="color:var(--sub)">前の記録（${S.prev.date.slice(5).replace('-','/')}）: ${fi(S.prev.ml)}ml</small>`;
-  $('d-txt').innerHTML=txt;
+  $('d-txt').innerHTML=txt;$('d-big').innerHTML=t>=G&&G>0?`🎉 目標達成 <small>${fi(t)} / ${fi(G)}ml</small>`:`あと ${fi(G-t)}ml <small>（コップ約${f1((G-t)/CUP)}杯）</small>`;
+  $('ls').textContent='今日の記録を見る（'+S.log.length+'回）';week();
   $('log').innerHTML=S.log.slice().reverse().map((x,j)=>{const i=S.log.length-1-j;return `<li><span>${x.t}　${fi(x.ml)}ml</span><button type="button" data-del="${i}">消す</button></li>`}).join('');
   $('undo').disabled=!S.log.length;$('reset').disabled=!S.log.length}
+function week(){const h={...obj(S.h)};if(S.prev&&S.prev.ml&&!h[S.prev.date])h[S.prev.date]=S.prev.ml;h[S.date]=total();const D=[],n=new Date();for(let i=6;i>=0;i--){const d=new Date(n.getFullYear(),n.getMonth(),n.getDate()-i);D.push([d,+h[d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())]||0])}
+  $('wkb').hidden=!D.slice(0,6).some(x=>x[1]);const M=Math.max(G,...D.map(x=>x[1]),1);$('wk').innerHTML=D.map(([d,v])=>`<div class="${v>=G&&G?'ok':''}"><b>${v?f1(v/1000)+'L':'—'}</b><div class="b"><i style="height:${v/M*100}%"></i></div>${d.getMonth()+1}/${d.getDate()}<br>${'日月火水木金土'[d.getDay()]}</div>`).join('')}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const my=()=>Array.isArray(S.my)?S.my.filter(x=>x&&x.ml>0):[];
+function mine(){$('my').innerHTML=my().map((x,i)=>`<li><button type="button" data-ml="${+x.ml}">${esc(x.n)}　${fi(x.ml)}ml</button><button type="button" data-rm="${i}" aria-label="${esc(x.n)}のボタンを消す">✕</button></li>`).join('')}
+let bk=null,ut0;function toast(m,f){bk=f;$('ut').textContent=m;$('und').hidden=false;clearTimeout(ut0);ut0=setTimeout(()=>$('und').hidden=true,7000)}
+$('ub').onclick=()=>{$('und').hidden=true;const f=bk;bk=null;if(f)f()};
+const redo=()=>{save();mine();day();table(awake())};
+/* 「水筒 600」「1.5L」「コップ2杯」を読む */
+function rd(v){const t=String(v).normalize('NFKC').replace(/,/g,'').trim(),m=t.match(/(\d+(?:\.\d+)?)\s*(ml|ミリリットル|ミリ|cc|dl|デシリットル|l|リットル|杯)?/i);if(!m)return null;const u=(m[2]||'').toLowerCase();
+  const ml=+m[1]*(/^(l|リットル)$/.test(u)?1000:/^(dl|デシ)/.test(u)?100:u==='杯'?(/湯のみ|湯呑/.test(t)?150:CUP):1);const n=u==='杯'?'':(t.slice(0,m.index)+' '+t.slice(m.index+m[0].length)).replace(/[をは]?\s*(飲んだ|のんだ|飲みました)/g,'').trim().slice(0,12);return{ml,n}}
 function addMl(ml){roll();if(!(ml>0))return;if(ml>3000){$('msg').textContent='1回に記録できるのは3,000mlまでです。';return}
-  const d=new Date();S.log.push({t:d.getHours()+':'+pad(d.getMinutes()),ml:Math.round(ml)});if(S.log.length>100)S.log.shift();save();day();table(awake())}
+  const d=new Date();S.log.push({t:d.getHours()+':'+pad(d.getMinutes()),ml:Math.round(ml)});if(S.log.length>100)S.log.shift();save();day();table(awake());const k=S.log[S.log.length-1];toast(fi(ml)+'ml 足しました',()=>{const i=S.log.indexOf(k);if(i>=0)S.log.splice(i,1);redo()})}
 function table(aw){const tb=$('tb');
   if(!aw){tb.innerHTML='<tr><td colspan="4" style="text-align:left;white-space:normal;color:var(--sub)">起きる時刻と寝る時刻を入れると、飲む時間割が出ます。</td></tr>';return}
   const n=Math.max(4,Math.min(12,Math.round(aw.len/120)+1));
@@ -221,9 +251,13 @@ function tips(p){const t=[];
   $('tips').innerHTML=t.map(x=>`<li>${x}</li>`).join('')}
 document.querySelector('main').addEventListener('input',e=>{if(e.target.closest('.opts'))calc()});
 document.querySelector('.cups').addEventListener('click',e=>{const b=e.target.closest('button[data-ml]');if(b)addMl(+b.dataset.ml)});
-$('ownadd').addEventListener('click',()=>{const v=num('ownml');if(!v){$('msg').textContent='飲んだ量（ml）を入れてから「足す」を押してください。';return}addMl(v);$('ownml').value=''});
-$('ownml').addEventListener('keydown',e=>{if(e.key==='Enter')$('ownadd').click()});
-$('log').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;S.log.splice(+b.dataset.del,1);save();day();table(awake())});
+$('ownadd').addEventListener('click',()=>{const r=rd($('ownml').value);if(!r||!r.ml){$('msg').textContent='飲んだ量を「300」や「水筒 600」のように書いてください。';return}$('msg').textContent='';
+  if(r.ml>0&&r.ml<=3000&&r.n){const L=my().filter(x=>x.n!==r.n);L.unshift({n:r.n,ml:Math.round(r.ml)});S.my=L.slice(0,6);mine()}
+  addMl(r.ml);if(r.ml<=3000)$('ownml').value=''});
+$('my').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.ml){addMl(+b.dataset.ml);return}const o=my(),x=o[+b.dataset.rm];S.my=o.filter(y=>y!==x);redo();toast(`「${x.n}」のボタンを消しました`,()=>{S.my=o;redo()})});
+$('swx').onclick=()=>{const I=['w1','w2','drank'],o=I.map(k=>$(k).value),set=v=>{I.forEach((k,i)=>{$(k).value=v[i];$(k).dispatchEvent(new Event('input',{bubbles:true}))})};set(['','','']);toast('汗の分をなくしました',()=>set(o))};
+$('ownml').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229)$('ownadd').click()});
+$('log').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;const o=S.log.slice(),i=+b.dataset.del;S.log.splice(i,1);redo();toast(fi(o[i].ml)+'ml を消しました',()=>{S.log=o;redo()})});
 $('undo').addEventListener('click',()=>{S.log.pop();save();day();table(awake())});
 $('reset').addEventListener('click',e=>{const b=e.currentTarget;
   if(!b.classList.contains('sure')){b.classList.add('sure');b.textContent='もう一度押すと消す';setTimeout(()=>{b.classList.remove('sure');b.textContent='今日の記録を消す'},3000);return}
@@ -231,7 +265,7 @@ $('reset').addEventListener('click',e=>{const b=e.currentTarget;
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)calc()});
 setInterval(()=>{if(!document.hidden)calc()},60000);
 window.btShare=()=>`今日飲む量のめやす：${$('r-big').textContent}\n今日飲んだ量：${fi(total())}ml`;
-calc();
+mine();calc();
 </script>
 <script src="../common.js"></script>
 </body>
