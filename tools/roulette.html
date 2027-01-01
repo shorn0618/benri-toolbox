@@ -60,6 +60,11 @@ main{padding-top:10px}main p.lead{margin:0 0 8px;font-size:.92rem}.lbl{display:f
 #ll{list-style:none;margin:0;padding:0;display:grid;gap:6px}#ll li{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:6px}#ll .ghost{text-align:left;border-color:var(--line);color:var(--text);min-width:0}#ll b,#ll small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#ll small{color:var(--sub)}#ll .dl{background:#fff;color:#64748b;border:1px solid var(--line);padding:0}
 .s2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.s2 select{width:100%;min-height:46px;font-size:16px}.ck{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}.ck label{min-height:42px}.hist{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:12px 0}#hs{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.88rem;overflow-wrap:anywhere}#hl{list-style:none;margin:8px 0;padding:0;max-height:200px;overflow:auto}#hl li{border-top:1px solid var(--line);padding:5px 0;overflow-wrap:anywhere}#hl small{color:var(--sub);display:inline-block;min-width:2em}#hc{width:100%;min-height:42px}
 @media(prefers-reduced-motion:reduce){#pt.k,#rs.on b{animation:none}}@media(orientation:landscape) and (max-height:500px){.full .wp{width:58vh}.full #rs{height:52px}}
+.in1{display:flex;gap:6px;margin:10px 0 4px}.in1 input{flex:1;min-width:0;min-height:48px;font-size:16px}.in1 button{flex:none;min-height:48px;font-weight:700}
+.ex{font-size:.8rem;color:var(--sub);margin:0 0 8px;line-height:1.5}
+#il{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:6px}#il li{display:flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 4px 4px 12px}#il .nm{flex:1;min-width:0;overflow-wrap:anywhere;font-weight:700;line-height:1.35}#il .nm small{display:block;font-weight:400;color:var(--sub);font-size:.76rem}#il button{flex:none;width:44px;min-height:44px;padding:0;background:var(--card);color:var(--text);border:1px solid var(--line);font-weight:700;font-size:1.1rem}#il button[data-x]{color:#b91c1c;border-color:#fecaca}#il b{min-width:2.2em;text-align:center}
+#id{margin:0 0 10px}#id>summary{cursor:pointer;font-weight:700;padding:10px 0;font-size:.95rem}
+#und{position:fixed;left:12px;right:12px;bottom:14px;z-index:40;max-width:560px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:8px;background:#1e293b;color:#fff;border-radius:12px;padding:6px 6px 6px 14px;font-size:.92rem;font-weight:700;box-shadow:0 4px 16px #0004}#und[hidden]{display:none}#und span{min-width:0;line-height:1.4;overflow-wrap:anywhere}#und button{flex:none;min-height:42px;background:#fff;color:#1e293b}
 </style>
 </head>
 <body>
@@ -71,6 +76,9 @@ main{padding-top:10px}main p.lead{margin:0 0 8px;font-size:.92rem}.lbl{display:f
 <div class="wp"><svg id="sv" viewBox="0 0 400 400" role="img" aria-label="ルーレット。押すと回ります"><circle cx="200" cy="200" r="198" class="rm"/><g id="wh"></g><circle cx="200" cy="200" r="26" class="hb"/><circle cx="200" cy="200" r="9" class="hc"/></svg><svg id="pt" viewBox="0 0 40 46" aria-hidden="true"><path d="M20 45L4 12a16 11 0 0 1 32 0z"/></svg><p id="em" hidden></p><div id="cf" aria-hidden="true"></div></div>
 <div id="rs" role="status"></div>
 <button type="button" id="go">回す</button><div class="cl"><span id="cn"></span><button type="button" class="ghost" id="bk" hidden>外したものをもどす</button></div></div>
+<div class="in1"><input id="ad" type="text" data-nosave autocomplete="off" enterkeyhint="done" maxlength="500" aria-label="ルーレットに入れるもの" placeholder="例: カレー ラーメン すし"><button type="button" id="ab">入れる</button></div>
+<p class="ex" id="ah"></p>
+<details id="id"><summary id="is"></summary><ul id="il"></ul></details>
 <div class="opts" id="set">
 <div><div class="lbl">ひな形 <button type="button" class="i" data-tip="押すと、その中身に入れかわります。自分で書いた中身があるときは、「とっておいたリスト」に自動で入れてから入れかえます。" aria-label="説明">i</button></div><div id="tp" class="ch"></div></div>
 <div><div class="lbl"><label for="tx">中身（1行に1つ）</label> <button type="button" class="i" data-tip="1行に1つずつ書きます。60こまでです。「はずれ×4」のように後ろに×と数を書くと、その分だけ広くなって出やすくなります。" aria-label="説明">i</button></div><textarea id="tx" maxlength="3000" placeholder="例：&#10;カレー&#10;ラーメン&#10;はずれ×3" data-nosave></textarea><div id="pr"></div></div>
@@ -103,10 +111,11 @@ main{padding-top:10px}main p.lead{margin:0 0 8px;font-size:.92rem}.lbl{display:f
 </main>
 <dialog id="howto" class="help">
   <h2>かんたん使い方</h2>
-  <ol><li>ルーレットか「回す」を押します。</li><li>中身は、下の「中身」に1行に1つずつ書きます。</li><li>同じものを出したくないときは「出たものを外す」をオンに。</li></ol>
+  <ol><li>ルーレットか「回す」を押します。</li><li>下のらんに「カレー ラーメン すし」と続けて書くと、中身が変わります。</li><li>同じものを出したくないときは「出たものを外す」をオンに。</li></ol>
   <div class="tips">💡 「はずれ×4」のように書くと、その分だけ出やすくなります。</div>
   <button class="close">閉じる</button>
 </dialog>
+<div id="und" hidden><span id="ut"></span><button type="button" id="undo">もどす</button></div>
 <footer>© べんりツール箱</footer>
 <script>
 const $=id=>document.getElementById(id);
@@ -137,7 +146,7 @@ function build(){
   $('cn').textContent=n?n+'こ'+(st.off.length?'（外した '+st.off.length+'こ）':'')+(over>0?'　※'+MAXI+'こまでなので、残り'+over+'こは出ません':''):'';
   const eq=n&&W.every(x=>x.w===W[0].w);$('pr').innerHTML=!n?'':eq?`どれも同じ確率です（1つ ${(100/n).toFixed(1).replace('.0','')}%）`:W.map(x=>`<span>${esc(x.s)} <b>${(x.p*100).toFixed(1).replace('.0','')}%</b></span>`).join('');
   $('bk').hidden=!st.off.length;$('hd').textContent=st.ti;$('hd').hidden=!st.ti;
-  $('app').className='l-'+st.look+($('app').classList.contains('full')?' full':'');
+  $('app').className='l-'+st.look+($('app').classList.contains('full')?' full':'');rows();
   document.querySelectorAll('#looks button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===st.look));go()}
 const go=()=>{$('go').textContent=!run?'回す':run.ph==='free'?'ストップ！':'……';$('go').disabled=!W.length||!!run&&run.ph==='slow'};
 const at=r=>{const d=((360-r%360)%360+360)%360;const k=W.findIndex(x=>d>=x.a&&d<x.b);return k<0?W.length-1:k};
@@ -202,6 +211,27 @@ for(const k of['rm','snd']){$(k).checked=!!st[k];$(k).onchange=()=>{st[k]=$(k).c
 $('looks').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;if(run)return;st.look=b.dataset.v;build();save()};
 function full(on){$('app').classList.toggle('full',on);document.body.style.overflow=on?'hidden':'';$('fl').textContent=on?'✕ もどる':'⛶ 大きく';fit()}
 $('fl').onclick=()=>full(!$('app').classList.contains('full'));
+/* 続けて書いて入れる・ボタンで出やすさを変える */
+function split(raw){let t=String(raw).normalize('NFKC').replace(/[ 　]+([×*✕])[ 　]*(\d)/g,'×$2').replace(/[*✕](\d)/g,'×$1').trim();const m=t.match(/^(\d{1,4})\s*(?:から|~|〜|-)\s*(\d{1,4})(?:まで)?$/);
+  if(m){let a=+m[1],b=+m[2];if(a>b)[a,b]=[b,a];return b-a+1>MAXI?{over:b-a+1}:{L:Array.from({length:b-a+1},(_,i)=>String(a+i))}}
+  let L=t.split(/[、,\n\/\s]+/).map(x=>x.trim()).filter(Boolean);
+  if(L.length===1){const k=L[0].split(/(?<=[一-龠ァ-ヶーa-zA-Z0-9])(?:と|か)(?=[一-龠ァ-ヶa-zA-Z0-9])/);if(k.length>1)L=k}
+  return{L}}
+let back=null,ut0;function toast(m,u){back=u||null;$('ut').textContent=m;$('undo').hidden=!u;$('und').hidden=false;clearTimeout(ut0);ut0=setTimeout(()=>{$('und').hidden=true},u?9000:5000)}
+const snap=()=>({ti:st.ti,tx:st.tx,ed:st.ed,off:st.off.slice()});
+$('undo').onclick=()=>{if(!back)return;const b=back;back=null;put(b.ti,b.tx);st.ed=b.ed;st.off=b.off;build();save();$('und').hidden=true};
+function addAll(){const r=split($('ad').value);if(r.over){toast(MAXI+'こまでにしてください（いまは'+r.over+'こ）');return}if(!r.L.length)return;const u=snap(),has=items().length;
+  // ひな形のままなら入れかえ、自分で書いた中身があれば足す
+  if(st.ed&&has){if(has+r.L.length>MAXI){toast(MAXI+'こまでです。いらないものを消してください');return}put(st.ti,st.tx.replace(/\s+$/,'')+'\n'+r.L.join('\n'));toast(r.L.length+'こ足しました',u)}
+  else{put('',r.L.join('\n'));toast(r.L.length+'こ入れました',u)}
+  st.ed=true;save();$('ad').value='';$('ad').blur();rows()}
+$('ab').onclick=addAll;$('ad').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){e.preventDefault();addAll()}};
+function rows(){const A=items();$('ah').textContent=st.ed&&A.length?'続けて書くと、いまの中身に足されます。':'スペースや「、」で区切って、まとめて書けます。「1〜30」もOK。';$('is').textContent='中身を変える（'+A.length+'こ）';
+  const P=new Map(W.map(x=>[x.i,x.p]));$('il').innerHTML=A.map(x=>`<li><span class="nm">${esc(x.s)}<small>${st.off.includes(x.i)?'外しています':P.has(x.i)?(P.get(x.i)*100).toFixed(1).replace('.0','')+'%で出る':'出ない'}</small></span><button type="button" data-w="-1" data-i="${x.i}" aria-label="${esc(x.s)}を出にくくする">−</button><b>×${x.w}</b><button type="button" data-w="1" data-i="${x.i}" aria-label="${esc(x.s)}を出やすくする">＋</button><button type="button" data-x="1" data-i="${x.i}" aria-label="${esc(x.s)}を消す">✕</button></li>`).join('')+(A.length?'<li style="border:0;background:none;padding:0"><button type="button" data-all="1" style="width:100%;font-size:.9rem">中身を全部消す</button></li>':'')}
+$('il').onclick=e=>{const b=e.target.closest('button');if(!b)return;const u=snap();if(b.dataset.all){put('','');st.ed=false;save();toast('中身を全部消しました',u);$('ad').focus();return}
+  const i=+b.dataset.i,x=items().find(y=>y.i===i);if(!x)return;const L=st.tx.split('\n');
+  if(b.dataset.x)L.splice(i,1);else{const w=Math.max(1,Math.min(100,x.w+(+b.dataset.w)));if(w===x.w)return;L[i]=x.s+(w>1?'×'+w:'')}
+  const t=b.dataset.w;put(st.ti,L.join('\n'));st.ed=true;save();rows();if(b.dataset.x)toast(`「${x.s}」を消しました`,u);else{const n=$('il').querySelector(`[data-i="${i}"][data-w="${t}"]`);if(n)n.focus({preventScroll:true})}};
 $('ti').value=st.ti;$('tx').value=st.tx;stopRun();build();hist();lists();link();
 
 </script>
