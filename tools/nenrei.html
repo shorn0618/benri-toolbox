@@ -28,6 +28,15 @@
 .bx .sum{margin:0 0 8px;font-weight:700;color:#be185d}
 .bx .nt{margin:8px 0 0;font-size:.82rem;color:var(--sub);line-height:1.6}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:8px}
+main p.lead{margin:0 0 6px}
+#tx{width:100%;min-height:50px;font-size:1.15rem;font-weight:700;padding:8px 12px;border:2px solid #f9a8d4;border-radius:12px;box-sizing:border-box;margin:0}
+.lb1{display:flex;align-items:center;gap:6px;font-size:.85rem;color:var(--sub);font-weight:700;margin:6px 0 3px}
+#rd{font-size:.88rem;font-weight:700;color:#b45309;margin:4px 2px 0;line-height:1.6}#rd:empty{display:none}
+#ppl{display:flex;gap:6px;margin:6px -16px 0;padding:2px 16px;overflow-x:auto;-webkit-overflow-scrolling:touch}#ppl:empty{display:none}
+#ppl span{display:inline-flex;background:#fdf2f8;border:1px solid #fbcfe8;border-radius:999px;overflow:hidden;flex:none;max-width:85%}#ppl span.on{border-color:#db2777;box-shadow:0 0 0 1px #db2777}
+#ppl button{background:none;border:0;color:#9d174d;font-weight:700;font-size:.92rem;min-height:42px;padding:4px 4px 4px 12px;border-radius:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}#ppl button+button{padding:4px 12px 4px 8px;color:var(--sub);flex:none}
+#und{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#eff6ff;border-radius:12px;padding:6px 6px 6px 12px;margin:8px 0 0;font-size:.9rem;font-weight:700}#und[hidden]{display:none}#und button{min-height:42px}
+.dd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:8px 0 10px}.dd label{font-size:.82rem;min-width:0;color:var(--sub);font-weight:700}.dd input{width:100%;min-width:0;box-sizing:border-box;margin-top:3px}
 .two label{font-size:.88rem}.two select{width:100%}
 </style>
 </head>
@@ -35,10 +44,16 @@
 <header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
 <main>
 <div class="h1row"><h1>年齢・干支計算</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
-<p class="lead">生年月日を入れると、満年齢・干支・和暦から、学年、厄年、還暦などのお祝いの年までまとめてわかります。入力は送信されません。</p>
-<div class="opts">
-  <label>生年月日 <button type="button" class="i" data-tip="年齢を知りたい人の生まれた日です。押すとカレンダーが出ます（年は上の数字を押すと早く選べます）。" aria-label="説明">i</button> <input type="date" id="b"></label>
-  <label>いつの時点の年齢？ <button type="button" class="i" data-tip="最初は今日の日付です。「入社日に何歳？」のように、別の日の年齢を知りたいときに変えます。" aria-label="説明">i</button> <input type="date" id="t"></label>
+<p class="lead">生年月日を書くだけ。年齢も干支も学年もわかる！</p>
+<p class="note" style="margin:0">※入力しなかった項目は「0」として計算します。</p>
+<div class="lb1">生年月日 <button type="button" class="i" data-tip="「2005/4/1」「H17.4.1」「昭和45年6月1日」「20050401」のどれでも読みとります。「母 S45.6.1」のように名前も書くと、次からボタンを押すだけで出せます。「2005年」のように年だけでも、今年何歳になるかが出ます。" aria-label="説明">i</button></div>
+<input id="tx" type="text" data-nosave autocomplete="off" enterkeyhint="done" placeholder="例: H17.4.1　母 S45.6.1" aria-label="生年月日">
+<p id="rd" aria-live="polite"></p>
+<div id="ppl"></div>
+<div id="und" hidden><span>消しました</span><button type="button" id="undo">もどす</button></div>
+<div class="dd">
+  <label>日付から選ぶ <button type="button" class="i" data-tip="生年月日をカレンダーから選びたいときに使います。上のらんに書くと、ここにも同じ日が入ります。" aria-label="説明">i</button><input type="date" id="b"></label>
+  <label>いつの時点 <button type="button" class="i" data-tip="最初は今日の日付です。「入社日に何歳？」のように、別の日の年齢を知りたいときに変えます。" aria-label="説明">i</button><input type="date" id="t"></label>
 </div>
 <div class="stats">
   <div class="stat"><div class="n" id="age">-</div><div class="l">満年齢 <button type="button" class="i" data-tip="ふつう「〇歳」と言うときの年齢です。誕生日の前日が終わると1つ増えます。" aria-label="説明">i</button></div></div>
@@ -65,7 +80,8 @@
 <div class="ad">広告スペース</div>
 <section class="guide">
 <h2>使い方</h2>
-<p>生年月日を入れるだけで、<mark class="t">満年齢</mark>・<mark class="t">数え年</mark>・干支・和暦をまとめて表示します。最初は今日時点の年齢が出ますが、「いつの時点の年齢？」を変えると、入社日や試験日など、<mark class="k">好きな日の年齢を調べられます</mark>。履歴書を書くときの年齢や和暦の確認、年賀状の干支、七五三や厄年の数え年を調べるときに便利です。</p>
+<p>生年月日を入れるだけで、<mark class="t">満年齢</mark>・<mark class="t">数え年</mark>・干支・和暦をまとめて表示します。最初は今日時点の年齢が出ますが、「いつの時点」を変えると、入社日や試験日など、<mark class="k">好きな日の年齢を調べられます</mark>。履歴書を書くときの年齢や和暦の確認、年賀状の干支、七五三や厄年の数え年を調べるときに便利です。</p>
+<p>生年月日は<b>「2005/4/1」「H17.4.1」「昭和45年6月1日」</b>のどの書き方でも読みとります。<b>「母 S45.6.1」</b>のように名前を付けて書くと、いまの年齢つきのボタンになって残るので、<mark class="k">家族の年齢や次のお祝いを、次からは押すだけで確かめられます</mark>。名前と生年月日は、お使いのスマホ（パソコン）の中だけに保存され、外には送られません。</p>
 <p>下の「入学・卒業の年」では、小学校から大学までの入学・卒業の年を一覧で出します。日本の学年は4月2日生まれから翌年4月1日生まれまでで区切られるので、1月1日〜4月1日生まれの「<mark class="t">早生まれ</mark>」の人は、<mark class="k">同じ年に生まれた人より1つ上の学年になります</mark>。このツールはその区切りも自動で計算します。<b>浪人</b>や<b>留年・休学</b>の年数を選ぶと、大学の年と学年もずらして出します。</p>
 <h2>厄年と長寿のお祝い</h2>
 <p><mark class="t">厄年</mark>は数え年で、男性は<b>25・42・61歳</b>、女性は<b>19・33・37・61歳</b>とするのが一般的です。中でも男性の42歳と女性の33歳は<mark class="t">大厄</mark>と呼ばれます。前後の年は<mark class="t">前厄</mark>・<mark class="t">後厄</mark>です。<mark class="k">寺や神社によって年齢や数え方がちがう</mark>ので、お参りの前に行き先の案内も見てみてください。</p>
@@ -79,7 +95,7 @@
 </main>
 <dialog id="howto" class="help">
   <h2>かんたん使い方</h2>
-  <ol><li>「生年月日」を入れます。</li><li>いつの時点の年齢か（最初は今日）を確認します。</li><li>年齢・干支・学年のほか、入学・卒業の年、厄年、長寿のお祝いが表示されます。</li></ol>
+  <ol><li>「2005/4/1」「H17.4.1」のように生年月日を書きます。「母 S45.6.1」と名前を付けると、ボタンに残ります。</li><li>いつの時点の年齢か（最初は今日）を確認します。</li><li>年齢・干支・学年のほか、入学・卒業の年、厄年、長寿のお祝いが表示されます。</li></ol>
   <div class="tips">💡 履歴書の年齢・和暦や、年賀状の干支の確認にも使えます。</div>
   <button class="close">閉じる</button>
 </dialog>
@@ -94,7 +110,7 @@ function wareki(y,m,d){const v=y*10000+m*100+d;
   const E=[[20190501,'令和',2019],[19890108,'平成',1989],[19261225,'昭和',1926],[19120730,'大正',1912],[18730101,'明治',1868]];
   for(const [s,n,b] of E)if(v>=s){const k=y-b+1;return n+(k===1?'元':k)+'年'}return '-'}
 function calc(){
-  const b=P($('b').value),t=P($('t').value);
+  const b=P($('b').value),t=P($('t').value)||T0;
   const ids=['age','kazoe','eto','wareki','days','next','grade'];
   if(!b||!t){ids.forEach(i=>$(i).textContent='-');['school','fushi','yaku','choju'].forEach(i=>$(i).innerHTML='');
     $('school').innerHTML='<tr><td colspan="2" style="text-align:left;font-weight:400;white-space:normal">生年月日を入れると表示します。</td></tr>';$('ysum').textContent=$('csum').textContent='';return}
@@ -149,7 +165,41 @@ function calc(){
   const c=CJ.find(x=>b.y+x[1]>=t.y);
   $('csum').textContent=t.t<b.t?'':c?(b.y+c[1]===t.y?`${t.y}年は${c[0]}（満${c[1]}歳になる年）です！🎉`:`次は${c[0]}。満${c[1]}歳になる${b.y+c[1]}年です（${b.y+c[1]-t.y}年後）。`):'百寿をこえています。すばらしいです！';
 }
-const n=new Date();$('t').value=`${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}-${String(n.getDate()).padStart(2,'0')}`;
+const n=new Date(),T0=P(`${n.getFullYear()}-${n.getMonth()+1}-${n.getDate()}`);$('t').value=`${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}-${String(n.getDate()).padStart(2,'0')}`;
+// 書いた生年月日を読む
+const ERA={令和:2018,平成:1988,昭和:1925,大正:1911,明治:1867,R:2018,H:1988,S:1925,T:1911,M:1867};
+const real=(y,m,d)=>{const q=new Date(Date.UTC(y,m-1,d));return y>=1868&&y<=9999&&q.getUTCMonth()===m-1&&q.getUTCDate()===d};
+function rd(src){const s=src.normalize('NFKC').trim();let m,y,mo,d;
+  const E='(令和|平成|昭和|大正|明治|(?<![A-Za-z])[RHSTMrhstm])\\s*(元|\\d{1,2})',Y=(a,n)=>ERA[a.toUpperCase()]+(n==='元'?1:+n);
+  const nm=()=>(s.slice(0,m.index)+' '+s.slice(m.index+m[0].length)).replace(/生まれ|うまれ|誕生日?|生年月日|[:：()（）、,。]/g,' ').replace(/\s+/g,' ').trim().replace(/[はの]$/,'').slice(0,12);
+  if(m=s.match(new RegExp(E+'\\s*[年.\\/\\-]\\s*(\\d{1,2})\\s*[月.\\/\\-]\\s*(\\d{1,2})日?(?!\\d)'))){y=Y(m[1],m[2]);mo=+m[3];d=+m[4]}
+  else if(m=s.match(/(?<!\d)(\d{4})\s*[年.\/\-\s]\s*(\d{1,2})\s*[月.\/\-\s]\s*(\d{1,2})日?(?!\d)/)){y=+m[1];mo=+m[2];d=+m[3]}
+  else if(m=s.match(/(?<!\d)(\d{4})(\d\d)(\d\d)(?!\d)/)){y=+m[1];mo=+m[2];d=+m[3]}
+  else if(m=s.match(/(?<![\dA-Za-z])([RHSTMrhstm])(\d\d)(\d\d)(\d\d)(?!\d)/)){y=Y(m[1],m[2]);mo=+m[3];d=+m[4]}
+  else if((m=s.match(new RegExp(E+'年?(?:度|生まれ|うまれ)?$')))||(m=s.match(/(?<!\d)((?:18|19|20)\d\d)年?(?:生まれ|うまれ)?$/)))return{yo:m[2]?Y(m[1],m[2]):+m[1]};
+  if(!m)return null;if(!real(y,mo,d))return{bad:m[0]};return{y,m:mo,d,n:nm()}}
+const pad=(x,n)=>String(x).padStart(n,'0'),iso=q=>pad(q.y,4)+'-'+pad(q.m,2)+'-'+pad(q.d,2);
+const KEY='benri-nenrei-v1';let ppl=[],bk=null,own=false,cur=null;
+try{const a=JSON.parse(localStorage.getItem(KEY));if(a&&Array.isArray(a.p))ppl=a.p.filter(x=>x&&typeof x.n==='string'&&/^\d{4}-\d\d-\d\d$/.test(x.b)).slice(0,20)}catch(e){}
+const keep=()=>{try{if(localStorage.getItem('bt-memo-off')==='1')return;localStorage.setItem(KEY,JSON.stringify({p:ppl}))}catch(e){}};
+const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function draw(){const t=P($('t').value)||T0;$('ppl').innerHTML=ppl.map((x,i)=>{const b=P(x.b);let a=t.y-b.y;if(t.m<b.m||(t.m===b.m&&t.d<b.d))a--;
+  return `<span${$('b').value===x.b?' class="on"':''}><button type="button" data-i="${i}">${esc(x.n)}${a>=0?' '+a+'歳':''}</button><button type="button" data-x="${i}" aria-label="${esc(x.n)}を消す">×</button></span>`}).join('')}
+const setB=v=>{own=true;$('b').value=v;$('b').dispatchEvent(new Event('input',{bubbles:true}));own=false};
+$('tx').addEventListener('input',()=>{const v=$('tx').value;$('rd').textContent='';cur=null;if(!v.trim())return;const q=rd(v);
+  if(!q){if(/\d{5}|\d.*\D.*\d/.test(v.normalize('NFKC')))$('rd').textContent='「2005/4/1」「H17.4.1」のように、年から書いてください。';return}
+  if(q.bad){$('rd').textContent='「'+q.bad+'」は、読みとれる日付ではありません。';return}
+  if(q.yo){const t=P($('t').value)||T0,a=t.y-q.yo,i=((q.yo-4)%12+12)%12;setB('');$('rd').textContent=a<0?'まだ先の年です。':`${q.yo}年生まれは、${t.y}年の誕生日で${a}歳（誕生日の前は${a>0?a-1+'歳':'生まれる前'}）・${ANI[i]}年です。月と日も書くと、全部わかります。`;return}
+  cur=q;setB(iso(q));if(P(iso(q)).t>(P($('t').value)||T0).t)$('rd').textContent='まだ先の日付です。';else $('rd').textContent=`${q.y}年${q.m}月${q.d}日生まれ`+(q.n?`（${q.n}）`:'')});
+// 名前つきで書きおわったら、ボタンに残す
+$('tx').addEventListener('change',()=>{if(!cur||!cur.n)return;const x={n:cur.n,b:iso(cur)},i=ppl.findIndex(z=>z.n===x.n);if(i>=0)ppl[i]=x;else ppl=[...ppl,x].slice(-20);bk=null;$('und').hidden=true;keep();draw()});
+$('tx').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing)$('tx').blur()});
+$('ppl').addEventListener('click',e=>{const d=e.target.closest('button');if(!d)return;
+  if(d.dataset.x!==undefined){bk=JSON.stringify(ppl);ppl.splice(+d.dataset.x,1);$('und').hidden=false;keep();draw();return}
+  $('tx').value='';$('rd').textContent='';cur=null;setB(ppl[+d.dataset.i].b)});
+$('undo').onclick=()=>{if(bk)ppl=JSON.parse(bk);bk=null;$('und').hidden=true;keep();draw()};
+$('b').addEventListener('input',()=>{if(!own){$('tx').value='';$('rd').textContent='';cur=null}});
+['b','t'].forEach(id=>['input','change'].forEach(ev=>$(id).addEventListener(ev,draw)));draw();
 ['b','t','ro','ry','yk-m','yk-f'].forEach(id=>{$(id).addEventListener('input',calc);$(id).addEventListener('change',calc)});calc();
 
 </script>
