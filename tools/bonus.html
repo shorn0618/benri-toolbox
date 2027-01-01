@@ -56,6 +56,16 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 .tw tr.me td{background:#ecfdf5;font-weight:700}
 .tips2{margin:10px 0 0;padding-left:1.2em;font-size:.9rem;line-height:1.7}
 .tips2:empty{display:none}
+.ans{position:sticky;top:0;z-index:5;background:#ecfdf5;border:2px solid #6ee7b7;border-radius:14px;padding:7px 12px 6px;margin:0 0 8px;box-shadow:0 2px 8px #0000000f}
+.ans .lb{display:flex;align-items:center;gap:6px;font-size:.8rem;color:#475569;font-weight:700}
+.ans .ab{font-size:1.6rem;font-weight:800;color:#047857;line-height:1.25}.ans .ab small{font-size:.9rem;margin-left:8px;color:var(--text)}.ans .ab.w{font-size:1rem;color:#475569;padding:3px 0}
+.ans .sb{font-size:.86rem;line-height:1.45;color:#334155;overflow-wrap:anywhere}.ans .sb:empty{display:none}
+#tx{width:100%;min-height:48px;font-size:16px;margin:0 0 4px}
+.ex{font-size:.8rem;color:var(--sub);margin:0 0 6px;line-height:1.5}
+.cl{display:flex;align-items:center;gap:4px;font-size:.84rem;font-weight:700;color:#475569;margin:8px 0 4px}
+.cp{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}.cp button{min-height:44px;background:var(--card);color:var(--text);border:1px solid var(--line);font-weight:700;padding:6px 10px}.cp button.on{border:2px solid #059669;background:#ecfdf5;color:#065f46}
+#dt{margin:10px 0 12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 12px}#dt>summary{cursor:pointer;font-weight:700;padding:11px 0;font-size:.92rem;line-height:1.5}#dt .opts{border:0;padding:0 0 12px;margin:0}
+.au{display:flex;align-items:center;gap:6px;font-size:.84rem;margin-top:6px;line-height:1.4}.au input{width:20px;height:20px;flex:none}
 </style>
 </head>
 <body>
@@ -64,6 +74,13 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 <div class="h1row"><h1>ボーナス（賞与）の手取り計算</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
 <p class="lead">ボーナスの額面から、社会保険料と所得税を引いた「手取り」のめやすを計算します。所得税は国税庁の「賞与の算出率の表」で何%かを出します。入力内容は送信されません。</p>
 
+<div class="ans" aria-live="polite"><div class="lb">ボーナスの手取り <button type="button" class="i" data-tip="額面から、社会保険料と所得税を引いた、口座に振りこまれる金額のめやすです。くわしい内訳は下に出ます。" aria-label="説明">i</button></div><div class="ab w" id="ab"></div><div class="sb" id="asub"></div></div>
+<input id="tx" type="text" data-nosave autocomplete="off" enterkeyhint="done" maxlength="120" aria-label="ボーナスと月給を書く" placeholder="例: 50万 月給25万">
+<p class="ex" id="hint">「月給25万の2か月分」「50万 月給25万 東京 扶養1人 45歳」のように書いてもOK。</p>
+<div class="cl">ボーナスの額面 <button type="button" class="i" data-tip="何も引かれる前のボーナスの金額です。ぴったりの金額は、上のらんに書いてください。" aria-label="説明">i</button></div><div class="cp" id="qb"></div>
+<div class="cl">月給（前の月の額面） <button type="button" class="i" data-tip="ボーナスの前の月の給料で、所得税の率が決まります。えらぶと、引かれた社会保険料は自動で見積もります。" aria-label="説明">i</button></div><div class="cp" id="qm"></div>
+
+<details id="dt"><summary id="ds">くわしく入れる</summary>
 <p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
 
 <div class="opts">
@@ -76,7 +93,7 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
       <div class="tm"><input id="pm" type="number" inputmode="numeric" min="0" placeholder="例: 250000"><span>円</span></div></div>
     <div><div class="lbl"><label for="ps">前月の社会保険料</label> <button type="button" class="i" data-tip="前の月の給料から引かれた健康保険・介護保険・子ども・子育て支援金・厚生年金・雇用保険の合計です。給与明細の「社会保険料」の合計を入れます。わからないときは下の「給料から見積もる」を押すと、下の設定でめやすを入れます。" aria-label="説明">i</button></div>
       <div class="tm"><input id="ps" type="number" inputmode="numeric" min="0" placeholder="例: 37000"><span>円</span></div>
-      <button type="button" class="est" id="est">給料から見積もる</button></div>
+      <button type="button" class="est" id="est">給料から見積もる</button><label class="au"><input type="checkbox" id="psa"> 給料に合わせて自動で見積もる</label></div>
   </div>
 
   <div><div class="lbl">年齢 <button type="button" class="i" data-tip="40〜64歳は介護保険料もかかります。70歳以上は厚生年金の保険料がかかりません（75歳以上は後期高齢者医療制度になるので、このツールでは計算できません）。" aria-label="説明">i</button></div>
@@ -103,6 +120,7 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
       <select id="ky"><option value="0.5">一般の事業（0.5%）</option><option value="0.6">農林水産・清酒製造（0.6%）</option><option value="0.6">建設の事業（0.6%）</option></select></div>
   </div>
 </div>
+</details>
 
 <div class="res"><div class="lb">ボーナスの手取り <button type="button" class="i" data-tip="額面から、社会保険料と所得税を引いた、口座に振りこまれる金額のめやすです。住民税はボーナスからは引かれません。" aria-label="説明">i</button></div>
   <div class="big" id="r-big">—</div><div class="sub" id="r-sub"></div>
@@ -133,6 +151,7 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 <div class="ad">広告スペース</div>
 <section class="guide">
 <h2>使い方</h2>
+<p>上のらんに「<b>50万 月給25万</b>」と書くか、ボタンを2つ押すだけで、手取りのめやすが出ます。「<b>月給25万の2か月分</b>」のように、何か月分で書いても計算できます。前の月の社会保険料は、月給から<mark class="k">自動で見積もる</mark>ので、給与明細がなくても大丈夫です。明細があるときは「くわしく」に本当の金額を入れると、より正確になります。</p>
 <p>このツールは、<b>ボーナス（賞与）</b>の額面から、実際に振りこまれる<mark class="t">手取り</mark>がいくらになるかを計算するツールです。賞与明細の<b>支給額</b>と、前の月の給料（額面）、前の月の給料から引かれた社会保険料を入れ、年齢・扶養の人数をえらぶと、手取りと引かれるものの内訳が出ます。前月の社会保険料がわからないときは<b>給料から見積もる</b>を押すと、下の設定でめやすの金額が入ります。</p>
 <p>ボーナスから引かれるのは、<mark class="t">社会保険料</mark>（健康保険・介護保険・子ども・子育て支援金・厚生年金・雇用保険）と<mark class="t">所得税</mark>の2つです。社会保険料は、ボーナスの1,000円未満を切り捨てた<mark class="t">標準賞与額</mark>に、それぞれの率の半分（会社と半分ずつ払う）をかけて出します。厚生年金は1か月<b>150万円</b>、健康保険は1年で<b>573万円</b>までが計算のもとになります。<mark class="k">住民税はボーナスからは引かれません</mark>（毎月の給料から引かれます）。</p>
 <p>所得税は、毎月の給料とはちがう方法で計算します。国税庁の<mark class="t">賞与に対する源泉徴収税額の算出率の表</mark>で、<b>前月の給料から社会保険料を引いた金額</b>と<mark class="t">扶養親族等の数</mark>から率を決め、（ボーナス−社会保険料）×率で出します。<mark class="k">ボーナスの金額ではなく、前の月の給料で率が決まる</mark>のがポイントです。そのため、前の月に残業が多かったりすると、同じボーナスでも所得税が多めに引かれます。多く引かれた分は、年末調整で精算されます。</p>
@@ -143,7 +162,7 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 </main>
 <dialog id="howto" class="help">
   <h2>かんたん使い方</h2>
-  <ol><li>ボーナスの額面と、前月の給料・前月の社会保険料を入れます（わからなければ「給料から見積もる」）。</li><li>年齢・扶養の人数・いつもらうか・健康保険をえらびます。</li><li>手取りと、社会保険料・所得税の内訳が出ます。</li></ol>
+  <ol><li>「50万 月給25万」と書くか、ボーナスと月給のボタンを押します。</li><li>年齢・扶養の人数・都道府県は「くわしく」で変えられます。</li><li>手取りと、社会保険料・所得税の内訳が出ます。</li></ol>
   <div class="tips">💡 所得税の率は、ボーナスの金額ではなく「前の月の給料」で決まります。</div>
   <button class="close">閉じる</button>
 </dialog>
@@ -197,12 +216,60 @@ function siOf(c,b){ // ボーナスの社会保険料
   const o={ken:SI?half(h,c.hr):0,kai:SI&&c.age===40?half(h,KAIGO):0,kod:SI?half(h,KODOMO):0,nen:SI&&c.age<70?half(Math.min(sb,1500000),NENKIN):0,koy:KY?r50(b*c.ky/100):0};
   o.sum=o.ken+o.kai+o.kod+o.nen+o.koy;o.sb=sb;return o}
 function calcB(c,b,base){const s=siOf(c,b),rate=rateOf(c.yr,c.col,c.dep,base),tax=Math.floor(Math.max(0,b-s.sum)*rate/100);return {s,rate,tax,net:b-s.sum-tax}}
-function estimate(){const c=cfg(),p=num('pm');if(!p){$('msg').textContent='先に「前月の給料（額面）」を入れてください。';return}
+function estV(c,p){
   const SI=c.si==='all',KY=c.si!=='none',hs=std(p),ns=nstd(p);
   const v=(SI?half(hs,c.hr)+(c.age===40?half(hs,KAIGO):0)+half(hs,KODOMO)+(c.age<70?half(ns,NENKIN):0):0)+(KY?r50(p*c.ky/100):0);
-  $('ps').value=v;$('ps').dispatchEvent(new Event('input',{bubbles:true}));calc()}
+  return v}
+function estimate(){if(!num('pm')){$('msg').textContent='先に「前月の給料（額面）」を入れてください。';return}setV('ps',estV(cfg(),num('pm')));calc()}
+// ---- 1行で書く・ボタン・自動の見積もり ----
+let busy=false;
+function setV(id,v){const e=$(id);e.value=v;busy=true;e.dispatchEvent(new Event('input',{bubbles:true}));busy=false}
+function auto(){const p=num('pm'),v=p?String(estV(cfg(),p)):'';if($('ps').value!==v)setV('ps',v)}
+const pick=(n,v)=>{const e=document.querySelector(`input[name="${n}"][value="${v}"]`);if(e&&!e.checked){e.checked=true;busy=true;e.dispatchEvent(new Event('change',{bubbles:true}));busy=false}};
+function autoOn(){if(!$('psa').checked){$('psa').checked=true;busy=true;$('psa').dispatchEvent(new Event('change',{bubbles:true}));busy=false}}
+function RD(raw){let t=String(raw).normalize('NFKC').replace(/[¥￥]/g,'').replace(/(\d),(?=\d{3})/g,'$1').replace(/[、。]/g,' '),m;const o={};
+  const N='(\\d+(?:\\.\\d+)?)\\s*(?:(万|千)(?:(\\d+)(千)?)?)?\\s*円?',K={万:1e4,千:1e3};
+  const val=(a,b,c,d)=>{a=+a;if(!b&&a<1000)a*=1e4;else a*=K[b]||1;return Math.round(a+(c?c*(d?1e3:1):0))};
+  const M=p=>{const m=t.match(new RegExp(p+N));if(!m)return null;t=t.replace(m[0],' ');return val(m[1],m[2],m[3],m[4])};
+  if(m=t.match(/(2026|2027)\s*年?|令和\s*([89])\s*年?/)){o.yr=m[1]||(m[2]==='8'?'2026':'2027');t=t.replace(m[0],' ')}
+  if(m=t.match(/(\d+)\s*歳/)){const a=+m[1];o.age=a<40?'0':a<65?'40':a<70?'65':'70';t=t.replace(m[0],' ')}
+  if(m=t.match(/扶養(?:は|が|家族)?\s*(\d+)\s*人?|扶養なし/)){o.dep=m[1]?+m[1]:0;t=t.replace(m[0],' ')}
+  if(m=t.match(/(\d+(?:\.\d+)?)\s*[かヶケヵカ]月(?:分)?/)){o.k=+m[1];t=t.replace(m[0],' ')}
+  const i=PREF.findIndex((p,i)=>i&&t.includes(p[0].replace(/[都府県]$/,'')));if(i>0)o.pref=i;
+  if(/社会保険なし|社保なし|保険なし/.test(t))o.si='none';else if(/雇用保険だけ/.test(t))o.si='koyo';
+  if(/乙|副業/.test(t))o.col='o';
+  let x=M('(?:社会保険料?|社保)(?:は|が)?\\s*');if(x!=null)o.ps=x;
+  x=M('(?:前月の?給料|前の月の?給料|月給|給料|給与|基本給|月収|前月)(?:は|が)?\\s*');if(x!=null)o.pm=x;
+  x=M('(?:ボーナス|賞与)(?:は|が)?\\s*');if(x==null)x=M('');if(x!=null)o.b=x;
+  if(o.pm==null&&(x=M(''))!=null)o.pm=x;
+  if(o.k&&o.b!=null&&o.pm==null){o.pm=o.b;o.b=null}
+  return o}
+function read(){const t=$('tx').value;if(!t.trim())return;const o=RD(t);
+  if(o.yr)pick('yr',o.yr);if(o.age)pick('age',o.age);if(o.si)pick('si',o.si);if(o.col)pick('col',o.col);
+  if(o.dep!=null)setV('dep',o.dep);if(o.pref)setV('pref',o.pref);
+  if(o.pm!=null){setV('pm',o.pm);if(o.ps==null)autoOn()}
+  if(o.ps!=null){if($('psa').checked){$('psa').checked=false;busy=true;$('psa').dispatchEvent(new Event('change',{bubbles:true}));busy=false}setV('ps',o.ps)}
+  if(o.k&&num('pm'))o.b=Math.round(num('pm')*o.k);if(o.b!=null)setV('b',o.b);calc()}
+$('tx').addEventListener('input',e=>{if(!e.isComposing)read()});$('tx').addEventListener('compositionend',()=>setTimeout(read,0));
+$('tx').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){read();$('tx').blur()}});
+$('qb').innerHTML=[1e5,2e5,3e5,5e5,7e5,1e6].map(v=>`<button type="button" data-v="${v}">${v/1e4}万</button>`).join('');
+$('qm').innerHTML=[2e5,22e4,25e4,28e4,3e5,35e4,4e5].map(v=>`<button type="button" data-v="${v}">${v/1e4}万</button>`).join('');
+$('qb').addEventListener('click',e=>{const b=e.target.closest('button');if(b){$('tx').value='';setV('b',b.dataset.v);calc()}});
+$('qm').addEventListener('click',e=>{const b=e.target.closest('button');if(b){$('tx').value='';setV('pm',b.dataset.v);autoOn();calc()}});
+// 社会保険料を自分で書いたら、自動の見積もりは止める
+$('ps').addEventListener('input',()=>{if(!busy&&$('psa').checked){$('psa').checked=false;busy=true;$('psa').dispatchEvent(new Event('change',{bubbles:true}));busy=false}},true);
+function top1(){const c=cfg(),b=num('b'),pm=num('pm'),base=Math.max(0,pm-num('ps')),a=$('ab');
+  a.className='ab'+(b?'':' w');
+  if(!b){a.textContent='ボーナスの金額を入れると、ここに出ます';$('asub').textContent=''}
+  else{const x=calcB(c,b,base);a.innerHTML=`約${Math.round(x.net).toLocaleString('ja-JP')}円<small>額面の${(x.net/b*100).toFixed(0)}%</small>`;
+    $('asub').textContent=pm?`社会保険料 −${yen(x.s.sum)}・所得税 −${yen(x.tax)}`:'月給もえらぶと、所得税まで正しく出ます（今は所得税をほとんど引いていません）'}
+  [['qb','b'],['qm','pm']].forEach(([q,i])=>$(q).querySelectorAll('button').forEach(e=>e.classList.toggle('on',+e.dataset.v===num(i))));
+  const p=$('pref').value;$('ds').textContent='くわしく：'+[{0:'39歳以下',40:'40〜64歳',65:'65〜69歳',70:'70〜74歳'}[c.age],'扶養'+c.dep+'人',p==='own'?'組合':PREF[+p||0][0],c.yr+'年',c.col==='o'?'乙欄':'',{koyo:'雇用保険だけ',none:'社会保険なし'}[c.si]||''].filter(Boolean).join('・')}
+// 今年もらう分の表を、最初からえらんでおく
+if(new Date()>=new Date(2027,0,1))document.querySelector('input[name="yr"][value="2027"]').checked=true;
 const COL=[['健康保険','ken','#60a5fa'],['介護保険','kai','#a78bfa'],['子ども・子育て支援金','kod','#f9a8d4'],['厚生年金','nen','#fbbf24'],['雇用保険','koy','#94a3b8']];
-function calc(){
+function calc(){if($('psa').checked&&!busy)auto();calc0();top1()}
+function calc0(){
   const c=cfg(),b=num('b'),pm=num('pm'),ps=num('ps'),base=Math.max(0,pm-ps);
   $('t-dep').textContent=c.col==='o'?'乙欄':`扶養${Math.min(7,c.dep)}人${c.dep>=7?'以上':''}`;
   const warn=[];
