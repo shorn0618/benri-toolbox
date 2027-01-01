@@ -54,14 +54,27 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 @media(max-width:480px){.chk{grid-template-columns:1fr}}
 .tips2{margin:10px 0 0;padding-left:1.2em;font-size:.9rem;line-height:1.7}
 .tips2:empty{display:none}
+main p.lead{margin:0 0 6px}
+.res.top{position:sticky;top:0;z-index:5;background:#ecfdf5;border:2px solid #6ee7b7;padding:7px 12px 6px;margin:0 0 8px;box-shadow:0 2px 8px #0000000f}
+.res.top .big{font-size:1.55rem;line-height:1.25}.res.top .big.w{font-size:1rem;color:#475569;padding:3px 0}.res.top .sub{margin:2px 0 0;font-size:.85rem;line-height:1.5}.res.top .sub:empty{display:none}.res.top .sub br{display:none}
+.one{margin:0 0 8px}.one .lbl{margin-bottom:3px}.one input{width:100%;box-sizing:border-box;min-height:50px;font-size:1.1rem;border:2px solid #6ee7b7;border-radius:12px;padding:8px 12px;background:#fff}
+.one .got{font-size:.82rem;color:#047857;font-weight:700;margin:3px 2px 0;line-height:1.5}.one .got:empty{display:none}
+.res.top .big small{font-size:.72rem}@media(max-width:400px){.res.top .big small{display:block;line-height:1.4}}.rs2{margin:0 0 12px}.rs2 .sub{font-size:.9rem;line-height:1.7}.lrow{display:flex;gap:6px}.lrow input{flex:1;min-width:0}.lrow button{flex:none;min-width:64px}
+.ml{list-style:none;margin:6px 0 0;padding:0;max-height:260px;overflow:auto}.ml li{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line);font-size:.92rem}.ml span{flex:1;min-width:0;overflow-wrap:anywhere}.ml button{flex:none;width:44px;min-height:42px;padding:0;background:none;border:0;color:#64748b}
+.ysum{display:flex;align-items:center;gap:6px;margin:8px 0 0;font-weight:700}.ysum button{min-width:44px;min-height:40px;padding:0}.ysum span{flex:1;text-align:center}#und[hidden],#umed[hidden]{display:none}.lb2{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 </style>
 </head>
 <body>
 <header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
 <main>
 <div class="h1row"><h1>医療費控除のめやす</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
-<p class="lead">1年間に払った医療費と所得から、医療費控除の金額と、戻ってくる所得税・安くなる住民税のめやすを出します。セルフメディケーション税制とどちらが得かもくらべられます。入力内容は送信されません。</p>
+<p class="lead">「歯医者 8000円」と書いてためるだけで、1年の医療費と、戻ってくるお金がわかる！</p>
 
+<div class="res top" id="res"><div class="lb">戻ってくるお金のめやす（医療費控除） <button type="button" class="i" data-tip="医療費控除で、所得税が戻ってくる額と、次の年の住民税が安くなる額を足したものです。所得税は確定申告をすると口座に振りこまれ、住民税は次の年の6月からの住民税が安くなります。" aria-label="説明">i</button></div>
+  <div class="big" id="r-big">—</div><div class="sub" id="r2"></div></div>
+<div class="one"><div class="lbl"><label for="tx">払ったお金をためる</label> <button type="button" class="i" data-tip="「歯医者 8000円」「3/5 内科 1200 薬 900」のように、払うたびに書いて「足す」を押します。日にちを書かなければ今日です。1年の合計が、下の「1年間に払った医療費」に入ります。" aria-label="説明">i</button></div>
+<div class="lrow"><input id="tx" data-nosave type="text" autocomplete="off" enterkeyhint="done" maxlength="100" placeholder="例: 歯医者 8000円"><button type="button" id="txb">足す</button></div><div class="got" id="got" aria-live="polite"></div>
+<div id="mlb"></div></div>
 <p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
 
 <div class="opts">
@@ -93,8 +106,7 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
   <div style="display:flex;align-items:center;gap:6px"><label style="flex-wrap:nowrap;gap:6px"><input type="checkbox" id="kenshin"><span>その年に健康診断・予防接種などを受けた</span></label> <button type="button" class="i" data-tip="セルフメディケーション税制を使うには、その年に会社の健康診断・特定健診・予防接種・がん検診などを受けている必要があります。受けていないと使えません。" aria-label="説明">i</button></div>
 </div>
 
-<div class="res" id="res"><div class="lb">戻ってくるお金のめやす（医療費控除） <button type="button" class="i" data-tip="医療費控除で、所得税が戻ってくる額と、次の年の住民税が安くなる額を足したものです。所得税は確定申告をすると口座に振りこまれ、住民税は次の年の6月からの住民税が安くなります。" aria-label="説明">i</button></div>
-  <div class="big" id="r-big">—</div><div class="sub" id="r-sub"></div>
+<div class="rs2"><div class="sub" id="r-sub"></div>
   <div class="bar" id="bar"></div>
   <div class="lg" id="lg"></div>
 </div>
@@ -138,7 +150,7 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 </main>
 <dialog id="howto" class="help">
   <h2>かんたん使い方</h2>
-  <ol><li>1年間に払った医療費と、保険金などでもらった金額を入れます。</li><li>源泉徴収票の「給与所得控除後の金額」を総所得金額等に入れ、税率を選びます。</li><li>医療費控除の金額と、戻る所得税・住民税が出ます。市販薬の金額を入れると、セルフメディケーション税制ともくらべられます。</li></ol>
+  <ol><li>「歯医者 8000円」と書いて「足す」でためるか、1年間に払った医療費を入れます。保険金などでもらった金額も入れます。</li><li>源泉徴収票の「給与所得控除後の金額」を総所得金額等に入れ、税率を選びます。</li><li>医療費控除の金額と、戻る所得税・住民税が出ます。市販薬の金額を入れると、セルフメディケーション税制ともくらべられます。</li></ol>
   <div class="tips">💡 家族の医療費もまとめて申告できます。</div>
   <button class="close">閉じる</button>
 </dialog>
@@ -209,6 +221,30 @@ document.querySelector('main').addEventListener('input',e=>{if(e.target.closest(
 document.querySelector('main').addEventListener('change',e=>{if(e.target.closest('.opts')&&(e.target.tagName==='SELECT'||e.target.type==='checkbox'))calc()});
 $('tb').addEventListener('click',e=>{const r=e.target.closest('tr[data-v]');if(!r)return;$('med').value=r.dataset.v;
   $('med').dispatchEvent(new Event('input',{bubbles:true}));$('med').dispatchEvent(new Event('change',{bubbles:true}));$('res').scrollIntoView({behavior:'smooth',block:'center'})});
+const nk=s=>s.normalize('NFKC').replace(/(\d),(?=\d{3}(?!\d))/g,'$1').replace(/(\d+(?:\.\d+)?)万(?:(\d+)千)?(\d+)?/g,(m,a,b,c)=>String(Math.round(a*10000)+(b||0)*1000+(+c||0))).replace(/(\d+(?:\.\d+)?)千円/g,(m,a)=>a*1000+'円').replace(/[、,，。]/g,' ');
+// 払ったお金の記録（年ごとの合計を「1年間に払った医療費」に入れる）
+const KEY='benri-iryohi-v1',memoOff=()=>{try{return localStorage.getItem('bt-memo-off')==='1'}catch(e){return false}},p2=n=>String(n).padStart(2,'0');
+let L=[],YR=new Date().getFullYear(),U=null;try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&Array.isArray(v.l)&&!memoOff())L=v.l.filter(x=>x&&/^\d{4}-\d\d-\d\d$/.test(x.d)&&x.y>0)}catch(e){}
+const svl=()=>{if(memoOff())return;try{localStorage.setItem(KEY,JSON.stringify({l:L}))}catch(e){}},sumY=y=>L.filter(x=>x.d.startsWith(y+'-')).reduce((a,x)=>a+x.y,0);
+function rd(s){let x=' '+nk(s)+' ',bad='';const n=new Date();let D=[n.getFullYear(),n.getMonth()+1,n.getDate()];
+  x=x.replace(/(?:(\d{4})\s*[\/.年-]\s*)?(?<!\d)(\d{1,2})\s*[\/月]\s*(\d{1,2})日?(?!\d)|(昨日|きのう|今日)/,(m,y,a,b,w)=>{if(w){if(w!=='今日'){const q=new Date(n.getFullYear(),n.getMonth(),n.getDate()-1);D=[q.getFullYear(),q.getMonth()+1,q.getDate()]}return' '}let Y=y?+y:n.getFullYear();if(!y&&new Date(Y,a-1,b)>n)Y--;const q=new Date(Y,a-1,b);if(q.getMonth()!==a-1)bad=a+'月'+b+'日はありません。';D=[Y,+a,+b];return' '});
+  const l=[...x.matchAll(/([^\d]*?)(\d+)\s*円?/g)].map(m=>({d:D[0]+'-'+p2(D[1])+'-'+p2(D[2]),n:m[1].replace(/^[\sはがをと:・]+|[\sはがを:]+$/g,'').slice(0,20),y:+m[2]})).filter(x=>x.y>0);return{l,bad}}
+const look=()=>{const s=$('tx').value;if(!s.trim()){$('got').textContent='';return[]}const o=rd(s);$('got').textContent=o.bad||(o.l.length?'読みとり: '+o.l.map(x=>`${+x.d.slice(5,7)}/${+x.d.slice(8)} ${x.n||'医療費'} ${yen(x.y)}`).join('、'):'「歯医者 8000円」のように、金額も書いてください。');return o.bad?[]:o.l};
+function logs(){const Y=String(YR),l=L.map((x,i)=>({x,i})).filter(o=>o.x.d.startsWith(Y+'-')).sort((a,b)=>b.x.d.localeCompare(a.x.d)||b.i-a.i),b=$('mlb');
+  if(!L.length&&!U){b.innerHTML='';return}
+  const t=sumY(Y),m=num('med');
+  b.innerHTML=`<div class="ysum"><button type="button" class="ghost" data-y="-1" aria-label="前の年">◀</button><span>${Y}年 ${yen(t)}（${l.length}件）</span><button type="button" class="ghost" data-y="1" aria-label="次の年">▶</button></div><ul class="ml">${l.map(o=>`<li><span>${+o.x.d.slice(5,7)}/${+o.x.d.slice(8)} ${String(o.x.n||'医療費').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';')}</span><b>${yen(o.x.y)}</b><button type="button" data-x="${o.i}" aria-label="この記録を消す">✕</button></li>`).join('')}</ul><div class="lb2">${t&&t!==m?`<button type="button" class="ghost" id="umed">${Y}年の合計で計算する</button>`:''}${U?'<button type="button" class="ghost" id="und">もどす</button>':''}</div>`}
+const toMed=v=>{$('med').value=v||'';$('med').dispatchEvent(new Event('input',{bubbles:true}))};
+/* 合計のらんが、記録の合計と同じか空のときだけ自動で入れかえる（手で入れた数字は変えない） */
+function change(f){const b=sumY(YR),m=$('med').value;U={l:L.slice(),m,y:YR};const auto=m===''||num('med')===b;f();svl();if(auto)toMed(sumY(YR));logs()}
+function put(){const l=look();if(!l.length)return;if(L.length+l.length>1000){$('got').textContent='記録がいっぱいです。古い年の記録を消してください。';return}
+  const y=+l[0].d.slice(0,4);if(y!==YR&&(num('med')===sumY(YR)||!$('med').value)){YR=y;$('med').value=sumY(y)||''}else YR=y;change(()=>L.push(...l));$('tx').value='';$('got').textContent=`${l.length}件足しました。`}
+$('txb').addEventListener('click',put);$('tx').addEventListener('input',look);$('tx').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();put()}});
+$('mlb').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.y){const a=num('med')===sumY(YR);YR+=+b.dataset.y;if(a&&L.length)toMed(sumY(YR));logs()}else if(b.dataset.x)change(()=>L.splice(+b.dataset.x,1));else if(b.id==='umed')toMed(sumY(YR)),logs();else if(b.id==='und'&&U){L=U.l;YR=U.y;const m=U.m;U=null;svl();toMed(m);logs()}});
+$('med').addEventListener('input',logs);
+if(L.length&&!sumY(YR))YR=Math.max(...L.map(x=>+x.d.slice(0,4)));logs();
+function r2(){$('r2').textContent=!cur?'医療費と所得を入れると出ます。':cur.d?'':`控除が使えるまで、あと ${yen(cur.cut+cur.ho+1-cur.med)}`}
+document.querySelector('main').addEventListener('input',()=>setTimeout(r2));new MutationObserver(r2).observe($('r-big'),{childList:true});r2();
 window.btShare=()=>{if(!cur)return'';return `医療費控除のめやす：控除${yen(cur.d)}、戻るお金 ${yen(cur.b.all)}（所得税${yen(cur.b.it)}＋住民税${yen(cur.b.rt)}）`};
 calc();
 window.addEventListener('load',calc);
