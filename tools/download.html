@@ -46,14 +46,23 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 .tw tr.click{cursor:pointer}
 .tw tr.cur td{background:#f1f5f9;font-weight:800}
 .tw td small{color:var(--sub)}
+main p.lead{margin:0 0 6px}
+.res.top{position:sticky;top:0;z-index:5;background:#eff6ff;border:2px solid #93c5fd;padding:7px 12px 6px;margin:0 0 8px;box-shadow:0 2px 8px #0000000f}
+.res.top .big{font-size:1.55rem;line-height:1.25}.res.top .big.w{font-size:1rem;color:#475569;padding:3px 0}.res.top .sub{margin:2px 0 0;font-size:.85rem;line-height:1.5}.res.top .sub:empty{display:none}.res.top .sub br{display:none}
+.one{margin:0 0 8px}.one .lbl{margin-bottom:3px}.one input{width:100%;box-sizing:border-box;min-height:50px;font-size:1.1rem;border:2px solid #93c5fd;border-radius:12px;padding:8px 12px;background:#fff}
+.one .got{font-size:.82rem;color:#1d4ed8;font-weight:700;margin:3px 2px 0;line-height:1.5}.one .got:empty{display:none}
+.res.top{border-radius:14px}.res.top .big{font-size:1.35rem;font-weight:800;color:#1d4ed8}.res.top .lb{font-size:.85rem;color:var(--sub);font-weight:700}.res.top .sub{color:var(--ink,#1f2328)}
 </style>
 </head>
 <body>
 <header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
 <main>
 <div class="h1row"><h1>ダウンロード時間の計算</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
-<p class="lead">ファイルのサイズと回線の速さ（Mbps）から、ダウンロードやアップロードにかかる時間を計算します。〇分で終わらせるのに必要な速さや、Mbps⇔MB/sの換算もできます。入力内容は送信されません。</p>
+<p class="lead">「50GB 100Mbps」と書くだけで、ダウンロードに何分かかるかわかる！「50GB 30分」なら、必要な速さが出ます。</p>
 
+<div class="res top" aria-live="polite"><div class="lb" id="t-l">かかる時間</div><div class="big" id="t-n">—</div><div class="sub" id="t-s"></div></div>
+<div class="one"><div class="lbl"><label for="tx">1行で書く</label> <button type="button" class="i" data-tip="「50GB 100Mbps」でかかる時間、「50GB 30分」で必要な速さ、「100Mbps」だけなら MB/s への換算が出ます。「3MB 200枚」「速さの50%」も読みます。" aria-label="説明">i</button></div>
+<input id="tx" data-nosave type="text" autocomplete="off" enterkeyhint="done" maxlength="200" placeholder="例: 50GB 100Mbps"><div class="got" id="got" aria-live="polite"></div></div>
 <div class="tabs" role="radiogroup" aria-label="計算の種類">
   <label><input type="radio" name="mode" value="t" id="m-t"><span>かかる時間</span><small>サイズと速さから</small></label>
   <label><input type="radio" name="mode" value="s" id="m-s"><span>必要な速さ</span><small>〇分で終わらせる</small></label>
@@ -128,7 +137,7 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 </main>
 <dialog id="howto" class="help">
   <h2>かんたん使い方</h2>
-  <ol><li>上のタブで「かかる時間」「必要な速さ」「単位の換算」を選びます。</li><li>ファイルのサイズと、回線の速さ（または終わらせたい時間）を入れます。</li><li>かかる時間や必要な速さと、速さごとの早見表が出ます。</li></ol>
+  <ol><li>「50GB 100Mbps」や「50GB 30分」のように書きます。タブで選んでもOKです。</li><li>ファイルのサイズと、回線の速さ（または終わらせたい時間）を入れます。</li><li>かかる時間や必要な速さと、速さごとの早見表が出ます。</li></ol>
   <div class="tips">💡 スピードテストで測った速さを入れると、実際に近い時間がわかります。早見表の行を押すと、その速さで計算します。</div>
   <button class="close">閉じる</button>
 </dialog>
@@ -205,9 +214,23 @@ function calc(){
 document.querySelector('main').addEventListener('input',calc);document.querySelector('main').addEventListener('change',e=>{if(e.target.matches('select,input[type=radio],input[type=checkbox]'))calc()});
 $('tb').addEventListener('click',e=>{const r=e.target.closest('tr[data-b]');if(!r||mode()!=='t')return;const b=+r.dataset.b;
   const [v,u]=b>=1e9?[b/1e9,'1e9']:b>=1e6?[b/1e6,'1e6']:[b/1e3,'1e3'];$('spd').value=v;$('spu').value=u;fire('spd');$('spu').dispatchEvent(new Event('change',{bubbles:true}));$('res').scrollIntoView({behavior:'smooth',block:'center'})});
+const nk=s=>s.normalize('NFKC').replace(/(\d),(?=\d{3}(?!\d))/g,'$1').replace(/(\d+(?:\.\d+)?)万(?:(\d+)千)?(\d+)?/g,(m,a,b,c)=>String(Math.round(a*10000)+(b||0)*1000+(+c||0))).replace(/(\d+(?:\.\d+)?)千円/g,(m,a)=>a*1000+'円').replace(/[、,，。]/g,' ');
+let own=false;const setv=(id,v)=>{const el=$(id);if(el.value===String(v))return;el.value=v;own=true;el.dispatchEvent(new Event('input',{bubbles:true}));if(el.tagName==='SELECT'||el.type==='date')el.dispatchEvent(new Event('change',{bubbles:true}));own=false};
+document.querySelector('main').addEventListener('input',e=>{if(!own&&e.target.id!=='tx'&&e.target.closest('.opts')){$('tx').value='';$('got').textContent=''}});
+const pk=id=>{const el=typeof id==='string'?$(id):id;if(el.checked)return;own=true;el.checked=true;['input','change'].forEach(t=>el.dispatchEvent(new Event(t,{bubbles:true})));own=false};
+function rd(s){let x=nk(s),o={};const eat=(re,f)=>{let h=false;x=x.replace(re,(...a)=>{h=true;f(...a);return' '});return h};const N='(\\d+(?:\\.\\d+)?)\\s*';
+  eat(new RegExp(N+'(Gbps|Mbps|kbps|bps|MB\\/s|KB\\/s|GB\\/s|メガbps|ギガbps)','i'),(m,a,u)=>{const l=u.toLowerCase();o.sp=+a;o.su=l==='mb/s'?'8e6':/^m|メガ/.test(l)?'1e6':l==='gb/s'?'8e9':/^g|ギガ/.test(l)?'1e9':l==='kb/s'?'8e3':l==='bps'?'1':'1e3'});
+  eat(new RegExp(N+'%'),(m,a)=>{o.eff=+a});eat(new RegExp(N+'(TB|GB|MB|KB|テラ|ギガ|メガ|キロ)(?:バイト)?','i'),(m,a,u)=>{o.size=+a;o.k=/^(k|キ)/i.test(u)?1:/^(m|メ)/i.test(u)?2:/^(g|ギ)/i.test(u)?3:4});
+  eat(new RegExp(N+'時間(?:(半)|\\s*(\\d+)\\s*分)?'),(m,a,b,c)=>{o.min=a*60+(b?30:+c||0)})||eat(new RegExp(N+'分'),(m,a)=>{o.min=+a});eat(/(\d+)\s*(?:個|こ|枚|曲|本|つ)/,(m,a)=>{o.cnt=+a});
+  if(o.sp&&!o.size&&!o.min)o.m='c';else o.m=o.min&&!o.sp?'s':'t';return o}
+$('tx').addEventListener('input',()=>{const s=$('tx').value;if(!s.trim()){$('got').textContent='';return}const o=rd(s);if(!o.size&&!o.sp){$('got').textContent='「50GB 100Mbps」のように、ファイルの大きさと回線の速さを書いてください。';return}
+  pk('m-'+o.m);if(o.m==='c'){setv('cv',o.sp);setv('cu',o.su)}else{setv('size',o.size??'');if(o.size)setv('su',o.k);setv('cnt',o.cnt??'');setv('eff',o.eff??'');if(o.m==='t'){if(o.sp){if(['8e3','8e9','1'].includes(o.su)){setv('spd',o.sp*o.su/1e6);setv('spu','1e6')}else{setv('spd',o.sp);setv('spu',o.su)}}}else{setv('gh',Math.floor(o.min/60)||'');setv('gm',Math.round(o.min%60*100)/100||'')}}calc();
+  const U=['','KB','MB','GB','TB'];$('got').textContent='読みとり: '+(o.m==='c'?'単位の換算・'+fmt(o.sp)+$('cu').selectedOptions[0].textContent:[o.size?fmt(o.size)+U[o.k]+(o.cnt?'×'+o.cnt+'こ':''):'ファイルの大きさも書いてください',o.m==='s'?tstr(o.min*60)+'で終わらせる':n($('spd').value)?fmt(n($('spd').value))+$('spu').selectedOptions[0].textContent+(o.sp?'':'（前に入れた速さ）'):'速さ（100Mbps など）も書いてください',o.eff?'実際の速さは'+o.eff+'%':''].filter(Boolean).join('・'))});
+function top1(){$('t-l').textContent=$('r-lb').textContent;$('t-n').textContent=$('r-big').textContent;const b=$('r-sub').textContent.match(/今はじめると[^。]*/);$('t-s').textContent=b?b[0]:''}
+new MutationObserver(top1).observe($('r-sub'),{childList:true});
 addEventListener('load',()=>{if(!document.querySelector('input[name=mode]:checked'))$('m-t').checked=true;calc()});
 if(!document.querySelector('input[name=mode]:checked'))$('m-t').checked=true;
-calc();
+calc();top1();
 window.btShare=()=>{if($('r-big').textContent==='—')return'';return `${$('r-lb').textContent}：${$('r-big').textContent}\n${$('r-sub').textContent}`};
 </script>
 <script src="../common.js"></script>
