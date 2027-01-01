@@ -41,14 +41,23 @@
 .tw tr.on td{background:#eef2ff;font-weight:700}
 .tw td.f{color:#b91c1c}
 .more{width:100%;margin-top:8px;min-height:42px;font-weight:700}
+main p.lead{margin:0 0 6px}
+.res.top{position:sticky;top:0;z-index:5;background:#ecfdf5;border:2px solid #6ee7b7;padding:7px 12px 6px;margin:0 0 8px;box-shadow:0 2px 8px #0000000f}
+.res.top .big{font-size:1.55rem;line-height:1.25}.res.top .big.w{font-size:1rem;color:#475569;padding:3px 0}.res.top .sub{margin:2px 0 0;font-size:.85rem;line-height:1.5}.res.top .sub:empty{display:none}.res.top .sub br{display:none}
+.one{margin:0 0 8px}.one .lbl{margin-bottom:3px}.one input{width:100%;box-sizing:border-box;min-height:50px;font-size:1.1rem;border:2px solid #6ee7b7;border-radius:12px;padding:8px 12px;background:#fff}
+.one .got{font-size:.82rem;color:#047857;font-weight:700;margin:3px 2px 0;line-height:1.5}.one .got:empty{display:none}
+.res.top{border-radius:14px}.res.top .big{font-size:1.35rem;font-weight:800;color:#047857}.res.top .lb{font-size:.85rem;color:var(--sub);font-weight:700}.res.top .sub{color:var(--ink,#1f2328)}
 </style>
 </head>
 <body>
 <header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
 <main>
 <div class="h1row"><h1>分割払い・リボ払いの手数料計算</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
-<p class="lead">カードの分割払いやリボ払いで、毎月いくら払うのか、手数料が合計いくらになるのかを計算します。入力内容は送信されません。</p>
+<p class="lead">「12万 12回 15%」と書くだけで、毎月の支払いと手数料がわかる！リボ払いもOKです。</p>
 
+<div class="res top" aria-live="polite"><div class="lb" id="t-l">毎月の支払額</div><div class="big" id="t-n">—</div><div class="sub" id="t-s"></div></div>
+<div class="one"><div class="lbl"><label for="tx">1行で書く</label> <button type="button" class="i" data-tip="分割払いは「12万 12回 15%」、リボ払いは「リボ 30万 毎月1万 15%」のように書きます。%は、カードの明細や会員ページにある「実質年率」です。「元金定額」も読みます。" aria-label="説明">i</button></div>
+<input id="tx" data-nosave type="text" autocomplete="off" enterkeyhint="done" maxlength="200" placeholder="例: 12万 12回 15%"><div class="got" id="got" aria-live="polite"></div></div>
 <div class="tabs">
   <button type="button" data-p="bun" class="on">🔢 分割払い</button>
   <button type="button" data-p="revo">🔁 リボ払い</button>
@@ -107,7 +116,7 @@
 </main>
 <dialog id="howto" class="help">
   <h2>かんたん使い方</h2>
-  <ol><li>「分割払い」か「リボ払い」を選びます。</li><li>利用金額と実質年率、支払回数（リボなら毎月の支払額）を入れます。</li><li>毎月の支払額・手数料の合計・支払総額と、毎月の明細が下に出ます。</li></ol>
+  <ol><li>分割払いは「12万 12回 15%」、リボ払いは「リボ 30万 毎月1万 15%」のように書きます。</li><li>読みとった内容をたしかめます。下のらんに1つずつ入れてもOKです。</li><li>毎月の支払額・手数料の合計・支払総額と、毎月の明細が下に出ます。</li></ol>
   <div class="tips">💡 実質年率はカードの明細や規約に書いてあります。分割は12〜15%、リボは15%くらいが多いです。</div>
   <button class="close">閉じる</button>
 </dialog>
@@ -215,8 +224,22 @@ $('hy').addEventListener('click',e=>{const tr=e.target.closest('tr[data-n]');if(
 $('smore').addEventListener('click',()=>{showAll=true;calc()});
 document.querySelector('.opts').addEventListener('input',()=>{showAll=false;calc()});
 document.querySelector('.opts').addEventListener('change',calc);
+const nk=s=>s.normalize('NFKC').replace(/(\d),(?=\d{3}(?!\d))/g,'$1').replace(/(\d+(?:\.\d+)?)万(?:(\d+)千)?(\d+)?/g,(m,a,b,c)=>String(Math.round(a*10000)+(b||0)*1000+(+c||0))).replace(/(\d+(?:\.\d+)?)千円/g,(m,a)=>a*1000+'円').replace(/[、,，。]/g,' ');
+let own=false;const setv=(id,v)=>{const el=$(id);if(el.value===String(v))return;el.value=v;own=true;el.dispatchEvent(new Event('input',{bubbles:true}));if(el.tagName==='SELECT'||el.type==='date')el.dispatchEvent(new Event('change',{bubbles:true}));own=false};
+document.querySelector('main').addEventListener('input',e=>{if(!own&&e.target.id!=='tx'&&e.target.closest('.opts')){$('tx').value='';$('got').textContent=''}});
+const TB=p=>{if(mode!==p)document.querySelector('.tabs button[data-p='+p+']').click()};
+function rd(s){let x=nk(s),o={};const eat=(re,f)=>{let h=false;x=x.replace(re,(...a)=>{h=true;f(...a);return' '});return h};
+  eat(/リボ(?:払い)?/,()=>{o.revo=true});eat(/元金定額/,()=>{o.kd='ganking';o.revo=true});eat(/元利定額/,()=>{o.kd='ganri';o.revo=true});
+  eat(/(?:年率|年利|実質年率|手数料)?[はがの:\s]*(\d+(?:\.\d+)?)\s*%/,(m,a)=>{o.rate=+a});eat(/(?:毎月|月々|月)[はにの\s]*(\d{3,})\s*円?/,(m,a)=>{o.pay=+a});eat(/(\d+)\s*回(?:払い|分割)?/,(m,a)=>{o.n=+a})||eat(/(\d+)\s*(?:か月|ヶ月|ヵ月|カ月)/,(m,a)=>{o.n=+a})||eat(/(\d+)\s*年/,(m,a)=>{o.n=a*12});
+  eat(/(\d{3,})\s*円?/,(m,a)=>{o.amt=+a});if(o.pay&&!o.n)o.revo=true;return o}
+$('tx').addEventListener('input',()=>{const s=$('tx').value;if(!s.trim()){$('got').textContent='';return}const o=rd(s);if(!o.amt){$('got').textContent='「12万 12回 15%」のように、金額から書いてください。';return}
+  TB(o.revo?'revo':'bun');if(o.revo){const k=o.kd||'ganri';if(kind!==k)$('kind').querySelector('[data-v='+k+']').click()}
+  setv('amt',o.amt);setv(o.revo?'pay':'n',(o.revo?o.pay:o.n)??'');if(o.rate!==undefined)setv('rate',o.rate);calc();
+  $('got').textContent='読みとり: '+[o.revo?'リボ払い':'分割払い',yen(o.amt),o.revo?(o.pay?'毎月'+yen(o.pay)+(kind==='ganking'?'＋手数料':''):'毎月いくら払うかも書いてください'):(o.n?o.n+'回':'何回払いかも書いてください'),$('rate').value!==''?'年率'+v('rate')+'%'+(o.rate===undefined?'（前に入れた数字）':''):'年率がまだ（「15%」のように書くと手数料も出ます）'].join('・')});
+function top1(){const a=$('o1').textContent,r=mode==='revo';$('t-n').textContent=a!=='—'?a:$('msg').className==='ng'&&r?'払い終わりません':'—';$('t-s').textContent=a==='—'?'':`手数料 ${$('o2').textContent}・合計 ${$('o3').textContent}`+(r?`・${$('o4').textContent}かかる`:'')}
+new MutationObserver(top1).observe(document.querySelector('.stats'),{childList:true,subtree:true,characterData:true});
 window.btShare=()=>share;
-calc();
+calc();top1();
 document.addEventListener('DOMContentLoaded',calc); // 前回の入力が戻ったあとにもう一度計算
 })();
 </script>
