@@ -79,7 +79,7 @@ const quit=()=>{G=null;cfg=null;log=[];open=false;peek=-1;save();draw(1)};
 function setDraft(){const b=$('gb');if(!b||!lastKey)return;const d=drafts[lastKey]=drafts[lastKey]||{};b.querySelectorAll('input[name],textarea[name]').forEach(e=>d[e.name]=e.value);b.querySelectorAll('[data-f]').forEach(e=>{const c=e.querySelector('[aria-pressed=true]');if(c)d[e.dataset.f]=c.dataset.c})}
 function getDraft(){const d=drafts[lastKey];if(!d)return;const b=$('gb');b.querySelectorAll('input[name],textarea[name]').forEach(e=>{if(d[e.name])e.value=d[e.name]});b.querySelectorAll('[data-f]').forEach(e=>{if(d[e.dataset.f]!==undefined)e.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.c===d[e.dataset.f]))})}
 function draw(top){clearInterval(tmr);if(room.on)return room.draw(top);if(!G)return setup();
-  const P=def.ph[G.ph];let body,key,foot=[];
+  const P=def.ph[G.ph];let body,key,foot=[];if(G.n===1&&G.wait)open=true;
   if(peek>=0)body=open?h`<p class="st">${G.p[peek]} さんだけ見てください</p>${def.mine(G,peek)}<button type="button" class="go" data-x="unpeek">かくしてもどる</button>`:passV(G.p[peek],'自分の情報を見る');
   else if(peek===-2)body=h`<p class="nm">だれが見直しますか？</p><div class="ps">${G.p.map((x,i)=>h`<button type="button" data-x="peek" data-v="${i}">${x}</button>`)}</div><button type="button" class="gs" data-x="unpeek">やめる</button>`;
   else if(G.wait){const i=G.wait[0];body=open||P.face?(key=G.k+':'+i,h`${P.face?'':h`<p class="st">${G.p[i]} さんの番</p>`}${P.show(G,i)}`):h`${P.head?P.head(G):''}${passV(G.p[i],P.pass||'自分の番を始める')}`}

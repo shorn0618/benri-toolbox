@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>だましあいじゃんけん（無料）｜裏切り者がいる心理戦じゃんけん・4〜16人 | べんりツール箱</title>
+<meta name="description" content="代表がじゃんけんで勝負。でも、アドバイスをくれる仲間の中に裏切り者がいるかも？役・手の確認・話し合い・勝敗まで、スマホ1台でおまかせの心理戦ゲーム。4〜16人、1回5分、無料・登録なし。">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../party.css?v=20270102b">
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>だましあいじゃんけん</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">「相手はグーだよ」。その言葉、信じていい？</p>
+<div id="app"></div>
+<div class="opts" id="po"></div>
+<noscript><p>このゲームは、JavaScript を使っています。ブラウザの設定でオンにしてください。</p></noscript>
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>「パーを出して。ぜったい勝てるから」</h2>
+<p>あなたは赤チームの代表。味方のはずの友だちが、真剣な目でパーをすすめてきます。でも、もう1人は「だまされないで、そいつは裏切り者だ！」。たった1回のじゃんけんなのに、手が決められない。<b>だましあいじゃんけん</b>は、<mark class="k">手を出すのは代表、動かすのはまわりの言葉</mark>という、短い時間で終わる心理戦です。</p>
+<h2>遊び方</h2>
+<ol><li>赤と青の2チームに分かれ、代表が1人ずつ決まります</li><li>スマホを回して、代表以外の人は自分の役を見ます</li><li>代表が、仮の手をこっそり決めます</li><li>ほかの人は、役に合わせて手をのぞき見します</li><li>話し合い。本当のことを言っても、ウソをついてもOK</li><li>代表が最後の手を決めて、勝負！</li></ol><h2>4つの役</h2>
+<table><tr><th>役</th><th>見える手</th><th>勝つ条件</th></tr><tr><td>代表</td><td>自分の手</td><td>自分のチームが勝つ</td></tr><tr><td>味方</td><td>自分のチームの手</td><td>自分のチームが勝つ</td></tr><tr><td>裏切り者</td><td>自分のチームの手</td><td>自分のチームが負ける</td></tr><tr><td>平和の使者</td><td>両方の手</td><td>あいこになる</td></tr></table><h2>かけひきのコツ</h2>
+<p><mark class="t">平和の使者</mark>は両方の手を知っている強い役ですが、あいこにしたい本心がばれると、だれにも信じてもらえません。代表は「なぜそう思うの？」と理由を聞いて、話のつじつまが合うか確かめましょう。裏切り者は、1回だけ本当のことを言って信用をかせぐのが手です。勝つと1人1点。代表と役は毎回かわるので、3回ほど続けると、だれがウソの名人かが見えてきます。</p>
+
+<p>名前や答えは、この端末の中だけに残り、どこにも送りません。じっくりだまし合うなら<a href="jinro.html">人狼ゲーム</a>、ふつうのじゃんけんは<a href="sai-coin.html">サイコロ・コイン</a>にもあります。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>代表が、仮の手を決めます。</li><li>ほかの人は手をのぞいて、代表にアドバイス（ウソもOK）。</li><li>代表が最後の手を決めて勝負！</li></ol>
+  <div class="tips">💡 裏切り者は、かならず1人はいます。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script src="../party.js?v=20270102b"></script>
+<script>
+const{h,btn,list}=PU,H=['✊ グー','✌️ チョキ','🖐️ パー'],E=['✊','✌️','🖐️'],TM=['🔴 赤','🔵 青'];
+const RN={a:'味方',x:'裏切り者',p:'平和の使者'},RT={a:t=>`${TM[t]}チームが勝つと、あなたも勝ち。代表に信じてもらって、正しい手を教えよう。`,x:t=>`本当は相手チームの味方。${TM[t]}チームが<負ける>と、あなたの勝ち。味方のふりをして、負ける手を出させよう。`,p:()=>'あいこになると、あなたの勝ち。どちらのチームの手も見えます。両方に同じ手を出させよう。'};
+const team=(g,i)=>g.s.t[0].includes(i)?0:1;
+/* 勝ったチーム: 0 1 / あいこ -1 */
+const jk=(a,b)=>a===b?-1:(a-b+3)%3===2?0:1;
+const card=(g,i)=>{const t=team(g,i),r=g.s.r[i];return r==='d'?h`<div class="wd">${TM[t]}チームの\n代表</div><p class="sm">手を決めるのは、あなただけ。チームが勝つと、あなたの勝ち。<br>仲間のふりをした裏切り者がいるかも。だれを信じる？</p>`:h`<div class="wd ${r==='x'?'red':''}">${TM[t]}チームの\n${RN[r]}</div><p class="sm">${RT[r](t).replace(/[<>]/g,'')}</p>`};
+const see=(g,i)=>{const t=team(g,i),r=g.s.r[i];return r==='d'?h`<p class="sm">あなたの手</p><div class="wd">${H[g.s.h[t]]}</div><p class="sm">相手の手は見えません</p>`:r==='p'?list([0,1].map(k=>[TM[k]+'の手',H[g.s.h[k]]])):h`<p class="sm">${TM[t]}チームの代表 ${g.p[g.s.d[t]]} さんの、今の手</p><div class="wd">${H[g.s.h[t]]}</div><p class="sm">相手チームの手は見えません</p>`};
+Party({id:'damashi',icon:'✊',min:4,max:16,d:6,bg:['#7f1d1d','#172554'],nTip:'5〜8人がおすすめです。2つのチームに分かれて、1人ずつ代表が出ます。',
+opts:[{k:'r',l:'回数',v:[[1,'1回'],[3,'3回'],[5,'5回']],d:3,tip:'何回遊ぶかです。代表と役は、毎回かわります。'},{k:'t',l:'話し合いの時間',v:[[60,'1分'],[120,'2分'],[180,'3分']],d:120,tip:'代表が最後の手を決める前に、みんなで話す時間です。'}],
+start(g){g.round=1;g.s.was=[];deal(g)},
+mineLabel:'自分の役',hasMine:g=>g.ph==='talk',mine:(g,i)=>h`${card(g,i)}${see(g,i)}`,
+ph:{team:{show:g=>h`<p class="st">第${g.round}回（全${g.o.r}回）</p>${[0,1].map(k=>h`<p class="nm">${TM[k]}チーム　代表: ${g.p[g.s.d[k]]} さん</p><p class="sm">${g.s.t[k].filter(i=>i!==g.s.d[k]).map(i=>g.p[i]).join('・')}</p>`)}<p class="sm">代表どうしが、じゃんけんで勝負。<br>ただし、仲間の中に裏切り者がいるかも…</p>${btn('ok','役を配る')}`,on:{ok:g=>g.go('role')}},
+role:{to:g=>g.all(),pass:'自分の役を見る',show:(g,i)=>h`${card(g,i)}${btn('ok','おぼえた！ かくす')}`,done:g=>g.go('h1')},
+h1:{to:g=>g.s.d,pass:'今の手を決める',show:(g,i)=>h`<p class="nm">${TM[team(g,i)]}チーム代表<br>まずは仮の手を決めよう</p><p class="sm">あとで1回、かえられます</p><div class="r3">${H.map((x,k)=>btn('v',x,{v:k,c:''}))}</div>`,got:hv,done:g=>{g.s.d.forEach((i,t)=>{g.s.h[t]=g.in[i]===undefined?g.R(3):g.in[i]});g.go('peek')}},
+peek:{to:g=>g.all().filter(i=>!g.s.d.includes(i)),pass:'手を見る',show:(g,i)=>h`<p class="st">あなたは ${RN[g.s.r[i]]}（${TM[team(g,i)]}チーム）</p>${see(g,i)}<p class="sm">見えた手をもとに、代表へのアドバイスを考えよう。本当を言っても、ウソを言ってもOK</p>${btn('ok','おぼえた！ かくす')}`,done:g=>g.go('talk')},
+talk:{time:g=>g.o.t,show:(g,i)=>h`<p class="nm">みんなで話し合い！</p>${list([0,1].map(k=>[TM[k]+'の代表',g.p[g.s.d[k]]]))}<p class="sm">「相手はグーだよ。パーを出して！」「ちがう、その人は裏切り者だ！」<br>代表は、だれを信じるか決めよう</p>${i>=0?see(g,i):''}${btn('ok','代表が最後の手を決める')}`,on:{ok:g=>g.go('h2')}},
+h2:{to:g=>g.s.d,pass:'最後の手を決める',show:(g,i)=>h`<p class="sm">今の手は ${H[g.s.h[team(g,i)]]}</p><p class="nm">最後の手は？</p><div class="r3">${H.map((x,k)=>btn('v',x,{v:k,c:''}))}</div>`,got:hv,done(g){g.s.d.forEach((i,t)=>{if(g.in[i]!==undefined)g.s.h[t]=g.in[i]});const w=g.s.w=jk(g.s.h[0],g.s.h[1]);g.s.win=g.p.map((_,i)=>{const t=team(g,i),r=g.s.r[i];return r==='p'?w<0:w<0?false:r==='x'?w!==t:w===t});g.s.win.forEach((x,i)=>{if(x)g.sc[i]++});g.go('res')}},
+res:{show:g=>h`<p style="font-size:4rem;line-height:1.2">${E[g.s.h[0]]} <small style="font-size:1rem">対</small> ${E[g.s.h[1]]}</p><p class="rt">${g.s.w<0?'あいこ！':`${TM[g.s.w]}チームの勝ち！`}</p>${list(g.p.map((x,i)=>[x,`${TM[team(g,i)]}・${g.s.r[i]==='d'?'代表':RN[g.s.r[i]]}`,g.s.win[i]?'on':'']))}<p class="sm">白い人に1点</p>${PU.board(g)}${btn('n',g.round>=g.o.r?'結果発表へ':'次の回へ')}`,on:{n:g=>{if(g.round>=g.o.r)return g.go('end');g.round++;deal(g)}}},
+end:{show:g=>PU.win(g),on:{}}}});
+function hv(g,i,v){const k=+v.v;return k>=0&&k<3&&v.v!==''?k:false}
+function deal(g){const m=g.mix(g.p.map((_,i)=>i)).sort((a,b)=>g.s.was.filter(x=>x===a).length-g.s.was.filter(x=>x===b).length);const d=m.slice(0,2),rest=g.mix(m.slice(2));g.s.was.push(...d);g.s.d=d;g.s.t=[[d[0]],[d[1]]];rest.forEach((i,k)=>g.s.t[k%2].push(i));g.s.r=g.p.map(()=>'a');d.forEach(i=>g.s.r[i]='d');const P=rest.length>=3?['x','p','a']:['x','a'];g.mix(rest).forEach((i,k)=>g.s.r[i]=k<P.length?P[k]:g.pick(['a','a','x','p']));g.s.h=[0,0];g.go('team')}
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
