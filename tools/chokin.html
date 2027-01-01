@@ -27,6 +27,20 @@
 .yt th,.yt td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:right;white-space:nowrap}
 .yt th:first-child,.yt td:first-child{text-align:left}
 .yt tr.hit td{background:#ecfdf5;font-weight:700}
+.ans{position:sticky;top:0;z-index:5;background:#ecfdf5;border:2px solid #6ee7b7;border-radius:14px;padding:7px 12px 6px;margin:0 0 8px;box-shadow:0 2px 8px #0000000f}
+.ans .lb{display:flex;align-items:center;gap:6px;font-size:.8rem;color:#475569;font-weight:700}
+.ans .ab{font-size:1.6rem;font-weight:800;color:#047857;line-height:1.25}.ans .ab small{font-size:.95rem;margin-left:8px;color:var(--text)}.ans .ab.w{font-size:1rem;color:#475569;padding:3px 0}
+.ans .sb{font-size:.86rem;line-height:1.45;color:#334155;overflow-wrap:anywhere}.ans .sb:empty{display:none}
+.in1{display:flex;gap:6px;margin:0 0 4px}.in1 input{flex:1;min-width:0;min-height:48px;font-size:16px}.in1 button{flex:none;min-height:48px}
+.ex{font-size:.8rem;color:var(--sub);margin:0 0 8px;line-height:1.5}
+.cl{display:flex;align-items:center;gap:4px;font-size:.84rem;font-weight:700;color:#475569;margin:8px 0 4px}
+.cp{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}.cp button{min-height:44px;background:var(--card);color:var(--text);border:1px solid var(--line);font-weight:700;padding:5px 11px;line-height:1.3}
+.cp button small{display:block;font-size:.74rem;font-weight:400;color:var(--sub)}.cp button.on{border:2px solid var(--accent);background:#ecfdf5}
+#sv{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 10px}#sv[hidden]{display:none}
+#sv .bar{height:12px;border-radius:6px;background:#e5e7eb;overflow:hidden;margin:6px 0}#sv .bar i{display:block;height:100%;background:#10b981}
+#sv p{margin:0 0 6px;font-size:.88rem;line-height:1.5;overflow-wrap:anywhere}#sv .bt{display:flex;flex-wrap:wrap;gap:6px}#sv .bt button{min-height:44px}#sv .sub{background:var(--card);color:var(--text);border:1px solid var(--line)}
+#dt{margin:0 0 12px}#dt>summary{cursor:pointer;font-weight:700;padding:10px 0}
+#und{position:fixed;left:12px;right:12px;bottom:14px;z-index:40;max-width:560px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:8px;background:#1e293b;color:#fff;border-radius:12px;padding:6px 6px 6px 14px;font-size:.92rem;font-weight:700;box-shadow:0 4px 16px #0004}#und[hidden]{display:none}#und span{min-width:0;line-height:1.4;overflow-wrap:anywhere}#und button{flex:none;min-height:42px;background:#fff;color:#1e293b}
 </style>
 </head>
 <body>
@@ -35,11 +49,19 @@
 <div class="h1row"><h1>貯金シミュレーション</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
 <p class="lead">目標の金額と毎月の積立額から「いつ届くか」を、期限から「毎月いくら貯めればいいか」を計算します。入力内容は送信されません。</p>
 
+<div class="ans" aria-live="polite"><div class="lb"><span id="alb">いつ届く？</span> <button type="button" class="i" data-tip="下に書いた目標の金額と、毎月の金額（または期限）から計算した答えです。数字を変えるとすぐに変わります。" aria-label="説明">i</button></div><div class="ab w" id="ab"></div><div class="sb" id="asub"></div></div>
+<div class="in1"><input id="tx" type="text" data-nosave autocomplete="off" enterkeyhint="done" maxlength="200" aria-label="目標を1行で書く" placeholder="例: 旅行 30万 毎月2万"><button type="button" id="ta">計算</button></div>
+<p class="ex">「30万」だけでもOK。「旅行 30万を1年で」なら毎月いくらかを、「今5万」も書くと残りの分を計算します。</p>
+<div id="gl"></div>
 <div class="tabs">
   <button type="button" data-p="when" class="on">📅 いつ届く？</button>
   <button type="button" data-p="how">💰 毎月いくら？</button>
 </div>
 
+<div id="qk"></div>
+<div id="sv" hidden></div>
+
+<details id="dt"><summary>数字を1つずつ入れる（ボーナス・年利も）</summary>
 <p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
 <div class="opts">
   <label>目標の金額 <button type="button" class="i" data-tip="貯めたい金額の合計です。例：旅行代30万円なら 300000 と入れます。" aria-label="説明">i</button>
@@ -58,6 +80,7 @@
   <label>利息の税金 <button type="button" class="i" data-tip="銀行の利息には20.315%の税金がかかり、自動で引かれます。NISAの口座なら税金はかかりません。年利が0%なら関係ありません。" aria-label="説明">i</button>
     <select id="tax"><option value="1">引く（20.315%・預金など）</option><option value="0">引かない（NISAなど）</option></select></label>
 </div>
+</details>
 
 <div class="stats" id="st-when">
   <div class="stat"><div class="n" id="o-time">—</div><div class="l">目標に届くまで <button type="button" class="i" data-tip="今の貯金と毎月の積立で、目標の金額に届くまでにかかる期間です。来月を1か月目として数えます。" aria-label="説明">i</button></div></div>
@@ -86,6 +109,8 @@
 <div class="ad">広告スペース</div>
 <section class="guide">
 <h2>使い方</h2>
+<p>上のらんに「<b>旅行 30万 毎月2万</b>」のように1行で書いて「計算」を押すと、いつ貯まるかが出ます。「<b>パソコン 15万を半年で</b>」と期限を書くと、毎月いくら貯めればいいかに変わります。金額や期限のボタンには、<mark class="k">それを選んだときの答えが先に書いてある</mark>ので、くらべながら決められます。</p>
+<p>決まったら「<b>この目標を残す</b>」を押しておくと、次からは「<b>貯めた</b>」を押すだけで<mark class="t">残高</mark>がふえ、あといくらかがわかります。ちがう金額のときは、上のらんに「<b>+3000</b>」、使ってしまったときは「<b>-3000</b>」と書いてください。目標は10こまで残せます。残した内容は、この端末の中だけに保存されます。</p>
 <p>旅行・留学・引っ越し・パソコン代など、目標の金額に向けて貯金するときの計画づくりに使えるツールです。「<b>📅 いつ届く？</b>」では、目標の金額・今ある貯金・毎月の<mark class="t">積立額</mark>を入れると、<mark class="k">目標に届くまでの期間と、届く年月のめやす</mark>がすぐに出ます。たとえば目標30万円・今の貯金2万円・毎月2万円なら、14か月目に届きます。</p>
 <p>「<b>💰 毎月いくら？</b>」は逆算のモードです。「12か月で30万円」のように期限を決めると、<mark class="k">毎月いくら貯めればいいか</mark>を100円単位で計算し、1日あたりの金額も出します。バイト代やおこづかいから無理なく出せる金額かどうか、確かめてみてください。夏と冬にまとめて入れられる人は「ボーナス月に追加」に金額を入れると、6か月目・12か月目…に足して計算します。</p>
 <p><mark class="t">年利</mark>を入れると、毎月の<mark class="t">複利</mark>（利息にもまた利息がつくこと）で増える分も計算します。銀行の利息には<b>20.315%</b>の<mark class="t">税金</mark>がかかるので、ふつうは「引く」のままにしてください。<mark class="t">NISA</mark>の口座で運用する場合は「引かない」を選びます。ただし、投資の利回りは毎年変わり、<mark class="k">元本（入れたお金）より減ることもあります</mark>。ここでの計算は一定の利回りが続いたと仮定しためやすです。下のグラフと一覧で、入れたお金と利息がどう増えていくかも見られます。入力した金額はこのページの中だけで計算し、どこにも送りません。</p>
@@ -94,10 +119,11 @@
 </main>
 <dialog id="howto" class="help">
   <h2>かんたん使い方</h2>
-  <ol><li>「いつ届く？」か「毎月いくら？」を選びます。</li><li>目標の金額と今の貯金、毎月の積立額（または期限）を入れます。</li><li>届く時期や毎月の金額、グラフと一覧が下に出ます。</li></ol>
+  <ol><li>「旅行 30万 毎月2万」や「30万を1年で」と書いて「計算」を押します。</li><li>毎月の金額や期限のボタンをくらべて、合うものを選びます。</li><li>「この目標を残す」を押すと、次から「貯めた」だけで記録できます。</li></ol>
   <div class="tips">💡 年利やボーナスは空欄でもOK。預金の利息は税金20.315%を引いて計算します。</div>
   <button class="close">閉じる</button>
 </dialog>
+<div id="und" hidden><span id="ut"></span><button type="button" id="undo">もどす</button></div>
 <footer>© べんりツール箱</footer>
 <script>
 (function(){
@@ -117,6 +143,12 @@ function sim(goal,now,mon,bonus,rate,tax,limit){
     if(hit<0&&goal>0&&bal>=goal-1e-6){hit=m;if(limit===1200)break}
   }
   return {hit,rows};
+}
+function needOf(goal,now,bonus,rate,tax,n){
+  const end=m=>sim(goal,now,m,bonus,rate,tax,n).rows[n].bal;
+  if(end(0)>=goal)return 0;
+  let lo=0,hi=goal;for(let i=0;i<60;i++){const mid=(lo+hi)/2;if(end(mid)>=goal)hi=mid;else lo=mid}
+  return Math.ceil(hi/100)*100;
 }
 function draw(rows,goal,hitM,now){
   const last=rows[rows.length-1].m,yearly=last>24,step=yearly?12:1;
@@ -143,7 +175,8 @@ function draw(rows,goal,hitM,now){
   if(goal>0)s+=`<line x1="${L}" x2="${W}" y1="${y(goal)}" y2="${y(goal)}" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="5 3"/><text x="${W-2}" y="${y(goal)-3}" font-size="9" text-anchor="end" fill="#ef4444">目標 ${lab(goal)}</text>`;
   $('svg').innerHTML=s;$('chart').hidden=false;$('yt').hidden=false;
 }
-function calc(){
+function calc(){calc0();top1();quick();sync();saveBox();list()}
+function calc0(){
   const goal=v('goal'),now=v('now'),mon=v('month'),bonus=v('bonus'),rate=v('rate'),tax=$('tax').value==='1';
   const msg=$('msg');msg.className='';msg.textContent='';share='';
   const hide=()=>{$('chart').hidden=true;$('yt').hidden=true};
@@ -164,9 +197,7 @@ function calc(){
     const n=Math.round(v('term')*($('tu').value==='y'?12:1));
     if(!n){hide();msg.textContent='期限（何か月・何年で貯めるか）を入れてください。';return}
     if(n>1200){hide();msg.className='ng';msg.textContent='期限は100年までにしてください。';return}
-    const end=m=>sim(goal,now,m,bonus,rate,tax,n).rows[n].bal;
-    let need=0;
-    if(end(0)<goal){let lo=0,hi=goal;for(let i=0;i<60;i++){const mid=(lo+hi)/2;if(end(mid)>=goal)hi=mid;else lo=mid}need=Math.ceil(hi/100)*100}
+    const need=needOf(goal,now,bonus,rate,tax,n);
     const r=sim(goal,now,need,bonus,rate,tax,n),x=r.rows[n];
     $('o-need').textContent=yen(need);$('o-day').textContent=yen(Math.ceil(need/30));$('o-put2').textContent=yen(x.put);$('o-end').textContent=yen(x.bal);
     msg.className='ok';
@@ -175,14 +206,157 @@ function calc(){
     draw(r.rows,goal,r.hit,now);
   }
 }
-document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
-  document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
-  mode=b.dataset.p;$('l-month').hidden=mode!=='when';$('l-term').hidden=mode==='when';
-  $('st-when').hidden=mode!=='when';$('st-how').hidden=mode==='when';calc()});
-document.querySelector('.opts').addEventListener('input',calc);
-document.querySelector('.opts').addEventListener('change',calc);
-window.btShare=()=>share;
+
+// ---- 1行で書く・ボタン・残した目標 ----
+const KEY='benri-chokin-v1',F=['goal','now','month','term','tu','bonus','rate','tax'];
+let gs=[],cur=-1,nm='',ready=false,snap0='';
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const memoOff=()=>{try{return localStorage.getItem('bt-memo-off')==='1'}catch(e){return false}};
+const man=n=>{n=Math.round(n);return n>=1e4&&n%1000===0?(n/1e4).toLocaleString()+'万円':n.toLocaleString()+'円'};
+const nowYm=()=>{const d=new Date();return d.getFullYear()*12+d.getMonth()};
+const termN=()=>Math.round(v('term')*($('tu').value==='y'?12:1));
+const bar=()=>({goal:v('goal'),now:v('now'),mon:v('month'),bonus:v('bonus'),rate:v('rate'),tax:$('tax').value==='1'});
+function setMode(m){mode=m;document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x.dataset.p===m));
+  $('l-month').hidden=m!=='when';$('l-term').hidden=m==='when';$('st-when').hidden=m!=='when';$('st-how').hidden=m==='when'}
+// 文の読みとり → {goal,now,month,term(か月),bonus,rate,name,dep}
+function RD(raw){
+  let t=String(raw).normalize('NFKC').replace(/[¥￥]\s*(\d[\d,.]*)/g,'$1円').replace(/(\d),(?=\d{3})/g,'$1').replace(/[、。\n]/g,' ').trim();
+  const o={},U='(\\d+(?:\\.\\d+)?)\\s*(億|万|千|百)?(?:\\s*(\\d+)\\s*(千|百)?)?\\s*(円)?',K={億:1e8,万:1e4,千:1e3,百:100};
+  const V=(a,b,c,d)=>Math.round(a*(K[b]||1)+(c?c*(K[d]||1):0));
+  // 単位のあとに続く数だけをつなげる（2万5千・1万500）。「15 3」はつなげない
+  const M=(pre,post)=>{const r=new RegExp(pre+'(\\d+(?:\\.\\d+)?)\\s*(?:(億|万|千|百)(?:(\\d+)(千|百)?)?)?\\s*(円)?'+(post||''));const m=t.match(r);if(!m)return null;t=t.replace(m[0],' ');return V(+m[1],m[2],m[3],m[4])};
+  let m;
+  const dep=t.match(new RegExp('^([+\\-−ー])\\s*'+U+'$'))||null;
+  if(dep){const x=V(+dep[2],dep[3],dep[4],dep[5]);o.dep=dep[1]==='+'?x:-x;return o}
+  if(m=t.match(new RegExp('^(?:今月|今日)?\\s*'+U+'\\s*を?\\s*(貯めた|ためた|貯金した|入れた|追加した?|使った|つかった|下ろした|おろした|引き出した|へった|減った)$'))){const x=V(+m[1],m[2],m[3],m[4]);o.dep=/貯|ため|入れ|追加/.test(m[6])?x:-x;return o}
+  // 年利・期限
+  if(m=t.match(/(?:年利|利回り|利率|金利)?\s*(\d+(?:\.\d+)?)\s*(?:%|パーセント)/)){o.rate=+m[1];t=t.replace(m[0],' ')}
+  const E='(?:後|以内|かけて|間)?(?:まで)?(?:に|で)?';
+  if(m=t.match(new RegExp('(?:(\\d{4})年|(来年|再来年|今年)の?)\\s*(\\d{1,2})月(?:末|ごろ|頃)?(?:まで)?(?:に|で)?'))||t.match(/(\d{4})[\/\-](\d{1,2})(?:まで)?(?:に|で)?/)){
+    const d=new Date(),y=m.length>3?(m[1]?+m[1]:d.getFullYear()+(m[2]==='来年'?1:m[2]==='再来年'?2:0)):+m[1],mo=+(m.length>3?m[3]:m[2]);o.term=y*12+mo-1-nowYm();t=t.replace(m[0],' ')}
+  else if(m=t.match(/(?:^|[^\d])(\d{1,2})月(?:末|ごろ|頃)?まで(?:に|で)?/)){let n=+m[1]-1-new Date().getMonth();if(n<=0)n+=12;o.term=n;t=t.replace(m[0].replace(/^[^\d]/,''),' ')}
+  else if(m=t.match(new RegExp('(\\d+(?:\\.\\d+)?)\\s*年\\s*(?:(半)|(\\d+)\\s*[かヶケヵカ]月)?'+E))){o.term=Math.round(m[1]*12)+(m[2]?6:0)+(+m[3]||0);t=t.replace(m[0],' ')}
+  else if(m=t.match(new RegExp('(\\d+)\\s*(?:[かヶケヵカ]月|[かヵ]月)'+E))){o.term=+m[1];t=t.replace(m[0],' ')}
+  else if(m=t.match(new RegExp('半年'+E))){o.term=6;t=t.replace(m[0],' ')}
+  // 金額
+  let x=M('(?:ボーナス|賞与)(?:月|払い)?(?:に|は|で)?\\s*');if(x!=null)o.bonus=x;
+  if((x=M('(?:毎週|週に?)\\s*'))!=null)o.month=Math.round(x*52/12);
+  else if((x=M('(?:毎日|1日に?)\\s*'))!=null)o.month=x*30;
+  else if((x=M('(?:毎月|月々|ひと月に?|1[かヶ]月に?|月に?)\\s*'))!=null)o.month=x;
+  const kp=t.match(/貯金(?:は|が)?\s*\d/);
+  if((x=M('(?:今ある貯金|今の貯金|今ある|今は|今|いま|現在|残高|すでに|もう)(?:は|が|に)?\\s*'))!=null||(x=M('','\\s*(?:は|が)?\\s*(?:ある|あります|持ってる|持っている|貯まってる|貯まっている|貯めてある)'))!=null)o.now=x;
+  else if(kp&&(t.match(/\d+(?:\.\d+)?\s*(?:万|千|円)/g)||[]).length>1&&(x=M('貯金(?:は|が)?\\s*'))!=null)o.now=x;
+  const rs=[/(\d+(?:\.\d+)?)\s*(億|万|千|百)(?:(\d+)(千|百)?)?\s*円?/,/(\d+)()()()\s*円/,/(?:^|[^\d])(\d{4,})()()()(?!\d)/];
+  for(const r of rs)if(m=t.match(r)){o.goal=V(+m[1],m[2],m[3],m[4]);t=t.replace(m[0],' ');break}
+  if(o.goal==null&&(m=t.trim().match(/^(\d{1,3})(?:を|貯めたい|ためたい)?$/))){o.goal=+m[1]*1e4;t=''}
+  t=t.replace(/(?:貯めたい|ためたい|貯める|ためる|貯めて|貯めるには|ほしい|欲しい|貯金したい|目標額?)/g,' ').replace(/(^|\s)(?:を|に|で|の|は|と|が|円|から|まで|までに|ずつ|くらい|ぐらい|＋|\+)+(?=\s|$)/g,' ').replace(/\s+/g,' ').trim().replace(/(?:のため(?:に)?|のために|に|を|で|は|の)$/,'').trim();
+  if(t&&!/^[\d\s.,+\-\/・]*$/.test(t))o.name=t.slice(0,20);
+  return o;
+}
+const state=()=>JSON.stringify({gs,cur,nm,mode,f:F.map(i=>$(i).value)});
+function keep(){if(memoOff())return;try{localStorage.setItem(KEY,JSON.stringify({g:gs,c:cur,n:nm,m:mode}))}catch(e){}}
+function put(id,x){$(id).value=x==null||x===0||x===''?'':x}
+// らんの値が保存（common.js）にも入るように知らせる
+let busy=false;
+function tell(){busy=true;F.forEach(i=>$(i).dispatchEvent(new Event($(i).tagName==='SELECT'?'change':'input',{bubbles:true})));busy=false}
+let ut0;
+function toast(t,s0){snap0=s0||'';$('ut').textContent=t;$('undo').hidden=!s0;$('und').hidden=false;clearTimeout(ut0);ut0=setTimeout(()=>{$('und').hidden=true},s0?9000:5000)}
+$('undo').addEventListener('click',()=>{if(!snap0)return;const o=JSON.parse(snap0);gs=o.gs;cur=o.cur;nm=o.nm;setMode(o.mode);F.forEach((i,k)=>{$(i).value=o.f[k]});snap0='';$('und').hidden=true;tell();calc()});
+// 残してある目標に、いまのらんの数字を写す
+function sync(){if(!ready)return;const g=gs[cur];if(g){F.forEach(i=>{g[i]=$(i).value});g.n=nm;g.m=mode;const n=termN();g.e=n?nowYm()+n:0}keep()}
+function load(i){const g=gs[i];cur=i;nm=g.n||'';F.forEach(k=>{$(k).value=g[k]==null?(k==='tu'?'m':k==='tax'?'1':''):g[k]});
+  if(g.e){const n=g.e-nowYm();if(n!==termN()){$('tu').value='m';put('term',n>0?n:0)}}
+  setMode(g.m==='how'?'how':'when')}
+function apply(raw){
+  if(!raw.trim())return;const o=RD(raw),s0=state();
+  if(o.dep!=null){deposit(o.dep);return}
+  if(o.goal==null&&o.month==null&&o.term==null&&o.now==null&&o.bonus==null&&o.rate==null){
+    if(o.name&&v('goal')){nm=o.name;$('tx').value='';calc();toast('名前を「'+nm+'」にしました',s0);return}
+    toast('金額が見つかりません。「30万 毎月2万」のように書いてください');return}
+  if(o.term!=null&&(o.term<=0||o.term>1200)){toast('期限は、来月から100年先までで書いてください');return}
+  const other=o.goal!=null&&(cur>=0?(o.name||'')!==nm:!!o.name&&!!nm&&o.name!==nm);
+  if(other){cur=-1;nm='';put('now',0)}
+  if(o.name)nm=o.name;
+  if(o.goal!=null)put('goal',o.goal);
+  ['now','month','bonus','rate'].forEach(k=>{if(o[k]!=null)put(k,o[k])});
+  if(o.term!=null){const y=o.term%12===0;$('tu').value=y?'y':'m';put('term',y?o.term/12:o.term)}
+  if(o.month!=null)setMode('when');else if(o.term!=null)setMode('how');
+  if(o.bonus!=null||o.rate!=null)$('dt').open=true;
+  $('tx').value='';tell();calc();$('tx').blur();
+  toast(o.goal!=null?`${nm?'「'+nm+'」':''}目標を${man(o.goal)}にしました`:'数字を入れました',s0);
+}
+function deposit(x){
+  const goal=v('goal'),s0=state();if(!goal){toast('先に目標を書いてください（例: 旅行 30万）');return}
+  if(x<0&&v('now')+x<0){toast(`今の貯金（${man(v('now'))}）より多くは引けません`);return}
+  if(cur<0&&!add())return;
+  const d=new Date(),g=gs[cur];put('now',v('now')+x);g.l=(g.l||[]).concat([[d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(),x]]).slice(-60);
+  $('tx').value='';tell();calc();
+  toast(v('now')>=goal?'🎉 目標の'+man(goal)+'に届きました！':`${x<0?'−'+man(-x):'＋'+man(x)}。あと${man(goal-v('now'))}`,s0);
+}
+function add(){if(gs.length>=10){toast('残せる目標は10こまでです。使わないものを消してください');return false}gs.push({l:[]});cur=gs.length-1;return true}
+// 上の答え
+function top1(){
+  const b=bar(),a=$('ab'),n=termN();$('alb').textContent=(nm?nm+'：':'')+(mode==='when'?'いつ届く？':'毎月いくら？');
+  const say=[b.goal?'目標'+man(b.goal):'',b.now?'今'+man(b.now):'',mode==='when'&&b.mon?'毎月'+man(b.mon):'',mode==='how'&&n?ym(n)+'で':'',b.bonus?'ボーナス月＋'+man(b.bonus):'',b.rate?'年利'+b.rate+'%':''].filter(Boolean).join('・');
+  let w='',h='',e='';
+  if(!b.goal)w='目標の金額を書くと、ここに出ます';
+  else if(b.now>=b.goal)h='🎉 もう届いています';
+  else if(mode==='when'){
+    const t=$('o-time').textContent;if(t==='—')w=b.mon||b.bonus||b.rate?'100年たっても届きません。金額をふやしてみてください':'毎月いくら貯めるかを、下から選んでください';
+    else{h=esc(t)+'後<small>'+esc($('o-date').textContent)+'</small>';if(n&&n<=1200){const k=sim(b.goal,b.now,b.mon,b.bonus,b.rate,b.tax,n).rows[n].bal;if(k<b.goal-1e-6)e=`${ym(n)}で貯めるなら、毎月${needOf(b.goal,b.now,b.bonus,b.rate,b.tax,n).toLocaleString()}円`;else e=`${ym(n)}の期限に間に合います`}}
+  }else{const t=$('o-need').textContent;const g=gs[cur];
+    if(t==='—')w=g&&g.e&&g.e<=nowYm()&&!n?'期限をすぎました。新しい期限を選んでください':'いつまでに貯めるかを、下から選んでください';
+    else h='毎月 '+esc(t)+'<small>1日 約'+esc($('o-day').textContent)+'</small>'}
+  a.className='ab'+(h?'':' w');if(h)a.innerHTML=h;else a.textContent=w;
+  $('asub').textContent=say+(e?'\n'+e:'');$('asub').style.whiteSpace='pre-line';
+}
+// えらぶボタン（答えつき）
+function quick(){
+  const b=bar(),q=$('qk'),tip=(l,t)=>`<div class="cl">${l} <button type="button" class="i" data-tip="${t}" aria-label="説明">i</button></div>`;
+  if(!b.goal){q.innerHTML=tip('目標の金額をえらぶ','ちょうどの金額がないときは、上のらんに「旅行 25万」のように書いてください。')+'<div class="cp">'+[5e4,1e5,3e5,5e5,1e6].map(x=>`<button type="button" data-k="goal" data-v="${x}">${man(x)}</button>`).join('')+'</div>';return}
+  if(b.now>=b.goal){q.innerHTML='';return}
+  if(mode==='when'){
+    const L=b.goal<=5e4?[2e3,3e3,5e3,1e4,2e4]:b.goal<3e6?[5e3,1e4,2e4,3e4,5e4]:[2e4,3e4,5e4,1e5,15e4];
+    q.innerHTML=tip('毎月いくら貯める？','ボタンの下の小さい字は、その金額にしたときに届くまでの期間です。ちがう金額は、上のらんに「毎月1万5千」と書いてください。')+'<div class="cp">'+L.map(x=>{const r=sim(b.goal,b.now,x,b.bonus,b.rate,b.tax,1200).hit;return `<button type="button" data-k="month" data-v="${x}"${b.mon===x?' class="on" aria-pressed="true"':''}>${man(x)}<small>${r<0?'届かない':ym(r)}</small></button>`}).join('')+'</div>';
+  }else{const n=termN();
+    q.innerHTML=tip('いつまでに貯める？','ボタンの下の小さい字は、その期限にしたときに毎月貯める金額です。ちがう期限は、上のらんに「8か月で」「9月までに」と書いてください。')+'<div class="cp">'+[3,6,12,24,36].map(x=>`<button type="button" data-k="term" data-v="${x}"${n===x?' class="on" aria-pressed="true"':''}>${x===6?'半年':ym(x)}<small>毎月${needOf(b.goal,b.now,b.bonus,b.rate,b.tax,x).toLocaleString()}円</small></button>`).join('')+'</div>'}
+}
+$('qk').addEventListener('click',e=>{const k=e.target.closest('[data-k]');if(!k)return;const x=+k.dataset.v;
+  if(k.dataset.k==='term'){const y=x%12===0;$('tu').value=y?'y':'m';put('term',y?x/12:x)}else put(k.dataset.k,x);tell();calc()});
+// 残す・貯めた
+function step(){const b=bar();if(mode==='when')return b.mon;const t=$('o-need').textContent;return t==='—'?0:+t.replace(/[^\d]/g,'')||0}
+function saveBox(){
+  const b=bar(),g=gs[cur],s=$('sv');s.hidden=!b.goal||(!g&&b.now>=b.goal);if(s.hidden){s.innerHTML='';return}
+  const x=Math.min(step(),b.goal-b.now),p=Math.min(100,Math.floor(b.now/b.goal*100)),l=g&&g.l&&g.l[g.l.length-1];
+  s.innerHTML=g?`<p><b>${esc(nm||'この目標')}</b> ${man(b.now)} ／ ${man(b.goal)}（<b>${p}%</b>）${b.now<b.goal?'・あと<b>'+man(b.goal-b.now)+'</b>':''} <button type="button" class="i" data-tip="「貯めた」を押すと、今の貯金がふえます。ちがう金額は、上のらんに「+3000」、使ったときは「-3000」と書いてください。" aria-label="説明">i</button></p><div class="bar"><i style="width:${p}%"></i></div>${l?`<p>前の記録: ${l[0].split('-').slice(1).join('/')} に${l[1]<0?'−'+man(-l[1]):'＋'+man(l[1])}</p>`:''}<div class="bt">${x>0?`<button type="button" data-s="dep" data-v="${x}">＋${man(x)} 貯めた</button>`:''}<button type="button" class="sub" data-s="del">この目標を消す</button></div>`
+  :'<div class="bt"><button type="button" data-s="add">この目標を残す</button></div><p style="margin:6px 0 0">残すと、次からは「貯めた」を押すだけで記録できます。</p>';
+}
+$('sv').addEventListener('click',e=>{const k=e.target.closest('[data-s]');if(!k)return;const s0=state();
+  if(k.dataset.s==='dep')deposit(+k.dataset.v);
+  else if(k.dataset.s==='add'){if(add()){calc();toast('残しました。貯めたらここを押してください',s0)}}
+  else{const n=nm||'目標';gs.splice(cur,1);cur=-1;nm='';['goal','now'].forEach(i=>put(i,0));tell();calc();toast(`「${n}」を消しました`,s0)}});
+function list(){
+  $('gl').innerHTML=gs.length?'<div class="cp">'+gs.map((g,i)=>`<button type="button" data-g="${i}"${i===cur?' class="on" aria-pressed="true"':''}>${esc(g.n||man(+g.goal||0))}<small>${+g.goal?Math.min(100,Math.floor((+g.now||0)/g.goal*100)):0}%</small></button>`).join('')+(cur>=0?'<button type="button" data-g="new">＋ 新しい目標</button>':'')+'</div>':'';
+}
+$('gl').addEventListener('click',e=>{const k=e.target.closest('[data-g]');if(!k)return;
+  if(k.dataset.g==='new'){cur=-1;nm='';['goal','now'].forEach(i=>put(i,0));tell();calc();$('tx').focus();return}
+  load(+k.dataset.g);tell();calc()});
+$('ta').addEventListener('click',()=>apply($('tx').value));
+$('tx').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){e.preventDefault();apply($('tx').value)}});
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{setMode(b.dataset.p);calc()});
+const ed=()=>{if(!busy)calc()};
+document.querySelector('.opts').addEventListener('input',ed);
+document.querySelector('.opts').addEventListener('change',ed);
+window.btShare=()=>share?(nm?nm+'\n':'')+share:'';
+try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o){gs=(Array.isArray(o.g)?o.g:[]).filter(g=>g&&typeof g==='object').slice(0,10);cur=gs[o.c]?o.c:-1;nm=typeof o.n==='string'?o.n:'';if(o.m==='how')setMode('how')}}catch(e){}
 calc();
+// common.js が前の数字や検索からの数字を入れたあとに合わせる
+const start=()=>{if(ready)return;
+  const q=new URLSearchParams(location.search);
+  if([...q.keys()].some(k=>k.startsWith('f.'))){cur=-1;nm='';setMode(q.get('f.month')||!q.get('f.term')?'when':'how')}
+  else if(cur>=0)load(cur);
+  ready=true;calc()};
+if(document.readyState==='complete')setTimeout(start,0);else addEventListener('load',()=>setTimeout(start,0));
 })();
 </script>
 <script src="../common.js"></script>
