@@ -45,6 +45,16 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 .tw tr.click{cursor:pointer}
 .tw td:last-child{font-size:.8rem;line-height:1.4}
 .tw th{white-space:normal}
+.ans{position:sticky;top:0;z-index:5;background:#ecfdf5;border:2px solid #6ee7b7;border-radius:14px;padding:7px 12px 6px;margin:0 0 8px;box-shadow:0 2px 8px #0000000f}
+.ans .lb{display:flex;align-items:center;gap:6px;font-size:.8rem;color:#475569;font-weight:700}
+.ans .ab{font-size:1.35rem;font-weight:800;color:#047857;line-height:1.3}.ans .ab small{display:inline-block;font-size:.9rem;margin-left:8px;color:var(--text)}.ans .ab.ic{color:#1d4ed8}.ans .ab.w{font-size:1rem;color:#475569;padding:3px 0}
+.ans .sb{font-size:.86rem;line-height:1.45;color:#334155}.ans .sb:empty{display:none}
+#tx{width:100%;min-height:48px;font-size:16px;margin:0 0 4px}
+.ex{font-size:.8rem;color:var(--sub);margin:0 0 8px;line-height:1.5}
+.cl{display:flex;align-items:center;gap:4px;font-size:.84rem;font-weight:700;color:#475569;margin:8px 0 4px}
+#wk{margin:0 0 10px}#wk button{min-height:44px;min-width:48px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:.92rem}#wk button.on{border:2px solid #059669;background:#ecfdf5;color:#065f46}
+.ms{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:6px 0}.ms label{position:relative;display:flex;align-items:center;justify-content:center;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:700;font-size:.9rem;cursor:pointer}.ms input{position:absolute;opacity:0;width:1px;height:1px}.ms label:has(input:checked){background:#fef3c7;border:2px solid #f59e0b;color:#92400e}.ms label:has(input:focus-visible){outline:2px solid #2563eb}
+#yh{min-height:44px;font-weight:700}#yo{font-size:.95rem;line-height:1.7;margin-top:8px}#yo .y1{font-size:1.25rem;font-weight:800;color:#047857}#yo ul{margin:4px 0;padding-left:1.2em}
 </style>
 </head>
 <body>
@@ -52,6 +62,12 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 <main>
 <div class="h1row"><h1>定期券と毎回払いの比較</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
 <p class="lead">片道の運賃と通う日数から、定期券とICカードの毎回払いのどちらが安いか、何日以上通えば定期が得かを計算します。入力内容は送信されません。</p>
+
+<div class="ans" aria-live="polite"><div class="lb">定期とIC、どちらが安い <button type="button" class="i" data-tip="1か月あたりの金額でくらべて、安いほうを出しています。くわしいくらべは下に出ます。" aria-label="説明">i</button></div><div class="ab w" id="ab"></div><div class="sb" id="asub"></div></div>
+<input id="tx" type="text" data-nosave autocomplete="off" enterkeyhint="done" maxlength="150" aria-label="運賃・日数・定期代を書く" placeholder="例: 片道220円 週4 定期7500円">
+<p class="ex">「往復440円」「3か月21380円 6か月40500円」も続けて書けます。定期代がわからなくても、いくらまでなら得かが出ます。</p>
+<div class="cl">週に何日通う？ <button type="button" class="i" data-tip="えらぶと、1か月に通う日数（週5なら21日）が入ります。ぴったりの日数は、下のらんで変えられます。" aria-label="説明">i</button></div>
+<div class="quick" id="wk"><button type="button" data-d="4">週1</button><button type="button" data-d="9">週2</button><button type="button" data-d="13">週3</button><button type="button" data-d="17">週4</button><button type="button" data-d="21">週5</button><button type="button" data-d="26">週6</button></div>
 
 <p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。定期代が空欄（0円）のものは、くらべません。</p>
 
@@ -66,7 +82,6 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
       <div class="tm"><input id="days" type="number" inputmode="numeric" min="0" max="31" placeholder="例: 20"><span>日</span></div>
     </div>
   </div>
-  <div class="quick" id="wk"><span style="font-size:.82rem;color:var(--sub);align-self:center">週の日数から:</span><button type="button" data-d="4">週1</button><button type="button" data-d="9">週2</button><button type="button" data-d="13">週3</button><button type="button" data-d="17">週4</button><button type="button" data-d="21">週5</button><button type="button" data-d="26">週6</button></div>
   <div>
     <div class="lbl"><label for="extra">定期の区間をほかにも使う回数（片道・1か月）</label> <button type="button" class="i" data-tip="休みの日の買い物やバイトなど、通学・通勤のほかに同じ区間（またはその間の駅）を乗る回数です。片道1回で1と数えます。定期ならこの分の運賃がかからないので、定期が得になりやすくなります。" aria-label="説明">i</button></div>
     <div class="tm" style="max-width:12em"><input id="extra" type="number" inputmode="numeric" min="0" placeholder="例: 4"><span>回</span></div>
@@ -91,12 +106,16 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
   <div class="stat"><div class="n" id="s-yr">0円</div><div class="l">1年（12か月）の差 <button type="button" class="i" data-tip="いちばん安い方法と、ICの毎回払いの1か月の差を12倍した金額です。長い休みで通わない月があると、実際の差は小さくなります。" aria-label="説明">i</button></div></div>
 </div>
 
+<h2 class="sub">長い休みがある人は、1年で見る <button type="button" class="i" data-tip="夏休みなどで通わない月をえらぶと、1か月・3か月・6か月の定期とICを組み合わせて、4月から1年でいちばん安い買い方を出します。通わない月は、ほかに使う回数の分だけICで数えます。" aria-label="説明">i</button></h2>
+<div class="opts"><div class="cl" style="margin-top:0">通わない月を押す</div><div class="ms"><label><input type="checkbox" id="h4">4月</label><label><input type="checkbox" id="h5">5月</label><label><input type="checkbox" id="h6">6月</label><label><input type="checkbox" id="h7">7月</label><label><input type="checkbox" id="h8">8月</label><label><input type="checkbox" id="h9">9月</label><label><input type="checkbox" id="h10">10月</label><label><input type="checkbox" id="h11">11月</label><label><input type="checkbox" id="h12">12月</label><label><input type="checkbox" id="h1">1月</label><label><input type="checkbox" id="h2">2月</label><label><input type="checkbox" id="h3">3月</label></div><button type="button" class="ghost" id="yh">大学の長い休み（8・9・2・3月）</button><div id="yo"></div></div>
+
 <h2 class="sub">通う日数ごとのくらべ <button type="button" class="i" data-tip="1か月に通う日数を変えたときの、ICの金額と定期（1か月あたり）の金額です。緑の文字が安いほうです。行を押すと、その日数で計算します。" aria-label="説明">i</button></h2>
 <div class="tw"><table><thead><tr><th>通う日数</th><th>ICで払う</th><th id="th-t">定期（1か月あたり）</th><th>差</th></tr></thead><tbody id="tb"></tbody></table></div>
 
 <div class="ad">広告スペース</div>
 <section class="guide">
 <h2>使い方</h2>
+<p>上のらんに「<b>片道220円 週4 定期7500円</b>」と書くと、定期とICの毎回払いのどちらが安いかがすぐに出ます。定期代をまだ調べていないときは、<mark class="k">定期がいくらまでなら得か</mark>が出るので、駅や乗りかえ案内アプリの値段とくらべてください。夏休みや春休みがある学生は「<b>長い休みがある人は、1年で見る</b>」で通わない月を押すと、いつ何か月の<mark class="t">定期</mark>を買えばいちばん安いかがわかります。</p>
 <p>このツールは、電車やバスの<mark class="t">定期券</mark>を買ったほうが得か、<mark class="t">ICカード</mark>で毎回払ったほうが得かをくらべます。<b>片道の運賃</b>と<b>1か月に通う日数</b>を入れ、鉄道会社のサイトや乗りかえ案内アプリで調べた<b>定期代</b>を入れると、1か月あたりでいちばん安い方法と、その差がすぐにわかります。週の日数のボタンを押すと、週3日なら13日のように、1か月の日数のめやすが入ります。大学の授業が週3日になったとき、バイトに行く日だけ電車を使うとき、在宅勤務がふえたときの見直しに使えます。</p>
 <p>大事なのは<mark class="t">損益分岐</mark>の日数です。これは「この日数より多く通うなら定期のほうが安い」という境目の日数で、<b>定期代 ÷（片道の運賃×2）</b>で出せます。たとえば片道220円で1か月定期が7,500円なら、7,500÷440＝17.04…なので<b>18日以上</b>通えば定期が得です。<mark class="k">通学定期は通勤定期よりかなり安いので、学生は境目の日数が少なくなり、週3〜4日でも定期が得になることがよくあります</mark>。</p>
 <p><mark class="t">3か月定期</mark>や<mark class="t">6か月定期</mark>は、1か月あたりにすると1か月定期より安くなるのがふつうです。ただし、<mark class="k">夏休みや春休みのように通わない月がある期間に長い定期を買うと、かえって損になる</mark>ことがあります。休みの月はICで払い、授業が続く期間だけ定期を買う、という使い分けも考えてみましょう。また、定期の区間内なら休みの日に途中の駅で乗り降りしても運賃がかからないので、ほかに使う回数が多い人ほど定期が得になります。</p>
@@ -106,7 +125,7 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 </main>
 <dialog id="howto" class="help">
   <h2>かんたん使い方</h2>
-  <ol><li>片道の運賃と、1か月に通う日数を入れます。</li><li>鉄道会社のサイトなどで調べた定期代（1か月・3か月・6か月）を入れます。</li><li>いちばん安い方法と、何日以上通えば定期が得かが出ます。</li></ol>
+  <ol><li>「片道220円 週4」と書くか、週に何日かをボタンでえらびます。</li><li>鉄道会社のサイトなどで調べた定期代（1か月・3か月・6か月）を入れます。</li><li>いちばん安い方法と、何日以上通えば定期が得かが出ます。</li></ol>
   <div class="tips">💡 週の日数のボタンで、1か月の日数のめやすを入れられます。</div>
   <button class="close">閉じる</button>
 </dialog>
@@ -117,7 +136,8 @@ const num=id=>{const x=parseFloat($(id).value);return isFinite(x)&&x>0?x:0};
 const yen=n=>Math.round(n).toLocaleString('ja-JP')+'円';
 const has=()=>['fare','days','extra','p1','p3','p6'].some(id=>$(id).value.trim()!=='');
 function plans(){return [['p1','1か月定期',1],['p3','3か月定期',3],['p6','6か月定期',6]].map(x=>({id:x[0],nm:x[1],mo:x[2],price:num(x[0]),per:num(x[0])/x[2]})).filter(p=>p.price>0)}
-function calc(){
+function calc(){calc0();top1();year()}
+function calc0(){
   $('msg').textContent='';
   const fare=num('fare'),days=Math.round(num('days')),extra=Math.round(num('extra'));
   const ic=fare*2*days+fare*extra,ps=plans();
@@ -160,6 +180,43 @@ $('wk').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)re
 $('tb').addEventListener('click',e=>{const r=e.target.closest('tr[data-d]');if(!r)return;$('days').value=r.dataset.d;$('days').dispatchEvent(new Event('input',{bubbles:true}));$('rb').scrollIntoView({behavior:'smooth',block:'center'})});
 window.btShare=()=>{if($('rb').textContent==='—')return'';
   return $('rb').innerText.replace(/\s+/g,' ')+'\nICで払うと1か月 '+$('s-ic').textContent+'\n定期が得になる日数：'+$('s-be').textContent+'（1か月）'};
+// ---- 1行で書く・上の答え・1年で見る ----
+const WD={1:4,2:9,3:13,4:17,5:21,6:26,7:30};
+function setV(id,v){const e=$(id);e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}))}
+function RD(raw){let t=String(raw).normalize('NFKC').replace(/(\d),(?=\d{3})/g,'$1').replace(/[、。,]/g,' ').replace(/半年/g,'6か月'),m;const o={};
+  const cut=()=>{t=t.replace(m[0],' ')},N='\\s*(\\d+(?:\\.\\d+)?)\\s*(万|千)?(?:(\\d+)(千)?)?\\s*円?',v=(a,b,c,d)=>Math.round(a*({万:1e4,千:1e3}[b]||1)+(b&&c?c*(d?1e3:1):0));
+  for(const k of ['1','3','6'])if(m=t.match(new RegExp('(?:^|[^\\d])'+k+'\\s*[かヶケヵカ]月(?:の?定期(?:券|代)?)?(?:は|が|で)?'+N))){o['p'+k]=v(m[1],m[2],m[3],m[4]);cut()}
+  if(m=t.match(new RegExp('定期(?:券|代)?(?:は|が|で)?'+N))){if(o.p1==null)o.p1=v(m[1],m[2],m[3],m[4]);cut()}
+  if(m=t.match(/往復(?:は|が|で)?\s*(\d+)\s*円?/)){o.fare=m[1]/2;cut()}
+  else if(m=t.match(/(?:片道|運賃|電車代|バス代)(?:は|が|で)?\s*(\d+)\s*円?/)){o.fare=+m[1];cut()}
+  if(m=t.match(/週に?\s*([1-7])\s*(?:日|回)?/)){o.days=WD[m[1]];cut()}else if(/平日|毎日/.test(t)){o.days=/平日/.test(t)?21:30}
+  else if(m=t.match(/(?:月に?|ひと月)?\s*(\d{1,2})\s*日/)){o.days=Math.min(31,+m[1]);cut()}
+  if(m=t.match(/(?:ほかに?|他に?)?\s*(\d+)\s*回/)){o.extra=+m[1];cut()}
+  if(o.fare==null&&((m=t.match(/(\d+)\s*円/))||(m=t.match(/(?:^|\s)(\d{3,4})(?=\s|$)/))))o.fare=+m[1];
+  return o}
+function read(){const o=RD($('tx').value);for(const k in o)setV(k,o[k])}
+$('tx').addEventListener('input',e=>{if(!e.isComposing)read()});$('tx').addEventListener('compositionend',()=>setTimeout(read,0));
+$('tx').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){read();$('tx').blur()}});
+function top1(){const fare=num('fare'),days=Math.round(num('days')),ex=Math.round(num('extra')),ic=fare*2*days+fare*ex,ps=plans().sort((a,b)=>a.per-b.per),b=ps[0],a=$('ab');let w='',sb='';
+  $('wk').querySelectorAll('button').forEach(x=>x.classList.toggle('on',+x.dataset.d===days));
+  if(!fare)w='片道の運賃を書くと、ここに出ます';else if(!ic)w='週に何日通うかをえらんでください';
+  if(w){a.className='ab w';a.textContent=w}
+  else if(!b){a.className='ab';a.innerHTML=`定期が月${yen(ic)}より安ければ得`;sb='ICで毎回払うと、1か月この金額です。定期代を入れると、どちらが安いかが出ます'}
+  else{const d=ic-b.per;a.className='ab'+(d<0?' ic':'');a.innerHTML=d?`${d>0?b.nm:'ICの毎回払い'}が安い<small>月に${yen(Math.abs(d))}</small>`:'どちらも同じ金額';
+    sb=`IC ${yen(ic)}・${b.nm} ${yen(b.per)}${b.mo>1?'（1か月分）':''}。`+($('s-be').textContent!=='—'?`定期が得なのは月${$('s-be').textContent}`:'')}
+  $('asub').textContent=sb}
+// 4月から12か月の、いちばん安い買い方（後ろの月から順に決める）
+const YM=[4,5,6,7,8,9,10,11,12,1,2,3];
+function bestYear(ms,ps){const n=ms.length,f=Array(n+1).fill(0),c=[];for(let i=n-1;i>=0;i--){f[i]=ms[i]+f[i+1];c[i]=null;ps.forEach(p=>{if(i+p.mo<=n&&p.price+f[i+p.mo]<f[i]-1e-6){f[i]=p.price+f[i+p.mo];c[i]=p}})}
+  const L=[];for(let i=0;i<n;){const p=c[i];if(p){L.push({i,k:p.mo,nm:p.nm,y:p.price});i+=p.mo}else{const q=L[L.length-1];if(q&&!q.nm){q.k++;q.y+=ms[i]}else L.push({i,k:1,nm:'',y:ms[i]});i++}}return{sum:f[0],L}}
+function year(){const fare=num('fare'),days=Math.round(num('days')),ex=Math.round(num('extra')),ps=plans(),off=YM.filter(m=>$('h'+m).checked);
+  if(!fare||!days||!ps.length){$('yo').textContent=off.length?'運賃・通う日数・定期代を入れると、1年でいちばん安い買い方が出ます。':'';return}
+  if(!off.length){$('yo').textContent='通わない月を押すと、いつ何か月の定期を買えばいちばん安いかが出ます。';return}
+  const ms=YM.map(m=>fare*ex+(off.includes(m)?0:fare*2*days)),r=bestYear(ms,ps),ic=ms.reduce((a,b)=>a+b,0);
+  const rg=x=>x.k>1?`${YM[x.i]}月〜${YM[x.i+x.k-1]}月`:`${YM[x.i]}月`;
+  $('yo').innerHTML=`<div class="y1">1年で ${yen(r.sum)}</div>`+(ic-r.sum>0.5?`全部ICで払うより <b>${yen(ic-r.sum)}</b> 安くなります。`:'全部ICで払うのが、いちばん安いです。')+
+    '<ul>'+r.L.map(x=>`<li>${rg(x)}：${x.nm?`<b>${x.nm}</b>を買う（${yen(x.y)}）`:x.y?`ICで払う（${yen(x.y)}）`:'通わないので0円'}</li>`).join('')+'</ul>'}
+$('yh').addEventListener('click',()=>{const all=[8,9,2,3],on=all.every(m=>$('h'+m).checked);YM.forEach(m=>{const e=$('h'+m),w=!on&&all.includes(m);if(e.checked!==w){e.checked=w;e.dispatchEvent(new Event('input',{bubbles:true}))}})});
 calc();
 </script>
 <script src="../common.js"></script>
