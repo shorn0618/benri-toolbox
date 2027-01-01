@@ -57,14 +57,24 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 #flow-txt{font-size:.9rem;line-height:1.7;margin:8px 0 0}
 .tips2{margin:10px 0 0;padding-left:1.2em;font-size:.9rem;line-height:1.7}
 .tips2:empty{display:none}
+main p.lead{margin:0 0 6px}
+.res.top{position:sticky;top:0;z-index:5;background:#ecfdf5;border:2px solid #6ee7b7;padding:7px 12px 6px;margin:0 0 8px;box-shadow:0 2px 8px #0000000f}
+.res.top .big{font-size:1.55rem;line-height:1.25}.res.top .big.w{font-size:1rem;color:#475569;padding:3px 0}.res.top .sub{margin:2px 0 0;font-size:.85rem;line-height:1.5}.res.top .sub:empty{display:none}.res.top .sub br{display:none}
+.one{margin:0 0 8px}.one .lbl{margin-bottom:3px}.one input{width:100%;box-sizing:border-box;min-height:50px;font-size:1.1rem;border:2px solid #6ee7b7;border-radius:12px;padding:8px 12px;background:#fff}
+.one .got{font-size:.82rem;color:#047857;font-weight:700;margin:3px 2px 0;line-height:1.5}.one .got:empty{display:none}
+.rs2{margin:0 0 12px}.rs2 .sub{font-size:.9rem;line-height:1.7}.res.top .big small{font-size:.8rem}
 </style>
 </head>
 <body>
 <header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
 <main>
 <div class="h1row"><h1>住民税の計算</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
-<p class="lead">前の年の年収と社会保険料・扶養から、住民税の1年の金額と、6月から毎月給料から引かれる額のめやすを出します。新社会人が2年目にいくら引かれるかもわかります。入力した内容は送信されません。</p>
+<p class="lead">「年収300万」と書くだけで、住民税が毎月いくら引かれるかわかる！新社会人の2年目もわかります。</p>
 
+<div class="res top" id="res"><div class="lb">住民税の1年の金額（めやす） <button type="button" class="i" data-tip="所得割（所得の10%から調整控除を引いた額）と、均等割（市区町村3,000円＋都道府県1,000円）、森林環境税1,000円の合計です。住んでいる市区町村によって、少しちがうことがあります。" aria-label="説明">i</button></div>
+  <div class="big" id="r-big">—</div><div class="sub" id="r2"></div></div>
+<div class="one"><div class="lbl"><label for="tx">1行で書く</label> <button type="button" class="i" data-tip="「年収300万 次の年380万 配偶者 16歳未満1人 大学生1人」のように書きます。「月20万 ボーナス40万」でもOK（12か月分＋ボーナスで計算）。「社会保険なし」「社会保険料45万」「45歳」も読みます。年収は、前の年の額面です。" aria-label="説明">i</button></div>
+<input id="tx" data-nosave type="text" autocomplete="off" enterkeyhint="done" maxlength="200" placeholder="例: 年収300万 次の年380万"><div class="got" id="got" aria-live="polite"></div></div>
 <p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
 
 <div class="opts">
@@ -100,8 +110,7 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
     <div class="tm vu"><input id="g2" type="number" inputmode="numeric" min="0" step="1" placeholder="例: 3800000"><span>円</span></div></div>
 </div>
 
-<div class="res" id="res"><div class="lb">住民税の1年の金額（めやす） <button type="button" class="i" data-tip="所得割（所得の10%から調整控除を引いた額）と、均等割（市区町村3,000円＋都道府県1,000円）、森林環境税1,000円の合計です。住んでいる市区町村によって、少しちがうことがあります。" aria-label="説明">i</button></div>
-  <div class="big" id="r-big">—</div><div class="sub" id="r-sub"></div>
+<div class="rs2"><div class="sub" id="r-sub"></div>
   <div class="bar" id="bar"></div>
   <div class="lg" id="lg"></div>
 </div>
@@ -145,7 +154,7 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 </main>
 <dialog id="howto" class="help">
   <h2>かんたん使い方</h2>
-  <ol><li>払う年度を選び、前の年の年収（源泉徴収票の「支払金額」）を入れます。</li><li>社会保険料・扶養している家族・そのほかの控除があれば入れます。</li><li>住民税の1年の金額と、毎月の天引き・払う時期が出ます。次の年の年収を入れると、くらべられます。</li></ol>
+  <ol><li>「年収300万」のように書くか、払う年度を選んで、前の年の年収（源泉徴収票の「支払金額」）を入れます。</li><li>社会保険料・扶養している家族・そのほかの控除があれば入れます。</li><li>住民税の1年の金額と、毎月の天引き・払う時期が出ます。次の年の年収を入れると、くらべられます。</li></ol>
   <div class="tips">💡 新社会人は、2年目の6月から住民税が引かれはじめます。</div>
   <button class="close">閉じる</button>
 </dialog>
@@ -262,6 +271,24 @@ function tips(r,y,o){const t=[];
   if(y===8)t.push('令和9年度（2026年の年収の分）からは、給与所得控除の最低額が74万円になり、年収が190万円以下の人などは住民税が少し安くなります。');
   t.push('ふるさと納税・住宅ローン控除・医療費控除をした人は、その分安くなります。正確な金額は、5〜6月ごろに会社や市区町村から届く「住民税決定通知書」で確かめてください。');
   $('tips').innerHTML=t.map(x=>`<li>${x}</li>`).join('')}
+const nk=s=>s.normalize('NFKC').replace(/(\d),(?=\d{3}(?!\d))/g,'$1').replace(/(\d+(?:\.\d+)?)万(?:(\d+)千)?(\d+)?/g,(m,a,b,c)=>String(Math.round(a*10000)+(b||0)*1000+(+c||0))).replace(/(\d+(?:\.\d+)?)千円/g,(m,a)=>a*1000+'円').replace(/[、,，。]/g,' ');
+let own=false;const setv=(id,v)=>{const el=$(id);if(el.value===String(v))return;el.value=v;own=true;el.dispatchEvent(new Event('input',{bubbles:true}));if(el.tagName==='SELECT'||el.type==='date')el.dispatchEvent(new Event('change',{bubbles:true}));own=false};
+document.querySelector('main').addEventListener('input',e=>{if(!own&&e.target.id!=='tx'&&e.target.closest('.opts')){$('tx').value='';$('got').textContent=''}});
+const pick=(n,v)=>{const el=document.querySelector(`input[name="${n}"][value="${v}"]`);if(el.checked)return;el.checked=true;own=true;['input','change'].forEach(t=>el.dispatchEvent(new Event(t,{bubbles:true})));own=false},tick=(id,v)=>{const el=$(id);if(el.checked===v)return;el.checked=v;own=true;el.dispatchEvent(new Event('change',{bubbles:true}));own=false};
+function rd(s){let x=nk(s),o={};const eat=(re,f)=>{let h=false;x=x.replace(re,(...a)=>{h=true;f(...a);return' '});return h};let mo=0,bo=0;
+  eat(/令和\s*([89])\s*年度/,(m,a)=>{o.yr=a});eat(/(?:次の年|来年|2年目|翌年)[はがの年収見込み:\s]*(\d{5,9})\s*円?/,(m,a)=>{o.g2=+a});
+  eat(/(?:社会保険料?|社保)[はがに:\s]*(?:なし|無し|入っていない|0円)/,()=>{o.si='n'})||eat(/(?:社会保険料?|社保)[はがの:\s]*(\d{4,8})\s*円?/,(m,a)=>{o.si='m';o.siv=+a});
+  eat(/(?:iDeCo|イデコ|生命保険料?|そのほかの控除|控除)[はがの:\s]*(\d{3,8})\s*円?/i,(m,a)=>{o.o=+a});
+  eat(/(?:ボーナス|賞与)[はがの年:\s]*(\d{4,8})\s*円?/,(m,a)=>{bo=+a});eat(/(?:月収|月給|毎月|月)[はがの:\s]*(\d{4,7})\s*円?/,(m,a)=>{mo=+a});
+  eat(/年収[はがの:\s]*(\d{5,9})\s*円?/,(m,a)=>{o.g=+a});if(!o.g&&mo)o.g=mo*12+bo;if(!o.g)eat(/(?<!\d)(\d{6,9})\s*円?/,(m,a)=>{o.g=+a});if(!o.g)eat(/(?:年収)?[はがの:\s]*(?<!\d)([1-9]\d{2,3})(?!\s*[\d円人歳才])/,(m,a)=>{o.g=a*10000});
+  eat(/(?:配偶者|妻|夫|奥さん|旦那)(?:控除)?[はがの:\s]*(あり|なし|無し|いる|いない)?/,(m,b)=>{o.sp=!/な|無/.test(b||'')});
+  const n=(re,k)=>eat(re,(m,a)=>{o[k]=Math.min(9,(o[k]||0)+(+a||1))}),T='[がのを:\\s]*(?:(\\d)\\s*人)?';n(new RegExp('(?:16歳未満|子ども|子供|小学生|中学生)'+T),'d0');n(new RegExp('(?:高校生|16[〜~-]18歳)'+T),'d1');n(new RegExp('(?:大学生|19[〜~-]22歳)'+T),'d2');n(new RegExp('70歳以上'+T),'d3');
+  eat(/(\d{2})\s*[歳才代]/,(m,a)=>{o.age=+a});return o}
+$('tx').addEventListener('input',()=>{const s=$('tx').value;if(!s.trim()){$('got').textContent='';return}const o=rd(s);if(!o.g){$('got').textContent='「年収300万」のように、前の年の年収（額面）を書いてください。';return}
+  setv('g',o.g);setv('g2',o.g2??'');if(o.yr)pick('yr',o.yr);pick('si',o.si||(o.age>=40&&o.age<65?'b':'a'));setv('si',o.siv??'');tick('sp',!!o.sp);for(const k of['d0','d1','d2','d3','o'])setv(k,o[k]??'');calc();
+  $('got').textContent='読みとり: '+['年収'+man(o.g),o.g2?'次の年'+man(o.g2):'',o.age?o.age+'歳':'',o.si==='n'?'社会保険なし':o.si?'社会保険料'+yen(o.siv):'',o.sp?'配偶者控除あり':'',o.d0?'16歳未満'+o.d0+'人':'',o.d1?'高校生など'+o.d1+'人':'',o.d2?'大学生など'+o.d2+'人':'',o.d3?'70歳以上'+o.d3+'人':'',o.o?'控除'+yen(o.o):''].filter(Boolean).join('・')});
+function r2(){const y=+(rv('yr')||9);$('r2').textContent=!cur?'前の年の年収を入れると出ます。':`${Y[y].inc}年の年収の分（${Y[y].inc+1}年6月から）`+($('g2').value!==''&&$('f3-v').textContent!=='—'?`／次の年は ${$('f3-v').textContent}`:'')}
+new MutationObserver(r2).observe($('r-big'),{childList:true});new MutationObserver(r2).observe($('f3-v'),{childList:true});
 document.querySelector('main').addEventListener('input',e=>{if(e.target.closest('.opts'))calc()});
 document.querySelector('main').addEventListener('change',e=>{if(e.target.closest('.opts'))calc()});
 document.querySelector('.opts').addEventListener('click',e=>{const b=e.target.closest('[data-pm]');if(!b)return;const[id,d]=b.dataset.pm.split(':');
@@ -269,7 +296,7 @@ document.querySelector('.opts').addEventListener('click',e=>{const b=e.target.cl
 $('tb').addEventListener('click',e=>{const r=e.target.closest('tr[data-v]');if(!r)return;$('g').value=r.dataset.v;
   $('g').dispatchEvent(new Event('input',{bubbles:true}));$('g').dispatchEvent(new Event('change',{bubbles:true}));$('res').scrollIntoView({behavior:'smooth',block:'center'})});
 window.btShare=()=>{if(!cur)return'';const r=cur.r,mo=monthly(r.tot);return `住民税のめやす（令和${cur.y}年度）：年収${man(r.g)}で1年 ${yen(r.tot)}、毎月の天引き 約${yen(mo.m)}`};
-calc();
+calc();r2();
 window.addEventListener('load',calc);
 </script>
 <script src="../common.js"></script>
