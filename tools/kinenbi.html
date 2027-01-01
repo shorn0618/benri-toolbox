@@ -17,6 +17,14 @@
 .dr{display:flex;gap:6px;align-items:center}
 .dr input{flex:1;min-width:0}
 .dr button{flex:none;padding:8px 10px;font-size:.85rem}
+main p.lead{margin:0 0 6px}
+.ans{position:sticky;top:0;z-index:5;background:#fff7ed;border:2px solid #fdba74;border-radius:14px;padding:7px 12px;margin:0 0 8px;min-height:74px;box-shadow:0 2px 8px #0000000f}
+.ans .lb{display:flex;align-items:center;gap:6px;font-size:.8rem;color:#475569;font-weight:700}.ans .ab{font-size:1.6rem;font-weight:800;color:#c2410c;line-height:1.25;overflow-wrap:anywhere}.ans .ab.w{font-size:1rem;color:#475569;padding:3px 0}.ans .sb{font-size:.86rem;line-height:1.45;color:#334155}.ans .sb:empty{display:none}
+.adr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}#tx{width:100%;min-height:50px;font-size:1.1rem;font-weight:700;padding:8px 12px;border:2px solid #fdba74;border-radius:12px;box-sizing:border-box}.adr button{min-height:50px;font-weight:700}
+#rd{font-size:.88rem;font-weight:700;color:#b45309;margin:4px 2px 0;line-height:1.6}#rd:empty{display:none}
+#ans-l{display:flex;gap:6px;margin:8px -16px 0;padding:2px 16px;overflow-x:auto;-webkit-overflow-scrolling:touch}#ans-l:empty{display:none}#ans-l span{display:inline-flex;flex:none;max-width:85%;background:#fff7ed;border:1px solid #fed7aa;border-radius:999px;overflow:hidden}#ans-l span.on{border-color:#ea580c;box-shadow:0 0 0 1px #ea580c}#ans-l button{background:none;border:0;border-radius:0;color:#9a3412;font-weight:700;font-size:.92rem;min-height:42px;padding:4px 4px 4px 14px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#ans-l button+button{flex:none;padding:4px 12px 4px 8px;color:var(--sub)}
+#bd{margin:8px 0}#bd>summary{cursor:pointer;font-size:.88rem;font-weight:700;color:var(--accent);min-height:38px;display:flex;align-items:center}
+#und{position:fixed;left:12px;right:12px;bottom:14px;z-index:40;max-width:560px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:8px;background:#1e293b;color:#fff;border-radius:12px;padding:6px 6px 6px 14px;font-size:.92rem;font-weight:700;box-shadow:0 4px 16px #0004}#und[hidden]{display:none}#und span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#und button{flex:none;min-height:42px;background:#fff;color:#1e293b}
 .chk{display:flex;flex-wrap:wrap;gap:6px}
 .chk label{display:flex!important;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:.88rem!important;background:#fff;cursor:pointer;min-height:40px}
 .chk label:has(input:checked){background:#fff7ed;border-color:#fdba74;font-weight:700}
@@ -63,21 +71,27 @@ button.add{width:100%;background:#fff;color:#c2410c;border:2px dashed #fdba74;fo
 <header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
 <main>
 <div class="h1row"><h1>記念日・誕生日カウント</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
-<p class="lead">付き合った日や結婚した日から「今日で何日目？」と、100日記念・〇か月記念・〇周年の日付をまとめて出します。家族や友だちの誕生日まであと何日かもわかります。入力内容は送信されません。</p>
-
+<p class="lead">「付き合った日 2025/4/1」と書くだけ。何日目かも、次の記念日もわかる！</p>
 <div class="tabs" role="radiogroup" aria-label="計算すること">
   <label><input type="radio" name="mode" value="a" id="mode-a" checked>💑 記念日<br>（何日目？）</label>
   <label><input type="radio" name="mode" value="b" id="mode-b">🎂 誕生日まで<br>あと何日？</label>
 </div>
 
-<p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します（「今日の日付」が空欄なら、今日で計算します）。</p>
-
+<div class="ans" aria-live="polite"><div class="lb"><span id="al">今日で</span> <button type="button" class="i" data-tip="記念日なら今日で何日目か、誕生日ならいちばん近い人と、あと何日かです。くわしい一覧は下に出ます。" aria-label="説明">i</button></div><div class="ab w" id="ab">日付を書くと、ここに出ます</div><div class="sb" id="asub"></div></div>
+<div class="lbl"><label for="tx">名前と日付</label> <button type="button" class="i" data-tip="「付き合った日 2025/4/1」「お母さん 誕生日 6/1」のように書いて足すと、ボタンに残ります。「令和5年4月1日」「H17.4.1」でもOK。誕生日は、年がなくても足せます。" aria-label="説明">i</button></div>
+<div class="adr"><input id="tx" type="text" data-nosave autocomplete="off" enterkeyhint="done" placeholder="例: 付き合った日 2025/4/1"><button type="button" id="ta">足す</button></div>
+<p id="rd" aria-live="polite"></p>
+<div id="ans-l"></div>
+<details id="bd"><summary>別の日で数える</summary>
 <div class="opts">
   <div>
     <div class="lbl"><label for="base">今日の日付</label> <button type="button" class="i" data-tip="何日目か・あと何日かを数えるときの「今日」です。空欄なら、このスマホの今日の日付で数えます。「来月の旅行の日には何日目？」のように、別の日で数えたいときだけ入れます。" aria-label="説明">i</button></div>
     <div class="dr"><input type="date" id="base"><button type="button" class="ghost" id="b-clr">今日にもどす</button></div>
   </div>
 </div>
+</details>
+<p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します（「今日の日付」が空欄なら、今日で計算します）。</p>
+<div id="und" hidden><span id="ut"></span><button type="button" id="undo">もどす</button></div>
 
 <div id="pa">
 <div class="opts">
@@ -152,6 +166,7 @@ button.add{width:100%;background:#fff;color:#c2410c;border:2px dashed #fdba74;fo
 <div class="ad">広告スペース</div>
 <section class="guide">
 <h2>記念日・誕生日カウントの使い方</h2>
+<p><b>「付き合った日 2025/4/1」「お母さん 誕生日 6/1」</b>のように、名前と日付を1行で書いて足すだけです。足した記念日はボタンに残るので、<mark class="k">次からは開くだけで、今日が何日目かがわかります</mark>。いくつでも（20こまで）ならべられます。</p>
 <p>「💑 記念日」では、<b>はじまりの日</b>を入れるだけで、今日が何日目か、何年何か月たったかがすぐにわかります。付き合った日、結婚した日、入社した日、禁煙を始めた日、ペットをむかえた日など、<mark class="k">数えたい日なら何でも使えます</mark>。下の一覧には、<mark class="t">100日記念</mark>・<mark class="t">〇か月記念</mark>・<mark class="t">〇周年</mark>・1000日や1111日のような<mark class="t">キリ番</mark>の日付が近い順にならび、それぞれ何曜日か、あと何日かも出ます。</p>
 <p>はじまりの日を「1日目」と数えるか「0日目」と数えるかで、100日記念の日付が1日ずれます。カップルの記念日アプリでは、付き合った日を1日目とする数え方がよく使われています。<mark class="k">相手と数え方をそろえておくと安心です</mark>。〇か月記念は、はじまりの日と同じ日付で区切ります。1月31日のように、その月にない日付のときは月末の日にしています。</p>
 <h2>誕生日まであと何日？</h2>
@@ -163,7 +178,7 @@ button.add{width:100%;background:#fff;color:#c2410c;border:2px dashed #fdba74;fo
 </main>
 <dialog id="howto" class="help">
   <h2>かんたん使い方</h2>
-  <ol><li>上のボタンで「記念日」か「誕生日まで」を選びます。</li><li>記念日なら「はじまりの日」、誕生日なら名前と月・日を入れます。</li><li>何日目か・あと何日かと、記念日の一覧が出ます。コピーやカレンダー用の保存もできます。</li></ol>
+  <ol><li>「付き合った日 2025/4/1」「お母さん 誕生日 6/1」のように書いて「足す」を押します。</li><li>足したものはボタンに残ります。押すと、その記念日の一覧が出ます。</li><li>何日目か・あと何日かと、記念日の一覧が出ます。コピーやカレンダー用の保存もできます。</li></ol>
   <div class="tips">💡 「今日の日付」を変えると、旅行の日やデートの日に何日目かも調べられます。</div>
   <button class="close">閉じる</button>
 </dialog>
@@ -253,9 +268,9 @@ function calcA(){
 
 // ===== 誕生日 =====
 const blank=()=>({id:uid(),name:'',m:'',d:'',y:''});
-let ppl=[blank(),blank(),blank()];
-try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&Array.isArray(v.ppl)&&v.ppl.length&&!memoOff())ppl=v.ppl.slice(0,MAXP)}catch(e){}
-function save(){if(memoOff())return;try{localStorage.setItem(KEY,JSON.stringify({ppl}))}catch(e){}}
+let ppl=[blank(),blank(),blank()],an=[]; // an=残した記念日 {n:名前,s:はじまりの日,c:1か0（何日目から数えるか）}
+try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&Array.isArray(v.ppl)&&v.ppl.length&&!memoOff())ppl=v.ppl.slice(0,MAXP);if(v&&Array.isArray(v.an)&&!memoOff())an=v.an.filter(x=>x&&typeof x.n==='string'&&P(x.s)!=null).slice(0,20)}catch(e){}
+function save(){if(memoOff())return;try{localStorage.setItem(KEY,JSON.stringify(an.length?{ppl,an}:{ppl}))}catch(e){}}
 function renderP(){
   const mo='<option value="">月</option>'+Array.from({length:12},(_,i)=>`<option value="${i+1}">${i+1}月</option>`).join('');
   const da='<option value="">日</option>'+Array.from({length:31},(_,i)=>`<option value="${i+1}">${i+1}日</option>`).join('');
@@ -295,18 +310,55 @@ function calcB(){
   $('b-tb').innerHTML=bRows.map(r=>`<tr class="${r.dd===0?'today':''}"><td>${esc(r.name)}${r.age!=null?`<br><small style="color:var(--sub)">${r.age}歳になる</small>`:''}</td><td class="d">${fds(r.n)}</td><td class="r">${left(r.dd)}</td></tr>`).join('');
 }
 
+// ===== 1行で足す・残した記念日 =====
+let snap0='',ut0=0;
+function U(t){clearTimeout(ut0);$('ut').textContent=t;$('und').hidden=false;ut0=setTimeout(()=>{$('und').hidden=true},8000)}
+$('undo').addEventListener('click',()=>{if(!snap0)return;const o=JSON.parse(snap0);ppl=o.ppl;an=o.an;snap0='';$('und').hidden=true;save();renderP();calc()});
+const ERA={令和:2018,平成:1988,昭和:1925,大正:1911,R:2018,H:1988,S:1925,T:1911};
+function RD(src){const t=src.normalize('NFKC').trim(),B=ymd(baseDn()),E='(令和|平成|昭和|大正|(?<![A-Za-z])[RHSTrhst])\\s*(元|\\d{1,2})';let m,y=null,mo,d;
+  if(m=t.match(new RegExp(E+'\\s*[年.\\/\\-]\\s*(\\d{1,2})\\s*[月.\\/\\-]\\s*(\\d{1,2})日?(?!\\d)'))){y=ERA[m[1].toUpperCase()]+(m[2]==='元'?1:+m[2]);mo=+m[3];d=+m[4]}
+  else if(m=t.match(/(?<!\d)(\d{4})\s*[年.\/\-\s]\s*(\d{1,2})\s*[月.\/\-\s]\s*(\d{1,2})日?(?!\d)/)){y=+m[1];mo=+m[2];d=+m[3]}
+  else if(m=t.match(/(?<!\d)((?:19|20)\d\d)(\d\d)(\d\d)(?!\d)/)){y=+m[1];mo=+m[2];d=+m[3]}
+  else if(m=t.match(/(?<!\d)(\d{1,2})\s*[月\/.\-]\s*(\d{1,2})日?(?!\d)/)){mo=+m[1];d=+m[2]}
+  else if(m=t.match(/今日|きょう|昨日|きのう/)){const x=ymd(baseDn()-(/昨|きの/.test(m[0])?1:0));y=x.y;mo=x.m;d=x.d}
+  if(!m)return null;if(mo<1||mo>12||d<1||d>dim(y||2024,mo)||y!==null&&(y<1868||y>2200))return{bad:m[0]};
+  const rest=t.slice(0,m.index)+' '+t.slice(m.index+m[0].length),bd=/誕生日?|生まれ|うまれ|たんじょう|バースデー/.test(rest),kn=/付き?合|交際|結婚|入籍|同棲|同居|記念|入社|入学|卒|始|はじ|開始|から|禁煙|禁酒|迎え|むかえ|出会|引っ?越|開店|開業|デビュー|合格|断/.test(rest);
+  const n=rest.replace(/の?(誕生日|たんじょうび|生まれ|うまれ|バースデー)/g,' ').replace(/[:：()（）、,。・]/g,' ').replace(/\s+/g,' ').trim().replace(/[はの]$|から$|に$/,'').trim().slice(0,20);
+  return{y,m:mo,d,n,k:bd?'b':kn?'a':mode()}}
+const iso=(y,m,d)=>y+'-'+String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+const setA=x=>{$('mode-a').checked=true;$('cnt1').checked=x.c!==0;$('cnt0').checked=x.c===0;$('st').value=x.s;$('nm').value=x.n;aLimit=30;$('nm').dispatchEvent(new Event('input',{bubbles:true}));$('st').dispatchEvent(new Event('input',{bubbles:true}));calc()};
+function addTx(){const v=$('tx').value;$('rd').textContent='';if(!v.trim()){$('tx').focus();return}const q=RD(v);
+  if(!q){$('rd').textContent='日付が読みとれませんでした。「2025/4/1」のように書いてください。';return}if(q.bad){$('rd').textContent='「'+q.bad+'」は、ない日付です。';return}
+  const s0=JSON.stringify({ppl,an});
+  if(q.k==='b'){const o=ppl.find(p=>p.name&&p.name.trim()===q.n),e=o||ppl.find(p=>!p.name&&!p.m&&!p.d&&!p.y)||(ppl.length<MAXP?(ppl.push(blank()),ppl[ppl.length-1]):null);if(!e){$('rd').textContent='誕生日は30人までです。使わない人を消してください。';return}
+    e.name=q.n;e.m=String(q.m);e.d=String(q.d);if(q.y)e.y=String(q.y);$('mode-b').checked=true;snap0=s0;save();renderP();calc();U((q.n||'誕生日')+'を'+(o?'直':'足')+'しました')}
+  else{let y=q.y;if(!y){const B=ymd(baseDn());y=dn(B.y,q.m,Math.min(q.d,dim(B.y,q.m)))<=baseDn()?B.y:B.y-1;$('rd').textContent=`年がなかったので、${y}年${q.m}月${q.d}日からにしました。ちがうときは「はじまりの日」で直せます。`}
+    const x={n:q.n||'記念日',s:iso(y,q.m,Math.min(q.d,dim(y,q.m))),c:$('cnt0').checked?0:1},i=an.findIndex(z=>z.n===x.n);if(i>=0)an[i]=x;else if(an.length>=20){$('rd').textContent='残せるのは20こまでです。使わないものを×で消してください。';return}else an.push(x);
+    snap0=s0;save();setA(x);U(x.n+'を'+(i>=0?'直':'足')+'しました')}
+  $('tx').value=''}
+$('ta').addEventListener('click',addTx);$('tx').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();addTx()}});$('tx').addEventListener('input',()=>{$('rd').textContent=''});
+$('ans-l').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.x){snap0=JSON.stringify({ppl,an});const x=an.splice(+b.dataset.x,1)[0];save();top1();U('「'+x.n+'」を消しました')}else setA(an[+b.dataset.i])});
+// はじまりの日を下のらんで直したら、残した記念日も直す
+function syncA(){const s=$('st').value,n=$('nm').value.trim(),c=$('cnt0').checked?0:1,x=an.find(z=>z.n===n);if(x&&P(s)!=null&&(x.s!==s||x.c!==c)){x.s=s;x.c=c;save()}}
+function top1(){const b=baseDn(),m=mode(),A=(l,t,u,w)=>{$('al').textContent=l;$('ab').textContent=t;$('ab').className='ab'+(w?' w':'');$('asub').textContent=u||''};
+  $('ans-l').innerHTML=m==='a'?an.map((x,i)=>{const d=b-P(x.s)+(x.c===0?0:1);return`<span${$('st').value===x.s&&$('nm').value.trim()===x.n?' class="on"':''}><button type="button" data-i="${i}">${esc(x.n)} ${b<P(x.s)?'あと'+nf(P(x.s)-b)+'日':nf(d)+'日目'}</button><button type="button" data-x="${i}" aria-label="${esc(x.n)}を消す">×</button></span>`}).join(''):'';
+  $('tx').placeholder=m==='a'?'例: 付き合った日 2025/4/1':'例: お母さん 6/1　妹 2010/3/3';
+  if(m==='b'){if(!bRows.length)A('いちばん近い誕生日','誕生日を書くと、ここに出ます','',1);else{const f=bRows[0],nx=bRows.find(r=>r.dd>f.dd);A('いちばん近い誕生日',$('b-big').textContent,`${fd(f.n)}${f.age!=null&&bRows.filter(r=>r.dd===f.dd).length===1?'に'+f.age+'歳':''}${nx?'　次は '+nx.name+'（あと'+nf(nx.dd)+'日）':''}`)}return}
+  const s=P($('st').value),n=$('nm').value.trim();if(s==null){A('今日で','日付を書くと、ここに出ます','',1);return}
+  const nx=aRows.find(e=>e.n>=b),t=$('a-big').textContent.replace(/（.*$/,'').trim();A((n||'記念日')+(s<=b?'から':'')+($('base').value?'、'+fds(b)+'で':'、今日で'),t,nx?nx.n===b?`今日は ${nx.lab}！🎉`:`次は ${nx.lab.replace(/（.*）/,'')}（${fds(nx.n).replace(/^\d+\//,'')}・あと${nf(nx.n-b)}日）`:'')}
+
 // ===== 共通 =====
 function mode(){return $('mode-b').checked?'b':'a'}
-function calc(){const m=mode();$('pa').hidden=m!=='a';$('pb').hidden=m!=='b';if(m==='a')calcA();else calcB()}
+function calc(){const m=mode();$('pa').hidden=m!=='a';$('pb').hidden=m!=='b';if(m==='a')calcA();else calcB();top1()}
 document.querySelector('main').addEventListener('input',e=>{const t=e.target;
   const row=t.closest('.pp');
-  if(row){const p=ppl.find(x=>x.id===row.dataset.id);if(p){p[t.dataset.k]=t.value;save()}calcB();return}
+  if(row){const p=ppl.find(x=>x.id===row.dataset.id);if(p){p[t.dataset.k]=t.value;save()}calcB();top1();return}
   if(t.closest('.opts,.tabs')){if(t.id==='st'||t.id==='base')aLimit=30;calc()}});
 document.querySelector('main').addEventListener('change',e=>{const t=e.target;
-  if(t.closest('.pp')){const row=t.closest('.pp'),p=ppl.find(x=>x.id===row.dataset.id);if(p){p[t.dataset.k]=t.value;save()}calcB();return}
-  if(t.closest('.opts,.tabs'))calc()});
+  if(t.closest('.pp')){const row=t.closest('.pp'),p=ppl.find(x=>x.id===row.dataset.id);if(p){p[t.dataset.k]=t.value;save()}calcB();top1();return}
+  if(t.closest('.opts,.tabs')){if(['st','cnt1','cnt0'].includes(t.id))syncA();calc()}});
 $('ppl').addEventListener('click',e=>{const b=e.target.closest('[data-act=del]');if(!b)return;
-  const id=b.closest('.pp').dataset.id;ppl=ppl.filter(p=>p.id!==id);if(!ppl.length)ppl=[blank()];save();renderP();calcB()});
+  const id=b.closest('.pp').dataset.id,x0=ppl.find(p=>p.id===id),pp0=ppl;ppl=ppl.filter(p=>p.id!==id);if(!ppl.length)ppl=[blank()];if(x0&&(x0.name||x0.m||x0.d)){snap0=JSON.stringify({ppl:pp0,an});U('「'+(x0.name||'誕生日')+'」を消しました')}save();renderP();calc()});
 $('p-add').addEventListener('click',()=>{if(ppl.length>=MAXP)return;ppl.push(blank());save();renderP();
   const r=$('ppl').lastElementChild;r.querySelector('input').focus()});
 $('b-clr').addEventListener('click',()=>{$('base').value='';$('base').dispatchEvent(new Event('input',{bubbles:true}))});
@@ -346,6 +398,7 @@ $('b-ics').addEventListener('click',()=>{if(!bRows.length){say('b-msg','先に�
 window.btShare=()=>mode()==='a'?textA():textB();
 
 renderP();calc();
+addEventListener('load',()=>{if($('base').value)$('bd').open=true;if(P($('st').value)==null&&an.length){const m=mode();setA(an[0]);if(m==='b')$('mode-b').checked=true}calc()});
 </script>
 <script src="../common.js"></script>
 </body>
