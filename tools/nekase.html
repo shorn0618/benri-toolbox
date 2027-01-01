@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ほしいもの寝かせ帳｜衝動買いを防ぐ「7日待つ」リスト、浮いたお金もわかる | べんりツール箱</title>
+<meta name="description" content="ほしいと思ったら、買う前にここへ。7日寝かせて、それでもほしいかをあとで決める、衝動買い防止の無料ツール。やめた分は「浮いたお金」としてたまり、時給を入れるとバイト何時間分かもわかります。登録不要・入力はブラウザ内だけで処理します。">
+<link rel="stylesheet" href="../style.css">
+<style>
+main{--a:#4338ca;--b:#c7d2fe;--c:#e0e7ff}
+.add{display:flex;gap:8px;margin:0}
+.add input{flex:1;min-width:0;min-height:52px;font-size:1.02rem;border:2px solid var(--b);border-radius:12px;padding:8px 12px}
+.add button{flex:none;min-height:52px;font-weight:800;background:var(--a);border-radius:12px}
+.lbl{display:flex;align-items:center;gap:6px;font-size:.85rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+#pv{font-size:.88rem;line-height:1.6;color:var(--a);font-weight:700;margin:6px 2px 0;overflow-wrap:anywhere}#pv.ex{color:var(--sub);font-weight:400}
+.sumb{background:var(--card);border:2px solid var(--b);border-radius:16px;padding:12px 14px;margin:12px 0;text-align:center}
+.sumb .s{display:flex;justify-content:center;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700}
+.sumb .big{font-size:1.7rem;font-weight:800;color:var(--a);line-height:1.35;overflow-wrap:anywhere}
+.sumb p{margin:4px 0 0;font-size:.92rem;line-height:1.6;overflow-wrap:anywhere}.sumb .ng{color:#b91c1c;font-weight:700}
+.gt{display:flex;align-items:center;gap:6px;font-size:.92rem;margin:16px 0 6px;font-weight:700}
+details.gp>summary{font-size:.92rem;font-weight:700;color:var(--sub);padding:12px 2px;cursor:pointer}
+.items{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.it{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--b);border-radius:14px;overflow:clip}
+.it.warn{border-left-color:#f59e0b;background:#fffbeb}.it.bad{border-left-color:#ef4444;background:#fef2f2}.it.off{border-left-color:#cbd5e1;background:#f8fafc}
+.hd{display:flex;align-items:center;gap:8px;padding:0 10px 0 0}
+.rw{flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;align-items:center;background:transparent;color:var(--text);text-align:left;border-radius:0;padding:9px 0 9px 12px;min-height:60px}
+.rw b{display:block;font-size:1rem;overflow-wrap:anywhere;line-height:1.4}.rw .s{display:block;font-size:.82rem;color:var(--sub);line-height:1.5;overflow-wrap:anywhere}
+.rw .p{text-align:right;font-weight:800;font-size:1.05rem;color:var(--a);line-height:1.35;white-space:nowrap}.rw .p small{display:block;font-size:.76rem;font-weight:700}
+.warn .rw .p{color:#b45309}.bad .rw .p{color:#b91c1c}.off .rw .p{color:#64748b}
+.qb{flex:none;min-height:44px;min-width:44px;padding:6px 10px;font-size:.86rem;font-weight:700;background:#fff;color:var(--a);border:1.5px solid var(--a);border-radius:10px;line-height:1.3}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 10px 10px 12px}.two .qb{width:100%}.qb.on{background:var(--a);color:#fff}
+.ed{border-top:1px solid var(--line);padding:4px 12px 12px;background:var(--card)}
+.ed .lbl{margin:12px 0 4px}
+.ed input[type=text],.ed input[type=date],.ed input[type=time],.fm input{width:100%;min-width:0;min-height:46px;-webkit-appearance:none;appearance:none}.fm select{width:100%;min-height:46px}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:end}.tt{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:6px;align-items:center}
+.cs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.cs button:not(.i){background:#fff;color:var(--text);border:1px solid var(--line);border-radius:10px;font-size:.88rem;padding:6px 10px;min-height:44px}
+.cs button[aria-pressed=true]{background:var(--c);border-color:var(--a);color:var(--a);font-weight:800}
+.dw{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.dw button{min-height:46px;padding:0;background:#fff;color:var(--text);border:1px solid var(--line);border-radius:10px;font-weight:700}.dw button[aria-pressed=true]{background:#64748b;color:#fff}
+.eb{display:flex;gap:8px;margin-top:14px}.eb button{flex:1;min-height:46px;font-weight:700}.eb .d{background:#fff;color:#b91c1c;border:1px solid #fca5a5}.eb .ok{background:var(--a)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}.acts button{flex:1 1 9em;min-height:46px;background:#fff;color:var(--a);border:1px solid var(--a);font-weight:700}
+.emp{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:12px 14px;font-size:.92rem;color:var(--sub);line-height:1.7}.emp .cs button{border-style:dashed}
+.foot{font-size:.84rem;color:var(--sub);line-height:1.7;margin:14px 2px 0}.foot button{background:none;color:var(--accent);padding:10px 4px;font-size:.84rem;text-decoration:underline}
+#toast{position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));max-width:480px;margin:0 auto;background:#1f2328;color:#fff;border-radius:14px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;z-index:40;font-size:.92rem;font-weight:700;box-shadow:0 8px 24px #0005;min-height:52px}#toast span{min-width:0;overflow-wrap:anywhere}#toast button{background:transparent;color:#93c5fd;font-weight:700;white-space:nowrap;min-height:44px;padding:4px 6px}
+.jk{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:12px 2px 0;font-size:.9rem;color:var(--sub);font-weight:700}.jk input{width:6.5em;min-height:44px}
+.bar{height:8px;background:var(--c);border-radius:9px;overflow:hidden;margin:0 12px 10px}.bar i{display:block;height:100%;background:#818cf8}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>ほしいもの寝かせ帳</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">すぐ買わずに7日寝かせて、それでもほしいか決めます。</p>
+
+<form id="add" class="opts" autocomplete="off">
+  <div><div class="lbl"><label for="q">ほしいものを寝かせる</label> <button type="button" class="i" data-tip="「イヤホン 9800」のように、名前と値段を続けて書けます。名前だけでも大丈夫です。今日から7日寝かせます（日数はあとで変えられます）。" aria-label="説明">i</button></div>
+  <div class="add"><input type="text" id="q" maxlength="120" placeholder="イヤホン 9800円" enterkeyhint="done" data-nosave><button>寝かせる</button></div>
+  <p id="pv" class="ex" aria-live="polite"></p></div>
+</form>
+<div class="sumb" id="sum" aria-live="polite"></div>
+<div id="list"></div>
+<div id="tools" hidden>
+<div class="acts"><label class="jk" style="margin:0">時給 <input type="text" inputmode="numeric" id="jk" placeholder="例 1200" data-nosave> 円 <button type="button" class="i" data-tip="アルバイトの時給です。入れると、ほしいものの値段が働く時間でいうと何時間分かを出します。空なら出しません。" aria-label="説明">i</button></label></div>
+<p class="foot">※値段を入れなかったものは「0」円として合計します。記録はこの端末のブラウザの中だけに保存され、外には送りません。共用のパソコンでは、使い終わったら <button type="button" id="all">全部消す</button></p>
+</div>
+
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>夜中の「カートに入れる」は、ちょっと待って</h2>
+<p>ふとんの中でスマホを見ていて、「残り3点」の文字にどきっとする。気づいたら注文が終わっていて、次の朝には、なぜほしかったのか思い出せない。そんな<mark class="t">衝動買い</mark>をへらすためのページです。ほしいと思ったら、買うかわりに名前と値段をここに書いて、<b>7日</b>寝かせます。</p>
+<h2>使い方</h2>
+<p>「<b>イヤホン 9800円</b>」と書いて<b>寝かせる</b>を押すと、今日から日数を数えはじめます。7日たつと<b>決めどき</b>として上に出るので、まだほしければ<b>買った</b>、もういいと思ったら<b>やめた</b>を押してください。やめたものの値段は<mark class="t">浮いたお金</mark>にたまっていきます。ものを押すと、ほしい理由を書いたり、待つ日数を<b>3日・14日・30日</b>に変えたりできます。</p>
+<h2>決めるときの小さな質問</h2>
+<p>「同じようなものを、もう持っていない？」「来月も使っている自分が思いうかぶ？」「値引きがなくても買う？」。7日後にこの3つに答えられたら、きっといい買い物です。<b>時給</b>を入れると、その値段が<mark class="t">バイト何時間分</mark>かも出ます。<mark class="k">やめることが目的ではありません。よく考えて買ったものは、長く大事にできます。</mark>薬や学校で使うものなど、急ぐものは待たずに買ってください。</p>
+<p>浮いたお金の行き先は<a href="chokin.html">貯金シミュレーション</a>で、毎月のやりくりは<a href="okozukai.html">おこづかい帳</a>で考えられます。</p>
+</section>
+<div id="related"></div>
+</main>
+<div id="toast" role="status" hidden><span id="tm"></span><button type="button" id="tu">もどす</button></div>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>「イヤホン 9800円」のように書いて「寝かせる」を押します。</li><li>7日たつと「決めどき」になり、上に出ます。</li><li>「買った」か「やめた」を押します。やめた分は浮いたお金にたまります。</li></ol>
+  <div class="tips">💡 時給を入れておくと、値段が「バイト何時間分か」でも出ます。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+// もとの作り: りゅちぇ（Muse）。共通の部分は ryuche/src/base.js から作っている
+const KEY='benri-nekase-v1',NEED='ほしいものの名前を書いてください',EX='例: 「スニーカー 1.2万」「ゲーム 7000円 30日」。名前だけでもOK';
+const $=id=>document.getElementById(id),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TIP=t=>`<button type="button" class="i" data-tip="${esc(t)}" aria-label="説明">i</button>`,lbl=(t,tip)=>`<div class="lbl">${t} ${TIP(tip)}</div>`;
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7),Z=s=>String(s==null?'':s).normalize('NFKC');
+// 日にちは「1970/1/1からの日数」で計算する（時差や夏時間でずれないように）
+const dn=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||'');if(!m)return null;const t=Date.UTC(+m[1],m[2]-1,+m[3]),d=new Date(t);return d.getUTCMonth()===m[2]-1&&d.getUTCDate()===+m[3]?t/864e5:null};
+const iso=n=>new Date(n*864e5).toISOString().slice(0,10),today=()=>{const d=new Date();return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5};
+const D=n=>{const d=new Date(n*864e5);return{y:d.getUTCFullYear(),m:d.getUTCMonth()+1,d:d.getUTCDate(),w:'日月火水木金土'[d.getUTCDay()]}};
+const md=n=>{const a=D(n);return(a.y!==D(today()).y?a.y+'/':'')+a.m+'/'+a.d+'（'+a.w+'）'};
+const ymd=(y,m,d)=>Date.UTC(y,m-1,d)/864e5,last=(y,m)=>ymd(y,m+1,0),addM=(n,k)=>{const a=D(n);return Math.min(ymd(a.y,a.m+k,a.d),last(a.y,a.m+k))};
+const num=v=>{const t=Z(v).replace(/,/g,'').trim(),n=t===''?NaN:Number(t);return Number.isFinite(n)&&n>=0?Math.min(n,1e9):0},nf=(n,k=0)=>n.toLocaleString('ja-JP',{maximumFractionDigits:k}),yen=n=>nf(Math.round(n))+'円';
+// 文の中の日にちを読む。past=true なら過ぎた日として読む。[日にち, 残りの文]
+function readDate(s,past){const t=today(),a=D(t),W={今日:0,本日:0,明日:1,あした:1,あさって:2,明後日:2,きのう:-1,昨日:-1,おととい:-2,一昨日:-2};let m;
+  const cut=(m,n)=>[n,(s.slice(0,m.index)+' '+s.slice(m.index+m[0].length)).trim()],ok=(y,mo,d)=>mo>=1&&mo<=12&&d>=1&&d<=D(last(y,mo)).d;
+  if((m=/(\d{4})\s*[\/\-.年]\s*(\d{1,2})\s*[\/\-.月]\s*(\d{1,2})日?/.exec(s))&&ok(+m[1],+m[2],+m[3]))return cut(m,ymd(+m[1],+m[2],+m[3]));
+  if(m=/(?<![\d\/.])(\d{1,2})\s*(?:\/|月)\s*(\d{1,2})日?(?![\d\/])/.exec(s)){let y=a.y;const M=+m[1],d=+m[2];if(ok(2024,M,d)){const f=y=>ymd(y,M,Math.min(d,D(last(y,M)).d));if(!past&&f(y)<t)y++;if(past&&f(y)>t)y--;return cut(m,f(y))}}
+  if((m=/(\d{1,2})月末日?/.exec(s))&&+m[1]>=1&&+m[1]<=12){let n=last(a.y,+m[1]);if(!past&&n<t)n=last(a.y+1,+m[1]);if(past&&n>t)n=last(a.y-1,+m[1]);return cut(m,n)}
+  if(m=/(今月|来月|再来月|月)末日?/.exec(s))return cut(m,last(a.y,a.m+({来月:1,再来月:2}[m[1]]||0)));
+  if(m=/(\d{1,4})\s*(日|週間?|[かヶケカヵ]月|年)(前|後)/.exec(s)){const k=+m[1]*(m[3]==='前'?-1:1);if((k<0)===!!past||k===0)return cut(m,/日/.test(m[2])?t+k:/週/.test(m[2])?t+k*7:addM(t,k*(m[2]==='年'?12:1)))}
+  if(m=new RegExp('('+Object.keys(W).join('|')+')').exec(s)){const k=W[m[1]];if(past?k<=0:k>=0)return cut(m,t+k)}
+  if(past&&(m=/先週/.exec(s)))return cut(m,t-7);if(past&&(m=/先月/.exec(s)))return cut(m,addM(t,-1));
+  return[null,s]}
+const tidy=s=>s.replace(/[\s、,。]+/g,' ').replace(/^[\s\-:：]+|[\s\-:：]+$/g,'').trim().slice(0,60);
+
+let S={items:[]},open=null,undo=null,tt=0;
+function load(){let v=null;try{v=JSON.parse(localStorage.getItem(KEY))}catch(e){}const o=Array.isArray(v)?{items:v}:v&&typeof v==='object'?v:{};o.items=(Array.isArray(o.items)?o.items:[]).filter(x=>x&&typeof x.name==='string').slice(0,500).map(x=>fix({...x,id:String(x.id||uid())}));return o}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){return false}}
+function toast(m,b){undo=b||null;$('tm').textContent=m;$('tu').hidden=!b;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>{$('toast').hidden=true;undo=null},b?8000:4000)}
+function act(fn){const b=JSON.stringify(S),m=fn();const ok=save();draw();if(!ok)toast('この端末では保存できませんでした');else if(m)toast(m,b)}
+// 入力らんを直しはじめたら「もどす」は引っこめる（直した分まで消えないように）
+function hush(){undo=null;$('toast').hidden=true}
+const find=id=>S.items.find(x=>x.id===id),chip=(k,v,t,on)=>`<button type="button" data-k="${k}" data-v="${esc(v)}" aria-pressed="${!!on}">${t}</button>`;
+function itemHtml(it){const o=open===it.id,c=cls(it);return`<div class="it ${c}" data-id="${esc(it.id)}"><div class="hd"><button type="button" class="rw" aria-expanded="${o}">${row(it)}</button>${side(it)}</div>${typeof under==='function'?under(it):''}${o?`<div class="ed">${edit(it)}<div class="eb"><button type="button" class="d" data-x="del">消す</button><button type="button" class="ok" data-x="close">できた</button></div></div>`:''}</div>`}
+function draw(){$('sum').innerHTML=sum();const op=[...document.querySelectorAll('details.gp[open]')].map(x=>x.dataset.g);
+  $('list').innerHTML=S.items.length?groups().filter(g=>g[1].length).map(([t,L,fold])=>{const h=`<div class="items">${L.map(itemHtml).join('')}</div>`;return fold?`<details class="gp" data-g="${t}"${op.includes(t)||L.some(x=>x.id===open)?' open':''}><summary>${t}（${L.length}）</summary>${h}</details>`:`<div class="gt">${t}</div>${h}`}).join(''):empty();
+  $('tools').hidden=!S.items.length;if(typeof after==='function')after()}
+// 開いている入力らんはそのままに、見出しと上のまとめだけ直す
+function heads(){$('sum').innerHTML=sum();document.querySelectorAll('.it').forEach(e=>{const it=find(e.dataset.id);if(!it)return;e.className='it '+cls(it);e.querySelector('.rw').innerHTML=row(it)});if(typeof after==='function')after()}
+$('add').addEventListener('submit',e=>{e.preventDefault();const s=$('q').value.trim();if(!s){toast(NEED);$('q').focus();return}
+  if(S.items.length>=500){toast('入れられるのは500こまでです');return}
+  const it=fix({...read(Z(s)),id:uid()}),ask=lack(it);act(()=>{S.items.push(it);open=ask?it.id:null;return`「${it.name}」を足しました${ask?'。'+ask:''}`});$('q').value='';pv();
+  const el=document.querySelector(`.it[data-id="${it.id}"]`);if(ask&&el){$('q').blur();el.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}});
+function pv(){const s=$('q').value.trim();$('pv').className=s?'':'ex';$('pv').textContent=s?'→ '+say(fix({...read(Z(s)),id:'_'})):EX}
+$('q').addEventListener('input',pv);
+$('list').addEventListener('click',e=>{const q=e.target.closest('[data-q]');if(q){$('q').value=q.dataset.q;pv();$('q').focus();return}
+  const box=e.target.closest('.it'),b=e.target.closest('button');if(!box||!b||b.classList.contains('i'))return;const it=find(box.dataset.id);if(!it)return;
+  if(b.classList.contains('rw')){open=open===it.id?null:it.id;draw();return}
+  if(b.dataset.x==='close'){open=null;draw();return}
+  if(b.dataset.x==='del'){act(()=>{S.items=S.items.filter(x=>x!==it);open=null;return`「${it.name}」を消しました`});return}
+  if(b.dataset.x){act(()=>press(it,b.dataset.x));return}
+  if(b.dataset.k){hush();set(it,b.dataset.k,b.dataset.v);save();draw()}});
+$('list').addEventListener('change',e=>{const f=e.target.closest('[data-f]'),box=e.target.closest('.it'),it=box&&find(box.dataset.id);if(!f||!it)return;hush();
+  if(f.dataset.f==='name'){const v=f.value.trim().slice(0,60);if(v)it.name=v;else f.value=it.name}else set(it,f.dataset.f,f.value);save();heads()});
+$('tu').onclick=()=>{if(!undo)return;S=JSON.parse(undo);undo=null;$('toast').hidden=true;save();draw()};
+$('all').onclick=()=>act(()=>{const n=S.items.length;S.items=[];open=null;return n+'こ、全部消しました'});
+addEventListener('storage',e=>{if(e.key===KEY&&!open){S=load();draw()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)open?heads():draw()});
+// カレンダーのファイル（.ics）。L: [[日にち, 見出し, 説明, [お知らせ…]]]
+function ics(name,L){const f=n=>iso(n).replace(/-/g,''),X=s=>s.replace(/([\\;,])/g,'\\$1').replace(/\n/g,'\\n'),st=new Date().toISOString().replace(/[-:]|\.\d+/g,'');
+  const fold=l=>{let o=[],c='',b=0;for(const ch of l){const k=new TextEncoder().encode(ch).length;if(b+k>73){o.push(c);c=' '+ch;b=1+k}else{c+=ch;b+=k}}o.push(c);return o.join('\r\n')};
+  const R=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//benri-toolbox//'+name+'//JA','CALSCALE:GREGORIAN'];
+  L.forEach(([n,t,ds,al,id])=>{R.push('BEGIN:VEVENT','UID:'+name+'-'+id+'@benri-toolbox','DTSTAMP:'+st,'DTSTART;VALUE=DATE:'+f(n),'DTEND;VALUE=DATE:'+f(n+1),'TRANSP:TRANSPARENT',fold('SUMMARY:'+X(t)));if(ds)R.push(fold('DESCRIPTION:'+X(ds)));al.forEach(a=>R.push('BEGIN:VALARM','ACTION:DISPLAY',fold('DESCRIPTION:'+X(t)),'TRIGGER:'+a,'END:VALARM'));R.push('END:VEVENT')});
+  R.push('END:VCALENDAR');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([R.join('\r\n')],{type:'text/calendar'}));a.download=name+'.ics';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800);toast(L.length+'件のファイル（.ics）を保存しました。開くとカレンダーに入ります')}
+function fix(x){const s=['waiting','bought','skipped'].includes(x.status)?x.status:'waiting',t=iso(today());return{id:x.id,name:x.name,price:Math.round(num(x.price)),reason:String(x.reason||'').slice(0,200),added:dn(x.added)===null?t:x.added,wait:Math.min(365,Math.max(1,Math.round(num(x.wait))||7)),status:s,decided:s==='waiting'?'':dn(x.decided)===null?t:x.decided}}
+function read(s){let r=s,m,price=0,wait=7;
+  if((m=/(?:^|\s)(\d{1,3})\s*日(?:間|寝かせる?|待つ)?(?=\s|$)/.exec(r))&&+m[1]>0){wait=+m[1];r=r.replace(m[0],' ')}
+  if(m=/([\d,]+(?:\.\d+)?)\s*万\s*(?:([\d,]+)\s*)?円?/.exec(r)){price=num(m[1])*1e4+num(m[2]);r=r.replace(m[0],' ')}
+  else if(m=/[¥\\]\s*([\d,]+)|([\d,]+(?:\.\d+)?)\s*円/.exec(r)||/\s(\d[\d,]{2,})\s*$/.exec(r)){price=num(m[1]||m[2]);r=r.replace(m[0],' ')}
+  return{name:tidy(r)||'ほしいもの',price,wait,added:iso(today())}}
+const days=it=>Math.max(0,today()-dn(it.added)),rest=it=>it.wait-days(it),W=it=>it.status==='waiting',jk=()=>num(S.jikyu),work=p=>jk()&&p?`バイト約${nf(p/jk(),1)}時間分`:'';
+const say=it=>`${it.name}${it.price?'・'+yen(it.price):''}${work(it.price)?'（'+work(it.price)+'）':''}・${md(today()+it.wait)}まで寝かせる`,lack=()=>'';
+const cls=it=>!W(it)?'off':rest(it)<=0?'warn':'';
+const row=it=>`<span><b>${esc(it.name)}</b><span class="s">${[it.price?yen(it.price):'',W(it)?work(it.price):`${Math.max(0,dn(it.decided)-dn(it.added))}日寝かせて ${md(dn(it.decided))}に決めた`,it.reason].filter(Boolean).map(esc).join('・')}</span></span><span class="p">${W(it)?rest(it)<=0?`決めどき<small>${days(it)}日たった</small>`:`あと${rest(it)}日<small>${md(dn(it.added)+it.wait)}まで</small>`:it.status==='bought'?'買った':'やめた'+(it.price?`<small>${yen(it.price)}浮いた</small>`:'')}</span>`;
+const side=it=>W(it)?'':'<button type="button" class="qb" data-x="back">もどす</button>';
+const under=it=>!W(it)?'':rest(it)>0&&open!==it.id?`<div class="bar"><i style="width:${Math.round(days(it)/it.wait*100)}%"></i></div>`:'<div class="two"><button type="button" class="qb" data-x="bought">買った</button><button type="button" class="qb on" data-x="skipped">やめた</button></div>';
+function edit(it){return lbl('ほしい理由','なぜほしいと思ったかを書いておくと、決めるときに思い出せます。')+`<input type="text" data-f="reason" maxlength="200" value="${esc(it.reason)}" placeholder="例 今のイヤホンの電池が弱い" aria-label="ほしい理由">`+
+  lbl('値段（円）','税込の値段です。送料がかかるときは足しておくと正確です。')+`<input type="text" inputmode="numeric" data-f="price" value="${it.price||''}" placeholder="例 9800" aria-label="値段">`+
+  (W(it)?lbl('何日寝かせる？','決めるまで待つ日数です。高いものほど長めがおすすめです。')+`<div class="cs">${[3,7,14,30].map(n=>chip('wait',n,n+'日',it.wait===n)).join('')}</div>`:'')+
+  lbl('名前','一覧に出る名前です。')+`<input type="text" data-f="name" maxlength="60" value="${esc(it.name)}" aria-label="名前">`}
+function set(it,k,v){if(k==='price')it.price=Math.round(num(v));else if(k==='wait')it.wait=+v;else if(k==='reason')it.reason=v}
+function press(it,x){open=null;if(x==='back'){it.status='waiting';it.decided='';return`「${it.name}」を寝かせ中にもどしました`}it.status=x;it.decided=iso(today());return x==='bought'?`「${it.name}」を買ったものに入れました`:`「${it.name}」をやめました${it.price?'。'+yen(it.price)+'浮きました':''}`}
+function groups(){const w=S.items.filter(W).sort((a,b)=>rest(a)-rest(b)),d=S.items.filter(x=>!W(x)).sort((a,b)=>b.decided.localeCompare(a.decided));return[['決めどき',w.filter(x=>rest(x)<=0)],['寝かせ中',w.filter(x=>rest(x)>0)],['決めたもの',d,1]]}
+function sum(){const t=s=>S.items.filter(x=>x.status===s),T=L=>L.reduce((a,x)=>a+x.price,0),k=t('skipped'),w=t('waiting'),p=T(k);
+  return`<div class="s">やめて浮いたお金 ${TIP('「やめた」を押したものの値段の合計です。')}</div><div class="big">${S.items.length?yen(p):'—'}</div>${work(p)?`<p>${work(p)}</p>`:''}<p>${w.length?`寝かせ中 <b>${w.length}件</b>・合わせて <b>${yen(T(w))}</b>`:S.items.length?'寝かせ中のものは、ありません':'まだ何も寝かせていません'}</p>`}
+const empty=()=>`<div class="emp">いま気になっているものを、1つ書いてみてください。<div class="cs"><button type="button" data-q="イヤホン 9800円">イヤホン 9800円</button><button type="button" data-q="スニーカー 1.2万 14日">スニーカー 1.2万 14日</button></div></div>`;
+S=load();$('jk').value=jk()||'';$('jk').addEventListener('input',()=>{S.jikyu=num($('jk').value);save();heads()});
+window.btTouched=()=>S.items.length>0;window.btShare=()=>S.items.filter(W).slice(0,30).map(x=>`・${x.name}${x.price?' '+yen(x.price):''}（${rest(x)>0?'あと'+rest(x)+'日':'決めどき'}）`).join('\n');
+draw();pv();
+</script>
+<script src="../common.js"></script>
+</body>
+</html>

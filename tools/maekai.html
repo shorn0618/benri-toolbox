@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>前回いつやった？｜歯ブラシ交換・掃除・美容院の「次はいつ」がわかるメモ | べんりツール箱</title>
+<meta name="description" content="歯ブラシの交換、エアコンのフィルター掃除、美容院。たまにやることの「前回いつ？」と「次はいつ？」がわかる無料ツール。「歯ブラシ 30日おき」と書いて、やったら押すだけ。次の日が近い順にならび、いつもの間隔も自動で出ます。登録不要・入力はブラウザ内だけで処理します。">
+<link rel="stylesheet" href="../style.css">
+<style>
+main{--a:#c2410c;--b:#fed7aa;--c:#ffedd5}
+.add{display:flex;gap:8px;margin:0}
+.add input{flex:1;min-width:0;min-height:52px;font-size:1.02rem;border:2px solid var(--b);border-radius:12px;padding:8px 12px}
+.add button{flex:none;min-height:52px;font-weight:800;background:var(--a);border-radius:12px}
+.lbl{display:flex;align-items:center;gap:6px;font-size:.85rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+#pv{font-size:.88rem;line-height:1.6;color:var(--a);font-weight:700;margin:6px 2px 0;overflow-wrap:anywhere}#pv.ex{color:var(--sub);font-weight:400}
+.sumb{background:var(--card);border:2px solid var(--b);border-radius:16px;padding:12px 14px;margin:12px 0;text-align:center}
+.sumb .s{display:flex;justify-content:center;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700}
+.sumb .big{font-size:1.7rem;font-weight:800;color:var(--a);line-height:1.35;overflow-wrap:anywhere}
+.sumb p{margin:4px 0 0;font-size:.92rem;line-height:1.6;overflow-wrap:anywhere}.sumb .ng{color:#b91c1c;font-weight:700}
+.gt{display:flex;align-items:center;gap:6px;font-size:.92rem;margin:16px 0 6px;font-weight:700}
+details.gp>summary{font-size:.92rem;font-weight:700;color:var(--sub);padding:12px 2px;cursor:pointer}
+.items{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.it{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--b);border-radius:14px;overflow:clip}
+.it.warn{border-left-color:#f59e0b;background:#fffbeb}.it.bad{border-left-color:#ef4444;background:#fef2f2}.it.off{border-left-color:#cbd5e1;background:#f8fafc}
+.hd{display:flex;align-items:center;gap:8px;padding:0 10px 0 0}
+.rw{flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;align-items:center;background:transparent;color:var(--text);text-align:left;border-radius:0;padding:9px 0 9px 12px;min-height:60px}
+.rw b{display:block;font-size:1rem;overflow-wrap:anywhere;line-height:1.4}.rw .s{display:block;font-size:.82rem;color:var(--sub);line-height:1.5;overflow-wrap:anywhere}
+.rw .p{text-align:right;font-weight:800;font-size:1.05rem;color:var(--a);line-height:1.35;white-space:nowrap}.rw .p small{display:block;font-size:.76rem;font-weight:700}
+.warn .rw .p{color:#b45309}.bad .rw .p{color:#b91c1c}.off .rw .p{color:#64748b}
+.qb{flex:none;min-height:44px;min-width:44px;padding:6px 10px;font-size:.86rem;font-weight:700;background:#fff;color:var(--a);border:1.5px solid var(--a);border-radius:10px;line-height:1.3}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 10px 10px 12px}.two .qb{width:100%}.qb.on{background:var(--a);color:#fff}
+.ed{border-top:1px solid var(--line);padding:4px 12px 12px;background:var(--card)}
+.ed .lbl{margin:12px 0 4px}
+.ed input[type=text],.ed input[type=date],.ed input[type=time],.fm input{width:100%;min-width:0;min-height:46px;-webkit-appearance:none;appearance:none}.fm select{width:100%;min-height:46px}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:end}.tt{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:6px;align-items:center}
+.cs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.cs button:not(.i){background:#fff;color:var(--text);border:1px solid var(--line);border-radius:10px;font-size:.88rem;padding:6px 10px;min-height:44px}
+.cs button[aria-pressed=true]{background:var(--c);border-color:var(--a);color:var(--a);font-weight:800}
+.dw{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.dw button{min-height:46px;padding:0;background:#fff;color:var(--text);border:1px solid var(--line);border-radius:10px;font-weight:700}.dw button[aria-pressed=true]{background:#64748b;color:#fff}
+.eb{display:flex;gap:8px;margin-top:14px}.eb button{flex:1;min-height:46px;font-weight:700}.eb .d{background:#fff;color:#b91c1c;border:1px solid #fca5a5}.eb .ok{background:var(--a)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}.acts button{flex:1 1 9em;min-height:46px;background:#fff;color:var(--a);border:1px solid var(--a);font-weight:700}
+.emp{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:12px 14px;font-size:.92rem;color:var(--sub);line-height:1.7}.emp .cs button{border-style:dashed}
+.foot{font-size:.84rem;color:var(--sub);line-height:1.7;margin:14px 2px 0}.foot button{background:none;color:var(--accent);padding:10px 4px;font-size:.84rem;text-decoration:underline}
+#toast{position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));max-width:480px;margin:0 auto;background:#1f2328;color:#fff;border-radius:14px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;z-index:40;font-size:.92rem;font-weight:700;box-shadow:0 8px 24px #0005;min-height:52px}#toast span{min-width:0;overflow-wrap:anywhere}#toast button{background:transparent;color:#93c5fd;font-weight:700;white-space:nowrap;min-height:44px;padding:4px 6px}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>前回いつやった？</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">たまにやることの「前回」と「次」がわかります。やったら押すだけ。</p>
+
+<form id="add" class="opts" autocomplete="off">
+  <div><div class="lbl"><label for="q">やることを足す</label> <button type="button" class="i" data-tip="「歯ブラシ 30日おき」「美容院 12/20」のように、名前・何日おき・前回の日を続けて書けます。名前だけでも大丈夫です。あとの2つは、足したあとにボタンで選べます。" aria-label="説明">i</button></div>
+  <div class="add"><input type="text" id="q" maxlength="120" placeholder="歯ブラシ 30日おき" enterkeyhint="done" data-nosave><button>足す</button></div>
+  <p id="pv" class="ex" aria-live="polite"></p></div>
+</form>
+<div class="sumb" id="sum" aria-live="polite"></div>
+<div id="list"></div>
+<div id="tools" hidden>
+<div class="acts"><button type="button" id="cal">📅 カレンダーに入れる</button></div>
+<p class="foot">記録はこの端末のブラウザの中だけに保存され、外には送りません。共用のパソコンでは、使い終わったら <button type="button" id="all">全部消す</button></p>
+</div>
+
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>「この歯ブラシ、いつから使ってたっけ」</h2>
+<p>洗面所で毛先の開いた歯ブラシを見て、ふと手が止まる。エアコンのフィルター、シーツの洗たく、美容院。毎日ではないことほど、前にいつやったかを忘れてしまいます。このページは、そんな<mark class="t">たまにやること</mark>の<b>前回の日</b>と<b>次の日</b>を、近い順にならべる無料のメモです。</p>
+<h2>使い方</h2>
+<p>「<b>歯ブラシ 30日おき</b>」「<b>シーツ 2週間ごと</b>」「<b>美容院 12/20</b>」のように書いて<b>足す</b>を押します。名前だけ書いたときは、前回の日と間隔のボタンがすぐ下に出ます。やったら<b>やった</b>を押すだけで、次の日が新しく決まります。きのうやったのに押し忘れたときは、ものを押して日にちを直せます。まちがえて押しても「<b>もどす</b>」で元どおりです。</p>
+<h2>間隔がわからないとき</h2>
+<p>何日おきがいいか決まっていなければ、<b>決めない</b>のままで大丈夫です。「前回から何日たったか」だけが出て、<b>3回</b>押すと<mark class="t">いつもの間隔</mark>が自動で出ます。ここに出る例の日数は、よくあるめやすです。<mark class="k">浄水器のカートリッジやコンタクトレンズなど、交換の時期が決まっているものは、説明書や医師の指示に合わせてください。</mark></p>
+<p>毎日や毎週のことは<a href="shukan.html">習慣チェック</a>、1回だけの用事は<a href="todo.html">やることリスト</a>が向いています。</p>
+</section>
+<div id="related"></div>
+</main>
+<div id="toast" role="status" hidden><span id="tm"></span><button type="button" id="tu">もどす</button></div>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>「歯ブラシ 30日おき」のように書いて「足す」を押します（名前だけでもOK）。</li><li>前回やった日を、ボタンで選びます。</li><li>やったら「やった」を押すと、次の日が自動で決まります。</li></ol>
+  <div class="tips">💡 間隔を決めなくても、3回「やった」を押すと、いつもの間隔がわかります。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+// もとの作り: りゅちぇ（Muse）。共通の部分は ryuche/src/base.js から作っている
+const KEY='benri-maekai-itsu-v1',NEED='やることの名前を書いてください',EX='例: 「シーツ 2週間ごと」「美容院 12/20」。名前だけでもOK';
+const $=id=>document.getElementById(id),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TIP=t=>`<button type="button" class="i" data-tip="${esc(t)}" aria-label="説明">i</button>`,lbl=(t,tip)=>`<div class="lbl">${t} ${TIP(tip)}</div>`;
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7),Z=s=>String(s==null?'':s).normalize('NFKC');
+// 日にちは「1970/1/1からの日数」で計算する（時差や夏時間でずれないように）
+const dn=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||'');if(!m)return null;const t=Date.UTC(+m[1],m[2]-1,+m[3]),d=new Date(t);return d.getUTCMonth()===m[2]-1&&d.getUTCDate()===+m[3]?t/864e5:null};
+const iso=n=>new Date(n*864e5).toISOString().slice(0,10),today=()=>{const d=new Date();return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5};
+const D=n=>{const d=new Date(n*864e5);return{y:d.getUTCFullYear(),m:d.getUTCMonth()+1,d:d.getUTCDate(),w:'日月火水木金土'[d.getUTCDay()]}};
+const md=n=>{const a=D(n);return(a.y!==D(today()).y?a.y+'/':'')+a.m+'/'+a.d+'（'+a.w+'）'};
+const ymd=(y,m,d)=>Date.UTC(y,m-1,d)/864e5,last=(y,m)=>ymd(y,m+1,0),addM=(n,k)=>{const a=D(n);return Math.min(ymd(a.y,a.m+k,a.d),last(a.y,a.m+k))};
+const num=v=>{const t=Z(v).replace(/,/g,'').trim(),n=t===''?NaN:Number(t);return Number.isFinite(n)&&n>=0?Math.min(n,1e9):0},nf=(n,k=0)=>n.toLocaleString('ja-JP',{maximumFractionDigits:k}),yen=n=>nf(Math.round(n))+'円';
+// 文の中の日にちを読む。past=true なら過ぎた日として読む。[日にち, 残りの文]
+function readDate(s,past){const t=today(),a=D(t),W={今日:0,本日:0,明日:1,あした:1,あさって:2,明後日:2,きのう:-1,昨日:-1,おととい:-2,一昨日:-2};let m;
+  const cut=(m,n)=>[n,(s.slice(0,m.index)+' '+s.slice(m.index+m[0].length)).trim()],ok=(y,mo,d)=>mo>=1&&mo<=12&&d>=1&&d<=D(last(y,mo)).d;
+  if((m=/(\d{4})\s*[\/\-.年]\s*(\d{1,2})\s*[\/\-.月]\s*(\d{1,2})日?/.exec(s))&&ok(+m[1],+m[2],+m[3]))return cut(m,ymd(+m[1],+m[2],+m[3]));
+  if(m=/(?<![\d\/.])(\d{1,2})\s*(?:\/|月)\s*(\d{1,2})日?(?![\d\/])/.exec(s)){let y=a.y;const M=+m[1],d=+m[2];if(ok(2024,M,d)){const f=y=>ymd(y,M,Math.min(d,D(last(y,M)).d));if(!past&&f(y)<t)y++;if(past&&f(y)>t)y--;return cut(m,f(y))}}
+  if((m=/(\d{1,2})月末日?/.exec(s))&&+m[1]>=1&&+m[1]<=12){let n=last(a.y,+m[1]);if(!past&&n<t)n=last(a.y+1,+m[1]);if(past&&n>t)n=last(a.y-1,+m[1]);return cut(m,n)}
+  if(m=/(今月|来月|再来月|月)末日?/.exec(s))return cut(m,last(a.y,a.m+({来月:1,再来月:2}[m[1]]||0)));
+  if(m=/(\d{1,4})\s*(日|週間?|[かヶケカヵ]月|年)(前|後)/.exec(s)){const k=+m[1]*(m[3]==='前'?-1:1);if((k<0)===!!past||k===0)return cut(m,/日/.test(m[2])?t+k:/週/.test(m[2])?t+k*7:addM(t,k*(m[2]==='年'?12:1)))}
+  if(m=new RegExp('('+Object.keys(W).join('|')+')').exec(s)){const k=W[m[1]];if(past?k<=0:k>=0)return cut(m,t+k)}
+  if(past&&(m=/先週/.exec(s)))return cut(m,t-7);if(past&&(m=/先月/.exec(s)))return cut(m,addM(t,-1));
+  return[null,s]}
+const tidy=s=>s.replace(/[\s、,。]+/g,' ').replace(/^[\s\-:：]+|[\s\-:：]+$/g,'').trim().slice(0,60);
+
+let S={items:[]},open=null,undo=null,tt=0;
+function load(){let v=null;try{v=JSON.parse(localStorage.getItem(KEY))}catch(e){}const o=Array.isArray(v)?{items:v}:v&&typeof v==='object'?v:{};o.items=(Array.isArray(o.items)?o.items:[]).filter(x=>x&&typeof x.name==='string').slice(0,500).map(x=>fix({...x,id:String(x.id||uid())}));return o}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){return false}}
+function toast(m,b){undo=b||null;$('tm').textContent=m;$('tu').hidden=!b;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>{$('toast').hidden=true;undo=null},b?8000:4000)}
+function act(fn){const b=JSON.stringify(S),m=fn();const ok=save();draw();if(!ok)toast('この端末では保存できませんでした');else if(m)toast(m,b)}
+// 入力らんを直しはじめたら「もどす」は引っこめる（直した分まで消えないように）
+function hush(){undo=null;$('toast').hidden=true}
+const find=id=>S.items.find(x=>x.id===id),chip=(k,v,t,on)=>`<button type="button" data-k="${k}" data-v="${esc(v)}" aria-pressed="${!!on}">${t}</button>`;
+function itemHtml(it){const o=open===it.id,c=cls(it);return`<div class="it ${c}" data-id="${esc(it.id)}"><div class="hd"><button type="button" class="rw" aria-expanded="${o}">${row(it)}</button>${side(it)}</div>${typeof under==='function'?under(it):''}${o?`<div class="ed">${edit(it)}<div class="eb"><button type="button" class="d" data-x="del">消す</button><button type="button" class="ok" data-x="close">できた</button></div></div>`:''}</div>`}
+function draw(){$('sum').innerHTML=sum();const op=[...document.querySelectorAll('details.gp[open]')].map(x=>x.dataset.g);
+  $('list').innerHTML=S.items.length?groups().filter(g=>g[1].length).map(([t,L,fold])=>{const h=`<div class="items">${L.map(itemHtml).join('')}</div>`;return fold?`<details class="gp" data-g="${t}"${op.includes(t)||L.some(x=>x.id===open)?' open':''}><summary>${t}（${L.length}）</summary>${h}</details>`:`<div class="gt">${t}</div>${h}`}).join(''):empty();
+  $('tools').hidden=!S.items.length;if(typeof after==='function')after()}
+// 開いている入力らんはそのままに、見出しと上のまとめだけ直す
+function heads(){$('sum').innerHTML=sum();document.querySelectorAll('.it').forEach(e=>{const it=find(e.dataset.id);if(!it)return;e.className='it '+cls(it);e.querySelector('.rw').innerHTML=row(it)});if(typeof after==='function')after()}
+$('add').addEventListener('submit',e=>{e.preventDefault();const s=$('q').value.trim();if(!s){toast(NEED);$('q').focus();return}
+  if(S.items.length>=500){toast('入れられるのは500こまでです');return}
+  const it=fix({...read(Z(s)),id:uid()}),ask=lack(it);act(()=>{S.items.push(it);open=ask?it.id:null;return`「${it.name}」を足しました${ask?'。'+ask:''}`});$('q').value='';pv();
+  const el=document.querySelector(`.it[data-id="${it.id}"]`);if(ask&&el){$('q').blur();el.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}});
+function pv(){const s=$('q').value.trim();$('pv').className=s?'':'ex';$('pv').textContent=s?'→ '+say(fix({...read(Z(s)),id:'_'})):EX}
+$('q').addEventListener('input',pv);
+$('list').addEventListener('click',e=>{const q=e.target.closest('[data-q]');if(q){$('q').value=q.dataset.q;pv();$('q').focus();return}
+  const box=e.target.closest('.it'),b=e.target.closest('button');if(!box||!b||b.classList.contains('i'))return;const it=find(box.dataset.id);if(!it)return;
+  if(b.classList.contains('rw')){open=open===it.id?null:it.id;draw();return}
+  if(b.dataset.x==='close'){open=null;draw();return}
+  if(b.dataset.x==='del'){act(()=>{S.items=S.items.filter(x=>x!==it);open=null;return`「${it.name}」を消しました`});return}
+  if(b.dataset.x){act(()=>press(it,b.dataset.x));return}
+  if(b.dataset.k){hush();set(it,b.dataset.k,b.dataset.v);save();draw()}});
+$('list').addEventListener('change',e=>{const f=e.target.closest('[data-f]'),box=e.target.closest('.it'),it=box&&find(box.dataset.id);if(!f||!it)return;hush();
+  if(f.dataset.f==='name'){const v=f.value.trim().slice(0,60);if(v)it.name=v;else f.value=it.name}else set(it,f.dataset.f,f.value);save();heads()});
+$('tu').onclick=()=>{if(!undo)return;S=JSON.parse(undo);undo=null;$('toast').hidden=true;save();draw()};
+$('all').onclick=()=>act(()=>{const n=S.items.length;S.items=[];open=null;return n+'こ、全部消しました'});
+addEventListener('storage',e=>{if(e.key===KEY&&!open){S=load();draw()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)open?heads():draw()});
+// カレンダーのファイル（.ics）。L: [[日にち, 見出し, 説明, [お知らせ…]]]
+function ics(name,L){const f=n=>iso(n).replace(/-/g,''),X=s=>s.replace(/([\\;,])/g,'\\$1').replace(/\n/g,'\\n'),st=new Date().toISOString().replace(/[-:]|\.\d+/g,'');
+  const fold=l=>{let o=[],c='',b=0;for(const ch of l){const k=new TextEncoder().encode(ch).length;if(b+k>73){o.push(c);c=' '+ch;b=1+k}else{c+=ch;b+=k}}o.push(c);return o.join('\r\n')};
+  const R=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//benri-toolbox//'+name+'//JA','CALSCALE:GREGORIAN'];
+  L.forEach(([n,t,ds,al,id])=>{R.push('BEGIN:VEVENT','UID:'+name+'-'+id+'@benri-toolbox','DTSTAMP:'+st,'DTSTART;VALUE=DATE:'+f(n),'DTEND;VALUE=DATE:'+f(n+1),'TRANSP:TRANSPARENT',fold('SUMMARY:'+X(t)));if(ds)R.push(fold('DESCRIPTION:'+X(ds)));al.forEach(a=>R.push('BEGIN:VALARM','ACTION:DISPLAY',fold('DESCRIPTION:'+X(t)),'TRIGGER:'+a,'END:VALARM'));R.push('END:VEVENT')});
+  R.push('END:VCALENDAR');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([R.join('\r\n')],{type:'text/calendar'}));a.download=name+'.ics';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800);toast(L.length+'件のファイル（.ics）を保存しました。開くとカレンダーに入ります')}
+function fix(x){const h=(Array.isArray(x.hist)?x.hist:[x.prevLast,x.last]).filter(d=>dn(d)!==null);return{id:x.id,name:x.name,interval:Math.min(3650,Math.max(0,Math.round(num(x.interval)))),hist:[...new Set(h)].sort().slice(-24),memo:String(x.memo||'').slice(0,200)}}
+function read(s){let[n,r]=readDate(s,true),m,v=0;
+  if(m=/(\d{1,4})\s*(日|週間?|[かヶケカヵ]月|年)\s*(?:おき|ごと|毎|に\s*[1一]\s*回)?/.exec(r)){const k=+m[1];v=m[2]==='日'?k:/週/.test(m[2])?k*7:m[2]==='年'?k*365:k===6?182:k===12?365:k*30}
+  else if(m=/(毎週|週に?[1一]回?|毎月|月に?[1一]回?|半年|毎年|年に?[1一]回?)\s*(?:おき|ごと|に\s*[1一]\s*回)?/.exec(r))v=/週/.test(m[1])?7:/月/.test(m[1])?30:/半年/.test(m[1])?182:365;
+  if(m)r=r.replace(m[0],' ');
+  return{name:tidy(r)||'やること',interval:v,hist:n===null?[]:[iso(n)]}}
+const la=it=>it.hist.length?dn(it.hist[it.hist.length-1]):null,nx=it=>la(it)!==null&&it.interval?la(it)+it.interval:null,rm=it=>nx(it)===null?null:nx(it)-today();
+const avg=it=>it.hist.length>=3?Math.round((la(it)-dn(it.hist[0]))/(it.hist.length-1)):0,ago=n=>{const d=today()-n;return d===0?'今日':d===1?'きのう':d<0?-d+'日後':d+'日前'};
+const say=it=>`${it.name}・${it.interval?it.interval+'日おき':'間隔は決めない'}・${la(it)===null?'前回の日は足したあとで選べます':'前回 '+md(la(it))}`,lack=it=>la(it)===null?'前回の日を選んでください':'';
+const cls=it=>{const r=rm(it);return r===null?'':r<0?'bad':r<=3?'warn':''};
+const row=it=>{const r=rm(it),l=la(it);return`<span><b>${esc(it.name)}</b><span class="s">${[l===null?'前回の日はまだ':`前回 ${md(l)}（${ago(l)}）`,it.interval?it.interval+'日おき':avg(it)?`いつもは約${avg(it)}日おき`:'',it.memo].filter(Boolean).map(esc).join('・')}</span></span><span class="p">${r===null?l===null?'—':ago(l):(r<0?-r+'日すぎ':r===0?'今日':r===1?'明日':'あと'+r+'日')+`<small>${md(nx(it))}</small>`}</span>`};
+const side=it=>'<button type="button" class="qb" data-x="done">やった</button>';
+function edit(it){const t=today(),l=la(it),a=avg(it);return lbl('前回やった日','いちばん最近やった日です。ボタンで選ぶか、日にちを直接入れてください。')+`<input type="date" data-f="last" max="${iso(t)}" value="${l===null?'':iso(l)}" aria-label="前回やった日"><div class="cs">${[['今日',t],['きのう',t-1],['1週間前',t-7],['2週間前',t-14],['1か月前',addM(t,-1)],['3か月前',addM(t,-3)]].map(q=>chip('last',iso(q[1]),q[0],l===q[1])).join('')}</div>`+
+  lbl('何日おき？','前回の日から、次にやる日までの日数です。30日おきなら、前回の30日後が次の日になります。')+`<input type="text" inputmode="numeric" data-f="interval" value="${it.interval||''}" placeholder="例 30" aria-label="何日おき"><div class="cs">${[[7,'1週間'],[14,'2週間'],[30,'30日'],[60,'60日'],[90,'90日'],[182,'半年'],[365,'1年']].map(q=>chip('interval',q[0],q[1],it.interval===q[0])).join('')}${a?chip('interval',a,`いつもの約${a}日`,it.interval===a):''}${chip('interval',0,'決めない',!it.interval)}</div>`+
+  lbl('名前','一覧に出る名前です。')+`<input type="text" data-f="name" maxlength="60" value="${esc(it.name)}" aria-label="名前">`+
+  lbl('メモ','品番や店の名前などを書いておけます。')+`<input type="text" data-f="memo" maxlength="200" value="${esc(it.memo)}" placeholder="例 品番 AB-12" aria-label="メモ">`+
+  (it.hist.length>1?lbl('これまでの記録','やった日の記録です（新しい順に24回まで）。')+`<div class="s" style="font-size:.9rem;line-height:1.7">${it.hist.slice().reverse().map(d=>md(dn(d))).join('、')}</div>`:'')}
+// 前回の日を直す: いちばん新しい記録を入れかえ、それより後の記録は残さない
+function set(it,k,v){if(k==='last'){const n=dn(v);if(n===null||n>today()){if(v===''&&it.hist.length)it.hist.pop();return}it.hist.pop();it.hist=it.hist.filter(d=>dn(d)<n);it.hist.push(v)}else if(k==='interval')it.interval=Math.min(3650,Math.round(num(v)));else if(k==='memo')it.memo=v}
+function press(it){const t=iso(today());if(it.hist.includes(t))return`「${it.name}」は、今日の分がもう入っています`;it.hist=[...it.hist,t].slice(-24);open=null;return`「${it.name}」を今日やりました${nx(it)!==null?'。次は '+md(nx(it)):''}`}
+function groups(){const L=S.items.slice().sort((a,b)=>(rm(a)??1e9)-(rm(b)??1e9)||(la(a)??-1e9)-(la(b)??-1e9)),r=f=>L.filter(x=>f(rm(x)));return[['すぎてる',r(x=>x!==null&&x<0)],['もうすぐ（3日以内）',r(x=>x!==null&&x>=0&&x<=3)],['まだ先',r(x=>x!==null&&x>3)],['間隔を決めていないもの',r(x=>x===null)]]}
+function sum(){const L=S.items.filter(x=>rm(x)!==null).sort((a,b)=>rm(a)-rm(b)),o=L.filter(x=>rm(x)<0).length,f=L[0];
+  return`<div class="s">次にやること ${TIP('前回の日に「何日おき」を足した日が、いちばん早いものです。')}</div>`+(f?`<div class="big">${esc(f.name)}</div><p>${rm(f)<0?`<span class="ng">${-rm(f)}日すぎています</span>`:rm(f)===0?'今日です':`${md(nx(f))}・あと${rm(f)}日`}${o>1?`　ほかに ${o-1}件すぎています`:''}</p>`:`<div class="big">—</div><p>${S.items.length?'「何日おき」を入れると、次の日が出ます':'まだ何も入っていません'}</p>`)}
+const empty=()=>`<div class="emp">よくあるもの（日数はめやすです。あとで変えられます）<div class="cs">${['歯ブラシ交換 30日おき','エアコンのフィルター掃除 2週間おき','シーツを洗う 2週間おき','美容院 45日おき','観葉植物の水やり 7日おき'].map(x=>`<button type="button" data-q="${x}">${x}</button>`).join('')}</div></div>`;
+function after(){$('cal').hidden=!S.items.some(x=>nx(x)!==null)}
+$('cal').onclick=()=>ics('maekai',S.items.filter(x=>nx(x)!==null).map(x=>[Math.max(today(),nx(x)),x.name,`前回 ${md(la(x))}・${x.interval}日おき${x.memo?'\n'+x.memo:''}`,['PT9H'],x.id]));
+window.btTouched=()=>S.items.length>0;window.btShare=()=>S.items.slice(0,30).map(x=>`・${x.name}　${la(x)===null?'前回はまだ':'前回 '+md(la(x))}${nx(x)!==null?'、次は '+md(nx(x)):''}`).join('\n');
+S=load();draw();pv();
+</script>
+<script src="../common.js"></script>
+</body>
+</html>

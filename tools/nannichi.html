@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>これ何日もつ？｜シャンプー・洗剤・お米がなくなる日と買い足す日を計算 | べんりツール箱</title>
+<meta name="description" content="シャンプー、洗剤、お米、コンタクト。残りの量から、あと何日もつか、なくなる日と買い足す日を計算する無料ツール。1日に使う量がわからなくても「使いはじめた日」と「今、半分」だけで出せます。リストにして近い順に見るのも可能。登録不要・入力はブラウザ内だけで処理します。">
+<link rel="stylesheet" href="../style.css">
+<style>
+main{--a:#0f766e;--b:#99f6e4;--c:#ccfbf1}
+.add{display:flex;gap:8px;margin:0}
+.add input{flex:1;min-width:0;min-height:52px;font-size:1.02rem;border:2px solid var(--b);border-radius:12px;padding:8px 12px}
+.add button{flex:none;min-height:52px;font-weight:800;background:var(--a);border-radius:12px}
+.lbl{display:flex;align-items:center;gap:6px;font-size:.85rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+#pv{font-size:.88rem;line-height:1.6;color:var(--a);font-weight:700;margin:6px 2px 0;overflow-wrap:anywhere}#pv.ex{color:var(--sub);font-weight:400}
+.sumb{background:var(--card);border:2px solid var(--b);border-radius:16px;padding:12px 14px;margin:12px 0;text-align:center}
+.sumb .s{display:flex;justify-content:center;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700}
+.sumb .big{font-size:1.7rem;font-weight:800;color:var(--a);line-height:1.35;overflow-wrap:anywhere}
+.sumb p{margin:4px 0 0;font-size:.92rem;line-height:1.6;overflow-wrap:anywhere}.sumb .ng{color:#b91c1c;font-weight:700}
+.gt{display:flex;align-items:center;gap:6px;font-size:.92rem;margin:16px 0 6px;font-weight:700}
+details.gp>summary{font-size:.92rem;font-weight:700;color:var(--sub);padding:12px 2px;cursor:pointer}
+.items{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.it{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--b);border-radius:14px;overflow:clip}
+.it.warn{border-left-color:#f59e0b;background:#fffbeb}.it.bad{border-left-color:#ef4444;background:#fef2f2}.it.off{border-left-color:#cbd5e1;background:#f8fafc}
+.hd{display:flex;align-items:center;gap:8px;padding:0 10px 0 0}
+.rw{flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;align-items:center;background:transparent;color:var(--text);text-align:left;border-radius:0;padding:9px 0 9px 12px;min-height:60px}
+.rw b{display:block;font-size:1rem;overflow-wrap:anywhere;line-height:1.4}.rw .s{display:block;font-size:.82rem;color:var(--sub);line-height:1.5;overflow-wrap:anywhere}
+.rw .p{text-align:right;font-weight:800;font-size:1.05rem;color:var(--a);line-height:1.35;white-space:nowrap}.rw .p small{display:block;font-size:.76rem;font-weight:700}
+.warn .rw .p{color:#b45309}.bad .rw .p{color:#b91c1c}.off .rw .p{color:#64748b}
+.qb{flex:none;min-height:44px;min-width:44px;padding:6px 10px;font-size:.86rem;font-weight:700;background:#fff;color:var(--a);border:1.5px solid var(--a);border-radius:10px;line-height:1.3}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 10px 10px 12px}.two .qb{width:100%}.qb.on{background:var(--a);color:#fff}
+.ed{border-top:1px solid var(--line);padding:4px 12px 12px;background:var(--card)}
+.ed .lbl{margin:12px 0 4px}
+.ed input[type=text],.ed input[type=date],.ed input[type=time],.fm input{width:100%;min-width:0;min-height:46px;-webkit-appearance:none;appearance:none}.fm select{width:100%;min-height:46px}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:end}.tt{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:6px;align-items:center}
+.cs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.cs button:not(.i){background:#fff;color:var(--text);border:1px solid var(--line);border-radius:10px;font-size:.88rem;padding:6px 10px;min-height:44px}
+.cs button[aria-pressed=true]{background:var(--c);border-color:var(--a);color:var(--a);font-weight:800}
+.dw{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.dw button{min-height:46px;padding:0;background:#fff;color:var(--text);border:1px solid var(--line);border-radius:10px;font-weight:700}.dw button[aria-pressed=true]{background:#64748b;color:#fff}
+.eb{display:flex;gap:8px;margin-top:14px}.eb button{flex:1;min-height:46px;font-weight:700}.eb .d{background:#fff;color:#b91c1c;border:1px solid #fca5a5}.eb .ok{background:var(--a)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}.acts button{flex:1 1 9em;min-height:46px;background:#fff;color:var(--a);border:1px solid var(--a);font-weight:700}
+.emp{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:12px 14px;font-size:.92rem;color:var(--sub);line-height:1.7}.emp .cs button{border-style:dashed}
+.foot{font-size:.84rem;color:var(--sub);line-height:1.7;margin:14px 2px 0}.foot button{background:none;color:var(--accent);padding:10px 4px;font-size:.84rem;text-decoration:underline}
+#toast{position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));max-width:480px;margin:0 auto;background:#1f2328;color:#fff;border-radius:14px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;z-index:40;font-size:.92rem;font-weight:700;box-shadow:0 8px 24px #0005;min-height:52px}#toast span{min-width:0;overflow-wrap:anywhere}#toast button{background:transparent;color:#93c5fd;font-weight:700;white-space:nowrap;min-height:44px;padding:4px 6px}
+.md{display:grid;grid-template-columns:1fr 1fr;gap:6px}.md button{min-height:48px;background:#fff;color:var(--text);border:1px solid var(--line);font-size:.9rem;font-weight:700;padding:6px}.md button[aria-pressed=true]{background:var(--c);border-color:var(--a);color:var(--a)}
+.fm .g3{display:grid;grid-template-columns:minmax(0,1fr) 5.6em;gap:8px;align-items:end}
+.ans{background:var(--c);border-radius:14px;padding:10px 12px;text-align:center}.ans .big{font-size:1.7rem;font-weight:800;color:var(--a);line-height:1.35}.ans p{margin:2px 0 0;font-size:.95rem;line-height:1.6}
+.fm .sv{width:100%;min-height:50px;font-weight:800;background:var(--a)}.fm .sv:disabled{background:#cbd5e1}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>これ何日もつ？</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">残りの量から、なくなる日と買い足す日を出します。</p>
+
+<form id="fm" class="opts fm" autocomplete="off">
+  <div class="md" role="group" aria-label="計算のしかた"><button type="button" data-m="s" aria-pressed="true">使いはじめた日から</button><button type="button" data-m="d" aria-pressed="false">1日に使う量から</button></div>
+  <p class="note" style="margin:0">※入力しなかった項目は「0」として計算します。</p>
+  <div><div class="lbl"><label for="nm">名前</label> <button type="button" class="i" data-tip="シャンプー、洗剤、お米など、しらべたいものの名前です。リストに入れるときの見出しになります。" aria-label="説明">i</button></div><input type="text" id="nm" maxlength="60" placeholder="例 シャンプー" data-nosave></div>
+  <div id="ms">
+    <div class="lbl"><label for="st">使いはじめた日</label> <button type="button" class="i" data-tip="新しくあけた日です。だいたいで大丈夫です。" aria-label="説明">i</button></div><input type="date" id="st" data-nosave>
+    <div class="cs" id="stc"><button type="button" data-d="7">1週間前</button><button type="button" data-d="14">2週間前</button><button type="button" data-d="30">1か月前</button><button type="button" data-d="60">2か月前</button></div>
+    <div class="lbl" style="margin-top:12px"><label for="pc">今、どのくらい残ってる？（%）</label> <button type="button" class="i" data-tip="あけたときを100%として、今残っている量です。見た目のだいたいで大丈夫です。" aria-label="説明">i</button></div><input type="text" inputmode="decimal" id="pc" placeholder="例 50" data-nosave>
+    <div class="cs" id="pcc"><button type="button" data-p="75">4分の3</button><button type="button" data-p="50">半分</button><button type="button" data-p="25">4分の1</button><button type="button" data-p="10">あと少し</button></div>
+  </div>
+  <div id="mdy" hidden>
+    <div class="g3"><div><div class="lbl"><label for="rm">今、残ってる量</label> <button type="button" class="i" data-tip="今残っている量です。お米なら5kgは5000g、1合は約150gです。" aria-label="説明">i</button></div><input type="text" inputmode="decimal" id="rm" placeholder="例 300" data-nosave></div>
+    <div><div class="lbl"><label for="un">単位</label> <button type="button" class="i" data-tip="残りの量と、1日に使う量の両方に使う単位です。" aria-label="説明">i</button></div><select id="un" data-nosave><option>ml</option><option>g</option><option>個</option><option>枚</option><option>回分</option><option>本</option><option>袋</option></select></div></div>
+    <div class="lbl" style="margin-top:12px"><label for="pd">1日に使う量</label> <button type="button" class="i" data-tip="1日に使う量の合計です。2日に1個なら0.5と入れます。シャンプーは、1回押して出る量×押す回数がめやすです。" aria-label="説明">i</button></div><input type="text" inputmode="decimal" id="pd" placeholder="例 10" data-nosave>
+  </div>
+  <div class="ans" id="ans" aria-live="polite"></div>
+  <button class="sv" id="sv" disabled>リストに入れる</button>
+</form>
+<div class="sumb" id="sum" aria-live="polite"></div>
+<div id="list"></div>
+<div id="tools" hidden>
+<div class="acts"><button type="button" id="buy">🛒 もうすぐのものを買い物リストへ</button></div>
+<p class="foot">記録はこの端末のブラウザの中だけに保存され、外には送りません。共用のパソコンでは、使い終わったら <button type="button" id="all">全部消す</button></p>
+</div>
+
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>髪をぬらしてから、からっぽに気づかないために</h2>
+<p>おふろでシャンプーを押したら、ぷすっと空気だけ。あの瞬間の「しまった」をなくすための計算ツールです。今の残りから<mark class="t">あと何日もつか</mark>、<mark class="t">なくなる日</mark>、<mark class="t">買い足す日</mark>（なくなる<b>3日前</b>）を出します。</p>
+<h2>使い方</h2>
+<p>1日に何ml使っているかなんて、ふつうは知りませんよね。だから、はじめは「<b>使いはじめた日から</b>」になっています。たとえば<b>30日前</b>にあけて、今<b>半分</b>なら、同じペースであと<b>30日</b>もちます。お米やコンタクトのように1日の量がわかるものは「<b>1日に使う量から</b>」を選んでください。<b>300ml</b>残っていて1日<b>10ml</b>なら、あと<b>30日</b>です。</p>
+<h2>リストに入れておくと</h2>
+<p><b>リストに入れる</b>を押すと、次に開いたときには、たった日数の分だけ残りをへらして、なくなるのが近い順にならびます。<b>3日以内</b>のものは黄色になり、まとめて<a href="kaimono.html">買い物リスト</a>へ送れます。買ってきたら<b>買い足した</b>を押すだけ。<mark class="k">使う量は日によって変わるので、出てくる日にちはめやすです。</mark>ずれてきたら、リストのものを押して今の残りを入れなおすと合います。</p>
+<p>食べ物の賞味期限は<a href="reizouko.html">冷蔵庫の中身と期限メモ</a>、どのサイズが得かは<a href="tanka.html">どっちが安い？単価比較</a>でわかります。もしものときに備える量は<a href="sonae.html">災害の備えの量を計算</a>へどうぞ。</p>
+</section>
+<div id="related"></div>
+</main>
+<div id="toast" role="status" hidden><span id="tm"></span><button type="button" id="tu">もどす</button></div>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>使いはじめた日を選び、「半分」など今の残りを押します。</li><li>あと何日もつか、なくなる日、買い足す日が出ます。</li><li>「リストに入れる」を押すと、次からは開くだけで残りの日数がわかります。</li></ol>
+  <div class="tips">💡 買い足したら、リストの「買い足した」を押すと日数がのびます。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+// もとの作り: りゅちぇ（Muse）。共通の部分は ryuche/src/base.js から作っている
+const KEY='benri-kore-nannichi-v1',LEAD=3; // LEAD: なくなる何日前に買い足すか
+const $=id=>document.getElementById(id),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TIP=t=>`<button type="button" class="i" data-tip="${esc(t)}" aria-label="説明">i</button>`,lbl=(t,tip)=>`<div class="lbl">${t} ${TIP(tip)}</div>`;
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7),Z=s=>String(s==null?'':s).normalize('NFKC');
+// 日にちは「1970/1/1からの日数」で計算する（時差や夏時間でずれないように）
+const dn=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||'');if(!m)return null;const t=Date.UTC(+m[1],m[2]-1,+m[3]),d=new Date(t);return d.getUTCMonth()===m[2]-1&&d.getUTCDate()===+m[3]?t/864e5:null};
+const iso=n=>new Date(n*864e5).toISOString().slice(0,10),today=()=>{const d=new Date();return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5};
+const D=n=>{const d=new Date(n*864e5);return{y:d.getUTCFullYear(),m:d.getUTCMonth()+1,d:d.getUTCDate(),w:'日月火水木金土'[d.getUTCDay()]}};
+const md=n=>{const a=D(n);return(a.y!==D(today()).y?a.y+'/':'')+a.m+'/'+a.d+'（'+a.w+'）'};
+const ymd=(y,m,d)=>Date.UTC(y,m-1,d)/864e5,last=(y,m)=>ymd(y,m+1,0),addM=(n,k)=>{const a=D(n);return Math.min(ymd(a.y,a.m+k,a.d),last(a.y,a.m+k))};
+const num=v=>{const t=Z(v).replace(/,/g,'').trim(),n=t===''?NaN:Number(t);return Number.isFinite(n)&&n>=0?Math.min(n,1e9):0},nf=(n,k=0)=>n.toLocaleString('ja-JP',{maximumFractionDigits:k}),yen=n=>nf(Math.round(n))+'円';
+// 文の中の日にちを読む。past=true なら過ぎた日として読む。[日にち, 残りの文]
+function readDate(s,past){const t=today(),a=D(t),W={今日:0,本日:0,明日:1,あした:1,あさって:2,明後日:2,きのう:-1,昨日:-1,おととい:-2,一昨日:-2};let m;
+  const cut=(m,n)=>[n,(s.slice(0,m.index)+' '+s.slice(m.index+m[0].length)).trim()],ok=(y,mo,d)=>mo>=1&&mo<=12&&d>=1&&d<=D(last(y,mo)).d;
+  if((m=/(\d{4})\s*[\/\-.年]\s*(\d{1,2})\s*[\/\-.月]\s*(\d{1,2})日?/.exec(s))&&ok(+m[1],+m[2],+m[3]))return cut(m,ymd(+m[1],+m[2],+m[3]));
+  if(m=/(?<![\d\/.])(\d{1,2})\s*(?:\/|月)\s*(\d{1,2})日?(?![\d\/])/.exec(s)){let y=a.y;const M=+m[1],d=+m[2];if(ok(2024,M,d)){const f=y=>ymd(y,M,Math.min(d,D(last(y,M)).d));if(!past&&f(y)<t)y++;if(past&&f(y)>t)y--;return cut(m,f(y))}}
+  if((m=/(\d{1,2})月末日?/.exec(s))&&+m[1]>=1&&+m[1]<=12){let n=last(a.y,+m[1]);if(!past&&n<t)n=last(a.y+1,+m[1]);if(past&&n>t)n=last(a.y-1,+m[1]);return cut(m,n)}
+  if(m=/(今月|来月|再来月|月)末日?/.exec(s))return cut(m,last(a.y,a.m+({来月:1,再来月:2}[m[1]]||0)));
+  if(m=/(\d{1,4})\s*(日|週間?|[かヶケカヵ]月|年)(前|後)/.exec(s)){const k=+m[1]*(m[3]==='前'?-1:1);if((k<0)===!!past||k===0)return cut(m,/日/.test(m[2])?t+k:/週/.test(m[2])?t+k*7:addM(t,k*(m[2]==='年'?12:1)))}
+  if(m=new RegExp('('+Object.keys(W).join('|')+')').exec(s)){const k=W[m[1]];if(past?k<=0:k>=0)return cut(m,t+k)}
+  if(past&&(m=/先週/.exec(s)))return cut(m,t-7);if(past&&(m=/先月/.exec(s)))return cut(m,addM(t,-1));
+  return[null,s]}
+const tidy=s=>s.replace(/[\s、,。]+/g,' ').replace(/^[\s\-:：]+|[\s\-:：]+$/g,'').trim().slice(0,60);
+
+let S={items:[]},open=null,undo=null,tt=0;
+function load(){let v=null;try{v=JSON.parse(localStorage.getItem(KEY))}catch(e){}const o=Array.isArray(v)?{items:v}:v&&typeof v==='object'?v:{};o.items=(Array.isArray(o.items)?o.items:[]).filter(x=>x&&typeof x.name==='string').slice(0,500).map(x=>fix({...x,id:String(x.id||uid())}));return o}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){return false}}
+function toast(m,b){undo=b||null;$('tm').textContent=m;$('tu').hidden=!b;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>{$('toast').hidden=true;undo=null},b?8000:4000)}
+function act(fn){const b=JSON.stringify(S),m=fn();const ok=save();draw();if(!ok)toast('この端末では保存できませんでした');else if(m)toast(m,b)}
+// 入力らんを直しはじめたら「もどす」は引っこめる（直した分まで消えないように）
+function hush(){undo=null;$('toast').hidden=true}
+const find=id=>S.items.find(x=>x.id===id),chip=(k,v,t,on)=>`<button type="button" data-k="${k}" data-v="${esc(v)}" aria-pressed="${!!on}">${t}</button>`;
+function itemHtml(it){const o=open===it.id,c=cls(it);return`<div class="it ${c}" data-id="${esc(it.id)}"><div class="hd"><button type="button" class="rw" aria-expanded="${o}">${row(it)}</button>${side(it)}</div>${typeof under==='function'?under(it):''}${o?`<div class="ed">${edit(it)}<div class="eb"><button type="button" class="d" data-x="del">消す</button><button type="button" class="ok" data-x="close">できた</button></div></div>`:''}</div>`}
+function draw(){$('sum').innerHTML=sum();const op=[...document.querySelectorAll('details.gp[open]')].map(x=>x.dataset.g);
+  $('list').innerHTML=S.items.length?groups().filter(g=>g[1].length).map(([t,L,fold])=>{const h=`<div class="items">${L.map(itemHtml).join('')}</div>`;return fold?`<details class="gp" data-g="${t}"${op.includes(t)||L.some(x=>x.id===open)?' open':''}><summary>${t}（${L.length}）</summary>${h}</details>`:`<div class="gt">${t}</div>${h}`}).join(''):empty();
+  $('tools').hidden=!S.items.length;if(typeof after==='function')after()}
+// 開いている入力らんはそのままに、見出しと上のまとめだけ直す
+function heads(){$('sum').innerHTML=sum();document.querySelectorAll('.it').forEach(e=>{const it=find(e.dataset.id);if(!it)return;e.className='it '+cls(it);e.querySelector('.rw').innerHTML=row(it)});if(typeof after==='function')after()}
+$('list').addEventListener('click',e=>{const q=e.target.closest('[data-q]');if(q){$('q').value=q.dataset.q;pv();$('q').focus();return}
+  const box=e.target.closest('.it'),b=e.target.closest('button');if(!box||!b||b.classList.contains('i'))return;const it=find(box.dataset.id);if(!it)return;
+  if(b.classList.contains('rw')){open=open===it.id?null:it.id;draw();return}
+  if(b.dataset.x==='close'){open=null;draw();return}
+  if(b.dataset.x==='del'){act(()=>{S.items=S.items.filter(x=>x!==it);open=null;return`「${it.name}」を消しました`});return}
+  if(b.dataset.x){act(()=>press(it,b.dataset.x));return}
+  if(b.dataset.k){hush();set(it,b.dataset.k,b.dataset.v);save();draw()}});
+$('list').addEventListener('change',e=>{const f=e.target.closest('[data-f]'),box=e.target.closest('.it'),it=box&&find(box.dataset.id);if(!f||!it)return;hush();
+  if(f.dataset.f==='name'){const v=f.value.trim().slice(0,60);if(v)it.name=v;else f.value=it.name}else set(it,f.dataset.f,f.value);save();heads()});
+$('tu').onclick=()=>{if(!undo)return;S=JSON.parse(undo);undo=null;$('toast').hidden=true;save();draw()};
+$('all').onclick=()=>act(()=>{const n=S.items.length;S.items=[];open=null;return n+'こ、全部消しました'});
+addEventListener('storage',e=>{if(e.key===KEY&&!open){S=load();draw()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)open?heads():draw()});
+// カレンダーのファイル（.ics）。L: [[日にち, 見出し, 説明, [お知らせ…]]]
+function ics(name,L){const f=n=>iso(n).replace(/-/g,''),X=s=>s.replace(/([\\;,])/g,'\\$1').replace(/\n/g,'\\n'),st=new Date().toISOString().replace(/[-:]|\.\d+/g,'');
+  const fold=l=>{let o=[],c='',b=0;for(const ch of l){const k=new TextEncoder().encode(ch).length;if(b+k>73){o.push(c);c=' '+ch;b=1+k}else{c+=ch;b+=k}}o.push(c);return o.join('\r\n')};
+  const R=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//benri-toolbox//'+name+'//JA','CALSCALE:GREGORIAN'];
+  L.forEach(([n,t,ds,al,id])=>{R.push('BEGIN:VEVENT','UID:'+name+'-'+id+'@benri-toolbox','DTSTAMP:'+st,'DTSTART;VALUE=DATE:'+f(n),'DTEND;VALUE=DATE:'+f(n+1),'TRANSP:TRANSPARENT',fold('SUMMARY:'+X(t)));if(ds)R.push(fold('DESCRIPTION:'+X(ds)));al.forEach(a=>R.push('BEGIN:VALARM','ACTION:DISPLAY',fold('DESCRIPTION:'+X(t)),'TRIGGER:'+a,'END:VALARM'));R.push('END:VEVENT')});
+  R.push('END:VCALENDAR');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([R.join('\r\n')],{type:'text/calendar'}));a.download=name+'.ics';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800);toast(L.length+'件のファイル（.ics）を保存しました。開くとカレンダーに入ります')}
+function fix(x){const s=String(x.savedAt||''),d=s.length>10?new Date(s):null,day=dn(s)!==null?s:d&&!isNaN(d)?iso(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5):iso(today()),r=num(x.remain);return{id:x.id,name:x.name||'名前なし',remain:r,perDay:num(x.perDay),unit:String(x.unit||'個').slice(0,4),savedAt:day,full:num(x.full)||(x.unit==='%'?100:r)}}
+// 今の残り（入れた日からたった日数の分をへらす）
+const cur=it=>Math.max(0,it.remain-it.perDay*Math.max(0,today()-dn(it.savedAt))),left=it=>it.perDay>0?cur(it)/it.perDay:null;
+function dates(d){const t=today(),g=t+Math.min(99999,Math.floor(d+1e-9));return{gone:g,buy:Math.max(t,g-LEAD)}}
+const dy=d=>d>=10?nf(Math.floor(d+1e-9)):nf(Math.floor(d*10+1e-9)/10,1),amt=it=>it.unit==='%'?'残り約'+nf(cur(it))+'%':`残り約${nf(cur(it),1)}${it.unit}`;
+const buyT=d=>{const x=dates(d);return x.buy<=today()?'今日のうちに買い足し':md(x.buy)+'までに買い足し'};
+let mode='s';
+function form(){if(mode==='d')return{remain:num($('rm').value),perDay:num($('pd').value),unit:$('un').value};
+  const s=dn($('st').value),p=Math.min(100,num($('pc').value));if(s===null||$('pc').value.trim()==='')return null;const e=today()-s;return{remain:p,perDay:e>0?(100-p)/e:0,unit:'%',e,p}}
+function calc(){const f=form(),ok=f&&f.remain>0&&f.perDay>0,d=ok?f.remain/f.perDay:0;$('sv').disabled=!ok;
+  $('ans').innerHTML=ok?`<div class="big">あと約${dy(d)}日</div><p>なくなるのは <b>${md(dates(d).gone)}</b>ごろ<br><b>${buyT(d)}</b></p>`:`<p>${!f?'使いはじめた日と、今の残りを選ぶと、ここに出ます。':mode==='s'&&f.e<=0?'きのうより前の日を選んでください。使ったペースがわかりません。':mode==='s'&&f.p>=100?'まだへっていないので、ペースがわかりません。少しへってから入れてください。':mode==='s'?'もう残っていません。今日のうちに買い足しましょう。':'残ってる量と、1日に使う量を入れると、ここに出ます。'}</p>`;
+  document.querySelectorAll('#stc button').forEach(b=>b.setAttribute('aria-pressed',dn($('st').value)===today()-b.dataset.d));document.querySelectorAll('#pcc button').forEach(b=>b.setAttribute('aria-pressed',$('pc').value===b.dataset.p))}
+$('fm').addEventListener('input',calc);$('fm').addEventListener('change',calc);
+$('fm').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.m){mode=b.dataset.m;document.querySelectorAll('.md button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('ms').hidden=mode!=='s';$('mdy').hidden=mode!=='d'}else if(b.dataset.d)$('st').value=iso(today()-b.dataset.d);else if(b.dataset.p)$('pc').value=b.dataset.p;else return;calc()});
+$('fm').addEventListener('submit',e=>{e.preventDefault();const f=form();if(!f||!(f.remain>0&&f.perDay>0))return;if(S.items.length>=500){toast('入れられるのは500こまでです');return}
+  const it=fix({id:uid(),name:$('nm').value.trim()||'名前なし',remain:f.remain,perDay:f.perDay,unit:f.unit,savedAt:iso(today())});act(()=>{S.items.push(it);return`「${it.name}」をリストに入れました`});['nm','st','pc','rm','pd'].forEach(k=>$(k).value='');calc()});
+const cls=it=>{const d=left(it);return d===null?'':d<=0?'bad':Math.floor(d+1e-9)<=LEAD?'warn':''};
+const row=it=>{const d=left(it);return`<span><b>${esc(it.name)}</b><span class="s">${d===null?'1日に使う量を入れてください':esc(d<=0?'もうないかも':amt(it)+'・'+buyT(d))}</span></span><span class="p">${d===null?'—':d<=0?'0日':`あと約${dy(d)}日<small>${md(dates(d).gone)}</small>`}</span>`};
+const side=()=>'<button type="button" class="qb" data-x="refill">買い<br>足した</button>';
+function edit(it){const u=esc(it.unit),f=(k,v,t)=>`<input type="text" inputmode="decimal" data-f="${k}" value="${Math.round(v*100)/100||''}" aria-label="${t}">`;
+  return lbl(`今の残り（${u}）`,'今残っている量に直すと、そこから数えなおします。')+f('remain',cur(it),'今の残り')+(u==='%'?`<div class="cs">${[[100,'いっぱい'],[75,'4分の3'],[50,'半分'],[25,'4分の1'],[10,'あと少し']].map(q=>chip('remain',q[0],q[1],cur(it)===q[0])).join('')}</div>`:'')+
+  `<div class="g2"><div>${lbl(`1日に使う量（${u}）`,'1日にへる量です。早くなくなるときは大きく、あまるときは小さくします。')}${f('perDay',it.perDay,'1日に使う量')}</div><div>${lbl(`買い足す量（${u}）`,'「買い足した」を押したときに、残りに足す量です。')}${f('full',it.full,'買い足す量')}</div></div>`+
+  lbl('名前','一覧に出る名前です。')+`<input type="text" data-f="name" maxlength="60" value="${esc(it.name)}" aria-label="名前">`}
+function set(it,k,v){const n=num(v);if(k==='perDay'){it.remain=cur(it);it.savedAt=iso(today());it.perDay=n}else if(k==='remain'){it.remain=n;it.savedAt=iso(today())}else if(k==='full')it.full=n||it.full}
+function press(it){it.remain=cur(it)+it.full;it.savedAt=iso(today());open=null;return`「${it.name}」を ${nf(it.full,1)}${it.unit} 足しました`}
+const soon=()=>S.items.filter(x=>['warn','bad'].includes(cls(x)));
+function groups(){return[['なくなるのが近い順',S.items.slice().sort((a,b)=>(left(a)??1e9)-(left(b)??1e9))]]}
+function sum(){const L=groups()[0][1],f=L.find(x=>left(x)!==null);$('sum').hidden=!f;return f?`<div class="s">いちばん早くなくなるもの ${TIP('リストに入れた日からたった日数の分をへらして計算しています。')}</div><div class="big">${esc(f.name)}</div><p>${left(f)<=0?'<span class="ng">もうないかも</span>':`あと約${dy(left(f))}日・${buyT(left(f))}`}</p>`:''}
+const empty=()=>'<div class="emp">リストに入れておくと、次からは開くだけで残りの日数がわかります。</div>';
+function after(){$('buy').hidden=!soon().length}
+$('buy').onclick=()=>{try{sessionStorage.setItem('bt-send-kaimono',JSON.stringify(soon().map(x=>({t:x.name,m:''}))))}catch(e){return toast('この端末では送れませんでした')}location.href='kaimono.html'};
+window.btTouched=()=>S.items.length>0;window.btShare=()=>{const f=form();if(f&&f.remain>0&&f.perDay>0){const d=f.remain/f.perDay;return`${$('nm').value.trim()||'これ'}は、あと約${dy(d)}日もちます\nなくなるのは ${md(dates(d).gone)}ごろ、${buyT(d)}`}return S.items.filter(x=>left(x)!==null).slice(0,30).map(x=>`・${x.name}　あと約${dy(left(x))}日（${md(dates(left(x)).gone)}ごろ）`).join('\n')};
+S=load();draw();calc();
+</script>
+<script src="../common.js"></script>
+</body>
+</html>

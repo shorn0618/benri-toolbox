@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>よく行く店、今あいてる？｜営業時間と定休日をメモして、開いてすぐわかる | べんりツール箱</title>
+<meta name="description" content="「パン屋 9-19 水休み」と1行で書くだけで、よく行く店が今あいてるか、何時まで・次はいつ開くかがすぐわかる無料ツール。深夜営業、24時間営業、お昼の中休み、土日だけちがう時間にも対応。登録不要・入力はブラウザ内だけで処理します。">
+<link rel="stylesheet" href="../style.css">
+<style>
+main{--a:#047857;--b:#a7f3d0;--c:#d1fae5}
+.add{display:flex;gap:8px;margin:0}
+.add input{flex:1;min-width:0;min-height:52px;font-size:1.02rem;border:2px solid var(--b);border-radius:12px;padding:8px 12px}
+.add button{flex:none;min-height:52px;font-weight:800;background:var(--a);border-radius:12px}
+.lbl{display:flex;align-items:center;gap:6px;font-size:.85rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+#pv{font-size:.88rem;line-height:1.6;color:var(--a);font-weight:700;margin:6px 2px 0;overflow-wrap:anywhere}#pv.ex{color:var(--sub);font-weight:400}
+.sumb{background:var(--card);border:2px solid var(--b);border-radius:16px;padding:12px 14px;margin:12px 0;text-align:center}
+.sumb .s{display:flex;justify-content:center;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700}
+.sumb .big{font-size:1.7rem;font-weight:800;color:var(--a);line-height:1.35;overflow-wrap:anywhere}
+.sumb p{margin:4px 0 0;font-size:.92rem;line-height:1.6;overflow-wrap:anywhere}.sumb .ng{color:#b91c1c;font-weight:700}
+.gt{display:flex;align-items:center;gap:6px;font-size:.92rem;margin:16px 0 6px;font-weight:700}
+details.gp>summary{font-size:.92rem;font-weight:700;color:var(--sub);padding:12px 2px;cursor:pointer}
+.items{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.it{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--b);border-radius:14px;overflow:clip}
+.it.warn{border-left-color:#f59e0b;background:#fffbeb}.it.bad{border-left-color:#ef4444;background:#fef2f2}.it.off{border-left-color:#cbd5e1;background:#f8fafc}
+.hd{display:flex;align-items:center;gap:8px;padding:0 10px 0 0}
+.rw{flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;align-items:center;background:transparent;color:var(--text);text-align:left;border-radius:0;padding:9px 0 9px 12px;min-height:60px}
+.rw b{display:block;font-size:1rem;overflow-wrap:anywhere;line-height:1.4}.rw .s{display:block;font-size:.82rem;color:var(--sub);line-height:1.5;overflow-wrap:anywhere}
+.rw .p{text-align:right;font-weight:800;font-size:1.05rem;color:var(--a);line-height:1.35;white-space:nowrap}.rw .p small{display:block;font-size:.76rem;font-weight:700}
+.warn .rw .p{color:#b45309}.bad .rw .p{color:#b91c1c}.off .rw .p{color:#64748b}
+.qb{flex:none;min-height:44px;min-width:44px;padding:6px 10px;font-size:.86rem;font-weight:700;background:#fff;color:var(--a);border:1.5px solid var(--a);border-radius:10px;line-height:1.3}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 10px 10px 12px}.two .qb{width:100%}.qb.on{background:var(--a);color:#fff}
+.ed{border-top:1px solid var(--line);padding:4px 12px 12px;background:var(--card)}
+.ed .lbl{margin:12px 0 4px}
+.ed input[type=text],.ed input[type=date],.ed input[type=time],.fm input{width:100%;min-width:0;min-height:46px;-webkit-appearance:none;appearance:none}.fm select{width:100%;min-height:46px}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:end}.tt{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:6px;align-items:center}
+.cs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.cs button:not(.i){background:#fff;color:var(--text);border:1px solid var(--line);border-radius:10px;font-size:.88rem;padding:6px 10px;min-height:44px}
+.cs button[aria-pressed=true]{background:var(--c);border-color:var(--a);color:var(--a);font-weight:800}
+.dw{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.dw button{min-height:46px;padding:0;background:#fff;color:var(--text);border:1px solid var(--line);border-radius:10px;font-weight:700}.dw button[aria-pressed=true]{background:#64748b;color:#fff}
+.eb{display:flex;gap:8px;margin-top:14px}.eb button{flex:1;min-height:46px;font-weight:700}.eb .d{background:#fff;color:#b91c1c;border:1px solid #fca5a5}.eb .ok{background:var(--a)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}.acts button{flex:1 1 9em;min-height:46px;background:#fff;color:var(--a);border:1px solid var(--a);font-weight:700}
+.emp{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:12px 14px;font-size:.92rem;color:var(--sub);line-height:1.7}.emp .cs button{border-style:dashed}
+.foot{font-size:.84rem;color:var(--sub);line-height:1.7;margin:14px 2px 0}.foot button{background:none;color:var(--accent);padding:10px 4px;font-size:.84rem;text-decoration:underline}
+#toast{position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));max-width:480px;margin:0 auto;background:#1f2328;color:#fff;border-radius:14px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;z-index:40;font-size:.92rem;font-weight:700;box-shadow:0 8px 24px #0005;min-height:52px}#toast span{min-width:0;overflow-wrap:anywhere}#toast button{background:transparent;color:#93c5fd;font-weight:700;white-space:nowrap;min-height:44px;padding:4px 6px}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>よく行く店、今あいてる？</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">営業時間と定休日を入れておくと、今あいてる店が上に出ます。</p>
+
+<form id="add" class="opts" autocomplete="off">
+  <div><div class="lbl"><label for="q">店を足す</label> <button type="button" class="i" data-tip="「パン屋 9-19 水休み」のように、店の名前・営業時間・定休日を続けて書けます。名前だけでも大丈夫です。時間と休みは、足したあとにボタンで選べます。" aria-label="説明">i</button></div>
+  <div class="add"><input type="text" id="q" maxlength="120" placeholder="パン屋 9-19 水休み" enterkeyhint="done" data-nosave><button>足す</button></div>
+  <p id="pv" class="ex" aria-live="polite"></p></div>
+</form>
+<div class="sumb" id="sum" aria-live="polite"></div>
+<div id="list"></div>
+<div id="tools" hidden>
+<div class="acts"></div>
+<p class="foot">祝日・年末年始・臨時の休みはわかりません。記録はこの端末のブラウザの中だけに保存され、外には送りません。共用のパソコンでは、使い終わったら <button type="button" id="all">全部消す</button></p>
+</div>
+
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>着いたら、シャッターが下りていた</h2>
+<p>「あのパン屋、水曜は休みだったっけ」。歩いて15分、角を曲がったら明かりが消えている。そんな空ぶりをへらすための、自分だけの営業時間メモです。よく行く店の<mark class="t">営業時間</mark>と<mark class="t">定休日</mark>を入れておくと、開いた時刻に合わせて<b>今あいてる店</b>が上にならびます。閉まるまで<b>1時間</b>を切った店は黄色になり、しまっている店には「<b>明日 9:00から</b>」のように次に開く時間が出ます。</p>
+<h2>使い方</h2>
+<p>「<b>パン屋 9-19 水休み</b>」「<b>ラーメン 18時-翌2時 月火休み</b>」「<b>コンビニ 24時間</b>」のように書いて<b>足す</b>を押すだけです。昼の2時は「<b>14時</b>」のように24時間の書き方で入れてください。お昼と夜のあいだに閉まる店は、店を押して<mark class="t">中休み</mark>を、土日だけ時間がちがう店は<b>土日の時間</b>を入れられます。日付をまたぐ深夜営業も、前の日に開いた分として数えます。</p>
+<h2>出かける前に</h2>
+<p>上の「<b>30分後</b>」「<b>1時間後</b>」を押すと、着くころにあいているかがわかります。ラストオーダーや受付の終わりは、閉店より早いことがあるので、メモに書いておくと便利です。<mark class="k">祝日や臨時の休みは反映されません。遠くの店や大事な用事の日は、店のページや電話で確かめてください。</mark></p>
+<p>出る時間を決めたいときは<a href="deru.html">何時に出れば間に合う？</a>、買うものをまとめるなら<a href="kaimono.html">買い物リスト</a>も使えます。</p>
+</section>
+<div id="related"></div>
+</main>
+<div id="toast" role="status" hidden><span id="tm"></span><button type="button" id="tu">もどす</button></div>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>「パン屋 9-19 水休み」のように書いて「足す」を押します（名前だけでもOK）。</li><li>今あいてる店が上に、しまってる店は次に開く時間つきで下に出ます。</li><li>店を押すと、中休みや土日の時間も入れられます。</li></ol>
+  <div class="tips">💡 「1時間後」を押すと、着くころにあいているかがわかります。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+// もとの作り: りゅちぇ（Muse）。共通の部分は ryuche/src/base.js から作っている
+const KEY='benri-mise-jikan-v1',NEED='店の名前を書いてください',EX='例: 「ラーメン 18時-翌2時 月火休み」「コンビニ 24時間」。名前だけでもOK',DN='日月火水木金土';
+let at=0; // 何分後のようすを見るか
+const $=id=>document.getElementById(id),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TIP=t=>`<button type="button" class="i" data-tip="${esc(t)}" aria-label="説明">i</button>`,lbl=(t,tip)=>`<div class="lbl">${t} ${TIP(tip)}</div>`;
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7),Z=s=>String(s==null?'':s).normalize('NFKC');
+// 日にちは「1970/1/1からの日数」で計算する（時差や夏時間でずれないように）
+const dn=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||'');if(!m)return null;const t=Date.UTC(+m[1],m[2]-1,+m[3]),d=new Date(t);return d.getUTCMonth()===m[2]-1&&d.getUTCDate()===+m[3]?t/864e5:null};
+const iso=n=>new Date(n*864e5).toISOString().slice(0,10),today=()=>{const d=new Date();return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5};
+const D=n=>{const d=new Date(n*864e5);return{y:d.getUTCFullYear(),m:d.getUTCMonth()+1,d:d.getUTCDate(),w:'日月火水木金土'[d.getUTCDay()]}};
+const md=n=>{const a=D(n);return(a.y!==D(today()).y?a.y+'/':'')+a.m+'/'+a.d+'（'+a.w+'）'};
+const ymd=(y,m,d)=>Date.UTC(y,m-1,d)/864e5,last=(y,m)=>ymd(y,m+1,0),addM=(n,k)=>{const a=D(n);return Math.min(ymd(a.y,a.m+k,a.d),last(a.y,a.m+k))};
+const num=v=>{const t=Z(v).replace(/,/g,'').trim(),n=t===''?NaN:Number(t);return Number.isFinite(n)&&n>=0?Math.min(n,1e9):0},nf=(n,k=0)=>n.toLocaleString('ja-JP',{maximumFractionDigits:k}),yen=n=>nf(Math.round(n))+'円';
+// 文の中の日にちを読む。past=true なら過ぎた日として読む。[日にち, 残りの文]
+function readDate(s,past){const t=today(),a=D(t),W={今日:0,本日:0,明日:1,あした:1,あさって:2,明後日:2,きのう:-1,昨日:-1,おととい:-2,一昨日:-2};let m;
+  const cut=(m,n)=>[n,(s.slice(0,m.index)+' '+s.slice(m.index+m[0].length)).trim()],ok=(y,mo,d)=>mo>=1&&mo<=12&&d>=1&&d<=D(last(y,mo)).d;
+  if((m=/(\d{4})\s*[\/\-.年]\s*(\d{1,2})\s*[\/\-.月]\s*(\d{1,2})日?/.exec(s))&&ok(+m[1],+m[2],+m[3]))return cut(m,ymd(+m[1],+m[2],+m[3]));
+  if(m=/(?<![\d\/.])(\d{1,2})\s*(?:\/|月)\s*(\d{1,2})日?(?![\d\/])/.exec(s)){let y=a.y;const M=+m[1],d=+m[2];if(ok(2024,M,d)){const f=y=>ymd(y,M,Math.min(d,D(last(y,M)).d));if(!past&&f(y)<t)y++;if(past&&f(y)>t)y--;return cut(m,f(y))}}
+  if((m=/(\d{1,2})月末日?/.exec(s))&&+m[1]>=1&&+m[1]<=12){let n=last(a.y,+m[1]);if(!past&&n<t)n=last(a.y+1,+m[1]);if(past&&n>t)n=last(a.y-1,+m[1]);return cut(m,n)}
+  if(m=/(今月|来月|再来月|月)末日?/.exec(s))return cut(m,last(a.y,a.m+({来月:1,再来月:2}[m[1]]||0)));
+  if(m=/(\d{1,4})\s*(日|週間?|[かヶケカヵ]月|年)(前|後)/.exec(s)){const k=+m[1]*(m[3]==='前'?-1:1);if((k<0)===!!past||k===0)return cut(m,/日/.test(m[2])?t+k:/週/.test(m[2])?t+k*7:addM(t,k*(m[2]==='年'?12:1)))}
+  if(m=new RegExp('('+Object.keys(W).join('|')+')').exec(s)){const k=W[m[1]];if(past?k<=0:k>=0)return cut(m,t+k)}
+  if(past&&(m=/先週/.exec(s)))return cut(m,t-7);if(past&&(m=/先月/.exec(s)))return cut(m,addM(t,-1));
+  return[null,s]}
+const tidy=s=>s.replace(/[\s、,。]+/g,' ').replace(/^[\s\-:：]+|[\s\-:：]+$/g,'').trim().slice(0,60);
+
+let S={items:[]},open=null,undo=null,tt=0;
+function load(){let v=null;try{v=JSON.parse(localStorage.getItem(KEY))}catch(e){}const o=Array.isArray(v)?{items:v}:v&&typeof v==='object'?v:{};o.items=(Array.isArray(o.items)?o.items:[]).filter(x=>x&&typeof x.name==='string').slice(0,500).map(x=>fix({...x,id:String(x.id||uid())}));return o}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){return false}}
+function toast(m,b){undo=b||null;$('tm').textContent=m;$('tu').hidden=!b;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>{$('toast').hidden=true;undo=null},b?8000:4000)}
+function act(fn){const b=JSON.stringify(S),m=fn();const ok=save();draw();if(!ok)toast('この端末では保存できませんでした');else if(m)toast(m,b)}
+// 入力らんを直しはじめたら「もどす」は引っこめる（直した分まで消えないように）
+function hush(){undo=null;$('toast').hidden=true}
+const find=id=>S.items.find(x=>x.id===id),chip=(k,v,t,on)=>`<button type="button" data-k="${k}" data-v="${esc(v)}" aria-pressed="${!!on}">${t}</button>`;
+function itemHtml(it){const o=open===it.id,c=cls(it);return`<div class="it ${c}" data-id="${esc(it.id)}"><div class="hd"><button type="button" class="rw" aria-expanded="${o}">${row(it)}</button>${side(it)}</div>${typeof under==='function'?under(it):''}${o?`<div class="ed">${edit(it)}<div class="eb"><button type="button" class="d" data-x="del">消す</button><button type="button" class="ok" data-x="close">できた</button></div></div>`:''}</div>`}
+function draw(){$('sum').innerHTML=sum();const op=[...document.querySelectorAll('details.gp[open]')].map(x=>x.dataset.g);
+  $('list').innerHTML=S.items.length?groups().filter(g=>g[1].length).map(([t,L,fold])=>{const h=`<div class="items">${L.map(itemHtml).join('')}</div>`;return fold?`<details class="gp" data-g="${t}"${op.includes(t)||L.some(x=>x.id===open)?' open':''}><summary>${t}（${L.length}）</summary>${h}</details>`:`<div class="gt">${t}</div>${h}`}).join(''):empty();
+  $('tools').hidden=!S.items.length;if(typeof after==='function')after()}
+// 開いている入力らんはそのままに、見出しと上のまとめだけ直す
+function heads(){$('sum').innerHTML=sum();document.querySelectorAll('.it').forEach(e=>{const it=find(e.dataset.id);if(!it)return;e.className='it '+cls(it);e.querySelector('.rw').innerHTML=row(it)});if(typeof after==='function')after()}
+$('add').addEventListener('submit',e=>{e.preventDefault();const s=$('q').value.trim();if(!s){toast(NEED);$('q').focus();return}
+  if(S.items.length>=500){toast('入れられるのは500こまでです');return}
+  const it=fix({...read(Z(s)),id:uid()}),ask=lack(it);act(()=>{S.items.push(it);open=ask?it.id:null;return`「${it.name}」を足しました${ask?'。'+ask:''}`});$('q').value='';pv();
+  const el=document.querySelector(`.it[data-id="${it.id}"]`);if(ask&&el){$('q').blur();el.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}});
+function pv(){const s=$('q').value.trim();$('pv').className=s?'':'ex';$('pv').textContent=s?'→ '+say(fix({...read(Z(s)),id:'_'})):EX}
+$('q').addEventListener('input',pv);
+$('list').addEventListener('click',e=>{const q=e.target.closest('[data-q]');if(q){$('q').value=q.dataset.q;pv();$('q').focus();return}
+  const box=e.target.closest('.it'),b=e.target.closest('button');if(!box||!b||b.classList.contains('i'))return;const it=find(box.dataset.id);if(!it)return;
+  if(b.classList.contains('rw')){open=open===it.id?null:it.id;draw();return}
+  if(b.dataset.x==='close'){open=null;draw();return}
+  if(b.dataset.x==='del'){act(()=>{S.items=S.items.filter(x=>x!==it);open=null;return`「${it.name}」を消しました`});return}
+  if(b.dataset.x){act(()=>press(it,b.dataset.x));return}
+  if(b.dataset.k){hush();set(it,b.dataset.k,b.dataset.v);save();draw()}});
+$('list').addEventListener('change',e=>{const f=e.target.closest('[data-f]'),box=e.target.closest('.it'),it=box&&find(box.dataset.id);if(!f||!it)return;hush();
+  if(f.dataset.f==='name'){const v=f.value.trim().slice(0,60);if(v)it.name=v;else f.value=it.name}else set(it,f.dataset.f,f.value);save();heads()});
+$('tu').onclick=()=>{if(!undo)return;S=JSON.parse(undo);undo=null;$('toast').hidden=true;save();draw()};
+$('all').onclick=()=>act(()=>{const n=S.items.length;S.items=[];open=null;return n+'こ、全部消しました'});
+addEventListener('storage',e=>{if(e.key===KEY&&!open){S=load();draw()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)open?heads():draw()});
+// カレンダーのファイル（.ics）。L: [[日にち, 見出し, 説明, [お知らせ…]]]
+function ics(name,L){const f=n=>iso(n).replace(/-/g,''),X=s=>s.replace(/([\\;,])/g,'\\$1').replace(/\n/g,'\\n'),st=new Date().toISOString().replace(/[-:]|\.\d+/g,'');
+  const fold=l=>{let o=[],c='',b=0;for(const ch of l){const k=new TextEncoder().encode(ch).length;if(b+k>73){o.push(c);c=' '+ch;b=1+k}else{c+=ch;b+=k}}o.push(c);return o.join('\r\n')};
+  const R=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//benri-toolbox//'+name+'//JA','CALSCALE:GREGORIAN'];
+  L.forEach(([n,t,ds,al,id])=>{R.push('BEGIN:VEVENT','UID:'+name+'-'+id+'@benri-toolbox','DTSTAMP:'+st,'DTSTART;VALUE=DATE:'+f(n),'DTEND;VALUE=DATE:'+f(n+1),'TRANSP:TRANSPARENT',fold('SUMMARY:'+X(t)));if(ds)R.push(fold('DESCRIPTION:'+X(ds)));al.forEach(a=>R.push('BEGIN:VALARM','ACTION:DISPLAY',fold('DESCRIPTION:'+X(t)),'TRIGGER:'+a,'END:VALARM'));R.push('END:VEVENT')});
+  R.push('END:VCALENDAR');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([R.join('\r\n')],{type:'text/calendar'}));a.download=name+'.ics';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800);toast(L.length+'件のファイル（.ics）を保存しました。開くとカレンダーに入ります')}
+const tm=s=>{const m=/^(\d{1,2}):(\d\d)$/.exec(s||'');return m&&+m[1]<24&&+m[2]<60?m[1]*60+ +m[2]:null},hm=n=>{n=(n%1440+1440)%1440;return Math.floor(n/60)+':'+String(n%60).padStart(2,'0')},h2=n=>hm(n).padStart(5,'0');
+const pair=o=>o&&tm(o.open)!==null&&tm(o.close)!==null?{open:h2(tm(o.open)),close:h2(tm(o.close))}:null,half=(o,k)=>o&&tm(o[k])!==null?h2(tm(o[k])):'';
+function fix(x){const g=o=>({open:half(o,'open'),close:half(o,'close')});return{id:x.id,name:x.name,...g(x),closed:[...new Set((Array.isArray(x.closed)?x.closed:[]).map(Number).filter(d=>d>=0&&d<7&&d%1===0))].sort(),br:g(x.br),we:g(x.we),memo:String(x.memo||'').slice(0,200)}}
+function read(s){let r=s,m,o={open:'',close:'',closed:[],memo:''};
+  // 「第3火曜休み」は毎週ではないので、休みの曜日には入れずメモに残す
+  if(m=/(?:[日月火水木金土]曜?日?[・、,])?第[\d・、,第]+[日月火水木金土]曜?日?\s*(?:は|が|定)?\s*(?:お?休み?|定休日?)/.exec(r)){o.memo=m[0];r=r.replace(m[0],' ')}
+  if(m=/((?:[日月火水木金土](?:曜日?)?[・、,]?)+)\s*(?:は|が|定)?\s*(?:お?休み?|定休日?)|(?:定休日?|休み)\s*[:：は]?\s*((?:[日月火水木金土](?:曜日?)?[・、,]?)+)/.exec(r)){o.closed=[...(m[1]||m[2]).replace(/曜日?/g,'')].map(c=>DN.indexOf(c)).filter(d=>d>=0);r=r.replace(m[0],' ')}
+  r=r.replace(/年中無休|無休|定休日なし/,' ');
+  const T='(\\d{1,2})(?::(\\d\\d)|時(?:(半)|(\\d{1,2})分)?)?',one=(h,a,b,c)=>{h=+h;const n=+(a||c||0);return h>29||n>59?null:(h%24)*60+(b?30:n)};
+  if(m=/24\s*時間(営業)?/.exec(r)){o.open=o.close='00:00';r=r.replace(m[0],' ')}
+  else if(m=new RegExp(T+'\\s*(?:-|~|〜|ー|–|—|−|から)\\s*(?:翌日?|深夜)?\\s*'+T+'\\s*(?:まで)?').exec(r)){const a=one(m[1],m[2],m[3],m[4]),b=one(m[5],m[6],m[7],m[8]);if(a!==null&&b!==null){o.open=h2(a);o.close=h2(b);r=r.replace(m[0],' ')}}
+  return{...o,name:tidy(r)||'お店'}}
+// d日後に開く分 [[開く, 閉まる]]（今日の0時からの分）
+function spans(it,d,dow){const w=((dow+d)%7+7)%7;if(it.closed.includes(w))return[];const h=(w===0||w===6)&&pair(it.we)||pair(it);if(!h)return[];
+  const o=tm(h.open),c=tm(h.close),e=o+((c-o+1440)%1440||1440),b=pair(it.br),L=[];
+  if(b){let p=tm(b.open),q=tm(b.close);if(p<o)p+=1440;if(q<=p)q+=1440;if(p>o&&q<e){L.push([o,p],[q,e])}}
+  return(L.length?L:[[o,e]]).map(x=>[x[0]+d*1440,x[1]+d*1440])}
+function status(it,now){if(!pair(it)&&!pair(it.we))return{set:false};
+  const n=now.getHours()*60+now.getMinutes(),R=[];for(let d=-1;d<=8;d++)spans(it,d,now.getDay()).forEach(s=>{const l=R[R.length-1];l&&s[0]<=l[1]?l[1]=Math.max(l[1],s[1]):R.push(s)});
+  const o=R.find(s=>s[0]<=n&&n<s[1]);if(o)return{set:true,open:true,left:o[1]-n,end:o[1]};
+  const x=R.find(s=>s[0]>n);return{set:true,open:false,next:x?x[0]:null}}
+const now=()=>new Date(Date.now()+at*6e4),st=it=>status(it,now());
+const day=n=>{const d=Math.floor(n/1440);return d===0?'今日':d===1?'明日':(d===7?'来週':'')+DN[(now().getDay()+d)%7]+'曜'};
+const hours=it=>{const p=pair(it),w=pair(it.we),b=pair(it.br),f=x=>x.open===x.close?'24時間':hm(tm(x.open))+'〜'+(tm(x.close)<tm(x.open)&&tm(x.close)>0?'翌':'')+(tm(x.close)===0?'24:00':hm(tm(x.close)));
+  return[p&&f(p),b&&'中休み'+f(b),w&&'土日'+f(w),it.closed.length?[...it.closed].sort((a,b)=>(a||7)-(b||7)).map(d=>DN[d]).join('・')+'休み':p?'休みなし':''].filter(Boolean).join('　')};
+const say=it=>`${it.name}・${pair(it)?hours(it):'時間は足したあとで選べます'}`,lack=it=>pair(it)?'':'営業時間を入れてください';
+const cls=it=>{const s=st(it);return s.open?s.left<=60?'warn':'':'off'};
+const row=it=>{const s=st(it);return`<span><b>${esc(it.name)}</b><span class="s">${esc([hours(it),it.memo].filter(Boolean).join('　'))}</span></span><span class="p">${!s.set?'時間を入れる':s.open?'あいてる<small>'+(s.left>=1440?'ずっと':s.left<=60?'あと'+s.left+'分':hm(s.end)+'まで')+'</small>':'しまってる'+(s.next===null?'':`<small>${day(s.next)} ${hm(s.next)}から</small>`)}</span>`};
+const side=()=>'';
+function edit(it){const P=[['9〜21時','09:00','21:00'],['10〜20時','10:00','20:00'],['11〜23時','11:00','23:00'],['24時間','00:00','00:00']],two=(k,o,n)=>`<div class="tt"><input type="time" data-f="${k}open" value="${o.open}" aria-label="${n}のはじまり"><span>〜</span><input type="time" data-f="${k}close" value="${o.close}" aria-label="${n}の終わり"></div>`;
+  return lbl('営業時間','店が開く時刻と閉まる時刻です。深夜2時までなら、終わりを「2:00」にします。同じ時刻にすると24時間営業になります。')+two('',it,'営業時間')+`<div class="cs">${P.map(p=>chip('hours',p[1]+' '+p[2],p[0],it.open===p[1]&&it.close===p[2])).join('')}</div>`+
+  lbl('お休みの曜日','定休日を押してください。何こでも選べます。もう一度押すと消えます。')+`<div class="dw">${[1,2,3,4,5,6,0].map(d=>`<button type="button" data-k="closed" data-v="${d}" aria-pressed="${it.closed.includes(d)}" aria-label="${DN[d]}曜は休み">${DN[d]}</button>`).join('')}</div>`+
+  lbl('中休み（ある店だけ）','お昼と夜のあいだなど、いったん閉まる時間です。なければ空のままにします。')+two('br.',it.br,'中休み')+
+  lbl('土日の時間（ちがう店だけ）','土曜と日曜だけ営業時間がちがう店で入れます。空なら、上の営業時間と同じになります。')+two('we.',it.we,'土日の時間')+
+  lbl('店の名前','一覧に出る名前です。')+`<input type="text" data-f="name" maxlength="60" value="${esc(it.name)}" aria-label="店の名前">`+
+  lbl('メモ','「現金だけ」「ラストオーダーは30分前」などを書いておけます。')+`<input type="text" data-f="memo" maxlength="200" value="${esc(it.memo)}" placeholder="例 現金だけ" aria-label="メモ">`}
+function set(it,k,v){if(k==='hours')[it.open,it.close]=v.split(' ');else if(k==='closed'){const d=+v;it.closed=it.closed.includes(d)?it.closed.filter(x=>x!==d):[...it.closed,d].sort()}else if(k==='memo')it.memo=v;else{const[a,b]=k.includes('.')?k.split('.'):['',k],o=a?it[a]:it;o[b]=tm(v)===null?'':h2(tm(v))}}
+function press(){}
+function groups(){const L=S.items.map(it=>[it,st(it)]),g=f=>L.filter(x=>f(x[1]));return[[at?'あいてる（'+hm(now().getHours()*60+now().getMinutes())+'ごろ）':'今あいてる',g(s=>s.open).sort((a,b)=>a[1].left-b[1].left).map(x=>x[0])],['しまってる',g(s=>s.set&&!s.open).sort((a,b)=>(a[1].next??1e9)-(b[1].next??1e9)).map(x=>x[0])],['時間がまだ',g(s=>!s.set).map(x=>x[0])]]}
+function sum(){const L=S.items.map(st),o=L.filter(s=>s.open).length,w=[[0,'今'],[30,'30分後'],[60,'1時間後'],[120,'2時間後']];
+  return`<div class="s">${at?w.find(x=>x[0]===at)[1]+'にあいてる店':'今あいてる店'} ${TIP('スマホの時計と、入れた営業時間・定休日から出しています。祝日や臨時の休みはふくみません。')}</div><div class="big">${S.items.length?o+'件':'—'}</div>`+(S.items.length?`<div class="cs" style="justify-content:center">${w.map(x=>`<button type="button" data-at="${x[0]}" aria-pressed="${at===x[0]}">${x[1]}</button>`).join('')}</div>`:'<p>まだ店が入っていません</p>')}
+$('sum').addEventListener('click',e=>{const b=e.target.closest('[data-at]');if(b){at=+b.dataset.at;draw()}});
+const empty=()=>`<div class="emp">よく行く店を1つ書いてみてください。<div class="cs"><button type="button" data-q="パン屋 9-19 水休み">パン屋 9-19 水休み</button><button type="button" data-q="ラーメン 18時-翌2時 月休み">ラーメン 18時-翌2時 月休み</button><button type="button" data-q="コンビニ 24時間">コンビニ 24時間</button></div></div>`;
+setInterval(()=>{if(!document.hidden)open||document.activeElement?.closest('#sum')?heads():draw()},30000);
+window.btTouched=()=>S.items.length>0;window.btShare=()=>S.items.slice(0,30).map(x=>`・${x.name}　${hours(x)}${x.memo?'（'+x.memo+'）':''}`).join('\n');
+S=load();draw();pv();
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
