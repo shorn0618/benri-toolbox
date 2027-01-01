@@ -78,7 +78,7 @@ const n0=v=>{const x=parseFloat(String(v).replace(/,/g,''));return isFinite(x)&&
 const kv=()=>{const v=G('benri-kyuryobi-v1');return v&&n0(v.zan)&&n0(v.pday)?v:null},ov=()=>{const v=G('benri-okozukai-v1');return v&&Array.isArray(v.e)&&v.e.length?v:null};
 function payday(s,T){const w=Math.min(31,Math.floor(n0(s.pday)));if(!w)return null;const[y,m]=ymd(T);for(let k=0;k<3;k++){let d=dn(mon(y,m-1+k,w));if(s.shift){const c=ymd(d)[3];if(c===6)d--;else if(c===0)d-=2}if(d>T)return d}return null}
 function byPay(s,T){const Q=payday(s,T);if(!Q)return null;let B=okD(s.kdate)?dn(s.kdate):T;if(B>T)B=T;if(payday(s,B)!==Q)return{re:1};
-  const L=(s.logs||[]).filter(l=>l&&okD(l.d)),pay=(s.pays||[]).reduce((a,p)=>a+n0(p.a),0),sum=f=>L.filter(f).reduce((a,l)=>a+(+l.a||0),0),inc=s.inc!==false,D=Q-T-(inc?0:1),td=sum(l=>dn(l.d)===T),free=n0(s.zan)-pay-n0(s.keep)-sum(l=>dn(l.d)>=B&&dn(l.d)<T)-(inc?0:td);
+  const L=(s.logs||[]).filter(l=>l&&okD(l.d)),pay=(s.pays||[]).reduce((a,p)=>a+n0(p.a),0),sum=f=>L.filter(f).reduce((a,l)=>a+(+l.a||0),0),inc=s.inc!==false,D=Q-T-(inc?0:1),td=sum(l=>dn(l.d)===T),zn=n0(s.zan)+(s.kt?sum(l=>dn(l.d)===B&&l.t<=s.kt):0),free=zn-pay-n0(s.keep)-sum(l=>dn(l.d)>=B&&dn(l.d)<T)-(inc?0:td);
   if(D<=0)return{re:0,no:1,d:Q-T};const daily=free<0?0:Math.floor(free/D);return free<0?{short:-free,d:Q-T}:inc?{v:daily-td,d:Q-T}:{v:daily,d:Q-T,tm:1}}
 function byBook(s,T){const sd=s.sd>=1&&s.sd<=28?s.sd:1,[y,m,q]=ymd(T),a=dn(mon(y,m-1-(q<sd?1:0),sd)),b=dn(mon(y,m-(q<sd?1:0),sd))-1;let bf=0,i=0,o=0,inc=false,td=0;
   for(const x of s.e){if(!x||!okD(x.d))continue;const n=dn(x.d);if(n>b)continue;if(x.t==='i')inc=true;if(n<a){if(s.cv!==0)bf+=x.t==='i'?x.a:-x.a;continue}if(x.t==='i')i+=x.a;else{o+=x.a;if(n===T)td+=x.a}}
