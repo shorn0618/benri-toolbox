@@ -60,6 +60,17 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 .tw tr.me td{background:#ecfdf5;font-weight:700}
 .tips2{margin:10px 0 0;padding-left:1.2em;font-size:.9rem;line-height:1.7}
 .tips2:empty{display:none}
+.ans{position:sticky;top:0;z-index:5;background:#ecfdf5;border:2px solid #6ee7b7;border-radius:14px;padding:7px 12px 6px;margin:0 0 8px;box-shadow:0 2px 8px #0000000f}
+.ans .lb{display:flex;align-items:center;gap:6px;font-size:.8rem;color:#475569;font-weight:700}
+.ans .ab{font-size:1.6rem;font-weight:800;color:#047857;line-height:1.25}.ans .ab small{font-size:.9rem;margin-left:8px;color:var(--text)}.ans .ab.w{font-size:1rem;color:#475569;padding:3px 0}
+.ans .sb{font-size:.86rem;line-height:1.45;color:#334155;overflow-wrap:anywhere}.ans .sb:empty{display:none}
+#tx{width:100%;min-height:48px;font-size:16px;margin:0 0 4px}
+.ex{font-size:.8rem;color:var(--sub);margin:0 0 6px;line-height:1.5}
+.cl{display:flex;align-items:center;gap:4px;font-size:.84rem;font-weight:700;color:#475569;margin:8px 0 4px}
+.cp{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}.cp button{min-height:44px;background:var(--card);color:var(--text);border:1px solid var(--line);font-weight:700;padding:5px 10px;line-height:1.25}.cp button small{display:block;font-size:.72rem;font-weight:400;color:var(--sub)}.cp button.on{border:2px solid #059669;background:#ecfdf5;color:#065f46}.cp button.sv{color:#047857;border-style:dashed;border-color:#6ee7b7}
+details.fd{margin:0 0 10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 12px}details.fd>summary{cursor:pointer;font-weight:700;padding:11px 0;font-size:.92rem;line-height:1.5}details.fd .opts{border:0;padding:0 0 12px;margin:0}
+.bl{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:.88rem;line-height:1.5}.opts .bl input[type=number]{width:5.5em}
+#und{position:fixed;left:12px;right:12px;bottom:14px;z-index:40;max-width:560px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:8px;background:#1e293b;color:#fff;border-radius:12px;padding:6px 6px 6px 14px;font-size:.92rem;font-weight:700;box-shadow:0 4px 16px #0004}#und[hidden]{display:none}#und span{min-width:0;line-height:1.4;overflow-wrap:anywhere}#und button{flex:none;min-height:42px;background:#fff;color:#1e293b}
 </style>
 </head>
 <body>
@@ -68,6 +79,14 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 <div class="h1row"><h1>ガソリン代・交通費の計算</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
 <p class="lead">走る距離・燃費・ガソリンの値段から、ガソリン代を計算します。高速代や駐車場代を足して、人数で割った1人あたりの金額や、電車とのくらべもわかります。入力内容は送信されません。</p>
 
+<div class="ans" aria-live="polite"><div class="lb"><span id="alb">ガソリン代</span> <button type="button" class="i" data-tip="ガソリン代・高速代・駐車場代などの合計を、乗る人数で割った金額です。内訳は下に出ます。" aria-label="説明">i</button></div><div class="ab w" id="ab"></div><div class="sb" id="asub"></div></div>
+<input id="tx" type="text" data-nosave autocomplete="off" enterkeyhint="done" maxlength="120" aria-label="行き先と距離を書く" placeholder="例: 実家 120km 4人">
+<p class="ex">距離は片道で。「高速2500円 駐車場1000円」「片道だけ」「電車1980円」も続けて書けます。</p>
+<div id="rt"></div>
+<div class="cl">車の燃費 <button type="button" class="i" data-tip="ガソリン1Lで何km走れるかのめやすです。1回えらべば覚えます。ぴったりの数字は「くわしく」で入れられます。" aria-label="説明">i</button></div><div class="cp" id="qn"></div>
+<div class="cl">ガソリンの値段（1L） <button type="button" class="i" data-tip="近くのガソリンスタンドの看板の値段に近いものをえらんでください。ぴったりなら、上のらんに「172円」と書けます。" aria-label="説明">i</button></div><div class="cp" id="qp"></div>
+
+<details class="fd" id="dt"><summary>くわしく入れる（高速代・駐車場・人数・電車・通勤）</summary>
 <p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
 
 <div class="opts">
@@ -84,6 +103,7 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
       <div class="tm"><input id="price" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 165"><span>円/L</span></div></div>
   </div>
   <div class="chips" data-for="nenpi" style="margin-top:-4px"><span class="hint" style="align-self:center">燃費のめやす:</span><button type="button" data-v="10">10km/L<small>ミニバンなど</small></button><button type="button" data-v="15">15<small>ふつう車</small></button><button type="button" data-v="20">20<small>軽自動車</small></button><button type="button" data-v="25">25<small>ハイブリッド</small></button></div>
+  <div class="bl">給油から燃費を出す <button type="button" class="i" data-tip="満タンにしてから次に満タンにするまでに「走った距離」と「入れたガソリンの量」を入れると、本当の燃費が出て、上のらんに入ります（満タン法）。" aria-label="説明">i</button> <input id="f1" type="number" data-nosave inputmode="decimal" min="0" placeholder="例: 450" aria-label="走った距離"> km ÷ <input id="f2" type="number" data-nosave inputmode="decimal" min="0" placeholder="例: 30" aria-label="入れた量"> L <b id="fo"></b></div>
 
   <div class="t2">
     <div><div class="lbl"><label for="hw">高速代（片道）</label> <button type="button" class="i" data-tip="高速道路の料金（片道）です。地図アプリやNEXCOのサイトの料金検索で調べられます。往復をえらぶと2倍にします。" aria-label="説明">i</button></div>
@@ -110,6 +130,7 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
     </div>
   </fieldset>
 </div>
+</details>
 
 <div class="res"><div class="lb" id="r-l">1人あたり <button type="button" class="i" data-tip="ガソリン代・高速代・駐車場代・そのほかの合計を、乗る人数で割った金額です。" aria-label="説明">i</button></div>
   <div class="big" id="r-big">—</div><div class="sub" id="r-sub"></div>
@@ -145,6 +166,7 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 <div class="ad">広告スペース</div>
 <section class="guide">
 <h2>使い方</h2>
+<p>上のらんに「<b>実家 120km 4人</b>」のように行き先・片道の距離・人数を書いて、燃費とガソリンの値段のボタンを押すと、往復のガソリン代と1人あたりがすぐに出ます。燃費と値段は覚えるので、<mark class="k">次からは距離を書くだけ</mark>です。よく行く所は「残す」を押しておくと、ボタン1つで呼び出せます（10こまで。この端末の中だけに保存します）。</p>
 <p>このツールは、車で出かけるときの<b>ガソリン代</b>と、高速代・駐車場代をふくめた<b>交通費</b>を計算するツールです。片道の距離、車の<mark class="t">燃費</mark>、<b>1Lあたりのガソリンの値段</b>を入れると、使うガソリンの量とガソリン代が出ます。高速代・駐車場代と乗る人数を入れると、合計と1人あたりの金額がわかるので、ドライブや帰省、旅行の<mark class="t">割り勘</mark>に使えます。</p>
 <p>ガソリン代は「<b>走る距離÷燃費×ガソリンの値段</b>」で計算します。たとえば往復240kmを燃費15km/Lの車で走ると、使うガソリンは16Lで、1Lが165円なら<b>2,640円</b>です。<mark class="k">カタログの燃費は実際より良く出ることが多い</mark>ので、車のメーターに出る平均燃費や、満タン法（走った距離÷入れたガソリンの量）で出した燃費を入れると、実際に近くなります。カタログに書いてある<mark class="t">WLTCモード</mark>の燃費を使うときは、少し多めに見ておきましょう。</p>
 <p>「電車とくらべる」に電車の片道の運賃を入れると、人数分の電車代と車の費用をくらべます。<mark class="k">人数が多いほど、車のほうが1人あたりは安くなりやすい</mark>です。ただし車は、ガソリン代のほかにも、タイヤやオイルの交換、保険などのお金がかかっています。ここではガソリン代と高速代・駐車場代だけをくらべています。</p>
@@ -155,10 +177,11 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 </main>
 <dialog id="howto" class="help">
   <h2>かんたん使い方</h2>
-  <ol><li>片道の距離と、往復か片道かをえらびます。</li><li>燃費とガソリンの値段、高速代・駐車場代・人数を入れます。</li><li>ガソリン代・合計・1人あたりが出ます。電車の運賃を入れると、くらべられます。</li></ol>
+  <ol><li>「実家 120km 4人」のように、片道の距離と人数を書きます。</li><li>車の燃費とガソリンの値段をボタンでえらびます（次からは覚えています）。</li><li>ガソリン代・合計・1人あたりが出ます。電車の運賃を入れると、くらべられます。</li></ol>
   <div class="tips">💡 ガソリン代＝距離÷燃費×ガソリンの値段です。</div>
   <button class="close">閉じる</button>
 </dialog>
+<div id="und" hidden><span id="ut"></span><button type="button" id="undo">もどす</button></div>
 <footer>© べんりツール箱</footer>
 <script>
 const $=id=>document.getElementById(id);
@@ -167,7 +190,8 @@ const rv=n=>(document.querySelector(`input[name="${n}"]:checked`)||{}).value;
 const yen=n=>Math.round(n).toLocaleString('ja-JP')+'円';
 const fn=(x,d=1)=>(Math.round(x*10**d)/10**d).toLocaleString('ja-JP',{maximumFractionDigits:d});
 const CO2=2.32;
-function calc(){
+function calc(){calc0();top1()}
+function calc0(){
   const km=num('km'),way=+(rv('way')||2),nen=num('nenpi'),pr=num('price'),hw=num('hw')*way,park=num('park'),etc=num('etc');
   const ppl0=Math.floor(num('ppl')),ppl=Math.max(1,ppl0),rd=+(rv('rd')||1),train=num('train'),times=num('times');
   const dist=km*way,L=nen?dist/nen:0,gas=Math.round(L*pr),tot=gas+hw+park+etc;
@@ -221,7 +245,60 @@ document.querySelectorAll('.chips[data-for] button').forEach(bt=>bt.addEventList
 document.querySelectorAll('.step button').forEach(bt=>bt.addEventListener('click',()=>{const el=$('ppl');el.value=Math.max(1,Math.min(50,(parseInt(el.value)||1)+(+bt.dataset.d)));el.dispatchEvent(new Event('input',{bubbles:true}));calc()}));
 $('tb').addEventListener('click',e=>{const tr=e.target.closest('tr');if(!tr||!tr.dataset.v)return;$('km').value=tr.dataset.v;$('km').dispatchEvent(new Event('input',{bubbles:true}));calc();$('r-big').scrollIntoView({behavior:'smooth',block:'center'})});
 // 数字の欄は input だけで計算する（change で表を作りなおすと、表の行を押せなくなる）
-document.querySelectorAll('input,select').forEach(el=>{el.addEventListener('input',calc);if(el.type!=='number')el.addEventListener('change',calc)});
+document.querySelectorAll('input,select').forEach(el=>{el.addEventListener('input',calc);if(el.type!=='number'&&el.id!=='tx')el.addEventListener('change',calc)});
+// ---- 1行で書く・ボタン・よく行く所 ----
+const KEY='benri-gasoline-v1';let rts=[],nm='',snap0='',ut0;
+const memoOff=()=>{try{return localStorage.getItem('bt-memo-off')==='1'}catch(e){return false}};
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&Array.isArray(o.r))rts=o.r.filter(r=>r&&+r.km>0).slice(0,10)}catch(e){}
+const save=()=>{if(memoOff())return;try{localStorage.setItem(KEY,JSON.stringify({r:rts}))}catch(e){}};
+function toast(t,u){snap0=u||'';$('ut').textContent=t;$('undo').hidden=!u;$('und').hidden=false;clearTimeout(ut0);ut0=setTimeout(()=>{$('und').hidden=true},u?9000:4000)}
+$('undo').addEventListener('click',()=>{if(!snap0)return;rts=JSON.parse(snap0);snap0='';$('und').hidden=true;save();top1()});
+function setV(id,v){const e=$(id);e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}))}
+function pick(n,v){const e=document.querySelector(`input[name="${n}"][value="${v}"]`);if(e&&!e.checked){e.checked=true;e.dispatchEvent(new Event('change',{bubbles:true}))}}
+function RD(raw){let t=String(raw).normalize('NFKC').replace(/(\d),(?=\d{3})/g,'$1').replace(/[、。]/g,' '),m;const o={};
+  const cut=()=>{t=t.replace(m[0],' ')},Y='(?:代|料金|料|運賃)?(?:は|が|で|に)?\\s*(\\d+(?:\\.\\d+)?)\\s*(?:(万|千)(?:(\\d+)(千)?)?)?\\s*円?',K={万:1e4,千:1e3},v=()=>Math.round(m[1]*(K[m[2]]||1)+(m[3]?m[3]*(m[4]?1e3:1):0));
+  if(m=t.match(/燃費(?:は|が)?\s*(\d+(?:\.\d+)?)\s*(?:km\/?l|キロ)?|(\d+(?:\.\d+)?)\s*km\s*\/\s*l/i)){o.nenpi=+(m[1]||m[2]);cut()}
+  if(m=t.match(/(\d+(?:\.\d+)?)\s*円?\s*\/\s*l|(?:リッター|1l|ガソリン(?:の値段)?|レギュラー|ハイオク|軽油)(?:は|が)?\s*(\d+(?:\.\d+)?)\s*円?/i)){o.price=+(m[1]||m[2]);cut()}
+  if(m=t.match(new RegExp('高速(?:道路)?'+Y))){o.hw=v();cut()}
+  if(m=t.match(new RegExp('(?:駐車場|駐車|パーキング)'+Y))){o.park=v();cut()}
+  if(m=t.match(new RegExp('(?:電車|新幹線|バス)'+Y))){o.train=v();cut()}
+  if(m=t.match(new RegExp('(?:レンタカー|カーシェア|そのほか|その他)'+Y))){o.etc=v();cut()}
+  if(m=t.match(/(?:月に?|ひと月)\s*(\d+)\s*回/)){o.times=+m[1];cut()}else if(m=t.match(/週に?\s*(\d)\s*(?:回|日)/)){o.times=Math.round(m[1]*52/12);cut()}
+  if(m=t.match(/(\d+)\s*人|[一二三四五六七八]人/)){o.ppl=m[1]?+m[1]:'一二三四五六七八'.indexOf(m[0][0])+1;cut()}
+  if(m=t.match(/往復/)){o.way='2';cut()}else if(m=t.match(/片道(?:だけ|のみ)/)){o.way='1';cut()}
+  if(m=t.match(/片道/))cut();
+  if(m=t.match(/(\d+(?:\.\d+)?)\s*(?:km|キロ)/i)){o.km=+m[1];cut()}
+  if(m=t.match(/(\d+(?:\.\d+)?)\s*円/)){if(+m[1]>=80&&+m[1]<=300&&o.price==null)o.price=+m[1];else if(o.etc==null)o.etc=Math.round(+m[1]);cut()}
+  if(o.km==null&&(m=t.trim().match(/^(?:([^\d]*?)\s*)(\d+(?:\.\d+)?)$/))){o.km=+m[2];t=m[1]||''}
+  t=t.replace(/(^|\s)(?:まで|から|へ|に|で|を|は|の|と)+(?=\s|$)/g,' ').replace(/\s+/g,' ').trim().replace(/(?:まで|へ|に)$/,'');
+  if(t&&!/^[\d\s.]*$/.test(t))o.n=t.slice(0,16);return o}
+function read(){const t=$('tx').value;if(!t.trim())return;const o=RD(t);
+  ['km','nenpi','price','hw','park','etc','train','times','ppl'].forEach(k=>{if(o[k]!=null)setV(k,o[k])});if(o.way)pick('way',o.way);nm=o.n||'';calc()}
+$('tx').addEventListener('input',e=>{if(!e.isComposing)read()});$('tx').addEventListener('compositionend',()=>setTimeout(read,0));
+$('tx').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){read();$('tx').blur()}});
+$('qn').innerHTML=[[10,'ミニバン'],[15,'ふつう車'],[20,'軽自動車'],[25,'ハイブリッド']].map(x=>`<button type="button" data-v="${x[0]}">${x[1]}<small>${x[0]}km/L</small></button>`).join('');
+$('qp').innerHTML=[150,160,170,180,190].map(x=>`<button type="button" data-v="${x}">${x}円</button>`).join('');
+$('qn').addEventListener('click',e=>{const b=e.target.closest('button');if(b){setV('nenpi',b.dataset.v);calc()}});
+$('qp').addEventListener('click',e=>{const b=e.target.closest('button');if(b){setV('price',b.dataset.v);calc()}});
+const full=()=>{const a=num('f1'),b=num('f2');if(!a||!b){$('fo').textContent='';return}const x=Math.round(a/b*10)/10;$('fo').textContent=`＝ ${x}km/L`+(x>60||x<2?'（数字を確かめてください）':' を入れました');setV('nenpi',x);calc()};
+$('f1').addEventListener('input',full);$('f2').addEventListener('input',full);
+const same=r=>+r.km===num('km')&&(+r.hw||0)===num('hw')&&(+r.park||0)===num('park')&&r.way===rv('way');
+function top1(){const km=num('km'),way=+rv('way'),nen=num('nenpi'),pr=num('price'),a=$('ab');
+  const gas=nen?Math.round(km*way/nen*pr):0,tot=gas+num('hw')*way+num('park')+num('etc'),ppl=Math.max(1,Math.floor(num('ppl'))),rd=+(rv('rd')||1),per=Math.max(0,Math.ceil(tot/ppl/rd-1e-9)*rd);
+  const cur=rts.find(same),name=nm||(cur&&cur.n)||'';
+  $('alb').textContent=(name?name+'：':'')+(ppl>1?'1人あたり':'車でかかるお金')+(way===2?'（往復）':'（片道）');
+  let w='';if(!km&&!tot)w='行き先までの距離を書くと、ここに出ます';else if(km&&!nen)w='下で車の燃費をえらんでください';else if(km&&!pr)w='下でガソリンの値段をえらんでください';
+  a.className='ab'+(w?' w':'');if(w){a.textContent=w;$('asub').textContent=km?`片道${fn(km,1)}km`:''}
+  else{a.innerHTML=per.toLocaleString('ja-JP')+'円'+(ppl>1?`<small>全部で${yen(tot)}</small>`:'');
+    const tr=num('train');$('asub').textContent=[`ガソリン代${yen(gas)}`,num('hw')?'高速代'+yen(num('hw')*way):'',num('park')?'駐車場'+yen(num('park')):'',num('etc')?'そのほか'+yen(num('etc')):''].filter(Boolean).join('＋')+(tr?`。電車より1人${yen(Math.abs(tr*way-tot/ppl))}${tr*way>=tot/ppl?'安い':'高い'}`:'')}
+  $('qn').querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.v===nen));$('qp').querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.v===pr));
+  const sv=km&&!cur&&rts.length<10;
+  $('rt').innerHTML=rts.length||sv?`<div class="cp">${rts.map((r,i)=>`<button type="button" data-r="${i}"${r===cur?' class="on"':''}>${esc(r.n||fn(+r.km,1)+'km')}<small>片道${fn(+r.km,1)}km</small></button>`).join('')}${sv?`<button type="button" class="sv" data-r="add">＋ ${esc(nm||fn(km,1)+'km')}を残す</button>`:''}${cur?'<button type="button" class="sv" data-r="del" style="color:#b91c1c;border-color:#fecaca">えらんだ所を消す</button>':''}</div>`:''}
+$('rt').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;const u=JSON.stringify(rts),k=b.dataset.r;
+  if(k==='add'){rts.push({n:nm,km:num('km'),hw:num('hw'),park:num('park'),way:rv('way')});save();top1();toast(`「${nm||fn(num('km'),1)+'km'}」を残しました`,u)}
+  else if(k==='del'){const i=rts.findIndex(same);if(i<0)return;const n=rts[i].n||fn(+rts[i].km,1)+'km';rts.splice(i,1);nm='';save();top1();toast(`「${n}」を消しました`,u)}
+  else{const r=rts[+k];nm=r.n||'';$('tx').value='';setV('km',r.km);setV('hw',r.hw||'');setV('park',r.park||'');pick('way',r.way==='1'?'1':'2');calc()}});
 window.addEventListener('load',calc);calc();
 </script>
 <script src="../common.js"></script>
