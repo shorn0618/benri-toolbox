@@ -49,14 +49,23 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 .tw tr.pp td{background:#fffbeb}
 .tw .bar{display:inline-block;height:8px;border-radius:4px;background:#60a5fa;vertical-align:middle;margin-right:4px}
 .note2{font-size:.82rem;color:var(--sub);margin:6px 0 0}
+main p.lead{margin:0 0 6px}
+.res.top{position:sticky;top:0;z-index:5;background:#eff6ff;border:2px solid #93c5fd;padding:7px 12px 6px;margin:0 0 8px;box-shadow:0 2px 8px #0000000f}
+.res.top .big{font-size:1.55rem;line-height:1.25}.res.top .big.w{font-size:1rem;color:#475569;padding:3px 0}.res.top .sub{margin:2px 0 0;font-size:.85rem;line-height:1.5}.res.top .sub:empty{display:none}.res.top .sub br{display:none}
+.one{margin:0 0 8px}.one .lbl{margin-bottom:3px}.one input{width:100%;box-sizing:border-box;min-height:50px;font-size:1.1rem;border:2px solid #93c5fd;border-radius:12px;padding:8px 12px;background:#fff}
+.one .got{font-size:.82rem;color:#1d4ed8;font-weight:700;margin:3px 2px 0;line-height:1.5}.one .got:empty{display:none}
+.res.top{border-radius:14px}.res.top .big{font-size:1.35rem;font-weight:800;color:#1d4ed8}.res.top .lb{font-size:.85rem;color:var(--sub);font-weight:700}.res.top .sub{color:var(--ink,#1f2328)}
 </style>
 </head>
 <body>
 <header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
 <main>
 <div class="h1row"><h1>奨学金の返済シミュレーション</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
-<p class="lead">借りた奨学金の総額・利率・返す年数から、毎月の返済額と返済総額、利息の合計を計算します。繰り上げ返済でへる利息もわかります。入力内容は送信されません。</p>
+<p class="lead">「240万 利率1%」と書くだけで、奨学金を毎月いくら返すかわかる！返す年数はJASSOのめやすで入ります。</p>
 
+<div class="res top" aria-live="polite"><div class="lb" id="t-l">毎月の返済額</div><div class="big" id="t-n">—</div><div class="sub" id="t-s"></div></div>
+<div class="one"><div class="lbl"><label for="tx">1行で書く</label> <button type="button" class="i" data-tip="「240万 利率1% 15年」「月5万 48か月」のように書きます。年数を書かないと、JASSO（日本学生支援機構）のめやすの年数を入れます。「第一種」（利息なし）、「2027年10月から」、「3年後に30万」（繰り上げ返済）も読みます。" aria-label="説明">i</button></div>
+<input id="tx" data-nosave type="text" autocomplete="off" enterkeyhint="done" maxlength="200" placeholder="例: 月5万 48か月 利率1%"><div class="got" id="got" aria-live="polite"></div></div>
 <p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
 
 <div class="sec-t">🎓 借りた奨学金</div>
@@ -115,7 +124,7 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 </main>
 <dialog id="howto" class="help">
   <h2>かんたん使い方</h2>
-  <ol><li>奨学金の種類（第一種・第二種）を選んで、借りた総額を入れます。</li><li>第二種なら利率を入れ、返す年数を入れます（「JASSOのめやす」で自動）。</li><li>毎月の返済額・返済総額・利息が出ます。繰り上げ返済の欄で、へる利息も見られます。</li></ol>
+  <ol><li>「月5万 48か月 利率1%」のように1行で書きます。年数を書かないと、JASSOのめやすの年数が入ります。</li><li>奨学金の種類（第一種・第二種）と、読みとった内容をたしかめます。</li><li>毎月の返済額・返済総額・利息が出ます。繰り上げ返済の欄で、へる利息も見られます。</li></ol>
   <div class="tips">💡 「毎月〇円 × 〇か月」の欄を使うと、総額がわからなくても計算できます。</div>
   <button class="close">閉じる</button>
 </dialog>
@@ -200,12 +209,28 @@ $('auto').addEventListener('click',()=>{const P=num('total');if(!P){$('msg').cla
   $('years').value=jassoYears(P).y;fire($('years'));autoY=true});
 $('mul').addEventListener('click',()=>{const v=Math.round(num('mon')*num('cnt'));if(!v){$('msg').className='warn';$('msg').textContent='毎月の額と月数を入れてから押してください。';return}
   $('total').value=v;if(autoY){$('years').value=jassoYears(v).y;fire($('years'))}fire($('total'))});
+const nk=s=>s.normalize('NFKC').replace(/(\d),(?=\d{3}(?!\d))/g,'$1').replace(/(\d+(?:\.\d+)?)万(?:(\d+)千)?(\d+)?/g,(m,a,b,c)=>String(Math.round(a*10000)+(b||0)*1000+(+c||0))).replace(/(\d+(?:\.\d+)?)千円/g,(m,a)=>a*1000+'円').replace(/[、,，。]/g,' ');
+let own=false;const setv=(id,v)=>{const el=$(id);if(el.value===String(v))return;el.value=v;own=true;el.dispatchEvent(new Event('input',{bubbles:true}));if(el.tagName==='SELECT'||el.type==='date')el.dispatchEvent(new Event('change',{bubbles:true}));own=false};
+document.querySelector('main').addEventListener('input',e=>{if(!own&&e.target.id!=='tx'&&e.target.closest('.opts')){$('tx').value='';$('got').textContent=''}});
+function rd(s){let x=nk(s),o={};const eat=(re,f)=>{let h=false;x=x.replace(re,(...a)=>{h=true;f(...a);return' '});return h};
+  eat(/(?:第?\s*[1一]\s*種|無利子|利息なし)/,()=>{o.kind='1'})||eat(/(?:第?\s*[2二]\s*種|有利子)/,()=>{o.kind='2'});
+  eat(/(\d+(?:\.\d+)?)\s*%/,(m,a)=>{o.rate=+a});eat(/(20\d\d)\s*[年\/.-]\s*(\d{1,2})月?(?:から|に?開始)?/,(m,a,b)=>{if(b>=1&&b<=12)o.start=a+'-'+b.padStart(2,'0')});
+  eat(/(\d+)\s*年後[にでは\s]*(?:繰り?上げ(?:返済)?)?[はでに\s]*(\d{4,})\s*円?/,(m,a,b)=>{o.ppy=+a;o.ppa=+b});
+  let mo=0,c=0;eat(/(?:毎月|月々|月)[はにの\s]*(\d{4,6})\s*円?/,(m,a)=>{mo=+a});
+  if(mo)eat(/(\d+)\s*(?:か月|ヶ月|ヵ月|カ月|ケ月|箇月|回)/,(m,a)=>{c=+a})||eat(/(\d+)\s*年(?:間)?(?:借り?(?:る|た)?|分)?/,(m,a)=>{c=a*12});
+  eat(/(\d+)\s*年/,(m,a)=>{o.years=+a});if(mo&&c){o.total=mo*c;o.mo=mo;o.c=c}else if(mo)o.half=true;if(!o.total)eat(/(\d{5,})\s*円?/,(m,a)=>{o.total=+a});return o}
+$('tx').addEventListener('input',()=>{const s=$('tx').value;if(!s.trim()){$('got').textContent='';return}const o=rd(s);if(!o.total){$('got').textContent=o.half?'何か月（何年）借りたかも書いてください。例: 月5万 48か月':'「240万」か「月5万 48か月」のように、借りたお金を書いてください。';return}
+  const k=o.kind||(o.rate?'2':String(kind()));const rb=document.querySelector('input[name=kind][value="'+k+'"]');if(!rb.checked){own=true;rb.checked=true;rb.dispatchEvent(new Event('change',{bubbles:true}));own=false}
+  autoY=false;setv('total',o.total);setv('rate',k==='1'?'':o.rate??'');setv('years',o.years||jassoYears(o.total).y);autoY=!o.years;setv('start',o.start||'');setv('ppy',o.ppy??'');setv('ppa',o.ppa??'');calc();
+  $('got').textContent='読みとり: '+[k==='1'?'第一種（利息なし）':'第二種',o.mo?`月${yen(o.mo)}×${o.c}か月＝${yen(o.total)}`:yen(o.total),k==='1'?'':o.rate!==undefined?'利率'+o.rate+'%':'利率がまだ（「利率1%」と書くと利息も出ます）',(o.years||jassoYears(o.total).y)+'年で返す'+(o.years?'':'（JASSOのめやす）'),o.start?ym(0,o.start)+'から':'',o.ppa?`${o.ppy}年後に${yen(o.ppa)}まとめて返す`:''].filter(Boolean).join('・')});
+function top1(){const m=$('o-mon').textContent;$('t-n').textContent=m;$('t-s').textContent=m==='—'?'':`${$('years').value}年・利息の合計 ${$('o-int').textContent}`+($('o-end').textContent!=='—'?`・${$('o-end').textContent}まで`:'')}
+new MutationObserver(top1).observe(document.querySelector('.stats'),{childList:true,subtree:true,characterData:true});
 window.btShare=()=>{const P=Math.floor(num('total')),Y=Math.floor(num('years'));if(!P||!Y)return'';
   const k1=kind()===1,rate=k1?0:num('rate');const L=[`${k1?'第一種（利息なし）':'第二種 年'+rate+'%'}・借りた総額 ${yen(P)}・${Y}年`,
   `毎月の返済額：${$('o-mon').textContent}`,`返す回数：${$('o-cnt').textContent}`,`返済総額：${$('o-sum').textContent}（利息 ${$('o-int').textContent}）`];
   if($('start').value)L.push(`返し終わる年月：${$('o-end').textContent}`);
   if(!$('cmp').hidden)L.push('繰り上げ返済：'+$('cmp-l').innerText.replace(/\n+/g,' ／ '));return L.join('\n')};
-calc();
+calc();top1();
 </script>
 <script src="../common.js"></script>
 </body>
