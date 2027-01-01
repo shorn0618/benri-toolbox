@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>チェッカー（無料）｜コンピューターと対戦・2人対戦、ルールつきボードゲーム | べんりツール箱</title>
+<meta name="description" content="ななめに進んで、飛びこえて取る！世界で遊ばれているボードゲーム、チェッカーが無料で遊べます。コンピューターは3つの強さ、スマホ1台で2人対戦も。動かせるコマが光るので、ルールを知らなくてもOK。登録なし。">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../party.css?v=20270102c">
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>チェッカー</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">ななめに進んで、飛びこえて取る。初めてでもOK！</p>
+<div id="app"></div>
+<div class="opts" id="po"></div>
+<noscript><p>このゲームは、JavaScript を使っています。ブラウザの設定でオンにしてください。</p></noscript>
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>ぴょん、ぴょん、ぴょん。一気に3つ！</h2>
+<p>相手のコマを飛びこえて、着地。その先にもまだ飛べる相手がいる。もう1回、もう1回……。たった1手で3つのコマが盤から消えたとき、思わず声が出ます。<b>チェッカー</b>は、<mark class="k">ルールは「ななめに進む」と「飛びこえて取る」の2つだけ</mark>。それなのに、将棋やチェスのように先を読む楽しさがつまった、世界の定番ボードゲームです。</p>
+<h2>ルール</h2>
+<ol><li>色の濃いマスだけを使い、コマをななめ前に1マス進めます</li><li>ななめ前に相手のコマがいて、その先が空いていたら、飛びこえて取ります</li><li>取ったあと、続けて取れるときは、同じコマでそのまま取り続けます</li><li>いちばん奥の列に着いたコマは、王冠の付いた「成ったコマ」になり、後ろにも進めます</li><li>相手のコマを全部取るか、相手が動けなくなったら勝ちです</li></ol><p><mark class="t">取れるときは必ず取る</mark>のが、いちばん大事なきまりです。取れるコマがあるときは、そのコマだけが光るので、覚えていなくても大丈夫です。60手のあいだコマが取れないままだと、引き分けになります。</p>
+<h2>強くなる3つのコツ</h2>
+<ul><li><b>わざと取らせる</b>: 「必ず取る」きまりを使って、1つ取らせてから2つ取り返すのが基本の作戦です</li><li><b>自分のいちばん奥の列を残す</b>: 奥のコマを動かさないと、相手はなかなか成れません</li><li><b>まん中を取る</b>: はしのコマは動ける先が1つだけ。まん中にいるほど、手がたくさんあります</li></ul><p>国によってルールが少しずつちがい、ここでは8×8の盤で、ふつうのコマは前にだけ取れる形にしています。まずは「よわい」から、気楽にどうぞ。</p>
+
+<p>名前や答えは、この端末の中だけに残り、どこにも送りません。<a href="chess.html">チェス</a>・<a href="ban.html">リバーシと五目ならべ</a>もあります。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>光っているコマを押すと、行き先が緑の丸で出ます。</li><li>緑の丸を押すと動きます。</li><li>相手を飛びこえて、全部取れば勝ち！</li></ol>
+  <div class="tips">💡 取れるときは必ず取ります。1人なら相手はコンピューター。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script src="../party.js?v=20270102c"></script>
+<script>
+/* 盤は64こ。1・2＝ふつうのコマ（0番・1番の人）、3・4＝成ったコマ。0番が下、1番が上 */
+const{h,seats,turn}=PU,C=['#ef4444','#f8fafc'],own=(v,t)=>v===t+1||v===t+3;
+function gen(b,t,m){const J=[],M=[];for(let f=0;f<64;f++){if(!own(b[f],t)||m>=0&&m!==f)continue;const y=f>>3,x=f&7;for(const dy of b[f]>2?[-1,1]:[t?1:-1])for(const dx of[-1,1]){const a=y+dy,c=x+dx;if(a<0||a>7||c<0||c>7)continue;const q=a*8+c;if(!b[q]){if(m<0)M.push([f,q,-1])}else if(!own(b[q],t)){const e=a+dy,d=c+dx;if(e>=0&&e<8&&d>=0&&d<8&&!b[e*8+d])J.push([f,e*8+d,q])}}}return J.length?J:M}
+/* 1歩進める。まだ飛べるときは番が続く（m＝続けて動かすコマ） */
+function step(b,t,[f,q,c]){b=b.slice();let v=b[f];b[f]=0;if(c>=0)b[c]=0;let k=0;if(v<3&&(q>>3)===(t?7:0)){v+=2;k=1}b[q]=v;if(c>=0&&!k&&gen(b,t,q).some(x=>x[2]>=0))return{b,t,m:q};return{b,t:1-t,m:-1}}
+function ev(b,t){let s=0;for(let i=0;i<64;i++){const v=b[i];if(!v)continue;const o=(v-1)%2,y=i>>3,x=i&7;let w=v>2?165+(3.5-Math.max(Math.abs(y-3.5),Math.abs(x-3.5)))*4:100+(o?y:7-y)*3+(x>1&&x<6?2:0)+(y===(o?0:7)?6:0);s+=o===t?w:-w}return s}
+let END=0;function srch(b,t,m,d,al,be){if(performance.now()>END)throw 0;const L=gen(b,t,m);if(!L.length)return-1e5-d;if(d<=0&&L[0][2]<0)return ev(b,t);for(const x of L){const n=step(b,t,x),v=n.t===t?srch(n.b,t,n.m,d,al,be):-srch(n.b,n.t,n.m,d-1,-be,-al);if(v>al)al=v;if(al>=be)break}return al}
+function ai(b,t,m,lv){const L=gen(b,t,m);if(L.length<2)return L[0];if(lv===1&&Math.random()<.4)return L[Math.random()*L.length|0];END=performance.now()+(lv===3?700:300);let best=L[0],S=L.map(x=>[0,x]);try{for(let d=1;d<=(lv===1?1:lv===2?3:14);d++){const N=[];let al=-1e9;for(const[,x]of S){const n=step(b,t,x),v=(n.t===t?srch(n.b,t,n.m,d,al-1,1e9):-srch(n.b,n.t,n.m,d-1,-1e9,1-al))+(d<4?Math.random():0);N.push([v,x]);if(v>al)al=v}N.sort((a,c)=>c[0]-a[0]);S=N;best=N[0][1]}}catch(e){if(e!==0)throw e}return best}
+Party({id:'checker',icon:'🔴',min:1,max:2,d:1,board:1,seats:()=>2,bg:['#7f1d1d','#1c1917'],nTip:'1人のときは、コンピューターと遊びます。',
+opts:[{k:'lv',l:'コンピューターの強さ',v:[[1,'よわい'],[2,'ふつう'],[3,'つよい']],d:2,tip:'1人で遊ぶときの相手の強さです。'},{k:'f',l:'先に動かす人',v:[['r','ランダム'],['a','1人目'],['b','2人目']],d:'r',tip:'「2人目」は、1人で遊ぶときはコンピューターのことです。'}],
+start(g){const b=Array(64).fill(0);for(let i=0;i<64;i++)if(((i>>3)+i)%2)b[i]=i<24?2:i>=40?1:0;Object.assign(g.s,{b,t:g.o.f==='r'?g.R(2):g.o.f==='b'?1:0,m:-1,q:0,l:null});g.go('play')},
+gone(g,j){if(!g.over){g.s.w=1-j;g.s.y='相手がぬけました';g.go('end')}},
+ph:{play:{by:g=>[g.s.t],show:(g,i)=>bd(g,i),cpu:(g,i)=>({a:'m',v:ai(g.s.b,i,g.s.m,g.o.lv).slice(0,2).join()}),on:{m(g,v){const s=g.s,[f,q]=String(v.v).split(',').map(Number),x=gen(s.b,s.t,s.m).find(x=>x[0]===f&&x[1]===q);if(!x)return false;s.q=x[2]>=0||s.b[f]<3?0:s.q+1;const n=step(s.b,s.t,x);s.l=[f,q];s.b=n.b;s.t=n.t;s.m=n.m;if(!gen(n.b,n.t,n.m).length){s.w=1-n.t;s.y=n.b.some(z=>own(z,n.t))?'相手は動けるコマがありません':'全部のコマを取りました';return g.go('end')}if(s.q>=60){s.w=-1;s.y='コマが取れないまま、60手続きました';g.go('end')}}}},
+end:{show:(g,i)=>h`<p class="rt">${g.s.w<0?'🤝 引き分け':`🏆 ${g.p[g.s.w]} さんの勝ち！`}</p><p class="sm">${g.s.y}</p>${bd(g,i)}`,on:{}}}});
+function bd(g,i){const s=g.s,t=s.t,me=g.over?0:(g.room||g.solo>=0)?i===t:!g.cpu.includes(t),L=me?gen(s.b,t,s.m):[],fl=i===1,P=k=>{const z=fl?63-k:k;return[(z&7)*40,(z>>3)*40]};let f=s.m>=0?s.m:PU.sel()===''?-1:+PU.sel();const F=new Set(L.map(x=>x[0]));if(!F.has(f))f=-1;if(f<0&&F.size===1)f=[...F][0];const T=L.filter(x=>x[0]===f);
+ return h`${seats(g,t,C,k=>s.b.filter(z=>own(z,k)).length+'こ')}${g.over?'':turn(g,t,i,s.m>=0?'もう1回取れます！':L.length&&L[0][2]>=0?'取れるコマがあります':'')}<svg class="bd" viewBox="0 0 320 320" role="group" aria-label="チェッカーの盤">${s.b.map((v,k)=>{const[x,y]=P(k),dk=((k>>3)+k)%2;return h`<rect x="${x}" y="${y}" width="40" height="40" fill="${dk?s.l&&s.l.includes(k)?'#a16207':'#57301a':'#ecd5b0'}"/>`})}${s.b.map((v,k)=>{if(!v)return'';const[x,y]=P(k),o=(v-1)%2;return h`<g ${F.has(k)?h`data-l="${k}" role="button" tabindex="0" aria-label="${g.p[o]}のコマ"`:''}>${F.has(k)?h`<rect x="${x}" y="${y}" width="40" height="40" fill="${k===f?'#facc15':'#facc1555'}"/>`:''}<circle cx="${x+20}" cy="${y+21.5}" r="15" fill="#0006"/><circle cx="${x+20}" cy="${y+20}" r="15" fill="${C[o]}" stroke="${o?'#94a3b8':'#7f1d1d'}" stroke-width="2"/><circle cx="${x+20}" cy="${y+20}" r="10" fill="none" stroke="${o?'#cbd5e1':'#b91c1c'}" stroke-width="2"/>${v>2?h`<path d="M${x+12} ${y+26}v-11l4 4 4-7 4 7 4-4v11z" fill="#eab308" stroke="#713f12" stroke-width="1.200" stroke-linejoin="round"/>`:''}</g>`})}${T.map(([a,q])=>{const[x,y]=P(q);return h`<g data-a="m" data-v="${a},${q}" role="button" tabindex="0" aria-label="ここに動かす"><rect x="${x}" y="${y}" width="40" height="40" fill="transparent"/><circle cx="${x+20}" cy="${y+20}" r="9" fill="#4ade80"/></g>`})}</svg>${g.over?'':h`<p class="sm">${f<0?'光っているコマを押すと、行き先が緑の丸で出ます':'緑の丸を押すと動きます'}</p>`}`}
+</script>
+<script src="../common.js"></script>
+</body>
+</html>

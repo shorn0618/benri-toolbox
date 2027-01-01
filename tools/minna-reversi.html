@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>みんなでリバーシ（無料）｜3人・4人で遊べるリバーシ、コンピューター参加OK | べんりツール箱</title>
+<meta name="description" content="リバーシを3人・4人で！4色の石が入りみだれて、最後の1手まで勝負がわからない。盤は人数に合わせて8×8・9×9・10×10。足りない分はコンピューターが参加。スマホ1台、無料・登録なしで遊べます。">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../party.css?v=20270102c">
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>みんなでリバーシ</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">3色、4色で、はさんでひっくり返す大混戦！</p>
+<div id="app"></div>
+<div class="opts" id="po"></div>
+<noscript><p>このゲームは、JavaScript を使っています。ブラウザの設定でオンにしてください。</p></noscript>
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>味方はいない。でも、敵の敵はいる</h2>
+<p>黒が白をはさみ、そこへ赤が割りこみ、青がまとめてさらっていく。<b>みんなでリバーシ</b>は、3人・4人で遊べるリバーシです。自分の番が来るまでに盤の色ががらっと変わるので、<mark class="k">「さっきまで1位だった人が、あっという間に最下位」</mark>が何度も起こります。</p>
+<h2>ルール</h2>
+<ol><li>順番に1つずつ石を置きます</li><li>置いた石と自分の石のあいだにある、ほかの人の石は全部自分の色になります。<b>ちがう人の石がまざっていてもOK</b>です</li><li>はさめる所がないときは、自動でパスになります</li><li>だれも置けなくなったら終わり。石がいちばん多い人の勝ちです</li></ol><h2>人数と盤の大きさ</h2>
+<ul><li><b>2人</b>: 8×8。いつものリバーシです</li><li><b>3人</b>: 9×9。まん中に3色を3つずつ置いて始めます</li><li><b>4人</b>: 10×10。まん中に4色を4つずつ置いて始めます</li></ul><h2>3人以上で勝つコツ</h2>
+<ul><li><b>目立たない</b>: 1位になると、みんなにねらわれます。中盤は2位くらいがちょうどいい</li><li><b>角はやっぱり強い</b>: 何人でも、角の石はひっくり返されません。角のとなりに置くのは最後まで待ちましょう</li><li><b>自分の直前の人を見る</b>: 自分の番の直前に何をされるかで、置ける場所が変わります</li><li><b>終わりの10手が本番</b>: 最後の数手で20こ以上動くこともあります。置ける場所を残しておきましょう</li></ul><p>家族3人、友だち4人で1台のスマホを囲むのにぴったりです。1人のときは、コンピューター3人を相手に腕だめしもできます。石には「＋」や「△」の印が付いていて、色が見分けにくくても遊べます。</p>
+
+<p>名前や答えは、この端末の中だけに残り、どこにも送りません。じっくり1対1なら<a href="ban.html">リバーシ・五目ならべ</a>もあります。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>うすい丸の所に、石を置きます。</li><li>あいだにある石は、全部自分の色に！</li><li>最後に石がいちばん多い人の勝ち。</li></ol>
+  <div class="tips">💡 1位になるとねらわれます。最後の数手で逆転しよう。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script src="../party.js?v=20270102c"></script>
+<script>
+const{h,seats,turn}=PU,C=['#111827','#f8fafc','#ef4444','#3b82f6'],SZ={2:8,3:9,4:10},D8=[[0,1],[1,0],[0,-1],[-1,0],[1,1],[1,-1],[-1,1],[-1,-1]];
+/* はさむ石は、ほかの人の石がまざっていてもよい */
+function flip(b,z,i,p){if(b[i])return[];const y=i/z|0,x=i%z,o=[];for(const[a,c]of D8){const L=[];let u=y+a,w=x+c;while(u>=0&&w>=0&&u<z&&w<z&&b[u*z+w]&&b[u*z+w]!==p){L.push(u*z+w);u+=a;w+=c}if(L.length&&u>=0&&w>=0&&u<z&&w<z&&b[u*z+w]===p)o.push(...L)}return o}
+const mvs=(b,z,p)=>{const o=[];for(let i=0;i<z*z;i++)if(!b[i]&&flip(b,z,i,p).length)o.push(i);return o},play=(b,z,i,p)=>{const n=b.slice();flip(b,z,i,p).forEach(j=>n[j]=p);n[i]=p;return n};
+function wt(z){const e=z-1;return Array.from({length:z*z},(_,i)=>{const y=i/z|0,x=i%z,a=Math.min(y,e-y),c=Math.min(x,e-x),m=Math.min(a,c),M=Math.max(a,c);return!m&&!M?120:m===0?(M===1?-22:10):m===1?(M===1?-45:-4):2})}
+const ev=(b,z,p,W,n)=>{let s=0;for(let i=0;i<b.length;i++)if(b[i])s+=b[i]===p?W[i]:-W[i]/(n-1);return s};
+let END=0;function srch(b,z,p,n,me,d,al,be,W,ps){if(performance.now()>END)throw 0;const L=mvs(b,z,p);if(!L.length){if(ps>=n-1){let s=0;const c=Array(n+1).fill(0);b.forEach(v=>c[v]++);for(let q=1;q<=n;q++)if(q!==me)s=Math.max(s,c[q]);return(c[me]-s)*1e3}return srch(b,z,p%n+1,n,me,d,al,be,W,ps+1)}if(d<=0)return ev(b,z,me,W,n)+(p===me?L.length:-L.length)*6;
+  L.sort((x,y)=>W[y]-W[x]);if(p===me){for(const i of L){const v=srch(play(b,z,i,p),z,p%n+1,n,me,d-1,al,be,W,0);if(v>al)al=v;if(al>=be)break}return al}for(const i of L){const v=srch(play(b,z,i,p),z,p%n+1,n,me,d-1,al,be,W,0);if(v<be)be=v;if(al>=be)break}return be}
+function ai(b,z,p,n,lv){const L=mvs(b,z,p),W=wt(z);if(L.length<2)return L[0];if(lv===1){if(Math.random()<.5)return L[Math.random()*L.length|0];return L.map(i=>[flip(b,z,i,p).length+Math.random(),i]).sort((x,y)=>y[0]-x[0])[0][1]}let R=L.map(i=>[W[i]+Math.random(),i]).sort((x,y)=>y[0]-x[0]),best=R[0][1];END=performance.now()+(lv===3?800:300);try{for(let d=1;d<=(lv===2?2:12);d++){const X=[];let al=-1e9;for(const[,i]of R){const v=srch(play(b,z,i,p),z,p%n+1,n,p,d-1,al-1,1e9,W,0)+Math.random();X.push([v,i]);if(v>al)al=v}X.sort((x,y)=>y[0]-x[0]);R=X;best=X[0][1]}}catch(e){if(e!==0)throw e}return best}
+Party({id:'minna-reversi',icon:'🟢',min:1,max:4,d:3,board:1,seats:(n,o)=>Math.max(2,n,+o.se),bg:['#065f46','#022c22'],nTip:'足りない分は、コンピューターが入ります。',
+opts:[{k:'se',l:'対戦する人数',v:[[2,'2人（8×8）'],[3,'3人（9×9）'],[4,'4人（10×10）']],d:3,tip:'上の「人数」より多くすると、足りない分をコンピューターが打ちます。'},{k:'lv',l:'コンピューターの強さ',v:[[1,'よわい'],[2,'ふつう'],[3,'つよい']],d:2,tip:'コンピューターが入るときの強さです。'}],
+start(g){const n=g.n,z=SZ[n],b=Array(z*z).fill(0),q=(z-n)>>1;for(let y=0;y<n;y++)for(let x=0;x<n;x++)b[(q+y)*z+q+x]=n===2?(y===x?2:1):(x-y+n)%n+1;Object.assign(g.s,{b,z,t:0,l:-1,x:[],ps:[]});g.s.t=g.R(n);if(!mvs(b,z,g.s.t+1).length)nx(g);g.go('play')},
+gone(g,j){if(!g.over&&g.s.t===j){nx(g);g.k++}},
+ph:{play:{by:g=>[g.s.t],show:(g,i)=>bd(g,i),cpu:(g,i)=>({a:'m',v:ai(g.s.b,g.s.z,i+1,g.n,g.o.lv)}),on:{m(g,v){const s=g.s,i=+v.v,f=Number.isInteger(i)&&i>=0&&i<s.b.length?flip(s.b,s.z,i,s.t+1):[];if(!f.length)return false;s.b=play(s.b,s.z,i,s.t+1);s.l=i;s.x=f;nx(g)}}},
+end:{init:g=>{const c=g.p.map((_,k)=>n1(g,k)),m=Math.max(...c);g.s.w=c.map((v,k)=>v===m?k:-1).filter(k=>k>=0)},show:(g,i)=>h`<p class="rt">${g.s.w.length>1?`🤝 ${g.s.w.map(k=>g.p[k]).join('・')} さんが引き分け`:`🏆 ${g.p[g.s.w[0]]} さんの勝ち！`}</p>${bd(g,i)}`,on:{}}}});
+function n1(g,k){return g.s.b.filter(v=>v===k+1).length}
+function nx(g){const s=g.s;s.ps=[];for(let k=0;k<g.n;k++){s.t=(s.t+1)%g.n;if(g.out.includes(s.t))continue;if(mvs(s.b,s.z,s.t+1).length)return;s.ps.push(s.t)}s.ps=[];g.go('end')}
+function bd(g,i){const s=g.s,t=s.t,z=s.z,me=g.over?0:(g.room||g.solo>=0)?i===t:!g.cpu.includes(t),M=new Set(me?mvs(s.b,z,t+1):[]),S=z*36;
+ return h`${seats(g,t,C,k=>n1(g,k))}${g.over?'':turn(g,t,i,s.ps.length?`${s.ps.map(k=>g.p[k]).join('・')} さんはパス`:'')}<svg class="bd" viewBox="0 0 ${S} ${S}" role="group" aria-label="リバーシの盤"><rect width="${S}" height="${S}" fill="#15803d"/><path d="${Array.from({length:z+1},(_,k)=>`M${k*36} 0V${S}M0 ${k*36}H${S}`).join('')}" stroke="#0b3d20" stroke-width="1.500"/>${s.b.map((v,k)=>{const x=(k%z)*36+18,y=(k/z|0)*36+18;if(v)return h`<circle cx="${x}" cy="${y}" r="15" fill="${C[v-1]}" stroke="${k===s.l?'#facc15':s.x.includes(k)?'#fde68a':v===2?'#94a3b8':'#0006'}" stroke-width="${k===s.l?4:s.x.includes(k)?2.5:1}"/>${v>2?h`<path d="${v===3?`M${x-5} ${y}h10M${x} ${y-5}v10`:`M${x-5} ${y+4}l5-9 5 9z`}" stroke="#fff" stroke-width="2.500" fill="none"/>`:''}`;return M.has(k)?h`<g data-a="m" data-v="${k}" role="button" tabindex="0" aria-label="${(k/z|0)+1}だん目の左から${k%z+1}つ目に置く"><rect x="${x-18}" y="${y-18}" width="36" height="36" fill="transparent"/><circle cx="${x}" cy="${y}" r="6" fill="#bbf7d0"/></g>`:''})}</svg>${g.over?'':h`<p class="sm">うすい丸の所に置けます</p>`}`}
+</script>
+<script src="../common.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>石取り五目ならべ（無料）｜2〜4人で遊べる、はさんで取れる五目ならべ | べんりツール箱</title>
+<meta name="description" content="相手の石2つをはさむと取れる、新しい感覚の五目ならべ！5つならべるか、10こ取ったら勝ち。2人でも3人・4人でも遊べて、足りない分はコンピューターが参加。「石取りなし」でふつうの五目にも。無料。">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../party.css?v=20270102c">
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>石取り五目ならべ</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">はさんで取れる五目。3人・4人でも遊べます。</p>
+<div id="app"></div>
+<div class="opts" id="po"></div>
+<noscript><p>このゲームは、JavaScript を使っています。ブラウザの設定でオンにしてください。</p></noscript>
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>「四つならんだ！」その2つ、取られます</h2>
+<p>あと1つで五目。勝ったと思った次の瞬間、まん中の2つがひょいと消える。<b>石取り五目ならべ</b>は、いつもの五目ならべに<mark class="k">「2つならんだ石は、はさまれると取られる」</mark>というきまりを足した遊びです。これだけで、守りも攻めもがらりと変わります。五目ならべでいつも負けてしまう人にも、大逆転のチャンスがあります。</p>
+<h2>ルール</h2>
+<ol><li>順番に1つずつ、線の交わる点に石を置きます</li><li>たて・よこ・ななめに、自分の石を5つならべたら勝ち</li><li>同じ人の石が<b>ちょうど2つ</b>ならんでいる所を、両はしからはさむと、その2つを取れます</li><li>取った石が10こになっても勝ちです</li></ol><ul><li><b>1つや3つは取れない</b>: はさんで取れるのは、2つならんだときだけです</li><li><b>自分からはさまれに行くのはOK</b>: 相手の石のあいだに自分で置いて2つにしても、取られません</li><li><b>6つ以上ならんでも勝ち</b>: 長くつながっても5つと同じあつかいです</li></ul><h2>3人・4人がおもしろい</h2>
+<p>3人以上だと「だれかがAさんを止めてくれるはず」と、ゆずり合いが始まります。止めるか、自分が攻めるか。相談やお願いもありにすると、いっそう盛り上がります。人数が足りないときは、コンピューターが入ります。</p>
+<h2>置きまちがいを防ぐしくみ</h2>
+<p>スマホの盤は小さいので、1回目に押すとうすい石が出て、場所を直せます。「ここに置く」を押すまで決まりません。取れる石があるときは、赤い丸で教えてくれます。盤は13×13です。</p>
+
+<p>名前や答えは、この端末の中だけに残り、どこにも送りません。15×15のふつうの五目は<a href="ban.html">リバーシ・五目ならべ</a>にあります。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>盤を押すと、うすい石が出ます。「ここに置く」で決定。</li><li>相手の石2つを、両はしからはさむと取れます。</li><li>5つならべるか、10こ取ったら勝ち！</li></ol>
+  <div class="tips">💡 2つならびは取られやすい形。1つあけて置くのも手です。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script src="../party.js?v=20270102c"></script>
+<script>
+const{h,seats,turn}=PU,N=13,C=['#111827','#f8fafc','#ef4444','#3b82f6'],DD=[[0,1],[1,0],[1,1],[1,-1]],at=(y,x)=>y>=0&&x>=0&&y<N&&x<N?y*N+x:-1;
+/* i に p が置いたとき、はさんで取れる石（同じ人の石が、ちょうど2つならんでいるとき） */
+function caps(b,i,p){const o=[],y=i/N|0,x=i%N;for(const[a,c]of DD)for(const s of[1,-1]){const k=[1,2,3].map(n=>at(y+a*n*s,x+c*n*s));if(k[2]<0)continue;const q=b[k[0]];if(q&&q!==p&&b[k[1]]===q&&b[k[2]]===p)o.push(k[0],k[1])}return o}
+function five(b,i){const p=b[i],y=i/N|0,x=i%N;for(const[a,c]of DD){const o=[i];for(const s of[1,-1])for(let n=1,j;(j=at(y+a*n*s,x+c*n*s))>=0&&b[j]===p;n++)o.push(j);if(o.length>=5)return o}return null}
+/* p が i に置いたときの形の点。5つの窓の中の自分の石を数える */
+function shape(b,i,p){const y=i/N|0,x=i%N;let s=0,f4=0,f3=0;for(const[a,c]of DD){const g=k=>{if(!k)return p;const j=at(y+a*k,x+c*k);return j<0?-1:b[j]};let m=0,w4=0,w3=0;for(let st=-4;st<=0;st++){let n=0,ok=1;for(let k=st;k<st+5;k++){const v=g(k);if(v===p)n++;else if(v){ok=0;break}}if(!ok)continue;m=Math.max(m,n);if(n===4)w4++;if(n===3)w3++}if(m===5)return 1e6;if(w4>1)s+=9e4;else if(w4){s+=3e3;f4++}else if(w3>2){s+=2600;f3++}else if(w3)s+=420;else if(m===2)s+=60}if(f4>1||f4&&f3)s+=6e4;else if(f3>1)s+=9e3;return s}
+function score(g,i,p,lv){const b=g.s.b,n=g.n;let v=shape(b,i,p)*1.15;const nx=(p%n)+1;for(let q=1;q<=n;q++)if(q!==p&&!g.out.includes(q-1)){const d=shape(b,i,q);v+=d*(q===nx?1:.85)*(lv===1?.5:.95);if(g.o.c&&lv>1){const k=caps(b,i,q).length;if(k)v+=g.s.k[q-1]+k>=10?4e5:k*120*(1+g.s.k[q-1]/3)}}
+  if(g.o.c){const k=caps(b,i,p).length;if(k){if(g.s.k[p-1]+k>=10)return 2e6;v+=k*(lv===1?60:260)*(1+g.s.k[p-1]/4)}if(lv===3){b[i]=p;for(let j=0;j<N*N;j++)if(!b[j]){const y=Math.abs((j/N|0)-(i/N|0)),x=Math.abs(j%N-i%N);if(y>3||x>3)continue;for(let q=1;q<=n;q++)if(q!==p){const k=caps(b,j,q);if(k.includes(i))v-=g.s.k[q-1]+k.length>=10?2e5:420}}b[i]=0}}return v}
+function ai(g,p,lv){const b=g.s.b,L=[];if(b.every(v=>!v))return(N*N)>>1;for(let i=0;i<N*N;i++){if(b[i])continue;const y=i/N|0,x=i%N;let n=0;for(let a=-2;a<=2&&!n;a++)for(let c=-2;c<=2;c++){const j=at(y+a,x+c);if(j>=0&&b[j]){n=1;break}}if(n)L.push([score(g,i,p,lv)+Math.random()*(lv===1?400:8)-Math.hypot(y-6,x-6),i])}if(!L.length)return b.indexOf(0);L.sort((a,c)=>c[0]-a[0]);return lv===1&&Math.random()<.3?L[Math.random()*Math.min(5,L.length)|0][1]:L[0][1]}
+Party({id:'pente',icon:'⚫',min:1,max:4,d:1,board:1,seats:(n,o)=>Math.max(2,n,+o.se),bg:['#92400e','#292524'],nTip:'足りない分は、コンピューターが入ります。',
+opts:[{k:'se',l:'対戦する人数',v:[[2,'2人'],[3,'3人'],[4,'4人']],d:2,tip:'上の「人数」より多くすると、足りない分をコンピューターが打ちます。'},{k:'c',l:'石取り',v:[[1,'あり'],[0,'なし（ふつうの五目）']],d:1,tip:'「あり」は、相手の石2つを両はしからはさむと取れます。10こ取っても勝ちです。「なし」にすると、ふつうの五目ならべになります。'},{k:'lv',l:'コンピューターの強さ',v:[[1,'よわい'],[2,'ふつう'],[3,'つよい']],d:2,tip:'コンピューターが入るときの強さです。'}],
+start(g){Object.assign(g.s,{b:Array(N*N).fill(0),k:Array(g.n).fill(0),t:g.R(g.n),l:-1,x:[],c:0});g.go('play')},
+gone(g,j){if(g.over)return;const A=g.all();if(A.length<2){g.s.w=A[0];g.s.y='ほかの人がぬけました';return g.go('end')}if(g.s.t===j){nx(g);g.k++}},
+ph:{play:{by:g=>[g.s.t],show:(g,i)=>bd(g,i),cpu:(g,i)=>({a:'m',v:ai(g,i+1,g.o.lv)}),on:{m(g,v){const s=g.s,i=+v.v,p=s.t+1;if(!Number.isInteger(i)||i<0||i>=N*N||s.b[i])return false;s.b[i]=p;s.l=i;s.x=g.o.c?caps(s.b,i,p):[];s.x.forEach(j=>s.b[j]=0);s.k[s.t]+=s.x.length;s.c++;s.f=five(s.b,i);if(s.f||s.k[s.t]>=10){s.w=s.t;s.y=s.f?'5つならびました':`石を${s.k[s.t]}こ取りました`;return g.go('end')}if(s.b.every(z=>z)){s.w=-1;s.y='置く所がなくなりました';return g.go('end')}nx(g)}}},
+end:{show:(g,i)=>h`<p class="rt">${g.s.w<0?'🤝 引き分け':`🏆 ${g.p[g.s.w]} さんの勝ち！`}</p><p class="sm">${g.s.y}</p>${bd(g,i)}`,on:{}}}});
+function nx(g){do g.s.t=(g.s.t+1)%g.n;while(g.out.includes(g.s.t))}
+function bd(g,i){const s=g.s,t=s.t,me=g.over?0:(g.room||g.solo>=0)?i===t:!g.cpu.includes(t),z=26,S=N*z,c=k=>[(k%N)*z+13,(k/N|0)*z+13];let f=PU.sel()===''?-1:+PU.sel();if(!me||s.b[f])f=-1;const X=f>=0&&g.o.c?caps(s.b,f,t+1):[];
+ const st=(k,v,o)=>{const[x,y]=c(k);return h`<g ${o?h`opacity="${o}"`:''}><circle cx="${x}" cy="${y}" r="11.500" fill="${C[v-1]}" stroke="${v===2?'#64748b':'#0006'}" stroke-width="1"/>${v>2?h`<path d="${v===3?`M${x-4} ${y}h8M${x} ${y-4}v8`:`M${x-4} ${y+3}l4-7 4 7z`}" stroke="#fff" stroke-width="2" fill="none"/>`:''}</g>`};
+ return h`${seats(g,t,C,k=>g.o.c?`取${s.k[k]}`:'')}${g.over?'':turn(g,t,i,s.x.length?`石を${s.x.length}こ取りました`:'')}<svg class="bd" viewBox="0 0 ${S} ${S}" role="group" aria-label="盤"><rect width="${S}" height="${S}" fill="#e9c98a"/><path d="${Array.from({length:N},(_,k)=>`M${k*z+13} 13V${S-13}M13 ${k*z+13}H${S-13}`).join('')}" stroke="#7c5a22" fill="none"/><circle cx="${S/2}" cy="${S/2}" r="3" fill="#7c5a22"/>${s.b.map((v,k)=>{if(v)return h`${st(k,v)}${X.includes(k)?h`<circle cx="${c(k)[0]}" cy="${c(k)[1]}" r="12" fill="none" stroke="#dc2626" stroke-width="3.500"/>`:''}`;return''})}${s.x.map(k=>h`<circle cx="${c(k)[0]}" cy="${c(k)[1]}" r="9" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="3 3"/>`)}${s.l>=0?h`<circle cx="${c(s.l)[0]}" cy="${c(s.l)[1]}" r="4" fill="#facc15" stroke="#1f2328"/>`:''}${(s.f||[]).map(k=>h`<circle cx="${c(k)[0]}" cy="${c(k)[1]}" r="12" fill="none" stroke="#22c55e" stroke-width="3.500"/>`)}${f>=0?h`${st(f,t+1,.6)}<circle cx="${c(f)[0]}" cy="${c(f)[1]}" r="14" fill="none" stroke="#16a34a" stroke-width="3"/>`:''}${me?s.b.map((v,k)=>v||k===f?'':h`<rect data-l="${k}" x="${(k%N)*z}" y="${(k/N|0)*z}" width="${z}" height="${z}" fill="transparent"/>`):''}</svg>${g.over?'':h`<button type="button" class="go" data-a="m" data-v="${f}" ${f<0?h`disabled`:''}>${f<0?'置く所を押してください':X.length?`ここに置いて、石を${X.length}こ取る`:'ここに置く'}</button>`}`}
+</script>
+<script src="../common.js"></script>
+</body>
+</html>

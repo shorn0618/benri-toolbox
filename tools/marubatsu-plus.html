@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>進化系マルバツ（無料）｜スーパー・3人・立体の3種類、本気で考える◯✕ | べんりツール箱</title>
+<meta name="description" content="すぐ引き分けになるマルバツは卒業！小さい盤が9つの「スーパー」、◯✕△の「3人」、玉を積み上げる「立体」の3種類が1ページに。コンピューターは3つの強さ、スマホ1台で2〜3人対戦もOK。無料。">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../party.css?v=20270102c">
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>進化系マルバツ</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">引き分けばかりの◯✕は、もう卒業。3種類で勝負！</p>
+<div id="app"></div>
+<div class="opts" id="po"></div>
+<noscript><p>このゲームは、JavaScript を使っています。ブラウザの設定でオンにしてください。</p></noscript>
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>「どうせ引き分けでしょ？」と言われたら</h2>
+<p>マルバツは、おたがいが気をつけると必ず引き分けになります。だから大人はすぐあきてしまう。そこで、<mark class="k">◯と✕のわかりやすさはそのまま、読み合いだけをぐんと深くした</mark>3種類を1つにまとめました。休み時間に1回のつもりが、気づくと3回戦。そんな<b>進化系マルバツ</b>です。</p>
+<h2>スーパー: 9つの盤で戦う</h2>
+<ul><li><b>置く場所が、相手の次の場所を決める</b>: 小さい盤の「右上」に置くと、相手は「右上の盤」に置かなければいけません</li><li><b>小さい盤で3つならべると、その盤が自分のもの</b>: 取った盤が3つならんだら勝ちです</li><li><b>行き先の盤が終わっていたら、自由</b>: 相手は好きな盤に置けるので、送りこむ場所には注意</li></ul><h2>3人: ◯✕△の三つどもえ</h2>
+<p>6×6の盤に、4つならべたら勝ち。自分が止めるのか、次の人が止めてくれるのか。だまって目で合図を送り合う、ふしぎな時間が生まれます。2人のときは、コンピューターが3人目に入ります。</p>
+<h2>立体: 積み上げて4つ</h2>
+<p>4×4の場所に玉を積み上げていく、たて・よこ・高さの四目ならべです。画面では、いちばん下から4だんを分けてならべています。たて・よこ・ななめのほかに、上にまっすぐ4つ、階段のように1だんずつ上がる4つでも勝ちです。自分が置いた<mark class="t">真上</mark>に相手が置けるようになる、というところがいちばんの考えどころです。</p>
+<h2>1人で遊ぶときは</h2>
+<p>コンピューターは、頭の中で何百回、何千回と試し打ちをして手を決めます。「つよい」のスーパーは、なかなかの手ごわさです。まずは「ふつう」に勝てたら自まんしてください。</p>
+
+<p>名前や答えは、この端末の中だけに残り、どこにも送りません。ふつうの◯✕は<a href="marubatsu.html">マルバツゲーム</a>、落として4つなら<a href="yonmoku.html">四目ならべ</a>もどうぞ。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>遊び方を、スーパー・3人・立体からえらびます。</li><li>スーパーは、黄色い盤の中に置きます。</li><li>小さい盤を取って、大きく3つならべたら勝ち！</li></ol>
+  <div class="tips">💡 スーパーは「相手をどこに送るか」を考えるのがコツ。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script src="../party.js?v=20270102c"></script>
+<script>
+const{h,seats,turn}=PU,C=['#2563eb','#ef4444','#16a34a'],L3=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+/* 6×6で4つ（3人用） */
+const L6=[];for(let y=0;y<6;y++)for(let x=0;x<6;x++)for(const[a,b]of[[0,1],[1,0],[1,1],[1,-1]]){const l=[0,1,2,3].map(k=>[y+a*k,x+b*k]);if(l.every(([u,v])=>u>=0&&v>=0&&u<6&&v<6))L6.push(l.map(([u,v])=>u*6+v))}
+/* 4×4×4。ます＝だん*16+たて*4+よこ */
+const LC=[],IN=(...a)=>a.every(v=>v>=0&&v<4);for(let z=0;z<4;z++)for(let y=0;y<4;y++)for(let x=0;x<4;x++)for(const[a,b,c]of[[0,0,1],[0,1,0],[1,0,0],[0,1,1],[0,1,-1],[1,0,1],[1,0,-1],[1,1,0],[1,-1,0],[1,1,1],[1,1,-1],[1,-1,1],[1,-1,-1]])if(IN(z+3*a,y+3*b,x+3*c))LC.push([0,1,2,3].map(k=>(z+k*a)*16+(y+k*b)*4+x+k*c));
+const by=(L,n)=>{const o=Array.from({length:n},()=>[]);L.forEach(l=>l.forEach(i=>o[i].push(l)));return o},B3=by(L3,9),B6=by(L6,36),BC=by(LC,64);
+/* 共通の形: {m:種類, b:盤, t:番, n:人数, w:勝った人(-1なし,-2引き分け), q:次に置く小さい盤(super), g:小さい盤の勝ち(super)} */
+const mk=(m,t)=>({m,b:Array(m==='s'?81:m==='t'?36:64).fill(0),t,n:m==='t'?3:2,w:-1,q:-1,g:m==='s'?Array(9).fill(0):null});
+function gen(S){const o=[];if(S.m==='s'){for(let k=0;k<9;k++){if(S.g[k]||S.q>=0&&S.q!==k)continue;for(let i=0;i<9;i++)if(!S.b[k*9+i])o.push(k*9+i)}return o}if(S.m==='t'){for(let i=0;i<36;i++)if(!S.b[i])o.push(i);return o}for(let i=0;i<16;i++)if(!S.b[48+i])o.push(i);return o}
+function put(S,i){const p=S.t+1;if(S.m==='s'){S.b[i]=p;const k=i/9|0,c=i%9;if(B3[c].some(l=>l.every(j=>S.b[k*9+j]===p))){S.g[k]=p;if(B3[k].some(l=>l.every(j=>S.g[j]===p)))S.w=S.t}else if(S.b.slice(k*9,k*9+9).every(v=>v))S.g[k]=9;S.q=S.g[c]?-1:c;if(S.w<0&&S.g.every(v=>v))S.w=-2}
+ else if(S.m==='t'){S.b[i]=p;if(B6[i].some(l=>l.every(j=>S.b[j]===p)))S.w=S.t;else if(!S.b.includes(0))S.w=-2}
+ else{let j=i;while(S.b[j])j+=16;S.b[j]=p;S.z=j;if(BC[j].some(l=>l.every(k=>S.b[k]===p)))S.w=S.t;else if(!S.b.includes(0))S.w=-2}S.t=(S.t+1)%S.n;return S}
+const cp=S=>({...S,b:S.b.slice(),g:S.g&&S.g.slice()}),rnd=a=>a[Math.random()*a.length|0];
+const winMv=(S,t,L)=>L.find(i=>{const c=cp(S);c.t=t;put(c,i);return c.w===t});
+/* ためし打ちをくり返して、勝ちやすい手をえらぶ（UCT） */
+function ai(S,lv){const L=gen(S),me=S.t;const w=winMv(S,me,L);if(w!==undefined&&(lv>1||Math.random()<.8))return w;if(lv===1&&Math.random()<.5)return rnd(L);if(S.m!=='s'&&lv>1)for(let k=1;k<S.n;k++){const d=winMv(S,(me+k)%S.n,L);if(d!==undefined)return d}
+ const root={S:cp(S),L:null,c:[],n:0,v:0,by:-1},end=performance.now()+(lv===3?900:lv===2?250:40);let it=0;while(performance.now()<end&&it<60000){it++;let x=root;const path=[x];while(x.S.w===-1){if(!x.L)x.L=gen(x.S).sort(()=>Math.random()-.5);if(x.L.length){const m=x.L.pop(),s=put(cp(x.S),m),y={S:s,m,L:null,c:[],n:0,v:0,by:x.S.t};x.c.push(y);x=y;path.push(x);break}let b=null,bv=-1;const ln=Math.log(x.n);for(const y of x.c){const u=y.v/y.n+1.1*Math.sqrt(ln/y.n);if(u>bv){bv=u;b=y}}x=b;path.push(x)}
+  let s=x.S;if(s.w===-1){s=cp(s);while(s.w===-1)put(s,rnd(gen(s)))}for(const y of path){y.n++;if(y.by>=0)y.v+=s.w===y.by?1:s.w===-2?.5:0}}
+ return root.c.sort((a,b)=>b.n-a.n)[0].m}
+Party({id:'marubatsu-plus',icon:'❌',min:1,max:3,d:1,board:1,seats:(n,o)=>o.m==='t'?3:2,bg:['#1e40af','#172554'],nTip:'足りない分は、コンピューターが入ります。3人で遊べるのは「3人」だけです。',
+opts:[{k:'m',l:'遊び方',v:[['s','スーパー'],['t','3人'],['c','立体']],d:'s',tip:'スーパー=小さい盤が9つ。3人=◯✕△で、6×6に4つならべる。立体=玉を積み上げて、たて・よこ・高さ・ななめに4つならべる。'},{k:'lv',l:'コンピューターの強さ',v:[[1,'よわい'],[2,'ふつう'],[3,'つよい']],d:2,tip:'コンピューターが入るときの強さです。'}],
+check:(n,o)=>n>(o.m==='t'?3:2)?'3人で遊ぶときは、下の「遊び方」を「3人」にしてください':'',
+start(g){g.s.S=mk(g.o.m,g.R(g.n));g.s.l=-1;g.go('play')},
+gone(g,j){if(g.over)return;const A=g.all(),S=g.s.S;if(A.length<2){S.w=A[0];return g.go('end')}if(S.t===j){skip(g);g.k++}},
+ph:{play:{by:g=>[g.s.S.t],show:(g,i)=>bd(g,i),cpu:g=>({a:'m',v:ai(g.s.S,g.o.lv)}),on:{m(g,v){const S=g.s.S,i=+v.v;if(!gen(S).includes(i))return false;put(S,i);g.s.l=S.m==='c'?S.z:i;if(S.w!==-1)return g.go('end');skip(g)}}},
+end:{show:(g,i)=>h`<p class="rt">${g.s.S.w<0?'🤝 引き分け':`🏆 ${g.p[g.s.S.w]} さんの勝ち！`}</p>${bd(g,i)}`,on:{}}}});
+function skip(g){while(g.out.includes(g.s.S.t))g.s.S.t=(g.s.S.t+1)%g.s.S.n}
+function mark(v,x,y,r){return v===1?h`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${C[0]}" stroke-width="${r/3}"/>`:v===2?h`<path d="M${x-r} ${y-r}L${x+r} ${y+r}M${x+r} ${y-r}L${x-r} ${y+r}" stroke="${C[1]}" stroke-width="${r/3}" stroke-linecap="round"/>`:h`<path d="M${x} ${y-r}L${x+r} ${y+r*.8}H${x-r}z" fill="none" stroke="${C[2]}" stroke-width="${r/3}" stroke-linejoin="round"/>`}
+function bd(g,i){const S=g.s.S,t=S.t,me=g.over?0:(g.room||g.solo>=0)?i===t:!g.cpu.includes(t),M=new Set(me?gen(S):[]),b=S.b,la=g.s.l,hit=(k,x,y,w)=>M.has(k)?h`<rect data-a="m" data-v="${k}" role="button" tabindex="0" aria-label="ここに置く" x="${x}" y="${y}" width="${w}" height="${w}" fill="transparent"/>`:'';let o,tx,W=320;
+ if(S.m==='s'){tx=me?(S.q<0?'どの盤でもOK！ 好きなマスを押してください':'黄色い盤の中に置いてください'):'';const z=102;o=Array.from({length:9},(_,k)=>{const X=7+(k%3)*z,Y=7+(k/3|0)*z,on=!g.over&&!S.g[k]&&(S.q<0||S.q===k);return h`<rect x="${X}" y="${Y}" width="98" height="98" rx="6" fill="${on?'#fef08a':'#fff'}"/><path d="M${X+35} ${Y+5}v88M${X+64} ${Y+5}v88M${X+5} ${Y+35}h88M${X+5} ${Y+64}h88" stroke="#94a3b8" stroke-width="2"/>${[...Array(9).keys()].map(c=>{const x=X+6+(c%3)*29,y=Y+6+(c/3|0)*29,q=k*9+c;return h`${q===la?h`<rect x="${x}" y="${y}" width="28" height="28" rx="5" fill="#fdba74"/>`:''}${b[q]?mark(b[q],x+14,y+14,8):hit(q,x,y,29)}`})}${S.g[k]?h`<rect x="${X}" y="${Y}" width="98" height="98" rx="6" fill="#fff" opacity=".82"/>${S.g[k]<9?mark(S.g[k],X+49,Y+49,32):h`<text x="${X+49}" y="${Y+56}" text-anchor="middle" font-size="18" font-weight="700" fill="#64748b">引き分け</text>`}`:''}`})}
+ else if(S.m==='t'){tx=me?'たて・よこ・ななめに、4つならべたら勝ち':'';const z=52,win=S.w>=0?L6.find(l=>l.every(j=>b[j]===S.w+1)):null;o=b.map((v,k)=>{const x=4+(k%6)*z,y=4+(k/6|0)*z;return h`<rect x="${x+1}" y="${y+1}" width="50" height="50" rx="6" fill="${win&&win.includes(k)?'#fde047':k===la?'#fed7aa':'#fff'}"/>${v?mark(v,x+26,y+26,15):hit(k,x,y,52)}`})}
+ else{tx=me?'置きたい場所を押すと、下のだんから順に積み上がります':'';const win=S.w>=0?LC.find(l=>l.every(j=>b[j]===S.w+1)):null;o=h`${[0,1,2,3].map(z=>{const X=(z%2)*162,Y=(z>>1)*182;return h`<text x="${X+79}" y="${Y+17}" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">${z+1}だん目${z?'':'（いちばん下）'}</text><rect x="${X}" y="${Y+22}" width="158" height="158" rx="8" fill="#fff"/>${[...Array(16).keys()].map(c=>{const k=z*16+c,x=X+3+(c%4)*38,y=Y+25+(c>>2)*38,nx=!b[k]&&(!z||b[k-16]);return h`<rect x="${x+1}" y="${y+1}" width="36" height="36" rx="5" fill="${win&&win.includes(k)?'#fde047':k===la?'#fed7aa':nx?'#dbeafe':'#e5e7eb'}"/>${b[k]?mark(b[k],x+19,y+19,11):nx&&M.has(c)?h`<rect data-a="m" data-v="${c}" role="button" tabindex="0" aria-label="${z+1}だん目に置く" x="${x}" y="${y}" width="38" height="38" fill="transparent"/>`:''}`})}`})}`;W=362}
+ return h`${seats(g,t,C)}${g.over?'':turn(g,t,i)}<svg class="bd" viewBox="0 0 320 ${W}" role="group" aria-label="マルバツの盤">${o}</svg>${tx?h`<p class="sm">${tx}</p>`:''}`}
+</script>
+<script src="../common.js"></script>
+</body>
+</html>

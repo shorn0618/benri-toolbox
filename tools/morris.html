@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ナイン・メンズ・モリス（無料）｜3つならべて取る、昔ながらのボードゲーム | べんりツール箱</title>
+<meta name="description" content="コマを3つならべると、相手のコマを1つ取れる！昔のヨーロッパで親しまれたボードゲーム、ナイン・メンズ・モリスを無料で。コンピューターは3つの強さ、スマホ1台で2人対戦も。遊び方のガイドつき。">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../party.css?v=20270102c">
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>ナイン・メンズ・モリス</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">3つならべたら、相手のコマを1つもらう。</p>
+<div id="app"></div>
+<div class="opts" id="po"></div>
+<noscript><p>このゲームは、JavaScript を使っています。ブラウザの設定でオンにしてください。</p></noscript>
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>マルバツの、その先へ</h2>
+<p>3つならべて「やった！」で終わるのがマルバツ。でもこのゲームは、ならべてからが始まりです。3つそろうたびに、相手のコマを1つ、盤から取り上げることができます。<b>ナイン・メンズ・モリス</b>は、9つずつのコマで戦う古いボードゲームで、<mark class="k">「ならべる」と「取る」を同時に考える</mark>のが、くせになる面白さです。</p>
+<h2>ルールは3つの場面</h2>
+<ol><li><b>置く:</b> 交代で、手もちの9つを1つずつ線の交わる点に置きます</li><li><b>動かす:</b> 全部置いたら、線にそってとなりの点へ1つずつ動かします</li><li><b>飛ぶ:</b> 残り3つになった人は、空いている点ならどこへでも動けます</li></ol><p>どの場面でも、線の上に自分のコマが3つならんだら、相手のコマを1つ取ります。このならびを<mark class="t">ミル</mark>といいます。相手のミルの中のコマは、ほかに取れるコマがあるうちは取れません。相手のコマを2つにするか、動けなくしたら勝ちです。</p>
+<h2>勝つためのコツ</h2>
+<ul><li><b>十字の点を取る</b>: 4方向につながる点は、動ける先が多くて有利です</li><li><b>開けて、閉じる</b>: ミルから1つ動かして、次の番にもどすと、また3つそろいます。くり返し取れる強い形です</li><li><b>2つのミルを行き来する</b>: 1つのコマを動かすだけで、どちらかがそろう形を作れたら、ほぼ勝ちです</li><li><b>早く取ることより、動ける場所</b>: 序盤に取ることばかり考えると、あとで動けなくなります</li></ul><p>60手のあいだコマが取れないままだと、引き分けになります。</p>
+
+<p>名前や答えは、この端末の中だけに残り、どこにも送りません。3つならべるなら<a href="marubatsu.html">マルバツゲーム</a>、飛びこえて取るなら<a href="checker.html">チェッカー</a>もどうぞ。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>緑の丸を押して、コマを置きます。</li><li>3つならんだら、相手のコマを1つ取ります。</li><li>全部置いたら、線にそって動かします。相手を2つにしたら勝ち！</li></ol>
+  <div class="tips">💡 残り3つになると、どこへでも飛べます。最後まであきらめないで。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script src="../party.js?v=20270102c"></script>
+<script>
+/* 点は24こ。XY＝位置（0〜6）。AD＝となり、ML＝3つならぶ列 */
+const{h,seats,turn}=PU,C=['#fb923c','#38bdf8'],XY=[];for(const r of[3,2,1])for(const[x,y]of[[-1,-1],[0,-1],[1,-1],[1,0],[1,1],[0,1],[-1,1],[-1,0]])XY.push([3+x*r,3+y*r]);
+const ML=[];for(let r=0;r<3;r++)for(let k=0;k<8;k+=2)ML.push([r*8+k,r*8+k+1,r*8+(k+2)%8]);for(let k=1;k<8;k+=2)ML.push([k,8+k,16+k]);
+const AD=XY.map((_,i)=>[...new Set(ML.flatMap(m=>{const k=m.indexOf(i);return k<0?[]:k===1?[m[0],m[2]]:[m[1]]}))]),MI=XY.map((_,i)=>ML.filter(m=>m.includes(i)));
+const mill=(b,i)=>MI[i].some(m=>m.every(k=>b[k]===b[i])),cnt=(b,v)=>{let n=0;for(const x of b)if(x===v)n++;return n};
+/* S={b,h:[手もち],t,r:取る番か}。手＝[元(-1=手もち),先] か [取る点] */
+function gen(S){const{b,t}=S,o=[],v=t+1;if(S.r){const A=[];for(let i=0;i<24;i++)if(b[i]===2-t)A.push(i);const f=A.filter(i=>!mill(b,i));return(f.length?f:A).map(i=>[i])}if(S.h[t]){for(let i=0;i<24;i++)if(!b[i])o.push([-1,i]);return o}const fly=cnt(b,v)===3;for(let i=0;i<24;i++)if(b[i]===v){if(fly){for(let j=0;j<24;j++)if(!b[j])o.push([i,j])}else for(const j of AD[i])if(!b[j])o.push([i,j])}return o}
+function step(S,m){const b=S.b.slice(),H=S.h.slice(),t=S.t;if(S.r){b[m[0]]=0;return{b,h:H,t:1-t,r:0}}if(m[0]<0)H[t]--;else b[m[0]]=0;b[m[1]]=t+1;if(mill(b,m[1])&&b.includes(2-t))return{b,h:H,t,r:1};return{b,h:H,t:1-t,r:0}}
+const lost=S=>!S.r&&(cnt(S.b,S.t+1)+S.h[S.t]<3||!gen(S).length);
+function ev(S){const{b,h:H,t}=S;let s=0;for(const p of[0,1]){const v=p+1,n=cnt(b,v)+H[p];let w=n*100,mo=0;for(let i=0;i<24;i++)if(b[i]===v)for(const j of AD[i])if(!b[j])mo++;w+=mo*4;for(const m of ML){let a=0,e=0;for(const k of m){if(b[k]===v)a++;else if(!b[k])e++}if(a===3)w+=22;else if(a===2&&e===1)w+=16}s+=p===t?w:-w}return s}
+let END=0;function srch(S,d,al,be){if(performance.now()>END)throw 0;if(lost(S))return-1e5-d;if(d<=0&&!S.r)return ev(S);for(const m of gen(S)){const n=step(S,m),v=n.t===S.t?srch(n,d,al,be):-srch(n,d-1,-be,-al);if(v>al)al=v;if(al>=be)break}return al}
+function ai(S,lv){const L=gen(S);if(L.length<2)return L[0];if(lv===1&&Math.random()<.4)return L[Math.random()*L.length|0];END=performance.now()+(lv===3?800:300);let X=L.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]),best=X[0][1];try{for(let d=1;d<=(lv===1?1:lv===2?2:12);d++){const N=[];let al=-1e9;for(const[,x]of X){const n=step(S,x),v=(n.t===S.t?srch(n,d,al-1,1e9):-srch(n,d-1,-1e9,1-al))+(d<3?Math.random():0);N.push([v,x]);if(v>al)al=v}N.sort((a,c)=>c[0]-a[0]);X=N;best=N[0][1]}}catch(e){if(e!==0)throw e}return best}
+Party({id:'morris',icon:'🟠',min:1,max:2,d:1,board:1,seats:()=>2,bg:['#3f6212','#1a2e05'],nTip:'1人のときは、コンピューターと遊びます。',
+opts:[{k:'lv',l:'コンピューターの強さ',v:[[1,'よわい'],[2,'ふつう'],[3,'つよい']],d:2,tip:'1人で遊ぶときの相手の強さです。'},{k:'f',l:'先に置く人',v:[['r','ランダム'],['a','1人目'],['b','2人目']],d:'r',tip:'「2人目」は、1人で遊ぶときはコンピューターのことです。'}],
+start(g){g.s.S={b:Array(24).fill(0),h:[9,9],t:g.o.f==='r'?g.R(2):g.o.f==='b'?1:0,r:0};g.s.q=0;g.s.l=[];g.go('play')},
+gone(g,j){if(!g.over){g.s.w=1-j;g.s.y='相手がぬけました';g.go('end')}},
+ph:{play:{by:g=>[g.s.S.t],show:(g,i)=>bd(g,i),cpu:(g)=>({a:'m',v:ai(g.s.S,g.o.lv).join()}),on:{m(g,v){const s=g.s,m=gen(s.S).find(x=>x.join()===String(v.v));if(!m)return false;s.q=s.S.r||s.S.h[0]+s.S.h[1]?0:s.q+1;s.l=s.S.r?[]:m.filter(x=>x>=0);s.S=step(s.S,m);if(lost(s.S)){s.w=1-s.S.t;s.y=cnt(s.S.b,s.S.t+1)+s.S.h[s.S.t]<3?'相手のコマが2つになりました':'相手は動けるコマがありません';return g.go('end')}if(s.q>=60){s.w=-1;s.y='コマが取れないまま、60手続きました';g.go('end')}}}},
+end:{show:(g,i)=>h`<p class="rt">${g.s.w<0?'🤝 引き分け':`🏆 ${g.p[g.s.w]} さんの勝ち！`}</p><p class="sm">${g.s.y}</p>${bd(g,i)}`,on:{}}}});
+function bd(g,i){const S=g.s.S,t=S.t,me=g.over?0:(g.room||g.solo>=0)?i===t:!g.cpu.includes(t),L=me?gen(S):[],P=k=>[25+XY[k][0]*45,25+XY[k][1]*45],pl=!S.r&&S.h[t]>0;let f=PU.sel()===''?-1:+PU.sel();const F=new Set(S.r||pl?[]:L.map(x=>x[0]));if(!F.has(f))f=-1;const T=S.r?[]:pl?L:L.filter(x=>x[0]===f),K=new Set(S.r?L.map(x=>x[0]):[]),W=new Set(ML.filter(m=>S.b[m[0]]&&m.every(k=>S.b[k]===S.b[m[0]])).flat());
+ return h`${seats(g,t,C,k=>S.h[k]?`手もち${S.h[k]}`:cnt(S.b,k+1)+'こ')}${g.over?'':turn(g,t,i,S.r?'相手のコマを1つ取ります':!pl&&cnt(S.b,t+1)===3?'どこへでも飛べます':'')}<svg class="bd" viewBox="0 0 320 320" role="group" aria-label="ナイン・メンズ・モリスの盤"><rect width="320" height="320" fill="#f3e2c0"/><g fill="none" stroke="#78542b" stroke-width="3"><rect x="25" y="25" width="270" height="270"/><rect x="70" y="70" width="180" height="180"/><rect x="115" y="115" width="90" height="90"/><path d="M160 25v90M160 205v90M25 160h90M205 160h90"/></g>
+ ${XY.map((_,k)=>{const[x,y]=P(k),v=S.b[k];return v?h`<g ${F.has(k)?h`data-l="${k}" role="button" tabindex="0" aria-label="${g.p[v-1]}のコマ"`:K.has(k)?h`data-a="m" data-v="${k}" role="button" tabindex="0" aria-label="このコマを取る"`:''}><circle cx="${x}" cy="${y}" r="21" fill="${k===f?'#facc15':K.has(k)?'#ef4444':F.has(k)?'#facc1566':'transparent'}"/><circle cx="${x}" cy="${y+1.5}" r="16" fill="#0005"/><circle cx="${x}" cy="${y}" r="16" fill="${C[v-1]}" stroke="${W.has(k)?'#16a34a':g.s.l.includes(k)?'#1f2328':'#fff'}" stroke-width="3"/>${v===2?h`<circle cx="${x}" cy="${y}" r="6" fill="#fff"/>`:''}${K.has(k)?h`<path d="M${x-7} ${y-7}l14 14m0-14l-14 14" stroke="#7f1d1d" stroke-width="4" stroke-linecap="round"/>`:''}</g>`:h`<circle cx="${x}" cy="${y}" r="6" fill="#78542b"/>`})}
+ ${T.map(m=>{const[x,y]=P(m[1]);return h`<g data-a="m" data-v="${m.join()}" role="button" tabindex="0" aria-label="ここに置く"><circle cx="${x}" cy="${y}" r="21" fill="transparent"/><circle cx="${x}" cy="${y}" r="9" fill="#22c55e" stroke="#fff" stroke-width="2"/></g>`})}</svg>${g.over?'':h`<p class="sm">${S.r?'3つならびました！ ✕の付いたコマから1つ取ります':pl?'緑の丸を押すと、コマを置きます。線の上で3つならべよう':f<0?'動かすコマを押してください':'緑の丸を押すと動きます'}</p>`}`}
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
