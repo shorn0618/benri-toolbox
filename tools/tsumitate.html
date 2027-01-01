@@ -48,6 +48,14 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 .tw tr:last-child td{border-bottom:0}
 .tw tr.click{cursor:pointer}
 .tw tr.me td{background:#ecfdf5;font-weight:700}
+.ans{position:sticky;top:0;z-index:5;background:#ecfdf5;border:2px solid #6ee7b7;border-radius:14px;padding:7px 12px 6px;margin:0 0 8px;box-shadow:0 2px 8px #0000000f}
+.ans .lb{display:flex;align-items:center;gap:6px;font-size:.8rem;color:#475569;font-weight:700}
+.ans .ab{font-size:1.5rem;font-weight:800;color:#047857;line-height:1.3}.ans .ab small{display:inline-block;font-size:.9rem;margin-left:8px;color:var(--text)}.ans .ab.w{font-size:1rem;color:#475569;padding:3px 0}
+.ans .sb{font-size:.86rem;line-height:1.45;color:#334155}.ans .sb:empty{display:none}
+#tx{width:100%;min-height:48px;font-size:16px;margin:0 0 4px}
+.ex{font-size:.8rem;color:var(--sub);margin:0 0 8px;line-height:1.5}
+.cl{display:flex;align-items:center;gap:4px;font-size:.84rem;font-weight:700;color:#475569;margin:8px 0 4px}
+.rg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:0 0 12px}.rg button{min-height:54px;padding:4px 2px;background:var(--card);color:var(--text);border:1px solid var(--line);font-weight:700;font-size:.82rem;line-height:1.35;overflow-wrap:anywhere}.rg button small{display:block;font-weight:400;color:var(--sub);font-size:.76rem}.rg button.on{border:2px solid #059669;background:#ecfdf5}
 </style>
 </head>
 <body>
@@ -56,6 +64,10 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 <div class="h1row"><h1>つみたて投資シミュレーション</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
 <p class="lead">毎月の金額・年利・年数から、将来の金額と増えた分（運用益）を計算します。目標額からの逆算、新NISAの枠、72の法則も！入力内容は送信されません。</p>
 
+<div class="ans" aria-live="polite"><div class="lb"><span id="alb">将来の金額</span> <button type="button" class="i" data-tip="毎年同じ年利で増えたと考えた、計算上のめやすです。実際は増える年もへる年もあり、入れたお金より少なくなることもあります。" aria-label="説明">i</button></div><div class="ab w" id="ab"></div><div class="sb" id="asub"></div></div>
+<input id="tx" type="text" data-nosave autocomplete="off" enterkeyhint="done" maxlength="120" aria-label="毎月の金額と年数を書く" placeholder="例: 毎月3万 20年">
+<p class="ex">「20年で1000万」と書くと、毎月いくらかを計算します。「5%」「最初に50万」も続けて書けます。</p>
+<div id="rg"></div>
 <div class="tabs" role="tablist">
   <button type="button" id="t-1" data-t="1" class="on">将来いくら？<br><small>毎月の金額から</small></button>
   <button type="button" id="t-2" data-t="2">毎月いくら？<br><small>目標額から逆算</small></button>
@@ -129,6 +141,7 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 <div class="ad">広告スペース</div>
 <section class="guide">
 <h2>使い方</h2>
+<p>上のらんに「<b>毎月3万 20年</b>」と書くと、年利が0%・1%・3%・5%・7%のときの将来の金額が、ならんで出ます。<mark class="k">年利は先に決められるものではないので、1つの数字だけでなく幅で見る</mark>のがおすすめです。「<b>20年で1000万</b>」のように目標を書けば、それぞれの年利で毎月いくら必要かがわかります。年利のボタンを押すと、その年利のグラフと表が下に出ます。</p>
 <p>このツールは、毎月一定の金額を投資信託などで<mark class="t">つみたて投資</mark>したときに、将来いくらになるかを計算します。「将来いくら？」のタブで<b>毎月の積立額</b>・<b>積み立てる年数</b>・<b>想定の年利</b>を入れると、将来の金額と、自分で入れたお金（<mark class="t">元本</mark>）、増えた分（<mark class="t">運用益</mark>）が出ます。1年ごとの表とグラフで、増え方の変化も見られます。</p>
 <p>つみたて投資では、増えた分にもまた利息がつく<mark class="t">複利</mark>の効果で、年数が長いほど運用益がふくらみます。たとえば毎月3万円を年利5%で20年つみ立てると、元本720万円に対して約1,233万円になる計算です。<mark class="k">ただし、実際の値動きは毎年ちがい、元本を下回ることもあります。</mark>ここでの計算は、年利÷12を毎月の利率として月末に積み立てる「毎月複利」のめやすで、手数料や税金は入れていません。</p>
 <p><mark class="t">新NISA</mark>は、投資で増えた分に税金（ふつうは20.315%）がかからない制度です。<b>つみたて投資枠は1年120万円</b>（毎月10万円）、成長投資枠と合わせて1年360万円まで、<b>一生で入れられる合計は1,800万円</b>（2026年12月時点）です。<mark class="k">枠は「入れた元本」で数えるので、増えた分は1,800万円に入りません。</mark>このツールでは、積立額がつみたて投資枠に収まるか、何年で生涯の枠に届くかもわかります。なお、未成年向けの「こどもNISA」が2027年1月から始まる予定です。制度は変わることがあるので、最新の情報は金融庁や証券会社のページで確認してください。</p>
@@ -138,7 +151,7 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 </main>
 <dialog id="howto" class="help">
   <h2>かんたん使い方</h2>
-  <ol><li>上のタブで「将来いくら？」「毎月いくら？」「72の法則」を選びます。</li><li>毎月の金額・年数・想定の年利などを入れます（ボタンでもOK）。</li><li>将来の金額と元本・運用益、1年ごとの表とグラフが出ます。</li></ol>
+  <ol><li>「毎月3万 20年」か「20年で1000万」のように書きます。</li><li>年利ごとの金額がならぶので、見たい年利を押します。</li><li>将来の金額と元本・運用益、1年ごとの表とグラフが出ます。</li></ol>
   <div class="tips">💡 年利は「平均でこのくらい」のめやすです。1%・3%・5%などで、いくつかくらべてみるのがおすすめです。</div>
   <button class="close">閉じる</button>
 </dialog>
@@ -185,7 +198,8 @@ function table(rows,M){let h='<thead><tr><th>年</th><th>元本</th><th>運用�
   const show=rows.length>40?rows.filter((r,k)=>k<10||(k+1)%5===0||k===rows.length-1):rows;
   show.forEach(r=>{h+=`<tr><td>${Number.isInteger(r.y)?r.y:Math.round(r.y*10)/10}年後</td><td>${man(r.p)}</td><td>${man(r.v-r.p)}</td><td><b>${man(r.v)}</b></td></tr>`});
   $('tbl').innerHTML=h+'</tbody>'}
-function calc(){$('msg').textContent='';$('sec1').hidden=tab==='3';$('warn').hidden=false;
+function calc(){calc0();top1()}
+function calc0(){$('msg').textContent='';$('sec1').hidden=tab==='3';$('warn').hidden=false;
   if(tab==='1'){$('r-lb').textContent='将来の金額';$('r-i').dataset.tip='毎月の金額を、想定の年利で毎月複利で運用したときの、最後の金額（評価額）のめやすです。';
     $('h-tt').textContent='1年ごとの表';$('h-ti').dataset.tip='1年ごとの元本・運用益・合計（評価額）です。40年をこえると5年ごとにまとめます。';
     setL([['元本','自分で入れたお金の合計です（最初の金額＋毎月の金額×月数）。'],['運用益','年利で増えた分です（将来の金額−元本）。'],['増えた割合','将来の金額が、元本の何倍・何%増しになったかです。'],['課税口座なら税金','NISAではなく、ふつうの口座（特定口座など）で最後にまとめて売ったとき、運用益にかかる税金20.315%のめやすです。NISAならこの分が非課税になります。']]);
@@ -241,6 +255,35 @@ $('tbl').addEventListener('click',e=>{const r=e.target.closest('tr[data-r]');if(
 setTimeout(()=>{const P={1:['m1','y1','r1','a1'],2:['g2','y2','r2','a2'],3:['r3','n3']};
   if(!touched(P[1])&&!document.querySelector('.tabs button.on:not(#t-1)')){for(const t of ['2','3'])if(touched(P[t])){show(t);break}}},0);
 window.btShare=()=>{if($('r-big').textContent==='—')return'';return `${$('r-lb').textContent}：${$('r-big').textContent}\n${$('r-sub').textContent}`};
+// ---- 1行で書く・年利ごとの答え ----
+function setV(id,v){const e=$(id);e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}))}
+function RD(raw){let t=String(raw).normalize('NFKC').replace(/(\d),(?=\d{3})/g,'$1').replace(/[、。,]/g,' '),m;const o={};
+  const cut=()=>{t=t.replace(m[0],' ')},K={億:1e8,万:1e4,千:1e3},N='(\\d+(?:\\.\\d+)?)\\s*(?:(億|万|千)(?:(\\d+)(万|千)?)?)?\\s*円?',v=()=>Math.round(m[1]*(K[m[2]]||1)+(m[3]?m[3]*(K[m[4]]||1):0));
+  if(m=t.match(/(?:年利|利回り|利率|金利)?\s*(\d+(?:\.\d+)?)\s*(?:%|パーセント)/)){o.r=+m[1];cut()}else if(m=t.match(/(?:年利|利回り)\s*(\d+(?:\.\d+)?)/)){o.r=+m[1];cut()}
+  if(m=t.match(/(\d+)\s*年(?:間|後)?(?:に|で)?/)){o.y=+m[1];cut()}
+  if(m=t.match(/(?:今|現在)?\s*(\d+)\s*歳\s*(?:から|〜|~)\s*(\d+)\s*歳(?:まで)?(?:に|で)?/)){if(+m[2]>+m[1])o.y=m[2]-m[1];cut()}
+  if(m=t.match(new RegExp('(?:最初に?|はじめに|初めに|元手|今ある|すでに|今)(?:は|が)?\\s*'+N))){o.a=v();cut()}
+  if(m=t.match(new RegExp('(?:毎月|月々|月に?|つみたて|積立)(?:は|が)?\\s*'+N))){o.m=v();cut()}
+  if(m=t.match(new RegExp('(?:^|[^\\d])'+N))){const x=v();if(o.m==null&&x<=300000&&!/目標|貯|ため|ほしい|欲しい/.test(t))o.m=x<1000&&!m[2]?null:x;else o.g=x}
+  if(o.m===null)delete o.m;return o}
+function read(){const o=RD($('tx').value);let t=o.g!=null&&o.m==null?'2':o.m!=null?'1':tab==='3'&&o.y!=null?'1':tab;
+  if(t==='3'){if(o.r!=null)setV('r3',o.r);return}
+  const M={g:'g2',y:'y'+t,r:'r'+t,a:'a'+t,m:'m1'};for(const k in M)if(o[k]!=null&&!(k==='g'&&t==='1')&&!(k==='m'&&t==='2'))setV(M[k],o[k]);if(t!==tab)show(t)}
+$('tx').addEventListener('input',e=>{if(!e.isComposing)read()});$('tx').addEventListener('compositionend',()=>setTimeout(read,0));
+$('tx').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){read();$('tx').blur()}});
+// 目標まで、毎月いくらか（calc と同じ式）
+function needM(G,A,r,n){const i=r/100/12,grow=i?A*Math.pow(1+i,n):A;return grow>=G?0:Math.ceil(i?(G-grow)*i/(Math.pow(1+i,n)-1):(G-A)/n)}
+const RS=[0,1,3,5,7];
+function top1(){const a=$('ab'),sb=$('asub'),rg=$('rg');const set=(l,h,s,w)=>{$('alb').textContent=l;a.className='ab'+(w?' w':'');a.innerHTML=h;sb.textContent=s||''};
+  if(tab==='3'){rg.innerHTML='';const r=num('r3');return r&&r<=100?set('お金が2倍になるまで',`約${Math.round(72/r*10)/10}年`,`年利${r}%のとき（72÷${r}）`):set('お金が2倍になるまで','年利を入れると、ここに出ます','',1)}
+  const one=tab==='1',Y=num('y'+tab),r=num('r'+tab),A=num('a'+tab),M=num('m1'),G=num('g2'),n=Math.round(Y*12),rt=$('r'+tab).value.trim()!=='',L=one?'将来の金額':'毎月の積立額';
+  const good=Y&&Y<=60&&(one?M||A:G);
+  if(!good){rg.innerHTML='';return set(L,Y>60?'年数は60年までにしてください':one?(M||A?'何年つみ立てるかを書いてください':'毎月の金額と年数を書くと、ここに出ます'):(G?'何年後にほしいかを書いてください':'目標の金額と年数を書くと、ここに出ます'),'',1)}
+  const val=x=>one?fv(M,A,x,n):needM(G,A,x,n),f=x=>one?man(val(x)):yen(val(x)),p=A+M*n;
+  rg.innerHTML=`<div class="cl">年利がちがうと <button type="button" class="i" data-tip="同じ条件で、年利だけを変えたときの金額です。押すと、その年利のグラフと表が下に出ます。どの年利になるかは、だれにもわかりません。" aria-label="説明">i</button></div><div class="rg">`+RS.map(x=>`<button type="button" data-r="${x}"${rt&&x===r?' class="on" aria-pressed="true"':''}><small>${x}%</small>${f(x).replace('円','')}</button>`).join('')+'</div>';
+  if(!rt)return set(L,one?`${man(fv(M,A,1,n))}〜${man(fv(M,A,5,n))}`:`${yen(needM(G,A,5,n))}〜${yen(needM(G,A,1,n))}`,one?`年利1%〜5%のとき。入れるお金は${man(p)}です`:`年利5%〜1%のとき。${Y}年で${man(G)}`);
+  one?set(L,`約${f(r)}`,`入れるお金 ${man(p)}＋増えた分 ${man(fv(M,A,r,n)-p)}（年利${r}%・${Y}年）`):set(L,`毎月 ${f(r)}`,`${Y}年で${man(G)}（年利${r}%）。増えなければ毎月${yen(needM(G,A,0,n))}`)}
+$('rg').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b)setV('r'+tab,b.dataset.r)});
 show('1');
 </script>
 <script src="../common.js"></script>
