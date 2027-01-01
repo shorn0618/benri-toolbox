@@ -50,14 +50,34 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 #e-out{font-size:.92rem;line-height:1.7;margin:8px 0 0}
 .tips2{margin:10px 0 0;padding-left:1.2em;font-size:.9rem;line-height:1.7}
 .tips2:empty{display:none}
+main p.lead{margin:0 0 6px}
+.res.top{position:sticky;top:0;z-index:5;background:#fdf2f8;border:2px solid #f9a8d4;padding:7px 12px 6px;margin:0 0 8px;box-shadow:0 2px 8px #0000000f}
+.res.top .big{font-size:1.55rem;line-height:1.25}.res.top .big.w{font-size:1rem;color:#475569;padding:3px 0}.res.top .sub{margin:2px 0 0;font-size:.85rem;line-height:1.5}.res.top .sub:empty{display:none}.res.top .sub br{display:none}
+.one{margin:0 0 8px}.one .lbl{margin-bottom:3px}.one input{width:100%;box-sizing:border-box;min-height:50px;font-size:1.1rem;border:2px solid #f9a8d4;border-radius:12px;padding:8px 12px;background:#fff}
+.one .got{font-size:.82rem;color:#be185d;font-weight:700;margin:3px 2px 0;line-height:1.5}.one .got:empty{display:none}
+.res.top .g3{margin:3px 0 0}.res.top .g3 div{padding:0}.res.top .g3>div{padding:4px}.res.top .g3 .v{font-size:1.3rem;line-height:1.2}.res.top .cp{background:#fff}
+#more{grid-column:1/-1;border-top:1px dashed var(--line);padding-top:6px}#more summary{cursor:pointer;font-weight:700;color:var(--accent);padding:6px 0;min-height:32px}
+.rs2{margin:0 0 12px}.rs2 .sub{font-size:.88rem;line-height:1.7;margin:6px 0 0}
+.lg{list-style:none;margin:8px 0;padding:0}.lg li{display:flex;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:3px 0;font-size:.9rem}.lg span{flex:1;min-width:0;overflow-wrap:anywhere}.lg small{color:var(--sub)}.lg button{flex:none;min-width:44px;min-height:40px;padding:0;background:none;border:0;color:#64748b}
+#day .n{font-weight:800;font-size:1.05rem;color:#be185d}#und[hidden]{display:none}#und{padding:6px 14px;font-size:.85rem}
+@media(max-width:350px){.res.top .g3 .c{font-size:.66rem}.res.top .g3 .k{font-size:.7rem}}
 </style>
 </head>
 <body>
 <header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
 <main>
 <div class="h1row"><h1>PFCバランスの計算</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
-<p class="lead">1日の目標カロリーと、たんぱく質（P）・脂質（F）・炭水化物（C）の割合から、それぞれ何gとればいいかを出します。食事摂取基準の目標量とのくらべ、1食ごとの量もわかります。入力内容は送信されません。</p>
+<p class="lead">「1800kcal 減量」と書くだけで、たんぱく質・脂質・炭水化物が1日何gかわかる！</p>
 
+<div class="res top" id="res"><div class="lb">1日にとる量 <button type="button" class="i" data-tip="目標カロリー×それぞれの%÷1gのカロリー（たんぱく質・炭水化物は4kcal、脂質は9kcal）で出した、1日の量のめやすです。1g未満は四捨五入しています。" aria-label="説明">i</button></div>
+  <div class="g3">
+    <div class="cp"><div class="k">P たんぱく質</div><div class="v" id="gp">—</div><div class="c" id="kp"></div></div>
+    <div class="cf"><div class="k">F 脂質</div><div class="v" id="gf">—</div><div class="c" id="kf"></div></div>
+    <div class="cc"><div class="k">C 炭水化物</div><div class="v" id="gc">—</div><div class="c" id="kc"></div></div>
+  </div>
+</div>
+<div class="one"><div class="lbl"><label for="tx">1行で書く</label> <button type="button" class="i" data-tip="カロリーと、どんな割合にしたいかを書きます。「1800 減量」「2200kcal たんぱく質多め 60kg 男 20歳」「2000 P30 F20 C50」「2000 3:2:5」もOK。割合を書かなければ「ふつう」で計算します。" aria-label="説明">i</button></div>
+<input id="tx" data-nosave type="text" autocomplete="off" enterkeyhint="done" maxlength="100" placeholder="例: 1800kcal 減量"><div class="got" id="got" aria-live="polite"></div></div>
 <p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
 
 <div class="opts">
@@ -65,12 +85,6 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
     <div class="tm vu"><input id="kcal" type="number" inputmode="numeric" min="0" step="1" placeholder="例: 2000"><span>kcal</span></div>
     <div class="quick" data-for="kcal"><button type="button" data-v="1600">1600</button><button type="button" data-v="1800">1800</button><button type="button" data-v="2000">2000</button><button type="button" data-v="2200">2200</button><button type="button" data-v="2500">2500</button></div>
     <p class="hint"><a href="kiso-taisha.html">基礎代謝・消費カロリー計算</a>で自分のめやすを出せます。</p></div>
-  <div><div class="lbl"><label for="wt">体重</label> <button type="button" class="i" data-tip="今の体重です。体重1kgあたり何gのたんぱく質をとるか（g/kg）を出すのに使います。入れなくても計算できます。" aria-label="説明">i</button></div>
-    <div class="tm vu"><input id="wt" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 60"><span>kg</span></div></div>
-  <div><div class="lbl"><label for="age">年齢</label> <button type="button" class="i" data-tip="食事摂取基準の目標量（PFCの%の範囲）は年齢でちがいます。たんぱく質は、49歳までは13〜20%、50〜64歳は14〜20%、65歳以上は15〜20%です。" aria-label="説明">i</button></div>
-    <select id="age" style="max-width:18em"><option value="1">1〜49歳</option><option value="2">50〜64歳</option><option value="3">65〜74歳</option><option value="4">75歳以上</option></select></div>
-  <div><div class="lbl"><label for="sex">性別</label> <button type="button" class="i" data-tip="たんぱく質の「推奨量」（ほとんどの人が足りる1日の量）とくらべるのに使います。18歳以上の男性は65g（65歳以上は60g）、女性は50gです。" aria-label="説明">i</button></div>
-    <select id="sex" style="max-width:18em"><option value="m">男性</option><option value="f">女性</option><option value="n">くらべない・17歳以下</option></select></div>
   <div style="grid-column:1/-1"><div class="lbl">PFCバランス（%） <button type="button" class="i" data-tip="1日のカロリーのうち、たんぱく質（P）・脂質（F）・炭水化物（C）から何%とるかです。3つの合計が100%になるように入れます。下のボタンで、よく使われる割合を入れられます。" aria-label="説明">i</button></div>
     <div class="pct3">
       <div><p class="nm" style="color:#be185d">たんぱく質 <button type="button" class="i" data-tip="肉・魚・卵・大豆・乳製品に多い、筋肉や体をつくる栄養素です。1gで4kcalです。" aria-label="説明">i</button></p><div class="tm"><input id="pp" type="number" inputmode="decimal" min="0" max="100" step="any" placeholder="15"><span>%</span></div></div>
@@ -86,21 +100,21 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
       <button type="button" data-p="20,30,50">糖質ひかえめ</button>
     </div>
     <p class="hint">ボタンはよく使われる割合の例です。たんぱく質25%は食事摂取基準の目標量（20%まで）より多めです。</p></div>
+  <details id="more"><summary>体重・年齢・食事の回数も入れる</summary><div class="opts" style="margin:6px 0 0">
+  <div><div class="lbl"><label for="wt">体重</label> <button type="button" class="i" data-tip="今の体重です。体重1kgあたり何gのたんぱく質をとるか（g/kg）を出すのに使います。入れなくても計算できます。" aria-label="説明">i</button></div>
+    <div class="tm vu"><input id="wt" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 60"><span>kg</span></div></div>
+  <div><div class="lbl"><label for="age">年齢</label> <button type="button" class="i" data-tip="食事摂取基準の目標量（PFCの%の範囲）は年齢でちがいます。たんぱく質は、49歳までは13〜20%、50〜64歳は14〜20%、65歳以上は15〜20%です。" aria-label="説明">i</button></div>
+    <select id="age" style="max-width:18em"><option value="1">1〜49歳</option><option value="2">50〜64歳</option><option value="3">65〜74歳</option><option value="4">75歳以上</option></select></div>
+  <div><div class="lbl"><label for="sex">性別</label> <button type="button" class="i" data-tip="たんぱく質の「推奨量」（ほとんどの人が足りる1日の量）とくらべるのに使います。18歳以上の男性は65g（65歳以上は60g）、女性は50gです。" aria-label="説明">i</button></div>
+    <select id="sex" style="max-width:18em"><option value="m">男性</option><option value="f">女性</option><option value="n">くらべない・17歳以下</option></select></div>
   <div><div class="lbl"><label for="meals">1日の食事の回数</label> <button type="button" class="i" data-tip="1日の量を何回の食事に分けるかです。1食ごとの量の表に使います。" aria-label="説明">i</button></div>
     <select id="meals" style="max-width:18em"><option value="2">2回</option><option value="3" selected>3回</option><option value="4">4回</option><option value="5">5回</option><option value="6">6回</option></select></div>
   <div><div class="lbl"><label for="dist">分け方</label> <button type="button" class="i" data-tip="1日の量の分け方です。「同じ量」は全部の食事を同じに、「夕食を多め」は最後の食事を多く・最初の食事を少なめにします（3回なら朝3：昼3：夕4）。" aria-label="説明">i</button></div>
     <select id="dist" style="max-width:18em"><option value="eq">同じ量</option><option value="late">夕食を多め</option><option value="early">朝食を多め</option></select></div>
+  </div></details>
 </div>
 
-<div class="res" id="res"><div class="lb">1日にとる量 <button type="button" class="i" data-tip="目標カロリー×それぞれの%÷1gのカロリー（たんぱく質・炭水化物は4kcal、脂質は9kcal）で出した、1日の量のめやすです。1g未満は四捨五入しています。" aria-label="説明">i</button></div>
-  <div class="g3">
-    <div class="cp"><div class="k">P たんぱく質</div><div class="v" id="gp">—</div><div class="c" id="kp"></div></div>
-    <div class="cf"><div class="k">F 脂質</div><div class="v" id="gf">—</div><div class="c" id="kf"></div></div>
-    <div class="cc"><div class="k">C 炭水化物</div><div class="v" id="gc">—</div><div class="c" id="kc"></div></div>
-  </div>
-  <div class="bar" id="bar"></div>
-  <div class="sub" id="r-sub"></div>
-</div>
+<div class="rs2"><div class="bar" id="bar"></div><div class="sub" id="r-sub"></div></div>
 <p id="msg" aria-live="polite"></p>
 
 <div class="stats">
@@ -116,8 +130,9 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 <h2 class="sub">1食ごとの量 <button type="button" class="i" data-tip="1日の量を、選んだ回数と分け方で分けたものです。1g未満は四捨五入しているので、合計が1日の量と1gずれることがあります。" aria-label="説明">i</button></h2>
 <div class="tw"><table><thead><tr><th>食事</th><th>カロリー</th><th>P</th><th>F</th><th>C</th></tr></thead><tbody id="tm"></tbody></table></div>
 
-<h2 class="sub">食べた量からPFCバランスを出す <button type="button" class="i" data-tip="栄養成分表示やアプリの記録に書いてある、たんぱく質・脂質・炭水化物のgを入れると、カロリーとPFCの%を出します。1食分でも1日分でも使えます。" aria-label="説明">i</button></h2>
+<h2 class="sub" id="eat">食べた量からPFCバランスを出す <button type="button" class="i" data-tip="栄養成分表示やアプリの記録に書いてある、たんぱく質・脂質・炭水化物のgを入れると、カロリーとPFCの%を出します。1食分でも1日分でも使えます。" aria-label="説明">i</button></h2>
 <div class="box opts" style="margin:0">
+  <div class="one" style="grid-column:1/-1;margin:0"><div class="lbl"><label for="et">食べたものを書く・貼る</label> <button type="button" class="i" data-tip="「サラダチキン P24 F2 C1」のように書くか、栄養成分表示の文「たんぱく質24.1g 脂質1.9g 炭水化物0.3g」をそのまま貼ります。名前はなくてもOKです。" aria-label="説明">i</button></div><input id="et" data-nosave type="text" autocomplete="off" enterkeyhint="done" maxlength="300" placeholder="例: サラダチキン P24 F2 C1"></div>
   <div style="grid-column:1/-1"><div class="pct3">
     <div><p class="nm" style="color:#be185d">たんぱく質 <button type="button" class="i" data-tip="食べたもののたんぱく質の合計（g）です。" aria-label="説明">i</button></p><div class="tm"><input id="ep" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 25"><span>g</span></div></div>
     <div><p class="nm" style="color:#a16207">脂質 <button type="button" class="i" data-tip="食べたものの脂質の合計（g）です。" aria-label="説明">i</button></p><div class="tm"><input id="ef" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 20"><span>g</span></div></div>
@@ -125,8 +140,11 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
   </div>
   <div class="bar" id="e-bar"></div>
   <p id="e-out">gを入れると、ここにカロリーとPFCの%が出ます。</p>
-  <p id="e-msg" aria-live="polite"></p></div>
+  <p id="e-msg" aria-live="polite"></p>
+  <button type="button" id="e-add">今日の記録に足す</button></div>
 </div>
+<h2 class="sub">今日食べたもの <button type="button" class="i" data-tip="「今日の記録に足す」で入れた分の合計と、1日の量までののこりです。朝4時に新しい日になります。記録はこの端末の中だけに残ります。" aria-label="説明">i</button></h2>
+<div class="box" id="day"><div class="n" id="d-n"></div><div id="d-s"></div><ul class="lg" id="d-l"></ul><button type="button" class="ghost" id="und" hidden>もどす</button></div>
 <ul class="tips2" id="tips"></ul>
 
 <div class="ad">広告スペース</div>
@@ -141,7 +159,7 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 </main>
 <dialog id="howto" class="help">
   <h2>かんたん使い方</h2>
-  <ol><li>1日の目標カロリーを入れます（わからないときは基礎代謝の計算で出せます）。</li><li>たんぱく質・脂質・炭水化物の%を入れるか、ボタンで選びます。</li><li>1日に何gとればいいか、1食ごとの量、食事摂取基準とのくらべが出ます。</li></ol>
+  <ol><li>「1800kcal 減量」のように1行で書くか、下のカロリーと割合のボタンを押します（カロリーがわからないときは基礎代謝の計算で出せます）。</li><li>食べたものを「サラダチキン P24 F2 C1」と書いて「今日の記録に足す」を押すと、のこりが出ます。</li><li>1日に何gとればいいか、1食ごとの量、食事摂取基準とのくらべが出ます。</li></ol>
   <div class="tips">💡 栄養成分表示のgを下の欄に入れると、その食べもののPFCバランスもわかります。</div>
   <button class="close">閉じる</button>
 </dialog>
@@ -222,7 +240,7 @@ function eat(){$('e-msg').textContent='';
   $('e-out').innerHTML=`カロリー <b>${fi(k)}kcal</b>（${f1(p)}×4＋${f1(f)}×9＋${f1(c)}×4）<br>たんぱく質 <b>${f1(P)}%</b>（${J(P,PLO[age],20)}）・脂質 <b>${f1(F)}%</b>（${J(F,20,30)}）・炭水化物 <b>${f1(C)}%</b>（${J(C,50,65)}）`
     +(last?`<br>1日の目標（${fi(last.K)}kcal）の <b>${fi(k/last.K*100)}%</b>。のこりは たんぱく質${fi(Math.max(0,last.gp-p))}g・脂質${fi(Math.max(0,last.gf-f))}g・炭水化物${fi(Math.max(0,last.gc-c))}g です。`:'');
   if(last&&k>last.K)$('e-msg').textContent='1日の目標カロリーをこえています。';}
-document.querySelector('main').addEventListener('input',e=>{if(e.target.closest('.opts')){calc();eat()}});
+document.querySelector('main').addEventListener('input',e=>{if(e.target.closest('.opts')){calc();eat();day()}});
 document.querySelector('main').addEventListener('change',e=>{if(e.target.tagName==='SELECT'&&e.target.closest('.opts')){calc();eat()}});
 const fire=el=>{el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}))};
 document.querySelectorAll('.quick[data-for]').forEach(q=>q.addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b)return;
@@ -230,9 +248,52 @@ document.querySelectorAll('.quick[data-for]').forEach(q=>q.addEventListener('cli
 $('pre').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(!b)return;
   const v=b.dataset.p.split(',');['pp','pf','pc'].forEach((id,i)=>{$(id).value=v[i]});fire($('pc'))});
 $('sum').addEventListener('click',e=>{if(e.target.id!=='fix')return;$('pc').value=Math.round((100-num('pp')-num('pf'))*10)/10;fire($('pc'))});
+// 1行の文 → らん
+const SP='(?:(?:は|が|を|:|=|\\s)*)',NUM='(\\d+(?:\\.\\d+)?)',nk=s=>s.normalize('NFKC').replace(/(\d),(?=\d{3}(?!\d))/g,'$1').replace(/[、，。]/g,' ');
+const gr=(x,w)=>{const m=x.match(new RegExp('(?:'+w+')'+SP+NUM,'i'));return m?+m[1]:null};
+const WP='たんぱく質|タンパク質|蛋白質|たんぱく|タンパク|プロテイン|(?<![a-z])P',WF='脂質|(?<![a-z])F',WC='炭水化物|(?<![a-z])C(?!al)';
+const PR=[[/糖質|炭水化物.{0,2}(?:少|ひかえ|控え)|ロカボ/,'20,30,50','糖質ひかえめ'],[/脂質|ローファット|油/,'20,20,60','脂質ひかえめ'],[/減量|筋トレ|ダイエット|やせ|痩せ/,'25,20,55','減量・筋トレ'],[/たんぱく|タンパク|蛋白|高たん/,'20,25,55','たんぱく質多め']];
+function rd(s){let x=nk(s),o={};const eat=(re,f)=>{x=x.replace(re,(...a)=>{f(...a);return' '})};
+  const p=gr(x,WP),f=gr(x,WF),c=gr(x,WC);if([p,f,c].filter(v=>v!==null).length>1){o.p=[p||0,f||0,c===null?Math.max(0,100-p-f):c];x=x.replace(new RegExp('(?:'+[WP,WF,WC].join('|')+')'+SP+NUM+'\\s*%?','gi'),' ')}
+  eat(new RegExp(NUM+'\\s*(?:対|[:：])\\s*'+NUM+'\\s*(?:対|[:：])\\s*'+NUM),(m,a,b,c)=>{const t=+a+ +b+ +c;if(t)o.p=[a,b,c].map(v=>Math.round(v/t*1000)/10)});
+  eat(new RegExp(NUM+'\\s*(?:k?cal|キロカロリー|カロリー)','i'),(m,a)=>o.k=+a);eat(new RegExp('カロリー'+SP+NUM),(m,a)=>o.k=+a);
+  eat(new RegExp(NUM+'\\s*(?:kg|キロ)','i'),(m,a)=>o.w=+a);eat(/(\d{1,3})\s*[歳才]/,(m,a)=>o.a=+a);eat(/([2-6])\s*(?:食|回)/,(m,a)=>o.n=a);eat(/男|女/,m=>o.s=m);
+  if(!o.k)eat(/(\d{3,5})/,(m,a)=>o.k=+a);
+  if(!o.p){const q=PR.find(r=>r[0].test(x));o.p=(q?q[1]:'15,25,60').split(',').map(Number);o.pn=q?q[2]:'ふつう'}return o}
+let own=false;const sets=(id,v)=>{const el=$(id);if(el.value===String(v))return;el.value=v;own=true;fire(el);own=false};
+$('tx').addEventListener('input',()=>{const s=$('tx').value;if(!s.trim()){$('got').textContent='';return}const o=rd(s);
+  if(!o.k){$('got').textContent='「1800kcal 減量」のように、1日のカロリーも書いてください。';return}
+  sets('kcal',o.k);['pp','pf','pc'].forEach((id,i)=>sets(id,o.p[i]));if(o.w)sets('wt',o.w);if(o.a)sets('age',o.a>=75?4:o.a>=65?3:o.a>=50?2:1);if(o.a&&o.a<18)sets('sex','n');else if(o.s)sets('sex',o.s==='男'?'m':'f');if(o.n)sets('meals',o.n);
+  if(o.w||o.a||o.s||o.n)$('more').open=true;
+  $('got').textContent='読みとり: '+[fi(o.k)+'kcal',(o.pn?o.pn+' ':'')+o.p.map(f1).join('：'),o.w?o.w+'kg':'',o.a?o.a+'歳':'',o.s||'',o.n?o.n+'食':''].filter(Boolean).join('・')});
+// らんやボタンで変えたら、上の文は消す
+document.querySelector('main').addEventListener('input',e=>{if(own)return;const t=e.target;if(['ep','ef','ec'].includes(t.id))$('et').value='';else if(t.closest('.opts')&&t.id!=='et'){$('tx').value='';$('got').textContent=''}});
+// 食べたもの
+function rdE(s){const x=nk(s),p=gr(x,WP),f=gr(x,WF);let c=gr(x,WC);if(c===null){const a=gr(x,'(?<!低)糖質'),b=gr(x,'食物繊維');if(a!==null)c=a+(b||0)}
+  const i=x.search(new RegExp(WP+'|'+WF+'|'+WC+'|糖質|エネルギー|熱量|栄養成分|\\d+\\s*k?cal','i'));return{p,f,c,n:(i>0?x.slice(0,i):'').trim().slice(0,30)}}
+let en='';
+$('et').addEventListener('input',()=>{const o=rdE($('et').value);en=o.n;own=true;[['ep',o.p],['ef',o.f],['ec',o.c]].forEach(a=>{$(a[0]).value=a[1]===null?'':Math.round(a[1]*10)/10});fire($('ep'));own=false;
+  if($('et').value.trim()&&o.p===null&&o.f===null&&o.c===null)$('e-out').textContent='「P24 F2 C1」のように、gの数字も書いてください。'});
+const KEY='benri-pfc-v1',dk=()=>{const d=new Date(Date.now()-4*36e5);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+let L=[],U=null;const memoOff=()=>{try{return localStorage.getItem('bt-memo-off')==='1'}catch(e){return false}};
+const rl=()=>{try{const s=JSON.parse(localStorage.getItem(KEY));L=s&&s.d===dk()&&Array.isArray(s.l)&&!memoOff()?s.l:[]}catch(e){L=[]}};
+let D=dk();const sv=()=>{if(memoOff())return;try{localStorage.setItem(KEY,JSON.stringify({d:dk(),l:L}))}catch(e){}};
+function day(){if(D!==dk()){D=dk();L=[];U=null;$('und').hidden=true}
+  const s=k=>L.reduce((a,x)=>a+x[k],0),p=s('p'),f=s('f'),c=s('c'),kc=p*4+f*9+c*4;
+  $('d-n').textContent=L.length?`${fi(kc)}kcal（P ${f1(p)}g・F ${f1(f)}g・C ${f1(c)}g）`:'まだ記録がありません。';
+  const r=(n,g,v)=>g-v>=-.5?`${n} あと${fi(Math.max(0,g-v))}g`:`${n} ${fi(v-g)}gオーバー`;
+  $('d-s').textContent=!L.length?'':last&&last.p+last.f+last.c?[r('たんぱく質',last.gp,p),r('脂質',last.gf,f),r('炭水化物',last.gc,c)].join('、'):'上で1日の量を出すと、のこりも出ます。';
+  $('d-l').innerHTML=L.map((x,i)=>`<li><span>${x.n.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';')||'名前なし'} <small>${fi(x.p*4+x.f*9+x.c*4)}kcal・P${f1(x.p)} F${f1(x.f)} C${f1(x.c)}</small></span><button type="button" data-x="${i}" aria-label="この記録を消す">✕</button></li>`).join('')}
+const keep=()=>{U=L.slice();$('und').hidden=false};
+$('e-add').addEventListener('click',()=>{const p=num('ep'),f=num('ef'),c=num('ec');if(!p&&!f&&!c){$('e-msg').textContent='gを入れてから押してください。';return}
+  day();keep();L.push({n:$('et').value?en:'',p,f,c});sv();['et','ep','ef','ec'].forEach(i=>$(i).value='');own=true;fire($('ep'));own=false;day()});
+$('d-l').addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;keep();L.splice(+b.dataset.x,1);sv();day()});
+$('und').addEventListener('click',()=>{if(!U)return;L=U;U=null;$('und').hidden=true;sv();day()});
+rl();
 window.btShare=()=>{if(!last)return'';return `PFCバランス（${fi(last.K)}kcal）：たんぱく質${fi(last.gp)}g（${f1(last.p)}%）・脂質${fi(last.gf)}g（${f1(last.f)}%）・炭水化物${fi(last.gc)}g（${f1(last.c)}%）`};
-calc();eat();
-window.addEventListener('load',()=>{calc();eat()});
+calc();eat();day();
+window.addEventListener('load',()=>{calc();eat();day();if($('wt').value||$('age').value!=='1'||$('sex').value!=='m'||$('meals').value!=='3'||$('dist').value!=='eq')$('more').open=true});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)day()});
 </script>
 <script src="../common.js"></script>
 </body>
