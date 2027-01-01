@@ -7,6 +7,12 @@
 <meta name="description" content="封筒の種類と重さ（またはA4の枚数）から、郵便料金がわかる無料ツール。定形・定形外・はがき、速達・特定記録・簡易書留に対応。家にある古い切手でぴったりにする組み合わせも計算。2026年12月に確認した料金です。">
 <link rel="stylesheet" href="../style.css">
 <style>
+main p.lead{margin:0 0 6px}
+.res.top{position:sticky;top:0;z-index:5;background:#eff6ff;border:2px solid #93c5fd;padding:7px 12px 6px;margin:0 0 8px;box-shadow:0 2px 8px #0000000f}
+.res.top .big{font-size:1.55rem;line-height:1.25}.res.top .big.w{font-size:1rem;color:#475569;padding:3px 0}.res.top .sub{margin:2px 0 0;font-size:.85rem;line-height:1.5}.res.top .sub:empty{display:none}.res.top .sub br{display:none}
+.one{margin:0 0 8px}.one .lbl{margin-bottom:3px}.one input{width:100%;box-sizing:border-box;min-height:50px;font-size:1.1rem;border:2px solid #93c5fd;border-radius:12px;padding:8px 12px;background:#fff}
+.one .got{font-size:.82rem;color:#1e40af;font-weight:700;margin:3px 2px 0;line-height:1.5}.one .got:empty{display:none}
+.res.top .lb{font-size:.82rem}.pq button{flex:1;min-width:44px;min-height:42px}.pq button.on{background:#1d4ed8;color:#fff}
 .lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
 .note{font-size:.85rem;color:var(--sub)}
 .opts>div{min-width:0}
@@ -57,7 +63,10 @@ main [hidden]{display:none!important}#en{display:grid;gap:10px}.ck{display:flex;
 <header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
 <main>
 <div class="h1row"><h1>郵便料金・切手代の計算</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
-<p class="lead">封筒と重さから、いくらの切手をはればよいかがわかります。家にある切手で、ぴったりにする組み合わせも出ます！</p>
+<p class="lead">「A4 3枚 速達」と書くだけ。いくら分の切手をはればよいかがわかる！</p>
+<div class="res top" id="top" aria-live="polite"><div class="lb"><span id="t-l">必要な切手</span> <button type="button" class="i" data-tip="下の条件で計算した答えです。条件を変えると、すぐに変わります。" aria-label="説明">i</button></div><div class="big" id="t-b"></div><div class="sub" id="t-s"></div></div>
+<div class="one"><div class="lbl"><label for="tx">まとめて書く</label> <button type="button" class="i" data-tip="送るものを続けて書きます。「長3 30g」「角2 A4 10枚 簡易書留」「折らずにA4 5枚 速達」「はがき」など。「84円2枚 10円3枚」と書くと、持っている切手の組み合わせを計算します。" aria-label="説明">i</button></div>
+<input id="tx" type="text" data-nosave autocomplete="off" enterkeyhint="done" maxlength="120" placeholder="例: A4 3枚 速達　84円2枚 10円3枚"><div class="got" id="got" aria-live="polite"></div></div>
 <p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
 <div class="md n3"><label><input type="radio" name="mode" id="m1" value="1" checked><span>いくら？</span><small>手紙・封筒</small></label><label><input type="radio" name="mode" id="m2" value="2"><span>切手の組合せ</span><small>家にある切手で</small></label><label><input type="radio" name="mode" id="m3" value="3"><span>料金表</span><small>早見表</small></label></div>
 <div id="b1"><div class="opts">
@@ -67,6 +76,7 @@ main [hidden]{display:none!important}#en{display:grid;gap:10px}.ck{display:flex;
     <div class="g2" id="sz"><div id="d-a"><div class="lbl"><label for="a">長い辺</label> <button type="button" class="i" data-tip="封筒の長いほうの長さです。" aria-label="説明">i</button></div><div class="tm"><input id="a" type="number" inputmode="decimal" step="any" min="0" placeholder="例: 23.5"><span>cm</span></div></div><div id="d-b"><div class="lbl"><label for="b">短い辺</label> <button type="button" class="i" data-tip="封筒の短いほうの長さです。" aria-label="説明">i</button></div><div class="tm"><input id="b" type="number" inputmode="decimal" step="any" min="0" placeholder="例: 12"><span>cm</span></div></div></div>
     <div class="g2"><div id="d-c"><div class="lbl"><label for="c">厚さ</label> <button type="button" class="i" data-tip="中身を入れて、いちばん厚い所をはかります。空欄なら1cm以内として計算します。" aria-label="説明">i</button></div><div class="tm"><input id="c" type="number" inputmode="decimal" step="any" min="0" placeholder="例: 0.5"><span>cm</span></div></div><div id="d-w"><div class="lbl"><label for="w">重さ</label> <button type="button" class="i" data-tip="封筒と中身を合わせた重さです。キッチンのはかりでもはかれます。" aria-label="説明">i</button></div><div class="tm"><input id="w" type="number" inputmode="decimal" step="any" min="0" placeholder="例: 30"><span>g</span></div></div></div>
     <div class="g2"><div id="d-pg"><div class="lbl"><label for="pg">または、A4の枚数</label> <button type="button" class="i" data-tip="はかりがないときに、紙の枚数から重さを見積もります。ふつうのコピー用紙（1枚約4g）と、選んだ封筒の重さで計算します。重さを入れたときは、そちらを使います。" aria-label="説明">i</button></div><div class="tm"><input id="pg" type="number" inputmode="decimal" step="any" min="0" placeholder="例: 3"><span>枚</span></div></div><div></div></div>
+    <div class="quick pq" id="pq" style="margin-top:8px"><button type="button" data-v="1">1枚</button><button type="button" data-v="2">2枚</button><button type="button" data-v="3">3枚</button><button type="button" data-v="5">5枚</button><button type="button" data-v="10">10枚</button><button type="button" data-v="20">20枚</button></div>
   </div>
   <h3>つけるサービス <button type="button" class="i" data-tip="急ぎのときは速達、届いたか確かめたいときは特定記録や書留をつけます。" aria-label="説明">i</button></h3>
   <label class="ck"><input type="checkbox" id="sp"> 速達（早く届ける）</label>
@@ -99,7 +109,7 @@ main [hidden]{display:none!important}#en{display:grid;gap:10px}.ck{display:flex;
 </main>
 <dialog id="howto" class="help">
   <h2>かんたん使い方</h2>
-  <ol><li>封筒を選んで、重さか、A4の紙の枚数を入れます。</li><li>速達や簡易書留をつけるときは選びます。</li><li>必要な切手代と、ほかの送り方が下に出ます。</li></ol>
+  <ol><li>「A4 3枚 速達」「長3 30g」のように書きます。下のらんやボタンで入れてもOKです。</li><li>必要な切手代が、いちばん上に出ます。ほかの送り方とのくらべは下にあります。</li><li>「84円2枚 10円3枚」のように書くと、家にある切手の組み合わせがわかります。</li></ol>
   <div class="tips">💡 重さがわからないときは、A4の枚数だけでも見積もれます。A4のコピー用紙は1枚約4gです。</div>
   <button class="close">閉じる</button>
 </dialog>
@@ -143,10 +153,36 @@ function stamps(){const E=$('re2'),n=num('nd'),L=[...document.querySelectorAll('
   if(!ex){let l=n-1;while(l>0&&!best[l])l--;if(l>0)sub=note(`${best[l].u.length?txt(best[l].u):''}（${yen(l)}）に、<b>${n-l}円分</b>を買い足すと、ぴったりになります。`)}
   put(`<div class="lb">${tip(ex?'ぴったりの組み合わせ':'いちばんむだの少ない組み合わせ','持っている切手の中で、枚数がいちばん少ないものを出しています。')}</div><div class="big">${yen(s)} <small>${B.k}枚${ex?'':`・${yen(s-n)}多い`}</small></div>${pic(B.u)}<div class="sub">${txt(B.u)}</div>${sub}`+(B.k>6?note('切手が多いと、あて名を書く所がせまくなります。大きい封筒を使うか、窓口で相談しましょう。'):'')+note('切手は、表のあて名と重ならないように、左上（横長のときは右上）にまとめてはります。多くはってもおつりは出ません。'));share=`✉️ ${yen(n)}分の切手: ${txt(B.u)}（${yen(s)}）`}
 $('b3').innerHTML=(()=>{const t=(h,r)=>`<h3>${h}</h3><div class="tw"><table>${r.map(x=>`<tr><td>${x[0]}</td><td>${yen(x[1])}</td></tr>`).join('')}</table></div>`,G=a=>a.map(x=>[g(x[0])+'まで',x[1]]);return`<div class="lb">${tip('郵便料金の早見表','国内の手紙とはがきの料金です。')}</div>`+t('はがき・定形（23.5×12cm・厚さ1cmまで）',[['はがき',HAG],['往復はがき',HAG*2],['定形 50gまで',TEI]])+t('定形外・規格内（34×25cm・厚さ3cmまで）',G(IN))+t('定形外・規格外（長い辺60cm・3辺の合計90cmまで）',G(OUT))+t('足す料金',[...SP.map(x=>['速達 '+g(x[0])+'まで',x[1]]),...Object.values(RC)])+t('封筒つきのサービス・荷物',[['スマートレター（A5・1kg・厚さ2cm）',210],['クリックポスト（荷物だけ）',240],['レターパックライト（A4・4kg・厚さ3cm）',430],['レターパックプラス（A4・4kg）',600]])+note(`${CHK}に確認した料金です。クリックポストは2026年10月1日に185円から240円になりました。`)})();
-function calc(){const m=rv('mode');[1,2,3].forEach(k=>$('b'+k).hidden=m!==''+k);if(m==='1')fee();else if(m==='2'){share='';stamps()}else share=''}
+// いちばん上の答え
+function topA(){const m=rv('mode'),E=m==='1'?$('res'):m==='2'?$('re2'):null,b=E&&E.querySelector('.big');$('top').hidden=m==='3';if(!E)return;
+  $('t-l').textContent=m==='1'?'必要な切手':'切手の組み合わせ';$('t-b').hidden=!b;$('t-b').innerHTML=b?b.innerHTML:'';
+  const t=share.replace(/^✉️ /,'');$('t-s').textContent=b?m==='1'?t.replace(/ [\d,]+円$/,'')+(rv('kd')==='e'&&!num('w')?'（重さは紙の枚数から見積もり）':''):t.replace(/^.*?分の切手: /,''):((E.querySelector('.sub,.warn')||{}).textContent||'');
+  $('pq').querySelectorAll('button').forEach(x=>x.classList.toggle('on',!num('w')&&num('pg')===+x.dataset.v))}
+const set=(id,v)=>{$(id).value=v;$(id).dispatchEvent(new Event('input',{bubbles:true}))},pick=id=>{if(!$(id).checked){$(id).checked=true;$(id).dispatchEvent(new Event('input',{bubbles:true}));$(id).dispatchEvent(new Event('change',{bubbles:true}))}};
+$('pq').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if($('w').value)set('w','');set('pg',b.dataset.v)});
+let own=false;
+// 1行で書いた文を読む
+function one(){const s=$('tx').value;if(!s.trim()){$('got').textContent='';return}
+  let x=s.normalize('NFKC').toLowerCase().replace(/[，、,]/g,' ');const g=[],bad=()=>{$('got').textContent='「A4 3枚 速達」「長3 30g」のように書いてください。'};
+  const st=[...x.matchAll(/(\d+)\s*円(?:切手)?(?:が|を|は)?\s*[×x*]?\s*(\d+)\s*枚/g)];own=true;
+  if(st.length){x=x.replace(/(\d+)\s*円(?:切手)?(?:が|を|は)?\s*[×x*]?\s*(\d+)\s*枚/g,' ');pick('m2');document.querySelectorAll('[data-s]').forEach(q=>set(q.id,''));set('ov','');set('on','');let over=0;
+    st.forEach(m=>{const q=document.querySelector(`[data-s="${+m[1]}"]`);if(q)set(q.id,(+q.value||0)+ +m[2]);else if(!$('ov').value||+$('ov').value===+m[1]){set('ov',m[1]);set('on',(+$('on').value||0)+ +m[2])}else{over=1;return}g.push(`${m[1]}円×${m[2]}`)});
+    const n=x.match(/(\d+)\s*円/);if(n)set('nd',n[1]);own=false;$('got').textContent='読みとり: 持っている切手 '+g.join('、')+(n?`・必要な料金 ${n[1]}円`:num('nd')?`・必要な料金 ${num('nd')}円`:'　まだ: 必要な料金')+(over?'（読めない切手がありました。表にない金額は1種類までです）':'');calc();return}
+  const w=x.match(/(\d+(?:\.\d+)?)\s*(kg|g|グラム|キロ)/),pg=x.match(/(\d+)\s*枚/),th=x.match(/(?:厚さ|厚み)\s*(\d+(?:\.\d+)?)\s*(mm|ミリ|cm|センチ)?/),
+    ev=/角(?:形|型)?\s*2|折らず|折らない|そのまま/.test(x)?['33.2x24','角形2号']:/長(?:形|型)?\s*3|三つ折/.test(x)?['23.5x12','長形3号']:/長(?:形|型)?\s*4/.test(x)?['20.5x9','長形4号']:/洋(?:形|型)?\s*2/.test(x)?['16.2x11.4','洋形2号']:/角(?:形|型)?\s*3/.test(x)?['27.7x21.6','角形3号']:/角(?:形|型)?\s*6/.test(x)?['22.9x16.2','角形6号']:null,
+    k=/往復/.test(x)?'k3':/はがき|ハガキ|葉書/.test(x)?'k2':'k1',sp=/速達/.test(x),rc=/簡易書留/.test(x)?'r3':/特定記録/.test(x)?'r2':/書留/.test(x)?'r4':'r1';
+  if(!w&&!pg&&!ev&&!th&&k==='k1'&&!sp&&rc==='r1'&&!/手紙|封筒/.test(x)){own=false;return bad()}
+  pick('m1');pick(k);if(k==='k1'){if(ev)set('ev',ev[0]);if(w||pg){set('w',w?(/k|キロ/.test(w[2])?w[1]*1000:w[1]):'');set('pg',!w&&pg?pg[1]:'')}set('c',th?(/mm|ミリ/.test(th[2]||'')?th[1]/10:th[1]):'')}
+  if($('sp').checked!==sp){$('sp').checked=sp;$('sp').dispatchEvent(new Event('change',{bubbles:true}))}pick(rc);own=false;
+  g.push(k==='k2'?'はがき':k==='k3'?'往復はがき':(ev?ev[1]:$('ev').selectedOptions[0].textContent.replace(/（.*/,'')));if(k==='k1'){if(w)g.push(w[0]);else if(pg)g.push('A4 '+pg[1]+'枚');if(th)g.push('厚さ '+$('c').value+'cm')}if(sp)g.push('速達');if(rc!=='r1')g.push(RC[rv('rc')][0]);
+  $('got').textContent='読みとり: '+g.join('・')+(k==='k1'&&!w&&!pg&&!num('w')&&!num('pg')?'　まだ: 重さか枚数':'');calc()}
+$('tx').addEventListener('input',one);
+$('tx').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing)e.target.blur()});
+function calc(){calc0();topA()}
+function calc0(){const m=rv('mode');[1,2,3].forEach(k=>$('b'+k).hidden=m!==''+k);if(m==='1')fee();else if(m==='2'){share='';stamps()}else share=''}
 document.querySelectorAll('input[name=mode]').forEach(e=>e.addEventListener('change',()=>{if(rv('mode')==='2'&&!num('nd')){fee();if(need)$('nd').value=need}}));
 $('ndq').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('nd').value=b.dataset.v;$('nd').dispatchEvent(new Event('input',{bubbles:true}))});
-const mainEl=document.querySelector('main');['input','change'].forEach(t=>mainEl.addEventListener(t,e=>{if(!e.target.closest('.memo'))calc()}));
+const mainEl=document.querySelector('main');['input','change'].forEach(t=>mainEl.addEventListener(t,e=>{if(e.target.closest('.memo')||own||e.target.id==='tx')return;if(t==='input'&&$('tx').value){$('tx').value='';$('got').textContent=''}calc()}));
 window.btShare=()=>share;
 calc();window.addEventListener('load',calc);
 </script>
