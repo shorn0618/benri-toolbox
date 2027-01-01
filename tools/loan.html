@@ -237,7 +237,7 @@ function able(loan,rate,m,bonus,n){const c=num('can'),o=$('can-o');if(!c||!loan)
   const P=plan(loan,rate,k,m,bonus);o.innerHTML=`<b>${ym(k)}（${k}回）</b>で返し終わります。毎月 ${yen(P.first)}${m==='pr'?'（1回目）':''}、利息は ${yen(P.int)}。`+(k===n?'':`<button type="button" class="ghost" data-k="${k}">この期間で計算する</button>`)}
 $('can-o').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){const k=+b.dataset.k;set('yrs',Math.floor(k/12)||'');set('mos',k%12||'')}});
 // 1行で書いた文を読む
-function rd(s){let x=s.normalize('NFKC').replace(/,(?=\d{3})/g,'').replace(/[，、,]/g,' ');const o={};
+function rd(s){let x=s.normalize('NFKC').replace(/,(?=\d{3})/g,'').replace(/(\d+)\s*万\s*(\d)\s*千/g,(m,a,b)=>a*1e4+b*1e3).replace(/[，、,]/g,' ');const o={};
   const N='(\\d+(?:\\.\\d+)?)\\s*(億|千万|百万|十万|万|千)?\\s*(\\d{1,4})?\\s*円?',U={億:1e8,千万:1e7,百万:1e6,十万:1e5,万:1e4,千:1e3};
   const val=(a,u,r)=>Math.round(a*(U[u]||1))+(u?+(r||0):0);
   const take=(re,f)=>{const m=x.match(re);if(!m)return null;x=x.replace(m[0],' ');return f(m)};
