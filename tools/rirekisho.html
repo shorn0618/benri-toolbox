@@ -42,14 +42,23 @@ table.rk tr.blank td.c{color:#b45309}
 .stat .n{font-size:1.25rem}
 .stat .n small{font-size:.75rem;color:var(--sub);font-weight:600}
 .empty{color:var(--sub);font-size:.9rem;text-align:center}
+main p.lead{margin:0 0 6px}
+.res.top{position:sticky;top:0;z-index:5;background:#eff6ff;border:2px solid #93c5fd;padding:7px 12px 6px;margin:0 0 8px;box-shadow:0 2px 8px #0000000f}
+.res.top .big{font-size:1.55rem;line-height:1.25}.res.top .big.w{font-size:1rem;color:#475569;padding:3px 0}.res.top .sub{margin:2px 0 0;font-size:.85rem;line-height:1.5}.res.top .sub:empty{display:none}.res.top .sub br{display:none}
+.one{margin:0 0 8px}.one .lbl{margin-bottom:3px}.one input{width:100%;box-sizing:border-box;min-height:50px;font-size:1.1rem;border:2px solid #93c5fd;border-radius:12px;padding:8px 12px;background:#fff}
+.one .got{font-size:.82rem;color:#1d4ed8;font-weight:700;margin:3px 2px 0;line-height:1.5}.one .got:empty{display:none}
+.res.top{border-radius:14px}.res.top .big{font-size:1.2rem;font-weight:800;color:#1d4ed8}.res.top .lb{display:flex;align-items:center;gap:6px;font-size:.85rem;color:var(--sub);font-weight:700}#und[hidden]{display:none}.jl{display:flex;gap:6px}.jl input{flex:1;min-width:0}.jl button{flex:none}.job .del{min-width:44px;min-height:44px}
 </style>
 </head>
 <body>
 <header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
 <main>
 <div class="h1row"><h1>履歴書の学歴・職歴の年表</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
-<p class="lead">生年月日を入れると、小学校から大学までの入学・卒業の年月を西暦と和暦で計算し、履歴書の学歴・職歴欄にそのまま写せる一覧を作ります。早生まれ・浪人・留年にも対応。入力内容は送信されません。</p>
+<p class="lead">「2004/5/10生まれ 浪人1年」と書くだけで、履歴書にそのまま写せる学歴の一覧ができる！</p>
 
+<div class="res top" aria-live="polite"><div class="lb">最後の卒業（予定） <button type="button" class="i" data-tip="入れた内容での、いちばん最後の学校の卒業・修了の年月です。くわしい一覧は下に出ます。" aria-label="説明">i</button></div><div class="big" id="t-n">—</div><div class="sub" id="t-s"></div></div>
+<div class="one"><div class="lbl"><label for="tx">1行で書く</label> <button type="button" class="i" data-tip="「平成16年5月10日 浪人1年 大学院」のように書きます。「留年1年」「留学1年」「専門学校2年」「短大」「進学しない」「和暦」もOK。学校の名前は「〇〇高校」「〇〇大学法学部」のように書くと、そのらんに入ります。" aria-label="説明">i</button></div>
+<input id="tx" data-nosave type="text" autocomplete="off" enterkeyhint="done" maxlength="200" placeholder="例: 2004/5/10生まれ 浪人1年"><div class="got" id="got" aria-live="polite"></div></div>
 <p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します（浪人・留年の年数が空欄なら0年。学校名が空欄なら「（高校名）」のように表示します）。</p>
 
 <div class="opts">
@@ -95,7 +104,8 @@ table.rk tr.blank td.c{color:#b45309}
 
   <div class="sec">職歴 <button type="button" class="i" data-tip="正社員・契約社員などで働いた会社を書きます。アルバイトは、ふつうは書きません（応募先の指定や、長く続けて仕事に関係があるときは書くこともあります）。職歴がなければ「なし」と書きます。" aria-label="説明">i</button></div>
   <div class="jobs" id="jobs"></div>
-  <div><button type="button" class="ghost" id="addjob">＋ 職歴の行を足す</button></div>
+  <div><div class="jl"><input type="text" id="jx" data-nosave autocomplete="off" enterkeyhint="done" maxlength="80" aria-label="職歴を1行で書く" placeholder="例: 2023年4月 株式会社〇〇 入社"><button type="button" id="jxb">足す</button></div><p class="note" id="jm" role="status" style="margin:4px 0 0"></p></div>
+  <div><button type="button" class="ghost" id="addjob">＋ 空の行を足す</button> <button type="button" class="ghost" id="und" hidden>もどす</button></div>
   <div class="chk"><label><input type="checkbox" id="now">今もいちばん下の会社で働いている（「現在に至る」）</label><button type="button" class="i" data-tip="今もその会社で働いているときは、最後の職歴の下に「現在に至る」と書きます。" aria-label="説明">i</button></div>
 </div>
 <p id="msg" aria-live="polite"></p>
@@ -126,7 +136,7 @@ table.rk tr.blank td.c{color:#b45309}
 </main>
 <dialog id="howto" class="help">
   <h2>かんたん使い方</h2>
-  <ol><li>生年月日と、年の書き方（西暦・和暦）を選びます。</li><li>学校の名前と、浪人・留年があれば年数を入れます。</li><li>出てきた一覧を、履歴書の学歴・職歴欄に写します（コピーもできます）。</li></ol>
+  <ol><li>「2004/5/10生まれ 浪人1年」のように1行で書くか、生年月日と年の書き方（西暦・和暦）を選びます。</li><li>学校の名前を入れます。職歴は「2023年4月 株式会社〇〇 入社」と書いて足せます。</li><li>出てきた一覧を、履歴書の学歴・職歴欄に写します（コピーもできます）。</li></ol>
   <div class="tips">💡 早生まれは自動で計算します。職歴の行は「＋」で足せます。</div>
   <button class="close">閉じる</button>
 </dialog>
@@ -154,10 +164,11 @@ function drawJobs(){
     :'<p class="note" style="margin:0;font-size:.88rem;color:var(--sub)">職歴がなければ、このままで「なし」と書きます。</p>';
 }
 $('jobs').addEventListener('input',e=>{const t=e.target;if(t.dataset.i==null)return;jobs[+t.dataset.i][t.dataset.k]=t.value;saveJobs();calc()});
-$('jobs').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;jobs.splice(+b.dataset.del,1);saveJobs();drawJobs();calc()});
+$('jobs').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;UJ=jobs.map(x=>({...x}));$('und').hidden=false;jobs.splice(+b.dataset.del,1);saveJobs();drawJobs();calc()});
 $('addjob').addEventListener('click',()=>{if(jobs.length>=15)return;jobs.push({ym:'',tx:''});saveJobs();drawJobs();calc();
   const ins=$('jobs').querySelectorAll('input[type=month]');ins[ins.length-1].focus()});
-let rows=[];
+let rows=[],UJ=null;
+$('und').addEventListener('click',()=>{if(!UJ)return;jobs=UJ;UJ=null;$('und').hidden=true;saveJobs();drawJobs();calc()});
 function calc(){
   const bd=$('bd').value,f=$('fm').value,go=$('go').value,grad=$('grad').value;
   $('w-uni').hidden=go==='none';$('w-gs').hidden=go==='none'||go==='tan'||go.startsWith('sen');
@@ -238,7 +249,38 @@ $('cp').addEventListener('click',()=>copy(plain(false)));
 $('cpt').addEventListener('click',()=>copy(plain(true)));
 ['bd','fm','from','n-sho','n-chu','n-kou','go','grad','n-uni','n-gs','y-kou','y-ro','y-uni','gm','mikomi','now'].forEach(id=>{$(id).addEventListener('input',calc);$(id).addEventListener('change',calc)});
 window.btShare=()=>rows.length?'履歴書の学歴・職歴\n'+plain(false):'';
-drawJobs();calc();
+const nk=s=>s.normalize('NFKC').replace(/(\d),(?=\d{3}(?!\d))/g,'$1').replace(/(\d+(?:\.\d+)?)万(?:(\d+)千)?(\d+)?/g,(m,a,b,c)=>String(Math.round(a*10000)+(b||0)*1000+(+c||0))).replace(/(\d+(?:\.\d+)?)千円/g,(m,a)=>a*1000+'円').replace(/[、,，。]/g,' ');
+let own=false;const setv=(id,v)=>{const el=$(id);if(el.value===String(v))return;el.value=v;own=true;el.dispatchEvent(new Event('input',{bubbles:true}));if(el.tagName==='SELECT'||el.type==='date')el.dispatchEvent(new Event('change',{bubbles:true}));own=false};
+document.querySelector('main').addEventListener('input',e=>{if(!own&&e.target.id!=='tx'&&e.target.closest('.opts')){$('tx').value='';$('got').textContent=''}});
+// 和暦・西暦の年 → 西暦
+const SY={令和:2018,平成:1988,昭和:1925,R:2018,H:1988,S:1925},YP='(?:(令和|平成|昭和|[RHS])\\s*(元|\\d{1,2})|(\\d{4}))',yr=(g,n,y)=>g?SY[g.toUpperCase()]+(n==='元'?1:+n):+y;
+function rd(s){let x=' '+nk(s).replace(/[rhs](?=\d{1,2}[\/.年-])/g,c=>c.toUpperCase())+' ',o={};const eat=(re,f)=>{let h=false;x=x.replace(re,(...a)=>{h=true;f(...a);return' '});return h};
+  const day=(y,m,d)=>{const q=new Date(y,m-1,d);if(y<1940||y>2030||q.getMonth()!==m-1||m<1||m>12){o.bad='生年月日（'+y+'年'+m+'月'+d+'日）をたしかめてください。';return}o.bd=y+'-'+String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0')};
+  eat(new RegExp(YP+'\\s*[\\/.年-]\\s*(\\d{1,2})\\s*[\\/.月-]\\s*(\\d{1,2})日?(?:\\s*生(?:まれ)?)?'),(m,g,n,y,a,b)=>day(yr(g,n,y),+a,+b))||eat(/(?<!\d)((?:19|20)\d{2})([01]\d)([0-3]\d)(?!\d)(?:\s*生(?:まれ)?)?/,(m,y,a,b)=>day(+y,+a,+b));
+  const n=a=>a?({一:1,二:2,三:3}[a]||+a):1,NU='\\s*([\\d一二三])?\\s*(?:年|回|浪)?';
+  eat(new RegExp('高校で?の?(?:留年|留学|休学)'+NU),(m,a)=>{o['y-kou']=n(a)});eat(/([\d一二三])\s*浪/,(m,a)=>{o['y-ro']=n(a)});eat(/現役/,()=>{o['y-ro']=0});eat(new RegExp('浪人'+NU),(m,a)=>{o['y-ro']=n(a)});
+  let u=0;const ad=(m,a)=>{u+=n(a)};eat(new RegExp('(?:大学で?の?)?(?:留年|留学|休学)'+NU,'g'),ad);eat(/([\d一二三])\s*留/,ad);if(u)o['y-uni']=u;
+  eat(/秋卒業|9月卒業?/,()=>{o.gm='9'});eat(/和暦/,()=>{o.fm='jp'});eat(/西暦/,()=>{o.fm='ad'});
+  eat(/進学しない|高卒|就職/,()=>{o.go='none'});
+  /* 学校の名前（前に文字があるときだけ、名前として読む） */
+  for(const w of x.trim().split(/\s+/)){let k='';if(/^(大学院|修士|修士課程|院)(進学|卒|まで)?$/.test(w)){o.grad='m';continue}if(/^(博士|博士課程)$/.test(w)){o.grad='d';continue}if(/^(短大|短期大学)$/.test(w)){o.go='tan';continue}if(/^(4年制)?大学$/.test(w)){o.go='u4';continue}if(/^(医学部|薬学部|歯学部|獣医学部|6年制(?:大学)?)$/.test(w)){o.go='u6';continue}
+    const q=/^専門(?:学校)?([234])?年?$/.exec(w);if(q){o.go='sen'+(q[1]||2);continue}
+    if(/.大学院/.test(w)){k='n-gs';if(!o.grad)o.grad=/博士/.test(w)?'d':'m'}else if(/.(短期大学|短大)/.test(w)){k='n-uni';o.go='tan'}else if(/.大学?(.*学部.*)?$|.大学/.test(w)){k='n-uni';if(!o.go)o.go=/医学部|薬学部|歯学部/.test(w)?'u6':'u4'}else if(/.専門学校/.test(w)){k='n-uni';if(!o.go)o.go='sen2'}else if(/.(高校|高等学校)/.test(w))k='n-kou';else if(/.(中学校?)$/.test(w))k='n-chu';else if(/.小学校$/.test(w))k='n-sho';else if(/.(学部|学科|コース|科)$/.test(w)&&o['n-uni']){o['n-uni']+=' '+w;continue}else if(/.科$/.test(w)&&o['n-kou']){o['n-kou']+=' '+w;continue}if(k)o[k]=w}
+  return o}
+const LT={'y-kou':v=>'高校で留年など'+v+'年','y-ro':v=>v?'浪人'+v+'年':'現役','y-uni':v=>'大学で留年・留学など'+v+'年',go:(v)=>$('go').querySelector('[value='+v+']').textContent,grad:v=>$('grad').querySelector('[value='+v+']').textContent,gm:()=>'9月卒業',fm:v=>v==='jp'?'和暦':'西暦','n-sho':v=>v,'n-chu':v=>v,'n-kou':v=>v,'n-uni':v=>v,'n-gs':v=>v};
+$('tx').addEventListener('input',()=>{const s=$('tx').value;if(!s.trim()){$('got').textContent='';return}const o=rd(s);if(o.bad||!Object.keys(o).length){$('got').textContent=o.bad||'「2004/5/10生まれ 浪人1年」のように、生年月日から書いてください。';return}
+  if(o.bd){for(const k of['y-kou','y-ro','y-uni'])setv(k,o[k]||'');setv('gm',o.gm||'3');setv('grad',o.grad||'none');setv('go',o.go||'u4')}
+  for(const k in o)if(k!=='bd')setv(k,o[k]||(k.startsWith('y-')?'':o[k]));if(o.bd)setv('bd',o.bd);
+  const b=o.bd&&o.bd.split('-').map(Number);$('got').textContent='読みとり: '+[b?`${b[0]}年（${wa(b[0],b[1])}）${b[1]}月${b[2]}日生まれ`:'',...Object.keys(LT).filter(k=>o[k]!==undefined).map(k=>LT[k](o[k]))].filter(Boolean).join('・')});
+// 職歴を1行で: 「2023年4月 株式会社〇〇 入社」
+function putJ(){const s=$('jx').value.trim();if(!s)return;let x=s.normalize('NFKC').replace(/[rhs](?=\d{1,2}[\/.年-])/g,c=>c.toUpperCase()),ym='';const m=new RegExp('^'+YP+'\\s*[\\/.年-]\\s*(\\d{1,2})月?\\s*').exec(x);
+  if(m&&+m[4]>=1&&+m[4]<=12){ym=yr(m[1],m[2],m[3])+'-'+m[4].padStart(2,'0');x=x.slice(m[0].length)}else{$('jm').textContent='「2023年4月 株式会社〇〇 入社」のように、年と月から書いてください。';return}
+  if(!x.trim()){$('jm').textContent='会社の名前も書いてください。';return}if(jobs.length>=15){$('jm').textContent='職歴は15行までです。';return}
+  UJ=jobs.map(q=>({...q}));$('und').hidden=false;jobs.push({ym,tx:x.trim()});if(jobs.every(j=>j.ym))jobs.sort((a,b)=>a.ym.localeCompare(b.ym));saveJobs();drawJobs();$('jx').value='';$('jm').textContent='足しました。';calc()}
+$('jxb').addEventListener('click',putJ);$('jx').addEventListener('input',e=>{$('jm').textContent=''});$('jx').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();putJ()}});
+function top1(){const d=$('s-last').innerHTML.split('<br>');if(!rows.length){$('t-n').textContent='—';$('t-s').textContent='生年月日を書くと出ます。';return}$('t-n').textContent=d[0]+'（'+d[1].replace(/<[^>]+>/g,'')+'）';$('t-s').textContent='今 '+$('s-age').textContent.replace(/\s/g,'')+($('s-haya').textContent==='はい'?'・早生まれ':'')+'。一覧は下に出ます。'}
+new MutationObserver(top1).observe($('s-last'),{childList:true,characterData:true,subtree:true});
+drawJobs();calc();top1();
 </script>
 <script src="../common.js"></script>
 </body>
