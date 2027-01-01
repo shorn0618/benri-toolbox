@@ -66,14 +66,26 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 .tw tr.me td{background:#fdf2f8;font-weight:700}
 .tips2{margin:10px 0 0;padding-left:1.2em;font-size:.9rem;line-height:1.7}
 .tips2:empty{display:none}
+main p.lead{margin:0 0 6px}
+.res.top{position:sticky;top:0;z-index:5;background:#ecfdf5;border:2px solid #6ee7b7;padding:7px 12px 6px;margin:0 0 8px;box-shadow:0 2px 8px #0000000f}
+.res.top .big{font-size:1.55rem;line-height:1.25}.res.top .big.w{font-size:1rem;color:#475569;padding:3px 0}.res.top .sub{margin:2px 0 0;font-size:.85rem;line-height:1.5}.res.top .sub:empty{display:none}.res.top .sub br{display:none}
+.one{margin:0 0 8px}.one .lbl{margin-bottom:3px}.one input{width:100%;box-sizing:border-box;min-height:50px;font-size:1.1rem;border:2px solid #6ee7b7;border-radius:12px;padding:8px 12px;background:#fff}
+.one .got{font-size:.82rem;color:#047857;font-weight:700;margin:3px 2px 0;line-height:1.5}.one .got:empty{display:none}
+.res.top{border-radius:14px}.res.top .big{font-size:1.35rem;font-weight:800;color:#047857}.res.top .lb{font-size:.85rem;color:var(--sub);font-weight:700}.res.top .sub{color:var(--ink,#1f2328)}
+.itm,.itm>*,.rows,.rows>*{min-width:0}@media(max-width:360px){.itm .vals{display:flex;flex-wrap:wrap}.itm .vals>input{flex:1 1 40%}.itm .vals>select{flex:1 1 40%}}
+.ol{display:flex;gap:6px}.ol input{flex:1;min-width:0}.ol button{flex:none;min-height:50px}.ol button[hidden],.ub[hidden]{display:none}.ub{margin:0 0 8px}
 </style>
 </head>
 <body>
 <header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
 <main>
 <div class="h1row"><h1>塩分（食塩相当量）の換算</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
-<p class="lead">栄養成分表示のナトリウム（mg）を食塩相当量（g）に直したり、その逆を計算したりします。1日に食べたものの塩分を合計して、目標量とくらべることもできます。入力内容は送信されません。</p>
+<p class="lead">「ナトリウム800mg」と書くだけで、塩が何gかわかる！「カップめん 4.9g」と書けば、1日の合計に足せます。</p>
 
+<div class="res top" aria-live="polite"><div class="lb" id="t-l">食塩相当量</div><div class="big" id="t-n">—</div><div class="sub" id="t-s"></div></div>
+<div class="one"><div class="lbl"><label for="tx">1行で書く</label> <button type="button" class="i" data-tip="「ナトリウム800mg」は食塩に、「食塩2.5g」はナトリウムに直します。「ナトリウム800mg 100gあたり 50g食べた」もOK。「カップめん 4.9g みそ汁 1.5g」のように名前を付けると、「足す」で1日の合計に入ります。" aria-label="説明">i</button></div>
+<div class="ol"><input id="tx" data-nosave type="text" autocomplete="off" enterkeyhint="done" maxlength="200" placeholder="例: ナトリウム800mg"><button type="button" id="txb" hidden>足す</button></div><div class="got" id="got" aria-live="polite"></div></div>
+<button type="button" class="ghost2 ub" id="undo" hidden>もどす</button>
 <div class="tabs" role="tablist">
   <button type="button" id="t-1" data-t="1" class="on">ナトリウム<br><small>→ 食塩（g）</small></button>
   <button type="button" id="t-2" data-t="2">食塩<br><small>→ ナトリウム</small></button>
@@ -156,7 +168,7 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 </main>
 <dialog id="howto" class="help">
   <h2>かんたん使い方</h2>
-  <ol><li>上のタブを選び、栄養成分表示のナトリウム（mg）か食塩（g）を入れます。</li><li>くらべる目標量（大人の男性7.5g・女性6.5gなど）を選びます。</li><li>食塩相当量と、1日の目標量の何%かが出ます。「1日の合計」では食べたものを足していけます。</li></ol>
+  <ol><li>「ナトリウム800mg」か「食塩2.5g」のように書きます。「カップめん 4.9g」と名前を付けると、1日の合計に足せます。</li><li>くらべる目標量（大人の男性7.5g・女性6.5gなど）を選びます。</li><li>食塩相当量と、1日の目標量の何%かが出ます。「1日の合計」では食べたものを足していけます。</li></ol>
   <div class="tips">💡 食塩相当量＝ナトリウム（mg）×2.54÷1000 です。</div>
   <button class="close">閉じる</button>
 </dialog>
@@ -237,13 +249,9 @@ document.querySelector('main').addEventListener('change',e=>{const el=e.target;i
   const row=el.closest('.itm');if(row){list[+row.dataset.i][el.dataset.k]=el.value;saveList()}
   if(el.closest('.opts'))calc()});
 $('rows').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;
-  const r=list[+b.closest('.itm').dataset.i];
-  if((r.name||r.v)&&!b.classList.contains('sure')){b.classList.add('sure');b.textContent='もう一度で消す';setTimeout(()=>{b.classList.remove('sure');b.textContent='消す'},3000);return}
-  list.splice(+b.closest('.itm').dataset.i,1);saveList();drawRows();calc()});
+  bk();list.splice(+b.closest('.itm').dataset.i,1);saveList();drawRows();calc()});
 $('add').addEventListener('click',()=>{addRow();calc();const ins=$('rows').querySelectorAll('.itm input[data-k="name"]');ins[ins.length-1].focus()});
-$('clr').addEventListener('click',e=>{const b=e.currentTarget;if(!list.length)return;
-  if(!b.classList.contains('sure')){b.classList.add('sure');b.textContent='もう一度押すと全部消す';setTimeout(()=>{b.classList.remove('sure');b.textContent='全部消す'},3000);return}
-  b.classList.remove('sure');b.textContent='全部消す';list=[];saveList();addRow();calc()});
+$('clr').addEventListener('click',e=>{const b=e.currentTarget;if(!list.length)return;bk();list=[];saveList();addRow();calc()});
 $('toDay').addEventListener('click',()=>{const g=parseFloat($('s-salt').textContent.replace(/,/g,''));if(!g)return;
   const empty=list.findIndex(r=>!r.name&&!r.v);const o={name:'',v:String(g),u:'g',n:''};
   if(empty>=0)list[empty]=Object.assign(list[empty],o);else{if(list.length>=30){$('msg').textContent='1日の合計は30品までです。';return}list.push(o)}
@@ -252,8 +260,25 @@ $('tb').addEventListener('click',e=>{const r=e.target.closest('tr[data-mg]');if(
   $('na').value=r.dataset.mg;$('nau').value='mg';$('per').value='';$('ate').value='';
   ['na','nau','per','ate'].forEach(id=>$(id).dispatchEvent(new Event('input',{bubbles:true})));show('1');$('res').scrollIntoView({behavior:'smooth',block:'center'})});
 window.addEventListener('load',()=>{if(!touched(['na'])){if(touched(['salt']))show('2');else if(list.some(r=>pv(r.v)))show('3')}});
+const nk=s=>s.normalize('NFKC').replace(/(\d),(?=\d{3}(?!\d))/g,'$1').replace(/(\d+(?:\.\d+)?)万(?:(\d+)千)?(\d+)?/g,(m,a,b,c)=>String(Math.round(a*10000)+(b||0)*1000+(+c||0))).replace(/(\d+(?:\.\d+)?)千円/g,(m,a)=>a*1000+'円').replace(/[、,，。]/g,' ');
+let own=false;const setv=(id,v)=>{const el=$(id);if(el.value===String(v))return;el.value=v;own=true;el.dispatchEvent(new Event('input',{bubbles:true}));if(el.tagName==='SELECT'||el.type==='date')el.dispatchEvent(new Event('change',{bubbles:true}));own=false};
+document.querySelector('main').addEventListener('input',e=>{if(!own&&e.target.id!=='tx'&&e.target.closest('.opts')){$('tx').value='';$('got').textContent=''}});
+let UB=null;const bk=()=>{UB=JSON.stringify(list);$('undo').hidden=false};
+$('undo').addEventListener('click',()=>{if(!UB)return;list=JSON.parse(UB);UB=null;$('undo').hidden=true;saveList();drawRows();show('3')});
+function rd(s){let x=nk(s).replace(/\s+/g,' ').trim(),o={L:[]};const eat=(re,f)=>{let h=false;x=x.replace(re,(...a)=>{h=true;f(...a);return' '});return h};const N='(\\d+(?:\\.\\d+)?)';
+  eat(new RegExp(N+'\\s*gあたり'),(m,a)=>{o.per=+a});eat(new RegExp(N+'\\s*g\\s*(?:を)?\\s*食べ\\S*'),(m,a)=>{o.ate=+a});
+  x.replace(new RegExp('([^\\d]*?)'+N+'\\s*(mg|ミリグラム|g|グラム)(?:\\s*[×x*]\\s*(\\d+)|\\s*(\\d+)\\s*(?:つ|個|杯|食|枚|本))?','gi'),(m,nm,a,u,k,k2)=>{const mg=/^m|ミリ/i.test(u),na=/ナトリウム/.test(nm)||(mg&&!/塩/.test(nm));o.L.push({name:nm.replace(/食塩相当量|ナトリウム|食塩|塩分|塩(?=[はがの:\s]*$)/g,' ').replace(/[はがの:：\s]+$/,'').replace(/^[はがの:：×\s]+/,'').trim().slice(0,30),v:na||!mg?+a:a/1000,u:na?'mg':'g',raw:na&&!mg,n:k||k2||''});return''});
+  o.L.forEach(r=>{if(r.raw)r.v=r.v*1000});return o}
+const say=r=>(r.name?r.name+' ':'')+(r.u==='mg'?'ナトリウム'+f(r.v,1)+'mg':'食塩'+f(r.v,3)+'g')+(r.n?'×'+r.n:'');
+$('tx').addEventListener('input',()=>{const s=$('tx').value;$('txb').hidden=true;if(!s.trim()){$('got').textContent='';return}const o=rd(s),r=o.L[0];if(!r){$('got').textContent='「ナトリウム800mg」「カップめん 4.9g」のように、数字と mg か g を書いてください。';return}
+  const day=o.L.length>1||r.name;if(day){$('txb').hidden=false;$('got').textContent='読みとり: '+o.L.map(say).join('、')+'（「足す」で1日の合計に入ります）';return}
+  if(r.u==='mg'){setv('na',r.v);setv('nau','mg');setv('per',o.per??'');setv('ate',o.ate??'');show('1')}else{setv('salt',r.v);show('2')}$('got').textContent='読みとり: '+say(r)+(o.per&&o.ate?`・${o.per}gあたり・${o.ate}g食べた`:'')});
+function addL(){const o=rd($('tx').value);if($('txb').hidden||!o.L.length)return;const keep=list.filter(r=>r.name||r.v);if(keep.length+o.L.length>30){$('got').textContent='1日の合計は30品までです。';return}bk();list=[...keep,...o.L.map(r=>({name:r.name,v:String(r.v),u:r.u,n:r.n}))];saveList();drawRows();show('3');$('tx').value='';$('txb').hidden=true;$('got').textContent='足しました: '+o.L.map(say).join('、')}
+$('txb').addEventListener('click',addL);$('tx').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();addL()}});
+function top1(){$('t-l').textContent=$('r-lb').textContent;$('t-n').textContent=$('r-big').textContent.replace(/\s+/g,' ');const l=$('s-left').textContent;$('t-s').textContent=l==='—'?'':/こえて/.test(l)?'1日の目標を'+l:'1日の目標まで あと'+l}
+new MutationObserver(top1).observe(document.querySelector('.stats'),{childList:true,subtree:true});
 window.btShare=()=>{if($('r-big').textContent==='—')return'';return `${$('r-lb').textContent}：${$('r-big').textContent}\n${$('r-sub').textContent}`};
-drawRows();show('1');
+drawRows();show('1');top1();
 </script>
 <script src="../common.js"></script>
 </body>
