@@ -7,9 +7,19 @@
 <meta name="description" content="金額を入れるだけで税込・税抜・消費税額を計算する無料ツール。10%と軽減税率8%、2027年4月からの食料品1%に対応し、端数の切り捨て・切り上げ・四捨五入も選べます。複数の商品の合計にも対応。">
 <link rel="stylesheet" href="../style.css">
 <style>
-.items{display:grid;gap:8px;margin-top:8px}
-.it{display:grid;grid-template-columns:1fr 6.5em auto;gap:6px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px}
-.it input,.it select{min-width:0;width:100%}
+.items{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+main p.lead{margin:0 0 8px}
+.ans{position:sticky;top:0;z-index:5;background:#eff6ff;border:2px solid #93c5fd;border-radius:14px;padding:8px 12px;margin:0 0 10px;box-shadow:0 2px 8px #0000000f;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px 12px}
+.ans>div{min-width:0}.ans .l{font-size:.8rem;color:#475569;font-weight:700;display:flex;align-items:center;gap:6px}.ans .n{font-size:1.1rem;font-weight:800;line-height:1.35;overflow-wrap:anywhere}
+.ans[data-k=ex] .a-in,.ans[data-k=in] .a-ex{grid-column:1/-1;order:-1}.ans[data-k=ex] .a-in .n,.ans[data-k=in] .a-ex .n{font-size:1.7rem;color:#1d4ed8;line-height:1.25}
+.seg2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 10px}.seg2 button,.rt button{background:#fff;color:var(--text);border:1px solid var(--line);min-height:46px;padding:3px 6px;line-height:1.3;font-size:.95rem}.seg2 button[aria-pressed=true],.rt button[aria-pressed=true]{border:2px solid var(--accent);background:#eff6ff;font-weight:700}
+.lb1{display:flex;align-items:center;gap:6px;font-size:.84rem;font-weight:700;color:var(--sub);margin:0 0 4px}
+.it{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px}
+.it .t{display:flex;gap:6px;align-items:center}.it .v{flex:1;width:100%;min-width:0;min-height:48px;font-size:1.25rem;font-weight:700}.it .t span{font-weight:700}.it .del{flex:none;min-height:46px;min-width:46px}
+.rt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px}.rt small{display:block;font-size:.72rem;color:var(--sub);font-weight:400}
+.sm{font-size:.84rem;color:var(--sub);padding:4px 2px 0}.sm:empty{display:none}
+#und{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#eff6ff;border-radius:12px;padding:6px 6px 6px 12px;margin:8px 0 0;font-size:.9rem;font-weight:700}#und[hidden]{display:none}#und button{min-height:42px}
+#apr{background:#f0fdf4;color:#14532d;border-radius:12px;padding:8px 12px;margin:10px 0 0;font-size:.92rem;line-height:1.6}#apr[hidden]{display:none}
 .hand{display:flex;gap:6px;align-items:center;margin-top:10px}
 .hand a{flex:1;display:block;text-align:center;padding:12px;border-radius:10px;background:var(--accent);color:#fff;font-weight:700;text-decoration:none}
 .hand[hidden]{display:none}
@@ -19,40 +29,38 @@
 <header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
 <main>
 <div class="h1row"><h1>消費税計算</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
-<p class="lead">金額を入れると、税込・税抜・消費税額がすぐにわかります。10%・8%・1%がまざっていても大丈夫です。</p>
-
-<p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
-<div class="opts">
-  <label>入れる金額は
-    <select id="kind"><option value="ex">税抜（本体価格）</option><option value="in">税込</option></select>
-    <button type="button" class="i" data-tip="値札に書いてある金額が税抜なら「税抜」、レシートの金額など税金が入っている金額なら「税込」を選びます。" aria-label="説明">i</button></label>
-  <label>端数の処理
-    <select id="rnd"><option value="floor">切り捨て</option><option value="round">四捨五入</option><option value="ceil">切り上げ</option></select>
-    <button type="button" class="i" data-tip="消費税の1円未満の端数をどうするかです。お店では「切り捨て」が一番多く使われています。" aria-label="説明">i</button></label>
+<p class="lead">金額と税率だけで、税込も税抜もわかる！</p>
+<div class="ans" id="ans" data-k="ex" aria-live="polite">
+  <div class="a-in"><div class="l">税込 <button type="button" class="i" data-tip="消費税を含めた、実際に払う金額です。商品が2つ以上あるときは合計です。" aria-label="説明">i</button></div><div class="n" id="o-in">0</div></div>
+  <div class="a-ex"><div class="l">税抜 <button type="button" class="i" data-tip="消費税を含まない本体価格です。商品が2つ以上あるときは合計です。" aria-label="説明">i</button></div><div class="n" id="o-ex">0</div></div>
+  <div class="a-tax"><div class="l">消費税 <button type="button" class="i" data-tip="税込と税抜の差、つまり払う消費税の金額です。下に税率ごとの内訳が出ます。" aria-label="説明">i</button></div><div class="n" id="o-tax">0</div></div>
 </div>
-
-<h2 style="margin-top:1em">金額 <button type="button" class="i" data-tip="商品ごとに金額と税率を入れます。食べ物・飲み物（お酒と外食をのぞく）は、2027年3月31日まで8%、2027年4月1日から2029年3月31日までは1%です。定期購読の新聞は8%、それ以外は10%です。" aria-label="説明">i</button></h2>
-<p class="note" id="food" style="margin:0 0 8px"></p>
+<div class="lb1">入れる金額は <button type="button" class="i" data-tip="値札に書いてある金額が税抜なら「税抜」、レシートの金額など税金が入っている金額なら「税込」を選びます。" aria-label="説明">i</button></div>
+<div class="seg2" id="ks"><button type="button" data-v="ex">税抜（本体価格）</button><button type="button" data-v="in">税込</button></div>
+<select id="kind" hidden aria-hidden="true"><option value="ex">税抜</option><option value="in">税込</option></select>
+<div class="lb1">金額と税率 <button type="button" class="i" data-tip="商品ごとに金額と税率を入れます。食べ物・飲み物（お酒と外食をのぞく）は、2027年3月31日まで8%、2027年4月1日から2029年3月31日までは1%です。定期購読の新聞は8%、それ以外は10%です。" aria-label="説明">i</button></div>
 <div class="items" id="items"></div>
 <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
-  <button id="add" class="ghost">＋ 商品を追加</button>
-  <button id="clear" class="ghost">クリア</button>
+  <button id="add" class="ghost" style="flex:1;min-height:46px">＋ 商品を追加</button>
+  <button id="clear" class="ghost" style="min-height:46px">全部消す</button>
 </div>
-
-<div class="stats">
-  <div class="stat"><div class="n" id="o-in">0</div><div class="l">税込の合計 <button type="button" class="i" data-tip="消費税を含めた、実際に払う金額です。" aria-label="説明">i</button></div></div>
-  <div class="stat"><div class="n" id="o-ex">0</div><div class="l">税抜の合計 <button type="button" class="i" data-tip="消費税を含まない本体価格の合計です。" aria-label="説明">i</button></div></div>
-  <div class="stat"><div class="n" id="o-tax">0</div><div class="l">消費税額 <button type="button" class="i" data-tip="税込と税抜の差、つまり払う消費税の金額です。下に税率ごとの内訳が出ます。" aria-label="説明">i</button></div></div>
-</div>
-<p id="detail" style="color:var(--sub);font-size:.9rem"></p>
+<div id="und" hidden><span>消しました</span><button type="button" id="undo">もどす</button></div>
+<p id="detail" style="color:var(--sub);font-size:.9rem;margin:8px 0 0"></p>
+<p id="apr" hidden></p>
 <div class="hand" id="hand" hidden><a id="towari" href="waribiki.html">この金額を「割引計算」で割り引く →</a>
   <button type="button" class="i" data-tip="ここで出した金額を、割引計算のページの「元の値段」にそのまま入れて開きます。セールで〇%オフになったらいくらかを続けて計算できます。税率が1つだけなら税抜の金額と税率、ちがう税率がまざっているときは税込の合計を渡します。" aria-label="説明">i</button></div>
+
+<div class="opts" style="margin-top:12px"><label>端数の処理
+    <select id="rnd"><option value="floor">切り捨て</option><option value="round">四捨五入</option><option value="ceil">切り上げ</option></select>
+    <button type="button" class="i" data-tip="消費税の1円未満の端数をどうするかです。お店では「切り捨て」が一番多く使われています。" aria-label="説明">i</button></label></div>
+<p class="note" id="food" style="margin:8px 0 0"></p>
+<p class="note" style="margin:4px 0 8px">※入力しなかった項目は「0」として計算します。</p>
 
 <div class="ad">広告スペース</div>
 <section class="guide">
 <h2>使い方</h2>
 <p>値札や見積もりの金額を入れると、消費税を含めた金額と税金の額をすぐに計算します。「入れる金額は」で、入力する金額が<mark class="t">税抜（本体価格）</mark>か税込かを選んでください。税込の金額を入れれば、<mark class="k">本体価格がいくらで消費税がいくらなのかを逆算できます</mark>。レシートの内訳を確かめたり、フリマやバイト先で税込価格を出したりするときに便利です。</p>
-<p>日本の消費税は基本が<b>10%</b>で、お酒と外食をのぞく飲み物・食べ物や、定期購読の新聞は<mark class="t">軽減税率</mark>です。コンビニで<mark class="k">「持ち帰り」なら軽減税率、「店内で食べる」なら10%</mark>になります。商品を追加すれば、ちがう税率がまざった買い物の合計も計算できます。</p>
+<p>日本の消費税は基本が<b>10%</b>で、お酒と外食をのぞく飲み物・食べ物や、定期購読の新聞は<mark class="t">軽減税率</mark>です。コンビニで<mark class="k">「持ち帰り」なら軽減税率、「店内で食べる」なら10%</mark>になります。商品を追加すれば、ちがう税率がまざった買い物の合計も計算できます。レシートやメールから「1,980円」のような文字を貼り付けても、金額だけを読みとります。</p>
 <h2>食べ物の消費税は、2027年4月から1%</h2>
 <p>食べ物・飲み物の消費税は、<b>2027年4月1日から2029年3月31日までの2年間、8%から1%に下がります</b>（2026年12月に、国税庁のQ&Aで確認）。たとえば税抜1,000円の食料品は、1,080円から1,010円になります。定期購読の新聞は8%、お酒と外食は10%のままです。前から契約している定期便などは、4月1日より後でも8%のことがあります。</p>
 <p>計算した金額がセールで安くなる場合は、結果の下の<b>この金額を「割引計算」で割り引く</b>ボタンを押してください。<mark class="k">金額を入れ直さなくても、割引計算のページに金額が入った状態で開きます</mark>。反対に、割引計算のページからも割引後の値段をこのページに引きつげます。</p>
@@ -62,7 +70,7 @@
 </main>
 <dialog id="howto" class="help">
   <h2>かんたん使い方</h2>
-  <ol><li>入れる金額が「税抜」か「税込」かを選びます。</li><li>金額を入れて、税率（10%・8%・1%）を選びます。商品が複数なら「＋商品を追加」。</li><li>税込・税抜の合計と消費税額が下に出ます。</li></ol>
+  <ol><li>入れる金額が「税抜」か「税込」かを選びます。</li><li>金額を入れて、税率（10%・8%・1%）を押します。商品が複数なら「＋ 商品を追加」。</li><li>税込・税抜の合計と消費税が、画面の上に出ます。</li></ol>
   <div class="tips">💡 食べ物・飲み物（お酒と外食をのぞく）は、2027年4月1日から1%、それまでは8%です。</div>
   <button class="close">閉じる</button>
 </dialog>
@@ -72,7 +80,7 @@ const $=id=>document.getElementById(id);
 const KEY='benri-shohizei';
 // 飲食料品の税率（お酒・外食をのぞく）: 2027/4/1〜2029/3/31 は1%、その前後は8%（国税庁Q&A 令和8年12月で確認）
 const YMD=(d=>d.getFullYear()*1e4+(d.getMonth()+1)*100+d.getDate())(new Date()),FOOD=YMD>=20270401&&YMD<20290401?1:8;
-const TL=FOOD===1?{8:'8%（定期購読の新聞）',1:'1%（食べ物・飲み物）'}:{8:'8%（食べ物・新聞）',1:YMD<20270401?'1%（食べ物・2027年4月から）':'1%（食べ物・2029年3月まで）'};
+const RL=FOOD===1?{10:'ふつう・外食',8:'新聞の定期購読',1:'食べ物・飲み物'}:{10:'ふつう・外食',8:'食べ物・飲み物',1:YMD<20270401?'食べ物 4月から':'前の食べ物'};
 const FOODMSG=FOOD===1?'いまの食べ物・飲み物の税率は1%です（2029年3月31日まで。お酒と外食は10%）。':'いまの食べ物・飲み物の税率は8%です（お酒と外食は10%）。'+(YMD<20270401?'2027年4月1日から1%になります。':'');
 $('food').textContent='🍙 '+FOODMSG;
 let items=[{v:'',r:10}];
@@ -84,12 +92,14 @@ let fromWari=false;
     items=[{v:v||'',r:t==='ex8'?8:t==='ex1'?1:10}];$('kind').value=['ex10','ex8','ex1'].includes(t)?'ex':'in';
     if(['floor','round','ceil'].includes(q.get('rnd')))$('rnd').value=q.get('rnd');
     fromWari=t==='in'?'in':'ex';history.replaceState(null,'',location.pathname)}}
+// 貼り付けた文から金額を読む。「円」の付いた数があればそれだけ、なければ量や%をのぞいた数を足す
+function amt(t){const s=String(t).normalize('NFKC').replace(/(\d),(?=\d{3}(?!\d))/g,'$1');let a=[...s.matchAll(/[¥\\]\s*(\d+(?:\.\d+)?)|(\d+(?:\.\d+)?)\s*円/g)].map(m=>+(m[1]||m[2]));
+  if(!a.length)a=[...s.matchAll(/(\d+(?:\.\d+)?)\s*(%|kg|g|ml|l|個|本|枚|袋|人|%)?/gi)].filter(m=>!m[2]).map(m=>+m[1]);return a}
 const R=(x,m)=>m==='ceil'?Math.ceil(x-1e-9):m==='round'?Math.round(x):Math.floor(x+1e-9);
 function render(){
   $('items').innerHTML=items.map((x,i)=>`<div class="it" data-i="${i}">
-    <input class="v" type="number" inputmode="numeric" min="0" placeholder="金額（円）" value="${x.v}">
-    <select class="r"><option value="10"${x.r==10?' selected':''}>10%</option>${[FOOD,9-FOOD].map(r=>`<option value="${r}"${x.r==r?' selected':''}>${TL[r]}</option>`).join('')}</select>
-    <button class="ghost del" ${items.length<2?'disabled':''}>×</button></div>`).join('');
+    <div class="t"><input class="v" type="text" inputmode="decimal" autocomplete="off" placeholder="例: 1000" aria-label="金額" value="${x.v}"><span>円</span>${items.length<2?'':'<button type="button" class="ghost del" aria-label="この商品を消す">×</button>'}</div>
+    <div class="rt">${[10,FOOD,9-FOOD].map(r=>`<button type="button" data-r="${r}" aria-pressed="${x.r==r}">${r}%<small>${RL[r]}</small></button>`).join('')}</div><div class="sm"></div></div>`).join('');
   calc();
 }
 function calc(){
@@ -107,7 +117,10 @@ function calc(){
   $('o-in').textContent=inc.toLocaleString()+'円';
   $('o-ex').textContent=ex.toLocaleString()+'円';
   $('o-tax').textContent=tax.toLocaleString()+'円';
-  $('detail').textContent=det.join('／');
+  $('detail').textContent=det.join('／');$('ans').dataset.k=kind;$('ks').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===kind));
+  // 食べ物が1%になると、いくら変わるか（税抜で入れたときだけ計算できる）
+  const ap=YMD<20270401&&kind==='ex'&&sum[8]>0;$('apr').hidden=!ap;
+  if(ap){const a=sum[8]+R(sum[8]*8/100,m),b=sum[8]+R(sum[8]/100,m);$('apr').innerHTML=`🍙 8%の分が食べ物・飲み物なら、2027年4月1日からは <b>${b.toLocaleString()}円</b>（いまより ${(a-b).toLocaleString()}円 安い）`}
   // 割引計算へ引きつぐ（税率が1つなら税抜＋税率、まざっていれば税込の合計）
   const rs=[10,8,1].filter(r=>sum[r]>0);
   $('hand').hidden=!(inc>0);
@@ -115,12 +128,20 @@ function calc(){
     $('towari').href='waribiki.html?price='+(one?ex:inc)+'&tax='+(one?'ex'+rs[0]:'in')+'&rnd='+m}
   try{localStorage.setItem(KEY,JSON.stringify({items,kind,rnd:m}))}catch(e){}
 }
-$('items').addEventListener('input',e=>{const row=e.target.closest('.it');if(!row)return;const x=items[row.dataset.i];
-  if(e.target.classList.contains('v'))x.v=e.target.value;if(e.target.classList.contains('r'))x.r=+e.target.value;calc()});
-$('items').addEventListener('change',e=>{if(e.target.classList.contains('r')){items[e.target.closest('.it').dataset.i].r=+e.target.value;calc()}});
-$('items').addEventListener('click',e=>{if(!e.target.classList.contains('del')||items.length<2)return;items.splice(+e.target.closest('.it').dataset.i,1);render()});
-$('add').onclick=()=>{items.push({v:'',r:10});render();const v=document.querySelectorAll('#items .v');v[v.length-1].focus()};
-$('clear').onclick=()=>{items=[{v:'',r:10}];render()};
+$('items').addEventListener('input',e=>{const row=e.target.closest('.it');if(!row||!e.target.classList.contains('v'))return;const x=items[row.dataset.i],a=amt(e.target.value),t=a.reduce((p,q)=>p+q,0);
+  x.v=a.length?Math.round(t*100)/100:'';row.querySelector('.sm').textContent=a.length>1?a.map(n=>n.toLocaleString()).join(' ＋ ')+' ＝ '+x.v.toLocaleString()+'円で計算':'';
+  if(items.length===1){const n=e.target.value;if(/税込/.test(n))$('kind').value='in';else if(/税抜|税別/.test(n))$('kind').value='ex'}bk=null;$('und').hidden=true;calc()});
+// 入れおわったら、文や「,」を数字だけに直す
+$('items').addEventListener('change',e=>{if(!e.target.classList.contains('v'))return;const x=items[e.target.closest('.it').dataset.i];e.target.value=x.v;});
+$('items').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;const w=b.closest('.it');items[w.dataset.i].r=+b.dataset.r;w.querySelectorAll('[data-r]').forEach(y=>y.setAttribute('aria-pressed',y===b));calc()});
+// 「結果をコピー」「LINEで送る」の文
+window.btShare=()=>items.some(x=>+x.v)?`税込 ${$('o-in').textContent}（税抜 ${$('o-ex').textContent}・消費税 ${$('o-tax').textContent}）${$('detail').textContent?'\n'+$('detail').textContent:''}`:'';
+$('ks').onclick=e=>{const b=e.target.closest('[data-v]');if(b){$('kind').value=b.dataset.v;calc()}};
+let bk=null;const back=()=>{bk=JSON.stringify(items);$('und').hidden=false};
+$('undo').onclick=()=>{if(bk)items=JSON.parse(bk);bk=null;$('und').hidden=true;render()};
+$('items').addEventListener('click',e=>{if(!e.target.classList.contains('del')||items.length<2)return;back();items.splice(+e.target.closest('.it').dataset.i,1);render()});
+$('add').onclick=()=>{items.push({v:'',r:items[items.length-1].r});render();const v=document.querySelectorAll('#items .v');v[v.length-1].focus()};
+$('clear').onclick=()=>{if(items.length===1&&!items[0].v)return;back();items=[{v:'',r:10}];render()};
 $('kind').onchange=calc;$('rnd').onchange=calc;
 render();
 if(fromWari){const p=document.createElement('p');p.className='note';
