@@ -158,7 +158,7 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.3em 0 .5e
 </div>
 
 <div id="nou" hidden></div>
-<button type="button" class="lk" id="ab" hidden>欠席の回数も数える（あと何回休める？へ） ▶</button>
+<button type="button" class="lk" id="ab" hidden>欠席の回数も数える（出席・欠席の計算へ） ▶</button>
 
 <div class="out">
   <button type="button" id="png">🖼 画像で保存</button>
@@ -180,7 +180,7 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.3em 0 .5e
 <p>このツールは、大学や専門学校の<mark class="t">時間割</mark>をスマホでかんたんに作るためのものです。上のらんに「<b>民法 月2</b>」のように書いて「足す」を押すと、月曜の2限に入ります。「刑法 火曜3限 3号館201 2単位」のように、教室や単位を続けて書いてもかまいません。授業名だけを書いたときは、入れたいマスを押します。<mark class="k">週2回ある授業や2コマ続きの授業は、マスを続けて押すだけでまとめて入ります</mark>。表の<b>マス</b>を直接押すと、すぐ下に入力らんが開き、教室・単位・先生・色を直せます。</p>
 <p>表の下には、授業の数・1週間の<mark class="t">コマ数</mark>・単位の合計・全休の日・<mark class="t">空きコマ</mark>が出ます。単位は授業名ごとに1回だけ数えるので、週2コマの授業でも2回足されることはありません。多くの大学には、1学期（1年）に登録できる単位の上限（<mark class="t">CAP制</mark>）があります。<mark class="k">履修登録の前に、単位の合計が上限をこえていないか確かめましょう</mark>。</p>
 <p>表の下の「⚙️ 設定」では、土曜日の有無、7限までの時限の数、各時限の時刻を決められます。1限のはじまりと1コマの長さをえらべば、全部の時限の時刻がまとめて入ります。時刻を入れると、いちばん上に<b>次の授業と教室、あと何分か</b>が出て、1週間の授業時間も計算します。上の「<b>前期</b>」「<b>後期</b>」のタブで学期を切りかえられ、それぞれ別に保存されます。後期の時間割を前期からコピーして直すこともできます。</p>
-<p>できた時間割は「<b>画像で保存</b>」でPNG画像にできるので、友だちにLINEで送れます。「<b>ロック画面用の画像</b>」なら、時計とかさなりにくい、たて長の画像になります。卒業までの単位の計画は「卒業・進級に必要な単位チェック」、GPAの計算は「GPA・単位計算」、休める回数は「あと何回休める？出席・欠席の計算」も使ってみてください。入力した内容はこの端末のブラウザの中だけに保存され、外に送られることはありません。</p>
+<p>できた時間割は「<b>画像で保存</b>」でPNG画像にできるので、友だちにLINEで送れます。「<b>ロック画面用の画像</b>」なら、時計とかさなりにくい、たて長の画像になります。卒業までの単位の計画は「卒業・進級に必要な単位チェック」、GPAの計算は「GPA・単位計算」、休める回数は「出席・欠席の計算」も使ってみてください。入力した内容はこの端末のブラウザの中だけに保存され、外に送られることはありません。</p>
 </section>
 <div id="hold" hidden>
 <div class="opts" id="edit" hidden>
@@ -421,7 +421,7 @@ $('e-same').addEventListener('click',()=>{const x=S().c[sel];if(!has(x))return;c
 $('e-st').addEventListener('click',()=>{const x=S().c[sel];if(!has(x)){toast('先に授業名を入れてください');$('e-n').focus();return}start({...x,n:x.n.trim()})});
 $('nou').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.k){openEdit(b.dataset.k);$('tt').querySelector(`tr[data-r="${b.dataset.k.split('-')[1]}"]`).scrollIntoView({behavior:'smooth',block:'start'});return}
   const bk=mark(),N=new Set(classes().filter(g=>!g.u).map(g=>g.n));Object.values(S().c).forEach(x=>{if(has(x)&&N.has(x.n.trim()))x.u='2'});save();all();toast(`${N.size}つの授業を2単位にしました`,bk)});
-// 「あと何回休める？」に授業名だけを足して開く（端末の中だけ）
+// 「出席・欠席の計算」に授業名だけを足して開く（端末の中だけ）
 $('ab').addEventListener('click',()=>{const K='benri-shusseki-v1';if(!memoOff())try{const o=JSON.parse(localStorage.getItem(K))||{},B=()=>({id:Math.random().toString(36).slice(2,9),name:'',total:'',ratio:'',pct:'',maxabs:'',abs:'',late:'',done:''});
     let L=(Array.isArray(o.subs)?o.subs:[]).filter(s=>s&&Object.keys(s).some(k=>k!=='id'&&s[k]));const H=new Set(L.map(s=>String(s.name||'').trim()));
     for(const g of classes())if(!H.has(g.n)&&L.length<20)L.push(Object.assign(B(),{name:g.n}));

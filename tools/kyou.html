@@ -54,7 +54,7 @@ main{padding-top:10px}main p.lead{margin:0 0 8px;font-size:.92rem}
 <p>目覚ましを止めて、まだ布団の中。1限はどこの教室だっけ、バイトは何時からだっけ、レポートの締め切りは今日だったかも。時間割を見て、予定表を見て、やることリストを見て……と行ったり来たりしているうちに、家を出る時間になってしまいますよね。「今日のまとめ」は、べんりツール箱に入れた内容を1つの画面に集めるページです。開くだけで、<mark class="k">次にすることと、あと何時間何分かがいちばん上に大きく出ます。</mark></p>
 <h2>何が集まる？</h2>
 <p>時間が決まっているものは、<a href="jikanwari.html">時間割メーカー</a>の授業、<a href="yotei.html">予定表カレンダー</a>の予定、<a href="shift.html#me">シフト表</a>の「自分用」に入れたバイトです。これらを<b>時間の順</b>に上からならべます。その下の「時間が決まっていないこと」には、<a href="todo.html">やることリスト</a>の<mark class="t">期限</mark>が近いものと、<a href="shukan.html">習慣チェック</a>の今日の分が出ます。四角を押すと☑が付き、<mark class="k">もとのツールにも同じ印が付く</mark>ので、2回押す必要はありません。</p>
-<p>いちばん下は、今日あと使えるお金です。<a href="kyuryobi.html">給料日まで1日いくら使える？</a>か、<a href="okozukai.html">おこづかい帳</a>の記録から計算します。おこづかい帳は、「入った」お金か予算を入れると金額が出ます。まだ使っていないツールの分は出ないので、時間割だけ、やることリストだけでも使えます。</p>
+<p>いちばん下は、今日あと使えるお金です。<a href="kyuryobi.html">給料日までの1日の予算計算</a>か、<a href="okozukai.html">おこづかい帳</a>の記録から計算します。おこづかい帳は、「入った」お金か予算を入れると金額が出ます。まだ使っていないツールの分は出ないので、時間割だけ、やることリストだけでも使えます。</p>
 <h2>授業がない日は、1回押すだけ</h2>
 <p>祝日や休講の日は<b>今日は授業なし</b>を押すと、その日だけ授業が消えます。春休みや夏休みは、下の「出すもの」で<b>授業</b>をかくしておくと、休みのあいだずっと出ません。時間割の中身はそのまま残ります。寝る前は<b>明日</b>を押すと、明日の最初の予定が見られます。</p>
 <h2>授業の時間が出ないとき</h2>
@@ -86,7 +86,7 @@ function byBook(s,T){const sd=s.sd>=1&&s.sd<=28?s.sd:1,[y,m,q]=ymd(T),a=dn(mon(y
 function money(T){const K=kv(),O=ov(),k=K&&byPay(K,T);if(st.mo==='o'&&O||!K||!st.mo&&O&&(!k||k.re))return O?{...byBook(O,T),f:'o'}:null;return k?{...k,f:'k'}:null}
 function moneyH(T){const m=money(T);if(!m)return'';const k=m.f==='k',lab=k?'給料日まで'+m.d+'日':'今月の終わりまで'+m.d+'日';let l='今日あと使えるお金',s=lab,b;
   if(m.re){s='給料日をすぎました';b='<b class="w">残金を入れなおす</b>'}else if(m.no){s='給料日は明日です';b='<b class="w">くわしく見る</b>'}else if(m.sp!==undefined){l='今日使ったお金';s='予算を決めると「あと使えるお金」が出ます';b=`<b>${yen(m.sp)}</b>`}else if(m.short){l=k?'お金が足りません':'予算をこえています';b=`<b class="r">${yen(m.short)}</b>`}else if(m.v<0){l='今日の使いすぎ';b=`<b class="r">${yen(m.v)}</b>`}else{if(m.tm)l='明日から1日に使えるお金';b=`<b>${yen(m.v)}</b>`}
-  if(!k&&okS()>1)s=s.replace('今月の終わり','次の月');return`<div class="cd" id="mo"><a href="${k?'kyuryobi':'okozukai'}.html"><span>${l}<small>${s}</small></span>${b}</a><button type="button" class="i" data-tip="${k?'「給料日まで1日いくら使える？」に入れた残金・払う予定のお金・使った金額から計算しています。':'「おこづかい帳」の、残りのお金（予算があれば予算の残り）を、残りの日数で分けた今日の分から、今日使った金額を引いています。'}" aria-label="説明">i</button></div>`}
+  if(!k&&okS()>1)s=s.replace('今月の終わり','次の月');return`<div class="cd" id="mo"><a href="${k?'kyuryobi':'okozukai'}.html"><span>${l}<small>${s}</small></span>${b}</a><button type="button" class="i" data-tip="${k?'「給料日までの1日の予算計算」に入れた残金・払う予定のお金・使った金額から計算しています。':'「おこづかい帳」の、残りのお金（予算があれば予算の残り）を、残りの日数で分けた今日の分から、今日使った金額を引いています。'}" aria-label="説明">i</button></div>`}
 const okS=()=>{const o=ov();return o&&o.sd||1};
 const tip=(t)=>`<button type="button" class="i" data-tip="${t}" aria-label="説明">i</button>`;
 const lab=x=>x.a==null?(x.ad?(x.k==='s'?'バイト':'終日'):x.p+'限'):x.a<0||x.from?'〜'+hm(x.b):hm(x.a);
