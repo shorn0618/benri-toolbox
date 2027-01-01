@@ -58,14 +58,24 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 .legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.78rem;color:var(--sub)}
 .legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px;background:var(--c)}
 @media(max-width:480px){.tabs label{font-size:.8rem}}
+main p.lead{margin:0 0 6px}
+.res.top{position:sticky;top:0;z-index:5;background:#ecfdf5;border:2px solid #6ee7b7;padding:7px 12px 6px;margin:0 0 8px;box-shadow:0 2px 8px #0000000f}
+.res.top .big{font-size:1.55rem;line-height:1.25}.res.top .big.w{font-size:1rem;color:#475569;padding:3px 0}.res.top .sub{margin:2px 0 0;font-size:.85rem;line-height:1.5}.res.top .sub:empty{display:none}.res.top .sub br{display:none}
+.one{margin:0 0 8px}.one .lbl{margin-bottom:3px}.one input{width:100%;box-sizing:border-box;min-height:50px;font-size:1.1rem;border:2px solid #6ee7b7;border-radius:12px;padding:8px 12px;background:#fff}
+.one .got{font-size:.82rem;color:#047857;font-weight:700;margin:3px 2px 0;line-height:1.5}.one .got:empty{display:none}
+.rs2{margin:0 0 10px}.rs2 .sub{font-size:.92rem;line-height:1.7}
 </style>
 </head>
 <body>
 <header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
 <main>
 <div class="h1row"><h1>外貨の換算・旅行の予算</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
-<p class="lead">自分で入れた為替レートで、外貨⇔円の換算、旅行の予算、チップの計算をします。手数料ものせられます。入力内容は送信されません。</p>
+<p class="lead">「25ドル」「5000円をウォン」と書くだけで換算！旅行の予算とチップも計算できます。</p>
 
+<div class="res top"><div class="lb" id="res-lb">換算の結果 <button type="button" class="i" data-tip="入れたレートと手数料で計算した金額です。実際の金額は、カード会社や両替所のその日のレートで決まります。" aria-label="説明">i</button></div>
+  <div class="big" id="rb">—</div></div>
+<div class="one"><div class="lbl"><label for="tx">1行で書く</label> <button type="button" class="i" data-tip="「25ドル」「5000円をウォン」のように、金額と通貨を書きます。レートは「1ドル150円」「100ウォン11円」のように一度書くと、次からそのレートを使います（自動では更新しません）。" aria-label="説明">i</button></div>
+<input id="tx" data-nosave type="text" autocomplete="off" enterkeyhint="done" maxlength="200" placeholder="例: 25ドル　5000円をウォン"><div class="got" id="got" aria-live="polite"></div></div>
 <div class="tabs" role="radiogroup" aria-label="計算のしかた">
   <label><input type="radio" name="mode" value="a" id="mode-a">💱 外貨⇔円<br>の換算</label>
   <label><input type="radio" name="mode" value="b" id="mode-b">🧳 旅行の<br>予算</label>
@@ -127,8 +137,7 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
   </div>
 </div>
 
-<div class="res"><div class="lb" id="res-lb">換算の結果 <button type="button" class="i" data-tip="入れたレートと手数料で計算した金額です。実際の金額は、カード会社や両替所のその日のレートで決まります。" aria-label="説明">i</button></div>
-  <div class="big" id="rb">—</div><div class="sub" id="rs"></div><div class="bar" id="bar" hidden></div><div class="legend" id="legend"></div></div>
+<div class="rs2"><div class="sub" id="rs"></div><div class="bar" id="bar" hidden></div><div class="legend" id="legend"></div></div>
 <p id="msg" aria-live="polite"></p>
 
 <div class="stats" id="stats"></div>
@@ -148,7 +157,7 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 </main>
 <dialog id="howto" class="help">
   <h2>かんたん使い方</h2>
-  <ol><li>上のボタンで「換算」「旅行の予算」「チップ」を選びます。</li><li>通貨を選び、調べた為替レートと手数料を入れます。</li><li>金額や予算の項目を入れると、円と外貨の金額が出ます。</li></ol>
+  <ol><li>「25ドル」のように書くか、ボタンで「換算」「旅行の予算」「チップ」を選びます。</li><li>調べた為替レートを「1ドル150円」のように書きます（一度書くと覚えます）。</li><li>金額や予算の項目を入れると、円と外貨の金額が出ます。</li></ol>
   <div class="tips">💡 レートは通貨ごとにこの端末に覚えておきます。毎日変わるので、使う前に確かめてください。</div>
   <button class="close">閉じる</button>
 </dialog>
@@ -267,6 +276,22 @@ $('tb').addEventListener('click',e=>{const r=e.target.closest('tr.click');if(!r)
   if(r.dataset.v){$('dir-f').checked=true;$('amt').value=r.dataset.v;$('dir-f').dispatchEvent(new Event('change',{bubbles:true}));$('amt').dispatchEvent(new Event('input',{bubbles:true}))}
   else if(r.dataset.tip){$('tip').value=r.dataset.tip;$('tip').dispatchEvent(new Event('input',{bubbles:true}))}
   $('rb').scrollIntoView({behavior:'smooth',block:'center'})});
+const nk=s=>s.normalize('NFKC').replace(/(\d),(?=\d{3}(?!\d))/g,'$1').replace(/(\d+(?:\.\d+)?)万(?:(\d+)千)?(\d+)?/g,(m,a,b,c)=>String(Math.round(a*10000)+(b||0)*1000+(+c||0))).replace(/(\d+(?:\.\d+)?)千円/g,(m,a)=>a*1000+'円').replace(/[、,，。]/g,' ');
+// 1行の文 → 通貨・向き・金額・レート
+const CW=[['TWD','台湾ドル|台湾元|NT\\$|TWD'],['HKD','香港ドル|HKD'],['AUD','オーストラリアドル|豪ドル|AUD'],['CAD','カナダドル|CAD'],['SGD','シンガポールドル|SGD'],['NZD','ニュージーランドドル|NZドル|NZD'],['EUR','ユーロ|EUR|€'],['KRW','韓国ウォン|ウォン|KRW|₩'],['GBP','イギリスポンド|ポンド|GBP|£'],['THB','タイバーツ|バーツ|THB'],['VND','ベトナムドン|ドン|VND'],['PHP','フィリピンペソ|ペソ|PHP'],['MYR','リンギット|MYR'],['IDR','ルピア|IDR'],['CHF','スイスフラン|フラン|CHF'],['CNY','中国元|人民元|元|CNY'],['USD','アメリカドル|米ドル|ドル|USD|\\$']];
+function rd(s){let x=nk(s).replace(/(\d+(?:\.\d+)?)千/g,(m,a)=>String(a*1000)),o={};const w=CW.find(c=>new RegExp(c[1],'i').test(x));if(w){o.c=w[0];x=x.replace(new RegExp(w[1],'gi'),'@')}
+  const eat=(re,f)=>{let h=false;x=x.replace(re,(...a)=>{const r=f(...a);if(r===false)return a[0];h=true;return' '});return h},N='(\\d+(?:\\.\\d+)?)';
+  const base=(CUR.find(c=>c[0]===o.c)||cur())[3];
+  eat(new RegExp('(?:レート|rate)[はがの=:\\s]*'+N+'\\s*円?','i'),(m,a)=>{o.r=+a});
+  if(!o.r)eat(new RegExp('(?<![\\d.])(1|100|1000)\\s*@\\s*(?:=|は|が|:|\\s)*'+N+'\\s*円'),(m,a,b)=>{if(+a!==base&&a!=='1')return false;o.r=Math.round(b/a*base*1e6)/1e6});
+  eat(new RegExp('手数料[はがの:\\s]*'+N+'\\s*%?'),(m,a)=>{o.fee=+a});
+  eat(new RegExp(N+'\\s*円'),(m,a)=>{o.a=+a;o.d='j'})||eat(new RegExp(N+'\\s*@|@\\s*'+N),(m,a,b)=>{o.a=+(a??b);o.d='f'})||eat(new RegExp('(?<![\\d.])'+N),(m,a)=>{o.a=+a;o.d='f'});return o}
+$('tx').addEventListener('input',()=>{const s=$('tx').value,ev=(id,t)=>$(id).dispatchEvent(new Event(t,{bubbles:true}));if(!s.trim()){$('got').textContent='';return}const o=rd(s);
+  if(o.a===undefined&&o.r===undefined&&o.fee===undefined){$('got').textContent='「25ドル」「5000円をウォン」のように書いてください。';return}
+  if(o.c&&$('cur').value!==o.c){$('cur').value=o.c;ev('cur','change')}if(o.r){$('rate').value=o.r;ev('rate','input')}if(o.fee!==undefined){$('fee').value=o.fee;ev('fee','input')}
+  if(o.a!==undefined){const m=$('mode-a'),d=$(o.d==='j'?'dir-j':'dir-f');m.checked=true;ev('mode-a','change');d.checked=true;ev(d.id,'change');$('amt').value=o.a;ev('amt','input')}
+  const c=cur();$('got').textContent='読みとり: '+[o.a===undefined?'':o.d==='j'?yen(o.a)+' → '+c[2]:fx(o.a,c)+' → 円',o.r?`${c[3]}${c[2]}＝${o.r}円`:'',o.fee!==undefined?'手数料'+o.fee+'%':''].filter(Boolean).join('・')+(rate()?'':`。レートも「${c[3]}${c[2]}○円」と書いてください。`)});
+document.querySelector('main').addEventListener('input',e=>{if(e.isTrusted&&e.target.id!=='tx'){$('tx').value='';$('got').textContent=''}});
 window.btShare=()=>{if($('rb').textContent==='—')return'';const c=cur();
   return $('res-lb').innerText.trim()+'：'+$('rb').innerText.replace(/\s+/g,' ')+'\n'+$('rs').innerText+'\n（レート 1'+c[2]+'＝'+(rate()?rate().toLocaleString('ja-JP',{maximumFractionDigits:4}):'?')+'円'+(fee()?'・手数料'+(fee()*100)+'%':'')+'）'};
 if(!$('mode-a').checked&&!$('mode-b').checked&&!$('mode-c').checked)$('mode-a').checked=true;
