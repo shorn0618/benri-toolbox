@@ -49,14 +49,25 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 .tw td.hl{background:#fed7aa;font-weight:800;color:#9a3412}
 .tw tr.click{cursor:pointer}
 .tw td small{color:var(--sub)}
+main p.lead{margin:0 0 6px}
+.res.top{position:sticky;top:0;z-index:5;background:#fff7ed;border:2px solid #fdba74;padding:7px 12px 6px;margin:0 0 8px;box-shadow:0 2px 8px #0000000f}
+.res.top .big{font-size:1.55rem;line-height:1.25}.res.top .big.w{font-size:1rem;color:#475569;padding:3px 0}.res.top .sub{margin:2px 0 0;font-size:.85rem;line-height:1.5}.res.top .sub:empty{display:none}.res.top .sub br{display:none}
+.one{margin:0 0 8px}.one .lbl{margin-bottom:3px}.one input{width:100%;box-sizing:border-box;min-height:50px;font-size:1.1rem;border:2px solid #fdba74;border-radius:12px;padding:8px 12px;background:#fff}
+.one .got{font-size:.82rem;color:#9a3412;font-weight:700;margin:3px 2px 0;line-height:1.5}.one .got:empty{display:none}
+.res.top .sub{display:block!important}.rs2{margin:0 0 10px;font-size:.92rem;line-height:1.7}
 </style>
 </head>
 <body>
 <header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
 <main>
 <div class="h1row"><h1>有給休暇の日数計算</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
-<p class="lead">入社日と週に働く日数・時間から、有給休暇（年次有給休暇）がいつ・何日もらえるかと、今使える日数、時効で消える日を計算します。バイト・パートにも対応。入力内容は送信されません。</p>
+<p class="lead">「2025/4/1 週3」と書くだけで、有給が何日あるかわかる！バイト・パートもOKです。</p>
 
+<div class="res top" id="res"><div class="lb">今使える有給 <button type="button" class="i" data-tip="今回もらった日数＋去年の分の残り−今の期間に使った日数です。古い分から先に使ったとして計算しています。" aria-label="説明">i</button></div>
+  <div class="big" id="r-big">—</div><div class="sub" id="r2"></div>
+</div>
+<div class="one"><div class="lbl"><label for="tx">1行で書く</label> <button type="button" class="i" data-tip="「2025/4/1入社 週3 残り2日 1日使った」のように書きます。週の時間は「週20時間」、シフトが決まっていない人は「年150日」。「2025年4月」なら1日として計算します。" aria-label="説明">i</button></div>
+<input id="tx" data-nosave type="text" autocomplete="off" enterkeyhint="done" maxlength="200" placeholder="例: 2025/4/1 週3 残り2日"><div class="got" id="got" aria-live="polite"></div></div>
 <p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
 
 <div class="opts">
@@ -98,9 +109,7 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
   <label class="chk"><input type="checkbox" id="low"> <span>前の1年（はじめは6か月）に、出勤した日が8割に届かなかった <button type="button" class="i" data-tip="有給がもらえるのは、その前の期間に、働く日の8割以上出勤したときです。8割に届かなかった年は、その年の分の有給はもらえません（次の年は、また8割以上出勤すればもらえます）。有給を使った日・育児休業・産休・仕事のけがで休んだ日は、出勤したことになります。" aria-label="説明">i</button></span></label>
 </div>
 
-<div class="res" id="res"><div class="lb">今使える有給 <button type="button" class="i" data-tip="今回もらった日数＋去年の分の残り−今の期間に使った日数です。古い分から先に使ったとして計算しています。" aria-label="説明">i</button></div>
-  <div class="big" id="r-big">—</div><div class="sub" id="r-sub"></div>
-</div>
+<div class="rs2" id="r-sub"></div>
 <p id="msg" aria-live="polite"></p>
 <div id="alerts"></div>
 
@@ -133,7 +142,7 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 </main>
 <dialog id="howto" class="help">
   <h2>かんたん使い方</h2>
-  <ol><li>入社日と、週に働く日数・時間を入れます。</li><li>去年の分の残りと、今の期間に使った日数を入れます（なくてもOK）。</li><li>今使える日数、次にもらえる日、消えそうな日数が出ます。</li></ol>
+  <ol><li>「2025/4/1 週3」のように1行で書くか、入社日と、週に働く日数・時間を入れます。</li><li>去年の分の残りと、今の期間に使った日数を入れます（なくてもOK）。</li><li>今使える日数、次にもらえる日、消えそうな日数が出ます。</li></ol>
   <div class="tips">💡 下の表の行を押すと、週に働く日数を切りかえられます。今日の日付に先の日を入れると、その日の時点の日数がわかります。</div>
   <button class="close">閉じる</button>
 </dialog>
@@ -226,6 +235,18 @@ function calc(){
   else set('s-five','対象外<small>1回に10日未満</small>');
   $('alerts').innerHTML=al;
 }
+const nk=s=>s.normalize('NFKC').replace(/(\d),(?=\d{3}(?!\d))/g,'$1').replace(/(\d+(?:\.\d+)?)万(?:(\d+)千)?(\d+)?/g,(m,a,b,c)=>String(Math.round(a*10000)+(b||0)*1000+(+c||0))).replace(/(\d+(?:\.\d+)?)千円/g,(m,a)=>a*1000+'円').replace(/[、,，。]/g,' ');
+let own=false;const setv=(id,v)=>{const el=$(id);if(el.value===String(v))return;el.value=v;own=true;el.dispatchEvent(new Event('input',{bubbles:true}));if(el.tagName==='SELECT'||el.type==='date')el.dispatchEvent(new Event('change',{bubbles:true}));own=false};
+document.querySelector('main').addEventListener('input',e=>{if(!own&&e.target.id!=='tx'&&e.target.closest('.opts')){$('tx').value='';$('got').textContent=''}});
+function rd(s){let x=nk(s),o={};const eat=(re,f)=>{let h=false;x=x.replace(re,(...a)=>{const r=f(...a);if(r===false)return a[0];h=true;return' '});return h},t=today0(),iso=(y,m,d)=>{const q=new Date(y,m-1,d);if(q.getMonth()!==m-1||m<1||m>12){o.bad=m+'月'+d+'日はありません。';return}o.hire=q.getFullYear()+'-'+String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0')};
+  eat(/(?:残り|去年の?(?:分|残り)?|くりこし|繰越|繰り越し)[はがの:\s]*(\d+(?:\.\d)?)\s*日/,(m,a)=>{o.carry=+a});eat(/(?:使った|使用|取った|取得|消化)[のはが:\s]*(\d+(?:\.\d)?)\s*日/,(m,a)=>{o.used=+a});eat(/(\d+(?:\.\d)?)\s*日(?:間)?\s*(?:使|取|消化)[っいりたる]*/,(m,a)=>{o.used=+a});eat(/(\d+(?:\.\d)?)\s*日\s*(?:残|くりこし|繰)[っりたてるいし越]*/,(m,a)=>{o.carry=+a});
+  eat(/(\d{4})\s*[\/.年-]\s*(\d{1,2})\s*[\/.月-]\s*(\d{1,2})日?/,(m,y,a,b)=>iso(+y,+a,+b))||eat(/(\d{4})\s*[\/.年-]\s*(\d{1,2})月?/,(m,y,a)=>iso(+y,+a,1))||eat(/(去年|昨年|おととし|今年)?の?\s*(\d{1,2})\s*[\/月]\s*(?:(\d{1,2})日?)?/,(m,w,a,b)=>{const d=+(b||1);let y=t.getFullYear()-(w==='おととし'?2:/去年|昨年/.test(w||'')?1:0);if(!w&&new Date(y,a-1,d)>t)y--;iso(y,+a,d)});
+  eat(/(?:週|1週間に?)\s*(\d+(?:\.\d+)?)\s*時間/,(m,a)=>{o.wh=+a});eat(/(?:年|1年に?)\s*(\d{1,3})\s*日/,(m,a)=>{o.yd=+a;o.wd='y'});eat(/週(?:に)?\s*([1-7])\s*日?/,(m,a)=>{o.wd=String(Math.min(5,a))});eat(/フルタイム|正社員/,()=>{o.wd='5'});if(o.wh===undefined)eat(/(\d+(?:\.\d+)?)\s*時間/,(m,a)=>{o.wh=+a});return o}
+$('tx').addEventListener('input',()=>{const s=$('tx').value;if(!s.trim()){$('got').textContent='';return}const o=rd(s);if(o.bad||!Object.keys(o).length){$('got').textContent=o.bad||'「2025/4/1 週3」のように、働きはじめた日と週の日数を書いてください。';return}
+  if(o.hire)setv('hire',o.hire);if(o.wd)setv('wd',o.wd);for(const k of['wh','yd','carry','used'])setv(k,o[k]===undefined?'':o[k]);
+  $('got').textContent='読みとり: '+[o.hire?dshort(pd(o.hire))+'から':'',o.yd!==undefined?'年'+o.yd+'日':o.wd?'週'+(o.wd==='5'?'5日以上':o.wd+'日'):'',o.wh?'週'+o.wh+'時間':'',o.carry!==undefined?'去年の残り'+o.carry+'日':'',o.used!==undefined?'使った'+o.used+'日':''].filter(Boolean).join('・')});
+function r2(){const a=$('s-next').innerHTML.split('<small>'),x=$('s-exp').innerHTML.split('<small>');$('r2').textContent=$('r-big').textContent==='—'?'働きはじめた日を入れると出ます。':a.length>1?`次は ${a[0]} に ${a[1].split('・')[0].replace('</small>','')}`+(x.length>1&&!x[0].startsWith('0')?`／${x[0]}は ${x[1].replace('</small>','')}に消えます`:''):''}
+new MutationObserver(r2).observe($('r-big'),{childList:true,characterData:true,subtree:true});for(const i of['s-next','s-exp'])new MutationObserver(r2).observe($(i),{childList:true});r2();
 // 数字の欄は input だけ（blur の change で表を作りなおすと、行を押せなくなるため）
 ['hire','today','wd','wh','yd','carry','used','low'].forEach(id=>{$(id).addEventListener('input',calc);if(!/^(number|text)$/.test($(id).type))$(id).addEventListener('change',calc)});
 $('allcarry').addEventListener('click',()=>{const h=pd($('hire').value),t=pd($('today').value)||today0(),g=group();
