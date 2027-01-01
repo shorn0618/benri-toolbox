@@ -7,6 +7,16 @@
 <meta name="description" content="身長と体重を入れるだけでBMIと肥満度の判定（日本肥満学会の基準）、適正体重（BMI22）、普通体重の範囲、目標体重まであと何kgかをすぐ計算する無料ツール。登録不要・入力はブラウザ内だけで処理します。">
 <link rel="stylesheet" href="../style.css">
 <style>
+main p.lead{margin:0 0 6px}
+.ans{position:sticky;top:0;z-index:5;background:#fdf2f8;border:2px solid #f9a8d4;border-radius:14px;padding:7px 12px 6px;margin:0 0 8px;box-shadow:0 2px 8px #0000000f}
+.ans .lb{display:flex;align-items:center;gap:6px;font-size:.8rem;color:#475569;font-weight:700}
+.ans .ab{font-size:1.7rem;font-weight:800;color:#be185d;line-height:1.25}.ans .ab small{font-size:1rem;margin-left:8px;color:var(--text)}.ans .ab.w{font-size:1rem;color:#475569;padding:3px 0}
+.ans .sb{font-size:.86rem;line-height:1.45;color:#334155}.ans .sb:empty{display:none}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opts .g2 label{display:block;font-size:.85rem;color:var(--sub);font-weight:700}.g2 .hl{display:flex;align-items:center;gap:5px;min-height:26px}
+.g2 .u{display:flex;align-items:center;gap:5px;margin-top:3px;color:var(--text)}.opts .g2 input{width:100%;min-width:0;box-sizing:border-box;min-height:46px}.opts .g2 .bg input{font-size:1.25rem;font-weight:800;border:2px solid #f9a8d4}
+.pm{display:flex;gap:6px;overflow-x:auto}.pm button{flex:1 0 auto;min-width:56px;min-height:42px;background:#fff;color:#be185d;border:1px solid #fbcfe8;border-radius:10px;font-weight:700;font-size:.9rem;padding:4px 8px}
+#tj{justify-self:start;background:#fdf2f8;color:#9d174d;border:1px solid #fbcfe8;border-radius:999px;min-height:40px;padding:4px 14px;font-size:.88rem;font-weight:700}#tj[hidden]{display:none}
 .meter{position:relative;height:14px;border-radius:7px;margin:6px 0 2px;background:linear-gradient(90deg,#9ecbff 0 14%,#8fd19e 14% 40%,#ffd36b 40% 60%,#ffab6b 60% 80%,#ff7b7b 80% 100%)}
 .meter i{position:absolute;top:-4px;width:4px;height:22px;background:#222;border-radius:2px;transform:translateX(-50%);display:none}
 .scale{position:relative;height:1.2em;font-size:.75rem;color:var(--sub)}
@@ -25,22 +35,21 @@ table.bt tr.on td{background:#eff6ff;font-weight:700}
 <header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
 <main>
 <div class="h1row"><h1>BMI・適正体重計算</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
-<p class="lead">身長と体重を入れると、BMIと肥満度の判定、適正体重がすぐにわかります。</p>
-
+<p class="lead">身長と体重を入れるだけ。目標まであと何kgかもわかる！</p>
+<div class="ans" aria-live="polite"><div class="lb">BMI <button type="button" class="i" data-tip="体重(kg)÷身長(m)÷身長(m)で出す、体格の目安の数字です。18.5以上25未満が「普通体重」です。病気の診断ではありません。" aria-label="説明">i</button></div><div class="ab w" id="ab">身長と体重を入れると、ここに出ます</div><div class="sb" id="asub"></div></div>
 <p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
 <div class="opts">
-  <label>身長
-    <input id="h" type="number" inputmode="decimal" min="0" step="0.1" placeholder="例 165"> cm
-    <button type="button" class="i" data-tip="自分の身長をセンチメートルで入れます。小数（165.5など）もOKです。" aria-label="説明">i</button></label>
-  <label>体重
-    <input id="w" type="number" inputmode="decimal" min="0" step="0.1" placeholder="例 58"> kg
-    <button type="button" class="i" data-tip="いまの体重をキログラムで入れます。小数（58.4など）もOKです。" aria-label="説明">i</button></label>
-  <label>年齢（任意）
-    <input id="ag" type="number" inputmode="numeric" min="0" step="1" placeholder="例 20"> 歳
-    <button type="button" class="i" data-tip="18歳以上の人は、年齢に合わせた「目標とするBMIの範囲」も表示します。空欄なら表示しません。年をとるとやせすぎにも注意が必要なので、範囲の下のほうが少し高くなります。" aria-label="説明">i</button></label>
-  <label>目標のBMI（任意）
-    <input id="t" type="number" inputmode="decimal" min="0" step="0.1" placeholder="例 22">
-    <button type="button" class="i" data-tip="なりたいBMIを入れると、その体重とあと何kgかを計算します。空欄なら目標の計算はしません。病気がいちばん少ないとされるのはBMI22です。" aria-label="説明">i</button></label>
+  <div class="g2">
+  <label class="bg"><span class="hl">身長 <button type="button" class="i" data-tip="自分の身長をセンチメートルで入れます。小数（165.5など）もOKです。「1.65」のようにメートルで入れても計算します。" aria-label="説明">i</button></span><span class="u"><input id="h" type="number" inputmode="decimal" min="0" step="0.1" placeholder="例 165"> cm</span></label>
+  <label class="bg"><span class="hl">体重 <button type="button" class="i" data-tip="いまの体重をキログラムで入れます。小数（58.4など）もOKです。" aria-label="説明">i</button></span><span class="u"><input id="w" type="number" inputmode="decimal" min="0" step="0.1" placeholder="例 58"> kg</span></label>
+  </div>
+  <button type="button" id="tj" hidden></button>
+  <div class="pm" id="pm" hidden><button type="button" data-d="-5">−5kg</button><button type="button" data-d="-1">−1kg</button><button type="button" id="p0" data-d="0">もどす</button><button type="button" data-d="1">＋1kg</button><button type="button" data-d="5">＋5kg</button><button type="button" class="i" style="flex:none;min-width:0;min-height:0;align-self:center" data-tip="「あと5kgやせたらBMIはいくつ？」をすぐに試せます。「もどす」で、自分で入れた体重にもどります。" aria-label="説明">i</button></div>
+  <div class="g2">
+  <label><span class="hl">目標の体重 <button type="button" class="i" data-tip="なりたい体重を入れると、あと何kgかと、そのときのBMIを計算します。空欄なら目標の計算はしません。" aria-label="説明">i</button></span><span class="u"><input id="tk" type="number" inputmode="decimal" min="0" step="0.1" placeholder="例 55"> kg</span></label>
+  <label><span class="hl">目標のBMI <button type="button" class="i" data-tip="体重ではなくBMIで目標を決めたいときに使います。病気がいちばん少ないとされるのはBMI22です。目標の体重か、どちらか1つでOKです。" aria-label="説明">i</button></span><span class="u"><input id="t" type="number" inputmode="decimal" min="0" step="0.1" placeholder="例 22"></span></label>
+  <label><span class="hl">年齢（任意） <button type="button" class="i" data-tip="18歳以上の人は、年齢に合わせた「目標とするBMIの範囲」も表示します。空欄なら表示しません。年をとるとやせすぎにも注意が必要なので、範囲の下のほうが少し高くなります。" aria-label="説明">i</button></span><span class="u"><input id="ag" type="number" inputmode="numeric" min="0" step="1" placeholder="例 20"> 歳</span></label>
+  </div>
 </div>
 
 <div class="stats">
@@ -49,7 +58,7 @@ table.bt tr.on td{background:#eff6ff;font-weight:700}
   <div class="stat"><div class="n" id="o-std">—</div><div class="l">適正体重（BMI22）<button type="button" class="i" data-tip="BMIが22になる体重です。統計的に病気になりにくいとされる体重で、「標準体重」とも呼ばれます。" aria-label="説明">i</button></div></div>
   <div class="stat"><div class="n" id="o-diff">—</div><div class="l">適正体重との差 <button type="button" class="i" data-tip="いまの体重から適正体重を引いた数字です。＋なら適正体重より重く、−なら軽いという意味です。" aria-label="説明">i</button></div></div>
   <div class="stat"><div class="n" id="o-range">—</div><div class="l">普通体重の範囲 <button type="button" class="i" data-tip="BMIが18.5以上25未満になる体重の範囲です。この中に入っていれば「普通体重」と判定されます。" aria-label="説明">i</button></div></div>
-  <div class="stat"><div class="n" id="o-goal">—</div><div class="l">目標の体重 <button type="button" class="i" data-tip="「目標のBMI」に入れた数字になる体重と、いまの体重からあと何kg減らす（増やす）かです。" aria-label="説明">i</button></div></div>
+  <div class="stat"><div class="n" id="o-goal">—</div><div class="l">目標の体重 <button type="button" class="i" data-tip="目標の体重（または目標のBMIになる体重）と、いまの体重からあと何kg減らす（増やす）かです。" aria-label="説明">i</button></div></div>
 </div>
 <div class="meter"><i id="pin"></i></div>
 <div class="scale"><span style="left:0">15</span><span style="left:14%">18.5</span><span style="left:40%">25</span><span style="left:60%">30</span><span style="left:80%">35</span><span style="left:100%">40</span></div>
@@ -65,7 +74,7 @@ table.bt tr.on td{background:#eff6ff;font-weight:700}
 <h2>使い方</h2>
 <p>身長（cm）と体重（kg）を入れるだけで、<mark class="t">BMI</mark>と肥満度の判定をすぐに計算します。BMIは「Body Mass Index（ボディ・マス・インデックス）」の略で、<b>体重(kg) ÷ 身長(m) ÷ 身長(m)</b>で求める体格の目安です。たとえば身長165cm・体重58kgなら、58÷1.65÷1.65で約<b>21.3</b>になります。健康診断の結果を見直したいときや、ダイエットの目標を決めたいときに使ってください。</p>
 <p>判定は<mark class="t">日本肥満学会</mark>の基準にしたがっています。BMIが<b>18.5未満</b>は低体重（やせ）、<b>18.5以上25未満</b>は普通体重、<b>25以上</b>は肥満で、30・35・40を区切りに肥満1度〜4度に分かれます。<mark class="k">BMIはあくまで体格の目安で、病気の診断ではありません</mark>。筋肉が多い人は数字が高めに出ることがあるので、気になるときは医師や健康診断の結果も参考にしてください。</p>
-<p><mark class="t">適正体重</mark>（標準体重）は、BMIが<b>22</b>になる体重です。統計的にもっとも病気になりにくいとされている数字で、身長(m)×身長(m)×22で計算します。「目標のBMI」に数字を入れると、その体重になるには<mark class="k">あと何kg減らす（増やす）とよいか</mark>も表示します。普通体重の範囲もあわせて出すので、無理のない目標を立てるのに役立ちます。</p>
+<p><mark class="t">適正体重</mark>（標準体重）は、BMIが<b>22</b>になる体重です。統計的にもっとも病気になりにくいとされている数字で、身長(m)×身長(m)×22で計算します。「目標の体重」か「目標のBMI」に数字を入れると、<mark class="k">あと何kg減らす（増やす）とよいか</mark>と、そのときのBMIも表示します。「−1kg」「−5kg」のボタンを押すと、体重が変わったときのBMIをすぐに試せます。普通体重の範囲もあわせて出すので、無理のない目標を立てるのに役立ちます。</p>
 <p>年齢を入れると、厚生労働省の「日本人の食事摂取基準（2025年版）」にある<mark class="t">目標とするBMI</mark>の範囲も出ます。18〜49歳は<b>18.5〜24.9</b>、50〜64歳は<b>20.0〜24.9</b>、65歳以上は<b>21.5〜24.9</b>です。<mark class="k">年をとるほど、やせすぎにも気をつけたい</mark>ので、下のほうの数字が上がっています。なお、15歳未満の子どもは成長の途中なので、BMIではなく別の基準（カウプ指数・ローレル指数など）で見るのが一般的です。入力した身長や体重はこのページの中だけで計算され、外に送られることはありません。</p>
 <p>毎日の体重をグラフにしたいときは<a href="taiju.html">体重の記録</a>をどうぞ。</p>
 </section>
@@ -73,7 +82,7 @@ table.bt tr.on td{background:#eff6ff;font-weight:700}
 </main>
 <dialog id="howto" class="help">
   <h2>かんたん使い方</h2>
-  <ol><li>身長（cm）を入れます。</li><li>体重（kg）を入れます。目標があれば「目標のBMI」も入れます。</li><li>BMI・判定・適正体重が下に出ます。</li></ol>
+  <ol><li>身長（cm）を入れます。</li><li>体重（kg）を入れます。目標があれば「目標の体重」も入れます。</li><li>BMIと判定がいちばん上に、適正体重や早見表が下に出ます。</li></ol>
   <div class="tips">💡 BMI18.5以上25未満が「普通体重」。適正体重はBMI22の体重です。</div>
   <button class="close">閉じる</button>
 </dialog>
@@ -96,15 +105,15 @@ function extra(h2,w,b){
   $('tb').innerHTML=L.map(x=>{const g=h2*x,d=Math.round((g-w)*10)/10;return `<tr${x===near?' class="on"':''}><td>${x}</td><td>${kg(g)}</td><td>${w?(d>0?'＋':d<0?'−':'±')+kg(Math.abs(d)):'—'}</td><td>${judge(x).replace(/（やせ）/,'')}</td></tr>`}).join('');
 }
 function calc(){
-  const h=num('h')/100,w=num('w'),t=num('t');
+  const H=num('h'),h=H<3?H:H/100,w=num('w'),tk=num('tk'),t=tk&&h?tk/(h*h):num('t');const A=(x,y,c)=>{$('ab').innerHTML=x;$('ab').className='ab'+(c?' w':'');$('asub').textContent=y||''};$('pm').hidden=!w||!h;$('p0').disabled=!base||base===w;
   const ids=['o-bmi','judge','o-std','o-diff','o-range','o-goal'];
-  if(!h){extra(0,w,0);ids.forEach(i=>$(i).textContent='—');$('pin').style.display='none';$('msg').textContent='身長を入れると計算します。';return}
+  if(!h){extra(0,w,0);ids.forEach(i=>$(i).textContent='—');$('pin').style.display='none';$('msg').textContent='身長を入れると計算します。';A(w?'身長を入れると、ここに出ます':'身長と体重を入れると、ここに出ます','',1);return}
   const h2=h*h,std=h2*22;extra(h2,w,w/h2);
   $('o-std').textContent=kg(std);
   $('o-range').textContent=kg(h2*18.5)+'〜'+kg(h2*25-0.1);
   if(t){const g=h2*t,d=g-w;$('o-goal').innerHTML=kg(g)+(w?`<small>${d<0?'あと'+kg(-d)+'減らす':d>0?'あと'+kg(d)+'増やす':'達成しています'}</small>`:'')}
   else $('o-goal').textContent='—';
-  if(!w){['o-bmi','judge','o-diff'].forEach(i=>$(i).textContent='—');$('pin').style.display='none';$('msg').textContent='体重を入れるとBMIと判定が出ます。';return}
+  if(!w){['o-bmi','judge','o-diff'].forEach(i=>$(i).textContent='—');$('pin').style.display='none';$('msg').textContent='体重を入れるとBMIと判定が出ます。';A('体重を入れると、BMIが出ます',`適正体重は ${kg(std)}、普通体重は ${kg(h2*18.5)}〜${kg(h2*25-0.1)}`,1);return}
   const b=w/h2,d=w-std;
   $('o-bmi').textContent=judge(b)===judge(Math.round(b*10)/10)?b.toFixed(1):(Math.floor(b*100+1e-9)/100).toFixed(2); // 24.97が「25.0・普通体重」と見えないように
   $('judge').textContent=judge(b);
@@ -112,9 +121,17 @@ function calc(){
   // メーター: 15〜40を0〜100%
   const p=Math.max(0,Math.min(100,(b-15)/25*100));
   $('pin').style.left=p+'%';$('pin').style.display='block';
+  A(`${$('o-bmi').textContent}<small>${judge(b)}</small>`,t?`目標の ${kg(h2*t)} まで`+(Math.abs(h2*t-w)<.05?'、達成しています！':`、あと ${kg(Math.abs(h2*t-w))}${h2*t<w?'減らす':'増やす'}`)+`（BMI ${t.toFixed(1)}）`+(t<18.5?'。目標は低体重（やせ）に入ります。':''):b<18.5?'普通体重まで、あと '+kg(h2*18.5-w):b>=25?'普通体重まで、あと '+kg(w-(h2*25-0.1)):`適正体重（${kg(std)}）との差は ${d>0?'+':d<0?'−':'±'}${kg(Math.abs(d))}`);
   $('msg').textContent=b<18.5?'普通体重まであと'+kg(h2*18.5-w)+'です。':b>=25?'普通体重まであと'+kg(w-(h2*25-0.1))+'です。':'普通体重の範囲に入っています。';
 }
-['h','w','t','ag'].forEach(i=>$(i).addEventListener('input',calc));
+let base=0,mine=false; // base=自分で入れた体重
+['h','w','t','ag','tk'].forEach(i=>$(i).addEventListener('input',()=>{if(!mine&&i==='w')base=num('w');if(!mine&&i==='tk'&&num('tk')&&$('t').value)put('t','');if(!mine&&i==='t'&&num('t')&&$('tk').value)put('tk','');calc()}));
+function put(i,v){mine=true;$(i).value=v;$(i).dispatchEvent(new Event('input',{bubbles:true}));mine=false}
+$('pm').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;if(!base)base=num('w');const d=+b.dataset.d;put('w',d?String(Math.max(1,Math.round((num('w')+d)*10)/10)):String(base))});
+// 「体重の記録」のいちばん新しい体重（読むだけ）
+try{if(localStorage.getItem('bt-memo-off')!=='1'){const J=JSON.parse(localStorage.getItem('benri-taiju-v1'))||{},e=J.e||{},k=Object.keys(e).sort().pop(),v=k&&(typeof e[k]==='object'&&e[k]?+(e[k].w||e[k][0]):+e[k]);
+  if(v>0){$('tj').textContent=`「体重の記録」の ${v}kg（${+k.slice(5,7)}/${+k.slice(8)}）を入れる`;$('tj').hidden=false;$('tj').onclick=()=>{base=v;if(J.h>=50&&!num('h'))put('h',String(J.h));put('w',String(v));$('tj').hidden=true}}}}catch(e){}
+addEventListener('load',()=>{base=num('w');calc()});
 calc();
 </script>
 <script src="../common.js"></script>
