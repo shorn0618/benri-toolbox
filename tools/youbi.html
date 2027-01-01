@@ -60,13 +60,26 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 .seg input{position:absolute;opacity:0;pointer-events:none}
 .seg label:has(input:checked){background:#fff7ed;color:#c2410c;border-color:#f97316}
 .cnt{font-size:.92rem;margin:8px 2px}
+main p.lead{margin:0 0 6px}
+#tx{width:100%;min-height:50px;font-size:1.15rem;font-weight:700;padding:10px 12px;resize:none;overflow:hidden;line-height:1.5;border:2px solid #fdba74;border-radius:12px;box-sizing:border-box;font-family:inherit}
+.tabs{margin:8px 0}.pane .res{margin:0 0 10px}
+.tabs button{min-height:48px;padding:6px 4px}
+#rd{font-size:.88rem;font-weight:700;color:#b45309;margin:4px 2px 0;line-height:1.6;white-space:pre-line}#rd:empty{display:none}
+#many{background:#fff7ed;border:2px solid #fdba74;border-radius:14px;padding:10px 12px;margin:8px 0 0}#many[hidden]{display:none}
+#mt{white-space:pre-wrap;overflow-wrap:anywhere;font-size:1.15rem;font-weight:700;line-height:1.7;margin:2px 0 8px;max-height:45vh;overflow:auto}
+#mt b{color:#1f2328;background:#fed7aa;border-radius:4px}#mt b.r{background:#fee2e2;color:#b91c1c}#mt b.s{background:#dbeafe;color:#1d4ed8}
 </style>
 </head>
 <body>
 <header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
 <main>
 <div class="h1row"><h1>曜日・カレンダー計算</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
-<p class="lead">〇年〇月〇日が何曜日か、毎月の第〇〇曜日がいつか、祝日つきの月カレンダーをすぐ出します。入力内容は送信されません。</p>
+<p class="lead">日付を書くだけ。まとめて曜日も付けられる！</p>
+<p class="note" style="margin:0 0 6px">※入力しなかった項目は「0」として計算します（日付・年・月が空欄なら、今日・今年・今月）。</p>
+<div class="lbl">日付やことば <button type="button" class="i" data-tip="「3/15」「令和9年4月1日」「来週の金曜」「第2水曜」「敬老の日」「5月」のように書くと、下に答えが出ます。「1/15、1/17、1/20」のように日付をいくつも書いたり、メールの文を貼ったりすると、全部に曜日を付けた文ができます。" aria-label="説明">i</button></div>
+<textarea id="tx" rows="1" data-nosave autocomplete="off" placeholder="例: 3/15　第2水曜　1/15と1/17" aria-label="日付やことば"></textarea>
+<p id="rd" aria-live="polite"></p>
+<div id="many" hidden><div class="lbl">曜日を付けた文 <button type="button" class="i" data-tip="書いた文の日付に、曜日を付けたものです。もとから書いてあった曜日がまちがっていたら、正しい曜日に直します。年がない日付は、次に来る日で計算します。" aria-label="説明">i</button></div><div id="mt"></div><button type="button" id="mc" style="width:100%;min-height:46px">📋 この文をコピー</button></div>
 
 <div class="tabs" role="tablist">
   <button type="button" data-t="1" class="on">何曜日？<br><small>日付から曜日</small></button>
@@ -74,15 +87,8 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
   <button type="button" data-t="3">カレンダー<br><small>祝日・連休</small></button>
 </div>
 
-<p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します（日付・年・月が空欄なら、今日・今年・今月で計算します）。</p>
-
 <!-- 1. 何曜日？ -->
 <section class="pane" data-p="1">
-<div class="opts">
-  <div><div class="lbl">日付 <button type="button" class="i" data-tip="曜日を知りたい日付です。カレンダーから選ぶか、数字で入れます。空欄のときは今日の日付で計算します。" aria-label="説明">i</button></div>
-    <input id="d1" type="date" min="0001-01-01" max="9999-12-31"></div>
-  <div class="qbtn"><button type="button" data-q="0">今日</button><button type="button" data-q="1">明日</button><button type="button" data-q="7">1週間後</button><button type="button" data-q="-1">昨日</button></div>
-</div>
 <div class="res"><div class="lb">この日は <button type="button" class="i" data-tip="入れた日付の曜日です。日曜日と祝日は赤、土曜日は青で表示します。祝日の名前も出ます。" aria-label="説明">i</button></div>
   <div class="big" id="r1">—</div><div id="r1h"></div>
   <dl class="kv" id="kv1" hidden>
@@ -91,6 +97,11 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
     <dt>年の何日目 <button type="button" class="i" data-tip="1月1日を1日目として数えた、その年の何日目かです。うるう年は1年が366日あります。" aria-label="説明">i</button></dt><dd id="k-doy"></dd>
     <dt>今日から <button type="button" class="i" data-tip="今日からその日まで、何日あるか（何日前か）です。今日を0日として数えます。" aria-label="説明">i</button></dt><dd id="k-diff"></dd>
   </dl>
+</div>
+<div class="opts">
+  <div><div class="lbl">日付 <button type="button" class="i" data-tip="曜日を知りたい日付です。カレンダーから選ぶか、数字で入れます。空欄のときは今日の日付で計算します。" aria-label="説明">i</button></div>
+    <input id="d1" type="date" min="0001-01-01" max="9999-12-31"></div>
+  <div class="qbtn"><button type="button" data-q="0">今日</button><button type="button" data-q="1">明日</button><button type="button" data-q="7">1週間後</button><button type="button" data-q="-1">昨日</button></div>
 </div>
 <p id="msg1" aria-live="polite"></p>
 <h2 class="sub">同じ月日の曜日（前後の年） <button type="button" class="i" data-tip="入れた日付と同じ月・日が、ほかの年では何曜日になるかの一覧です。誕生日や記念日が来年何曜日かを調べるのに便利です。2月29日はうるう年だけにあります。" aria-label="説明">i</button></h2>
@@ -142,6 +153,7 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 <section class="guide">
 <h2>使い方</h2>
 <p>このツールは、日付と曜日にかかわる計算を3つのタブでまとめて行えます。<b>何曜日？</b>では、日付を選ぶだけでその日の曜日・祝日・和暦・年の何日目かがわかります。誕生日や記念日が来年は何曜日になるかも、下の一覧ですぐ確かめられます。<b>第〇曜日</b>では「毎月第2水曜日」のような決まった曜日の日付を1年分まとめて出せます。<b>カレンダー</b>では、祝日と連休がひと目でわかる月のカレンダーを表示します。</p>
+<p>いちばん上のらんには、日付だけでなく<b>「来週の金曜」「敬老の日」「毎月最終金曜」「5月」</b>のようなことばも書けます。面接やゼミの候補日を<b>「1/15、1/17、1/20」</b>のように並べると、<mark class="k">全部の日付に曜日を付けた文</mark>ができ、そのままメールやLINEに貼れます。もとの文の曜日がまちがっていたときは、正しい曜日に直して知らせます。「来週」は、月曜日から始まる週で数えます。</p>
 <p>「第2水曜日」は、その月の<b>2回目</b>の水曜日のことです。<mark class="k">「2週目の水曜日」とは限らない</mark>ので注意しましょう。たとえば1日が木曜日の月では、1週目に水曜日がないため、第2水曜日は3週目にあたります。また、第5〇曜日はある月とない月があり、ない月は「なし」と表示します。ゴミの日や定例会、病院・お店の定休日を手帳に書きうつすときに便利です。</p>
 <p>カレンダーの祝日は、<mark class="t">国民の祝日</mark>に加えて、祝日が日曜日と重なったときの<mark class="t">振替休日</mark>（次の平日が休み）と、祝日と祝日にはさまれた<mark class="t">国民の休日</mark>（例: 2026年9月22日）も自動で入れています。<mark class="k">春分の日と秋分の日は、前の年の2月に国立天文台の計算をもとに正式に決まる</mark>ため、2028年より先は計算による予定として表示します。対応している祝日は1989年（平成元年）から2099年までです。</p>
 <p>曜日の計算は、いまのカレンダー（グレゴリオ暦）で行います。日本がこのカレンダーを使い始めたのは明治6年（1873年）なので、それより前の日付の曜日は、当時の日本の暦の日付とは合いません。会社や学校ごとの休み（年末年始・お盆など）は入っていないので、予定を決めるときは、それぞれの休みも確かめてください。入力した内容はこのページの中だけで計算され、外に送られることはありません。</p>
@@ -151,7 +163,7 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 </main>
 <dialog id="howto" class="help">
   <h2>かんたん使い方</h2>
-  <ol><li>上のタブで「何曜日？」「第〇曜日」「カレンダー」を選びます。</li><li>日付や年・月を入れます（空欄なら今日・今月）。</li><li>曜日・祝日・日付の一覧やカレンダーが出ます。</li></ol>
+  <ol><li>いちばん上のらんに「3/15」「第2水曜」「5月」のように書きます。タブを選んで日付や年・月を入れてもOK。</li><li>日付をいくつも書くか、メールの文を貼ると、全部に曜日が付きます。</li><li>曜日・祝日・日付の一覧やカレンダーが出ます。</li></ol>
   <div class="tips">💡 カレンダーの日付を押すと、その日の曜日や和暦をくわしく見られます。</div>
   <button class="close">閉じる</button>
 </dialog>
@@ -325,9 +337,85 @@ function calc(){if(tab==='1')calc1();else if(tab==='2')calc2();else calc3()}
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.t)});
 ['input','change'].forEach(ev=>document.querySelector('main').addEventListener(ev,e=>{if(e.target.closest('.pane'))calc()}));
 window.btShare=()=>{
+  if(!$('many').hidden)return $('mt').textContent;
   if(tab==='1'){const [y,m,d]=getD1();const hn=holName(y,m,d);return `${fmt(y,m,d)}は${WD[wdOf(y,m,d)]}曜日${hn?'（'+hn+'）':''}\n和暦：${$('k-wa').textContent}\nその月の：${$('k-nth').textContent}`}
   if(tab==='2'){return $('r2l').textContent+'\n'+[...$('t2').querySelectorAll('tr')].map(tr=>tr.children[1].textContent+(tr.children[2].textContent&&tr.children[1].textContent!=='なし'?' '+tr.children[2].textContent:'')).join('\n')}
   return $('ttl').textContent+'\n'+$('c3').innerText};
+
+// 書いた文を読む。文字の数を変えないように、全角の数字と「／」だけ半角にする
+const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const half=t=>t.replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).replace(/／/g,'/').replace(/　/g,' ');
+const ERA={令和:2018,平成:1988,昭和:1925,大正:1911,明治:1867,R:2018,H:1988,S:1925,T:1911,M:1867};
+const good=(y,m,d)=>y>=1&&y<=9999&&m>=1&&m<=12&&d>=1&&d<=dim(y,m);
+const arr=t=>[t.getUTCFullYear(),t.getUTCMonth()+1,t.getUTCDate()],plus=n=>arr(new Date(+today+n*DAY));
+// 年がないとき: 次に来るその日（2/29はうるう年まで進む）。前の日付に年があれば、そのつづき
+function nextY(m,d,from){const b=from?U(...from):today;for(let y=b.getUTCFullYear(),n=0;n<9;y++,n++)if(good(y,m,d)&&U(y,m,d)>=b)return y;return 0}
+const DR=/(?:(令和|平成|昭和|大正|明治|[RHSTMrhstm])\s*(元|\d{1,2})\s*[年.\/\-]\s*|(\d{4})\s*[年.\/\-]\s*|(来年|今年|去年|昨年)の?\s*)?(\d{1,2})\s*(月|[\/.\-])\s*(\d{1,2})(?!\d|[\/:：]\d)(日(?![間後前]))?|(?<!\d)(\d{4})(\d\d)(\d\d)(?!\d)|(?<![\d\/])(\d{1,2})日(?![間後前目])/g;
+const WR=/^(\s*[（(]?\s*)([日月火水木金土])(曜日?)?(\s*[）)])?/;
+function dates(src){const t=half(src),out=[],bad=[];let last=null,base=null,m;DR.lastIndex=0;
+  while(m=DR.exec(t)){let y=0,mo,d,g=false;const yy=m[1]||m[3]||m[4],b=t[m.index-1]||'';
+    if(m[9]){y=+m[9];mo=+m[10];d=+m[11];if(!good(y,mo,d))continue}
+    else if(m[12]){if(!last)continue;y=last[0];mo=last[1];d=+m[12]}
+    else{mo=+m[5];d=+m[7];
+      if(!yy&&(/[\d\/.:：\-]/.test(b)||!/[月\/]/.test(m[6])))continue;
+      if(!yy&&m[6]==='/'&&/^\s*(?:円|%|個|人|回|点)/.test(t.slice(DR.lastIndex)))continue;
+      if(m[1])y=ERA[m[1].toUpperCase()]+(m[2]==='元'?1:+m[2]);else if(m[3])y=+m[3];else if(m[4])y=TY+({来年:1,今年:0}[m[4]]??-1);
+      else{y=nextY(mo,d,base&&last);g=true}}
+    if(!good(y,mo,d)){bad.push(m[0].trim());continue}
+    if(yy)base=true;last=[y,mo,d];
+    let end=DR.lastIndex,w=null;const a=t.slice(end).match(WR);
+    // 「(金)」「金曜」はもとの曜日として読みかえる。「3/15 日本史」のような文字は曜日とみない
+    if(a&&((/[（(]/.test(a[1])&&a[4])||(a[3]&&!/[（(]/.test(a[1])))){w=a[2];end+=a[0].length;DR.lastIndex=end}
+    out.push({y,m:mo,d,g,s:m.index,e:end,c:end-(w?a[0].length:0),w})}
+  return {out,bad}}
+const W1='([日月火水木金土])(?:曜日?)';
+function word(src){const t=half(src).replace(/\s+/g,'').replace(/[?？。]/g,'').replace(/は?(?:何曜日?|なんようび|いつ)(?:ですか)?$/,'');let m;
+  const R={おととい:-2,一昨日:-2,昨日:-1,きのう:-1,今日:0,きょう:0,本日:0,明日:1,あした:1,あす:1,明後日:2,あさって:2};
+  if(t in R)return{p:plus(R[t])};
+  if(m=t.match(/^(\d{1,5})(日|週間)(後|前)$/)){const n=m[1]*(m[2]==='日'?1:7)*(m[3]==='後'?1:-1);return{p:plus(n)}}
+  const mon=-((today.getUTCDay()+6)%7),wi=c=>('月火水木金土日'.indexOf(c));
+  if(m=t.match(new RegExp('^(先週|今週|来週|再来週)の?([日月火水木金土])(?:曜日?)?$')))return{p:plus(mon+({先週:-7,今週:0,来週:7,再来週:14}[m[1]])+wi(m[2]))};
+  if(m=t.match(new RegExp('^(?:(毎週)|次の|今度の)?'+W1+'$'))){const w=WD.indexOf(m[2]);if(m[1])return{n:'A',w};return{p:plus((w-today.getUTCDay()+7)%7),note:'次に来る'+m[2]+'曜日です。'}}
+  if(m=t.match(new RegExp('^(?:(\\d{4})年の?|(来年|今年)の?)?(?:毎月の?|(今月|来月|(\\d{1,2})月)の?)?(?:第([1-5一二三四五])|(最終|最後の))([日月火水木金土])(?:曜日?)?$'))){
+    const n=m[6]?'L':String('一二三四五'.indexOf(m[5])+1||m[5]),w=WD.indexOf(m[7]);let y=m[1]?+m[1]:m[2]==='来年'?TY+1:TY;
+    if(!m[3])return{n,w,y};
+    let mo=m[3]==='今月'?TM:m[3]==='来月'?TM+1:+m[4];if(mo>12&&m[3]==='来月'){mo=1;y++}if(mo<1||mo>12)return null;
+    const f=yy=>n==='L'?nth(yy,mo,1,w)+Math.floor((dim(yy,mo)-nth(yy,mo,1,w))/7)*7:nth(yy,mo,+n,w);
+    if(m[4]&&!m[1]&&!m[2]&&U(y,mo,Math.min(f(y),dim(y,mo)))<today)y++;
+    const d=f(y);return d>dim(y,mo)?{err:`${y}年${mo}月に、第5${m[7]}曜日はありません。`}:{p:[y,mo,d]}}
+  if(m=t.match(/^(?:(\d{4})年|(来年|今年)の?)?(\d{1,2})月(?:の?(?:カレンダー|祝日|連休))?$/)){const mo=+m[3];if(mo<1||mo>12)return null;let y=m[1]?+m[1]:m[2]==='来年'?TY+1:TY;if(!m[1]&&!m[2]&&mo<TM)y++;return y<1?null:{c:[y,mo]}}
+  if(m=t.match(/^(先月|今月|来月)(?:の?(?:カレンダー|祝日|連休))?$/)){let k=TY*12+TM-1+({先月:-1,今月:0,来月:1}[m[1]]);return{c:[Math.floor(k/12),k%12+1]}}
+  if(m=t.match(/^(?:(\d{4})年の?|(来年|今年)の?)?(.+?)(?:の日)?$/)){const nm=m[3],hit=y=>Object.entries(hol(y)).filter(([k,v])=>v===nm||v===nm+'の日'||(nm==='元旦'||nm==='正月')&&v==='元日').map(([k])=>[y,Math.floor(k/100),k%100]);
+    if(m[1]||m[2]){const h=hit(m[1]?+m[1]:TY+(m[2]==='来年'?1:0));if(h.length)return{p:h[0]}}
+    else for(let y=TY;y<TY+3;y++){const h=hit(y).filter(a=>U(...a)>=today);if(h.length)return{p:h[0]}}}
+  return null}
+const pad=(x,n)=>String(x).padStart(n,'0');
+// らんに入れると、common.js が「端末に覚える」分も保存する
+const put=(id,v)=>{$(id).value=v;$(id).dispatchEvent(new Event('input',{bubbles:true}))};
+let own=false;
+function read(){const t=$('tx').value;$('tx').style.height='auto';$('tx').style.height=$('tx').scrollHeight+4+'px';
+  $('rd').textContent='';$('many').hidden=true;if(!t.trim())return;
+  own=true;const say=x=>$('rd').textContent=x,day=p=>{put('d1',pad(p[0],4)+'-'+pad(p[1],2)+'-'+pad(p[2],2));show('1')};
+  const {out,bad}=dates(t),note=[];if(bad.length)note.push('「'+bad.join('」「')+'」は、カレンダーにない日です。');
+  if(out.length){const a=out[0];day([a.y,a.m,a.d]);
+    const wrong=out.filter(x=>x.w&&x.w!==WD[wdOf(x.y,x.m,x.d)]);
+    if(wrong.length)note.push(wrong.map(x=>`${x.m}/${x.d}は${x.w}曜ではなく${WD[wdOf(x.y,x.m,x.d)]}曜です（${x.y}年）。`).join(''));
+    const ys=[...new Set(out.filter(x=>x.g).map(x=>x.y))];if(ys.length)note.push(ys.join('年・')+'年の日付として計算しました。');
+    if(out.length>1||wrong.length){let h='',q=0;for(const x of out){const w=WD[wdOf(x.y,x.m,x.d)],c=cls(x.y,x.m,x.d);h+=esc(t.slice(q,x.c))+`<b class="${c==='sat'?'s':c?'r':''}">（${w}）</b>`;q=x.e}
+      $('mt').innerHTML=h+esc(t.slice(q));$('many').hidden=false}
+  }else if(!bad.length){const w=word(t);
+    if(!w)note.push('読みとれませんでした。「3/15」「第2水曜」「5月」のように書いてください。');
+    else if(w.err)note.push(w.err);
+    else if(w.p){if(!good(...w.p))note.push('計算できる範囲をこえています。');else{day(w.p);if(w.note)note.push(w.note)}}
+    else if(w.c){setYM(...w.c);show('3')}
+    else{put('n2',w.n);put('w2',w.w);if(w.y)put('y2',w.y===TY?'':w.y);show('2')}}
+  own=false;say(note.join('\n'))}
+$('tx').addEventListener('input',read);
+// 下のらんやタブを自分で変えたら、上の文の答えは消す
+const drop=()=>{if(own||!$('tx').value)return;$('tx').value='';$('tx').style.height='';$('rd').textContent='';$('many').hidden=true};
+document.querySelectorAll('.pane').forEach(p=>['input','click'].forEach(ev=>p.addEventListener(ev,e=>{if(ev==='input'||e.target.closest('.qbtn,.calnav,.cal button'))drop()})));
+$('mc').addEventListener('click',async()=>{const t=$('mt').textContent,b=$('mc');let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();try{ok=document.execCommand('copy')}catch(x){}a.remove()}
+  b.textContent=ok?'✓ コピーしました':'コピーできませんでした。文を長押ししてください';setTimeout(()=>b.textContent='📋 この文をコピー',1800)});
 calc();
 </script>
 <script src="../common.js"></script>
