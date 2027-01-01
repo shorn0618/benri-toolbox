@@ -75,16 +75,29 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 .tw tr.best td{background:#ecfdf5;font-weight:700}
 .tips2{margin:10px 0 0;padding-left:1.2em;font-size:.9rem;line-height:1.7}
 .tips2:empty{display:none}
+main p.lead{margin:0 0 6px}
+.res.top{position:sticky;top:0;z-index:5;background:#ecfdf5;border:2px solid #6ee7b7;padding:7px 12px 6px;margin:0 0 8px;box-shadow:0 2px 8px #0000000f}
+.res.top .big{font-size:1.55rem;line-height:1.25}.res.top .big.w{font-size:1rem;color:#475569;padding:3px 0}.res.top .sub{margin:2px 0 0;font-size:.85rem;line-height:1.5}.res.top .sub:empty{display:none}.res.top .sub br{display:none}
+.one{margin:0 0 8px}.one .lbl{margin-bottom:3px}.one input{width:100%;box-sizing:border-box;min-height:50px;font-size:1.1rem;border:2px solid #6ee7b7;border-radius:12px;padding:8px 12px;background:#fff}
+.one .got{font-size:.82rem;color:#047857;font-weight:700;margin:3px 2px 0;line-height:1.5}.one .got:empty{display:none}
+.res.top .big{font-size:1.2rem}.it .one{margin:8px 0 0}.it .one input{min-height:46px;font-size:1rem}.it details.fs>summary{cursor:pointer;font-weight:700;color:var(--accent);font-size:.9rem;padding:8px 0;min-height:28px}.it .hd button.del{min-width:44px;min-height:40px}#und[hidden]{display:none}#und{margin:8px 0 0}
+#set>summary{cursor:pointer;font-weight:700;color:var(--accent);padding:8px 0;min-height:28px}
 </style>
 </head>
 <body>
 <header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
 <main>
 <div class="h1row"><h1>ネット通販の実質価格くらべ</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
-<p class="lead">同じ商品をどのお店で買うのがいちばん安いか、値段だけでなく送料・クーポン・ポイント還元までふくめた「実質価格」でくらべます。送料無料まであと何円かもわかります。入力内容は送信されません。</p>
+<p class="lead">「2980円 送料550 ポイント10%」とお店ごとに書くだけで、本当に安いお店がわかる！</p>
 
+<div class="res top"><div class="lb">いちばん安いお店 <button type="button" class="i" data-tip="商品代−クーポン＋送料＋手数料−ポイントの「実質価格」がいちばん安いお店です。ポイントを引かない設定のときは、今払う金額でくらべています。" aria-label="説明">i</button></div>
+  <div class="big" id="rb">—</div><div class="sub" id="r2"></div></div>
 <p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します（買う数だけは、空欄なら1つとして計算します）。値段が0のお店は、くらべません。</p>
 
+<div class="items" id="items"></div>
+<button type="button" class="add" id="add">＋ くらべるお店を追加（6店まで）</button>
+<button type="button" class="ghost" id="und" hidden>消したお店をもどす</button>
+<details id="set"><summary>買う数・ポイントの数え方</summary>
 <div class="opts">
   <div><div class="lbl"><label for="qty">買う数</label> <button type="button" class="i" data-tip="同じ商品をいくつ買うかです。どのお店も同じ数で計算します。2つ以上買うと、送料無料の金額にとどくことがあります。空欄なら1つとして計算します。" aria-label="説明">i</button></div>
     <div class="tm vu"><input id="qty" type="number" inputmode="numeric" min="1" step="1" placeholder="空欄なら1"><span>こ</span></div></div>
@@ -95,12 +108,9 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
   <div><div class="lbl">ポイントがつく金額 <button type="button" class="i" data-tip="ポイント還元の%を、どの金額にかけるかです。多くのお店では、送料や手数料にはポイントがつかず、クーポンを引いたあとの商品代につきます。お店のルールに合わせてえらんでください。" aria-label="説明">i</button></div>
     <div class="seg"><label><input type="radio" name="ptb" value="goods" checked>商品代だけ<br>（クーポンのあと）</label><label><input type="radio" name="ptb" value="all">支払い全部<br>（送料・手数料こみ）</label></div></div>
 </div>
+</details>
 
-<div class="items" id="items"></div>
-<button type="button" class="add" id="add">＋ くらべるお店を追加（6店まで）</button>
-
-<div class="res"><div class="lb">いちばん安いお店 <button type="button" class="i" data-tip="商品代−クーポン＋送料＋手数料−ポイントの「実質価格」がいちばん安いお店です。ポイントを引かない設定のときは、今払う金額でくらべています。" aria-label="説明">i</button></div>
-  <div class="big" id="rb">—</div><div class="sub" id="rs"></div>
+<div class="res"><div class="sub" id="rs"></div>
   <div class="bars" id="bars"></div>
   <div class="lg" id="lg" hidden><span><i style="background:#94a3b8"></i>商品代（クーポンのあと）</span><span><i style="background:#fdba74"></i>送料・手数料</span></div></div>
 <p id="msg" aria-live="polite"></p>
@@ -130,7 +140,7 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 </main>
 <dialog id="howto" class="help">
   <h2>かんたん使い方</h2>
-  <ol><li>買う数を入れ、くらべるお店ごとに商品の値段と送料を入れます。</li><li>送料無料になる金額・クーポン・ポイント還元・手数料があれば入れます（なければ空欄でOK）。</li><li>実質価格がいちばん安いお店に👑が出て、2番目との差や送料無料まであと何円かがわかります。</li></ol>
+  <ol><li>くらべるお店ごとに「2980円 送料550 ポイント10%」のように1行で書きます。</li><li>「3980円以上無料」「500円引き」「手数料330」も続けて書けます。「らんで入れる・直す」で1つずつ直せます。</li><li>実質価格がいちばん安いお店に👑が出て、2番目との差や送料無料まであと何円かがわかります。</li></ol>
   <div class="tips">💡 ポイントを使う予定がなければ「ポイントを1pt＝1円として引く」をオフにしましょう。</div>
   <button class="close">閉じる</button>
 </dialog>
@@ -168,10 +178,15 @@ function calcItem(it){
 }
 const F=(k,lab,tip,ph,unit,extra='')=>`<div><div class="lbl">${lab} <button type="button" class="i" data-tip="${tip}" aria-label="説明">i</button></div>
   ${extra||`<div class="tm"><input type="number" inputmode="decimal" min="0" data-k="${k}" placeholder="${ph}" aria-label="${lab}" data-nosave><span>${unit}</span></div>`}</div>`;
+const fo=new Set();let U=null;
 function render(){
+  document.querySelectorAll('.it').forEach(el=>el.querySelector('.fs').open?fo.add(el.dataset.id):fo.delete(el.dataset.id));
   $('items').innerHTML=state.items.map((it,i)=>`<div class="it" data-id="${it.id}" id="it-${it.id}">
   <div class="hd"><span class="no">${ABC[i]}</span><input type="text" data-k="name" placeholder="お店の名前（例: お店${ABC[i]}）" aria-label="お店の名前" maxlength="20" data-nosave>
   ${state.items.length>2?'<button type="button" class="del" data-act="del">消す</button>':''}</div>
+  <div class="one"><div class="lbl">1行で書く <button type="button" class="i" data-tip="「2980円 送料550 3980円以上無料 ポイント10% 500円引き」のように、わかる所だけ書きます。「10%引き」「送料無料」「手数料330」もOK。お店の名前を前に書いてもOKです。" aria-label="説明">i</button></div><input type="text" data-tx data-nosave autocomplete="off" enterkeyhint="done" maxlength="140" aria-label="1行で書く" placeholder="例: ${i%2?'2780円 送料550':'2980円 送料無料 ポイント5%'}"><div class="got" aria-live="polite"></div></div>
+  <div class="out" id="o-${it.id}"></div>
+  <details class="fs"${fo.has(it.id)?' open':''}><summary>らんで入れる・直す</summary>
   <div class="g2">
     ${F('price','商品の値段（1こ）','このお店での、商品1こあたりの値段です。どのお店も税込でそろえて入れてください。','例: 2980','円')}
     ${F('ship','送料','送料無料にならないときにかかる送料です。いつも送料無料のお店は空欄（0円）のままにします。','例: 550','円')}
@@ -186,7 +201,7 @@ function render(){
   <div class="g2">
     ${F('pt','ポイント還元','買い物でもらえるポイントの割合（%）です。キャンペーンの分もふくめて、合計の%を入れます。上でえらんだ金額にかけて、1ポイント未満は切り捨てます。','例: 10','%')}
   </div>
-  <div class="out" id="o-${it.id}"></div>
+  </details>
 </div>`).join('');
   // 値は描きなおしたあとに入れる（文字がHTMLとして読まれないように）
   state.items.forEach(it=>{const box=$('it-'+it.id);box.querySelectorAll('[data-k]').forEach(el=>{el.value=it[el.dataset.k]??''})});
@@ -217,7 +232,7 @@ function calc(){
     else if(r.freeOk&&r.shipC)h+=`<span class="fr">🚚 送料無料の金額にとどいています（送料 ${yen(r.shipC)} が0円に）</span>`;
     o.innerHTML=h;
   });
-  const msgs=[];
+  r2();const msgs=[];
   if(rs.some(r=>r.ok&&r.real<0))msgs.push('⚠ 実質価格がマイナスになっています。クーポンやポイントの数字を確かめてください。');
   $('msg').textContent=msgs.join(' ');
   if(!best){$('rb').textContent='—';$('rs').textContent='2つ以上のお店に商品の値段を入れると、くらべられます。';$('bars').innerHTML='';$('lg').hidden=true;
@@ -252,20 +267,38 @@ function tips(rs,best,cmp){const t=[];
   if(rs.some(r=>r.ok&&!n0(r.it.ship)&&!r.freeOk))t.push('送料が空欄のお店は送料0円として計算しています。離島などは送料が変わることがあります。');
   if(cmp&&cmp.length>1)t.push('値段が同じくらいなら、届くまでの日数・返品のしやすさ・お店の評判もくらべてえらびましょう。');
   $('tips').innerHTML=t.map(x=>`<li>${x}</li>`).join('')}
-const onEdit=e=>{const el=e.target,box=el.closest('.it');if(!box||!el.dataset.k)return;
+const nk=s=>s.normalize('NFKC').replace(/(\d),(?=\d{3}(?!\d))/g,'$1').replace(/(\d+(?:\.\d+)?)万(?:(\d+)千)?(\d+)?/g,(m,a,b,c)=>String(Math.round(a*10000)+(b||0)*1000+(+c||0))).replace(/(\d+(?:\.\d+)?)千円/g,(m,a)=>a*1000+'円').replace(/[、,，。]/g,' ');
+// 1行の文 → らん（書いてある所だけ）
+function rd(s){let x=nk(s).replace(/ポイント/g,'pt').replace(/(\d+)\s*(?:倍)/g,'$1%'),o={};const eat=(re,f)=>{let h=false;x=x.replace(re,(...a)=>{h=true;f(...a);return' '});return h};
+  eat(/(\d+)\s*円?\s*以上(?:の?(?:購入|注文))?\s*(?:で|なら|は)?\s*(?:送料)?\s*(?:無料|0円)?/,(m,a)=>{o.free=+a});
+  eat(/送料\s*(?:は|が)?\s*(?:無料|込み?|なし|0円)|送料込/,()=>{o.ship=''});eat(/送料\s*(?:は|が|:)?\s*(\d+)\s*円?/,(m,a)=>{o.ship=+a});
+  eat(/(?:手数料|代引き?|代金引換)\s*(?:は|が|:|手数料)?\s*(\d+)\s*円?/,(m,a)=>{o.fee=+a});
+  eat(/(?:pt|還元)\s*(?:還元|が|は|:)?\s*(\d+(?:\.\d+)?)\s*%?(?:還元)?/i,(m,a)=>{o.pt=+a})||eat(/(\d+(?:\.\d+)?)\s*%\s*(?:pt|還元)(?:還元)?/i,(m,a)=>{o.pt=+a});
+  eat(/(?:クーポン|割引)\s*(?:は|が|で|:)?\s*(\d+(?:\.\d+)?)\s*(円|%)?\s*(?:引き?|オフ|OFF)?/i,(m,a,u)=>{o.cv=+a;o.ct=u==='%'?'pct':'yen'})||eat(/(\d+(?:\.\d+)?)\s*(円|%)\s*(?:引き?|オフ|OFF)(?:の?クーポン)?/i,(m,a,u)=>{o.cv=+a;o.ct=u==='%'?'pct':'yen'});
+  eat(/(?:値段|価格|商品)?\s*(?:は|が|:)?\s*(\d+)\s*円/,(m,a)=>{o.price=+a})||eat(/(?:^|\s)(\d{2,})(?=\s|$)/,(m,a)=>{o.price=+a});
+  const n=x.replace(/値段|価格|クーポン|送料|(?:^|\s)[はがのでを:・]+(?=\s|$)/g,' ').replace(/\s+/g,' ').trim();if(n&&!/^[\d%]+$/.test(n))o.name=n.slice(0,20);return o}
+const LB={price:v=>yen(v),ship:v=>v===''?'送料無料':'送料'+yen(v),free:v=>yen(v)+'以上で送料無料',cv:(v,o)=>v+(o.ct==='pct'?'%':'円')+'引き',pt:v=>'ポイント'+v+'%',fee:v=>'手数料'+yen(v)};
+function line(inp){const box=inp.closest('.it'),it=state.items.find(x=>x.id===box.dataset.id),s=inp.value,g=box.querySelector('.got');if(!s.trim()){box._b=null;g.textContent='';return}
+  if(!box._b)box._b={...it};const o=rd(s);Object.assign(it,box._b);for(const k in o)it[k]=String(o[k]);
+  box.querySelectorAll('[data-k]').forEach(el=>{const v=it[el.dataset.k]??'';if(el.value!==v)el.value=v});
+  const l=Object.keys(LB).filter(k=>o[k]!==undefined).map(k=>LB[k](o[k],o));g.textContent=l.length?'読みとり: '+l.join('・'):'「2980円 送料550」のように書いてください。';save();calc()}
+$('und').addEventListener('click',()=>{if(!U)return;const have=new Set(state.items.map(x=>x.id)),back=U.find(x=>!have.has(x.id));if(back){if(state.items.length>=MAX){$('msg').textContent='6店までなので、1つ消してからもどしてください。';return}state.items.splice(U.indexOf(back),0,back)}U=null;$('und').hidden=true;save();render()});
+const r2=()=>{const c=state.items.map((it,i)=>({nm:label(it,i),...calcItem(it)})).filter(r=>r.ok).sort((a,b)=>a.real-b.real);$('r2').textContent=!c.length?'お店ごとに値段を書くと出ます。':c.length<2?'もう1つのお店も入れてください。':c[1].real-c[0].real<.5?'':`${c[1].nm}より ${yen(c[1].real-c[0].real)} 安い（今払うのは ${yen(c[0].pay)}）`};
+const onEdit=e=>{const el=e.target,box=el.closest('.it');if(box&&el.hasAttribute('data-tx')){if(e.type==='input')line(el);return}if(!box||!el.dataset.k)return;
+  if(e.type==='input'){const t=box.querySelector('[data-tx]');box._b=null;if(el.dataset.k!=='name'){t.value='';box.querySelector('.got').textContent=''}}
   const it=state.items.find(x=>x.id===box.dataset.id);if(!it||it[el.dataset.k]===el.value)return;it[el.dataset.k]=el.value;save();calc()};
 $('items').addEventListener('input',onEdit);
 $('items').addEventListener('change',onEdit);
 $('items').addEventListener('click',e=>{const b=e.target.closest('[data-act=del]');if(!b)return;const id=b.closest('.it').dataset.id;
-  if(!b.classList.contains('sure')){b.classList.add('sure');b.textContent='本当に消す？';b.style.background='#fee2e2';b.style.color='#b91c1c';setTimeout(()=>{if(b.isConnected){b.classList.remove('sure');b.textContent='消す';b.style.background='';b.style.color=''}},3000);return}
+  U=state.items.slice();$('und').hidden=false;
   state.items=state.items.filter(x=>x.id!==id);save();render()});
 $('add').onclick=()=>{if(state.items.length>=MAX)return;const it=blank();state.items.push(it);save();render();
-  const el=document.querySelector(`#it-${it.id} [data-k=price]`);el&&el.focus()};
-$('usept').checked=state.pt!==false;
+  const el=document.querySelector(`#it-${it.id} [data-tx]`);el&&el.focus()};
+$('usept').checked=state.pt!==false;if(+$('qty').value>1||state.pt===false)$('set').open=true;
 $('usept').addEventListener('change',()=>{state.pt=$('usept').checked;save();calc()});
 document.querySelector('.opts').addEventListener('input',e=>{if(e.target.id==='qty'||e.target.name==='ptb')calc()});
 document.querySelector('.opts').addEventListener('change',e=>{if(e.target.name==='ptb')calc()});
-window.addEventListener('load',()=>calc());
+window.addEventListener('load',()=>{if(+$('qty').value>1)$('set').open=true;calc()});
 render();
 </script>
 <script src="../common.js"></script>
