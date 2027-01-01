@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>変わり将棋（無料）｜5五将棋・酔象・麒麟と鳳凰、コンピューター対戦つき | べんりツール箱</title>
+<meta name="description" content="5×5の小さな盤で戦う「5五将棋」、玉が2人になる「酔象入り」、駒を飛びこえる「麒麟と鳳凰」。いつもの将棋にあきた人のための変わり将棋が無料で。動ける所に丸が出て、コンピューターは3段階。2人対戦もOK。">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../party.css?v=20270102f">
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>変わり将棋</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">5五将棋・酔象・麒麟と鳳凰。いつもと一味ちがう将棋！</p>
+<div id="app"></div>
+<div class="opts" id="po"></div>
+<noscript><p>このゲームは、JavaScript を使っています。ブラウザの設定でオンにしてください。</p></noscript>
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>玉を詰ませたのに、まだ終わらない</h2>
+<p>長い攻めの末に、ついに玉を取った。……でも相手はにっこり。盤の上には「太子」が立っています。<b>変わり将棋</b>は、いつもの将棋に少しだけちがうきまりを足した将棋です。<mark class="k">駒を押せば動ける所に丸が出る</mark>ので、はじめて見る駒でも迷いません。</p>
+<h2>5五将棋: 5分で終わる真剣勝負</h2>
+<p>5×5の盤で、駒は玉・金・銀・角・飛・歩が1枚ずつ。いきなり飛車と角がぶつかり合うので、最初の3手から気が抜けません。成れるのは、いちばん奥の1だんだけ。休み時間に1局、にちょうどいい長さです。</p>
+<h2>酔象入り: 玉が2人になる</h2>
+<p>昔の将棋にあったといわれる駒<mark class="t">酔象</mark>（すいぞう）が、玉の前に立ちます。まっすぐ後ろ以外の7方向に1マス動けて、敵陣で成ると<mark class="t">太子</mark>に。太子がいるあいだは、玉を取られても負けません。取った酔象は、持ち駒になりません。</p>
+<h2>麒麟と鳳凰: 飛びこえる2枚</h2>
+<ul><li><b>麒麟</b>: ななめに1マス、または、たて・よこに2マス先へ飛びます</li><li><b>鳳凰</b>: たて・よこに1マス、または、ななめに2マス先へ飛びます</li><li><b>成ると「奔王」</b>: 飛車と角を合わせた動き。1枚で流れが変わります</li></ul><p>銀2枚のかわりに、左右に1枚ずつ入ります。あいだに駒がいても飛びこえられるので、せまい所ほど強い駒です。昔の大きな将棋の駒の動きを、9×9の盤に合わせたここだけの形です。</p>
+<h2>共通のきまり</h2>
+<ul><li><b>二歩・打ち歩詰め</b>: できない手は、はじめから丸が出ません</li><li><b>千日手</b>: 同じ形が4回出たら引き分けです</li><li><b>歩・角・飛</b>: 成れるときは自動で成ります</li></ul>
+<p>1台で遊ぶときは、名前や答えはこの端末の中だけに残り、どこにも送りません。くわしく学べる<a href="shogi.html">将棋</a>は、棋譜や駒落ちもあります。ほかのゲームは<a href="party.html">みんなのゲーム部屋</a>でさがせます。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>しゅるいをえらんで「はじめる」。</li><li>駒を押すと、動ける所に丸が出ます。</li><li>丸を押すと動きます。相手の玉を詰ませたら勝ち！</li></ol>
+  <div class="tips">💡 はじめは、すぐ終わる「5五将棋」がおすすめです。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script src="../party-room.js?v=20270102f"></script>
+<script src="../party.js?v=20270102f"></script>
+<script>
+/* 駒: 1歩2香3桂4銀5金6角7飛8玉9象10麒11鳳、成りは＋16。0番の人が＋（下）、1番の人が−（上） */
+const{h,seats,turn}=PU,NM={1:'歩',2:'香',3:'桂',4:'銀',5:'金',6:'角',7:'飛',8:'玉',9:'象',10:'麒',11:'鳳',17:'と',18:'杏',19:'圭',20:'全',22:'馬',23:'竜',25:'太',26:'奔',27:'奔'},FULL={9:'酔象',10:'麒麟',11:'鳳凰',18:'成香',19:'成桂',20:'成銀',25:'太子',26:'奔王',27:'奔王'};
+const F=[-1,0],B=[1,0],L=[0,-1],R=[0,1],FL=[-1,-1],FR=[-1,1],BL=[1,-1],BR=[1,1],GO=[F,L,R,B,FL,FR],AL=[F,B,L,R,FL,FR,BL,BR],DI=[FL,FR,BL,BR],OR=[F,B,L,R],X2=a=>a.map(([y,x])=>[y*2,x*2]);
+const ST={1:[F],2:[],3:[[-2,-1],[-2,1]],4:[F,...DI],5:GO,6:[],7:[],8:AL,9:[F,L,R,...DI],10:[...DI,...X2(OR)],11:[...OR,...X2(DI)],17:GO,18:GO,19:GO,20:GO,22:OR,23:DI,25:AL,26:[],27:[]},SL={2:[F],6:DI,7:OR,22:DI,23:OR,26:AL,27:AL},VL={1:100,2:300,3:330,4:500,5:560,6:820,7:960,8:9000,9:900,10:640,11:640,17:520,18:520,19:520,20:540,22:1100,23:1250,25:1600,26:1900,27:1900};
+const MODE={go:{w:5,z:1,a:['87654'.split('').map(Number),[1,0,0,0,0]],n:'5五将棋'},zo:{w:9,z:3,n:'酔象入り'},kh:{w:9,z:3,n:'麒麟と鳳凰'},no:{w:9,z:3,n:'ふつうの将棋'}};
+MODE.go.a=[[8,5,4,6,7],[1,0,0,0,0]];
+function mk(m,t){const M=MODE[m],w=M.w,b=Array(w*w).fill(0);let A;if(m==='go')A=M.a;else{const top=m==='kh'?[2,3,10,5,8,5,11,3,2]:[2,3,4,5,8,5,4,3,2];A=[top,[0,6,0,0,m==='zo'?9:0,0,0,7,0],Array(9).fill(1)]}
+  A.forEach((r,k)=>r.forEach((p,x)=>{b[(w-1-k)*w+x]=p;b[k*w+(w-1-x)]=-p||0}));return{b,w,z:M.z,h:[{},{}],t}}
+const roy=p=>p===8||p===25;
+function att(S,q,s){ /* s側の駒がqにきいているか */const{b,w}=S;for(let i=0;i<b.length;i++){const p=b[i]*s;if(p<=0)continue;const y=i/w|0,x=i%w,Y=q/w|0,X=q%w,dy=(Y-y)*s,dx=(X-x)*s;if(ST[p].some(d=>d[0]===dy&&d[1]===dx))return true;if(SL[p])for(const d of SL[p]){const n=Math.max(Math.abs(dy),Math.abs(dx));if(d[0]*n!==dy||d[1]*n!==dx)continue;let k=1;for(;k<n;k++)if(b[(y+d[0]*k*s)*w+x+d[1]*k*s])break;if(k===n)return true}}return false}
+/* 手=[元(-駒=打つ), 先, 成る] */
+function gen(S,cap){const{b,w}=S,s=S.t?-1:1,o=[],zone=i=>{const y=i/w|0;return s>0?y<S.z:y>=w-S.z},rk=i=>{const y=i/w|0;return s>0?y:w-1-y},dead=(p,i)=>(p===1||p===2)&&rk(i)===0||p===3&&rk(i)<2;
+  for(let i=0;i<b.length;i++){const p=b[i]*s;if(p<=0)continue;const y=i/w|0,x=i%w,add=j=>{const c=b[j];if(cap&&!c)return;const pr=p<12&&p!==5&&p!==8&&(zone(i)||zone(j));if(pr)o.push([i,j,1]);if(!dead(p,j)&&!(pr&&(p===1||p===6||p===7)))o.push([i,j,0])};
+    for(const d of ST[p]){const Y=y+d[0]*s,X=x+d[1]*s;if(Y<0||X<0||Y>=w||X>=w)continue;const j=Y*w+X;if(b[j]*s<=0)add(j)}if(SL[p])for(const d of SL[p])for(let k=1;;k++){const Y=y+d[0]*k*s,X=x+d[1]*k*s;if(Y<0||X<0||Y>=w||X>=w)break;const j=Y*w+X;if(b[j]*s>0)break;add(j);if(b[j])break}}
+  if(cap)return o;const H=S.h[S.t];for(const k in H){const p=+k;if(!H[k])continue;const col=new Set();if(p===1)b.forEach((v,i)=>{if(v===s)col.add(i%w)});for(let i=0;i<b.length;i++)if(!b[i]&&!dead(p,i)&&!(p===1&&col.has(i%w)))o.push([-p,i,0])}return o}
+function step(S,m){const b=S.b.slice(),H=[{...S.h[0]},{...S.h[1]}],s=S.t?-1:1,c=Math.abs(b[m[1]]);if(m[0]<0){b[m[1]]=-m[0]*s;H[S.t][-m[0]]--}else{let p=Math.abs(b[m[0]]);if(m[2])p+=16;b[m[0]]=0;b[m[1]]=p*s;if(c){const q=c>16?c-16:c;if(q!==8&&q!==9)H[S.t][q]=(H[S.t][q]||0)+1}}return{b,w:S.w,z:S.z,h:H,t:1-S.t}}
+const roys=(S,t)=>{const s=t?-1:1,o=[];S.b.forEach((v,i)=>{if(roy(v*s))o.push(i)});return o},chk=(S,t)=>{const r=roys(S,t);return!r.length||r.length===1&&att(S,r[0],t?1:-1)};
+function legal(S,deep=1){return gen(S).filter(m=>{const n=step(S,m);if(chk(n,S.t))return false;if(deep&&m[0]===-1&&chk(n,n.t)&&!legal(n,0).length)return false;return true})}
+const ev=S=>{let v=0;const w=S.w,b=S.b;for(let i=0;i<b.length;i++){const p=b[i];if(!p)continue;const a=Math.abs(p),y=i/w|0,x=i%w,f=p>0?w-1-y:y;let u=VL[a];if(a===1)u+=f*4;else if(a!==8&&a!==25)u+=f*2-Math.abs(x-(w-1)/2)*2;else u-=f*25;v+=p>0?u:-u}for(const k in S.h[0])v+=S.h[0][k]*VL[k]*1.1;for(const k in S.h[1])v-=S.h[1][k]*VL[k]*1.1;return S.t?-v:v};
+let END=0,N=0;const ms=(S,m)=>{const c=Math.abs(S.b[m[1]]);return(c?VL[c]*10-(m[0]>=0?VL[Math.abs(S.b[m[0]])]:0)+1e4:0)+(m[2]?4000:0)+(m[0]<0?0:5)};
+function qs(S,al,be,d){const e=ev(S);if(e>=be||d<=0)return e;if(e>al)al=e;const L=gen(S,1).sort((a,b)=>ms(S,b)-ms(S,a));for(const m of L){const c=Math.abs(S.b[m[1]]);if(roy(c)&&roys(S,1-S.t).length<2)return 5e4+d;if(e+VL[c]*2+300<al)continue;const v=-qs(step(S,m),-be,-al,d-1);if(v>al)al=v;if(al>=be)break}return al}
+function ab(S,d,al,be){if((++N&63)===0&&performance.now()>END)throw 0;if(!roys(S,S.t).length)return-6e4-d;if(d<=0)return qs(S,al,be,4);const L=gen(S).sort((a,b)=>ms(S,b)-ms(S,a));let n=0;for(const m of L){const c=Math.abs(S.b[m[1]]);if(roy(c)&&roys(S,1-S.t).length<2)return 6e4+d;const v=-ab(step(S,m),d-1,-be,-al);if(v>al)al=v;if(al>=be)break}return al}
+function ai(S,lv){const L=legal(S);if(L.length<2)return L[0];if(lv===1&&Math.random()<.35)return L[Math.random()*L.length|0];END=performance.now()+(lv===3?1400:lv===2?500:200);let X=L.map(m=>[ms(S,m)+Math.random(),m]).sort((a,b)=>b[0]-a[0]),best=X[0][1];try{for(let d=1;d<=(lv===1?1:lv===2?2:9);d++){const Y=[];let al=-1e9;for(const[,m]of X){const v=-ab(step(S,m),d-1,-1e9,20-al);Y.push([v+Math.random()*(lv===1?120:15),m]);if(v>al){al=v;if(d>1)best=m}}Y.sort((a,b)=>b[0]-a[0]);X=Y;best=Y[0][1];if(Y[0][0]>5e4)break}}catch(e){if(e!==0)throw e}return best}
+Party({id:'kawari-shogi',icon:'☗',min:1,max:2,d:1,board:1,seats:()=>2,bg:['#7c2d12','#1c1917'],nTip:'1人のときは、コンピューターと遊びます。',
+opts:[{k:'m',l:'しゅるい',v:[['go','5五将棋'],['zo','酔象入り'],['kh','麒麟と鳳凰'],['no','ふつう']],d:'go',tip:'5五将棋=5×5の小さい盤。酔象入り=成ると「2人目の玉」になる駒が入る。麒麟と鳳凰=銀のかわりに、飛びこえる駒が入る。'},{k:'lv',l:'コンピューターの強さ',v:[[1,'よわい'],[2,'ふつう'],[3,'つよい']],d:2,tip:'1人で遊ぶときの相手の強さです。'},{k:'f',l:'先手',v:[['r','ランダム'],['a','1人目'],['b','2人目']],d:'r',tip:'「2人目」は、1人で遊ぶときはコンピューターのことです。'}],
+start(g){g.s.S=mk(g.o.m,g.o.f==='r'?g.R(2):g.o.f==='b'?1:0);g.s.l=null;g.s.k={};g.s.c=0;g.go('play')},
+ph:{play:{by:g=>[g.s.S.t],show:(g,i)=>bd(g,i),cpu:g=>({a:'m',v:ai(g.s.S,g.o.lv).join()}),on:{m(g,v){const s=g.s,m=legal(s.S).find(x=>x.join()===String(v.v));if(!m)return false;s.S=step(s.S,m);s.l=m;s.c++;const t=s.S.t;if(!legal(s.S).length){s.w=1-t;s.y=chk(s.S,t)?'詰みです':'相手は動かせる駒がありません';return g.go('end')}const k=JSON.stringify([s.S.b,s.S.h,t]);const q=hash(k);s.k[q]=(s.k[q]||0)+1;if(s.k[q]>=4){s.w=-1;s.y='同じ形が4回出たので、千日手です';return g.go('end')}if(s.c>=400){s.w=-1;s.y='400手になったので、引き分けです';g.go('end')}},
+ lose(g,v,i){const t=g.s.S.t;g.s.w=1-t;g.s.y=`${g.p[t]} さんが投了しました`;g.go('end')}}},
+end:{show:(g,i)=>h`<p class="rt">${g.s.w<0?'🤝 引き分け':`🏆 ${g.p[g.s.w]} さんの勝ち！`}</p><p class="sm">${g.s.y}（${g.s.c}手）</p>${bd(g,i)}`,on:{}}}});
+function hash(s){let a=5381,b=52711;for(let i=0;i<s.length;i++){a=a*33^s.charCodeAt(i);b=b*31+s.charCodeAt(i)|0}return(a>>>0).toString(36)+(b>>>0).toString(36)}
+function koma(p,x,y,z,up){const a=Math.abs(p),r=z/2,big=roy(a)||a===6||a===7||a>21?1:.93;return h`<g transform="translate(${x+r} ${y+r})${up?' rotate(180)':''} scale(${z/40*big})"><path d="M0 -17L12 -11L15 17H-15L-12 -11Z" fill="#f8dca0" stroke="#6b4a1b" stroke-width="1.300" stroke-linejoin="round"/><text y="11" text-anchor="middle" font-size="22" font-weight="700" fill="${a>16?'#dc2626':'#1f2328'}" font-family="serif">${NM[a]}</text></g>`}
+function bd(g,i){const s=g.s,S=s.S,w=S.w,t=S.t,me=g.over?0:(g.room||g.solo>=0)?i===t:!g.cpu.includes(t),A=me?legal(S):[],fl=i===1,z=360/w,P=k=>{const q=fl?w*w-1-k:k;return[(q%w)*z,(q/w|0)*z]},q=PU.sel()==='lose'?['']:PU.sel().split(','),from=q[0]===''?null:+q[0],to=q[1]===undefined?null:+q[1],M=from===null?[]:A.filter(m=>m[0]===from),D=new Set(M.map(m=>m[1])),can=new Set(A.map(m=>m[0])),sg=t?-1:1,ck=!g.over&&chk(S,t)&&roys(S,t).length;
+ const hand=(u,btm)=>{const H=S.h[u],L=Object.keys(H).map(Number).filter(p=>H[p]>0).sort((a,b)=>b-a);return h`<div style="display:flex;gap:4px;align-items:center;min-height:46px;background:#ffffff17;border-radius:8px;padding:2px 8px;justify-content:${btm?'flex-start':'flex-end'}"><small>持ち駒</small>${L.map(p=>{const on=me&&u===t&&can.has(-p);return h`<button type="button" ${on?h`data-l="${from===-p?PU.sel():-p}"`:h`disabled`} aria-label="${FULL[p]||NM[p]}を打つ" style="min-height:0;padding:0 2px;background:${from===-p?'#facc15':'transparent'};border:0;color:#fff;font-weight:800;opacity:1;display:flex;align-items:center"><svg viewBox="0 0 40 40" width="38" height="38" style="margin:0">${koma(p,0,0,40,!btm)}</svg>${H[p]>1?H[p]:''}</button>`})}</div>`};const top=fl?0:1,bot=1-top;
+ const ask=to!==null?M.filter(m=>m[1]===to):[];
+ return h`${seats(g,t,['#f97316','#38bdf8'])}${g.over?'':turn(g,t,i,ck?'王手！':'')}${hand(top,0)}<svg class="bd" viewBox="0 0 360 360" role="group" aria-label="${MODE[g.o.m].n}の盤"><rect width="360" height="360" fill="#e7bd74"/>${s.l?s.l.slice(0,2).filter(k=>k>=0).map(k=>{const[x,y]=P(k);return h`<rect x="${x}" y="${y}" width="${z}" height="${z}" fill="#f59e0b88"/>`}):''}${from!==null&&from>=0?h`<rect x="${P(from)[0]}" y="${P(from)[1]}" width="${z}" height="${z}" fill="#facc15"/>`:''}<path d="${Array.from({length:w+1},(_,k)=>`M${k*z} 0V360M0 ${k*z}H360`).join('')}" stroke="#6b4a1b" stroke-width="1.200"/>${S.b.map((v,k)=>{const[x,y]=P(k);return h`${v?koma(v,x,y,z,(v<0)!==fl):''}${D.has(k)?h`<circle cx="${x+z/2}" cy="${y+z/2}" r="${z*.17}" fill="${v?'#dc2626':'#16a34a'}" opacity=".85"/>`:''}${me&&(D.has(k)||v*sg>0&&can.has(k))?D.has(k)&&M.filter(m=>m[1]===k).length<2?h`<rect data-a="m" data-v="${M.find(m=>m[1]===k).join()}" role="button" tabindex="0" aria-label="ここへ動かす" x="${x}" y="${y}" width="${z}" height="${z}" fill="transparent"/>`:h`<rect data-l="${D.has(k)?from+','+k:k}" role="button" tabindex="0" aria-label="${v?FULL[Math.abs(v)]||NM[Math.abs(v)]:'ここへ動かす'}" x="${x}" y="${y}" width="${z}" height="${z}" fill="transparent"/>`:''}`})}</svg>${hand(bot,1)}${ask.length>1?h`<div class="r2"><button type="button" class="go" data-a="m" data-v="${ask.find(m=>m[2]).join()}">成る</button><button type="button" data-a="m" data-v="${ask.find(m=>!m[2]).join()}">成らない</button></div>`:g.over?'':h`<p class="sm">${from===null?'動かす駒か、持ち駒を押してください':FULL[S.b[from]*sg]?`「${FULL[S.b[from]*sg]}」の行き先をえらんでください`:'丸の所へ動かせます'}</p>${me?PU.sel()==='lose'?h`<button type="button" class="gs" data-a="lose">本当に投了する</button>`:h`<button type="button" class="gs" style="min-height:38px;font-size:.8rem;opacity:.8" data-l="lose">投了する</button>`:''}`}`}
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
