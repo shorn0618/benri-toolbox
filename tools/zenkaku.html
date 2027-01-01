@@ -23,17 +23,29 @@
 #cnt{margin:6px 0 0;font-size:.88rem;color:#4338ca;font-weight:700;min-height:1.7em}
 #pv{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-top:8px;max-height:220px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.8}
 #pv i{font-style:normal;background:#fde68a;border-radius:2px}
+main p.lead{margin:0 0 6px}#in{min-height:96px!important}#out{min-height:84px!important}.pst{display:flex;gap:6px;margin:0 0 8px;flex-wrap:wrap}.pst button{min-height:42px}.pst [hidden]{display:none}
 </style>
 </head>
 <body>
 <header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
 <main>
 <div class="h1row"><h1>全角⇔半角 変換</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
-<p class="lead">文章を貼り付けると、入れたそばから全角と半角を変換します。ひらがな⇔カタカナ、大文字⇔小文字も！ 入力は送信されません。</p>
-<textarea id="in" style="min-height:130px" placeholder="ここに変換したい文章を入力・貼り付け&#10;例）０９０ー１２３４ー５６７８"></textarea>
-<div class="opts" style="margin-top:10px">
+<p class="lead">貼り付けるだけで、全角と半角をすぐ変換！ひらがな⇔カタカナ、大文字⇔小文字も可能。</p>
+<div class="opts" style="margin:0 0 8px;padding:8px 10px">
   <div><div class="ttl" style="margin-bottom:6px">変換の向き <button type="button" class="i" data-tip="「半角にする」は ＡＢＣ→ABC、「全角にする」は ABC→ＡＢＣ です。「そのまま」は、下のひらがな・大文字などの変換だけをしたいときに使います。" aria-label="説明">i</button></div>
   <div class="seg"><label><input type="radio" name="dir" id="d-h" value="h" checked>半角にする</label><label><input type="radio" name="dir" id="d-z" value="z">全角にする</label><label><input type="radio" name="dir" id="d-n" value="n">そのまま</label></div></div>
+</div>
+<textarea id="in" style="min-height:130px" placeholder="ここに変換したい文章を入力・貼り付け&#10;例）０９０ー１２３４ー５６７８"></textarea>
+<div class="pst" style="margin-top:6px"><button type="button" class="ghost" id="ps1">📋 貼り付ける</button><button type="button" class="ghost" id="und" hidden>もどす</button></div>
+<h2 style="margin-top:.4em">変換結果 <button type="button" class="i" data-tip="入力するとすぐにここに出ます。上の入力欄はそのまま残ります。" aria-label="説明">i</button></h2>
+<textarea id="out" readonly aria-label="変換結果" style="min-height:130px"></textarea>
+<p id="cnt" aria-live="polite"></p>
+<div class="act">
+  <button type="button" id="cp">結果をコピー</button>
+  <button type="button" id="re" class="ghost">結果をもう一度変換</button>
+  <button type="button" id="clr" class="ghost">入力を空にする</button>
+</div>
+<div class="opts" style="margin-top:10px">
   <div class="ttl">よく使う設定 <button type="button" class="i" data-tip="押すと、下のチェックをまとめて選びます。そのあと1つずつ変えられます。" aria-label="説明">i</button></div>
   <div class="qb" id="ps"><button type="button" data-p="form">📞 電話・住所の入力欄</button><button type="button" data-p="num">🔢 数字だけ</button><button type="button" data-p="kana">ｱ→ア 半角カナを直す</button><button type="button" data-p="all">すべて</button></div>
   <div class="cks">
@@ -46,14 +58,6 @@
   </div>
   <label>ひらがな・カタカナ <button type="button" class="i" data-tip="「ひらがなをカタカナに」は ふりがな→フリガナ。申し込みのフリガナ欄に便利です。" aria-label="説明">i</button><select id="o-hk"><option value="">そのまま</option><option value="k">ひらがな → カタカナ</option><option value="h">カタカナ → ひらがな</option></select></label>
   <label>大文字・小文字 <button type="button" class="i" data-tip="英字の大文字と小文字をそろえます。全角の英字にも効きます。「単語の頭だけ大文字」は tokyo station → Tokyo Station です。" aria-label="説明">i</button><select id="o-cs"><option value="">そのまま</option><option value="u">すべて大文字（ABC）</option><option value="l">すべて小文字（abc）</option><option value="t">単語の頭だけ大文字（Abc）</option></select></label>
-</div>
-<h2 style="margin-top:1em">変換結果 <button type="button" class="i" data-tip="入力するとすぐにここに出ます。上の入力欄はそのまま残ります。" aria-label="説明">i</button></h2>
-<textarea id="out" readonly aria-label="変換結果" style="min-height:130px"></textarea>
-<p id="cnt" aria-live="polite"></p>
-<div class="act">
-  <button type="button" id="cp">結果をコピー</button>
-  <button type="button" id="re" class="ghost">結果をもう一度変換</button>
-  <button type="button" id="clr" class="ghost">入力を空にする</button>
 </div>
 <div id="pvb" hidden><h2 style="margin-top:1em">変わった所 <button type="button" class="i" data-tip="変換で変わった文字に黄色の色をつけています。変えたくない文字がないか、ここで確かめられます。" aria-label="説明">i</button></h2><div id="pv"></div></div>
 <div class="ad">広告スペース</div>
@@ -70,7 +74,7 @@
 </main>
 <dialog id="howto" class="help">
   <h2>かんたん使い方</h2>
-  <ol><li>上の枠に文章を貼り付けます。</li><li>「半角にする」か「全角にする」と、変換したい文字の種類を選びます。</li><li>すぐに結果が出るので、コピーして使います。</li></ol>
+  <ol><li>「貼り付ける」を押すか、枠に文章を書きます。</li><li>「半角にする」か「全角にする」を選びます。変える文字の種類は、結果の下で選べます。</li><li>すぐに結果が出るので、コピーして使います。</li></ol>
   <div class="tips">💡 フォームで「半角で入力してください」と言われたときに便利です。</div>
   <button class="close">閉じる</button>
 </dialog>
@@ -124,11 +128,14 @@ $('ps').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)re
   ['o-al','o-nu','o-sym','o-sp','o-kana','o-hy'].forEach((id,i)=>{$(id).checked=!!p[i+1]});$('o-hk').value='';$('o-cs').value='';
   $('o-al').dispatchEvent(new Event('change',{bubbles:true}))});
 $('in').addEventListener('input',run);
-document.querySelector('.opts').addEventListener('change',run);
+document.querySelectorAll('.opts').forEach(x=>x.addEventListener('change',run));
 $('cp').onclick=async()=>{try{await navigator.clipboard.writeText($('out').value);$('cp').textContent='コピーしました'}catch{$('cp').textContent='コピーできませんでした'}setTimeout(()=>$('cp').textContent='結果をコピー',1500)};
 const setIn=v=>{$('in').value=v;$('in').dispatchEvent(new Event('input',{bubbles:true}))};
-$('re').onclick=()=>setIn($('out').value);
-$('clr').onclick=()=>{setIn('');$('in').focus()};
+let U=null;const keep=()=>{U=$('in').value;$('und').hidden=!U};
+$('re').onclick=()=>{keep();setIn($('out').value)};
+$('clr').onclick=()=>{keep();setIn('');$('in').focus()};
+$('und').onclick=()=>{if(U===null)return;const v=U;U=null;$('und').hidden=true;setIn(v)};
+$('ps1').onclick=async()=>{try{const t=await navigator.clipboard.readText();if(t){keep();setIn(t)}}catch(e){$('in').focus();$('cnt').textContent='上の枠を長押しして「ペースト」を押してください。'}};
 run();
 </script>
 <script src="../common.js"></script>
