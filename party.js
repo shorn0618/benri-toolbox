@@ -70,10 +70,13 @@ const remember=()=>{if(!G)return;const s=new Set(st.seen);G.used.forEach(x=>{if(
 const replay=()=>{try{G=make(def,cfg);log.forEach(e=>act(G,e,room.on));return true}catch(e){console.error(e);G=null;return false}};
 const opts=()=>{const o={};(def.opts||[]).forEach(x=>{const c=st.o[x.k];o[x.k]=x.v.some(y=>y[0]===c)?c:x.d});if(def.own){o._src=['std','own','both'].includes(st.o._src)?st.o._src:'std';o._own=str2(st.o._own)}return o};
 const str2=s=>typeof s==='string'?s.slice(0,4000):'';
-function begin(){const o=opts();if(def.own&&o._src==='own'&&!o._own.trim()){msg='「自分のお題」を、下のらんに1行に1つ書いてください';draw();return}
-  if(def.check){const m=def.check(size(),o);if(m){msg=m;draw();return}}
-  msg='';const nm=names(),cp=[];if(def.seats){const k=Math.max(nm.length,def.seats(nm.length,o));for(let j=1;nm.length<k;j++){cp.push(nm.length);nm.push('コンピューター'+(k-size()>1?j:''))}}
-  msg='';cfg={names:nm,cpu:cp,opts:o,seed:rseed(),t:now(),seen:st.seen.slice(-300)};log=[];open=false;peek=-1;drafts={};if(replay()){remember();save()}draw(1)}
+/* はじめるときの設定を作る。遊べないときは、わけ（文）を返す */
+function mkCfg(nm){const o=opts();if(def.own&&o._src==='own'&&!o._own.trim())return'「自分のお題」を、下のらんに1行に1つ書いてください';
+  if(def.check){const m=def.check(nm.length,o);if(m)return m}
+  nm=[...nm];const c=nm.length,cp=[];if(def.seats){const k=Math.max(c,def.seats(c,o));for(let j=1;nm.length<k;j++){cp.push(nm.length);nm.push('コンピューター'+(k-c>1?j:''))}}
+  return{names:nm,cpu:cp,opts:o,seed:rseed(),t:now(),seen:st.seen.slice(-300)}}
+function begin(){const c=mkCfg(names());if(typeof c==='string'){msg=c;draw();return}
+  msg='';cfg=c;log=[];open=false;peek=-1;sel='';drafts={};if(replay()){remember();save()}draw(1)}
 function send(e){e.t=now();if(G){e.k=G.k}if(room.on){room.send(e);return}
   const r=act(G,e,false);if(r===false){msg=badMsg();draw();return}
   msg='';log.push(e);open=r===STAY;peek=-1;sel='';remember();save();draw(1)}
@@ -109,11 +112,11 @@ function beep(){try{const a=ac(),t=a.currentTime;[0,.25,.5].forEach(d=>{const o=
 /* ---- 設定の画面 ---- */
 const tip=t=>h`<button type="button" class="i" data-tip="${t}" aria-label="説明">i</button>`;
 const rangeT=()=>def.min===def.max?def.min+'人で遊びます':`${def.min}〜${def.max}人で遊べます`;
-function setup(){const A=$('app'),n=size();$('po').hidden=false;lastKey='';
-  A.innerHTML=fl(h`${ENDPOINT&&def.far!==false&&!room.join?h`<div class="sg" style="margin-bottom:10px" data-mode><button type="button" data-x="one" aria-pressed="${String(!room.ui)}">📱 1台で遊ぶ</button><button type="button" data-x="far" aria-pressed="${String(room.ui)}">🌐 部屋コードで遊ぶ</button></div>`:''}${room.ui?room.form():h`
+function setup(){const A=$('app'),n=size();$('po').hidden=room.ui;lastKey='';if(def.hub){A.hidden=!ENDPOINT;$('po').hidden=true;if(ENDPOINT)A.innerHTML=fl(room.form());return}
+  A.innerHTML=fl(h`${ENDPOINT&&def.far!==false?h`<div class="sg" style="margin-bottom:10px" data-mode><button type="button" data-x="one" aria-pressed="${String(!room.ui)}">📱 1台で遊ぶ</button><button type="button" data-x="far" aria-pressed="${String(room.ui)}">🌐 部屋コードで遊ぶ</button></div>`:''}${room.ui?room.form():h`
   <div class="lbl">人数 ${tip(`遊ぶ人の数です。${rangeT()}。${def.nTip||''}`)}</div><div class="nn"><button type="button" data-x="n" data-v="-1" aria-label="1人へらす" ${n<=def.min?h`disabled`:''}>−</button><b role="status">${n}人</b><button type="button" data-x="n" data-v="1" aria-label="1人ふやす" ${n>=def.max?h`disabled`:''}>＋</button></div>
   <button type="button" class="go" data-x="begin">${def.icon||'🎉'} はじめる</button><p class="err" role="status">${msg}</p>`}`);
-  optsV($('po'),!room.ui)}
+  if(!room.ui)optsV($('po'),true)}
 function optsV(E,nm){const o=opts(),n=size();E.innerHTML=fl(h`<p class="note" style="margin:0">※入力しなくても、すぐ遊べます。${nm?'名前がないときは「プレイヤー1」のようになります。':''}</p>${(def.opts||[]).map(x=>h`<div><div class="lbl">${x.l} ${tip(x.tip)}</div><div class="sg" data-o="${x.k}">${x.v.map(([v,l])=>h`<button type="button" data-v="${v}" aria-pressed="${String(v===o[x.k])}">${l}</button>`)}</div></div>`)}
   ${def.own?h`<div><div class="lbl">お題 ${tip('「自分のお題」にすると、下のらんに書いたものだけから出ます。「まぜる」は、両方から出ます。')}</div><div class="sg" data-o="_src">${[['std','用意したお題'],['own','自分のお題'],['both','まぜる']].map(([v,l])=>h`<button type="button" data-v="${v}" aria-pressed="${String(v===o._src)}">${l}</button>`)}</div></div><div ${o._src==='std'?h`hidden`:''}><div class="lbl"><label for="own">自分のお題</label> ${tip(def.own.tip||'1行に1つずつ書きます。この端末の中だけに残ります。')}</div><textarea id="own" maxlength="4000" placeholder="${def.own.ph}">${o._own}</textarea></div>`:''}
   ${nm?h`<div><div class="lbl">名前 ${tip('スマホを渡すときに名前が出るので、順番がわかりやすくなります。ほかの「みんなで遊ぶ」ゲームでも同じ名前を使います。この端末の中だけに残ります。')}</div><div class="nf">${Array.from({length:n},(_,i)=>h`<input type="text" data-nm="${i}" maxlength="10" value="${st.nm[i]||''}" placeholder="プレイヤー${i+1}" aria-label="${i+1}人目の名前">`)}</div></div>`:''}`)}
@@ -170,5 +173,5 @@ function Party(d){def=window.partyDef=d;KEY='benri-party-'+d.id;const v=ls.get(K
   P.addEventListener('input',e=>{if(e.target.id==='own')st.o._own=e.target.value;if(e.target.dataset.nm)st.nm[+e.target.dataset.nm]=e.target.value;save()});
   document.addEventListener('visibilitychange',()=>{if(document.hidden&&open&&!room.on){setDraft();open=false;draw()}});
   if(room.init)room.init();draw()}
-Object.assign(window,{Party,PU:U,PartyCore:{get sel(){return sel},set sel(x){sel=x},cpuTurn,cpuNow,make,act,H,fl,h,esc,str,ls,rng,rseed,paint,optsV,opts,tip,now,$,get st(){return st},get def(){return def},get G(){return G},set G(x){G=x},set cfg(x){cfg=x},get cfg(){return cfg},set log(x){log=x},get log(){return log},set msg(x){msg=x},get msg(){return msg},set off(x){off=x},badMsg,remember,save,setup,draw,replay,rangeT,ENDPOINT,quitLocal(){G=null;cfg=null;log=[]}}});
+Object.assign(window,{Party,PU:U,PartyCore:{mkCfg,get peek(){return peek},set peek(x){peek=x},get drafts(){return drafts},set drafts(x){drafts=x},names,NAMES,get sel(){return sel},set sel(x){sel=x},cpuTurn,cpuNow,make,act,H,fl,h,esc,str,ls,rng,rseed,paint,optsV,opts,tip,now,$,get st(){return st},get def(){return def},get G(){return G},set G(x){G=x},set cfg(x){cfg=x},get cfg(){return cfg},set log(x){log=x},get log(){return log},set msg(x){msg=x},get msg(){return msg},set off(x){off=x},badMsg,remember,save,setup,draw,replay,rangeT,ENDPOINT,quitLocal(){G=null;cfg=null;log=[]}}});
 })();
