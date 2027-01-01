@@ -51,14 +51,24 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 .tw tr.me td{background:#ecfdf5;font-weight:700}
 /* 16pxより小さいと、iPhoneで押したときに画面が拡大される */
 #ya{font-size:16px!important}
+main p.lead{margin:0 0 6px}
+.res.top{position:sticky;top:0;z-index:5;background:#ecfdf5;border:2px solid #6ee7b7;padding:7px 12px 6px;margin:0 0 8px;box-shadow:0 2px 8px #0000000f}
+.res.top .big{font-size:1.55rem;line-height:1.25}.res.top .big.w{font-size:1rem;color:#475569;padding:3px 0}.res.top .sub{margin:2px 0 0;font-size:.85rem;line-height:1.5}.res.top .sub:empty{display:none}.res.top .sub br{display:none}
+.one{margin:0 0 8px}.one .lbl{margin-bottom:3px}.one input{width:100%;box-sizing:border-box;min-height:50px;font-size:1.1rem;border:2px solid #6ee7b7;border-radius:12px;padding:8px 12px;background:#fff}
+.one .got{font-size:.82rem;color:#047857;font-weight:700;margin:3px 2px 0;line-height:1.5}.one .got:empty{display:none}
+.res.top .big{font-size:1.25rem;line-height:1.35}.res.top .sub{margin:0;font-size:.85rem}.res.top .sub:empty{display:none}
+.res.top.nd{background:#fff7ed;border-color:#fdba74}.res.top.nd .big{color:#c2410c}.res.top.bk{background:#eff6ff;border-color:#93c5fd}.res.top.bk .big{color:#1d4ed8}
 </style>
 </head>
 <body>
 <header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
 <main>
 <div class="h1row"><h1>副業・バイトの確定申告チェック</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
-<p class="lead">給料と副業の収入・経費を入れると、確定申告が必要か、住民税の申告が必要か、申告すると税金が戻りそうかのめやすがわかります。2026年（令和8年分）のルールで判定します。入力内容は送信されません。</p>
+<p class="lead">「バイト120万 副業35万 経費8万」と書くだけで、確定申告がいるかわかる！2026年（令和8年分）のルールで判定します。</p>
 
+<div class="res top" aria-live="polite"><div class="lb" id="t-l">確定申告（所得税）</div><div class="big" id="t-n">—</div><div class="sub" id="t-s"></div></div>
+<div class="one"><div class="lbl"><label for="tx">1行で書く</label> <button type="button" class="i" data-tip="1年分（1月〜12月）の金額を書きます。「バイト月8万」は12か月分にします。2つ目のバイトは「かけもち30万」。「FX10万」「社会保険料20万」「源泉5万」「年末調整なし」「学生」も読みます。" aria-label="説明">i</button></div>
+<input id="tx" data-nosave type="text" autocomplete="off" enterkeyhint="done" maxlength="200" placeholder="例: バイト120万 副業35万 経費8万"><div class="got" id="got" aria-live="polite"></div></div>
 <p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。金額はすべて1年分（2026年1月〜12月）です。</p>
 
 <div class="opts">
@@ -155,7 +165,7 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 </main>
 <dialog id="howto" class="help">
   <h2>かんたん使い方</h2>
-  <ol><li>バイトや会社の給料（1年・額面）と、年末調整をしてもらうかを選びます。</li><li>副業の収入と経費を入れます（バイトのかけもちは「ほかのバイト」の欄へ）。</li><li>確定申告・住民税の申告が必要か、払う／戻る税金のめやすが出ます。</li></ol>
+  <ol><li>「バイト120万 副業35万 経費8万」のように、1年分の金額を1行で書きます。下のらんに1つずつ入れてもOKです。</li><li>年末調整をしてもらうかと、読みとった内容をたしかめます。</li><li>確定申告・住民税の申告が必要か、払う／戻る税金のめやすが出ます。</li></ol>
   <div class="tips">💡 金額は源泉徴収票や、副業の入金の記録を見ながら入れると正確です。</div>
   <button class="close">閉じる</button>
 </dialog>
@@ -244,6 +254,20 @@ function calc(){
   $('s-diff').textContent=j.need||j.back?(j.diff>0?'払う 約'+yen(j.diff):j.diff<0?'戻る 約'+yen(-j.diff):'0円'):'—';
   $('jumin').innerHTML=j.jumin;
 }
+const nk=s=>s.normalize('NFKC').replace(/(\d),(?=\d{3}(?!\d))/g,'$1').replace(/(\d+(?:\.\d+)?)万(?:(\d+)千)?(\d+)?/g,(m,a,b,c)=>String(Math.round(a*10000)+(b||0)*1000+(+c||0))).replace(/(\d+(?:\.\d+)?)千円/g,(m,a)=>a*1000+'円').replace(/[、,，。]/g,' ');
+let own=false;const setv=(id,v)=>{const el=$(id);if(el.value===String(v))return;el.value=v;own=true;el.dispatchEvent(new Event('input',{bubbles:true}));if(el.tagName==='SELECT'||el.type==='date')el.dispatchEvent(new Event('change',{bubbles:true}));own=false};
+document.querySelector('main').addEventListener('input',e=>{if(!own&&e.target.id!=='tx'&&e.target.closest('.opts')){$('tx').value='';$('got').textContent=''}});
+function rd(s){let x=nk(s),o={};const V='[はがのでに年年間収入:\\s]*(月)?[にの\\s]*(\\d+)\\s*(円)?',eat=(w,f)=>{x=x.replace(new RegExp('(?:'+w+')'+V,'gi'),(m,a,b,c)=>{let v=+b;if(!c&&v<1000)v*=10000;f(a?v*12:v);return' '})},add=k=>v=>{o[k]=(o[k]||0)+v};
+  x=x.replace(/年末調整[はを]?\s*(なし|無し|しない|してない|していない|してもらわない|されない|あり|する|してもらう)|途中でやめた|(?:途中で)?退職した/g,(m,a)=>{o.ya=a&&/^(あり|する|してもらう)$/.test(a)?'yes':'no';return' '});
+  x=x.replace(/学生(?!バイト)(?:です)?/g,()=>{o.gak=true;return' '});
+  eat('社会保険料?|社保|国民年金|年金|国保',add('shaho'));eat('源泉徴収(?:額|税)?|源泉|引かれた(?:所得税|税金|税)|所得税',add('gen'));eat('経費',add('sideEx'));eat('FX|暗号資産|仮想通貨|ビットコイン|そのほかの利益',add('oth'));
+  eat('副業(?:の売上|の収入|収入)?|売上|売り上げ|フリーランス|ハンドメイド|せどり|配達|業務委託|報酬',add('sideIn'));eat('かけもち|掛け持ち|(?:ほか|他|別)のバイト|(?:2|二)つ目(?:のバイト)?|バイト先?[2②]',add('sub'));
+  const M=[];eat('(?:学生)?(?:アル)?バイト|パート|会社|本業|給料|給与|年収',v=>M.push(v));if(M.length){M.sort((a,b)=>b-a);o.main=M[0];if(M.length>1)o.sub=(o.sub||0)+M.slice(1).reduce((a,b)=>a+b,0)}return o}
+$('tx').addEventListener('input',()=>{const s=$('tx').value;if(!s.trim()){$('got').textContent='';return}const o=rd(s);if(!o.main&&!o.sub&&!o.sideIn&&!o.oth){$('got').textContent='「バイト120万」「副業35万」のように、何の金額かも書いてください。';return}
+  for(const k of IDS)setv(k,o[k]??'');setv('ya',o.ya||'yes');if($('gak').checked!==!!o.gak){own=true;$('gak').checked=!!o.gak;$('gak').dispatchEvent(new Event('change',{bubbles:true}));own=false}calc();
+  const T={main:'給料',sub:'ほかのバイト',sideIn:'副業',sideEx:'経費',oth:'FXなど',shaho:'社会保険料',gen:'引かれた所得税'};$('got').textContent='読みとり（1年分）: '+[...Object.keys(T).filter(k=>o[k]).map(k=>T[k]+man(o[k])),o.main?(o.ya==='no'?'年末調整なし':'年末調整あり'):'',o.gak?'学生':''].filter(Boolean).join('・')});
+function top1(){const c=$('res').className,t=$('t-n').closest('.res');t.className='res top'+(c.includes('need')?' nd':c.includes('back')?' bk':'');$('t-n').textContent=$('rb').textContent;const d=$('s-diff').textContent;$('t-s').textContent=!has()?'':[d!=='—'&&d!=='0円'?d+'のめやす':'',/住民税の申告は必要/.test($('jumin').textContent)?'住民税の申告は必要':''].filter(Boolean).join('・')}
+new MutationObserver(top1).observe(document.querySelector('.stats'),{childList:true,subtree:true,characterData:true});new MutationObserver(top1).observe($('jumin'),{childList:true});
 document.querySelector('main').addEventListener('input',e=>{if(e.target.closest('.opts'))calc()});
 document.querySelector('main').addEventListener('change',e=>{if(e.target.closest('.opts'))calc()});
 $('tb').addEventListener('click',e=>{const r=e.target.closest('tr[data-x]');if(!r)return;
@@ -251,7 +275,7 @@ $('tb').addEventListener('click',e=>{const r=e.target.closest('tr[data-x]');if(!
   $('sideIn').dispatchEvent(new Event('input',{bubbles:true}));$('res').scrollIntoView({behavior:'smooth',block:'center'})});
 window.btShare=()=>{if($('rb').textContent==='—')return'';
   return '確定申告チェック（2026年分）: '+$('rb').innerText+'\n副業の所得 '+$('s-side').textContent+'／所得税のめやす '+$('s-tax').textContent};
-calc();
+calc();top1();
 </script>
 <script src="../common.js"></script>
 </body>
