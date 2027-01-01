@@ -2,7 +2,7 @@
    中つぎ（room/）は、押したボタンを来た順にくばるだけ。全員が同じ記録から同じ画面を作る。 */
 window.btRoom=window.btRoom||{endpoint:''}; // ← 中つぎを公開したら、ここに https://benri-room.◯◯.workers.dev を入れる
 (()=>{
-const GAMES=/*GAMES*/[["icchi","全員一致ゲーム",2,20],["mannaka","まんなかの数字ゲーム",3,20],["tokumei","匿名アンケート",3,20],["ngword","NGワードゲーム",3,12],["shitsumon","20の質問ゲーム",2,20],["tasuha","多数派ゲーム",3,20],["barabara","順位ばらばらゲーム",2,15],["dotchi","二択ゲーム",2,20],["oogiri","大喜利",3,20],["tier","ランク当てゲーム",2,20],["jinro","人狼ゲーム",4,16],["umigame","ウミガメのスープ",2,20],["senryu","みんなで五七五",3,12],["kowakunai","こわくない怪談",2,8],["usoimi","ウソの意味当て",3,12],["hitokoto","ひとことヒント対決",4,20],["udon","うどん作り対決",2,8],["damashi","だましあいじゃんけん",4,16],["saguri","お題さぐりトーク",3,10],["wana","わなつき古今東西",2,12],["anaume","穴うめ物語",1,9],["relay","リレー小説",2,10],["eshiritori","絵しりとり",2,10],["edengon","お絵かき伝言ゲーム",3,12],["equiz","お絵かきクイズ",2,12],["gyaku","逆再生伝言ゲーム",2,8],["checker","チェッカー",1,2],["morris","ナイン・メンズ・モリス",1,2],["pente","石取り五目ならべ",1,4],["minna-reversi","みんなでリバーシ",1,4],["marubatsu-plus","進化系マルバツ",1,3]]/*END*/;
+const GAMES=/*GAMES*/[["icchi","全員一致ゲーム",2,20],["mannaka","まんなかの数字ゲーム",3,20],["tokumei","匿名アンケート",3,20],["ngword","NGワードゲーム",3,12],["shitsumon","20の質問ゲーム",2,20],["tasuha","多数派ゲーム",3,20],["barabara","順位ばらばらゲーム",2,15],["dotchi","二択ゲーム",2,20],["oogiri","大喜利",3,20],["tier","ランク当てゲーム",2,20],["jinro","人狼ゲーム",4,16],["umigame","ウミガメのスープ",2,20],["senryu","みんなで五七五",3,12],["kowakunai","こわくない怪談",2,8],["usoimi","ウソの意味当て",3,12],["hitokoto","ひとことヒント対決",4,20],["udon","うどん作り対決",2,8],["damashi","だましあいじゃんけん",4,16],["saguri","お題さぐりトーク",3,10],["wana","わなつき古今東西",2,12],["anaume","穴うめ物語",1,9],["relay","リレー小説",2,10],["eshiritori","絵しりとり",2,10],["edengon","お絵かき伝言ゲーム",3,12],["equiz","お絵かきクイズ",2,12],["gyaku","逆再生伝言ゲーム",2,8],["checker","チェッカー",1,2],["morris","ナイン・メンズ・モリス",1,2],["pente","石取り五目ならべ",1,4],["minna-reversi","みんなでリバーシ",1,4],["marubatsu-plus","進化系マルバツ",1,3],["goita","ごいた",1,4]]/*END*/;
 const EP=btRoom.endpoint.replace(/\/$/,''),SK='benri-room-now',LK='benri-room-last',ss={get:()=>{try{return JSON.parse(sessionStorage.getItem(SK))}catch{return null}},set:v=>{try{v?sessionStorage.setItem(SK,JSON.stringify(v)):sessionStorage.removeItem(SK)}catch{}}};
 const P=()=>window.PartyCore,nameOf=id=>(GAMES.find(x=>x[0]===id)||[])[1]||'',isGame=id=>GAMES.some(x=>x[0]===id);
 const newTok=()=>[...crypto.getRandomValues(new Uint8Array(15))].map(x=>x.toString(16).padStart(2,'0')).join('');
@@ -24,7 +24,7 @@ function again(){if(!S)return;st='con';clearInterval(pt);clearTimeout(rt);tries+
 function bye(t){const c=P();if(ws){ws.onclose=null;try{ws.close()}catch{}ws=null}clearInterval(pt);clearTimeout(rt);S=null;keep();room.on=false;st='off';me=0;mem=[];hid=0;ep=-1;lastQ=0;game=null;c.quitLocal();c.msg=er=t||'';room.ui=true;c.setup();scrollTo(0,0)}
 /* ---- 受けとる ---- */
 /* だれが送ったものかを確かめてから、ゲームにあてはめる */
-function okE(e){const c=C();if(!c||!c.ids||!e)return false;if(e.a==='$skip')return!!e.h;const i=c.ids.indexOf(e.u);if(e.a==='$time')return i>=0||!!e.h;if(e.a==='$back')return i>=0&&e.i===i;if(e.c)return!!e.h&&(c.cpu||[]).includes(e.i);return i>=0&&e.i===i}
+function okE(e){const c=C();if(!c||!c.ids||!e)return false;if(e.a==='$skip')return!!e.h;const i=c.ids.indexOf(e.u);if(e.a==='$time')return i>=0||!!e.h;if(e.a==='$back')return i>=0&&e.i===i;if(e.c)return!!e.h&&!!P().G&&P().G.cpu.includes(e.i);return i>=0&&e.i===i}
 function put(q,e){if(q<=lastQ)return;lastQ=q;const c=P();if(!okE(e)||!c.G)return;c.log.push(e);try{c.act(c.G,e,true)}catch(x){console.error(x)}}
 function setCfg(c,t){const p=P();p.cfg=c;p.log=[];p.peek=-1;p.sel='';p.drafts={};p.msg='';lastQ=0;busy=false;if(c&&c.game===p.def.id&&Array.isArray(c.names)){if(!p.replay())p.msg='ゲームを開けませんでした'}else p.G=null}
 function goGame(id){if(!isGame(id))return false;if(P().def.id===id)return false;keep();location.replace(id+'.html');return true}
@@ -48,14 +48,14 @@ function stat(){if(st!=='on')return'つなぎ直しています…';const g=P().
 function line(){const e=document.getElementById('rs');if(e)e.textContent=stat()}
 function waitV(g,i){const P0=g.def.ph[g.ph],L=g.wait.filter(j=>!g.cpu.includes(j));return h`${P0.watch?P0.watch(g,i):h`${P0.head?P0.head(g):''}<div class="pass">⏳</div><p class="nm">${i>=0&&g.in[i]!==undefined?'送りました！':''}${L.length?`${L.slice(0,3).map(j=>g.p[j]).join('・')}${L.length>3?' さんたち':' さん'}を待っています`:'コンピューターが考えています…'}</p>`}`}
 const away=g=>g.p.map((_,j)=>j).filter(j=>!g.cpu.includes(j)&&!g.out.includes(j)&&!on(C().ids[j]));
-function play(top){const p=P(),g=p.G,D=p.def,i=idx(),H=D.ph[g.ph],foot=[];let body,key=g.k+':'+i,lock=false;const gone=i>=0&&g.out.includes(i);
+function play(top){const p=P(),g=p.G,D=p.def,i=idx(),H=D.ph[g.ph],foot=[];let body,key=g.k+':'+i,lock=false;const gone=i>=0&&!g.over&&(g.out.includes(i)||g.cpu.includes(i));
   if(p.peek>=0&&i>=0&&D.mine){body=h`<p class="st">あなたの情報</p>${D.mine(g,i)}<button type="button" class="go" data-r2="peek">とじる</button>`;key=''}
   else if(g.wait){if(i>=0&&g.wait.includes(i))body=H.show(g,i);else{body=waitV(g,i);key=g.k+':w'}}
   else{body=H.show(g,i);if(i<0)lock=1;else if(H.by&&!g.over){const b=H.by(g).filter(x=>!g.out.includes(x));if(b.length&&!b.includes(i))lock=b}}
   if(!g.over&&D.mine&&i>=0&&!gone&&p.peek<0&&(!D.hasMine||D.hasMine(g)))foot.push(h`<button type="button" data-r2="peek">🔎 ${D.mineLabel||'自分の情報'}</button>`);
   const A=away(g);let tail='';
   if(i<0)tail=h`<p class="sm">いまは見ているだけです。次のゲームから入れます</p>`;else if(gone)tail=h`<button type="button" class="gs" data-r2="back">ゲームにもどる</button>`;
-  if(!g.over&&isHost()&&A.length)tail=h`${tail}${A.slice(0,4).map(j=>h`<button type="button" class="gs" data-r2="skip" data-j="${j}">${g.p[j]} さんがいないので、とばして進める</button>`)}`;
+  if(!g.over&&isHost()&&A.length)tail=h`${tail}${A.slice(0,4).map(j=>h`<button type="button" class="gs" data-r2="skip" data-j="${j}">${g.p[j]} さんがいないので、${D.seats?'コンピューターにかわる':'とばして進める'}</button>`)}`;
   if(!isHost()&&!on(hid))tail=h`${tail}<button type="button" class="gs" data-r2="take">部屋の係がいません。自分がかわる</button>`;
   if(g.over)tail=isHost()?h`${tail}<button type="button" class="go" data-r2="start">もう一度遊ぶ</button><button type="button" class="gs" data-r2="lobby">ほかのゲームをえらぶ</button>`:h`${tail}<p class="sm">${nm(hid)} さんが、次のゲームを始めるのを待っています</p>`;
   if(isHost()&&!g.over)foot.push(h`<button type="button" data-r2="lobby">ゲームをやめる</button>`);foot.push(h`<button type="button" data-r2="leave">部屋から出る</button>`);

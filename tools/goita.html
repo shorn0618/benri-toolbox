@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ごいた（無料）｜コンピューターと遊べる能登の伝統ゲーム、ルールつき | べんりツール箱</title>
+<meta name="description" content="石川県能登町に伝わる、2対2の伝統ゲーム「ごいた」。足りない人はコンピューターが入るので1人でも遊べます。出せる駒だけが明るくなるから初めてでもOK。スマホ1台で4人対戦も、無料・登録なし。">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../party.css?v=20270102e">
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>ごいた</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">受けて、攻めて、先に出しきる。2対2の心理戦！</p>
+<div id="app"></div>
+<div class="opts" id="po"></div>
+<noscript><p>このゲームは、JavaScript を使っています。ブラウザの設定でオンにしてください。</p></noscript>
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>「なし」のひとことに、作戦がある</h2>
+<p>相手が「銀」で攻めてきた。銀は持っている。でも、出さずに「なし」。となりの相手がにやりとする。その次の回、ためておいた銀が一気に火をふく……。<b>ごいた</b>は、石川県の能登に伝わる、将棋の駒の名前が付いた32枚で遊ぶゲームです。<mark class="k">向かいにすわる相方とは、作戦の相談ができない</mark>。出した駒だけで気持ちを伝え合うところが、たまらなく面白いのです。</p>
+<h2>ルール</h2>
+<ol><li>1人に8枚ずつ配り、向かい合う2人がチームになります</li><li>最初の人は、1枚を<b>ふせて</b>出し、もう1枚を表で出して<b>攻め</b>ます</li><li>次の人は、攻められた駒と<b>同じ駒</b>を出して<mark class="t">受け</mark>、続けて別の1枚で攻めます。受けられない、受けたくないときは「なし」</li><li>ほかの3人が全員「なし」なら、攻めた人がもう一度。1枚ふせて、また攻めます</li><li>8枚を先に出しきった人のチームが、<b>最後に攻めた駒の点数</b>をもらいます。150点で勝ち！</li></ol><h2>駒の枚数と点数</h2>
+<ul><li><b>し</b>: 10枚・10点</li><li><b>香・馬</b>: 4枚ずつ・20点</li><li><b>銀・金</b>: 4枚ずつ・30点</li><li><b>角・飛</b>: 2枚ずつ・40点</li><li><b>王・玉</b>: 1枚ずつ・50点</li></ul><h2>知っておきたい特別なきまり</h2>
+<ul><li><b>王と玉は何でも受けられる</b>: ただし「し」と「香」だけは受けられません</li><li><b>王・玉で攻めるには条件がある</b>: もう1枚の王か玉が表に出ているか、自分が両方持っているときだけです</li><li><b>同じ駒で上がると2倍</b>: 3人とも「なし」のあと、ふせた駒と最後の駒が同じなら点数が2倍です</li><li><b>「し」がたくさん来たら</b>: 6枚以上ならそれだけで上がり。5枚なら、続けるか配り直すかを相方が決めます</li></ul><h2>はじめの作戦</h2>
+<p>まずは<b>相方の攻めは受けない</b>のが基本です。相方がそのまま続けて攻められるからです。そして、同じ駒を2枚以上持っているものから攻めると、受けられにくくなります。地域や集まりによって、細かいきまりがちがうことがあります。</p>
+
+<p>1台で遊ぶときは、名前や答えはこの端末の中だけに残り、どこにも送りません。将棋の駒がすきなら<a href="shogi.html">将棋</a>もどうぞ。ほかのゲームは<a href="party.html">みんなのゲーム部屋</a>でさがせます。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>攻められた駒と同じ駒で「受け」ます。</li><li>続けて、別の1枚で「攻め」ます。</li><li>先に8枚出しきったら、最後の駒の点数をもらえます！</li></ol>
+  <div class="tips">💡 相方の攻めは、受けずに「なし」が基本です。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script src="../party-room.js?v=20270102e"></script>
+<script src="../party.js?v=20270102e"></script>
+<script>
+/* 駒: 1し 2香 3馬 4銀 5金 6角 7飛 8王 9玉。計算するときは王と玉を同じ8として数える */
+const{h,btn}=PU,K=['','し','香','馬','銀','金','角','飛','王','玉'],PT=[0,10,20,20,30,30,40,40,50,50],NUM=[0,10,4,4,4,4,2,2,2],ty=v=>v>7?8:v;
+/* S={H:[4人の枚数表],t:番,a:攻めている駒(0=なし),p:攻めた人,kv:見えている王の数} */
+const free=S=>!S.a||S.p===S.t;
+function legal(S){const H=S.H[S.t],o=[],f=free(S);for(let r=1;r<9;r++){if(!H[r])continue;if(!f&&!(r===S.a&&r!==8||r===8&&S.a>2&&S.a<8))continue;for(let a=1;a<9;a++){if(H[a]-(a===r?1:0)<=0)continue;if(a===8&&!(S.kv||H[8]===2))continue;o.push([r,a])}}return o}
+const left=H=>H.reduce((x,y)=>x+y,0);
+/* 出す。上がったら点（倍付けこみ）を返す */
+function put(S,m){const H=S.H[S.t],f=free(S);H[m[0]]--;H[m[1]]--;if(!f&&m[0]===8)S.kv++;if(m[1]===8)S.kv++;S.a=m[1];S.p=S.t;const w=!left(H);if(w)return PT[m[1]]*(f&&m[0]===m[1]?2:1);S.t=(S.t+1)%4;return 0}
+const pass=S=>{S.t=(S.t+1)%4};
+/* かんたんな考え方の点。大きいほどよい */
+function rate(S,m,U){const H=S.H[S.t],f=free(S),[r,a]=m,n=left(H);let s=0;if(n===2)return 1e3+PT[a]*(f&&r===a?2:1);const un=U?U[a]:NUM[a]-H[a],kg=a>2&&a<8?(U?U[8]:2-H[8]):0;s-=un*(a===1?3:7)+kg*5;s+=(H[a]-1)*5;if(a===8)s+=18;if(r===8)s-=f?30:16;if(f){s-=PT[r]*.25+(H[r]>1?6:0);if(r===a)s-=6}if(!f&&(S.p+2)%4===S.t)s-=n>4?45:20;return s}
+const rn=()=>Math.random();
+function pol(S){const L=legal(S);if(!L.length)return null;let b=null,bv=free(S)?-1e9:-34;for(const m of L){const v=rate(S,m)+rn()*14;if(v>bv){bv=v;b=m}}return b}
+function play1(S,me){for(let k=0;k<200;k++){const m=pol(S),t=S.t;if(!m){pass(S);continue}const w=put(S,m);if(w)return(t-me)%2?-w:w}return 0}
+const cp=S=>({...S,H:S.H.map(x=>x.slice())});
+function ai(g,i,lv){const s=g.s,H0=cnt(s.h[i]),base={H:[0,1,2,3].map(()=>Array(9).fill(0)),t:i,a:s.a,p:s.p,kv:s.kv};base.H[i]=H0;const U=NUM.slice();for(let k=1;k<9;k++)U[k]-=H0[k];s.r.forEach((R,j)=>R.forEach(([v,d])=>{if(!d||j===i)U[ty(v)]--}));
+  const L=legal(base);if(!L.length)return null;const fin=L.filter(m=>left(H0)===2);if(fin.length)return fin.sort((a,b)=>rate(base,b,U)-rate(base,a,U))[0];
+  if(lv===1){if(!free(base)&&(rn()<.35||(s.p+2)%4===i))return null;return L[rn()*L.length|0]}
+  const R=L.map(m=>[rate(base,m,U),m]).sort((a,b)=>b[0]-a[0]);if(lv===2)return!free(base)&&R[0][0]<-34?null:R[0][1];
+  /* つよい: 見えない駒を何通りも配ってみて、いちばん得な手をえらぶ */
+  const O=R.slice(0,7).map(x=>({m:x[1],s:0}));if(!free(base))O.push({m:null,s:0});const pool=[];for(let k=1;k<9;k++)for(let j=0;j<U[k];j++)pool.push(k);const end=performance.now()+600;let n=0;while(performance.now()<end&&n<900){n++;for(let a=pool.length-1;a>0;a--){const b=rn()*(a+1)|0;[pool[a],pool[b]]=[pool[b],pool[a]]}let q=0;const D=cp(base);for(let j=0;j<4;j++)if(j!==i)for(let k=0;k<s.h[j].length;k++)D.H[j][pool[q++]]++;for(const o of O){const S=cp(D);if(o.m){const w=put(S,o.m);if(w){o.s+=w;continue}}else pass(S);o.s+=play1(S,i)}}
+  return O.sort((a,b)=>b.s-a.s)[0].m}
+const cnt=L=>{const c=Array(9).fill(0);L.forEach(v=>c[ty(v)]++);return c};
+Party({id:'goita',icon:'🀄',min:1,max:4,d:1,board:1,seats:()=>4,bg:['#78350f','#1c1917'],nTip:'4人で遊ぶゲームです。足りない分は、コンピューターが入ります。向かい合わせの2人がチームです。',
+opts:[{k:'w',l:'勝ちの点数',v:[[150,'150点'],[100,'100点'],[10,'1回だけ']],d:150,tip:'チームの点がここまで来たら勝ちです。「1回だけ」は、先に上がったチームの勝ち。'},{k:'lv',l:'コンピューターの強さ',v:[[1,'よわい'],[2,'ふつう'],[3,'つよい']],d:2,tip:'コンピューターが入るときの強さです。'}],
+mineLabel:'自分の駒',hasMine:g=>!!g.s.h,mine:(g,i)=>h`<p class="nm">${g.p[i]} さんの駒</p>${row(g.s.h[i].map(v=>[v,0]),34)}`,
+start(g){g.s.tm=[0,0];g.s.d=g.R(4);g.s.n=0;deal(g)},
+
+ph:{five:{to:g=>[(g.s.f5[0]+2)%4],pass:'相方の相談に答える',show:(g,i)=>h`<p class="nm">相方の ${g.p[g.s.f5[0]]} さんが<br>「五し」です</p><p class="sm">「し」を5枚持っています。このまま続けるか、配り直すかを、あなたが決めます。</p><p class="st">あなたの駒</p>${row(g.s.h[i].map(v=>[v,0]),34)}${btn('go','このまま続ける')}${btn('re','配り直す',{c:'gs'})}`,watch:g=>h`<p class="nm">${g.p[g.s.f5[0]]} さんが「五し」です</p><p class="sm">${g.p[(g.s.f5[0]+2)%4]} さんが、続けるか配り直すかを決めています…</p>`,got:(g,i,v)=>v.a,cpu:(g,i)=>({a:g.s.h[i].reduce((a,v)=>a+PT[v],0)>=200?'go':'re'}),done(g){if(Object.values(g.in)[0]==='re')return deal(g);g.s.f5.shift();g.go(g.s.f5.length?'five':'play')}},
+play:{to:g=>[g.s.t],pass:'自分の駒を見る',wait:900,show:(g,i)=>turnV(g,i),watch:(g,i)=>table(g,i>=0?i:g.s.t,i),cpu(g,i){const m=ai(g,i,g.o.lv);if(!m)return{a:'pass'};const H=g.s.h[i],a=H.findIndex(v=>ty(v)===m[0]),b=H.findIndex((v,k)=>k!==a&&ty(v)===m[1]);return{a:'put',v:a+','+b}},bad:'その出し方はできません。受ける駒と攻める駒を、もう一度えらんでください',
+ got(g,i,v){const s=g.s;if(v.a==='pass')return s.a&&s.p!==i?'pass':false;const[x,y]=String(v.v).split(',').map(Number),H=s.h[i];if(!(x>=0&&y>=0&&x<H.length&&y<H.length&&x!==y))return false;const S=st(g);return legal(S).some(m=>m[0]===ty(H[x])&&m[1]===ty(H[y]))?[x,y]:false},
+ done(g){const s=g.s,i=s.t,v=g.in[i];if(v===undefined||v==='pass'){if(v==='pass')s.ps.push(i);if(v===undefined){s.y='人がぬけたので、配り直します';return deal(g)}s.t=(i+1)%4;return g.go('play')}
+  const f=!s.a||s.p===i,H=s.h[i],r=H[v[0]],a=H[v[1]];s.h[i]=H.filter((_,k)=>!v.includes(k));s.r[i].push([r,f?1:0],[a,0]);if(!f&&r>7)s.kv++;if(a>7)s.kv++;s.a=ty(a);s.p=i;s.ps=[];if(!s.h[i].length){const d=f&&ty(r)===ty(a);if(d)s.r[i][s.r[i].length-2][1]=0;return win(g,i,PT[a]*(d?2:1),d?`「${K[r]}」と「${K[a]}」でそろえて、2倍！`:`「${K[a]}」で上がり`)}s.t=(i+1)%4;g.go('play')}},
+res:{show:(g,i)=>h`<p class="rt">${g.p[g.s.w]} さんの上がり！<br>＋${g.s.pt}点</p><p class="sm">${g.s.y}</p>${score(g)}<p class="st" style="margin-top:8px">みんなの残りの駒</p>${[0,1,2,3].map(j=>h`<div style="display:flex;align-items:center;gap:6px;margin-top:3px"><span style="flex:0 0 84px;text-align:left;font-size:.8rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${g.p[j]}</span>${g.s.h[j].length?row(g.s.h[j].map(v=>[v,0]),25):'上がり'}</div>`)}${btn('n','次の回へ')}`,on:{n:g=>deal(g)}},
+end:{show:g=>h`<p class="rt">🏆 ${g.p[g.s.w]}・${g.p[(g.s.w+2)%4]}<br>チームの勝ち！</p><p class="sm">${g.s.y}</p>${score(g)}`,on:{}}}});
+function st(g){const s=g.s;return{H:s.h.map(cnt),t:s.t,a:s.a,p:s.p,kv:s.kv}}
+function win(g,i,pt,y){const s=g.s;s.w=i;s.pt=pt;s.y=y;s.tm[i%2]+=pt;s.d=i;g.go(s.tm[i%2]>=g.o.w?'end':'res')}
+function deal(g){const s=g.s,L=[];for(let v=1;v<8;v++)for(let k=0;k<NUM[v];k++)L.push(v);L.push(8,9);const M=g.mix(L);s.h=[0,1,2,3].map(i=>M.slice(i*8,i*8+8).sort((a,b)=>b-a));s.r=[[],[],[],[]];s.t=s.d;s.a=0;s.p=-1;s.kv=0;s.ps=[];s.n++;
+ const c=s.h.map(H=>H.filter(v=>v===1).length);for(const n of[8,7,6]){const i=c.indexOf(n);if(i>=0){const o=s.h[i].filter(v=>v!==1);return win(g,i,n===8?100:n===7?PT[o[0]]*2:PT[o[0]],`配られた駒に「し」が${n}枚！ それだけで上がりです`)}}
+ s.f5=[0,1,2,3].filter(i=>c[i]===5);if(s.f5.length===2&&(s.f5[1]-s.f5[0])===2)return win(g,s.f5[0],150,'チームの2人とも「し」が5枚！ それだけで150点です');g.go(s.f5.length?'five':'play')}
+function pc(v,d,z){return h`<svg viewBox="0 0 40 46" width="${z}" height="${Math.round(z*1.15)}" style="margin:0;flex:none" role="img" aria-label="${d?'ふせた駒':K[v]}"><path d="M20 2L34 9L38 44H2L6 9Z" fill="${d?'#a16207':'#f5d9a0'}" stroke="#6b4a1b" stroke-width="2" stroke-linejoin="round"/>${d?'':h`<text x="20" y="35" text-anchor="middle" font-size="23" font-weight="700" fill="${v===1?'#b91c1c':'#1f2328'}" font-family="serif">${K[v]}</text>`}</svg>`}
+function row(L,z){return h`<div style="display:flex;gap:2px;justify-content:center;flex-wrap:wrap">${L.map(([v,d])=>pc(v,d,z))}</div>`}
+function score(g){return h`<div class="ts">${[0,1].map(k=>h`<div><i style="background:${k?'#60a5fa':'#f87171'}"></i><span>${g.p[k]}・${g.p[k+2]}</span><b>${g.s.tm[k]}点</b></div>`)}</div>`}
+/* 場。v=手前に見る人。上が相方、右が次の人 */
+function table(g,v,i){const s=g.s,box=(j,l)=>{const R=s.r[j],A=R.filter((_,k)=>k%2===0),B=R.filter((_,k)=>k%2===1),on=s.t===j,at=s.a&&s.p===j;return h`<div style="background:${on?'#ffffff3a':'#ffffff17'};border:2px solid ${on?'#ffd23f':at?'#f87171':'transparent'};border-radius:10px;padding:4px;min-width:0;min-height:88px"><div style="display:flex;gap:4px;font-size:.74rem;align-items:center"><i style="flex:none;width:10px;height:10px;border-radius:50%;background:${j%2?'#60a5fa':'#f87171'}"></i><span style="flex:1;min-width:0;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${g.p[j]}${l}</span><b>${s.h[j].length}枚</b></div>${[A,B].map(X=>h`<div style="display:flex;gap:1px;min-height:28px;margin-top:2px">${X.map(([p,d])=>pc(p,d&&j!==i,24))}</div>`)}${s.ps.includes(j)?h`<small>なし</small>`:''}</div>`};
+ return h`${score(g)}<div style="display:grid;grid-template-columns:1fr 1fr;gap:5px">${box((v+2)%4,'（相方）')}${box((v+1)%4,'')}${box((v+3)%4,'')}${box(v,i===v?'（自分）':'')}</div><p class="nm" style="font-size:1.05rem">${s.a?h`攻め: 「${K[s.a]}」（${g.p[s.p]} さん）`:`${g.p[s.d]} さんから始めます`}</p>${i>=0&&i!==s.t?h`<p class="sm">${g.p[s.t]} さんが考えています…</p>${row(s.h[i].map(x=>[x,0]),34)}`:''}`}
+function turnV(g,i){const s=g.s,H=s.h[i],S=st(g),L=legal(S),f=free(S),e=PU.sel()===''?[]:PU.sel().split(',').map(Number).filter(k=>k<H.length),x=e[0],y=e[1];const okx=k=>L.some(m=>m[0]===ty(H[k])),oky=k=>k!==x&&L.some(m=>m[0]===ty(H[x])&&m[1]===ty(H[k])),rdy=y!==undefined&&okx(x)&&oky(y);
+ return h`${table(g,i,i)}<p class="sm"><b>${!L.length?'受けられる駒がありません':x===undefined?(f?'① ふせる駒をえらぶ（ほかの人には見えません）':'① 受ける駒をえらぶ'):y===undefined?'② 次に攻める駒をえらぶ':'これでよければ、下のボタンへ'}</b></p><div style="display:flex;gap:3px;justify-content:center;flex-wrap:nowrap">${H.map((v,k)=>{const on=k===x||k===y,ok=on||(x===undefined?okx(k):y===undefined?oky(k):false),to=on?(k===x?'':String(x)):x===undefined?String(k):x+','+k;return h`<button type="button" ${ok?h`data-l="${to===''?PU.sel():to}"`:h`disabled`} aria-label="${K[v]}" style="padding:0;min-height:0;background:transparent;border:0;border-radius:6px;${on?'outline:3px solid #ffd23f;transform:translateY(-6px);':''}${ok?'':'opacity:.38;'}">${pc(v,0,38)}</button>`})}</div>${L.length?h`<button type="button" class="go" data-a="put" data-v="${e.join()}" ${rdy?'':h`disabled`}>${rdy?`${f?'1枚ふせて':`「${K[H[x]]}」で受けて`}、「${K[H[y]]}」で攻める`:'駒を2枚えらんでください'}</button>`:''}${f?'':btn('pass','なし（パス）',{c:L.length?'gs':'go'})}`}
+</script>
+<script src="../common.js"></script>
+</body>
+</html>

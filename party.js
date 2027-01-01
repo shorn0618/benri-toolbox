@@ -42,7 +42,7 @@ const STAY='$stay',U={h,esc,str,STAY,
 /* ---- 乱数（番号が同じなら、だれのスマホでも同じ結果） ---- */
 function rng(a){return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 /* ---- 記録からゲームを作る ---- */
-function make(def,c){const r=rng(c.seed>>>0),g={room:!!c.room,p:c.names,n:c.names.length,o:c.opts||{},s:{},sc:Array(c.names.length).fill(0),ph:'',wait:null,in:{},out:[],k:0,now:c.t||0,t0:0,ext:0,pz:0,round:0,used:[],over:false,cpu:c.cpu||[],solo:-1,
+function make(def,c){const r=rng(c.seed>>>0),g={room:!!c.room,p:c.names,n:c.names.length,o:c.opts||{},s:{},sc:Array(c.names.length).fill(0),ph:'',wait:null,in:{},out:[],k:0,now:c.t||0,t0:0,ext:0,pz:0,round:0,used:[],over:false,cpu:[...(c.cpu||[])],solo:-1,
     R:m=>Math.floor(r()*m),pick:a=>a[g.R(a.length)],mix:a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=g.R(i+1);[a[i],a[j]]=[a[j],a[i]]}return a},
     all:()=>[...Array(g.n).keys()].filter(i=>!g.out.includes(i)),
     draw(list,key=''){const own=(g.o._own||'').split('\n').map(x=>x.trim().slice(0,80)).filter(Boolean),src=g.o._src;if(def.own&&key===''&&own.length&&(src==='own'||src==='both'&&g.R(2))){let L=own.filter(x=>!g.used.includes('o'+x));if(!L.length){g.used=g.used.filter(x=>x[0]!=='o');L=own}const x=g.pick(L);g.used.push('o'+x);return def.own.parse?def.own.parse(x):x}
@@ -51,8 +51,10 @@ function make(def,c){const r=rng(c.seed>>>0),g={room:!!c.room,p:c.names,n:c.name
     left(){const P=def.ph[g.ph];if(!P||!P.time)return null;const s=P.time(g);if(!s)return null;return s*1000+g.ext-((g.pz||now())-g.t0)}};
   g.def=def;{const H=g.p.map((_,i)=>i).filter(i=>!g.cpu.includes(i));if(g.cpu.length&&H.length===1)g.solo=H[0]}def.start(g);return g}
 function act(g,e,room){g.now=e.t||g.now;const P=g.def.ph[g.ph],i=e.i,v=e.v&&typeof e.v==='object'?e.v:{};
-  if(e.a==='$skip'){const j=e.j;if(!(j>=0&&j<g.n)||g.out.includes(j)||g.all().length<2)return;g.out.push(j);if(g.def.gone)g.def.gone(g,j);if(g.wait&&g.wait.includes(j)){g.wait=g.wait.filter(x=>x!==j);if(!g.wait.length){g.k++;g.def.ph[g.ph].done(g)}}return}
-  if(e.a==='$back'){g.out=g.out.filter(x=>x!==i);return}
+  if(e.a==='$skip'){const j=e.j;if(!(j>=0&&j<g.n)||g.out.includes(j)||g.all().length<2)return;
+    if(g.def.seats){if(!g.cpu.includes(j)&&!g.over){g.cpu.push(j);g.k++}return} // コンピューターの席がある遊びは、コンピューターがかわる
+    g.out.push(j);if(g.def.gone)g.def.gone(g,j);if(g.wait&&g.wait.includes(j)){g.wait=g.wait.filter(x=>x!==j);if(!g.wait.length){g.k++;g.def.ph[g.ph].done(g)}}return}
+  if(e.a==='$back'){if(g.def.seats&&g.cpu.includes(i)){g.cpu=g.cpu.filter(x=>x!==i);g.k++}g.out=g.out.filter(x=>x!==i);return}
   if(g.over||e.k!==g.k)return;
   if(e.a==='$time'){if(!g.wait||P.time){if(v.v==='p'){if(g.pz){g.ext+=g.now-g.pz;g.pz=0}else g.pz=g.now}else g.ext+=60000}return}
   if(g.wait){if(!g.wait.includes(i))return;const x=P.got?P.got(g,i,v):v;if(x===false)return false;if(x===STAY)return STAY;if(g.wait){g.in[i]=x===undefined?v:x;g.wait=g.wait.filter(y=>y!==i);if(!g.wait.length){g.k++;P.done(g)}}return}
