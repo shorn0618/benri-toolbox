@@ -42,14 +42,24 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 .pl i{font-style:normal;font-weight:700;font-size:.8rem;border-radius:6px;padding:6px 7px;color:#fff;background:#64748b}
 .pl u{display:block;height:8px;width:26px;background:#94a3b8;border-radius:3px}
 #tb td:nth-child(4){text-align:left;white-space:normal;color:var(--sub);font-size:.78rem}
+main p.lead{margin:0 0 6px}
+.res.top{position:sticky;top:0;z-index:5;background:#fdf2f8;border:2px solid #f9a8d4;padding:7px 12px 6px;margin:0 0 8px;box-shadow:0 2px 8px #0000000f}
+.res.top .big{font-size:1.55rem;line-height:1.25}.res.top .big.w{font-size:1rem;color:#475569;padding:3px 0}.res.top .sub{margin:2px 0 0;font-size:.85rem;line-height:1.5}.res.top .sub:empty{display:none}.res.top .sub br{display:none}
+.one{margin:0 0 8px}.one .lbl{margin-bottom:3px}.one input{width:100%;box-sizing:border-box;min-height:50px;font-size:1.1rem;border:2px solid #f9a8d4;border-radius:12px;padding:8px 12px;background:#fff}
+.one .got{font-size:.82rem;color:#be185d;font-weight:700;margin:3px 2px 0;line-height:1.5}.one .got:empty{display:none}
+.rs2{margin:12px 0}
 </style>
 </head>
 <body>
 <header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
 <main>
 <div class="h1row"><h1>筋トレの最大重量（1RM）計算</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
-<p class="lead">持ち上げた重さと回数から、1回だけ上げられる最大重量（1RM・MAX）のめやすを出します。目標の回数で使う重さや、バーにつけるプレートもわかります。入力内容は送信されません。</p>
+<p class="lead">「60kg 8回」と書くだけで、1回だけ上げられる最大の重さ（1RM・MAX）がわかる！次に使う重さとプレートも出ます。</p>
 
+<div class="res top" id="res"><div class="lb">1RM（最大重量）のめやす <button type="button" class="i" data-tip="1RM（ワン・アールエム）は、正しいフォームで1回だけ上げられるいちばん重い重さです。「MAX」とも言います。計算で出しためやすで、本当の1RMとは10%以上ちがうこともあります。" aria-label="説明">i</button></div>
+  <div class="big" id="r-big">—</div><div class="sub" id="r2"></div></div>
+<div class="one"><div class="lbl"><label for="tx">1行で書く</label> <button type="button" class="i" data-tip="「60kg 8回」のように、重さと上げた回数を書きます。「あと2回できそう」「体重65kg」「135lb」も読みます。" aria-label="説明">i</button></div>
+<input id="tx" data-nosave type="text" autocomplete="off" enterkeyhint="done" maxlength="200" placeholder="例: 60kg 8回"><div class="got" id="got" aria-live="polite"></div></div>
 <p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
 
 <div class="opts">
@@ -68,8 +78,7 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
     <select id="st" style="max-width:20em"><option value="2.5" selected>2.5きざみ（バーベル）</option><option value="5">5きざみ</option><option value="2">2きざみ（ダンベル）</option><option value="1">1きざみ</option><option value="0.1">まるめない（0.1）</option></select></div>
 </div>
 
-<div class="res" id="res"><div class="lb">1RM（最大重量）のめやす <button type="button" class="i" data-tip="1RM（ワン・アールエム）は、正しいフォームで1回だけ上げられるいちばん重い重さです。「MAX」とも言います。計算で出しためやすで、本当の1RMとは10%以上ちがうこともあります。" aria-label="説明">i</button></div>
-  <div class="big" id="r-big">—</div><div class="sub" id="r-sub"></div>
+<div class="rs2"><div class="sub" id="r-sub"></div>
 </div>
 <p id="msg" aria-live="polite"></p>
 
@@ -109,7 +118,7 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 </main>
 <dialog id="howto" class="help">
   <h2>かんたん使い方</h2>
-  <ol><li>持ち上げた重さと、続けて上げた回数を入れます。</li><li>1RM（最大重量）のめやすが出ます。</li><li>やりたい回数を選ぶと、使う重さとバーにつけるプレートがわかります。</li></ol>
+  <ol><li>「60kg 8回」のように、持ち上げた重さと、続けて上げた回数を書きます。</li><li>1RM（最大重量）のめやすが出ます。</li><li>やりたい回数を選ぶと、使う重さとバーにつけるプレートがわかります。</li></ol>
   <div class="tips">💡 2〜10回のセットの記録を使うと、正確になりやすいです。</div>
   <button class="close">閉じる</button>
 </dialog>
@@ -164,8 +173,19 @@ M.addEventListener('change',e=>{if(e.target.tagName==='SELECT'&&e.target.closest
 const put=(id,v)=>{const el=$(id);el.value=v;el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}))};
 document.querySelectorAll('.quick').forEach(q=>q.addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(b)put(q.dataset.for,b.dataset.v)}));
 $('tb').addEventListener('click',e=>{const t=e.target.closest('tr[data-r]');if(!t)return;put('tr',t.dataset.r);$('t-out').scrollIntoView({behavior:'smooth',block:'center'})});
+const nk=s=>s.normalize('NFKC').replace(/(\d),(?=\d{3}(?!\d))/g,'$1').replace(/(\d+(?:\.\d+)?)万(?:(\d+)千)?(\d+)?/g,(m,a,b,c)=>String(Math.round(a*10000)+(b||0)*1000+(+c||0))).replace(/(\d+(?:\.\d+)?)千円/g,(m,a)=>a*1000+'円').replace(/[、,，。]/g,' ');
+let own=false;const setv=(id,v)=>{const el=$(id);if(el.value===String(v))return;el.value=v;own=true;el.dispatchEvent(new Event('input',{bubbles:true}));if(el.tagName==='SELECT'||el.type==='date')el.dispatchEvent(new Event('change',{bubbles:true}));own=false};
+document.querySelector('main').addEventListener('input',e=>{if(!own&&e.target.id!=='tx'&&e.target.closest('.opts')){$('tx').value='';$('got').textContent=''}});
+function rd1(s){let x=nk(s),o={};const eat=(re,f)=>{let h=false;x=x.replace(re,(...a)=>{h=true;f(...a);return' '});return h};
+  eat(/体重[はがの:\s]*(\d+(?:\.\d+)?)\s*(?:kg|キロ|lb|ポンド)?/i,(m,a)=>{o.bw=+a});eat(/(?:あと|余力|残り)\s*(\d+)\s*(?:回|レップ|rep)?/i,(m,a)=>{o.rir=+a});
+  eat(/(\d+(?:\.\d+)?)\s*(?:lbs?|ポンド)/i,(m,a)=>{o.w=+a;o.u='lb'})||eat(/(\d+(?:\.\d+)?)\s*(?:kg|キロ|㎏)/i,(m,a)=>{o.w=+a;o.u='kg'});eat(/(\d+)\s*(?:回|レップ|reps?)/i,(m,a)=>{o.r=+a});
+  if(!o.w)eat(/(\d+(?:\.\d+)?)/,(m,a)=>{o.w=+a});if(!o.r)eat(/(\d+)(?!\s*(?:セット|set))/i,(m,a)=>{o.r=+a});return o}
+$('tx').addEventListener('input',()=>{const s=$('tx').value;if(!s.trim()){$('got').textContent='';return}const o=rd1(s);if(!o.w||!o.r){$('got').textContent=o.w?'上げた回数も書いてください。例: '+o.w+'kg 8回':'「60kg 8回」のように、重さと回数を書いてください。';return}
+  if(o.u)setv('u',o.u);setv('w',o.w);setv('r',o.r);setv('rir',o.rir??'');if(o.bw)setv('bw',o.bw);calc();const u=$('u').value;$('got').textContent='読みとり: '+[f2(o.w)+u,o.r+'回',o.rir?'あと'+o.rir+'回できそう':'',num('bw')?'体重'+f2(num('bw'))+u:''].filter(Boolean).join('・')});
+function r2(){const b=$('t-out').querySelector('b');$('r2').textContent=cur&&b?$('tr').value+'回なら '+b.textContent+($('msg').textContent?'・回数が多いので、ずれやすいです':''):$('msg').textContent||'重さと回数を書くと出ます。'}
+new MutationObserver(r2).observe($('t-out'),{childList:true});
 window.btShare=()=>{if(!cur)return'';const u=$('u').value;return`1RM（最大重量）のめやす：${$('r-big').textContent}\n${$('r-sub').textContent}\n10回なら約${f2(rd(cur*.75))}${u}・8回なら約${f2(rd(cur*.8))}${u}・5回なら約${f2(rd(cur*.87))}${u}`};
-calc();
+calc();r2();
 window.addEventListener('load',calc);
 </script>
 <script src="../common.js"></script>
