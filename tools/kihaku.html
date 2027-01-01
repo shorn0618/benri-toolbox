@@ -50,14 +50,24 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 .tw tr.me td{background:#f1f5f9;font-weight:700}
 .tips2{margin:10px 0 0;padding-left:1.2em;font-size:.9rem;line-height:1.7}
 .tips2:empty{display:none}
+main p.lead{margin:0 0 6px}
+.res.top{position:sticky;top:0;z-index:5;background:#eff6ff;border:2px solid #93c5fd;padding:7px 12px 6px;margin:0 0 8px;box-shadow:0 2px 8px #0000000f}
+.res.top .big{font-size:1.55rem;line-height:1.25}.res.top .big.w{font-size:1rem;color:#475569;padding:3px 0}.res.top .sub{margin:2px 0 0;font-size:.85rem;line-height:1.5}.res.top .sub:empty{display:none}.res.top .sub br{display:none}
+.one{margin:0 0 8px}.one .lbl{margin-bottom:3px}.one input{width:100%;box-sizing:border-box;min-height:50px;font-size:1.1rem;border:2px solid #93c5fd;border-radius:12px;padding:8px 12px;background:#fff}
+.one .got{font-size:.82rem;color:#1d4ed8;font-weight:700;margin:3px 2px 0;line-height:1.5}.one .got:empty{display:none}
+.res.top{border-radius:14px}.res.top .big{font-size:1.35rem;font-weight:800;color:#1d4ed8}.res.top .lb{font-size:.85rem;color:var(--sub);font-weight:700}.res.top .sub{color:var(--ink,#1f2328)}
+.res.top .big{font-size:1.2rem}
 </style>
 </head>
 <body>
 <header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
 <main>
 <div class="h1row"><h1>うすめる（希釈）計算</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
-<p class="lead">〇倍にうすめる、〇%（〇ppm）の液を作るのに、原液と水がそれぞれ何mlいるかを計算します。ペットボトルのキャップや大さじで何杯分かもわかります。入力内容は送信されません。</p>
+<p class="lead">「10倍 500ml」と書くだけで、原液と水が何mlかわかる！「5%を0.05% 1L」のような濃さもOKです。</p>
 
+<div class="res top" aria-live="polite"><div class="lb" id="t-l">原液と水の量</div><div class="big" id="t-n">—</div><div class="sub" id="t-s"></div></div>
+<div class="one"><div class="lbl"><label for="tx">1行で書く</label> <button type="button" class="i" data-tip="「10倍 500ml」（できあがりが500ml）、「原液5ml 100倍」、「5%を0.05% 1L」、「5%を500ppm 2L」のように書きます。「200ppm」だけなら%に直します。" aria-label="説明">i</button></div>
+<input id="tx" data-nosave type="text" autocomplete="off" enterkeyhint="done" maxlength="200" placeholder="例: 10倍 500ml"><div class="got" id="got" aria-live="polite"></div></div>
 <p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
 
 <div class="opts">
@@ -127,7 +137,7 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 </main>
 <dialog id="howto" class="help">
   <h2>かんたん使い方</h2>
-  <ol><li>「〇倍にうすめる」「〇%・ppmにする」「濃度の換算」から計算のしかたをえらびます。</li><li>倍率（または濃度）と、できあがりの量（または原液の量）を入れます。</li><li>原液と水が何mlか、キャップ何杯分かが出ます。</li></ol>
+  <ol><li>「10倍 500ml」「5%を0.05% 1L」のように、うすめ方とできあがりの量を書きます。</li><li>読みとった内容をたしかめます。下のらんに1つずつ入れてもOKです。</li><li>原液と水が何mlか、キャップ何杯分かが出ます。</li></ol>
   <div class="tips">💡 10倍にうすめる＝原液1に水9です。塩素系の液は酸性のものとまぜないでください。</div>
   <button class="close">閉じる</button>
 </dialog>
@@ -218,9 +228,26 @@ document.querySelector('.opts').addEventListener('click',e=>{const b=e.target.cl
 $('tb').addEventListener('click',e=>{const tr=e.target.closest('tr[data-b]');if(!tr)return;
   document.querySelector('input[name=mode][value=x]').checked=true;$('bai').value=tr.dataset.b;$('bai').dispatchEvent(new Event('input',{bubbles:true}));
   document.querySelector('.res').scrollIntoView({behavior:'smooth',block:'center'})});
+const nk=s=>s.normalize('NFKC').replace(/(\d),(?=\d{3}(?!\d))/g,'$1').replace(/(\d+(?:\.\d+)?)万(?:(\d+)千)?(\d+)?/g,(m,a,b,c)=>String(Math.round(a*10000)+(b||0)*1000+(+c||0))).replace(/(\d+(?:\.\d+)?)千円/g,(m,a)=>a*1000+'円').replace(/[、,，。]/g,' ');
+let own=false;const setv=(id,v)=>{const el=$(id);if(el.value===String(v))return;el.value=v;own=true;el.dispatchEvent(new Event('input',{bubbles:true}));if(el.tagName==='SELECT'||el.type==='date')el.dispatchEvent(new Event('change',{bubbles:true}));own=false};
+document.querySelector('main').addEventListener('input',e=>{if(!own&&e.target.id!=='tx'&&e.target.closest('.opts')){$('tx').value='';$('got').textContent=''}});
+const pk=id=>{const el=typeof id==='string'?$(id):id;if(el.checked)return;own=true;el.checked=true;['input','change'].forEach(t=>el.dispatchEvent(new Event(t,{bubbles:true})));own=false};
+const rb=(n,v)=>document.querySelector(`input[name=${n}][value=${v}]`);
+function rd(s){let x=nk(s),o={};const eat=(re,f)=>{let h=false;x=x.replace(re,(...a)=>{h=true;f(...a);return' '});return h};eat(/(\d+(?:\.\d+)?)\s*倍/,(m,a)=>{o.b=+a});
+  eat(/原液[はがの:\s]*(?:を)?\s*(\d+(?:\.\d+)?)\s*(ml|cc|ミリ(?:リットル)?|l(?!b)|リットル)/i,(m,a,u)=>{o.a=+a;o.u=/^(l|リ)/i.test(u)?'L':'ml';o.st=true})||eat(/キャップ\s*(\d+)?\s*杯?/,(m,a)=>{o.a=5*(a||1);o.u='ml';o.st=true});
+  if(!o.a)eat(/(\d+(?:\.\d+)?)\s*(ml|cc|ミリ(?:リットル)?|l(?!b)|リットル)/i,(m,a,u)=>{o.a=+a;o.u=/^(l|リ)/i.test(u)?'L':'ml'});o.C=[];x.replace(/(\d+(?:\.\d+)?)\s*(%|ppm)/gi,(m,a,u)=>{o.C.push([+a,u==='%'?'pct':'ppm'])});
+  const p=c=>c[1]==='ppm'?c[0]/1e4:c[0];if(o.C.length>1&&p(o.C[0])<p(o.C[1]))o.C.reverse();o.m=o.b?'x':o.C.length>1?'p':o.C.length?(o.a?'1':'c'):'';return o}
+$('tx').addEventListener('input',()=>{const s=$('tx').value;if(!s.trim()){$('got').textContent='';return}const o=rd(s);if(!o.m){$('got').textContent='「10倍 500ml」のように、何倍にうすめるかと量を書いてください。';return}
+  if(o.m==='1'){$('got').textContent='原液のこさと、作りたいこさの両方を書いてください。例: 5%を0.05% 1L';return}
+  const T=c=>fn(c[0],4)+(c[1]==='pct'?'%':'ppm');pk(rb('mode',o.m));let L;
+  if(o.m==='c'){setv('cv',o.C[0][0]);setv('cvu',o.C[0][1]);L=['濃度の換算',T(o.C[0])]}
+  else{if(o.m==='x'){setv('bai',o.b);L=[fn(o.b)+'倍']}else{setv('c0',o.C[0][1]==='ppm'?o.C[0][0]/1e4:o.C[0][0]);setv('c1',o.C[1][0]);setv('c1u',o.C[1][1]);L=['原液'+T(o.C[0])+'を'+T(o.C[1])+'に']}pk(rb('base',o.st?'stock':'total'));setv('amt',o.a??'');if(o.a)setv('amtu',o.u);L.push(o.a?(o.st?'原液が':'できあがりが')+fn(o.a)+o.u:'量（500ml など）も書いてください')}
+  calc();$('got').textContent='読みとり: '+L.join('・')});
+function top1(){$('t-l').textContent=$('r-l').firstChild.textContent.trim();$('t-n').textContent=$('r-big').innerHTML.replace(/<br>/g,'／').replace(/<[^>]+>/g,'').replace(/\s+/g,' ');const a=$('r-big').textContent;$('t-s').textContent=/^原液 /.test(a)&&$('s-cap').textContent!=='—'?'原液はキャップ'+$('s-cap').textContent+'（5mlのキャップ）':''}
+new MutationObserver(top1).observe($('tb'),{childList:true});
 window.btShare=()=>$('r-big').textContent==='—'?'':`【うすめる計算】${$('r-big').innerText}\n${$('r-sub').innerText}`;
 window.addEventListener('load',()=>calc());
-calc();
+calc();top1();
 </script>
 <script src="../common.js"></script>
 </body>
