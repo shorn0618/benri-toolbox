@@ -44,14 +44,25 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 .tw tr.click{cursor:pointer}
 .tw tr.sum td{font-weight:800;background:#f8fafc}
 .tw td i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+main p.lead{margin:0 0 6px}
+.res.top{position:sticky;top:0;z-index:5;background:#ecfdf5;border:2px solid #6ee7b7;padding:7px 12px 6px;margin:0 0 8px;box-shadow:0 2px 8px #0000000f}
+.res.top .big{font-size:1.55rem;line-height:1.25}.res.top .big.w{font-size:1rem;color:#475569;padding:3px 0}.res.top .sub{margin:2px 0 0;font-size:.85rem;line-height:1.5}.res.top .sub:empty{display:none}.res.top .sub br{display:none}
+.one{margin:0 0 8px}.one .lbl{margin-bottom:3px}.one input{width:100%;box-sizing:border-box;min-height:50px;font-size:1.1rem;border:2px solid #6ee7b7;border-radius:12px;padding:8px 12px;background:#fff}
+.one .got{font-size:.82rem;color:#047857;font-weight:700;margin:3px 2px 0;line-height:1.5}.one .got:empty{display:none}
+.rs2{margin:0 0 10px;font-size:.92rem;line-height:1.7}.res.top .big small{font-size:.8rem}
 </style>
 </head>
 <body>
 <header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
 <main>
 <div class="h1row"><h1>ふるさと納税の上限額のめやす</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
-<p class="lead">年収と家族構成から、自己負担2,000円でふるさと納税できる上限額のめやすを計算します（2026年＝令和8年の寄付用）。入力内容は送信されません。</p>
+<p class="lead">「年収450万」と書くだけで、ふるさと納税がいくらまでお得かわかる！（2026年＝令和8年の寄付用）</p>
 
+<div class="res top"><div class="lb">寄付できる上限額のめやす <button type="button" class="i" data-tip="この金額までなら、寄付した金額から2,000円を引いた分が、所得税と住民税からほぼ全部もどってきます（控除されます）。1,000円未満は切り捨てています。" aria-label="説明">i</button></div>
+  <div class="big" id="rb">—</div>
+<div class="sub" id="r2"></div></div>
+<div class="one"><div class="lbl"><label for="tx">1行で書く</label> <button type="button" class="i" data-tip="「年収450万 配偶者あり 高校生1人 大学生1人 寄付ずみ2万」のように書きます。「月25万 ボーナス60万」でもOK（12か月分＋ボーナスで計算）。40〜64歳の人は「45歳」と書くと、介護保険料も入れて計算します。" aria-label="説明">i</button></div>
+<input id="tx" data-nosave type="text" autocomplete="off" enterkeyhint="done" maxlength="200" placeholder="例: 年収450万 配偶者あり"><div class="got" id="got" aria-live="polite"></div></div>
 <p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
 
 <div class="opts">
@@ -82,9 +93,7 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
   </div>
 </div>
 
-<div class="res"><div class="lb">寄付できる上限額のめやす <button type="button" class="i" data-tip="この金額までなら、寄付した金額から2,000円を引いた分が、所得税と住民税からほぼ全部もどってきます（控除されます）。1,000円未満は切り捨てています。" aria-label="説明">i</button></div>
-  <div class="big" id="rb">—</div>
-  <div class="sub" id="rs"></div>
+<div class="rs2"><div class="sub" id="rs"></div>
   <div class="bar" id="bar" hidden></div><div class="lg" id="lg"></div></div>
 <p id="msg" aria-live="polite"></p>
 
@@ -114,7 +123,7 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 </main>
 <dialog id="howto" class="help">
   <h2>かんたん使い方</h2>
-  <ol><li>今年の年収（給与の額面）を入れます。</li><li>社会保険料の選び方と、配偶者・扶養している家族を選びます。</li><li>自己負担2,000円で寄付できる上限額のめやすと、あといくら寄付できるかが出ます。</li></ol>
+  <ol><li>「年収450万 配偶者あり」のように書くか、今年の年収（給与の額面）を入れます。</li><li>社会保険料の選び方と、配偶者・扶養している家族を選びます。</li><li>自己負担2,000円で寄付できる上限額のめやすと、あといくら寄付できるかが出ます。</li></ol>
   <div class="tips">💡 源泉徴収票の「社会保険料等の金額」を入れると、より正確になります。</div>
   <button class="close">閉じる</button>
 </dialog>
@@ -197,13 +206,30 @@ function table(g,o){
   if(g&&!gs.includes(g)){gs.push(g);gs.sort((a,b)=>a-b)}
   $('tb2').innerHTML=gs.map(v=>{const r=calcFor(v,v===g?o:oo),me=v===g;
     return `<tr class="click${me?' me':''}" data-g="${v}"><td>${man(v)}${me?' ◀':''}</td><td>${r.lim1000>2000?yen(r.lim1000):'—（もどらない）'}</td><td>${r.taxT>0?(r.rate*100)+'%':'0%'}</td></tr>`}).join('')}
+const nk=s=>s.normalize('NFKC').replace(/(\d),(?=\d{3}(?!\d))/g,'$1').replace(/(\d+(?:\.\d+)?)万(?:(\d+)千)?(\d+)?/g,(m,a,b,c)=>String(Math.round(a*10000)+(b||0)*1000+(+c||0))).replace(/(\d+(?:\.\d+)?)千円/g,(m,a)=>a*1000+'円').replace(/[、,，。]/g,' ');
+let own=false;const setv=(id,v)=>{const el=$(id);if(el.value===String(v))return;el.value=v;own=true;el.dispatchEvent(new Event('input',{bubbles:true}));if(el.tagName==='SELECT'||el.type==='date')el.dispatchEvent(new Event('change',{bubbles:true}));own=false};
+document.querySelector('main').addEventListener('input',e=>{if(!own&&e.target.id!=='tx'&&e.target.closest('.opts')){$('tx').value='';$('got').textContent=''}});
+const pick=(n,v)=>{const el=document.querySelector(`input[name="${n}"][value="${v}"]`);if(el.checked)return;el.checked=true;own=true;['input','change'].forEach(t=>el.dispatchEvent(new Event(t,{bubbles:true})));own=false};
+function rd(s){let x=nk(s).replace(/(\d+)千(?=\s*(?:円|$|\s))/g,(m,a)=>a*1000),o={};const eat=(re,f)=>{x=x.replace(re,(...a)=>{f(...a);return' '})};let mo=0,bo=0;
+  eat(/(?:もう)?(?:寄付|寄附)(?:ずみ|済み|済|した)?[はがの:\s]*(\d{3,8})\s*円?(?:寄付|寄附)?(?:ずみ|済み|済|した)?/,(m,a)=>{o.done=+a});if(!o.done)eat(/(?:もう\s*)?(\d{3,8})\s*円?\s*(?:を)?(?:寄付|寄附)(?:ずみ|済み|済|した)?/,(m,a)=>{o.done=+a});
+  eat(/(?:社会保険料?|社保)[はがの:\s]*(\d{4,8})\s*円?/,(m,a)=>{o.si=+a});eat(/(?:控除|iDeCo|イデコ|生命保険料?)[はがの:\s]*(\d{3,8})\s*円?/i,(m,a)=>{o.o=+a});
+  eat(/(?:ボーナス|賞与)[はがの年:\s]*(\d{4,8})\s*円?/,(m,a)=>{bo=+a});eat(/(?:月収|月給|毎月|月)[はがの:\s]*(\d{4,7})\s*円?/,(m,a)=>{mo=+a});
+  eat(/(?:年収)[はがの:\s]*(\d{5,9})\s*円?/,(m,a)=>{o.g=+a});if(!o.g&&mo)o.g=mo*12+bo;if(!o.g)eat(/(\d{6,9})\s*円?/,(m,a)=>{o.g=+a});if(!o.g)eat(/(?:年収)?[はがの:\s]*(?<!\d)([1-9]\d{2,3})(?!\s*[\d円人歳才])/,(m,a)=>{o.g=a*10000});
+  eat(/(配偶者|妻|夫|奥さん|旦那)(?:控除)?[はがの:\s]*(あり|なし|無し|有り|いる|いない|がいる)?/,(m,a,b)=>{o.sp=/な|無/.test(b||'')?'0':'1'});eat(/独身|共働き/,()=>{o.sp='0'});
+  const n=(re,k)=>eat(re,(m,a)=>{o[k]=(o[k]||0)+(+a||1)});n(/高校生[がのを:\s]*(?:(\d)\s*人)?/,'d1');n(/大学生[がのを:\s]*(?:(\d)\s*人)?/,'d2');
+  eat(/(\d{2})\s*[歳才代]/,(m,a)=>{o.age=+a});return o}
+$('tx').addEventListener('input',()=>{const s=$('tx').value;if(!s.trim()){$('got').textContent='';return}const o=rd(s);if(!o.g){$('got').textContent='「年収450万」のように、年収（額面）を書いてください。';return}
+  setv('g',o.g);pick('si',o.si?'m':o.age>=40&&o.age<65?'b':'a');setv('si',o.si??'');pick('sp',o.sp||'0');for(const k of['d1','d2','d3','d4','o','done'])setv(k,o[k]??'');calc();
+  $('got').textContent='読みとり: '+['年収'+man(o.g),o.age?o.age+'歳':'',o.si?'社会保険料'+yen(o.si):'',o.sp==='1'?'配偶者控除あり':'',o.d1?'高校生'+o.d1+'人':'',o.d2?'大学生'+o.d2+'人':'',o.o?'控除'+yen(o.o):'',o.done?'寄付ずみ'+yen(o.done):''].filter(Boolean).join('・')});
+function r2(){const b=$('rb').textContent;$('r2').textContent=b==='—'?'年収を入れると出ます。':b.startsWith('0円')?'':(num('done')?'あと '+$('s-left').textContent.replace('⚠ ','')+'／':'')+'安全めなら '+$('s-safe').textContent}
 document.querySelector('main').addEventListener('input',e=>{if(e.target.closest('.opts'))calc()});
 document.querySelector('main').addEventListener('change',e=>{if(e.target.closest('.opts'))calc()});
 document.querySelectorAll('.quick').forEach(q=>q.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const el=$(q.dataset.for);el.value=b.dataset.v;el.dispatchEvent(new Event('input',{bubbles:true}))}));
 $('tb2').addEventListener('click',e=>{const r=e.target.closest('tr[data-g]');if(!r)return;$('g').value=r.dataset.g;$('g').dispatchEvent(new Event('input',{bubbles:true}));$('rb').scrollIntoView({behavior:'smooth',block:'center'})});
 window.btShare=()=>{if($('rb').textContent==='—')return'';
   return 'ふるさと納税の上限額のめやす（年収'+man(num('g'))+'）：'+$('rb').innerText.replace(/\s+/g,' ')+'\n今年あと寄付できる：'+$('s-left').textContent+'\n安全めの金額（9割）：'+$('s-safe').textContent};
-calc();
+for(const i of['s-safe','s-left'])new MutationObserver(r2).observe($(i),{childList:true});
+calc();r2();
 </script>
 <script src="../common.js"></script>
 </body>
