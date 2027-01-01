@@ -59,14 +59,24 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 .tips{margin:8px 0 0;padding-left:1.2em;line-height:1.7;font-size:.92rem}
 /* 16pxより小さいと、iPhoneで押したときに画面が拡大される */
 #q-yt,#q-vod,#q-short,#q-sns,#q-music,#q-game,#q-vc{font-size:16px!important}
+main p.lead{margin:0 0 6px}
+.res.top{position:sticky;top:0;z-index:5;background:#eff6ff;border:2px solid #93c5fd;padding:7px 12px 6px;margin:0 0 8px;box-shadow:0 2px 8px #0000000f}
+.res.top .big{font-size:1.55rem;line-height:1.25}.res.top .big.w{font-size:1rem;color:#475569;padding:3px 0}.res.top .sub{margin:2px 0 0;font-size:.85rem;line-height:1.5}.res.top .sub:empty{display:none}.res.top .sub br{display:none}
+.one{margin:0 0 8px}.one .lbl{margin-bottom:3px}.one input{width:100%;box-sizing:border-box;min-height:50px;font-size:1.1rem;border:2px solid #93c5fd;border-radius:12px;padding:8px 12px;background:#fff}
+.one .got{font-size:.82rem;color:#1d4ed8;font-weight:700;margin:3px 2px 0;line-height:1.5}.one .got:empty{display:none}
+.res.top{border-radius:14px}.res.top .big{font-size:1.35rem;font-weight:800;color:#1d4ed8}.res.top .lb{font-size:.85rem;color:var(--sub);font-weight:700}.res.top .sub{color:var(--ink,#1f2328)}
+.res.top.ng{background:#fef2f2;border-color:#fca5a5}.res.top.ng .big{color:#b91c1c}.res.top.ok{background:#ecfdf5;border-color:#6ee7b7}.res.top.ok .big{color:#047857}
 </style>
 </head>
 <body>
 <header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
 <main>
 <div class="h1row"><h1>スマホのギガ（データ量）計算</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
-<p class="lead">動画・SNS・音楽などを1日に使う時間から、1か月に使うデータ量（ギガ）のめやすと、今のプランで足りるかがわかります。入力内容は送信されません。</p>
+<p class="lead">「YouTube1時間 TikTok30分 20ギガ」と書くだけで、1か月に使うギガと、プランで足りるかがわかる！</p>
 
+<div class="res top" aria-live="polite"><div class="lb" id="t-l">1か月に使うギガのめやす</div><div class="big" id="t-n">—</div><div class="sub" id="t-s"></div></div>
+<div class="one"><div class="lbl"><label for="tx">1行で書く</label> <button type="button" class="i" data-tip="1日に使う時間を、「YouTube1時間 インスタ30分 音楽1時間半」のように書きます。「20ギガ」はプランの容量、「Wi-Fi50%」はWi-Fiで使う割合、「もう8ギガ使った」は今月使った量です。画質は下で選べます。" aria-label="説明">i</button></div>
+<input id="tx" data-nosave type="text" autocomplete="off" enterkeyhint="done" maxlength="200" placeholder="例: YouTube1時間 TikTok30分 20ギガ"><div class="got" id="got" aria-live="polite"></div></div>
 <p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。データ量は画質やアプリによって変わるので、めやすとして使ってください。</p>
 
 <div class="opts">
@@ -131,7 +141,7 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 </main>
 <dialog id="howto" class="help">
   <h2>かんたん使い方</h2>
-  <ol><li>動画・SNS・音楽などを1日に使う時間（分）を入れます。</li><li>Wi-Fiで使う割合と、プランの容量を入れます。</li><li>1か月に使うギガのめやすと、プランで足りるかが出ます。</li></ol>
+  <ol><li>「YouTube1時間 インスタ30分 20ギガ」のように、1日に使う時間とプランの容量を書きます。</li><li>画質やWi-Fiで使う割合は、下のらんで変えられます。</li><li>1か月に使うギガのめやすと、プランで足りるかが出ます。</li></ol>
   <div class="tips">💡 今月使った量と、ギガがもどる日を入れると、1日にあと何MB使えるかもわかります。</div>
   <button class="close">閉じる</button>
 </dialog>
@@ -217,8 +227,21 @@ function calc(){
 document.querySelector('main').addEventListener('input',e=>{if(e.target.closest('.opts'))calc()});
 document.querySelector('main').addEventListener('change',e=>{if(e.target.closest('.opts'))calc()});
 $('pq').addEventListener('click',e=>{const b=e.target.closest('button[data-g]');if(!b)return;$('plan').value=b.dataset.g;$('plan').dispatchEvent(new Event('input',{bubbles:true}))});
+const nk=s=>s.normalize('NFKC').replace(/(\d),(?=\d{3}(?!\d))/g,'$1').replace(/(\d+(?:\.\d+)?)万(?:(\d+)千)?(\d+)?/g,(m,a,b,c)=>String(Math.round(a*10000)+(b||0)*1000+(+c||0))).replace(/(\d+(?:\.\d+)?)千円/g,(m,a)=>a*1000+'円').replace(/[、,，。]/g,' ');
+let own=false;const setv=(id,v)=>{const el=$(id);if(el.value===String(v))return;el.value=v;own=true;el.dispatchEvent(new Event('input',{bubbles:true}));if(el.tagName==='SELECT'||el.type==='date')el.dispatchEvent(new Event('change',{bubbles:true}));own=false};
+document.querySelector('main').addEventListener('input',e=>{if(!own&&e.target.id!=='tx'&&e.target.closest('.opts')){$('tx').value='';$('got').textContent=''}});
+const AK=[['yt',/YouTube|ユーチューブ|ようつべ|動画(?!配信)/],['vod',/Netflix|ネットフリックス|ネトフリ|アマプラ|プライムビデオ|動画配信|映画|ドラマ|アニメ/],['short',/TikTok|ティックトック|リール|ショート(?:動画)?/],['sns',/SNS|Instagram|インスタ|Twitter|ツイッター|(?<![A-Za-z])X(?![A-Za-z])/],['music',/音楽|Spotify|ポッドキャスト|ラジオ/],['web',/Web(?:サイト)?|ニュース|検索|ネットサーフィン|ネット/],['game',/オンラインゲーム|ゲーム/],['vc',/ビデオ通話|テレビ電話|Zoom|ズーム/],['call',/音声通話|LINE通話|ライン通話|通話|電話/],['map',/地図|マップ|ナビ/]];
+function rd(s){let x=nk(s),o={m:{}};const eat=(re,f)=>{let h=false;x=x.replace(re,(...a)=>{h=true;f(...a);return' '});return h};
+  eat(/Wi-?Fi[はがの:\s]*(\d+(?:\.\d+)?)\s*(%|割)/i,(m,a,b)=>{o.wifi=b==='割'?a*10:+a});eat(/(?:もう|すでに|今月)\s*(\d+(?:\.\d+)?)\s*(?:GB|ギガ|G)\s*(?:使った|使用)?|(\d+(?:\.\d+)?)\s*(?:GB|ギガ|G)\s*(?:使った|使用)/i,(m,a,b)=>{o.used=+(a||b)});eat(/(\d+(?:\.\d+)?)\s*(?:GB|ギガ|G)(?![A-Za-z])/i,(m,a)=>{o.plan=+a});
+  const D='[はをにで\\s]*(?:1日(?:に)?\\s*)?(?:(\\d+(?:\\.\\d+)?)\\s*(?:時間|h)\\s*(?:(半)|(\\d+)\\s*分)?|(\\d+)\\s*分)';
+  for(const[k,r]of[...AK.slice(1,4),AK[7],AK[8],AK[0],...AK.slice(4,7),AK[9]])eat(new RegExp('(?:'+r.source+')(?:を見る|を聞く)?'+D,'gi'),(m,a,b,c,d)=>{o.m[k]=(o.m[k]||0)+(d?+d:Math.round(a*60+(b?30:+c||0)))});return o}
+$('tx').addEventListener('input',()=>{const s=$('tx').value;if(!s.trim()){$('got').textContent='';return}const o=rd(s);if(!Object.keys(o.m).length){$('got').textContent='「YouTube1時間 インスタ30分」のように、使うものと1日の時間を書いてください。';return}
+  for(const a of ACTS)setv('m-'+a[0],o.m[a[0]]||'');setv('wifi',o.wifi??'');if(o.plan!==undefined)setv('plan',o.plan);if(o.used!==undefined)setv('used',o.used);calc();
+  $('got').textContent='読みとり: '+[...ACTS.filter(a=>o.m[a[0]]).map(a=>a[1].replace(/（.*）/,'')+' '+hm(o.m[a[0]]/60)),o.wifi!==undefined?'Wi-Fi '+o.wifi+'%':'',num('plan')?'プラン '+gb(num('plan'))+(o.plan===undefined?'（前に入れた数字）':''):'',o.used!==undefined?'使った量 '+gb(o.used):''].filter(Boolean).join('・')});
+function top1(){const r=$('res').className,t=$('t-n').closest('.res');t.className='res top'+(/ng/.test(r)?' ng':/ok/.test(r)?' ok':'');$('t-n').textContent=$('rb').textContent.replace(/\s+/g,' ');const p=num('plan'),b=$('rs').querySelector('.ok,.ng')||$('rs').querySelector('b');$('t-s').textContent=$('rb').textContent==='—'?'':p&&b?b.textContent.replace('ぎりぎり','ぎりぎりです'):'1日 '+$('s-day').textContent+'・おすすめは '+$('s-rec').textContent}
+new MutationObserver(top1).observe($('rs'),{childList:true});
 window.btShare=()=>{if($('rb').textContent==='—')return'';return 'スマホのギガ: 1か月 '+$('rb').innerText.replace(/\s+/g,' ')+'\n1日あたり '+$('s-day').textContent+'／おすすめの容量 '+$('s-rec').textContent};
-calc();
+calc();top1();
 </script>
 <script src="../common.js"></script>
 </body>
