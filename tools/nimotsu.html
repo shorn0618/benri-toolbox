@@ -54,14 +54,28 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 .tips2:empty{display:none}
 details.pd>summary{cursor:pointer;font-weight:700;padding:10px 12px;background:var(--card);border:1px solid var(--line);border-radius:12px}
 details.pd[open]>summary{margin-bottom:8px}
+main p.lead{margin:0 0 6px}
+.res.top{position:sticky;top:0;z-index:5;background:#f8fafc;border:2px solid #94a3b8;padding:7px 12px 6px;margin:0 0 8px;box-shadow:0 2px 8px #0000000f}
+.res.top .big{font-size:1.55rem;line-height:1.25}.res.top .big.w{font-size:1rem;color:#475569;padding:3px 0}.res.top .sub{margin:2px 0 0;font-size:.85rem;line-height:1.5}.res.top .sub:empty{display:none}.res.top .sub br{display:none}
+.one{margin:0 0 8px}.one .lbl{margin-bottom:3px}.one input{width:100%;box-sizing:border-box;min-height:50px;font-size:1.1rem;border:2px solid #94a3b8;border-radius:12px;padding:8px 12px;background:#fff}
+.one .got{font-size:.82rem;color:#334155;font-weight:700;margin:3px 2px 0;line-height:1.5}.one .got:empty{display:none}
+.res.top .ladder{margin:4px 0 2px}.rs2{margin:0 0 10px;font-size:.92rem;line-height:1.7}
 </style>
 </head>
 <body>
 <header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
 <main>
 <div class="h1row"><h1>荷物のサイズ計算</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
-<p class="lead">荷物のたて・よこ・高さと重さを入れると、宅配便の60〜200サイズのどれになるか、あと何cmで次のサイズになるかがわかります。入力内容は送信されません。</p>
+<p class="lead">「40 30 25 4.5kg」と書くだけで、宅配便の何サイズかわかる！</p>
 
+<div class="res top">
+  <div class="lb">荷物のサイズ <button type="button" class="i" data-tip="3辺の合計（たて＋よこ＋高さ）で決まるサイズと、重さで決まるサイズのうち、大きいほうです。重さの上限は会社やサービスによってちがうので、めやすです。" aria-label="説明">i</button></div>
+  <div class="big" id="r-big">—</div>
+  <div class="ladder" id="ladder"></div>
+</div>
+
+<div class="one"><div class="lbl"><label for="tx">1行で書く</label> <button type="button" class="i" data-tip="たて・よこ・高さをcmで、スペースか「×」で区切って書きます。重さは「4.5kg」「800g」のように書きます（なくてもOK）。3辺の合計だけわかるときは「合計95」。" aria-label="説明">i</button></div>
+<input id="tx" data-nosave type="text" autocomplete="off" enterkeyhint="done" maxlength="200" placeholder="例: 40 30 25 4.5kg"><div class="got" id="got" aria-live="polite"></div></div>
 <p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
 
 <div class="opts">
@@ -77,12 +91,7 @@ details.pd[open]>summary{margin-bottom:8px}
 
 <div id="msg" role="status"></div>
 
-<div class="res">
-  <div class="lb">荷物のサイズ <button type="button" class="i" data-tip="3辺の合計（たて＋よこ＋高さ）で決まるサイズと、重さで決まるサイズのうち、大きいほうです。重さの上限は会社やサービスによってちがうので、めやすです。" aria-label="説明">i</button></div>
-  <div class="big" id="r-big">—</div>
-  <div class="ladder" id="ladder"></div>
-  <div class="sub" id="r-sub">たて・よこ・高さを入れると、サイズが出ます。</div>
-</div>
+<div class="rs2" id="r-sub">たて・よこ・高さを入れると、サイズが出ます。</div>
 
 <div class="stats">
   <div class="stat"><div class="n" id="s-sum">—</div><div class="l">3辺の合計 <button type="button" class="i" data-tip="たて＋よこ＋高さの長さです。宅配便のサイズは、ふつうこの合計で決まります（60サイズ＝60cmまで）。" aria-label="説明">i</button></div></div>
@@ -117,7 +126,7 @@ details.pd[open]>summary{margin-bottom:8px}
 </main>
 <dialog id="howto" class="help">
   <h2>かんたん使い方</h2>
-  <ol><li>箱の外側の、たて・よこ・高さをcmで入れます。</li><li>重さもわかればkgで入れます（箱・紙もふくめた重さ）。</li><li>何サイズか、あと何cmで次のサイズかが出ます。料金を入れるとくらべられます。</li></ol>
+  <ol><li>箱の外側をはかって「40 30 25」のようにcmで書きます。</li><li>重さもわかれば「4.5kg」と続けて書きます（箱・紙もふくめた重さ）。</li><li>何サイズか、あと何cmで次のサイズかが出ます。料金を入れるとくらべられます。</li></ol>
   <div class="tips">💡 3辺の合計が区切りを少しでもこえると、1つ上のサイズになります。</div>
   <button class="close">閉じる</button>
 </dialog>
@@ -146,7 +155,7 @@ function calc(){
   $('s-long').textContent=cnt?fn(Math.max(a,b,c))+'cm':'—';
   $('s-vol').innerHTML=cnt===3?fn(a*b*c/1000,1)+'L':'—';
   if(!sum&&!w){$('r-big').textContent='—';$('r-sub').textContent='たて・よこ・高さを入れると、サイズが出ます。';$('s-next').textContent='—';$('s-down').textContent='—';$('msg').textContent='';ladder(-1,-1);table(-1);cmp(-1);tips(0,0,0,0,-1,-1,-1);return}
-  if(sum&&cnt<3)m.push('入れていない辺は0cmとして計算しています。3つの辺をすべて入れてください。');
+  if(sum&&cnt<3&&!/合計|3辺|３辺/.test($('tx').value))m.push('入れていない辺は0cmとして計算しています。3つの辺をすべて入れてください。');
   $('r-big').innerHTML=i>=S.length?'200サイズ超 <small>ふつうの宅配便では送れないことが多い</small>':`${S[i]}サイズ <small>${[sum?'3辺の合計 '+fn(sum)+'cm':'',w?fn(w,2)+'kg':''].filter(Boolean).join('・')}</small>`;
   ladder(iL,i);
   const t=[];
@@ -193,6 +202,16 @@ function tips(a,b,c,w,iL,iW,i){const t=[];
   t.push('ダンボールは、スーパーやドラッグストアでもらえることもあります。サイズの書いてある箱を買うと、何サイズか迷いません。');
   if(i>=4&&i<S.length)t.push('140サイズ以上は料金の差が大きくなります。中身を減らせないか、2つに分けたほうが安くならないかくらべましょう。');
   $('tips').innerHTML=t.map(x=>`<li>${x}</li>`).join('')}
+const nk=s=>s.normalize('NFKC').replace(/(\d),(?=\d{3}(?!\d))/g,'$1').replace(/(\d+(?:\.\d+)?)万(?:(\d+)千)?(\d+)?/g,(m,a,b,c)=>String(Math.round(a*10000)+(b||0)*1000+(+c||0))).replace(/(\d+(?:\.\d+)?)千円/g,(m,a)=>a*1000+'円').replace(/[、,，。]/g,' ');
+let own=false;const setv=(id,v)=>{const el=$(id);if(el.value===String(v))return;el.value=v;own=true;el.dispatchEvent(new Event('input',{bubbles:true}));if(el.tagName==='SELECT'||el.type==='date')el.dispatchEvent(new Event('change',{bubbles:true}));own=false};
+document.querySelector('main').addEventListener('input',e=>{if(!own&&e.target.id!=='tx'&&e.target.closest('.opts')){$('tx').value='';$('got').textContent=''}});
+function rd(s){let x=nk(s).replace(/[×✕✖*＊]/g,' x '),o={};const eat=(re,f)=>{x=x.replace(re,(...a)=>{f(...a);return' '})};
+  eat(/(\d+(?:\.\d+)?)\s*(?:kg|キロ(?:グラム)?)/i,(m,a)=>{o.w=+a});eat(/(\d+(?:\.\d+)?)\s*(?:g|グラム)(?![a-z])/i,(m,a)=>{if(o.w===undefined)o.w=a/1000});
+  eat(/(?:合計|3辺)[のはが合計:\s]*(\d+(?:\.\d+)?)\s*(?:cm|センチ)?/i,(m,a)=>{o.sum=+a});
+  o.l=[...x.matchAll(/(\d+(?:\.\d+)?)\s*(mm|ミリ|cm|センチ|m(?![a-z])|メートル)?/gi)].map(m=>+m[1]*(/^(mm|ミリ)/i.test(m[2]||'')?.1:/^(m|メートル)$/i.test(m[2]||'')?100:1)).map(v=>Math.round(v*100)/100);if(o.w===undefined&&o.l.length===4)o.w=o.l.pop();return o}
+$('tx').addEventListener('input',()=>{const s=$('tx').value;if(!s.trim()){$('got').textContent='';return}const o=rd(s);if(!o.l.length&&o.sum===undefined&&o.w===undefined){$('got').textContent='「40 30 25 4.5kg」のように、数字で書いてください。';return}
+  const l=o.sum!==undefined?[o.sum]:o.l.slice(0,3);['a','b','c'].forEach((k,i)=>setv(k,l[i]===undefined?'':l[i]));setv('w',o.w===undefined?'':o.w);
+  $('got').textContent='読みとり: '+[o.sum!==undefined?'3辺の合計 '+o.sum+'cm':l.length?l.map(v=>fn(v,2)).join('×')+'cm'+(l.length<3?`（あと${3-l.length}つ）`:''):'',o.w!==undefined?fn(o.w,2)+'kg':''].filter(Boolean).join('・')});
 document.addEventListener('input',calc);document.addEventListener('change',calc);
 calc();window.addEventListener('load',calc);
 </script>
