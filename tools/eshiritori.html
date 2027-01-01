@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>絵しりとり（無料・アプリ不要）｜スマホ1台で2〜10人、答え合わせも自動 | べんりツール箱</title>
+<meta name="description" content="言葉を使わず、絵だけでつなぐ絵しりとり！スマホの画面に指でかいて、次の人へ。最後に1枚ずつ答え合わせ、ちゃんとつながったかは自動で判定。2〜10人、紙もペンもいらず無料です。">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../party.css?v=20270102b">
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>絵しりとり</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">言葉は禁止。絵だけで、しりとりをつなげよう！</p>
+<div id="app"></div>
+<div class="opts" id="po"></div>
+<noscript><p>このゲームは、JavaScript を使っています。ブラウザの設定でオンにしてください。</p></noscript>
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>「これ、りんご？ それともトマト？」</h2>
+<p>前の人がかいた、赤くて丸い何か。「りんご」なら次は「ご」、「トマト」なら次は「と」。まよいながらゴリラをかいて、次の人へわたします。最後に答え合わせをすると、前の人がかいたのは、なんと「さくらんぼ」でした。<b>絵しりとり</b>は、<mark class="k">言葉をいっさい使わず、絵だけでつなぐしりとり</mark>です。まちがえてつながるところが、いちばんおもしろい所です。</p>
+<h2>遊び方</h2>
+<ol><li>最初の文字が出ます。その文字から始まるものをかきます</li><li>かいたものの名前を、ひらがなで書いておきます（最後までひみつ）</li><li>スマホを次の人へ。前の絵を見て、最後の文字から始まるものをかきます</li><li>全部かけたら、1枚ずつ「これは何の絵？」と答え合わせ。つながったかどうかは自動でわかります</li></ol><h2>決まりごと</h2>
+<ul><li><b>のばす音</b>: 「コーヒー」のように「ー」で終わる言葉は、その前の「ひ」でつなぎます</li><li><b>小さい字</b>: 「でんしゃ」は「や」でつなぎます</li><li><b>てんてん・まる</b>: 「は」と「ば」「ぱ」は、どれでもOKです</li><li><b>「ん」で終わる言葉</b>: 次の人がこまるので、かかないのがおすすめです</li></ul><h2>絵が苦手でも大丈夫</h2>
+<p>上手な絵より、特ちょうを1つだけ大きくかいた絵のほうが伝わります。ゾウなら鼻、うさぎなら耳。色は5色と消しゴム、線の太さは3つ。まちがえたら「1本もどす」で直せます。カフェの待ち時間や、ふたりの長い電車の時間にもどうぞ。</p>
+
+<p>名前や答えは、この端末の中だけに残り、どこにも送りません。言葉のしりとりは<a href="shiritori.html">しりとり</a>、伝言で遊ぶなら<a href="edengon.html">お絵かき伝言ゲーム</a>もあります。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>最初の文字から始まるものをかきます。</li><li>次の人は、前の絵の最後の文字から続けます。</li><li>最後に、みんなで答え合わせ！</li></ol>
+  <div class="tips">💡 名前はひらがなで。最後まで、だれにも言わないで。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script src="../party.js?v=20270102b"></script>
+<script>
+const{h,btn,input,draw,view,list}=PU,FS='あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりれろわ'.replace('ぬ','');
+const sm={ぁ:'あ',ぃ:'い',ぅ:'う',ぇ:'え',ぉ:'お',っ:'つ',ゃ:'や',ゅ:'ゆ',ょ:'よ',ゎ:'わ',ゐ:'い',ゑ:'え',を:'お'},kana=s=>s.normalize('NFKC').replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96)).replace(/[^ぁ-んー]/g,'');
+const last=s=>{const k=kana(s).replace(/ー+$/,'');const c=k.slice(-1);return sm[c]||c},base=c=>c?c.normalize('NFD')[0]:'';
+const okk=(a,b)=>{const x=last(a),f=kana(b)[0];return!!x&&!!f&&base(x)===base(sm[f]||f)};
+Party({id:'eshiritori',icon:'🎨',min:2,max:10,d:3,bg:['#0369a1','#0c4a6e'],
+opts:[{k:'r',l:'長さ',v:[[1,'1人1枚'],[2,'1人2枚'],[3,'1人3枚']],d:2,tip:'全部で何枚つなぐかです。4人で「1人2枚」なら、8枚のしりとりになります。'},{k:'t',l:'かく時間',v:[[0,'なし'],[60,'1分'],[120,'2分']],d:0,tip:'時間のめやすです。すぎても、かき終わるまで待ちます。'}],
+start(g){g.s.f=g.pick([...FS]);g.s.q=g.mix(g.p.map((_,i)=>i));g.s.x=[];g.go('pic')},
+ph:{pic:{to:g=>{const L=g.s.q.filter(i=>!g.out.includes(i));return[L[g.s.x.length%L.length]]},time:g=>g.o.t,pass:'絵をかく',bad:'かいたものの名前を、ひらがな・カタカナで書いてください',head:g=>h`<p class="st">${g.s.x.length+1}／${g.o.r*g.n}枚め</p>`,
+ show(g){const p=g.s.x[g.s.x.length-1];return h`${p?h`<p class="sm">前の人の絵。何の絵か考えて、その<b>最後の文字</b>から始まるものをかこう</p><div style="max-width:190px;margin:0 auto">${view(p[1])}</div>`:h`<p class="nm">「${g.s.f}」から始まるものをかこう</p>`}${draw('d')}${input('w',{max:16,ph:'何をかいた？（ひらがな・最後までひみつ）'})}${btn('ok','これにする')}`},
+ got:(g,i,v)=>{const w=PU.str(v.w,16);return PU.okPic(v.d)&&kana(w)?[i,v.d,w]:false},done(g){const a=Object.values(g.in)[0];if(a)g.s.x.push(a);if(g.s.x.length>=g.o.r*g.n){g.s.c=0;return g.go('open')}g.go('pic')}},
+open:{show(g){const k=g.s.c,x=g.s.x[k],pv=k?g.s.x[k-1][2]:g.s.f,ok=okk(pv,x[2]);return h`<p class="st">${k+1}／${g.s.x.length}枚め　${g.p[x[0]]} さんの絵</p>${view(x[1],1)}${g.s.sh?h`<div class="wd">${x[2]}</div><p class="rt ${ok?'':'ng'}">${ok?'⭕ つながった！':`❌ 「${last(pv)||'？'}」から始まっていない…`}</p>${btn('n',k+1<g.s.x.length?'次の絵へ':'結果へ')}`:h`<p class="nm">これは何の絵？</p>${btn('s','答えを見る')}`}`},init:g=>{g.s.sh=0},on:{s:g=>{g.s.sh=1},n:g=>{if(g.s.c+1>=g.s.x.length)return g.go('end');g.s.c++;g.s.sh=0}}},
+end:{show(g){const L=g.s.x.map((x,k)=>okk(k?g.s.x[k-1][2]:g.s.f,x[2])),n=L.filter(Boolean).length;return h`<p class="rt">${n===L.length?'🏆 全部つながった！':`${L.length}枚のうち ${n}枚つながった！`}</p><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">${g.s.x.map((x,k)=>h`<div style="background:${L[k]?'#fff':'#fecaca'};color:#1f2328;border-radius:10px;padding:4px;font-size:.78rem;font-weight:700;overflow-wrap:anywhere">${view(x[1])}${x[2]}<br><small>${g.p[x[0]]}</small></div>`)}</div>`},on:{}}}});
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
