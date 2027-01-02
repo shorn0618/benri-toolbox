@@ -49,13 +49,23 @@
 .kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0 4px}.kv.k2{grid-template-columns:repeat(2,minmax(0,1fr))}.kv:has(>div:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}.kv div{background:#eff6ff;border-radius:10px;padding:8px 4px;text-align:center}.kv span{display:block;font-size:.8rem;color:var(--sub);font-weight:700}.kv b{font-size:1.25rem;color:#1d4ed8;overflow-wrap:anywhere}
 .ct td,.ct th{text-align:center!important}.ct .hit{background:#dbeafe;font-weight:700}.tall{max-height:380px;overflow:auto}
 @media(max-width:360px){.tw .ct td,.tw .ct th{padding:7px 4px;font-size:.8rem}}
+main p.lead{margin:0 0 6px}
+.res.top{position:sticky;top:0;z-index:5;background:#eff6ff;border:2px solid #93c5fd;padding:7px 12px 6px;margin:0 0 8px;box-shadow:0 2px 8px #0000000f}
+.res.top .big{font-size:1.55rem;line-height:1.25}.res.top .big.w{font-size:1rem;color:#475569;padding:3px 0}.res.top .sub{margin:2px 0 0;font-size:.85rem;line-height:1.5}.res.top .sub:empty{display:none}.res.top .sub br{display:none}
+.one{margin:0 0 8px}.one .lbl{margin-bottom:3px}.one input{width:100%;box-sizing:border-box;min-height:50px;font-size:1.1rem;border:2px solid #93c5fd;border-radius:12px;padding:8px 12px;background:#fff}
+.one .got{font-size:.82rem;color:#1d4ed8;font-weight:700;margin:3px 2px 0;line-height:1.5}.one .got:empty{display:none}
+.res.top{border-radius:14px}.res.top .big{font-size:1.35rem;font-weight:800;color:#1d4ed8}.res.top .lb{font-size:.85rem;color:var(--sub);font-weight:700}.res.top .sub{color:var(--ink,#1f2328)}
+.res.top .big{font-size:1.15rem}
 </style>
 </head>
 <body>
 <header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
 <main>
 <div class="h1row"><h1>靴・指輪・服のサイズ換算</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
-<p class="lead">日本と海外でちがうサイズを換算します。靴はcmとUS・UK・EU、指輪は号数と内周、服は体の寸法からS・M・Lや号数がわかります。足まわりから靴のはばを調べることも可能。</p>
+<p class="lead">「靴 26.5」と書くだけで、US・UK・EUのサイズがわかる！</p>
+<div class="res top" aria-live="polite"><div class="lb" id="t-l">換算したサイズ</div><div class="big" id="t-n">—</div><div class="sub" id="t-s"></div></div>
+<div class="one"><div class="lbl"><label for="tx">1行で書く</label> <button type="button" class="i" data-tip="「メンズ 26.5cm」「レディース US7」「指輪 11号」「指輪 US6」「女性 胸84 ウエスト66 ヒップ91」「子ども 身長112」のように書きます。だれの物かを書かないときは、下で選んでいる人で計算します。" aria-label="説明">i</button></div>
+<input id="tx" data-nosave type="text" autocomplete="off" enterkeyhint="done" maxlength="200" placeholder="例: メンズ 26.5cm"><div class="got" id="got" aria-live="polite"></div></div>
 <p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
 <div class="md n3"><label><input type="radio" name="mode" id="m1" value="1" checked><span>👟 靴</span></label><label><input type="radio" name="mode" id="m2" value="2"><span>💍 指輪</span></label><label><input type="radio" name="mode" id="m3" value="3"><span>👕 服</span></label></div>
 <div class="opts" id="b1">
@@ -97,7 +107,7 @@
 </main>
 <dialog id="howto" class="help">
   <h2>かんたん使い方</h2>
-  <ol><li>靴・指輪・服から選びます。</li><li>わかっているサイズの種類を選び、数字を入れます。</li><li>換算したサイズと、早見表が出ます。</li></ol>
+  <ol><li>「メンズ 26.5cm」「指輪 11号」のように書きます。下で、靴・指輪・服から選んでもOKです。</li><li>わかっているサイズの種類を選び、数字を入れます。</li><li>換算したサイズと、早見表が出ます。</li></ol>
   <div class="tips">💡 海外の通販では、お店のサイズ表に「cm」があれば、それをいちばんに見てください。</div>
   <button class="close">閉じる</button>
 </dialog>
@@ -181,8 +191,29 @@ function wear(put,ask,bad){
   $('out').innerHTML=`<h2>${WHO[w]}の服の早見表（体の寸法・cm）</h2><div class="tw"><table class="ct"><tr><th>サイズ</th><th>${F[0][0]}</th><th>ウエスト</th>${w==='f'?'<th>ヒップ</th>':''}</tr>${T.map((r,i)=>`<tr><td>${r[0]}</td>${r.slice(1).map((x,j)=>{const v=[b,wa,hi][j];return`<td${v&&v>=x[0]&&v<=x[1]?' class="hit"':''}>${x[0]}〜${x[1]}</td>`}).join('')}</tr>`).join('')}</table></div>${w==='f'?`<h2>号数の早見表</h2><div class="tw"><table class="ct"><tr><th>号数</th><th>バスト</th><th>US</th><th>EU</th></tr>${GO.map(r=>`<tr${r===gn?' class="on"':''}><td>${r[0]}号</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('')}</table></div><div class="note">US・EUはブランドによる差が大きいので、めやすです。</div>`:''}`}
 function calc(){const m=rv('mode');[1,2,3].forEach(i=>$('b'+i).hidden=m!==''+i);share='';$('out').innerHTML='';const put=t=>$('res').innerHTML=t,ask=t=>put(`<div class="sub" style="margin:0">${t}</div>`),bad=t=>put(`<p class="warn" style="margin:0">${t}</p>`);({1:shoe,2:ring,3:wear})[m](put,ask,bad)}
 const mainEl=document.querySelector('main');['input','change'].forEach(t=>mainEl.addEventListener(t,e=>{if(!e.target.closest('.memo'))calc()}));
+const nz=s=>s.normalize('NFKC').replace(/(\d),(?=\d{3}(?!\d))/g,'$1').replace(/(\d+(?:\.\d+)?)万(?:(\d+)千)?(\d+)?/g,(m,a,b,c)=>String(Math.round(a*10000)+(b||0)*1000+(+c||0))).replace(/(\d+(?:\.\d+)?)千円/g,(m,a)=>a*1000+'円').replace(/[、,，。]/g,' ');
+let own=false;const setv=(id,v)=>{const el=$(id);if(el.value===String(v))return;el.value=v;own=true;el.dispatchEvent(new Event('input',{bubbles:true}));if(el.tagName==='SELECT'||el.type==='date')el.dispatchEvent(new Event('change',{bubbles:true}));own=false};
+document.querySelector('main').addEventListener('input',e=>{if(!own&&e.target.id!=='tx'&&e.target.closest('.opts,.md')){$('tx').value='';$('got').textContent=''}});
+const pk=id=>{const el=typeof id==='string'?$(id):id;if(el.checked)return;own=true;el.checked=true;['input','change'].forEach(t=>el.dispatchEvent(new Event(t,{bubbles:true})));own=false};
+function rd(s){let x=nz(s).toUpperCase(),o={};const eat=(re,f)=>{let h=false;x=x.replace(re,(...a)=>{h=true;f(...a);return' '});return h};const V='[はがの:\\s]*(\\d+(?:\\.\\d+)?)\\s*(CM|MM)?',T=(w,k)=>eat(new RegExp('(?:'+w+')'+V),(m,a,u)=>{o[k]=u==='MM'?a/10:+a});
+  eat(/メンズ|男性?|紳士/,()=>{o.w='m'});eat(/レディース|ウィメンズ|女性?|婦人/,()=>{o.w='f'});eat(/子ども|子供|こども|キッズ|ベビー|赤ちゃん|ジュニア/,()=>{o.w='k'});
+  T('足まわり|足周り|足囲','gi');const ring=/指|リング|号|内周|直径/.test(x)&&!/服/.test(x);
+  if(!ring){T('バスト|胸(?:囲|まわり|周り)?|チェスト','bu');T('ウエスト|胴(?:囲|まわり)','wa');T('ヒップ|腰まわり|おしり','hi');T('身長','he');const m3=x.match(/(\d{2,3}(?:\.\d+)?)\s*[-・\/×X\s]\s*(\d{2,3}(?:\.\d+)?)\s*[-・\/×X\s]\s*(\d{2,3}(?:\.\d+)?)/);if(m3&&!o.bu){[o.bu,o.wa,o.hi]=m3.slice(1).map(Number);x=x.replace(m3[0],' ')}
+    if(!o.he&&(o.bu||o.wa||o.hi||/服/.test(x)||o.w==='k'))eat(/(?<![\d.])(\d{2,3}(?:\.\d+)?)\s*(?:CM)?/,(m,a)=>{if(+a>=45)o.he=+a;else o.q=+a});
+    if(o.bu||o.wa||o.hi||o.he||/服/.test(x)){o.m=3;if(!o.w&&(o.bu||o.hi)&&rv('cw')==='k'){o.w='f';o.gw=1}return o}}
+  const C={US:'us',アメリカ:'us',UK:'uk',イギリス:'uk',EU:'eu',ヨーロッパ:'eu',EUR:'eu'},R='(EUR|US|UK|EU|アメリカ|イギリス|ヨーロッパ)';
+  if(ring){o.m=2;eat(new RegExp('(?:UK|イギリス)[はがの:\\s]*([A-Z]\\s*(?:1\\/2|½|1⁄2)?)(?![A-Z])'),(m,a)=>{o.k='uk';o.v=a.trim()})||eat(new RegExp(R+'[はがの:\\s]*(\\d+(?:\\.\\d+)?(?:\\s+\\d\\/\\d)?)'),(m,a,b)=>{o.k=C[a];o.v=b})||eat(/(\d+(?:\.\d+)?)\s*号/,(m,a)=>{o.k='no';o.v=a})||eat(/#\s*(\d+(?:\.\d+)?)/,(m,a)=>{o.k='no';o.v=a})||eat(/直径[はがの:\s]*(\d+(?:\.\d+)?)\s*(CM|MM)?/,(m,a,u)=>{o.k='di';o.v=u==='CM'||+a<3?+(a*10).toFixed(2):a})||eat(/(\d+(?:\.\d+)?)\s*(CM|MM)?/,(m,a,u)=>{const mm=u==='CM'?+(a*10).toFixed(2):+a;o.k=u||mm>30?'ci':'no';o.v=mm});return o}
+  o.m=1;eat(new RegExp(R+'[はがの:\\s]*(\\d+(?:\\.\\d+)?)'),(m,a,b)=>{o.k=C[a];o.v=+b})||eat(new RegExp('(\\d+(?:\\.\\d+)?)\\s*'+R),(m,a,b)=>{o.k=C[b];o.v=+a})||eat(/(\d+(?:\.\d+)?)\s*(CM|MM|センチ|ミリ)?/,(m,a,u)=>{a=+a;if(u==='MM'||u==='ミリ'||a>=90)a=a/10;o.k=!u&&a>=33&&a<=50?'eu':'cm';o.v=a});if(o.v===undefined&&o.q){o.k='cm';o.v=o.q}return o}
+$('tx').addEventListener('input',()=>{const s=$('tx').value;if(!s.trim()){$('got').textContent='';return}const o=rd(s);if(o.m===3?!(o.bu||o.wa||o.hi||o.he):!o.v){$('got').textContent='「メンズ 26.5cm」「指輪 11号」のように、サイズの数字を書いてください。';return}
+  pk('m'+o.m);const L=[],NM={cm:'日本のcm',us:'US',uk:'UK',eu:'EU',no:'日本の号数',ci:'指まわり',di:'内がわの直径'};
+  if(o.m===1){if(o.w)pk({m:'w1',f:'w2',k:'w3'}[o.w]);pk({cm:'f1',us:'f2',uk:'f3',eu:'f4'}[o.k]);setv('sv',o.v);setv('gi',o.gi??'');L.push('靴',WHO[rv('wh')]+(o.w?'':'（書いていないので、下で選んでいる人）'),NM[o.k]+' '+o.v,o.gi?'足まわり'+o.gi+'cm':'')}
+  else if(o.m===2){pk({no:'r1',ci:'r2',di:'r3',us:'r4',uk:'r5',eu:'r6'}[o.k]);setv('rn',o.v);L.push('指輪',NM[o.k]+' '+o.v+(/ci|di/.test(o.k)?'mm':''))}
+  else{if(o.w)pk({f:'c1',m:'c2',k:'c3'}[o.w]);for(const k of['bu','wa','hi','he'])setv(k,o[k]??'');L.push('服',WHO[rv('cw')]+(o.gw?'（書いていないので）':o.w?'':'（書いていないので、下で選んでいる人）'),o.bu?(rv('cw')==='m'?'胸まわり':'バスト')+o.bu:'',o.wa?'ウエスト'+o.wa:'',o.hi?'ヒップ'+o.hi:'',o.he?'身長'+o.he:'')}
+  calc();$('got').textContent='読みとり: '+L.filter(Boolean).join('・')});
+function top1(){const s=share.split('\n')[0].replace(/^\S+\s/,''),i=s.search(/ → |: /),b=share.split('\n')[1]||'',r=!i||i<0?null:[s.slice(0,i),s.slice(i).replace(/^( → |: )/,'')];$('t-l').textContent=r?r[0]:s?'指輪のサイズ':'換算したサイズ';$('t-n').textContent=r?r[1].replace(/／/g,'・'):s.replace(/（.*?）＝?/,'　').replace(/／/g,'・')||'—';$('t-s').textContent=s?b||(r?'':(s.match(/（(.*?)）/)||[])[1]||''):($('res').querySelector('.warn')||{}).textContent||''}
+new MutationObserver(top1).observe($('res'),{childList:true});
 window.btShare=()=>share;
-calc();window.addEventListener('load',calc);
+calc();top1();window.addEventListener('load',calc);
 </script>
 <script src="../common.js"></script>
 </body>
