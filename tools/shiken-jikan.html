@@ -59,14 +59,24 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 button.stop{background:#fff;color:#b91c1c;border:1px solid #fecaca}
 .tips2{margin:10px 0 0;padding-left:1.2em;font-size:.9rem;line-height:1.7}
 .tips2:empty{display:none}
+main p.lead{margin:0 0 6px}
+.res.top{position:sticky;top:0;z-index:5;background:#eff6ff;border:2px solid #93c5fd;padding:7px 12px 6px;margin:0 0 8px;box-shadow:0 2px 8px #0000000f}
+.res.top .big{font-size:1.55rem;line-height:1.25}.res.top .big.w{font-size:1rem;color:#475569;padding:3px 0}.res.top .sub{margin:2px 0 0;font-size:.85rem;line-height:1.5}.res.top .sub:empty{display:none}.res.top .sub br{display:none}
+.one{margin:0 0 8px}.one .lbl{margin-bottom:3px}.one input{width:100%;box-sizing:border-box;min-height:50px;font-size:1.1rem;border:2px solid #93c5fd;border-radius:12px;padding:8px 12px;background:#fff}
+.one .got{font-size:.82rem;color:#1d4ed8;font-weight:700;margin:3px 2px 0;line-height:1.5}.one .got:empty{display:none}
+.res.top{border-radius:14px}.res.top .big{font-size:1.35rem;font-weight:800;color:#1d4ed8}.res.top .lb{font-size:.85rem;color:var(--sub);font-weight:700}.res.top .sub{color:var(--ink,#1f2328)}
+.res.top .big{font-size:1.45rem}
 </style>
 </head>
 <body>
 <header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
 <main>
 <div class="h1row"><h1>試験の時間配分</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
-<p class="lead">試験時間・問題数・配点から、1問あたり何分かけられるか、大問ごとの時間と「何時何分までにここまで」の表を作ります。入力内容は送信されません。</p>
+<p class="lead">「90分 50問」と書くだけで、1問に何分使えるかわかる！</p>
 
+<div class="res top" aria-live="polite"><div class="lb" id="t-l">1問あたりの時間</div><div class="big" id="t-n">—</div><div class="sub" id="t-s"></div></div>
+<div class="one"><div class="lbl"><label for="tx">1行で書く</label> <button type="button" class="i" data-tip="「90分 50問 見直し10分 9:30から」のように書きます。「大問4つ」で、大問の行が4つできます。大問ごとの問題数や配点は、下の表でくわしく入れられます。" aria-label="説明">i</button></div>
+<input id="tx" data-nosave type="text" autocomplete="off" enterkeyhint="done" maxlength="200" placeholder="例: 90分 50問 見直し10分"><div class="got" id="got" aria-live="polite"></div></div>
 <p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
 
 <div class="opts">
@@ -137,7 +147,7 @@ button.stop{background:#fff;color:#b91c1c;border:1px solid #fecaca}
 </main>
 <dialog id="howto" class="help">
   <h2>かんたん使い方</h2>
-  <ol><li>試験時間と、のこしておく見直しの時間を入れます。</li><li>大問ごとに問題数と配点を入れます（1行だけでもOK）。</li><li>1問あたりの時間と「何時何分までにここまで」の表が出ます。スタートで練習もできます。</li></ol>
+  <ol><li>「90分 50問 見直し10分」のように書きます。下のらんに1つずつ入れてもOKです。</li><li>大問ごとに問題数と配点を入れます（1行だけでもOK）。</li><li>1問あたりの時間と「何時何分までにここまで」の表が出ます。スタートで練習もできます。</li></ol>
   <div class="tips">💡 時間をすぎた問題は飛ばして、最後にもどりましょう。</div>
   <button class="close">閉じる</button>
 </dialog>
@@ -234,6 +244,22 @@ document.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>
   for(let k=0;k<MAX;k++){const q=p.q[k]||['','',''];$('qn'+k).value=q[0];$('qc'+k).value=q[1];$('qp'+k).value=q[2]}
   rows=p.q.length;showRows();document.querySelector(`input[name=by][value=${p.by}]`).checked=true;$('tot').dispatchEvent(new Event('input',{bubbles:true}))}));
 document.querySelectorAll('[data-p]').forEach(b=>b.dataset.t=b.textContent);
+const nk=s=>s.normalize('NFKC').replace(/(\d),(?=\d{3}(?!\d))/g,'$1').replace(/(\d+(?:\.\d+)?)万(?:(\d+)千)?(\d+)?/g,(m,a,b,c)=>String(Math.round(a*10000)+(b||0)*1000+(+c||0))).replace(/(\d+(?:\.\d+)?)千円/g,(m,a)=>a*1000+'円').replace(/[、,，。]/g,' ');
+let own=false;const setv=(id,v)=>{const el=$(id);if(el.value===String(v))return;el.value=v;own=true;el.dispatchEvent(new Event('input',{bubbles:true}));if(el.tagName==='SELECT'||el.type==='date')el.dispatchEvent(new Event('change',{bubbles:true}));own=false};
+document.querySelector('main').addEventListener('input',e=>{if(!own&&e.target.id!=='tx'&&e.target.closest('.opts')){$('tx').value='';$('got').textContent=''}});
+const pk=id=>{const el=typeof id==='string'?$(id):id;if(el.checked)return;own=true;el.checked=true;['input','change'].forEach(t=>el.dispatchEvent(new Event(t,{bubbles:true})));own=false};
+const sig=()=>[...Array(MAX).keys()].map(k=>$('qn'+k).value+','+$('qc'+k).value+','+$('qp'+k).value).join('|');let mine='';
+function rd(s){let x=nk(s),o={};const eat=(re,f)=>{let h=false;x=x.replace(re,(...a)=>{h=true;f(...a);return' '});return h};const TM='(?:(\\d+(?:\\.\\d+)?)\\s*時間\\s*(半)?)?\\s*(?:(\\d+)\\s*分)?',mn=(a,h,b)=>(+a||0)*60+(h?30:0)+(+b||0);
+  eat(/見直し?[はがにの:\s]*(\d+)\s*分?/,(m,a)=>{o.rv=+a})||eat(/見直しなし/,()=>{o.rv=0});eat(/(\d{1,2}):(\d\d)\s*(?:から|開始|スタート)?/,(m,a,b)=>{if(a<24&&b<60)o.st=String(a).padStart(2,'0')+':'+b})||eat(/(\d{1,2})時(?!間)(?:(半)|(\d{1,2})分)?\s*(?:から|開始|スタート)?/,(m,a,h,b)=>{if(a<24)o.st=String(a).padStart(2,'0')+':'+(h?'30':String(b||0).padStart(2,'0'))});
+  eat(/大問[はがの:\s]*(\d+)\s*(?:つ|こ|個|問|題)?/,(m,a)=>{o.q=Math.min(MAX,+a)});eat(/(\d+)\s*点/,(m,a)=>{o.p=+a});eat(/(\d+)\s*(?:問|題|個|こ)/,(m,a)=>{o.n=+a});eat(/(\d+(?:\.\d+)?)\s*時間\s*(半|(\d+)\s*分)?/,(m,a,h,b)=>{o.t=a*60+(h==='半'?30:+b||0)})||eat(/(\d+)\s*分/,(m,a)=>{o.t=+a})||eat(/(\d+)/,(m,a)=>{o.t=+a});return o}
+$('tx').addEventListener('input',()=>{const s=$('tx').value;if(!s.trim()){$('got').textContent='';return}const o=rd(s);if(!o.t&&!o.n){$('got').textContent='「90分 50問」のように、試験時間と問題数を書いてください。';return}
+  if(o.t)setv('tot',o.t);setv('rv',o.rv??'');if(o.st)setv('st',o.st);const L=[num('tot')?msShort(num('tot')*60)+(o.t?'':'（前に入れた時間）'):'試験時間も書いてください'];
+  const g=sig(),free=g===mine||!/[^,|]/.test(g)||[...Array(MAX).keys()].every(k=>!$('qn'+k).value&&(!k||!$('qc'+k).value)&&!$('qp'+k).value);
+  if((o.n||o.q)&&free){const q=o.q||1,a=Math.floor((o.n||0)/q),r=(o.n||0)%q;for(let k=0;k<MAX;k++){const on=k<q;setv('qn'+k,on&&q>1?'大問'+(k+1):'');setv('qc'+k,on&&o.n?a+(k<r?1:0)||'':'');setv('qp'+k,on&&q===1&&o.p?o.p:'')}rows=q;showRows();mine=sig();L.push(o.q>1?'大問'+q+'つ'+(o.n?'に'+o.n+'問を同じくらいずつ':''):o.n+'問',o.p?(q===1?o.p+'点':'配点は下の表に入れてください'):'')}
+  else if(o.n||o.q)L.push('下の大問の表が入っているので、問題数は表のまま');else if(!/[^,|]/.test(g))L.push('問題数も書いてください（「50問」など）');
+  L.push(o.rv?'見直し'+o.rv+'分':'見直しなし',o.st?o.st.replace(/^0/,'')+'から':'');calc();$('got').textContent='読みとり: '+L.filter(Boolean).join('・')});
+function top1(){const b=$('r-big'),s=b.querySelector('small');$('t-n').textContent=(s?b.textContent.replace(s.textContent,''):b.textContent).replace(/（.*/,'').trim()||'—';$('t-s').textContent=plan?[s?s.textContent.replace(/[（）]/g,''):'',num('rv')?'見直しは '+$('s-end').textContent+'から':''].filter(Boolean).join('・'):''}
+['r-big','r-sub'].forEach(i=>new MutationObserver(top1).observe($(i),{childList:true}));
 document.addEventListener('input',calc);document.addEventListener('change',calc);
 fitRows();calc();window.addEventListener('load',()=>{fitRows();calc()});
 </script>
