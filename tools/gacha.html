@@ -43,14 +43,24 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 .tw tr.click{cursor:pointer}
 .tw td.bar{width:40%;text-align:left}
 .tw td.bar i{display:block;height:10px;border-radius:5px;background:#f472b6;min-width:2px}
+main p.lead{margin:0 0 6px}
+.res.top{position:sticky;top:0;z-index:5;background:#fdf2f8;border:2px solid #f9a8d4;padding:7px 12px 6px;margin:0 0 8px;box-shadow:0 2px 8px #0000000f}
+.res.top .big{font-size:1.55rem;line-height:1.25}.res.top .big.w{font-size:1rem;color:#475569;padding:3px 0}.res.top .sub{margin:2px 0 0;font-size:.85rem;line-height:1.5}.res.top .sub:empty{display:none}.res.top .sub br{display:none}
+.one{margin:0 0 8px}.one .lbl{margin-bottom:3px}.one input{width:100%;box-sizing:border-box;min-height:50px;font-size:1.1rem;border:2px solid #f9a8d4;border-radius:12px;padding:8px 12px;background:#fff}
+.one .got{font-size:.82rem;color:#be185d;font-weight:700;margin:3px 2px 0;line-height:1.5}.one .got:empty{display:none}
+.res.top{border-radius:14px}.res.top .big{font-size:1.35rem;font-weight:800;color:#be185d}.res.top .lb{font-size:.85rem;color:var(--sub);font-weight:700}.res.top .sub{color:var(--ink,#1f2328)}
+.res.top .big small{font-size:.8rem;color:#475569}
 </style>
 </head>
 <body>
 <header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
 <main>
 <div class="h1row"><h1>ガチャ・くじの確率計算</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
-<p class="lead">当たる確率と引く回数から、1回以上当たる確率や、〇%で当てるのに必要な回数を計算します。入力内容は送信されません。</p>
+<p class="lead">「0.7% 100回」と書くだけで、1回以上当たる確率がわかる！</p>
 
+<div class="res top" aria-live="polite"><div class="lb" id="t-l">1回以上当たる確率</div><div class="big" id="t-n">—</div><div class="sub" id="t-s"></div></div>
+<div class="one"><div class="lbl"><label for="tx">1行で書く</label> <button type="button" class="i" data-tip="「0.7% 100回」で当たる確率、「3% 90%で当てたい」で必要な回数が出ます。「1回300円」「予算3000円」「天井200」も書けます。確率は「1/319」「100分の1」、回数は「10連3回」でもOKです。" aria-label="説明">i</button></div>
+<input id="tx" data-nosave type="text" autocomplete="off" enterkeyhint="done" maxlength="200" placeholder="例: 0.7% 100回"><div class="got" id="got" aria-live="polite"></div></div>
 <div class="tabs" role="radiogroup" aria-label="計算のしかた">
   <label><input type="radio" name="mode" value="a" id="mode-a">🎰 〇回引いたら<br>当たる確率は？</label>
   <label><input type="radio" name="mode" value="b" id="mode-b">🎯 〇%で当てるには<br>何回引く？</label>
@@ -129,7 +139,7 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 </main>
 <dialog id="howto" class="help">
   <h2>かんたん使い方</h2>
-  <ol><li>上のボタンで「〇回引いたら？」か「何回引く？」を選びます。</li><li>当たる確率（%）と、引く回数か目標の確率を入れます。</li><li>当たる確率や必要な回数、かかる金額が出ます。</li></ol>
+  <ol><li>「0.7% 100回」のように、当たる確率と回数を書きます。「90%で当てたい」と書くと、必要な回数が出ます。</li><li>当たる確率（%）と、引く回数か目標の確率を入れます。</li><li>当たる確率や必要な回数、かかる金額が出ます。</li></ol>
   <div class="tips">💡 天井（〇回で確定）があれば入れると、最大の回数と金額がわかります。</div>
   <button class="close">閉じる</button>
 </dialog>
@@ -252,12 +262,32 @@ document.querySelector('main').addEventListener('input',e=>{if(e.target.closest(
 document.querySelector('main').addEventListener('change',e=>{if(e.target.closest('.tabs'))calc()});
 document.querySelectorAll('.quick').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const el=$(g.dataset.for);el.value=b.dataset.v;el.dispatchEvent(new Event('input',{bubbles:true}))}));
 $('tb-b').addEventListener('click',e=>{const r=e.target.closest('tr[data-q]');if(!r)return;$('q').value=r.dataset.q;$('q').dispatchEvent(new Event('input',{bubbles:true}));$('rb').scrollIntoView({behavior:'smooth',block:'center'})});
+const nk=s=>s.normalize('NFKC').replace(/(\d),(?=\d{3}(?!\d))/g,'$1').replace(/(\d+(?:\.\d+)?)万(?:(\d+)千)?(\d+)?/g,(m,a,b,c)=>String(Math.round(a*10000)+(b||0)*1000+(+c||0))).replace(/(\d+(?:\.\d+)?)千円/g,(m,a)=>a*1000+'円').replace(/[、,，。]/g,' ');
+let own=false;const setv=(id,v)=>{const el=$(id);if(el.value===String(v))return;el.value=v;own=true;el.dispatchEvent(new Event('input',{bubbles:true}));if(el.tagName==='SELECT'||el.type==='date')el.dispatchEvent(new Event('change',{bubbles:true}));own=false};
+document.querySelector('main').addEventListener('input',e=>{if(!own&&e.target.id!=='tx'&&e.target.closest('.opts,.tabs')){$('tx').value='';$('got').textContent=''}});
+const pk=id=>{const el=typeof id==='string'?$(id):id;if(el.checked)return;own=true;el.checked=true;['input','change'].forEach(t=>el.dispatchEvent(new Event(t,{bubbles:true})));own=false};
+function rd(s){let x=nk(s),o={};const eat=(re,f)=>{let h=false;x=x.replace(re,(...a)=>{h=true;f(...a);return' '});return h};const D='(\\d+(?:\\.\\d+)?)';
+  eat(new RegExp('(?:天井|上限)[はがの:\\s]*(\\d+)\\s*(?:回|連)?'),(m,a)=>{o.c=+a})||eat(/(\d+)\s*(?:回|連)?\s*(?:で|が)?\s*天井/,(m,a)=>{o.c=+a});
+  eat(/予算[はがの:\s]*(\d+)\s*円?|(\d+)\s*円\s*(?:分|まで|以内|使)/,(m,a,b)=>{o.y=+(a||b)});eat(/10連\s*(?:ガチャ)?\s*[はがの:]?\s*(\d+)\s*円/,(m,a)=>{o.pr=a/10});eat(/(?:1\s*回|一回|単発)[はがの:\s]*(\d+(?:\.\d+)?)\s*円/,(m,a)=>{o.pr=+a})||eat(/(\d+(?:\.\d+)?)\s*円/,(m,a)=>{o.pr=+a});
+  const odds=(a,b)=>{if(+a>0&&+b>=+a){o.p=+(a/b*100).toPrecision(8);o.od=a+'/'+b}};
+  eat(/(\d+)\s*分の\s*(\d+)/,(m,b,a)=>odds(a,b))||eat(/(\d+)\s*\/\s*(\d+(?:\.\d+)?)/,(m,a,b)=>odds(a,b))||eat(/(\d+(?:\.\d+)?)\s*(?:回|人|個|本)に\s*(\d+)\s*(?:回|人|個|本)/,(m,b,a)=>odds(a,b));
+  eat(new RegExp('(?:目標[はがの:\\s]*)'+D+'\\s*(?:%|パーセント)|'+D+'\\s*(?:%|パーセント)\\s*(?:で|の確率で|くらいで|以上で)?\\s*(?:当て|あて|当たる|引き|ほし|欲し|ゲット)'),(m,a,b)=>{o.q=+(a||b)});
+  eat(new RegExp(D+'\\s*(?:%|パーセント)'),(m,a)=>{if(o.p===undefined)o.p=+a;else if(o.q===undefined)o.q=+a});eat(new RegExp(D+'\\s*(?:%|パーセント)'),(m,a)=>{if(o.q===undefined)o.q=+a});
+  if(o.p===undefined&&o.q!==undefined&&!/目標/.test(s)){o.p=o.q;delete o.q}
+  eat(/(\d+)\s*連\s*(?:を|が|で|x|×)?\s*(\d+)\s*回/i,(m,a,b)=>{o.n=a*b})||eat(/(\d+)\s*(?:回|連)/,(m,a)=>{o.n=+a});if(o.n===undefined&&o.p!==undefined)eat(/(?:^|\s)(\d+)(?=\s|$)/,(m,a)=>{o.n=+a});
+  if(o.n===undefined&&o.y&&o.pr)o.n=Math.floor(o.y/o.pr+1e-9);return o}
+$('tx').addEventListener('input',()=>{const s=$('tx').value;if(!s.trim()){$('got').textContent='';return}const o=rd(s);if(o.p===undefined){$('got').textContent='当たる確率から書いてください（「0.7% 100回」「1/319 200回」など）。';return}
+  const b=o.n===undefined,f=x=>x.toLocaleString('ja-JP',{maximumFractionDigits:4});pk(b?'mode-b':'mode-a');setv('p',o.p);if(b)setv('q',o.q??90);else setv('n',o.n);setv('price',o.pr||'');setv('c',o.c||'');calc();
+  $('got').textContent='読みとり: '+[(o.od?o.od+(String(o.p).length>6?'＝約':'＝'):'')+f(o.p)+'%',b?(o.q??90)+'%で当てる'+(o.q===undefined?'（回数も目標も書いていないので90%）':''):f(o.n)+'回'+(o.y&&o.pr?'（予算'+f(o.y)+'円で引ける回数）':''),o.pr?'1回'+f(o.pr)+'円':o.y?'※予算を使うには「1回300円」も書いてください':'',o.c?'天井'+f(o.c)+'回':''].filter(Boolean).join('・')});
+function top1(){const b=$('rb').textContent!=='—',m=mode();$('t-l').textContent=m==='a'?'1回以上当たる確率':'必要な回数';$('t-n').innerHTML=$('rb').innerHTML;const y=$(m==='a'?'s-cost':'s-ncost').textContent,c=Math.floor(num('c')),n=Math.floor(num('n'));
+  $('t-s').textContent=b?(m==='a'?'1回も当たらない確率 '+$('s-miss').textContent+'・90%で当てるには '+cnt(need(Math.min(1,num('p')/100),.9,c))+(c&&n<c?'・天井まであと'+cnt(c-n):''):'平均では '+$('s-mean').textContent+'で1回')+(y!=='—'?'・お金は'+(m==='a'?cnt(n)+'で':'')+y:''):$('rs').textContent}
+['rb','rs','s-cost','s-ncost','s-mean'].forEach(i=>new MutationObserver(top1).observe($(i),{childList:true}));
 window.btShare=()=>{if($('rb').textContent==='—')return'';
   const p=$('p').value;
   return mode()==='a'?`当たる確率${p}%を${$('n').value}回引くと、1回以上当たる確率は ${$('rb').firstChild.textContent.trim()}\n1回も当たらない確率：${$('s-miss').textContent}`+($('s-cost').textContent!=='—'?`\nかかる金額：${$('s-cost').textContent}`:'')
     :`当たる確率${p}%を${$('q').value}%で当てるには ${$('rb').firstChild.textContent.trim()}`+($('s-ncost').textContent!=='—'?`\nかかる金額：${$('s-ncost').textContent}`:'')};
 if(!$('mode-a').checked&&!$('mode-b').checked)$('mode-a').checked=true;
-calc();
+calc();top1();
 </script>
 <script src="../common.js"></script>
 </body>
