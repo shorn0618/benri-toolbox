@@ -58,24 +58,31 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 .pv{border-radius:12px;border:1px solid var(--line);padding:14px;margin:0 0 10px;line-height:1.6}
 .pv big{display:block;font-size:1.5rem;font-weight:800}
 .ok{color:#047857;font-weight:700}.ng{color:#b91c1c;font-weight:700}
+#dk{position:sticky;top:0;z-index:6;display:flex;gap:8px;align-items:center;background:#fff;border:2px solid #cbd5e1;border-radius:14px;padding:6px 8px 6px 6px;margin:0 0 8px;box-shadow:0 2px 8px #0000001a}#dk[hidden]{display:none}#dk i{flex:none;width:52px;height:46px;border-radius:9px;box-shadow:inset 0 0 0 1px #0002}#dk div{flex:1;min-width:0;line-height:1.3}#dk b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}#dk span{display:block;font-size:.78rem;color:var(--sub);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#dk button{min-height:46px;font-weight:800;white-space:nowrap;padding:6px 12px}
+.opts .ph{display:block!important;width:100%;position:relative;margin-top:10px}.ph input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.ph span{display:flex;align-items:center;justify-content:center;min-height:46px;border:2px dashed #93c5fd;border-radius:12px;background:#eff6ff;color:#1d4ed8;font-weight:700}.ph:focus-within span{outline:3px solid #111827}
+#pc{position:relative;margin-top:8px}#pc canvas#im{display:block;max-width:100%;max-height:46vh;margin:0 auto;border-radius:10px;touch-action:none;cursor:crosshair}#lp{position:absolute;width:96px;height:96px;border-radius:50%;border:4px solid #fff;box-shadow:0 2px 10px #0006;pointer-events:none}#pc .hint{margin:6px 0 0}#mc{display:flex;gap:6px;margin-top:6px}#mc button{flex:1;min-width:0;min-height:46px;padding:0;border-radius:9px;font-size:.66rem;font-weight:700;box-shadow:inset 0 0 0 1px #0002}
+.pal .pc{min-height:36px;padding:3px 11px;font-size:.78rem;font-weight:700;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;margin-left:auto}#sw{scroll-margin-top:76px}@media(max-width:350px){#mc button{font-size:.56rem}}
 </style>
 </head>
 <body>
 <header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
 <main>
 <div class="h1row"><h1>色のコード変換・配色</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
-<p class="lead">色を選ぶかコードを入れると、HEX・RGB・HSLなどに変換します。合う色の組み合わせと、文字の読みやすさ（コントラスト比）もわかります。入力内容は送信されません。</p>
+<p class="lead">色を押すだけで、コードと合う色がわかります。写真から色を取るのも！</p>
 
-<p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
+<div id="dk" hidden><i id="di"></i><div><b id="dh"></b><span id="dr"></span></div><button type="button" id="dc">📋 コピー</button></div>
 <div class="opts">
   <div><div class="lbl"><label for="t">色を選ぶ・コードを入れる</label> <button type="button" class="i" data-tip="左の四角を押すと色を選べます。右の欄にはカラーコードを入れます。「#2563eb」「2563eb」「#abc」「rgb(37,99,235)」「37,99,235」「hsl(221,83%,53%)」「赤」「navy」のような書き方が使えます。" aria-label="説明">i</button></div>
     <div class="pickrow"><input type="color" id="cp" value="#000000" aria-label="色を選ぶ"><input type="text" id="t" placeholder="例: #2563eb・37,99,235・赤" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
-    <div class="dots" id="dots"></div></div>
+    <div class="dots" id="dots"></div>
+    <label class="ph"><input type="file" id="pf" accept="image/*"><span id="pfl">🖼 写真から色を取る</span></label>
+    <div id="pc" hidden><canvas id="im" aria-label="写真。押した所の色を取ります"></canvas><canvas id="lp" width="96" height="96" hidden></canvas><p class="hint">取りたい所を、指でなぞってください。写真はどこにも送りません。</p><div class="lbl" style="margin-top:8px">この写真の主な色 <button type="button" class="i" data-tip="写真の中で広い面積をしめる色を、にた色をまとめながら6つまで出したものです。押すと、その色になります。" aria-label="説明">i</button></div><div id="mc"></div></div></div>
   <div class="sl"><div class="lbl"><label for="h">色あい</label> <button type="button" class="i" data-tip="赤→黄→緑→青→紫→赤と、色の種類を0〜360度の輪で表した数字です（H・色相）。" aria-label="説明">i</button></div><input id="h" type="range" min="0" max="360" value="0"><output id="ho">0°</output></div>
   <div class="sl"><div class="lbl"><label for="s">あざやかさ</label> <button type="button" class="i" data-tip="0%は灰色、100%はいちばんあざやかな色です（S・彩度）。" aria-label="説明">i</button></div><input id="s" type="range" min="0" max="100" value="0"><output id="so">0%</output></div>
   <div class="sl"><div class="lbl"><label for="l">明るさ</label> <button type="button" class="i" data-tip="0%は黒、50%がふつう、100%は白です（L・明度）。" aria-label="説明">i</button></div><input id="l" type="range" min="0" max="100" value="0"><output id="lo">0%</output></div>
 </div>
 <p id="msg" aria-live="polite"></p>
+<p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
 <div class="sw" id="sw">色を選ぶと、ここに出ます</div>
 <div class="res"><div id="codes"></div><div class="hint" id="cm" aria-live="polite" style="color:#047857"></div></div>
 <div class="tools2" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button type="button" class="ghost" id="sv">この色をとっておく</button><button type="button" class="i" data-tip="今の色を12色まで、この端末だけにとっておけます。レポートやスライドで使う色を決めておくと便利です。とっておいた色を押すと、その色に戻せます。" aria-label="説明">i</button></div>
@@ -106,7 +113,7 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 </main>
 <dialog id="howto" class="help">
   <h2>かんたん使い方</h2>
-  <ol><li>四角を押して色を選ぶか、カラーコードを入れます。</li><li>HEXやRGBのコードが出るので、「コピー」で使います。</li><li>合う色を押したり、文字の読みやすさをたしかめたりできます。</li></ol>
+  <ol><li>丸い色を押すか、「写真から色を取る」で、写真の好きな所をなぞります。</li><li>HEXやRGBのコードが出るので、「コピー」で使います。</li><li>合う色を押したり、文字の読みやすさをたしかめたりできます。</li></ol>
   <div class="tips">💡 スマホでは、丸い見本の色から選んで、スライダーで調整すると早いです。</div>
   <button class="close">閉じる</button>
 </dialog>
@@ -141,9 +148,9 @@ function draw(){const R=Math.round;$('ho').textContent=R(H[0])+'°';$('so').text
     ['HSL',C?`hsl(${R(hsl[0])}, ${R(hsl[1])}%, ${R(hsl[2])}%)`:'—','色あい（0〜360）・あざやかさ・明るさで表します。明るさだけ変えたいときに便利です。'],['HSV',C?`${R(hsv[0])}°, ${R(hsv[1])}%, ${R(hsv[2])}%`:'—','色あい・あざやかさ・明るさ（V）で表します。お絵かきアプリでよく使われます（HSBとも言います）。HSLとは、あざやかさと明るさの数え方がちがいます。'],
     ['CMYK',C?k.map(v=>R(v)+'%').join(', '):'—','印刷のインク（シアン・マゼンタ・イエロー・黒）の割合です。計算だけのめやすで、実際の印刷の色とは少しちがいます。']];
   $('codes').innerHTML=codes.map((c,i)=>`<div class="code"><div class="lbl">${c[0]} <button type="button" class="i" data-tip="${c[2]}" aria-label="説明">i</button></div><b>${c[1]}</b><button type="button" class="cpb ghost" data-i="${i}"${C?'':' disabled'}>コピー</button></div>`).join('');
-  const sw=$('sw');if(C){sw.style.background=hx(C);sw.style.color=on(C);sw.textContent=hx(C)}else{sw.style.cssText='';sw.textContent='色を選ぶと、ここに出ます'}
+  const sw=$('sw');$('dk').hidden=!C;if(C){$('di').style.background=hx(C);$('dh').textContent=hx(C);$('dr').textContent='RGB '+C.join(', ')}if(C){sw.style.background=hx(C);sw.style.color=on(C);sw.textContent=hx(C)}else{sw.style.cssText='';sw.textContent='色を選ぶと、ここに出ます'}
   if(C){const [h,s,l]=H,t=(dh,ll)=>hx(hsl2(h+dh,s,ll??l)),P=[['反対の色（補色）','色の輪で真向かいの色です。いちばん目立つ組み合わせなので、強調したい所に少しだけ使います。',[t(0),t(180)]],['となりの色（類似色）','色の輪で30度ずつとなりの色です。落ち着いてまとまった感じになります。',[t(-30),t(0),t(30)]],['3等分の色','色の輪を3等分した色です。にぎやかで元気な感じになります。',[t(0),t(120),t(240)]],['補色のとなり2色','反対の色の、両どなりの2色です。補色より少しやわらかい組み合わせです。',[t(0),t(150),t(210)]],['明るさちがい','色あいは同じで、明るさだけ変えた色です。グラフや表の色分け、背景のうすい色に使えます。',[95,80,65,50,35,20].map(x=>t(0,x))]];
-    $('pals').innerHTML=(s<8?'<p class="hint" style="margin:0 0 8px">白・黒・灰色に近い色なので、反対の色などもほとんど同じ色になります。</p>':'')+P.map(p=>`<div class="pal"><div class="lbl">${p[0]} <button type="button" class="i" data-tip="${p[1]}" aria-label="説明">i</button></div><div class="row2">${p[2].map(c=>`<button type="button" class="c" data-c="${c}" style="background:${c};color:${on(h2r(c))}">${c.slice(1)}</button>`).join('')}</div></div>`).join('')}
+    $('pals').innerHTML=(s<8?'<p class="hint" style="margin:0 0 8px">白・黒・灰色に近い色なので、反対の色などもほとんど同じ色になります。</p>':'')+P.map(p=>`<div class="pal"><div class="lbl">${p[0]} <button type="button" class="i" data-tip="${p[1]}" aria-label="説明">i</button><button type="button" class="pc" data-p="${p[2].join(' ')}">コピー</button></div><div class="row2">${p[2].map(c=>`<button type="button" class="c" data-c="${c}" style="background:${c};color:${on(h2r(c))}">${c.slice(1)}</button>`).join('')}</div></div>`).join('')}
   else $('pals').innerHTML='<p class="hint">色を選ぶと、ここに組み合わせが出ます。</p>';
   con()}
 let fixTo=null;
@@ -163,6 +170,16 @@ $('dots').innerHTML=DOTS.map(c=>`<button type="button" data-c="${c}" style="back
 document.querySelector('main').addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(b){set(h2r(b.dataset.c));if(b.classList.contains('c'))$('sw').scrollIntoView({behavior:'smooth',block:'center'})}});
 $('fix').addEventListener('click',()=>{if(fixTo)set(fixTo)});
 $('codes').addEventListener('click',async e=>{const b=e.target.closest('.cpb');if(!b||!C)return;const v=codes[b.dataset.i];try{await navigator.clipboard.writeText(v[1]);$('cm').textContent=v[0]+' '+v[1]+' をコピーしました'}catch(x){$('cm').textContent='コピーできませんでした'}setTimeout(()=>$('cm').textContent='',2500)});
+// コピー（上の帯・組み合わせ）
+async function cpy(b,t){const o='コピー';let ok=true;try{await navigator.clipboard.writeText(t)}catch(x){ok=false}b.textContent=ok?'✓ コピーしました':'できませんでした';setTimeout(()=>b.textContent=(b.id==='dc'?'📋 ':'')+o,1800)}
+$('dc').addEventListener('click',()=>C&&cpy($('dc'),hx(C)));$('pals').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b)cpy(b,b.dataset.p.split(' ').join('\n'))});
+// 写真から色を取る
+const im=$('im'),ig=im.getContext('2d',{willReadFrequently:true});let px=null;
+function mains(){const d=px.data,M=new Map();for(let i=0;i<d.length;i+=16){if(d[i+3]<128)continue;const k=(d[i]>>4)<<8|(d[i+1]>>4)<<4|d[i+2]>>4,v=M.get(k)||[0,0,0,0];v[0]++;v[1]+=d[i];v[2]+=d[i+1];v[3]+=d[i+2];M.set(k,v)}const G=[];[...M.values()].sort((a,b)=>b[0]-a[0]).forEach(v=>{const c=[1,2,3].map(i=>v[i]/v[0]),g=G.find(x=>Math.hypot(x.c[0]-c[0],x.c[1]-c[1],x.c[2]-c[2])<48);if(g)g.n+=v[0];else if(G.length<40)G.push({c,n:v[0]})});return G.sort((a,b)=>b.n-a.n).slice(0,6).map(g=>hx(g.c))}
+$('pf').addEventListener('change',async()=>{const f=$('pf').files[0];if(!f)return;const u=URL.createObjectURL(f);try{const g=new Image();g.src=u;await g.decode();const k=Math.min(1,900/Math.max(g.naturalWidth,g.naturalHeight));im.width=Math.max(1,Math.round(g.naturalWidth*k));im.height=Math.max(1,Math.round(g.naturalHeight*k));ig.fillStyle='#fff';ig.fillRect(0,0,im.width,im.height);ig.drawImage(g,0,0,im.width,im.height);px=ig.getImageData(0,0,im.width,im.height);$('pc').hidden=false;$('pfl').textContent='🖼 ほかの写真にする';$('msg').textContent='';const m=mains();$('mc').innerHTML=m.map(c=>`<button type="button" data-c="${c}" style="background:${c};color:${on(h2r(c))}">${c}</button>`).join('');if(m[0])set(h2r(m[0]))}catch(e){$('msg').textContent='この写真は読めませんでした。スクリーンショットにしてから、もう一度ためしてください。'}URL.revokeObjectURL(u);$('pf').value=''});
+let pk=false;function pick(e){const r=im.getBoundingClientRect(),x=cl(Math.floor((e.clientX-r.left)/r.width*im.width),0,im.width-1),y=cl(Math.floor((e.clientY-r.top)/r.height*im.height),0,im.height-1);let s=[0,0,0],n=0;for(let j=-1;j<2;j++)for(let i=-1;i<2;i++){const X=x+i,Y=y+j;if(X<0||Y<0||X>=im.width||Y>=im.height)continue;const o=(Y*im.width+X)*4;s=s.map((v,q)=>v+px.data[o+q]);n++}set(s.map(v=>Math.round(v/n)));
+  const l=$('lp'),g=l.getContext('2d'),w=$('pc').getBoundingClientRect(),cx=e.clientX-w.left,cy=e.clientY-w.top;l.hidden=false;l.style.left=cl(cx-52,0,w.width-104)+'px';l.style.top=(cy>120?cy-130:cy+34)+'px';g.imageSmoothingEnabled=false;g.fillStyle='#64748b';g.fillRect(0,0,96,96);g.drawImage(im,x-7.5,y-7.5,16,16,0,0,96,96);g.lineWidth=2;g.strokeStyle='#fff';g.strokeRect(45,45,8,8);g.strokeStyle='#000';g.strokeRect(43,43,12,12)}
+im.addEventListener('pointerdown',e=>{if(!px)return;pk=true;try{im.setPointerCapture(e.pointerId)}catch(x){}pick(e)});im.addEventListener('pointermove',e=>{if(pk)pick(e)});['pointerup','pointercancel'].forEach(k=>im.addEventListener(k,()=>{pk=false;$('lp').hidden=true}));
 const K='benri-iro-kept';let kept=[];try{kept=(JSON.parse(localStorage.getItem(K))||[]).filter(c=>/^#[0-9a-f]{6}$/.test(c)).slice(0,12)}catch(e){}
 function dk(save){if(save)try{localStorage.setItem(K,JSON.stringify(kept))}catch(e){}$('kept').innerHTML=kept.map(c=>`<button type="button" data-c="${c}" style="background:${c}" aria-label="とっておいた色 ${c}"></button>`).join('');$('kd').hidden=!kept.length}
 $('sv').addEventListener('click',()=>{if(!C){$('msg').textContent='先に色を選んでください。';return}const c=hx(C);kept=[c,...kept.filter(x=>x!==c)].slice(0,12);dk(1)});
