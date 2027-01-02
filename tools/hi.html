@@ -55,14 +55,24 @@
 .box i{position:absolute;left:8px;bottom:8px;border:2px solid #94a3b8;border-radius:4px;background:rgba(148,163,184,.15)}
 .box i.nw{border-color:#2563eb;background:rgba(37,99,235,.12)}
 h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.2em 0 .5em}
+main p.lead{margin:0 0 6px}
+.res.top{position:sticky;top:0;z-index:5;background:#eff6ff;border:2px solid #93c5fd;padding:7px 12px 6px;margin:0 0 8px;box-shadow:0 2px 8px #0000000f}
+.res.top .big{font-size:1.55rem;line-height:1.25}.res.top .big.w{font-size:1rem;color:#475569;padding:3px 0}.res.top .sub{margin:2px 0 0;font-size:.85rem;line-height:1.5}.res.top .sub:empty{display:none}.res.top .sub br{display:none}
+.one{margin:0 0 8px}.one .lbl{margin-bottom:3px}.one input{width:100%;box-sizing:border-box;min-height:50px;font-size:1.1rem;border:2px solid #93c5fd;border-radius:12px;padding:8px 12px;background:#fff}
+.one .got{font-size:.82rem;color:#1d4ed8;font-weight:700;margin:3px 2px 0;line-height:1.5}.one .got:empty{display:none}
+.res.top{border-radius:14px}.res.top .big{font-size:1.35rem;font-weight:800;color:#1d4ed8}.res.top .lb{font-size:.85rem;color:var(--sub);font-weight:700}.res.top .sub{color:var(--ink,#1f2328)}
+.res.top .big{font-size:1.3rem}
 </style>
 </head>
 <body>
 <header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
 <main>
 <div class="h1row"><h1>比・縮尺・リサイズの計算</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
-<p class="lead">比例式（A:B＝C:x）、比をかんたんにする・金額を比で分ける、地図の縮尺から実際の距離、画像や紙を同じ比率で拡大・縮小する計算がまとめてできます。計算式つき。入力内容は送信されません。</p>
+<p class="lead">「3:5=12:x」と書くだけで x がわかる！</p>
 
+<div class="res top" aria-live="polite"><div class="lb" id="t-l">答え</div><div class="big" id="t-n">—</div><div class="sub" id="t-s"></div></div>
+<div class="one"><div class="lbl"><label for="tx">1行で書く</label> <button type="button" class="i" data-tip="「3:5=12:x」（xはどこでもOK）、「12:18」で比をかんたんに、「3000円を2:3」で分ける、「1:25000 4cm」で実際の距離、「1920×1080 幅1280」や「50%」でリサイズ、「A4をA3」でコピーの倍率が出ます。" aria-label="説明">i</button></div>
+<input id="tx" data-nosave type="text" autocomplete="off" enterkeyhint="done" maxlength="200" placeholder="例: 3:5=12:x"><div class="got" id="got" aria-live="polite"></div></div>
 <div class="tabs" role="tablist">
   <button type="button" data-t="1" class="on">比例式<br><small>A:B＝C:x のx</small></button>
   <button type="button" data-t="2">比をかんたんに<br><small>比で分ける</small></button>
@@ -147,7 +157,7 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.2em 0 .5e
 </main>
 <dialog id="howto" class="help">
   <h2>かんたん使い方</h2>
-  <ol><li>上のボタンで、比例式・比をかんたんに・地図の縮尺・リサイズを選びます。</li><li>数字を入れます（プリセットのボタンも使えます）。</li><li>答えと計算式が出ます。表の行を押すと、その条件で計算します。</li></ol>
+  <ol><li>「3:5=12:x」「3000円を2:3」「1:25000 4cm」のように書きます。上のボタンで選んで入れてもOKです。</li><li>数字を入れます（プリセットのボタンも使えます）。</li><li>答えと計算式が出ます。表の行を押すと、その条件で計算します。</li></ol>
   <div class="tips">💡 x が左がわにある比例式は、「入れかえる」ボタンで解けます。</div>
   <button class="close">閉じる</button>
 </dialog>
@@ -286,6 +296,28 @@ document.querySelector('main').addEventListener('change',e=>{if(e.target.closest
 // 前回の入力が呼び出されたら、入力のあるタブを開く
 setTimeout(()=>{const P={1:['p-a','p-b','p-c'],2:['r-a','r-b','r-c'],3:['m-n','m-v'],4:['z-w','z-h','z-v']};
   if(!touched(P[1])){for(const t of ['2','3','4'])if(touched(P[t])){show(t);break}}},0);
+const nk=s=>s.normalize('NFKC').replace(/(\d),(?=\d{3}(?!\d))/g,'$1').replace(/(\d+(?:\.\d+)?)万(?:(\d+)千)?(\d+)?/g,(m,a,b,c)=>String(Math.round(a*10000)+(b||0)*1000+(+c||0))).replace(/(\d+(?:\.\d+)?)千円/g,(m,a)=>a*1000+'円').replace(/[、,，。]/g,' ');
+let own=false;const setv=(id,v)=>{const el=$(id);if(el.value===String(v))return;el.value=v;own=true;el.dispatchEvent(new Event('input',{bubbles:true}));if(el.tagName==='SELECT'||el.type==='date')el.dispatchEvent(new Event('change',{bubbles:true}));own=false};
+document.querySelector('main').addEventListener('input',e=>{if(!own&&e.target.id!=='tx'&&e.target.closest('.opts')){$('tx').value='';$('got').textContent=''}});
+const pk=id=>{const el=typeof id==='string'?$(id):id;if(el.checked)return;own=true;el.checked=true;['input','change'].forEach(t=>el.dispatchEvent(new Event(t,{bubbles:true})));own=false};
+function rd(s){let x=nk(s).replace(/＝/g,'=').replace(/[✕×*]/g,'x').replace(/対/g,':').replace(/[?？□]/g,'x'),o={};const eat=(re,f)=>{let h=false;x=x.replace(re,(...a)=>{h=true;f(...a);return' '});return h};const N='(\\d+(?:\\.\\d+)?)',Q='(x|'+N.slice(1,-1)+')';let m=x.match(new RegExp(Q+'\\s*:\\s*'+Q+'\\s*=\\s*'+Q+'\\s*:\\s*'+Q,'i'));
+  if(m){const q=m.slice(1).map(z=>/x/i.test(z)?null:+z),i=q.indexOf(null);if(i<0||q.filter(z=>z===null).length>1){o.bad=1;return o}const[a,b,c,d]=q;o.m='1';o.v=[[d,c,b],[c,d,a],[b,a,d],[a,b,c]][i];o.s=q.map(z=>z===null?'x':f(z,6));return o}
+  m=x.match(/(A[3-5]|B[45]|はがき|L判)[をからにへ\s\->→]*(A[3-5]|B[45]|はがき|L判)/i);if(m){const k=z=>PAPER.findIndex(p=>p[0].replace('写真','')===z.toUpperCase());o.m='4';o.pp=[k(m[1]),k(m[2])];if(o.pp[0]!==o.pp[1]&&Math.min(...o.pp)>=0)return o;o.pp=null}
+  m=x.match(new RegExp(N+'\\s*(?:px|mm|cm)?\\s*x\\s*'+N,'i'));if(m){o.m='4';o.w=+m[1];o.h=+m[2];x=x.replace(m[0],' ');eat(new RegExp('(?:幅|横|よこ)[はがをの:\\s]*'+N),(z,a)=>{o.zm='w';o.z=+a})||eat(new RegExp('(?:高さ|縦|たて)[はがをの:\\s]*'+N),(z,a)=>{o.zm='h';o.z=+a})||eat(new RegExp(N+'\\s*%'),(z,a)=>{o.zm='p';o.z=+a})||eat(new RegExp(N+'\\s*倍'),(z,a)=>{o.zm='p';o.z=a*100})||eat(/半分/,()=>{o.zm='p';o.z=50})||eat(new RegExp(N),(z,a)=>{o.zm='w';o.z=+a});return o}
+  m=x.match(new RegExp('(?<![\\d.])1\\s*[:\\/]\\s*(\\d{2,8})(?![\\d:])'));const L=x.replace(m?m[0]:/^$/,' ').match(new RegExp(N+'\\s*(mm|cm|km|m)(?![a-z])','i'));if(m&&(L||+m[1]>=500||/縮尺|地図|図面/.test(x))){o.m='3';o.n=+m[1];if(L){o.l=+L[1];o.u=L[2].toLowerCase();o.dir=/実際/.test(x)||o.u==='km'||o.u==='m'?'real':'map';if(o.dir==='real'&&o.u==='mm'){o.u='cm';o.l/=10}}return o}
+  m=x.match(new RegExp(N+'\\s*:\\s*'+N+'(?:\\s*:\\s*'+N+')?'));if(m&&!m[3]&&/幅|横|よこ|高さ|縦|たて/.test(x)){const t=x.replace(m[0],' ').match(new RegExp(N));if(t){const a=+m[1],b=+m[2],h=/高さ|縦|たて/.test(x);o.m='1';o.v=h?[b,a,+t[1]]:[a,b,+t[1]];o.s=h?[f(a,6),f(b,6),'x',f(+t[1],6)]:[f(a,6),f(b,6),f(+t[1],6),'x'];return o}}
+  if(m){o.m='2';o.r=m.slice(1).filter(z=>z!==undefined).map(Number);const t=x.replace(m[0],' ').match(new RegExp(N+'\\s*(円)?'));if(t){o.t=+t[1];o.yen=!!t[2]}return o}return o}
+$('tx').addEventListener('input',()=>{const s=$('tx').value;if(!s.trim()){$('got').textContent='';return}const o=rd(s);if(!o.m){$('got').textContent=''+(o.bad?'わからない数を x にして書いてください。例: 3:5=12:x':'「3:5=12:x」「12:18」「1:25000 4cm」のように書いてください。')+'';return}
+  const P={1:['p-a','p-b','p-c'],2:['r-a','r-b','r-c','r-t'],3:['m-v','m-n']};for(const k in P)if(k<o.m)P[k].forEach(i=>setv(i,''));let L;const md=(n,v)=>pk(document.querySelector(`input[name=${n}][value=${v}]`));show(o.m);
+  if(o.m==='1'){['p-a','p-b','p-c'].forEach((i,k)=>setv(i,o.v[k]));L=[o.s[0]+':'+o.s[1]+'＝'+o.s[2]+':'+o.s[3]+(o.s[3]==='x'?'':'（下のらんは、xが右はしに来るように入れかえています）')]}
+  else if(o.m==='2'){['r-a','r-b','r-c'].forEach((i,k)=>setv(i,o.r[k]??''));setv('r-t',o.t??'');if(o.yen&&$('r-u').value==='0')setv('r-u','1');L=[o.r.map(z=>f(z,6)).join(':'),o.t?f(o.t)+(o.yen?'円':'')+'を分ける':'']}
+  else if(o.m==='3'){setv('m-n',o.n);if(o.l!==undefined){md('mdir',o.dir);mUnits();setv('m-u',o.u);setv('m-v',o.l)}else setv('m-v','');L=['縮尺 1:'+f(o.n,0),o.l!==undefined?(o.dir==='map'?'地図の':'実際の')+f(o.l)+o.u:'長さも書いてください（「4cm」など）']}
+  else if(o.pp){const a=PAPER[o.pp[0]],b=PAPER[o.pp[1]];setv('c-f',o.pp[0]);cTable();setv('z-w',a[1]);setv('z-h',a[2]);md('zm','p');setv('z-v',Math.floor(Math.floor(Math.min(b[1]/a[1],b[2]/a[2])*1000+1e-6)/10));L=[a[0]+'を'+b[0]+'にコピー・倍率'+$('z-v').value+'%']}
+  else{setv('z-w',o.w);setv('z-h',o.h);if(o.zm){md('zm',o.zm);setv('z-v',o.z)}else setv('z-v','');L=[f(o.w)+'×'+f(o.h),o.zm?{w:'幅を',h:'高さを',p:'倍率'}[o.zm]+f(o.z)+(o.zm==='p'?'%':'に'):'新しい大きさも書いてください（「幅1280」「50%」など）']}
+  calc();$('got').textContent='読みとり: '+L.filter(Boolean).join('・')});
+document.querySelector('.tabs').addEventListener('click',()=>{$('tx').value='';$('got').textContent=''});
+function top1(){const b=$('r-big').textContent,s=$('r-sub').textContent,d=tab==='2'&&s.match(/を [\d.,:]+ で分けると：([\d.,]+(?: と [\d.,]+)+)/),z=tab==='4'&&s.match(/倍率：([\d.,]+%)/);$('t-l').textContent=d?f(v('r-t'))+'を分けると':$('r-lb').textContent;$('t-n').textContent=d?d[1]:b;$('t-s').textContent=b==='—'?$('msg').textContent:d?'比は '+b:z?'倍率 '+z[1]:''}
+['r-big','r-sub','msg'].forEach(i=>new MutationObserver(top1).observe($(i),{childList:true}));
 window.btShare=()=>{if($('r-big').textContent==='—')return'';const sub=$('r-sub').cloneNode(true);sub.querySelectorAll('.bar,.leg,.box').forEach(x=>x.remove());
   return `${$('r-lb').textContent}：${$('r-big').textContent}\n${sub.innerText||sub.textContent}`+($('r-fx').textContent?'\n'+$('r-fx').textContent:'')};
 show('1');
