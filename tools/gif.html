@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GIFアニメ作成（無料・登録なし）｜写真や動画から動く画像を作る | べんりツール箱</title>
+<meta name="description" content="写真や動画をえらぶだけで、動く画像（GIFアニメ）が作れる無料ツール！速さ、順番、行って帰る動き、文字入れ、大きさもボタンで。スマホだけで完成し、アプリも登録も不要。写真や動画は端末の中だけで処理し、どこにも送りません。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.opts>div{min-width:0}
+main{padding-top:10px}.h1row h1{font-size:1.1rem;white-space:nowrap}main p.lead{margin:0 0 4px;font-size:.84rem;line-height:1.4}.lbl{margin-bottom:4px}[hidden]{display:none!important}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+#app{background:#e8f1fb;color:#1f2328;border-radius:16px;padding:8px;margin:0 -8px 12px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#app button{touch-action:manipulation}#hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:.8rem;font-weight:700;padding:8px 4px 2px}#c{font-size:1.4rem}#t{font-variant-numeric:tabular-nums}
+#ms{text-align:center;font-weight:700;font-size:.86rem;margin:4px 0 6px;min-height:1.5em;line-height:1.5}
+#b3{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}#app #b3 button{background:#fff;color:#1f2328;min-height:50px;font-weight:700;font-size:.82rem;padding:2px}#b3 button:disabled{opacity:.45}#wi{background:#fff;border-radius:14px;padding:12px;text-align:center;display:grid;gap:6px}#wt{font-size:1.2rem}#ws{font-size:.88rem}.r2{display:grid;grid-template-columns:1fr 1fr;gap:6px}#app .r2 button{min-height:50px;font-weight:800}#app #wr{background:#e9eef5;color:#1f2328}
+.sg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;background:#e9eef5;border-radius:12px;padding:3px}#app .sg{background:#cfe0f3}.sg button{min-height:44px;background:transparent;color:#4b5768;font-weight:700;font-size:.86rem;padding:2px}#app .sg button{color:#33506f}#app .sg [aria-pressed=true],.sg [aria-pressed=true]{background:#fff;color:#1f2328;box-shadow:0 1px 4px #0003}
+@media(max-width:350px){.sg button{font-size:.76rem}#hd{font-size:.72rem}#app #b3 button{font-size:.74rem}}
+#pk{display:grid;gap:8px}.big{position:relative;display:grid;place-items:center;gap:6px;min-height:230px;padding:16px;border:3px dashed var(--accent);border-radius:14px;background:#fff;text-align:center;cursor:pointer}.big input,#ad input{position:absolute;width:1px;height:1px;opacity:0}.big b{font-size:1.3rem;background:var(--accent);color:#fff;border-radius:14px;padding:14px 20px}.big small{color:#526071;font-size:.86rem;line-height:1.6}.big:focus-within,#ad:focus-within{outline:3px solid #f59e0b;outline-offset:2px}
+#app .wb{background:#fff;color:#1f2328;min-height:46px;font-weight:700;font-size:.88rem;padding:2px 6px}#app button:disabled{opacity:.4}
+#wr{position:relative;border-radius:10px;overflow:hidden;background:#cbd8e6}#cv{display:block;margin:auto}#pn{position:absolute;right:6px;top:6px;background:#1f2328b0;color:#fff;border-radius:99px;font-size:.74rem;font-weight:700;padding:1px 9px;font-variant-numeric:tabular-nums}
+#sb{display:grid;grid-template-columns:104px 1fr;gap:8px;align-items:center;margin-top:6px}#sb label{display:grid;font-size:.78rem;font-weight:700;color:#33506f;min-width:0}#sb input{width:100%;min-width:0;height:30px}#sb i{font-style:normal;display:flex;justify-content:space-between;font-weight:500;font-size:.72rem}
+#st{display:flex;gap:5px;overflow-x:auto;padding:4px 3px}#app #st button{position:relative;flex:none;width:54px;height:54px;min-height:0;padding:0;border-radius:8px;overflow:hidden;background:#fff}#st canvas{display:block}#st span{position:absolute;left:2px;bottom:2px;background:#1f2328b0;color:#fff;font-size:.66rem;font-weight:700;border-radius:5px;padding:0 5px;line-height:1.5}#st [aria-pressed=true]{outline:3px solid #ea580c;outline-offset:-1px}
+#br{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}#br #mk{grid-column:1/-1;min-height:40px}#hn{margin:2px;font-size:.8rem;color:#33506f}
+.r3{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:5px;margin-top:6px}#ad{position:relative;display:grid;place-items:center;min-height:46px;border-radius:8px;background:#fff;color:var(--accent);border:2px solid var(--accent);font-weight:800;font-size:.86rem;cursor:pointer;white-space:nowrap}#ad.off{opacity:.4;pointer-events:none}
+#mg,#rz .r2 button{width:100%;min-height:54px;font-weight:800;font-size:1.02rem}#mg{position:sticky;bottom:calc(8px + env(safe-area-inset-bottom));z-index:5;box-shadow:0 4px 14px #0003;margin-bottom:12px}#rz{background:var(--card);border:2px solid #93c5fd;border-radius:14px;padding:10px;margin-bottom:12px;scroll-margin-bottom:12px}#rz p{margin:0 0 6px;font-size:.86rem;line-height:1.5}#ri{display:block;margin:0 auto 8px;max-width:100%;max-height:300px;border-radius:8px;-webkit-touch-callout:default}#sd{background:#fff;color:var(--accent);border:2px solid var(--accent)}
+#vd{display:block;width:100%;max-height:300px;background:#000;border-radius:10px}#vp{display:grid;gap:8px}#vp input{width:100%}#vp p{margin:0;text-align:center;font-weight:800}#vp .r2 button{min-height:50px}#vp #vx{background:#fff;color:#1f2328}
+#ms.ng{color:#b42318}#ms:empty{display:none}#tx{width:100%;font-size:16px;margin-bottom:6px}.opts .sg button{font-size:.82rem}@media(max-width:350px){.opts .sg button{font-size:.72rem}#app .wb{font-size:.76rem}.big b{font-size:1.08rem}}
+.guide table{width:100%;border-collapse:collapse;font-size:.9rem}.guide th,.guide td{border:1px solid var(--line);padding:6px 8px;text-align:left}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>GIFアニメ作成</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">写真や動画をえらぶだけで、動く画像に！どこにも送りません。</p>
+<div id="app"><div id="pk"><label class="big"><input type="file" id="fi" accept="image/*,video/*" multiple><b>🖼 写真か動画をえらぶ</b><small>写真は2〜60枚、えらんだ順に動きます。<br>動画なら1本。どこにも送りません。</small></label><button type="button" id="mh" class="wb">見本の絵で試す</button><button type="button" id="un0" class="wb" hidden>↩ さっきの写真にもどす</button></div>
+<div id="vp" hidden><video id="vd" muted playsinline preload="auto"></video><p id="vt"></p><label class="vh" for="vs">はじめる所</label><input type="range" id="vs" min="0" max="1" step="0.1" value="0"><div id="vk" class="sg" role="group" aria-label="長さ"><button type="button" data-v="1">1秒</button><button type="button" data-v="2">2秒</button><button type="button" data-v="3">3秒</button><button type="button" data-v="6">6秒</button></div><div class="r2"><button type="button" id="vx">やめる</button><button type="button" id="vg">この部分を使う</button></div></div>
+<div id="ed" hidden><div id="wr"><canvas id="cv" role="img" aria-label="動きの見本"></canvas><span id="pn"></span></div>
+<div id="sb"><button type="button" id="pl" class="wb"></button><label for="sp"><span id="sl"></span><input type="range" id="sp" min="0" max="100"><i><span>ゆっくり</span><span>はやい</span></i></label></div>
+<div id="st" role="group" aria-label="写真のならび"></div><p id="hn">写真を押すと、順番を変える・消すができます。</p><div id="br" hidden><button type="button" id="mvl" class="wb">◀ 前へ</button><button type="button" id="mvr" class="wb">後ろへ ▶</button><button type="button" id="dup" class="wb">2つに</button><button type="button" id="del" class="wb">🗑 消す</button><button type="button" id="mk" class="wb">全体を1枚おきにへらす（軽くなる）</button></div>
+<div class="r3"><label id="ad"><input type="file" id="f2" accept="image/*,video/*" multiple><b>＋ 足す（<span id="ct"></span>）</b></label><button type="button" id="un" class="wb">↩ もどす</button><button type="button" id="nw" class="wb">はじめから</button></div></div><p id="ms" role="status"></p></div>
+<div id="fin" hidden><button type="button" id="mg"></button><div id="rz" hidden><p><b>できました！</b> <span id="rn"></span></p><img id="ri" alt="できたGIFアニメ"><p>iPhoneは、上の絵を長押しして「写真に保存」もできます。</p><p id="rh" hidden>少し重めです。「大きさ」を小さくするか、写真の数をへらすと軽くなります。</p><div class="r2"><button type="button" id="sv">💾 保存する</button><button type="button" id="sd">📤 送る・共有</button></div></div>
+<div class="opts"><div><div class="lbl">動き方 <button type="button" class="i" data-tip="「行って帰る」は、最後まで行ったら、はじめにもどるように逆に動きます。つなぎ目がなめらかになります。" aria-label="説明">i</button></div><div id="md" class="sg" role="group"><button type="button" data-v="n">ふつう</button><button type="button" data-v="b">行って帰る</button><button type="button" data-v="r">逆から</button></div></div><div><div class="lbl">文字を入れる（なくてもOK） <button type="button" class="i" data-tip="全部の写真に、同じ文字が入ります。長いときは、自動で小さくなります。" aria-label="説明">i</button></div><input id="tx" data-nosave type="text" maxlength="30" autocomplete="off" aria-label="入れる文字" placeholder="例: おつかれさま！"><div id="tp" class="sg" role="group"><button type="button" data-v="t">上に</button><button type="button" data-v="b">下に</button></div></div><div><div class="lbl">大きさ <button type="button" class="i" data-tip="長いほうの長さ（ピクセル）です。小さいほど軽くなり、送りやすくなります。もとの写真より大きくはなりません（形が「写真のまま」のとき）。" aria-label="説明">i</button></div><div id="sz" class="sg" role="group"><button type="button" data-v="240">240</button><button type="button" data-v="360">360</button><button type="button" data-v="480">480</button><button type="button" data-v="640">640</button></div></div><div><div class="lbl">形 <button type="button" class="i" data-tip="「写真のまま」は、1枚目の写真と同じ形です。" aria-label="説明">i</button></div><div id="sh" class="sg" role="group"><button type="button" data-v="0">写真のまま</button><button type="button" data-v="1">正方形</button><button type="button" data-v="4:5">たて</button><button type="button" data-v="16:9">よこ</button></div></div><div><div class="lbl">形がちがう写真 <button type="button" class="i" data-tip="「うめる」は、はしを切ってわくいっぱいに。「全部入れる」は、切らずに入れて、あいた所に色をつけます。" aria-label="説明">i</button></div><div id="ft" class="sg" role="group"><button type="button" data-v="c">うめる</button><button type="button" data-v="f">全部入れる</button></div><div id="d-bg" style="margin-top:6px"><div id="bg" class="sg" role="group"><button type="button" data-v="w">あいた所は白</button><button type="button" data-v="k">黒</button></div></div></div><div><div class="lbl">くり返し <button type="button" class="i" data-tip="「ずっと」は、止まらずにくり返します。「1回」は、最後の写真で止まります。" aria-label="説明">i</button></div><div id="lp" class="sg" role="group"><button type="button" data-v="1">ずっと</button><button type="button" data-v="0">1回だけ</button></div></div><div><div class="lbl">色 <button type="button" class="i" data-tip="GIFは1枚に256色までの形式です。「なめらか」は細かい点をまぜて空や肌をきれいに見せます。「軽い」は点をまぜず、ファイルが小さくなります。" aria-label="説明">i</button></div><div id="dz" class="sg" role="group"><button type="button" data-v="1">なめらか</button><button type="button" data-v="0">軽い</button></div></div></div></div>
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>写真が、動きだす</h2>
+<p>ジャンプの前と、とんだ瞬間と、着地。れんしゃした3枚をえらぶだけで、友だちが何度でも空にとび上がります。ねこのあくび、ケーキができるまで、サークルの集合写真の変顔。1枚では伝わらない「あの感じ」が、<mark class="t">GIFアニメ</mark>（動く画像）になります。アプリも登録もいりません。</p>
+<h2>作り方</h2>
+<ol><li><b>写真か動画をえらぶ</b>。写真はえらんだ順にならびます。動画は、使う所と長さ（1〜6秒）をえらびます</li><li>見本が動くので、<b>「ゆっくり〜はやい」</b>で速さを決めます</li><li><b>「GIFを作る」</b>を押して、保存するか、そのまま送ります</li></ol>
+<p>写真を押すと、順番を変える・同じ写真を2つにする・消すができます。<b>「2つに」</b>にすると、その場面だけ長く止まって見えます。まちがえても<b>もどす</b>で元どおりです。</p>
+<h2>速さのめやす</h2>
+<table><tr><th>作りたいもの</th><th>1枚の時間</th></tr><tr><td>れんしゃ・コマ撮り・動画</td><td>0.08〜0.15秒</td></tr><tr><td>変顔や表情の切りかえ</td><td>0.3〜0.5秒</td></tr><tr><td>旅行の写真を順番に見せる</td><td>1〜2秒</td></tr><tr><td>作り方・手順の説明</td><td>1.5〜2秒</td></tr></table>
+<h2>きれいに、軽く作るコツ</h2>
+<ul><li><b>スマホを動かさずに撮る</b>。まわりが止まっていると、動く所が目立ち、ファイルも軽くなります（変わらない所は書かないしくみです）</li><li><b>「行って帰る」</b>にすると、少ない枚数でもなめらかにくり返します</li><li><mark class="k">重いときは、まず「大きさ」を360か240に。</mark>それでも重ければ、写真の数をへらします</li></ul>
+<h2>知っておいてほしいこと</h2>
+<p>GIFは1枚に256色までの古い形式なので、もとの写真より色が少しあらくなります。音は入りません。アプリによっては、GIFを送ると止まった画像や動画に変わることがあります。そのときは「ファイル」として送ると、動くまま届くことが多いです。</p>
+<p>写真と動画は端末の中だけで処理し、どこにも送りません。ページを閉じると、ならべた写真は消えます（速さや大きさは覚えています）。写真を1枚にまとめたいときは<a href="collage.html">写真をならべて1枚に</a>、顔をかくしたいときは<a href="kakou.html">写真のモザイク・文字入れ</a>、軽くしたいときは<a href="gazou.html">画像のサイズ変更・圧縮</a>もどうぞ。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>「写真か動画をえらぶ」を押して、2枚以上の写真か、動画を1本えらびます。</li><li>動く見本を見ながら、速さを決めます。</li><li>「GIFを作る」を押して、保存するか送ります。</li></ol>
+  <div class="tips">💡 重くて送れないときは、「大きさ」を360や240にして作りなおします。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+/* ---- GIFを書く部品（自作）。GifW(幅,高さ,くり返し) → add(RGBA,1/100秒) → end() ---- */
+function GifW(W,H,loop,dith){const N=W*H,out=[];let buf=new Uint8Array(1<<16),n=0;const b=v=>{if(n===buf.length){out.push(buf);buf=new Uint8Array(1<<16);n=0}buf[n++]=v},w16=v=>{b(v&255);b(v>>8&255)},str=s=>{for(let i=0;i<s.length;i++)b(s.charCodeAt(i))};
+  str('GIF89a');w16(W);w16(H);b(0x70);b(0);b(0);if(loop){b(0x21);b(0xff);b(11);str('NETSCAPE2.0');b(3);b(1);w16(0);b(0)}
+  const shown=new Int32Array(N).fill(-1),cnt=new Uint32Array(32768),lut=new Int16Array(32768),idx=new Uint8Array(N),tab=new Int32Array(1<<20);let gen=0;
+  const BY=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5].map(v=>(v-7.5)*1.1);
+  /* 色を255色に減らす（中央値で分ける） */
+  function palette(px,need){cnt.fill(0);for(let i=0;i<N;i++)if(need[i])cnt[(px[i*4]>>3)<<10|(px[i*4+1]>>3)<<5|px[i*4+2]>>3]++;const L=[];for(let i=0;i<32768;i++)if(cnt[i])L.push(i);
+    const S=[10,5,0],box=a=>{let s=0,best=0,ax=0;for(const c of a)s+=cnt[c];for(let k=0;k<3;k++){let lo=31,hi=0;for(const c of a){const v=c>>S[k]&31;if(v<lo)lo=v;if(v>hi)hi=v}const r=(hi-lo)*[.9,1.1,.7][k];if(r>best){best=r;ax=k}}return{a,s,r:best,ax}};
+    let B=L.length?[box(L)]:[];while(B.length<255){let bi=-1,bv=0;B.forEach((x,i)=>{const v=x.r*(B.length<128?Math.sqrt(x.s):1+Math.log(x.s));if(x.r>0&&v>bv){bv=v;bi=i}});if(bi<0)break;const x=B[bi],s=S[x.ax];x.a.sort((p,q)=>(p>>s&31)-(q>>s&31));let t=0,k=0;while(k<x.a.length-1&&t+cnt[x.a[k]]<=x.s/2)t+=cnt[x.a[k++]];k=Math.max(1,k);B.splice(bi,1,box(x.a.slice(0,k)),box(x.a.slice(k)))}
+    return B.map(x=>{let r=0,g=0,u=0;for(const c of x.a){const m=cnt[c];r+=(c>>10)*m;g+=(c>>5&31)*m;u+=(c&31)*m}return[r,g,u].map(v=>Math.round(v/x.s*255/31))})}
+  function near(P,r,g,u){let m=1e9,k=0;for(let i=0;i<P.length;i++){const p=P[i],a=p[0]-r,c=p[1]-g,d=p[2]-u,e=a*a*3+c*c*4+d*d*2;if(e<m){m=e;k=i}}return k}
+  function lzw(x0,y0,w,h){let cs=9,next=258,bits=0,nb=0,sub=[];const flush=()=>{if(sub.length){b(sub.length);for(const v of sub)b(v);sub=[]}},emit=c=>{bits|=c<<nb;nb+=cs;while(nb>=8){sub.push(bits&255);bits>>>=8;nb-=8;if(sub.length===255)flush()}};b(8);gen++;emit(256);let cur=-1;
+    for(let y=0;y<h;y++)for(let x=0;x<w;x++){const v=idx[(y0+y)*W+x0+x];if(cur<0){cur=v;continue}const t=cur<<8|v,e=tab[t];if(e>>>12===gen){cur=e&4095;continue}emit(cur);if(next<4096){tab[t]=gen<<12|next;if(next===1<<cs&&cs<12)cs++;next++}else{emit(256);gen++;cs=9;next=258}cur=v}
+    emit(cur);emit(257);if(nb)sub.push(bits&255);flush();b(0);if(gen>5e5){tab.fill(0);gen=0}}
+  const need=new Uint8Array(N);
+  return{add(px,cs){let x0=W,y0=H,x1=-1,y1=-1;/* 前のこまと同じ所は書かない（軽くなる） */
+      for(let i=0;i<N;i++){const s=shown[i],o=i*4;if(s>=0&&Math.abs((s>>16)-px[o])+Math.abs((s>>8&255)-px[o+1])+Math.abs((s&255)-px[o+2])<(dith?26:30)){need[i]=0;continue}need[i]=1;const x=i%W,y=i/W|0;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
+      if(x1<0){x0=y0=x1=y1=0}const P=palette(px,need);if(!P.length)P.push([0,0,0]);lut.fill(-1);const c8=v=>v<0?0:v>255?255:v;
+      for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const i=y*W+x;if(!need[i]){idx[i]=255;continue}const d=dith?BY[(y&3)<<2|x&3]:0,o=i*4,r=c8(px[o]+d),g=c8(px[o+1]+d),u=c8(px[o+2]+d),k=(r>>3)<<10|(g>>3)<<5|u>>3;let q=lut[k];if(q<0)q=lut[k]=near(P,r,g,u);idx[i]=q;/* くらべるときは、もとの色 */shown[i]=px[o]<<16|px[o+1]<<8|px[o+2]}
+      b(0x21);b(0xf9);b(4);b(1<<2|1);w16(Math.max(2,Math.round(cs)));b(255);b(0);b(0x2c);w16(x0);w16(y0);w16(x1-x0+1);w16(y1-y0+1);b(0x87);for(let i=0;i<256;i++){const p=P[i]||[0,0,0];b(p[0]);b(p[1]);b(p[2])}lzw(x0,y0,x1-x0+1,y1-y0+1)},
+    end(){b(0x3b);out.push(buf.slice(0,n));return new Blob(out,{type:'image/gif'})}}}
+const $=id=>document.getElementById(id),KEY='benri-gif-v1',MAXF=60,SRC=720;
+const pick=(v,a,d)=>a.includes(v)?v:d;let st={sp:50,sz:480,md:'n',sh:'0',ft:'c',bg:'w',lp:1,dz:1,tp:'b'};
+try{const v=JSON.parse(localStorage.getItem(KEY));if(v)st={sp:v.sp>=5&&v.sp<=200?+v.sp:50,sz:pick(v.sz,[240,360,480,640],480),md:pick(v.md,['n','b','r'],'n'),sh:pick(v.sh,['0','1','4:5','16:9'],'0'),ft:pick(v.ft,['c','f'],'c'),bg:pick(v.bg,['w','k'],'w'),lp:v.lp?1:0,dz:v.dz?1:0,tp:pick(v.tp,['t','b'],'b')}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+let FR=[],sel=-1,busy=false,un=null,pos=0,last=0,play=true,out=null,url='',stop=false,VID=null,keepSp=0;
+const say=(t,ng)=>{$('ms').textContent=t;$('ms').className=ng?'ng':''};
+const mkc=(w,h)=>{const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c};
+function shrink(im,w,h,L){const k=Math.min(1,L/Math.max(w,h));let c=im,cw=w,ch=h;while(cw*.5>w*k){const d=mkc(cw/2,ch/2),g=d.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(c,0,0,d.width,d.height);c=d;cw=d.width;ch=d.height}const d=mkc(w*k,h*k),g=d.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(c,0,0,d.width,d.height);return d}
+/* 出す順番。行って帰るときは、はしを2回出さない */
+function order(n,m){const a=Array.from({length:n},(_,i)=>i);return m==='r'?a.reverse():m==='b'&&n>2?a.concat(a.slice(1,-1).reverse()):a}
+function dim(L){const c=FR[0],r=st.sh==='0'?c.width/c.height:st.sh==='1'?1:st.sh==='4:5'?.8:16/9;const k=st.sh==='0'?Math.min(L,Math.max(c.width,c.height)):L;let w=r>=1?k:k*r,h=r>=1?k/r:k;return[Math.max(2,Math.round(w)),Math.max(2,Math.round(h))]}
+function paint(g,c,W,H){g.fillStyle=st.bg==='k'?'#000':'#fff';g.fillRect(0,0,W,H);g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';const k=(st.ft==='c'?Math.max:Math.min)(W/c.width,H/c.height),w=c.width*k,h=c.height*k;g.drawImage(c,(W-w)/2,(H-h)/2,w,h);
+  const t=$('tx').value.trim();if(!t)return;let f=Math.round(Math.min(W,H)*.13);const F=()=>g.font=`800 ${f}px -apple-system,"Hiragino Sans","Noto Sans JP",sans-serif`;F();const w0=g.measureText(t).width;if(w0>W*.92){f=Math.max(8,Math.floor(f*W*.92/w0));F()}g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';const y=st.tp==='t'?f*.85:H-f*.85;g.lineWidth=f*.22;g.strokeStyle='#000';g.strokeText(t,W/2,y);g.fillStyle='#fff';g.fillText(t,W/2,y)}
+const cv=$('cv');
+function view(){if(!FR.length)return;const O=order(FR.length,st.md),[w,h]=dim(480);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}const mh=Math.max(170,Math.min(innerHeight*.4,420)),bw=$('wr').clientWidth,s=Math.min(bw/w,mh/h);cv.style.width=w*s+'px';cv.style.height=h*s+'px';const i=!play&&sel>=0?sel:O[pos%O.length];paint(cv.getContext('2d'),FR[i],w,h);$('pn').textContent=`${i+1} / ${FR.length}`}
+function loop(t){requestAnimationFrame(loop);if(!FR.length||!play||busy||document.hidden)return;if(t-last>=st.sp*10){last=t;const n=order(FR.length,st.md).length;pos=(pos+1)%n;view()}}requestAnimationFrame(loop);
+const sec=cs=>{const v=Math.round(cs)/100;return v>=10?Math.round(v)+'秒':String(+v.toFixed(v<1?2:1))+'秒'};
+function ui(){const S=(id,v)=>$(id).querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===String(v)));for(const k of['sz','md','sh','ft','bg','lp','dz','tp'])S(k,st[k]);$('d-bg').hidden=st.ft!=='f';
+  const n=FR.length;$('pk').hidden=!!n;$('ed').hidden=!n;$('fin').hidden=!n;$('un0').hidden=!un||!!n;if(!n)return;const O=order(n,st.md).length;$('sp').value=-Math.round(Math.log(st.sp/200)/Math.log(40)*100);$('sl').textContent=`1枚 ${sec(st.sp)}・全部で ${sec(st.sp*O)}`;$('ct').textContent=n+'枚';
+  $('pl').textContent=play?'⏸ とめる':'▶ 動かす';$('un').hidden=!un;const one=sel>=0;$('br').hidden=!one;$('hn').hidden=one;if(one){$('mvl').disabled=sel===0;$('mvr').disabled=sel===n-1;$('dup').disabled=n>=MAXF;$('mk').hidden=n<2}
+  $('ad').classList.toggle('off',n>=MAXF);$('mg').textContent=out?'もう1回作る':'🎬 GIFを作る';$('mg').hidden=!!out&&!busy;$('tp').hidden=!$('tx').value.trim()}
+function strip(){const b=$('st');b.innerHTML='';FR.forEach((c,i)=>{const e=document.createElement('button');e.type='button';e.dataset.i=i;e.setAttribute('aria-label',(i+1)+'枚目');e.setAttribute('aria-pressed',i===sel);const t=mkc(54,54),g=t.getContext('2d'),k=Math.max(54/c.width,54/c.height);g.drawImage(c,(54-c.width*k)/2,(54-c.height*k)/2,c.width*k,c.height*k);const s=document.createElement('span');s.textContent=i+1;e.append(t,s);b.append(e)})}
+function old(){if(out){out=null;$('rz').hidden=true;if(url)URL.revokeObjectURL(url);url=''}}
+const after=s=>{old();save();if(s)strip();view();ui()};
+const snap=()=>{un={f:FR.slice(),s:sel}};
+/* ---- 読みこみ ---- */
+async function files(fs){fs=[...fs];if(!fs.length||busy)return;const v=fs.find(f=>f.type.startsWith('video/')||/\.(mp4|mov|m4v|webm)$/i.test(f.name));if(v&&!fs.some(f=>f.type.startsWith('image/')))return video(v);
+  fs=fs.filter(f=>f.type.startsWith('image/')||/\.(heic|heif|jpe?g|png|webp|gif|bmp|avif)$/i.test(f.name));if(!fs.length)return say('写真か動画のファイルをえらんでください。',1);busy=true;say('読みこんでいます…');const first=!FR.length,room=MAXF-FR.length;let ng=0,heic=0;const add=[];
+  for(const f of fs.slice(0,room)){const u=URL.createObjectURL(f),im=new Image();im.src=u;const ok=await new Promise(r=>{im.onload=()=>r(im.naturalWidth>0);im.onerror=()=>r(false)});if(ok)add.push(shrink(im,im.naturalWidth,im.naturalHeight,SRC));else{ng++;if(/hei[cf]/i.test(f.name+f.type))heic++}URL.revokeObjectURL(u)}
+  busy=false;if(add.length){snap();if(first)un=null;FR=FR.concat(add);if(first&&keepSp){st.sp=keepSp;keepSp=0}}const m=[];if(ng)m.push(heic?'HEICの写真は、このブラウザでは開けませんでした。iPhoneのSafariで開くか、JPEGにしてから使ってください。':ng+'枚は開けませんでした。');if(fs.length>room)m.push(`${MAXF}枚までなので、残りは入れていません。`);if(v)m.push('動画は入れていません。動画だけをえらぶと、動画からも作れます。');if(add.length&&FR.length===1)m.push('「＋ 写真を足す」で、2枚目を入れると動きます。');say(m.join(' '),1);after(1);if(first&&FR.length)top0()}
+const top0=()=>scrollTo({top:Math.max(0,$('app').getBoundingClientRect().top+scrollY-8)});
+const wait=(el,ev,ms)=>new Promise((r,j)=>{const t=setTimeout(()=>{el.removeEventListener(ev,f);j(new Error('time'))},ms),f=()=>{clearTimeout(t);r()};el.addEventListener(ev,f,{once:true})});
+/* 動画: まずどこを使うかをえらぶ */
+async function video(f){const v=$('vd');closeV();VID=URL.createObjectURL(f);v.src=VID;$('pk').hidden=true;$('ed').hidden=true;$('fin').hidden=true;$('vp').hidden=false;say('動画を開いています…');
+  try{const w=wait(v,'loadeddata',9000);v.load();await w;if(!isFinite(v.duration)||!v.videoWidth)throw 0;try{await v.play();v.pause()}catch(e){}$('vs').max=Math.max(0,v.duration-.5).toFixed(1);$('vs').value=0;v.currentTime=0;vlab();say('');top0()}catch(e){closeV();say('この動画は開けませんでした。スマホで撮った動画（MP4・MOV）で試してください。',1);ui()}}
+function closeV(){const v=$('vd');v.pause();v.removeAttribute('src');if(VID)URL.revokeObjectURL(VID);VID=null;$('vp').hidden=true}
+let vl=3;const vlab=()=>{const a=+$('vs').value,v=$('vd');$('vt').textContent=`${a.toFixed(1)}秒 〜 ${Math.min(v.duration||0,a+vl).toFixed(1)}秒`;$('vk').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===vl))};
+$('vs').oninput=()=>{vlab();$('vd').currentTime=+$('vs').value};$('vk').onclick=e=>{const b=e.target.closest('button');if(b){vl=+b.dataset.v;vlab()}};$('vx').onclick=()=>{if(busy){stop=true;return}closeV();say('');ui()};
+$('vg').onclick=async()=>{if(busy)return;const v=$('vd'),a=+$('vs').value,len=Math.min(vl,v.duration-a),fps=vl>4?8:10,n=Math.max(2,Math.min(MAXF-FR.length,Math.floor(len*fps))),L=[];if(MAXF-FR.length<2)return say('もういっぱいです。',1);busy=true;stop=false;v.pause();
+  try{for(let i=0;i<n&&!stop;i++){$('vg').textContent=`取り出しています ${i+1}/${n}`;const t=Math.min(v.duration-.02,a+i/fps+.001);if(Math.abs(v.currentTime-t)>.0005){const w=wait(v,'seeked',5000);v.currentTime=t;await w}L.push(shrink(v,v.videoWidth,v.videoHeight,SRC*.9))}}catch(e){}
+  busy=false;$('vg').textContent='この部分を使う';if(stop){stop=false;return say('やめました。')}if(L.length<2)return say('動画から絵を取り出せませんでした。べつの動画で試してください。',1);const first=!FR.length;snap();if(first)un=null;FR=FR.concat(L);if(first){keepSp=keepSp||st.sp;st.sp=Math.round(100/fps)}closeV();say(L.length<n?'とちゅうまで取り出せました。':'');sel=-1;play=true;after(1);top0()};
+function demo(){const a=[];for(let i=0;i<12;i++){const c=mkc(480,360),g=c.getContext('2d'),t=i/12*Math.PI*2,y=Math.abs(Math.cos(t/2*2))*150;const s=g.createLinearGradient(0,0,0,360);s.addColorStop(0,'#7dd3fc');s.addColorStop(1,'#fef9c3');g.fillStyle=s;g.fillRect(0,0,480,360);g.fillStyle='#86efac';g.fillRect(0,300,480,60);g.fillStyle='#0003';g.beginPath();g.ellipse(240,312,70-y*.25,12-y*.03,0,0,7);g.fill();g.save();g.translate(240,258-y);g.rotate(t);g.fillStyle='#f97316';g.beginPath();g.arc(0,0,52,0,7);g.fill();g.strokeStyle='#fff';g.lineWidth=9;g.beginPath();g.moveTo(-50,0);g.lineTo(50,0);g.moveTo(0,-50);g.lineTo(0,50);g.stroke();g.restore();a.push(c)}FR=a;un=null;keepSp=keepSp||st.sp;st.sp=8;after(1);top0()}
+/* ---- 作る ---- */
+async function make(){if(busy){stop=true;return}if(!FR.length)return;busy=true;stop=false;old();say('');const O=order(FR.length,st.md),[W,H]=dim(st.sz),c=mkc(W,H),g=c.getContext('2d',{willReadFrequently:true}),E=GifW(W,H,st.lp,st.dz);$('mg').hidden=false;let ok=true;
+  try{for(let i=0;i<O.length;i++){if(stop){ok=false;break}$('mg').textContent=`作っています ${i+1}/${O.length}（押すとやめる）`;await new Promise(r=>setTimeout(r,0));paint(g,FR[O[i]],W,H);E.add(g.getImageData(0,0,W,H).data,st.sp)}}catch(e){ok=false;say('作れませんでした。大きさを小さくして、もう一度試してください。',1)}
+  busy=false;if(!ok){if(stop)say('やめました。');stop=false;return ui()}out=E.end();url=URL.createObjectURL(out);$('ri').src=url;const mb=out.size/1048576;$('rn').textContent=`${W}×${H}・${mb>=1?mb.toFixed(1)+'MB':Math.ceil(out.size/1024)+'KB'}・${O.length}こま`;$('rh').hidden=mb<5;$('rz').hidden=false;ui();$('rz').scrollIntoView({block:'nearest',behavior:'smooth'})}
+const name=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return`gif-${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}.gif`};
+$('sv').onclick=()=>{if(!out)return;const a=document.createElement('a');a.href=url;a.download=name();a.click()};
+$('sd').onclick=async()=>{if(!out)return;const f=new File([out],name(),{type:'image/gif'});if(navigator.canShare&&navigator.canShare({files:[f]}))try{await navigator.share({files:[f]})}catch(e){if(e.name!=='AbortError')say('送れませんでした。「保存する」を使ってください。',1)}else say('このブラウザでは直接送れません。「保存する」を使ってください。',1)};
+/* ---- 操作 ---- */
+for(const k of['fi','f2'])$(k).onchange=e=>{const f=[...e.target.files];e.target.value='';files(f)};$('mh').onclick=demo;$('mg').onclick=make;
+$('sp').oninput=e=>{st.sp=Math.round(200*Math.pow(40,-e.target.value/100));keepSp=0;after()};
+for(const k of['sz','md','sh','ft','bg','lp','dz','tp'])$(k).onclick=e=>{const b=e.target.closest('[data-v]');if(!b||busy)return;const v=b.dataset.v;st[k]=typeof st[k]==='number'?+v:v;if(k==='md')pos=0;after()};
+$('tx').oninput=()=>{if(!busy)after()};
+$('pl').onclick=()=>{play=!play;if(play)sel=-1;after0();view()};const after0=()=>{$('st').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===sel));ui()};
+$('st').onclick=e=>{const b=e.target.closest('button');if(!b||busy)return;const i=+b.dataset.i;if(sel===i){sel=-1;play=true}else{sel=i;play=false}after0();view()};
+const ed=f=>()=>{if(busy||sel<0)return;snap();f();after(1);const b=$('st').children[sel];if(b)b.scrollIntoView({block:'nearest',inline:'nearest'})};
+$('mvl').onclick=ed(()=>{[FR[sel-1],FR[sel]]=[FR[sel],FR[sel-1]];sel--});$('mvr').onclick=ed(()=>{[FR[sel+1],FR[sel]]=[FR[sel],FR[sel+1]];sel++});$('dup').onclick=ed(()=>{FR.splice(sel,0,FR[sel]);sel++});
+$('del').onclick=ed(()=>{FR.splice(sel,1);sel=-1;play=true;pos=0});$('un').onclick=()=>{if(!un||busy)return;FR=un.f;sel=un.s;play=sel<0;un=null;pos=0;after(1)};
+$('mk').onclick=ed(()=>{FR=FR.filter((_,i)=>i%2===0);st.sp=Math.min(200,st.sp*2);sel=-1;play=true;pos=0});
+$('nw').onclick=()=>{if(busy)return;snap();FR=[];sel=-1;play=true;pos=0;old();say('');if(keepSp){st.sp=keepSp;keepSp=0}ui()};
+$('un0').onclick=()=>{if(!un)return;FR=un.f;un=null;after(1)};
+addEventListener('resize',view);ui();
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
