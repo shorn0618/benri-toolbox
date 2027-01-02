@@ -986,7 +986,7 @@
       const d=document.querySelector('.doors-w:not(.kids)');if(d)d.hidden=!vis||off('genre')};
     // 次にすること: 時間割や予定などの記録があるときだけ、「今日のまとめ」と同じ計算（kyou-core.js）を読みこむ
     const dNext=()=>{let q=null;if(NX&&!off('next'))try{q=nextNow()}catch(e){}NB.hidden=!vis||!q;const h=q?`<a href="tools/kyou.html"><span class="g"><small>${q[0]}</small><b>${esc0(q[1])}</b>${q[3]?`<small class="s">${q[3]}</small>`:''}</span><span class="r">${q[2]}<small>今日のまとめ ›</small></span></a>${dots('next')}`:'';if(h!==sig)NB.innerHTML=sig=h};
-    const needNext=()=>{if(NX!==null||!['jikanwari','yotei','shift','todo','shukan'].some(k=>{try{return localStorage.getItem('benri-'+k+'-v1')}catch(e){return null}}))return;NX=false;const s=document.createElement('script');s.src='kyou-core.js?v=1';s.onload=()=>{NX=true;dNext()};document.head.appendChild(s)};
+    const needNext=()=>{if(NX!==null||!['jikanwari','yotei','shiori','shift','todo','shukan'].some(k=>{try{return localStorage.getItem('benri-'+k+'-v1')}catch(e){return null}}))return;NX=false;const s=document.createElement('script');s.src='kyou-core.js?v=2';s.onload=()=>{NX=true;dNext()};document.head.appendChild(s)};
     const all0=()=>{dNext();dMine();dScene();dBack()};
     front=v=>{vis=v;if(!v){shut();edit=false}all0()};
     // ☆は、押した所が指の下から動かないようにする

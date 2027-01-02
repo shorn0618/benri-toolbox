@@ -53,7 +53,7 @@ main{padding-top:10px}main p.lead{margin:0 0 8px;font-size:.92rem}
 <h2>朝のバタバタに、開くのは1ページだけ</h2>
 <p>目覚ましを止めて、まだ布団の中。1限はどこの教室だっけ、バイトは何時からだっけ、レポートの締め切りは今日だったかも。時間割を見て、予定表を見て、やることリストを見て……と行ったり来たりしているうちに、家を出る時間になってしまいますよね。「今日のまとめ」は、べんりツール箱に入れた内容を1つの画面に集めるページです。開くだけで、<mark class="k">次にすることと、あと何時間何分かがいちばん上に大きく出ます。</mark></p>
 <h2>何が集まる？</h2>
-<p>時間が決まっているものは、<a href="jikanwari.html">時間割メーカー</a>の授業、<a href="yotei.html">予定表カレンダー</a>の予定、<a href="shift.html#me">シフト表</a>の「自分用」に入れたバイトです。これらを<b>時間の順</b>に上からならべます。その下の「時間が決まっていないこと」には、<a href="todo.html">やることリスト</a>の<mark class="t">期限</mark>が近いものと、<a href="shukan.html">習慣チェック</a>の今日の分が出ます。四角を押すと☑が付き、<mark class="k">もとのツールにも同じ印が付く</mark>ので、2回押す必要はありません。</p>
+<p>時間が決まっているものは、<a href="jikanwari.html">時間割メーカー</a>の授業、<a href="yotei.html">予定表カレンダー</a>の予定、<a href="shift.html#me">シフト表</a>の「自分用」に入れたバイトです。旅行の日は、<a href="shiori.html">旅行のしおり</a>に入れた集合や予定もここに出ます（前の日には「明日から」と、持ち物の数）。これらを<b>時間の順</b>に上からならべます。その下の「時間が決まっていないこと」には、<a href="todo.html">やることリスト</a>の<mark class="t">期限</mark>が近いものと、<a href="shukan.html">習慣チェック</a>の今日の分が出ます。四角を押すと☑が付き、<mark class="k">もとのツールにも同じ印が付く</mark>ので、2回押す必要はありません。</p>
 <p>いちばん下は、今日あと使えるお金です。<a href="kyuryobi.html">給料日までの1日の予算計算</a>か、<a href="okozukai.html">おこづかい帳</a>の記録から計算します。おこづかい帳は、「入った」お金か予算を入れると金額が出ます。まだ使っていないツールの分は出ないので、時間割だけ、やることリストだけでも使えます。</p>
 <h2>授業がない日は、1回押すだけ</h2>
 <p>祝日や休講の日は<b>今日は授業なし</b>を押すと、その日だけ授業が消えます。春休みや夏休みは、下の「出すもの」で<b>授業</b>をかくしておくと、休みのあいだずっと出ません。時間割の中身はそのまま残ります。寝る前は<b>明日</b>を押すと、明日の最初の予定が見られます。</p>
@@ -71,7 +71,7 @@ main{padding-top:10px}main p.lead{margin:0 0 8px;font-size:.92rem}
   <button class="close">閉じる</button>
 </dialog>
 <footer>© べんりツール箱</footer>
-<script src="../kyou-core.js?v=1"></script>
+<script src="../kyou-core.js?v=2"></script>
 <script>
 /* 今日あと使えるお金。式は、もとの2つのツールと同じ */
 const n0=v=>{const x=parseFloat(String(v).replace(/,/g,''));return isFinite(x)&&x>0?x:0};
@@ -94,7 +94,7 @@ function row(x,n,T,now,nx){let c='',s=[];if(x.sub)s.push(esc(x.sub));
   if(n===T&&x.a!=null){const e=x.b!=null?x.b:x.multi?9999:x.a+60;if(e<=now)c='ov';else if(x.a<=now){c='no';s.push(`<em>${x.k==='c'?'いま授業中':'いま'}</em>`)}}
   if(x===nx)c='nx';if(x.b!=null)s.push(till(x.b));return`<li class="${c}" style="--c:${x.col}"><time${x.ad||x.a<0||x.from?' class="s"':''}>${lab(x)}</time><a href="${x.href}"><b>${esc(x.t)}</b>${s.length?`<span>${s.join('・')}</span>`:''}</a></li>`}
 const blue=(l,t,r,s,h,z)=>`<a id="nx" href="${h}"${z?' class="z"':''}><small>${l}</small><span class="r1"><b>${esc(t)}</b>${r?`<i>${r}</i>`:''}</span>${s?`<small>${s}</small>`:''}</a>`;
-const SRC=[['c','授業','jikanwari.html','時間割メーカー',jhas],['y','予定','yotei.html','予定表カレンダー',()=>yl().length>0],['s','バイト','shift.html#me','シフト表',shas],['t','やること','todo.html','やることリスト',thas],['h','習慣','shukan.html','習慣チェック',hhas],['m','お金','okozukai.html','おこづかい帳',()=>!!(kv()||ov())]];
+const SRC=[['c','授業','jikanwari.html','時間割メーカー',jhas],['y','予定','yotei.html','予定表カレンダー',()=>yl().length>0],['r','旅行','shiori.html','旅行のしおり',rhas],['s','バイト','shift.html#me','シフト表',shas],['t','やること','todo.html','やることリスト',thas],['h','習慣','shukan.html','習慣チェック',hhas],['m','お金','okozukai.html','おこづかい帳',()=>!!(kv()||ov())]];
 let was='';
 function draw(){const C=clock(),T=dayN(C),n=T+day,now=C.getHours()*60+C.getMinutes(),[y,m,d,w]=ymd(n),hn=hol(y)[m*100+d]||'',HAS=SRC.map(x=>x[4]()),any=HAS.some(Boolean),h=st.hide;
   $('app').className='l-'+st.look;$('sm').hidden=!smp;$('dd').textContent=`${m}月${d}日（${WD[w]}）`;$('ds').textContent=[hn,day?'':'いま '+hm(now)].filter(Boolean).join('・');document.querySelectorAll('#dt button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===day));
@@ -104,7 +104,7 @@ function draw(){const C=clock(),T=dayN(C),n=T+day,now=C.getHours()*60+C.getMinut
     else if(nt)H+=blue(...nt);
     else H+=blue('今日',L.some(x=>x.a==null)?'時間の決まった予定はもうありません':L.length||K.length?'今日の分は終わりました！':'予定はありません','',L2[0]?`明日は ${hm(L2[0].a)}から ${esc(L2[0].t)}`:'','yotei.html',1);
     const end=x=>!day&&x.a!=null&&(x.b!=null?x.b:x.multi?9999:x.a+60)<=now,E=L.filter(end),fold=E.length>2&&!old,V=fold?L.filter(x=>!end(x)):L,cls=!h.c&&classes(n).length,off=st.off.includes(isoN(n));
-    const tl=h.c&&h.y&&h.s?'':`<div class="hd"><span class="lb">時間の順 ${tip('時間割の授業、予定表の予定、シフト表の自分用に入れたバイトを、始まる時間の順にならべています。押すと、もとのツールが開きます。')}</span>${cls?`<button type="button" id="of">${off?'授業を出す':(day?'明日':'今日')+'は授業なし'}</button>`:`<a href="yotei.html">＋ 予定</a>`}</div>${fold?`<button type="button" id="od">終わった予定 ${E.length}こを見る</button>`:''}${V.length?`<ul class="tl">${V.map(x=>row(x,n,T,now,nx)).join('')}</ul>`:fold?'':`<p class="no0">${off&&cls?'授業なしにしています。':'時間の決まった予定はありません。'}</p>`}`;
+    const tl=h.c&&h.y&&h.s&&h.r?'':`<div class="hd"><span class="lb">時間の順 ${tip('時間割の授業、予定表の予定、旅行のしおりの予定、シフト表の自分用に入れたバイトを、始まる時間の順にならべています。押すと、もとのツールが開きます。')}</span>${cls?`<button type="button" id="of">${off?'授業を出す':(day?'明日':'今日')+'は授業なし'}</button>`:`<a href="yotei.html">＋ 予定</a>`}</div>${fold?`<button type="button" id="od">終わった予定 ${E.length}こを見る</button>`:''}${V.length?`<ul class="tl">${V.map(x=>row(x,n,T,now,nx)).join('')}</ul>`:fold?'':`<p class="no0">${off&&cls?'授業なしにしています。':'時間の決まった予定はありません。'}</p>`}`;
     const N=all?K:K.filter(x=>!x.on).slice(0,6).concat(K.filter(x=>x.on)),re=K.length-N.length;
     const kl=h.t&&h.h||!HAS[3]&&!HAS[4]?'':`<div class="cd"><div class="hd"><span class="lb">時間が決まっていないこと ${tip('やることリストの、期限をすぎたもの・3日以内のもの・期限のないものと、今日の習慣です。押すと印が付き、もとのツールにも同じ印が付きます。もう一度押すと、もとにもどります。')}</span><a href="todo.html">＋ 追加</a></div>${K.length?`<ul class="ks">${N.map(x=>`<li><button type="button" role="checkbox" aria-checked="${!!x.on}" class="${x.on?'on':''}" data-k="${x.k}" data-id="${esc(x.id)}"><span class="k">${x.on?'✓':x.q||''}</span><span class="g">${esc(x.t)}</span>${x.e?`<em${x.r?' class="r"':''}>${x.e}</em>`:''}</button></li>`).join('')}</ul>${re||all&&K.filter(x=>!x.on).length>6?`<button type="button" id="mk">${re?'ほか'+re+'こを見る':'少なくする'}</button>`:''}`:`<p class="no0">${day?'明日までのやることはありません。':'今日の分はありません。'}</p>`}</div>`;
     H+=(ng?`<p class="no0" style="color:var(--r)">${ng}</p>`:'')+(st.ord==='k'?kl+tl:tl+kl)+(h.m||day?'':moneyH(T))}

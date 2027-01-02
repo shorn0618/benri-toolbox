@@ -1,5 +1,5 @@
 /* 「今日のまとめ」（tools/kyou.html）と、トップの「次にすること」（common.js）で使う計算。
-   時間割・予定・シフト・やること・習慣の記録を読んで、今日の順にならべる。どこにも送らない。
+   時間割・予定・旅行のしおり・シフト・やること・習慣の記録を読んで、今日の順にならべる。どこにも送らない。
    ここを直したら、両方のページの ?v= を上げる */
 const DAY=864e5,U=(y,m,d)=>new Date(Date.UTC(y,m-1,d)),wdOf=(y,m,d)=>U(y,m,d).getUTCDay();
 // その月の第n w曜日（日）
@@ -87,9 +87,15 @@ const mm=()=>{const v=G('benri-shift-v1');return v&&v.me&&Array.isArray(v.me.P)&
   const J=(m.J||[]).find(x=>x.i===+j)||(m.J||[])[0]||{};if(!f&&!t)return{t:J.n||'バイト',a:null,b:null};const a=mi(f)||0;let b=mi(t)||0;if(a===b)return{t:J.n||'バイト',a:null,b:null};if(b<a)b+=1440;return{t:J.n||'バイト',a,b}}).filter(Boolean);
 const shas=()=>{const m=mm();return!!m&&Object.values(m.A).some(A=>Object.values(A||{}).some(v=>v!=='x'))};
 function shifts(n){const m=mm();if(!m)return[];const o=sft(m,isoN(n)).concat(sft(m,isoN(n-1)).filter(x=>x.b>1440).map(x=>({...x,a:x.a-1440,b:x.b-1440})));return o.map(x=>({...x,k:'s',sub:'',col:'#16a34a',href:'shift.html#me',ad:x.a==null}))}
+/* 旅行のしおり。いまのしおりと、ほかに残したしおりの両方。前の日は「明日から」だけを出す */
+const rl=()=>{const a=G('benri-shiori-v1'),b=G('benri-shiori-list-v1');return[a,...(b&&Array.isArray(b.l)?b.l:[])].filter(o=>o&&okD(o.s)).map(o=>{const s=dn(o.s),f=okD(o.e)?dn(o.e):s;return{o,s,e:f<s?s:Math.min(f,s+9),t:String(o.t||(o.pl?o.pl+'旅行':'旅行')).replace(/のしおり$/,'').slice(0,30)}})};
+const rhas=()=>{const T=dayN(clock());return rl().some(x=>x.e>=T)};
+function travel(n){const o=[],z={k:'r',col:'#be185d',href:'shiori.html',a:null,b:null};for(const x of rl()){if(n===x.s-1){const m=String(x.o.mo||'').split('\n').filter(v=>v.trim()).length;o.push({...z,ad:1,t:'明日から '+x.t,sub:m?'持ち物 '+m+'こ':''})}if(n<x.s||n>x.e)continue;
+    o.push({...z,ad:1,t:x.t,sub:x.e>x.s?(n-x.s+1)+'日目':''});const L=(Array.isArray(x.o.d)&&Array.isArray(x.o.d[n-x.s])?x.o.d[n-x.s]:[]).filter(r=>r&&okT(r.h)),q=n===x.s&&okT(x.o.mh)&&!L.some(r=>r.h===x.o.mh)?[{h:x.o.mh,n:'集合',m:x.o.mp}]:[];
+    for(const r of q.concat(L)){const a=mi(r.h),m=String(r.m||''),u=/^(\d{1,2}:\d\d)まで\s*/.exec(m),b=u?mi(u[1]):null;o.push({...z,t:String(r.n||'予定').slice(0,40),sub:(u?m.slice(u[0].length):m).slice(0,40),a,b:b==null?null:b>a?b:b+1440})}}return o}
 /* その日の、時間が決まっているもの。同じ時間のバイトが予定表にもあれば、1つにする */
 function line(n){const h=st.hide,c=h.c||st.off.includes(isoN(n))?[]:classes(n),y=h.y?[]:plans(n),s=(h.s?[]:shifts(n)).filter(x=>x.a==null||!y.some(q=>q.a===x.a&&(q.b===x.b||q.b==null)&&(/バイト|シフト|勤務/.test(q.t)||q.t===x.t)));
-  const o=[...c,...y,...s];return[...o.filter(x=>x.ad),...o.filter(x=>x.a==null&&!x.ad),...o.filter(x=>x.a!=null).sort((p,q)=>p.a-q.a||(p.b||9999)-(q.b||9999))]}
+  const r=(h.r?[]:travel(n)).filter(x=>!y.some(q=>q.t===x.t&&(q.a===x.a||q.ad&&x.ad)));const o=[...c,...y,...r,...s];return[...o.filter(x=>x.ad),...o.filter(x=>x.a==null&&!x.ad),...o.filter(x=>x.a!=null).sort((p,q)=>p.a-q.a||(p.b||9999)-(q.b||9999))]}
 /* やること。書きかたは「やることリスト」と同じ */
 const td=()=>{const v=G('benri-todo-v1');return v&&Array.isArray(v.items)?v:null},thas=()=>{const v=td();return!!v&&v.items.length>0},uid=()=>Math.random().toString(36).slice(2,10);
 const mon=(y,m,r)=>{const z=new Date(Date.UTC(y,m,1));const Y=z.getUTCFullYear(),M=z.getUTCMonth()+1;return Y+'-'+p2(M)+'-'+p2(Math.min(r,last(Y,M)))};
