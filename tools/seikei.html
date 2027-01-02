@@ -7,7 +7,7 @@
 <meta name="description" content="文章の改行や空白をまとめて消す・PDFからコピーした文の途中の改行をつなぎ直す・文字を一括置換する・「，．」と「、。」をそろえる無料の文字整形ツール。レポートやエントリーシート（ES）の清書に。登録不要・入力はブラウザ内だけで処理します。">
 <link rel="stylesheet" href="../style.css">
 <style>
-textarea#in{min-height:180px}
+textarea#in{min-height:92px;height:132px}
 textarea#out{min-height:180px;background:#fafafa}
 .pre{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
 .pre .t{flex-basis:100%;display:flex;align-items:center;gap:6px;font-size:.92rem;font-weight:700}
@@ -26,15 +26,18 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.2em 0 .5e
 .stat .n{font-size:1.3rem}
 .stat .n small{font-size:.8rem;font-weight:400;color:var(--sub)}
 #msg{font-size:.88rem;color:#047857;min-height:1.4em;margin:4px 0}
+.tl{display:flex;align-items:center;gap:8px;margin:.3em 0 5px}.tl h2{margin:0!important;flex:1;min-width:0}.tl button:not(.i){min-height:40px;padding:6px 12px;font-size:.86rem;font-weight:700;background:#fff;color:#5b21b6;border:1px solid #ddd6fe}
+#mo{margin:4px 0 12px}#mo>summary{min-height:44px;display:flex;align-items:center;gap:6px;font-weight:700;color:#1d4ed8;cursor:pointer;list-style:none}#mo>summary::before{content:"▶";font-size:.8rem}#mo[open]>summary::before{content:"▼"}#mo>summary::-webkit-details-marker{display:none}#mo>summary small{color:var(--sub);font-weight:600}
+#dk{position:sticky;bottom:0;z-index:6;display:flex;gap:8px;align-items:center;background:#fff;border:2px solid #c4b5fd;border-radius:14px;padding:7px 8px 7px 14px;margin:8px 0;box-shadow:0 -2px 12px #0002}#dk[hidden]{display:none}#dk div{flex:1;min-width:0;line-height:1.35}#dk b{display:block;font-size:1rem;color:#5b21b6}#dk span{font-size:.78rem;color:var(--sub);font-weight:700}#dk button{min-height:46px;font-weight:800;white-space:nowrap}
 </style>
 </head>
 <body>
 <header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
 <main>
 <div class="h1row"><h1>文字の整形</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
-<p class="lead">改行や空白をまとめて消したり、PDFからコピーした文の途中の改行をつなぎ直したり、文字を一括で置きかえたりできます。入力内容は送信されません。</p>
+<p class="lead">貼って、ボタンを1つ。よけいな改行や空白が消えます！ 文章は送信しません。</p>
 
-<h2 class="sub" style="margin-top:.6em">整える前の文章 <button type="button" class="i" data-tip="整えたい文章をここに貼りつけます。下で選んだ整え方が、すぐに「整えた文章」に反映されます。この欄の文章はそのまま残ります。" aria-label="説明">i</button></h2>
+<div class="tl"><h2 class="sub">整える前の文章 <button type="button" class="i" data-tip="整えたい文章をここに貼りつけます。下で選んだ整え方が、すぐに「整えた文章」に反映されます。この欄の文章はそのまま残ります。" aria-label="説明">i</button></h2><button type="button" id="ps">📋 貼り付け</button><button type="button" id="cl" hidden>消す</button></div>
 <textarea id="in" placeholder="ここに文章を貼りつけ（例: PDFからコピーした、途中で改行が入った文章）"></textarea>
 
 <div class="pre" id="pre"><span class="t">かんたん設定 <button type="button" class="i" data-tip="よく使う整え方をまとめて選ぶボタンです。押したあと、下のチェックで細かく変えられます。" aria-label="説明">i</button></span>
@@ -45,6 +48,12 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.2em 0 .5e
   <button type="button" data-p="reset">↺ 何もしない</button>
 </div>
 
+<h2 class="sub">整えた文章 <button type="button" class="i" data-tip="整えたあとの文章です。「コピー」でスマホに覚えさせて、レポートやフォームに貼りつけられます。ここで直接は書きかえられません。" aria-label="説明">i</button></h2>
+<textarea id="out" readonly placeholder="ここに整えた文章が出ます"></textarea>
+<div class="btns"><button type="button" id="cp">📋 コピー</button><button type="button" class="ghost" id="back">⬆ 上の欄で続ける</button></div>
+<p id="msg" aria-live="polite"></p>
+
+<details id="mo"><summary>細かくえらぶ・文字の置きかえ <small id="mc"></small></summary>
 <div class="opts">
   <h3>改行</h3>
   <label class="ck"><input type="checkbox" id="o-join"> 文の途中の改行をつなぐ <button type="button" class="i" data-tip="PDFやWebページからコピーすると、行の終わりごとに改行が入ってしまいます。その改行を消して、文をつなぎ直します。空行（段落の区切り）は残します。英語は単語の間に半角スペースを入れてつなぎます。" aria-label="説明">i</button></label>
@@ -72,6 +81,8 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.2em 0 .5e
   <div class="rep"><input id="f5" type="text" placeholder="さがす文字"><span>→</span><input id="t5" type="text" placeholder="置きかえる文字"></div>
 </div>
 
+</details>
+
 <div class="stats">
   <div class="stat"><div class="n" id="o-len">—</div><div class="l">文字数（前→後） <button type="button" class="i" data-tip="改行をのぞいた文字数です（空白はふくみます）。左が整える前、右が整えたあとです。" aria-label="説明">i</button></div></div>
   <div class="stat"><div class="n" id="o-ln">—</div><div class="l">行数（前→後） <button type="button" class="i" data-tip="改行で区切られた行の数です（空行もふくみます）。" aria-label="説明">i</button></div></div>
@@ -79,10 +90,8 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.2em 0 .5e
   <div class="stat"><div class="n" id="o-rep">—</div><div class="l">置きかえた数 <button type="button" class="i" data-tip="置きかえ（5組）で、文字を置きかえた（消した）回数の合計です。" aria-label="説明">i</button></div></div>
 </div>
 
-<h2 class="sub">整えた文章 <button type="button" class="i" data-tip="整えたあとの文章です。「コピー」でスマホに覚えさせて、レポートやフォームに貼りつけられます。ここで直接は書きかえられません。" aria-label="説明">i</button></h2>
-<textarea id="out" readonly placeholder="ここに整えた文章が出ます"></textarea>
-<div class="btns"><button type="button" id="cp">📋 コピー</button><button type="button" class="ghost" id="back">⬆ 上の欄で続ける</button></div>
-<p id="msg" aria-live="polite"></p>
+
+<div id="dk" hidden><div><b id="dn"></b><span id="ds"></span></div><button type="button" id="c2">📋 コピー</button></div>
 
 <div class="ad">広告スペース</div>
 <section class="guide">
@@ -96,7 +105,7 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.2em 0 .5e
 </main>
 <dialog id="howto" class="help">
   <h2>かんたん使い方</h2>
-  <ol><li>上の欄に整えたい文章を貼りつけます。</li><li>「かんたん設定」のボタンか、チェックで整え方を選びます。</li><li>下の「整えた文章」をコピーして使います。</li></ol>
+  <ol><li>「📋 貼り付け」で、整えたい文章を入れます。</li><li>「PDFの文をつなぐ」などのボタンを押します。もう1回押すと、もとにもどります。</li><li>画面の下の「コピー」を押して、使いたい所に貼りつけます。</li></ol>
   <div class="tips">💡 PDFからコピーした文は「📄 PDFの文をつなぐ」でつながります。</div>
   <button class="close">閉じる</button>
 </dialog>
@@ -155,6 +164,7 @@ function run(){
   for(let i=1;i<=5;i++){const f=$('f'+i).value;if(!f)continue;const parts=t.split(f);rep+=parts.length-1;t=parts.join($('t'+i).value)}
   $('out').value=t;
   const len=s=>[...s.replace(/\n/g,'')].length,lines=s=>s?s.split('\n').length:0,brs=s=>(s.match(/\n/g)||[]).length;
+  {const n=CK.filter(i=>$(i).checked).length+SEL.filter(i=>$(i).value).length+[1,2,3,4,5].filter(i=>$('f'+i).value).length;$('mc').textContent=n?`（いま${n}こ）`:'';$('dk').hidden=!before;$('cl').hidden=!before;$('dn').textContent=t===before?'まだ同じ文章です':`${len(before).toLocaleString()}字 → ${len(t).toLocaleString()}字`;$('ds').textContent=t===before?'整え方のボタンを押してください':`改行 ${brs(before).toLocaleString()} → ${brs(t).toLocaleString()}${rep?`・置きかえ${rep.toLocaleString()}か所`:''}`}
   if(!before){['o-len','o-ln','o-br','o-rep'].forEach(i=>$(i).textContent='—');return}
   $('o-len').innerHTML=len(before).toLocaleString()+'<small> → </small>'+len(t).toLocaleString();
   $('o-ln').innerHTML=lines(before).toLocaleString()+'<small> → </small>'+lines(t).toLocaleString();
@@ -164,23 +174,29 @@ function run(){
 }
 function markPre(){$('pre').querySelectorAll('button[data-p]').forEach(b=>{const p=PRE[b.dataset.p];
   b.classList.toggle('on',b.dataset.p!=='reset'&&CK.every(id=>$(id).checked===!!p[id])&&SEL.every(id=>$(id).value===(p[id]||'')))})}
-$('pre').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(!b)return;const p=PRE[b.dataset.p];
+$('pre').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(!b)return;const off=b.classList.contains('on')&&b.dataset.p!=='reset',p=off?{}:PRE[b.dataset.p];
   CK.forEach(id=>{$(id).checked=!!p[id];$(id).dispatchEvent(new Event('change',{bubbles:true}))});
   SEL.forEach(id=>{$(id).value=p[id]||'';$(id).dispatchEvent(new Event('change',{bubbles:true}))});
-  run();markPre();say(b.textContent.replace(/^\S+\s/,'')+'の設定にしました');});
+  run();markPre();say(off?'もとにもどしました':$('in').value?'整えました。下の「コピー」で使えます':'文章を貼ると、この整え方になります');});
 // 1行にするときは段落の1マスあけは使わない。「。」の行を残すのは、つなぐときだけ
 $('o-nobr').addEventListener('change',()=>{if($('o-nobr').checked&&$('o-ind').checked){$('o-ind').checked=false}});
 $('o-keep').addEventListener('change',()=>{if($('o-keep').checked&&!$('o-join').checked){$('o-join').checked=true}});
 let st=0;const say=t=>{$('msg').textContent=t;clearTimeout(st);st=setTimeout(()=>$('msg').textContent='',2500)};
-$('cp').addEventListener('click',async()=>{const t=$('out').value;if(!t){say('まだ文章がありません。上の欄に貼りつけてください');return}
+const copy=async()=>{const t=$('out').value;if(!t){say('まだ文章がありません。上の欄に貼りつけてください');return}
   let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){try{$('out').select();ok=document.execCommand('copy')}catch(e2){}}
-  say(ok?'コピーしました。貼りつけて使えます':'コピーできませんでした。下の欄を長押ししてコピーしてください')});
+  say(ok?'コピーしました。貼りつけて使えます':'コピーできませんでした。「整えた文章」を長押ししてコピーしてください');$('c2').textContent=ok?'✓ コピーしました':'📋 コピー';clearTimeout(ct);ct=setTimeout(()=>$('c2').textContent='📋 コピー',2500)};let ct=0;$('cp').addEventListener('click',copy);$('c2').addEventListener('click',copy);
+let old=null;const put=x=>{$('in').value=x;$('in').dispatchEvent(new Event('input',{bubbles:true}));$('in').scrollTop=0};
+if(!(navigator.clipboard&&navigator.clipboard.readText))$('ps').hidden=true;
+$('ps').addEventListener('click',async()=>{let x='';try{x=await navigator.clipboard.readText()}catch(e){$('in').focus();say('ここからは貼り付けられませんでした。枠を長押しして「ペースト」を選んでください');return}if(!x.trim()){say('コピーした文章がありません');return}old=$('in').value;put(x);$('cl').textContent='消す';if(old&&old!==x){$('cl').textContent='↩ もどす'}});
+$('cl').addEventListener('click',()=>{if($('cl').textContent==='↩ もどす'){put(old);old=null;$('cl').textContent='消す';return}old=$('in').value;put('');$('cl').hidden=false;$('cl').textContent='↩ もどす'});
+$('in').addEventListener('input',e=>{if(e.isTrusted)$('cl').textContent='消す'});
 $('back').addEventListener('click',()=>{if(!$('out').value)return;$('in').value=$('out').value;$('in').dispatchEvent(new Event('input',{bubbles:true}));
   $('pre').querySelector('[data-p=reset]').click();for(let i=1;i<=5;i++){$('f'+i).value='';$('t'+i).value='';$('f'+i).dispatchEvent(new Event('input',{bubbles:true}));$('t'+i).dispatchEvent(new Event('input',{bubbles:true}))}
   run();$('in').scrollIntoView({behavior:'smooth',block:'start'});say('上の欄に入れました。続けて整えられます')});
 document.querySelector('main').addEventListener('input',e=>{if(e.target.closest('.opts')||e.target.id==='in')run()});
 document.querySelector('main').addEventListener('change',e=>{if(e.target.closest('.opts'))run()});
 run();
+addEventListener('load',()=>setTimeout(()=>{run();if([1,2,3,4,5].some(i=>$('f'+i).value))$('mo').open=true},0));
 </script>
 <script src="../common.js"></script>
 </body>
