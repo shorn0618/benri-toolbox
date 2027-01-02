@@ -416,7 +416,7 @@
     ['meishi.html','名刺を作る','名前を入れるだけで名刺が完成！学生・就活・副業に。デザイン6つ、QRコード入り、A4・コンビニ印刷に対応。','other','めいし 名刺 作成 名刺作成 印刷 無料 テンプレート 学生 就活 個人 副業 QRコード コンビニ A4 10面 たて書き デザイン ロゴ 写真'],
     ['shoujou.html','賞状・表彰状を作る','名前を入れるだけ！早起き賞やお母さんありがとうなど文例26こ。はんこ付きで、クラス全員分のまとめ印刷も可能。','other','しょうじょう 賞状 表彰状 ひょうしょうじょう 感謝状 認定証 修了証 テンプレート 文例 無料 印刷 手作り 子ども 母の日 父の日 敬老の日 皆勤賞 優勝 名入れ'],
     ['kanji.html','幹事ツール','飲み会・旅行・合宿の参加者と出欠をまとめて管理','other money','かんじ 幹事 出欠 しゅっけつ 参加者 名簿 旅行 合宿 飲み会 イベント 計画 精算 せいさん 集金 しゅうきん 立て替え'],
-    ['ai.html','ツール箱AI（AIに相談）','やりたいことを書くと、AIが合うツールと計算のめやすを教えてくれる','other','えーあい ai チャット 相談 そうだん 質問 しつもん'],
+    ['ai.html','ご意見箱','「こんなツールがほしい」「ここが使いづらい」を一言どうぞ！名前はいりません。','other','ごいけんばこ ご意見 意見 要望 リクエスト ほしい 直して 不具合 バグ 動かない 感想 問い合わせ アンケート 目安箱 ai'],
   ];
   // ツール箱AIの中つぎ（Cloudflare Workers）のURL。空のあいだは「準備中」で、何も送らない（worker/README.md）
   const AI_ENDPOINT='';
@@ -425,6 +425,8 @@
   // 幹事ツールの出欠の共有URLの中つぎ（同じ Worker。/kanji/…）。空のあいだは「準備中」で、何も送らない（worker/README.md）
   const KANJI_ENDPOINT='';
   window.btKanji={endpoint:KANJI_ENDPOINT};
+  // ご意見箱（tools/ai.html）の受け取り口。Googleフォームの回答URLと、本文の欄の番号（entry.〇〇）を入れると送れるようになる
+  window.btGoiken={url:'',text:''};
   window.btAI={endpoint:AI_ENDPOINT,vote:VOTE_ENDPOINT,tools:TOOLS.filter(t=>t[0]!=='ai.html').map(t=>[t[0],t[1],t[2]])};
 
   // 項目ごとのⓘ: <button type="button" class="i" data-tip="説明">i</button>
@@ -877,7 +879,7 @@
   'houganshi.html':['#64748b',`<rect x="9" y="5" width="30" height="38" rx="3" fill="#fff"/><path d="M15 5v38M21 5v38M27 5v38M33 5v38M9 12h30M9 18h30M9 24h30M9 30h30M9 36h30" stroke="#93c5fd" stroke-width="1.300"/><path d="M13 34l8-9 6 4 9-14" stroke="#ef4444" stroke-width="2.600" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`],
   'yoshi.html':['#64748b',`<rect x="6" y="6" width="26" height="36" rx="2" fill="#fff"/><rect x="6" y="17" width="18" height="25" rx="2" fill="#bfdbfe"/><rect x="6" y="28" width="10" height="14" rx="1.500" fill="#60a5fa"/><path d="M38 7v34M35 10l3-3 3 3M35 38l3 3 3-3" stroke="#fde68a" stroke-width="2.400" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`],
   'kanji.html':['#f97316',`<rect x="10" y="9" width="28" height="33" rx="4" fill="#fff"/><rect x="17" y="5" width="14" height="7" rx="2.5" fill="#fed7aa" stroke="#fff" stroke-width="2"/><path d="M15 21l2.5 2.5 4.5-4.5M15 30l2.5 2.5 4.5-4.5" fill="none" stroke="#10b981" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 21h8M25 30h8" stroke="#fdba74" stroke-width="2.4" stroke-linecap="round"/><path d="M37 30v13M37 31h8l-2.5 3 2.5 3h-8" fill="#fde68a" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>`],
-  'ai.html':['#64748b',`<path d="M8 12a5 5 0 015-5h18a5 5 0 015 5v12a5 5 0 01-5 5H19l-7 6v-6h0a5 5 0 01-4-5z" fill="#fff"/><circle cx="16" cy="18" r="2" fill="#64748b"/><circle cx="22" cy="18" r="2" fill="#64748b"/><circle cx="28" cy="18" r="2" fill="#64748b"/><path d="M38 26l1.6 3.6L43 31l-3.4 1.6L38 36l-1.6-3.4L33 31l3.4-1.4z" fill="#fde68a"/><path d="M33 37l.9 1.9 1.9.9-1.9.9-.9 1.9-.9-1.9-1.9-.9 1.9-.9z" fill="#fde68a"/>`],
+  'ai.html':['#64748b',`<path d="M14 5h20v20H14z" fill="#fff"/><path d="M18 11h12M18 16h8" stroke="#94a3b8" stroke-width="2.500" stroke-linecap="round"/><path d="M6 20h36v21a3 3 0 01-3 3H9a3 3 0 01-3-3z" fill="#f59e0b"/><path d="M6 20h36v5H6z" fill="#92400e"/><text x="24" y="38.500" font-family="sans-serif" font-weight="800" font-size="11" text-anchor="middle" fill="#fff">意見</text>`],
   };
   // 算数・数学を学年と単元から探すページ（tools/sansu-sugaku.html）で使う
   window.btTools={list:TOOLS,icon:f=>icon(f)};
@@ -1502,7 +1504,7 @@
         'shokuji.html':[['今日のごはん 献立 こんだて 晩ごはん 夕飯 夜ごはん 何作ろう 何を作 作れる料理 冷蔵庫にある物 ある物で 残り物で 食材を使い切 自炊 食費の管理 食費を管理 一人暮らしの食事',12,'今ある物で作れる料理と、足りない物がわかります。買い物リストと食費もつながります']],
         'kaji.html':[['家事 家事分担 家事の分担 分担表 当番表 掃除当番 そうじ当番 名もなき家事 お手伝い表 同棲のルール 食器洗い ゴミ出し 共働き',9,'家事の担当を、時間がかたよらないように自動で決めて表にします']],
         'gaika.html':[['外貨 為替 為替レート レート 両替 ドル ユーロ ウォン 台湾ドル 元 バーツ ポンド 円に 円で 何円 日本円 海外 海外旅行 旅行の予算 旅行代 留学 チップ 海外通販 手数料 カード 外国',3,'自分で入れたレートで外貨⇔円を換算し、手数料・旅行の予算・チップも計算できます']],
-        'ai.html':[['ai えーあい チャット 相談 質問 わからない どれを使え どのツール おすすめ 教えて',2,'やりたいことを文で書くと、AIが合うツールと計算のめやすを答えます']],
+        'ai.html':[['ご意見 意見箱 要望 リクエスト ツールがほしい 作ってほしい 直してほしい 使いづらい 不具合 バグ 感想 問い合わせ 目安箱',8,'ほしいツールや直してほしい所を、一言で書けます']],
         'timer.html':[['タイマー ストップウォッチ ポモドーロ 集中 勉強時間 計測 測る はかる ラップ アラーム 分後に 分計 砂時計 オイル時計',3,'タイマーやストップウォッチで時間を計れます。勉強時間の記録も'],
           ['勉強 休憩',1,'集中と休けいをくり返すポモドーロで勉強できます']],
         'okidokei.html':[['置き時計 デジタル時計 アナログ時計 大きな時計 時計を大きく 全画面の時計 今何時 時計を表示',9,'スマホやタブレットを、大きな時計にできます']],
@@ -2036,8 +2038,8 @@
       doors.innerHTML='<div class="m-h"><h2>ジャンルからさがす</h2><button type="button" class="dots" data-dots="genre" aria-label="「ジャンルからさがす」を変える" aria-haspopup="menu" aria-expanded="false">…</button></div><div class="doors">'+GENRE.filter(g=>!g.up).map(door).join('')+'</div>';
       const about=mk('section','about');const NB=document.querySelector('.nx-w'),BK=document.querySelector('.backs');H1.before(bc,gh,gl,NB,fd,LD,gk,chips,home,doors,kids,BK);topLead=LD;LD.classList.add('t-lead');
       const nores=mk('p','note find-none');nores.hidden=true;
-      nores.innerHTML='合うツールが見つかりませんでした。「割り勘」「締め切り」「バイト」のように、短い言葉にしてみてください。<a href="tools/ai.html">ツール箱AIに聞いてみる →</a> <button type="button" class="find-reset">条件を消す</button>';
-      all.after(nores,about);about.append(H1);
+      nores.innerHTML='合うツールが見つかりませんでした。「割り勘」「締め切り」「バイト」のように、短い言葉にしてみてください。<a href="tools/ai.html" id="goq">このツールがほしい、とご意見箱に書く →</a> <button type="button" class="find-reset">条件を消す</button>';
+      all.after(nores,about);nores.querySelector('#goq').addEventListener('click',e=>{const t=document.querySelector('#find-q')?.value.trim();e.currentTarget.href='tools/ai.html'+(t?'?q='+encodeURIComponent(t.slice(0,100)):'')});about.append(H1);
       about.insertAdjacentHTML('beforeend','<p>登録しなくても、開いてすぐ使えます。入力した内容は、この端末の中だけで使います。出欠の共有のように送る機能があるツールでは、送るボタンを押したときだけ、画面に書いてある内容を送ります。</p><p class="note">お気に入り・最近使ったツール・ならべた順は、この端末のブラウザの中だけに残ります。</p>');
       all.classList.add('list');
       const q=fd.querySelector('#find-q'),st=fd.querySelector('.find-st'),exs=fd.querySelector('.find-ex'),exb=[...fd.querySelectorAll('button.ex')],title0=document.title;
