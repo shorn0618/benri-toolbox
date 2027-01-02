@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>惑星合体パズル（無料）｜落としてくっつける、登録なしのゲーム | べんりツール箱</title>
+<meta name="description" content="同じ星をくっつけて、冥王星から太陽まで大きくする無料の合体パズル！指で動かしてはなすだけ。3回までもどせて、とちゅうからの再開も可能。遊ぶうちに、太陽系の星の大きさの順番も覚えられます。登録もアプリも不要です。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.opts>div{min-width:0}
+main{padding-top:10px}.h1row h1{font-size:1.1rem;white-space:nowrap}main p.lead{margin:0 0 4px;font-size:.84rem;line-height:1.4}.lbl{margin-bottom:4px}[hidden]{display:none!important}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+#app{background:#e8f1fb;color:#1f2328;border-radius:16px;padding:8px;margin:0 -8px 12px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#app button{touch-action:manipulation}#hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:.8rem;font-weight:700;padding:8px 4px 2px}#c{font-size:1.4rem}#t{font-variant-numeric:tabular-nums}
+#ms{text-align:center;font-weight:700;font-size:.86rem;margin:4px 0 6px;min-height:1.5em;line-height:1.5}
+#b3{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}#app #b3 button{background:#fff;color:#1f2328;min-height:50px;font-weight:700;font-size:.82rem;padding:2px}#b3 button:disabled{opacity:.45}#wi{background:#fff;border-radius:14px;padding:12px;text-align:center;display:grid;gap:6px}#wt{font-size:1.2rem}#ws{font-size:.88rem}.r2{display:grid;grid-template-columns:1fr 1fr;gap:6px}#app .r2 button{min-height:50px;font-weight:800}#app #wr{background:#e9eef5;color:#1f2328}
+.sg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;background:#e9eef5;border-radius:12px;padding:3px}#app .sg{background:#cfe0f3}.sg button{min-height:44px;background:transparent;color:#4b5768;font-weight:700;font-size:.86rem;padding:2px}#app .sg button{color:#33506f}#app .sg [aria-pressed=true],.sg [aria-pressed=true]{background:#fff;color:#1f2328;box-shadow:0 1px 4px #0003}
+@media(max-width:350px){.sg button{font-size:.76rem}#hd{font-size:.72rem}#app #b3 button{font-size:.74rem}}
+#app{padding:8px;background:#e3e6f7}#hd{align-items:center;padding:0 4px 6px}#hd small{display:block;font-size:.68rem;color:#4b5584;line-height:1.2}#hd b{font-size:1.25rem;font-variant-numeric:tabular-nums;line-height:1.2}#hd .nx{display:flex;align-items:center;gap:6px}#nc{width:34px;height:34px;background:#1d2250;border-radius:10px}
+#bx{position:relative}#cv{display:block;margin:0 auto;border-radius:12px;touch-action:none;cursor:pointer}#cv:focus-visible{outline:3px solid #2563eb}
+#ti{position:absolute;left:0;right:0;top:44%;text-align:center;color:#fff;font-weight:800;pointer-events:none;line-height:1.7;text-shadow:0 1px 4px #000}#ms{position:absolute;left:0;right:0;top:8px;min-height:0;margin:0;color:#fff;font-size:1.05rem;pointer-events:none;text-shadow:0 1px 4px #000}
+#wi{position:absolute;left:12px;right:12px;top:50%;transform:translateY(-50%);box-shadow:0 4px 20px #0006}#app #wu{background:#e9eef5;color:#1f2328;min-height:48px;font-weight:800}#app #wr{background:var(--accent);color:#fff;min-height:50px;font-weight:800}
+.r3{display:grid;grid-template-columns:1.4fr 1fr;gap:6px;margin-top:8px}#app .r3 button{background:#fff;color:#1f2328;min-height:48px;font-weight:700;font-size:.9rem;padding:4px}#app .r3 button:disabled{opacity:.5}
+#ok{margin-top:6px;background:#fff;border-radius:12px;padding:10px;text-align:center;font-weight:700;font-size:.9rem}#ok p{margin:0 0 8px}#app #ok #on{background:#e9eef5;color:#1f2328}
+#ln{display:flex;flex-wrap:wrap;gap:4px 2px}#ln span{display:flex;flex-direction:column;align-items:center;width:52px;font-size:.68rem;font-weight:700;white-space:nowrap}#ln canvas{width:36px;height:36px;background:#1d2250;border-radius:10px}
+.pl{width:100%;border-collapse:collapse;font-size:.9rem}.pl td,.pl th{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left}.pl td:nth-child(2){text-align:right;white-space:nowrap}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>惑星合体パズル</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">同じ星をくっつけて、太陽をめざそう！</p>
+<div id="app"><div id="hd"><span><small>点数</small><b id="sc">0</b></span><span><small>自己ベスト</small><b id="be">0</b></span><span class="nx"><small>次に<br>落ちる</small><canvas id="nc" role="img" aria-label="次の星"></canvas></span></div>
+<div id="bx"><canvas id="cv" tabindex="0" role="img" aria-label="星を落とす箱。左右の矢印キーで動かし、スペースキーで落とします"></canvas><div id="ti">指で左右に動かして、<br>はなすと落ちます</div><p id="ms" role="status"></p>
+<div id="wi" hidden><b id="wt"></b><span id="ws"></span><button type="button" id="wr">もう1回</button><button type="button" id="wu">↩ もどして続ける</button></div></div>
+<div class="r3"><button type="button" id="un">↩ もどす</button><button type="button" id="rs">⟲ はじめから</button></div><div id="ok" hidden><p>いまのゲームを終わって、はじめからにしますか？</p><div class="r2"><button type="button" id="on">やめておく</button><button type="button" id="oy">はじめから</button></div></div></div>
+<div class="opts"><div><div class="lbl">大きくなる順番 <button type="button" class="i" data-tip="同じ星が2つくっつくと、右どなりの星に変わります。本当の大きさの順番と同じです。" aria-label="説明">i</button></div><div id="ln"></div></div><div><div class="lbl">音 <button type="button" class="i" data-tip="星が落ちたとき、くっついたときに音が鳴ります。" aria-label="説明">i</button></div><div id="so" class="sg" role="group"><button type="button" data-v="0">🔇 なし</button><button type="button" data-v="1">🔊 あり</button></div></div></div>
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>小さな星が、太陽になるまで</h2>
+<p>夜空の箱に、ころん、と小さな冥王星。同じ星どうしがふれると、ぽんっとはじけて月に変わります。月と月で水星、水星と水星で火星。気づけば箱の中に青い地球がころがっていて、「次は海王星だ」と指が止まらなくなる。落としてくっつける、定番の合体パズルを、太陽系の星で作りました。</p>
+<h2>ルール</h2>
+<ul><li>指で左右に動かして、はなすと星が落ちます</li><li><mark class="k">同じ星が2つふれると、1つ大きい星に変わります</mark></li><li>大きい星ができるほど、点数も大きくなります（月で1点、木星で45点、太陽で55点）</li><li>太陽が2つそろうと、ぱっと消えて198点</li><li>上の点線から、しばらくはみ出したら終わりです</li></ul>
+<h2>点を伸ばすコツ</h2>
+<ol><li><b>大きい星は、すみに寄せます</b>。まん中に大きい星があると、小さい星が両わきに分かれて、くっつかなくなります</li><li>となりどうしが、大きさの順にならぶように置くと、<mark class="t">連鎖</mark>（つづけて合体すること）が起きやすくなります</li><li>「<b>次に落ちる</b>」を見て、2こ先まで考えます</li><li>落とす場所がないときは、いちばん小さい星の上へ。大きい星の下に小さい星がうまると、あとで苦しくなります</li></ol>
+<p>まちがえて落としても、1ゲームに<b>3回</b>まで<b>もどす</b>で直せます。とちゅうで閉じても、次に開くと続きから遊べます。</p>
+<h2>遊んでいるうちに、星の大きさの順番がわかる</h2>
+<p>合体の順番は、<mark class="k">本当の星の大きさ（直径）の順番と同じ</mark>です。「金星と地球はほとんど同じ」「海王星と天王星は天王星のほうが少し大きい」といった、まちがえやすい所も、遊ぶうちに自然に頭に入ります。画面の中の大きさは、遊びやすいように変えてあります。</p>
+<table class="pl"><tr><th>星</th><th>直径（km）</th><th>ひとこと</th></tr><tr><td>冥王星</td><td>約2,400</td><td>準惑星。月より小さい</td></tr><tr><td>月</td><td>3,475</td><td>地球のまわりを回る衛星</td></tr><tr><td>水星</td><td>4,879</td><td>いちばん小さい惑星</td></tr><tr><td>火星</td><td>6,792</td><td>地球の約半分</td></tr><tr><td>金星</td><td>12,104</td><td>地球とほとんど同じ大きさ</td></tr><tr><td>地球</td><td>12,756</td><td>わたしたちの星</td></tr><tr><td>海王星</td><td>49,528</td><td>地球の約4倍</td></tr><tr><td>天王星</td><td>51,118</td><td>海王星より少しだけ大きい</td></tr><tr><td>土星</td><td>120,536</td><td>大きな輪がある</td></tr><tr><td>木星</td><td>142,984</td><td>いちばん大きい惑星。地球の約11倍</td></tr><tr><td>太陽</td><td>約1,392,000</td><td>自分で光る恒星。地球の約109倍</td></tr></table>
+<p>直径は赤道ではかった長さです（<a href="https://www.ncsm.city.nagoya.jp/study/astro/solarsystem_data_2016.pdf" rel="noopener">名古屋市科学館の太陽系データ</a>による）。本物の夜空で星をさがすなら<a href="hoshizora.html">今夜の星空</a>、ほかのパズルなら<a href="kazu-puzzle.html">数字パズル</a>や<a href="iromizu.html">色水わけパズル</a>もどうぞ。点数はこの端末の中だけに残り、どこにも送りません。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>指で左右に動かして、はなすと星が落ちます。</li><li>同じ星が2つくっつくと、1つ大きい星に変わります。</li><li>上の点線からはみ出したら終わりです。</li></ol>
+  <div class="tips">💡 大きい星は、すみに寄せると長く続きます。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+const $=id=>document.getElementById(id),KEY='benri-wakusei-v1';
+const W=300,H=430,TOP=64,RD=[11,15,20,25.5,32,39,47,55,64,74,88],NM=['冥王星','月','水星','火星','金星','地球','海王星','天王星','土星','木星','太陽'],N=11;
+const PT=RD.map((_,i)=>(i+1)*(i+2)/2);
+/* ── 動き（画面なしでも動く） ── */
+// G.b=[{l:種類,x,y,vx,vy,a:向き,w:回る速さ,g:大きくなるとちゅう0〜1,t:落としてからの秒}]
+const newGame=()=>({b:[],sc:0,cur:0,nx:0,top:0,un:3,over:0,tm:0,cd:0,x:W/2,n:0});
+const pick=(R=Math.random)=>Math.floor(R()*5);
+const rad=b=>RD[b.l]*(.62+.38*b.g);
+function drop(g,R){if(g.over||g.cd>0)return false;const r=RD[g.cur];g.b.push({l:g.cur,x:Math.max(r,Math.min(W-r,g.x))+((R||Math.random)()-.5)*.4,y:Math.min(TOP-20,TOP-r+6),vx:0,vy:60,a:0,w:0,g:1,t:0});g.cur=g.nx;g.nx=pick(R);g.cd=.5;g.n++;return true}
+function step(g,dt){const B=g.b,S=6,h=dt/S;g.cd=Math.max(0,g.cd-dt);g.tm+=dt;
+  for(const b of B){b.t+=dt;if(b.g<1)b.g=Math.min(1,b.g+dt*5)}
+  for(let s=0;s<S;s++){
+    for(const b of B){b.vy+=1500*h;const v=Math.hypot(b.vx,b.vy);if(v>900){b.vx*=900/v;b.vy*=900/v}b.px=b.x;b.py=b.y;b.x+=b.vx*h;b.y+=b.vy*h;b.c=0;b.tw=0}
+    for(let it=0;it<3;it++){
+      for(let i=0;i<B.length;i++){const p=B[i],rp=rad(p),mp=rp*rp;for(let j=i+1;j<B.length;j++){const q=B[j],R=rp+rad(q),dx=q.x-p.x;if(dx>R||dx<-R)continue;const dy=q.y-p.y;if(dy>R||dy<-R)continue;const d2=dx*dx+dy*dy;if(d2>=R*R)continue;const d=Math.sqrt(d2)||.01,nx=dx/d,ny=dy/d,mq=rad(q)**2,o=Math.min(R-d,.9)*.9,a=mq/(mp+mq);
+          p.x-=nx*o*a;p.y-=ny*o*a;q.x+=nx*o*(1-a);q.y+=ny*o*(1-a);
+          // こすれ: ふれ合った所の横ずれを少しへらす
+          const tx=-ny,ty=nx,sl=((q.x-q.px)-(p.x-p.px))*tx+((q.y-q.py)-(p.y-p.py))*ty,f=sl*.12;p.x+=tx*f*a;p.y+=ty*f*a;q.x-=tx*f*(1-a);q.y-=ty*f*(1-a);
+          p.c++;q.c++;p.tw+=sl;q.tw+=sl;if(p.l===q.l&&!p.m&&!q.m){p.m=q;q.m=p}}}
+      for(const b of B){const r=rad(b);if(b.x<r){b.x=r;b.c++}if(b.x>W-r){b.x=W-r;b.c++}if(b.y>H-r){b.y=H-r;b.c++;b.x-=(b.x-b.px)*.1;b.fl=1}}}
+    for(const b of B){const k=b.c?.995:1;b.vx=(b.x-b.px)/h*k;b.vy=(b.y-b.py)/h*k;if(b.fl){b.tw=b.x-b.px;b.fl=0}b.w+=((b.c?b.tw/h/rad(b)*.5:b.w)-b.w)*.12;b.w=Math.max(-9,Math.min(9,b.w));b.a+=b.w*h}
+    // 同じものどうしがふれたら、1つ大きいものに
+    let hit=false;for(const p of B)if(p.m&&!p.z){const q=p.m;if(q.z){p.m=null;continue}p.z=q.z=1;hit=true;const l=p.l;g.sc+=PT[l]*(l===N-1?3:1);if(l<N-1)B.push({l:l+1,x:(p.x+q.x)/2,y:(p.y+q.y)/2,vx:(p.vx+q.vx)/4,vy:(p.vy+q.vy)/4,a:(p.a+q.a)/2,w:0,g:0,t:1});g.top=Math.max(g.top,Math.min(N-1,l+1));g.on&&g.on(l,(p.x+q.x)/2,(p.y+q.y)/2)}
+    if(hit)for(let i=B.length-1;i>=0;i--)if(B[i].z)B.splice(i,1)}
+  // 線より上に1.6秒つづけてはみ出したら終わり
+  for(const b of B){if(b.t>1&&b.y-rad(b)<TOP)b.u=(b.u||0)+dt;else b.u=0;if(b.u>1.6&&!g.over)g.over=1}
+  return g}
+/* ── 絵 ── */
+const COL=[['#e7d3bd','#a98f78'],['#f3f4f6','#a3a9b3'],['#c9beb2','#7d7268'],['#f08a5d','#b8442a'],['#fbe3a1','#d99a3a'],['#58b4f5','#1d5fb8'],['#5b84f0','#2340a8'],['#c5f3f2','#6fbfc8'],['#f5e0ab','#c39a55'],['#f0cfa6','#b47b4f'],['#ffe26b','#f58a1f']];
+function planet(c,l,r){const g=c.createRadialGradient(-r*.35,-r*.4,r*.1,0,0,r);g.addColorStop(0,COL[l][0]);g.addColorStop(1,COL[l][1]);
+  if(l===10){const k=c.createRadialGradient(0,0,r*.85,0,0,r*1.1);k.addColorStop(0,'#ffb43a');k.addColorStop(1,'#ffb43a00');c.fillStyle=k;c.beginPath();c.arc(0,0,r*1.1,0,7);c.fill()}
+  c.save();c.beginPath();c.arc(0,0,r,0,7);c.fillStyle=g;c.fill();c.clip();
+  const el=(x,y,a,b,col,ro=0)=>{c.fillStyle=col;c.beginPath();c.ellipse(x*r,y*r,a*r,b*r,ro,0,7);c.fill()},band=(y,h,col)=>{c.fillStyle=col;c.beginPath();c.moveTo(-r,y*r);c.quadraticCurveTo(0,(y+.14)*r,r,y*r);c.lineTo(r,(y+h)*r);c.quadraticCurveTo(0,(y+h+.14)*r,-r,(y+h)*r);c.fill()};
+  if(l===0){el(.18,.5,.42,.3,'#fff6ea');el(-.5,-.55,.3,.2,'#8d725c55')}
+  if(l===1||l===2){const k=l===1?'#9aa1ad66':'#6b605766';el(-.5,-.5,.22,.2,k);el(.5,-.62,.15,.13,k);el(.62,.45,.2,.2,k);el(-.35,.68,.24,.17,k);el(-.78,.2,.12,.14,k)}
+  if(l===3){el(0,-.95,.45,.2,'#fff3ea');el(-.5,.6,.5,.16,'#8f321f55',.2);el(.65,-.35,.3,.12,'#8f321f55',-.3)}
+  if(l===4){band(-.7,.16,'#ffffff55');band(.45,.16,'#c9812c44');band(.75,.12,'#ffffff44')}
+  if(l===5){el(-.55,-.5,.42,.28,'#4fb56a',.4);el(.62,-.3,.28,.42,'#4fb56a',.3);el(-.15,.75,.5,.24,'#4fb56a',-.2);el(.2,-.82,.5,.1,'#ffffffcc');el(-.7,.25,.36,.08,'#ffffffaa');el(.62,.5,.35,.08,'#ffffffaa')}
+  if(l===6){el(-.5,-.55,.28,.13,'#1b2f86aa',-.1);el(.45,-.66,.34,.06,'#ffffffaa');el(-.2,.68,.45,.07,'#ffffff88')}
+  if(l===7){band(-.72,.2,'#ffffff55');band(.5,.22,'#4aa3ae33')}
+  if(l===8){band(-.72,.14,'#fff6dd88');band(-.45,.1,'#a67b3c44');band(.55,.14,'#a67b3c44')}
+  if(l===9){band(-.78,.16,'#fff2df99');band(-.52,.14,'#8f502c66');band(.4,.15,'#8f502c66');band(.66,.13,'#fff2df88');el(.5,.55,.24,.15,'#d1492e')}
+  if(l===10){el(-.5,-.55,.3,.16,'#fff3b077',-.4);el(.5,.6,.35,.16,'#f0701588',-.3)}
+  c.restore();
+  if(l===8){c.strokeStyle='#8a6a35';c.lineWidth=r*.1;c.beginPath();c.ellipse(0,r*.1,r*1.12,r*.2,-.16,.18*Math.PI,.82*Math.PI);c.stroke();c.strokeStyle='#fbeecb';c.lineWidth=r*.05;c.beginPath();c.ellipse(0,r*.1,r*1.12,r*.2,-.16,.18*Math.PI,.82*Math.PI);c.stroke()}
+  // 顔
+  const ey=l===8?-.16:-.05,e=Math.max(1.1,r*.085);c.fillStyle='#2b2430';for(const x of[-.28,.28]){c.beginPath();c.ellipse(x*r,ey*r,e,e*1.25,0,0,7);c.fill()}if(r>14){c.fillStyle='#fff';for(const x of[-.28,.28]){c.beginPath();c.arc(x*r+e*.3,ey*r-e*.45,e*.38,0,7);c.fill()}}
+  c.fillStyle='#ff6b7a66';for(const x of[-.5,.5]){c.beginPath();c.ellipse(x*r,(ey+.2)*r,r*.11,r*.07,0,0,7);c.fill()}
+  c.strokeStyle='#2b2430';c.lineWidth=Math.max(1,r*.045);c.lineCap='round';c.beginPath();c.arc(0,(ey+.08)*r,r*.13,.15*Math.PI,.85*Math.PI);c.stroke()}
+/*UI*/
+let st={best:0,top:0,play:0,snd:1,g:null,seen:0},G=newGame(),undo=[],FX=[],SP=[],k=1,dpr=1,last=0,aim=false,hideT=0,saveT=0;
+const num=(v,a,b,d)=>Number.isFinite(v)&&v>=a&&v<=b?v:d;
+try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&typeof v==='object'){st.best=num(v.best,0,1e7,0);st.top=num(v.top,0,10,0);st.play=num(v.play,0,1e7,0);st.snd=v.snd===0?0:1;const g=v.g;if(g&&Array.isArray(g.b)&&g.b.length<200&&g.b.every(b=>Array.isArray(b)&&Number.isInteger(b[0])&&b[0]>=0&&b[0]<N&&num(b[1],0,W,-1)>=0&&num(b[2],-200,H,-999)>-999)){G.b=g.b.map(b=>({l:b[0],x:b[1],y:b[2],a:num(b[3],-1e6,1e6,0),vx:0,vy:0,w:0,g:1,t:0}));G.sc=num(g.sc,0,1e7,0);G.top=num(g.top,0,10,0);G.un=Math.floor(num(g.un,0,3,0));G.n=num(g.n,0,1e6,0);G.cur=Math.floor(num(g.cur,0,4,0));G.nx=Math.floor(num(g.nx,0,4,0));G.ok=1}}}catch(e){}
+if(!G.ok){G.cur=pick();G.nx=pick()}
+const rd=x=>Math.round(x*10)/10,pack=g=>({b:g.b.map(b=>[b.l,rd(b.x),rd(b.y),rd(b.a)]),sc:g.sc,top:g.top,un:g.un,n:g.n,cur:g.cur,nx:g.nx});
+const save=()=>{st.g=G.over||!G.n?null:pack(G);try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+let AC;function beep(f,t=.08,v=.06,ty='sine',at=0){if(!st.snd)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const o=AC.createOscillator(),a=AC.createGain(),T=AC.currentTime+at;o.type=ty;o.frequency.setValueAtTime(f,T);o.frequency.exponentialRampToValueAtTime(f*1.5,T+t);a.gain.setValueAtTime(v,T);a.gain.exponentialRampToValueAtTime(.0001,T+t);o.connect(a).connect(AC.destination);o.start(T);o.stop(T+t)}catch(e){}}
+const cv=$('cv'),cx=cv.getContext('2d'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function sprite(l,r){const c=document.createElement('canvas'),s=Math.ceil(r*2.4*k);c.width=c.height=s;const x=c.getContext('2d');x.translate(s/2,s/2);x.scale(k,k);planet(x,l,r);return c}
+function fit(){const w=$('bx').clientWidth,vh=window.innerHeight,h=Math.max(300,Math.min(w*H/W,vh-262)),u=h/H;dpr=Math.min(3,devicePixelRatio||1);cv.style.width=Math.floor(W*u)+'px';cv.style.height=Math.floor(h)+'px';k=u*dpr;cv.width=Math.round(W*k);cv.height=Math.round(H*k);SP=RD.map((r,l)=>sprite(l,r));side();draw()}
+function side(){const c=$('nc'),d=dpr;c.width=c.height=Math.round(34*d);const x=c.getContext('2d');x.scale(d,d);x.translate(17,17);planet(x,G.nx,8+G.nx*1.9);$('sc').textContent=G.sc.toLocaleString();$('be').textContent=Math.max(st.best,G.sc).toLocaleString();$('un').textContent='↩ もどす（あと'+G.un+'回）';$('un').disabled=!G.un||!undo.length}
+function put(l,x,y,a,z=1){const s=SP[l],w=s.width/k*z;cx.save();cx.translate(x,y);cx.rotate(a);cx.drawImage(s,-w/2,-w/2,w,w);cx.restore()}
+function draw(){cx.setTransform(k,0,0,k,0,0);const g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#141a3c');g.addColorStop(1,'#2c2f6b');cx.fillStyle=g;cx.fillRect(0,0,W,H);cx.fillStyle='#ffffff66';for(let i=0;i<46;i++){const x=(i*97.3)%W,y=(i*61.7+i*i*3.1)%H,r=.5+(i%3)*.35;cx.fillRect(x,y,r*1.6,r*1.6)}
+  const hot=G.b.some(b=>b.u>.25);cx.strokeStyle=hot?'#ff6b6b':'#ffffff55';cx.lineWidth=hot?2.5:1.5;cx.setLineDash([7,6]);cx.beginPath();cx.moveTo(0,TOP);cx.lineTo(W,TOP);cx.stroke();cx.setLineDash([]);
+  if(!G.over&&G.cd<=.15){const r=RD[G.cur],x=Math.max(r,Math.min(W-r,G.x));cx.strokeStyle='#ffffff30';cx.lineWidth=2;cx.beginPath();cx.moveTo(x,TOP);cx.lineTo(x,H);cx.stroke();put(G.cur,x,Math.min(TOP-20,TOP-r+6),0)}
+  for(const b of G.b)put(b.l,b.x,b.y,b.a,rad(b)/RD[b.l]);
+  for(const f of FX){const q=f.t/.5;cx.globalAlpha=1-q;cx.strokeStyle=COL[f.l][0];cx.lineWidth=3;cx.beginPath();cx.arc(f.x,f.y,RD[f.l]*(.9+q*.5),0,7);cx.stroke();cx.fillStyle='#fff';cx.font='800 15px system-ui,sans-serif';cx.textAlign='center';cx.fillText('+'+f.p,f.x,Math.max(16,f.y-RD[f.l]*.3-q*26));cx.globalAlpha=1}}
+G.on=onM;function onM(l,x,y){const t=Math.min(N-1,l+1);if(FX.length<14)FX.push({l:t,x,y,t:0,p:PT[l]*(l===N-1?3:1)});beep(260*Math.pow(1.122,l*1.5),.16,.09);if(t>=5&&t>(G.tell||G.top0||0)){G.tell=t;say(l===N-1?'太陽が2つ！ まぶしい！':NM[t]+'ができた！')}}
+function say(t){$('ms').textContent=t;clearTimeout(hideT);hideT=setTimeout(()=>{$('ms').textContent=''},2600)}
+function loop(t){requestAnimationFrame(loop);const dt=Math.min(.034,(t-last)/1000);if(!(dt>0)){last=Math.min(last,t);return}last=t;if(document.hidden||G.over===2)return;if(!G.over){step(G,dt);if(G.over)return fin()}FX=FX.filter(f=>(f.t+=dt)<.5);if($('sc').textContent!==G.sc.toLocaleString())side();draw();saveT+=dt;if(saveT>1.5){saveT=0;save()}}
+function go(){if(G.over)return;const s=pack(G);if(drop(G)){undo.push(s);if(undo.length>3)undo.shift();beep(190,.07,.05);side();$('ti').hidden=true}}
+function fin(){G.over=2;const nb=G.sc>st.best,old=st.top;st.best=Math.max(st.best,G.sc);st.top=Math.max(st.top,G.top);st.play++;save();draw();[392,330,262].forEach((f,i)=>beep(f,.2,.07,'triangle',i*.14));$('wt').textContent=G.sc.toLocaleString()+'点'+(nb?'  自己ベスト！':'');$('ws').textContent='いちばん大きいのは「'+NM[G.top]+'」。'+(G.top<N-1?'次は「'+NM[G.top+1]+'」をめざそう！':'太陽までとどきました！');$('wi').hidden=false;$('wu').hidden=!G.un||!undo.length;side()}
+function back(){if(!G.un||!undo.length)return;if(G.over)st.play=Math.max(0,st.play-1);const s=undo.pop(),u=G.un-1,g=newGame();g.b=s.b.map(b=>({l:b[0],x:b[1],y:b[2],a:b[3],vx:0,vy:0,w:0,g:1,t:0}));Object.assign(g,{sc:s.sc,top:s.top,n:s.n,cur:s.cur,nx:s.nx,un:u,x:G.x,on:onM,tell:G.tell});G=g;$('wi').hidden=true;side();save()}
+function again(){if(!G.over&&G.sc>st.best)st.best=G.sc;if(!G.over)st.top=Math.max(st.top,G.top);G=newGame();G.on=onM;G.cur=pick();G.nx=pick();undo=[];FX=[];$('wi').hidden=true;$('ok').hidden=true;side();save()}
+const mv=e=>{const r=cv.getBoundingClientRect();G.x=(e.clientX-r.left)/r.width*W};
+cv.addEventListener('pointerdown',e=>{if(G.over||aim)return;aim=e.pointerId??true;try{cv.setPointerCapture(e.pointerId)}catch(_){}mv(e)});
+cv.addEventListener('pointermove',e=>{if(aim!==false?aim===e.pointerId:e.pointerType==='mouse')mv(e)});
+cv.addEventListener('pointerup',e=>{if(aim===false||aim!==e.pointerId)return;aim=false;mv(e);go()});cv.addEventListener('pointercancel',()=>{aim=false});
+cv.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')G.x=Math.max(0,G.x-10);else if(e.key==='ArrowRight')G.x=Math.min(W,G.x+10);else if(e.key===' '||e.key==='Enter'||e.key==='ArrowDown')go();else return;e.preventDefault()});
+$('un').onclick=back;$('wu').onclick=back;$('wr').onclick=again;$('rs').onclick=()=>{if(G.n<3||G.over)again();else $('ok').hidden=!$('ok').hidden};$('oy').onclick=again;$('on').onclick=()=>{$('ok').hidden=true};
+const so=()=>$('so').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===st.snd));$('so').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.snd=+b.dataset.v;so();save();beep(500)});so();
+// 大きさの順の表
+{const d=$('ln');NM.forEach((n,i)=>{const s=document.createElement('span'),c=document.createElement('canvas');c.width=c.height=72;const x=c.getContext('2d');x.scale(2,2);x.translate(18,18);planet(x,i,i===8?12:10+i*.5);s.append(c,n);d.append(s)})}
+addEventListener('resize',fit);addEventListener('pagehide',save);document.addEventListener('visibilitychange',()=>{if(document.hidden)save();last=performance.now()});
+$('ti').hidden=G.n>0;G.top0=G.top;G.tell=G.top;fit();last=performance.now();requestAnimationFrame(loop);
+</script>
+<script src="../common.js"></script>
+</body>
+</html>

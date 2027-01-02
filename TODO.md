@@ -151,7 +151,7 @@
 - [x] 四目並べ（tools/yonmoku.html）: 保存は benri-yonmoku-v1（m＝打った列の順、rec＝強さごとの勝ち・分け・負け。ヒントを使った回は成績に入れない。入力保存バー・共有なし）。kit の yonmoku-core.js（think()＝全部の列のよさを読む、aiMove()＝強さ3つ）。yonmoku-check.js で、終盤の150の形を、しらみつぶしの答えとくらべて全部合うことと、つよい＞ふつう＞やさしい＞でたらめ を確かめた — 2026-12-27
 - [x] 名刺を作る（tools/meishi.html）: 保存は benri-meishi-v1（入力保存バー・共有なし）。kit の meishi-core.js（card()＝1まいを mm のSVGで描く、DS＝デザイン、sheet()＝A4・はがき・1まい）。たて書きは tate()・colV()。QRは qr-core.js（kuji.html の計算と同じ）、連絡先は vCard 3.0。未対応: うら面、何人分もまとめて、CMYK — 2026-12-27
 - [x] 予定表カレンダー（tools/yotei.html）: 保存は benri-yotei-v1（L＝予定。d〜e＝日にち、s〜f＝時間（f が s より早いと次の日の朝まで）、r＝くり返し、u＝いつまで、x＝休みの日。入力保存バー・共有なし）。kit の yotei-core.js（hit()＝その日に始まるか、occ()＝期間の予定、parse()＝書いた文を読む、ics()）。祝日の hol() は youbi.html からそのまま入れている — 2026-12-27
-- [ ] 🚧 作業中（開始 1/2 19:17 JST・定期の回） 惑星合体パズル（tools/wakusei.html）
+- [x] 惑星合体パズル（tools/wakusei.html）: 保存は benri-wakusei-v1（best＝自己ベスト、top＝できた一番大きい星、play＝回数、snd＝音、g＝とちゅうの星の場所と点・次の星・もどせる回数。入力保存バー・共有なし）。step()＝動き（1こまを6つに分け、重なりをほどく）、planet()＝星の絵。大きさの順は本当の直径の順。確認は kit の newgame/wsim.js（画面なし）と wt.js — 2027-01-02
 - [x] エアホッケー（tools/airhockey.html）: 保存は benri-airhockey-v1（m＝0コンピューター・1 2人、lv＝強さ、to＝何点先取、snd＝音、rec＝強さごとの勝ち・負け。入力保存バー・共有なし）。step()＝1こまの動き、think()＝コンピューター。強さは kit の airhockey/tune.js で、人のかわりの手と戦わせて決めた（1点に15〜40秒）。同じ側に12秒とどまると相手へわたす — 2027-01-02
 - [x] 色水わけパズル（tools/iromizu.html）: 保存は benri-iromizu-v1（lv＝いまの面、mx＝行ける面、b＝面ごとのベスト手数、dd＝今日の1問の日ごとの手数、g＝とちゅうの動きの列。形は面の番号から毎回同じに作るので、make()・rng()・cols() を変えると前の記録とずれる）。solve()＝クリアの道をさがす（ヒントと、解ける問題だけ出す確認）。入力保存バー・共有なし。確認は kit の iromizu/ — 2027-01-02
 - [x] ハノイの塔（tools/hanoi.html）: 保存は benri-hanoi-v1（p＝円盤ごとの柱、c＝手数、hist＝もどす用、b＝枚数ごとの自己ベスト。ヒントやお手本を使った回はベストに入れない。入力保存バー・共有なし）。kit の hanoi-core.js（plan()＝どんな形からでも最短の手数と次の1手）。hanoi-check.js で3〜8枚の全部の形を、しらみつぶしの答えとくらべて確かめた — 2026-12-27
