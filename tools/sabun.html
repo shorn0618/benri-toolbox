@@ -36,8 +36,8 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 .tw tr.me td{background:#f5f3ff;font-weight:700}
 .tips2{margin:10px 0 0;padding-left:1.2em;font-size:.9rem;line-height:1.7}
 .tips2:empty{display:none}
-textarea{min-height:140px}
-.seg2{display:flex;gap:6px;margin:14px 0 10px}
+textarea{min-height:92px}#a,#b{height:104px}
+.seg2{display:flex;gap:6px;margin:14px 0 10px;scroll-margin-top:76px}
 .seg2 label{flex:1;position:relative;text-align:center;border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 4px;font-size:.88rem;font-weight:700;color:var(--sub);cursor:pointer}
 .seg2 input{position:absolute;left:0;opacity:0;width:1px;height:1px}
 .seg2 label:has(input:checked){background:var(--accent);border-color:var(--accent);color:#fff}
@@ -57,20 +57,24 @@ del{background:#fecaca;color:#7f1d1d;text-decoration:line-through}
 .chg small{display:inline-block;color:var(--sub);font-weight:700;margin-right:8px}
 .chg .cx{color:var(--sub)}
 .flash{outline:3px solid #f59e0b;outline-offset:2px}
+.tl{display:flex;align-items:center;gap:6px;margin:8px 0 4px}.tl .lbl{margin:0;flex:1;min-width:0}.tl button:not(.i){min-height:38px;padding:6px 12px;font-size:.84rem;font-weight:700;background:#fff;color:#6d28d9;border:1px solid #ddd6fe}
+#tb{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;background:#f5f3ff;border:2px solid #c4b5fd;border-radius:14px;padding:6px 8px 6px 14px;margin:8px 0;box-shadow:0 2px 8px #0000000f}#tb[hidden]{display:none}#tb b{display:block;font-size:1.12rem;color:#6d28d9;line-height:1.3}#tb span{font-size:.8rem;color:var(--sub);font-weight:700}#tb div{flex:1;min-width:0}#tb button{min-height:44px;padding:6px 12px;font-weight:700;white-space:nowrap}
+.chg .bk{display:block;margin:6px 0 0;min-height:40px;padding:5px 12px;font-size:.84rem;font-weight:700;background:#fff;color:#6d28d9;border:1px solid #ddd6fe}#fx{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}#fx[hidden]{display:none}#pm{font-size:.84rem;font-weight:700;color:#b45309;margin:3px 0 0}#pm:empty{display:none}.out,#chg{scroll-margin-top:76px}.out span[data-n]{scroll-margin-top:90px}
 </style>
 </head>
 <body>
 <header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
 <main>
 <div class="h1row"><h1>文章の差分チェック</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
-<p class="lead">直す前と直した後の文章を貼ると、増えた所・消えた所に色をつけます。レポートやESの見直しに。文章はこの端末の中だけでくらべ、送信されません。</p>
+<p class="lead">前と後を貼るだけ。変わった所に色がつき、いらない直しは1つずつもどせます！ 文章は送信しません。</p>
 
-<p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」文字の文章として計算します。</p>
-<div class="lbl"><label for="a">直す前の文章</label> <button type="button" class="i" data-tip="もとの文章を貼りつけます。先生やAIに見せる前の文章、1つ前の下書きなどです。" aria-label="説明">i</button></div>
+<div class="tl"><div class="lbl"><label for="a">直す前の文章</label> <button type="button" class="i" data-tip="もとの文章を貼りつけます。先生やAIに見せる前の文章、1つ前の下書きなどです。" aria-label="説明">i</button></div><button type="button" data-p="a">📋 貼り付け</button></div>
 <textarea id="a" placeholder="もとの文章を貼りつけ"></textarea>
+<div class="tl"><div class="lbl"><label for="b">直した後の文章</label> <button type="button" class="i" data-tip="直したあとの文章を貼りつけます。前の文章とくらべて、足した所と消した所に色がつきます。" aria-label="説明">i</button></div><button type="button" data-p="b">📋 貼り付け</button></div>
+<textarea id="b" placeholder="直した文章を貼りつけ"></textarea><p id="pm" role="status"></p>
 <div class="btns"><button type="button" class="ghost" id="swp">⇅ 前と後を入れかえる</button><button type="button" class="ghost" id="ex">例を入れる</button></div>
-<div class="lbl"><label for="b">直した後の文章</label> <button type="button" class="i" data-tip="直したあとの文章を貼りつけます。前の文章とくらべて、足した所と消した所に色がつきます。" aria-label="説明">i</button></div>
-<textarea id="b" placeholder="直した文章を貼りつけ"></textarea>
+<div id="tb" aria-live="polite" hidden><div><b id="tn"></b><span id="ts"></span></div><button type="button" id="see">↓ 見る</button></div>
+<p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」文字の文章として計算します。</p>
 <div class="opts" style="margin-top:12px">
   <div><div class="lbl"><label for="unit">くらべる細かさ</label> <button type="button" class="i" data-tip="「単語ごと」は言葉のまとまりで色がつくので読みやすいです。「1文字ごと」は、1文字だけの打ちまちがいも細かく見つけられます。「文ごと」は、書きかえた文をまるごと見せます。" aria-label="説明">i</button></div><select id="unit"><option value="w" selected>単語ごと（おすすめ）</option><option value="c">1文字ごと</option><option value="s">文ごと</option></select></div>
   <div class="chk"><label><input type="checkbox" id="ig-s"> 空白と改行のちがいは無視</label> <button type="button" class="i" data-tip="チェックすると、スペースや改行だけのちがいには色をつけません。PDFやメールから貼ったときに便利です。" aria-label="説明">i</button></div>
@@ -88,7 +92,8 @@ del{background:#fecaca;color:#7f1d1d;text-decoration:line-through}
 <div class="leg"><span><ins>緑の下線</ins>＝足した所</span><span><del>赤の取り消し線</del>＝消した所</span></div>
 <div id="v1"><div class="out" id="o1"></div></div>
 <div id="v2" hidden><div class="lbl">直す前 <button type="button" class="i" data-tip="消した所に赤い色がついています。" aria-label="説明">i</button></div><div class="out" id="oa"></div><div class="lbl">直した後 <button type="button" class="i" data-tip="足した所に緑の色がついています。" aria-label="説明">i</button></div><div class="out" id="ob"></div></div>
-<h2 class="sub">変わった所の一覧 <button type="button" class="i" data-tip="変わった所を、上から順に前後の言葉つきで並べています。押すと、上の文章のその場所へ動きます。" aria-label="説明">i</button></h2>
+<h2 class="sub">変わった所の一覧 <button type="button" class="i" data-tip="変わった所を、上から順に前後の言葉つきで並べています。押すと、上の文章のその場所へ動きます。「前にもどす」を押すと、その1か所だけが直す前の書き方にもどります。" aria-label="説明">i</button></h2>
+<div id="fx"><button type="button" class="ghost" id="cb">📋 直した後の文章をコピー</button><button type="button" class="ghost" id="un" hidden>↩ 1つもどす</button><span id="fm" style="font-size:.85rem;color:#047857;font-weight:700" aria-live="polite"></span></div>
 <ol class="chg" id="chg"></ol>
 <div class="btns"><button type="button" class="ghost" id="more" hidden>残りも見る</button><button type="button" class="ghost" id="cpb">記号つきの文章をコピー</button><button type="button" class="i" data-tip="足した所を【＋…】、消した所を【−…】で囲んだ文章をコピーします。色がつけられないメールやメモに貼るときに使います。" aria-label="説明">i</button><span id="cpm" style="font-size:.85rem;color:#047857" aria-live="polite"></span></div>
 </div>
@@ -97,7 +102,7 @@ del{background:#fecaca;color:#7f1d1d;text-decoration:line-through}
 <section class="guide">
 <h2>使い方</h2>
 <p>このツールは、2つの文章をくらべて<mark class="t">差分</mark>（ちがう所）に色をつけます。直す前と直した後の文章を貼るだけで、<b>緑の下線</b>が足した所、<b>赤の取り消し線</b>が消した所になります。レポートの下書きを直したとき、ES（エントリーシート）を先輩やキャリアセンターに見てもらったとき、「どこが変わったのか」を目で探さなくてすみます。</p>
-<p>AIに文章を直してもらったときの確認にも向いています。AIは、たのんでいない所まで言いかえたり、数字や名前を変えてしまったりすることがあります。<mark class="k">そのまま出す前に、変わった所を1つずつ見て、自分の言いたいことが変わっていないかをたしかめてください</mark>。「変わった所の一覧」を押すと、その場所へ動くので、上から順に見ていけます。</p>
+<p>AIに文章を直してもらったときの確認にも向いています。AIは、たのんでいない所まで言いかえたり、数字や名前を変えてしまったりすることがあります。<mark class="k">そのまま出す前に、変わった所を1つずつ見て、自分の言いたいことが変わっていないかをたしかめてください</mark>。「変わった所の一覧」を押すと、その場所へ動くので、上から順に見ていけます。「この言い方は、前のほうがよかった」と思ったら、<b>前にもどす</b>を押すだけ。その1か所だけが元の書き方になり、最後に<b>直した後の文章をコピー</b>すれば、いい直しだけを残した文章ができあがります。</p>
 <p><mark class="t">くらべる細かさ</mark>は、ふだんは<b>単語ごと</b>が見やすいです。「てにをは」や1文字だけの打ちまちがいを探すときは<b>1文字ごと</b>、大きく書きかえた文章では<b>文ごと</b>が向いています。PDFからコピーした文章は改行の位置がずれやすいので、「空白と改行のちがいは無視」にチェックすると、本当に変わった所だけが残ります。</p>
 <p>文字数の増減も出るので、「400字以内」のような字数にも気をつけながら直せます（空白と改行は数えません）。くわしい字数や原稿用紙の枚数は「文字数カウント」を使ってください。入れた文章はこの端末の中だけでくらべ、<b>どこにも送りません</b>。共用のパソコンでは、使い終わったら「入力を消す」を押しておくと安心です。文の順番を入れかえた場合は、動かした所が「消した所」と「足した所」の2つに分かれて出ます。</p>
 </section>
@@ -105,7 +110,7 @@ del{background:#fecaca;color:#7f1d1d;text-decoration:line-through}
 </main>
 <dialog id="howto" class="help">
   <h2>かんたん使い方</h2>
-  <ol><li>上に直す前、下に直した後の文章を貼ります。</li><li>足した所は緑、消した所は赤になります。</li><li>「変わった所の一覧」を押すと、その場所へ動きます。</li></ol>
+  <ol><li>上に直す前、下に直した後の文章を貼ります。「📋 貼り付け」なら1回で入ります。</li><li>足した所は緑、消した所は赤になります。</li><li>「変わった所の一覧」で、いらない直しは「前にもどす」。終わったら、直した後の文章をコピーします。</li></ol>
   <div class="tips">💡 色が細かく分かれて読みにくいときは、くらべる細かさを「文ごと」にしてみてください。</div>
   <button class="close">閉じる</button>
 </dialog>
@@ -151,24 +156,33 @@ function diff(a,b,u){const S=group(lcs(pre(sents(a)),pre(sents(b))));if(u==='s')
 const nl=s=>esc(s).replace(/\n/g,'↵\n');
 let G=[],full=false,sum='';
 function calc(){const a=$('a').value.replace(/\r/g,''),b=$('b').value.replace(/\r/g,'');opt={s:$('ig-s').checked,w:$('ig-w').checked};sum='';
-  if(!a&&!b){G=[];$('r').textContent='—';$('rs').textContent='2つの文章を貼ると、ここに結果が出ます。';['a','b','i','d'].forEach(k=>$('s-'+k).textContent='—');$('view').hidden=true;return}
+  if(!a&&!b){G=[];$('r').textContent='—';$('rs').textContent='2つの文章を貼ると、ここに結果が出ます。';['a','b','i','d'].forEach(k=>$('s-'+k).textContent='—');$('view').hidden=$('tb').hidden=true;return}
   G=diff(a,b,$('unit').value);const C=G.filter(g=>g.t==='~'),na=cnt(a),nb=cnt(b);let i=0,d=0;C.forEach(g=>{i+=cnt(g.b);d+=cnt(g.a)});
   const df=nb-na;$('s-a').textContent=na.toLocaleString()+'字';$('s-b').innerHTML=nb.toLocaleString()+`字<small style="font-size:.8rem;color:var(--sub)">（${df>0?'＋':df<0?'−':'±'}${Math.abs(df).toLocaleString()}）</small>`;$('s-i').textContent=i.toLocaleString()+'字';$('s-d').textContent=d.toLocaleString()+'字';
   const one=!a||!b;$('r').textContent=C.length?(one?'片方だけ入っています':`${C.length}か所ちがいます`):'同じ文章です';
   $('rs').textContent=one?(a?'「直した後の文章」も貼ってください。':'「直す前の文章」も貼ってください。'):C.length?`前の文章の${na?Math.floor((1-d/na)*100):0}%がそのまま残っています。`:(a===b?'1文字もちがいません。':'無視するように選んだちがい（空白・全角半角など）だけがあります。');
-  $('view').hidden=one;if(one)return;
+  $('view').hidden=$('tb').hidden=one;if(one)return;$('tn').textContent=$('r').textContent;$('ts').textContent=`${na.toLocaleString()}字 → ${nb.toLocaleString()}字（${df>0?'＋':df<0?'−':'±'}${Math.abs(df).toLocaleString()}）`;
   let n=0;const h=(f)=>{n=0;return G.map(g=>g.t==='='?esc(f==='a'?g.a:g.b):f==='1'?`<span data-n="${n++}">${g.a?`<del>${nl(g.a)}</del>`:''}${g.b?`<ins>${nl(g.b)}</ins>`:''}</span>`:f==='a'?`<span data-n="${n++}">${g.a?`<del>${nl(g.a)}</del>`:''}</span>`:`<span data-n="${n++}">${g.b?`<ins>${nl(g.b)}</ins>`:''}</span>`).join('')};
   $('o1').innerHTML=h('1');$('oa').innerHTML=h('a');$('ob').innerHTML=h('b');list();
   sum=C.length?`${C.length}か所ちがいます\n文字数：${na}字 → ${nb}字\n`+C.slice(0,15).map((g,k)=>`${k+1}. ${lab(g)}：${g.a?'「'+short(g.a)+'」':''}${g.a&&g.b?'→':''}${g.b?'「'+short(g.b)+'」':''}`).join('\n')+(C.length>15?`\nほか${C.length-15}か所`:''):'2つの文章は同じです'}
 const lab=g=>g.a&&g.b?'書きかえ':g.b?'追加':'削除',short=s=>{s=s.replace(/\n/g,'↵');const c=[...s];return c.length>60?c.slice(0,60).join('')+'…':s};
 function list(){const L=[];let n=0;G.forEach((g,i)=>{if(g.t!=='~')return;const p=G[i-1]?[...G[i-1].b.replace(/\n/g,' ')].slice(-8).join(''):'',q=G[i+1]?[...G[i+1].b.replace(/\n/g,' ')].slice(0,8).join(''):'';
-    L.push(`<li data-n="${n++}"><small>${n}. ${lab(g)}</small><span class="cx">${esc(p)}</span>${g.a?`<del>${esc(short(g.a))}</del>`:''}${g.b?`<ins>${esc(short(g.b))}</ins>`:''}<span class="cx">${esc(q)}</span></li>`)});
+    L.push(`<li data-n="${n++}"><small>${n}. ${lab(g)}</small><span class="cx">${esc(p)}</span>${g.a?`<del>${esc(short(g.a))}</del>`:''}${g.b?`<ins>${esc(short(g.b))}</ins>`:''}<span class="cx">${esc(q)}</span><button type="button" class="bk" data-b="${i}">${g.a&&g.b?'この直しをやめて、前にもどす':g.a?'消した所をもどす':'足した所をけす'}</button></li>`)});
   $('chg').innerHTML=L.length?(full?L:L.slice(0,20)).join(''):'<li style="cursor:default">変わった所はありません。</li>';$('more').hidden=full||L.length<=20;$('more').textContent=`残りの${L.length-20}か所も見る`}
 let tm=0;const later=()=>{full=false;clearTimeout(tm);tm=setTimeout(calc,$('a').value.length+$('b').value.length>4000?300:60)};
 ['a','b'].forEach(k=>$(k).addEventListener('input',later));['unit','ig-s','ig-w'].forEach(k=>['input','change'].forEach(t=>$(k).addEventListener(t,later)));
 const vw=()=>{const s=document.querySelector('input[name=vw]:checked').value;$('v1').hidden=s!=='1';$('v2').hidden=s!=='2'};
 document.querySelectorAll('input[name=vw]').forEach(r=>['input','change'].forEach(t=>r.addEventListener(t,vw)));
 $('more').addEventListener('click',()=>{full=true;list()});
+// 1か所だけ、直す前の書き方にもどす
+let U=[];const sync=()=>{$('un').hidden=!U.length||U[U.length-1][1]!==$('b').value};
+$('chg').addEventListener('click',e=>{const k=e.target.closest('[data-b]');if(!k)return;e.stopImmediatePropagation();clearTimeout(tm);const o=$('b').value,g=G[k.dataset.b],v=G.map((x,i)=>x===g?x.a:x.b).join(''),f=full,n=[...$('chg').children].indexOf(k.closest('li'));put('b',v);U.push([o,v]);if(U.length>50)U.shift();clearTimeout(tm);full=f;calc();sync();$('fm').textContent='1か所もどしました';setTimeout(()=>$('fm').textContent='',2500);const L=$('chg').querySelectorAll('.bk');(L[Math.min(n,L.length-1)]||$('un')).focus({preventScroll:true})});
+$('un').addEventListener('click',()=>{const x=U.pop();if(!x)return;put('b',x[0]);clearTimeout(tm);calc();sync()});
+$('b').addEventListener('input',()=>setTimeout(sync));
+$('cb').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('b').value);$('fm').textContent='コピーしました'}catch(e){$('fm').textContent='コピーできませんでした'}setTimeout(()=>$('fm').textContent='',2500)});
+$('see').addEventListener('click',()=>$('o1').closest('#view').querySelector('.seg2').scrollIntoView({behavior:'smooth',block:'start'}));
+document.querySelectorAll('[data-p]').forEach(p=>{if(!(navigator.clipboard&&navigator.clipboard.readText)){p.hidden=true;return}p.addEventListener('click',async()=>{const k=p.dataset.p;$('pm').textContent='';let x='';try{x=await navigator.clipboard.readText()}catch(e){$(k).focus();$('pm').textContent='ここからは貼り付けられませんでした。枠を長押しして「ペースト」を選んでください。';return}if(!x.trim()){$('pm').textContent='コピーした文章がありません。';return}
+  const o=$(k).value;if(o.trim()&&o!==x&&!p.dataset.ok){p.dataset.ok=1;p.textContent='入れかえる？';setTimeout(()=>{delete p.dataset.ok;p.textContent='📋 貼り付け'},3000);return}delete p.dataset.ok;p.textContent='📋 貼り付け';put(k,x);$(k).scrollTop=0})});
 $('chg').addEventListener('click',e=>{const l=e.target.closest('li[data-n]');if(!l)return;const box=$('v2').hidden?$('o1'):(G.filter(g=>g.t==='~')[l.dataset.n].b?$('ob'):$('oa')),t=box.querySelector(`span[data-n="${l.dataset.n}"]`);if(!t)return;t.scrollIntoView({behavior:'smooth',block:'center'});t.classList.add('flash');setTimeout(()=>t.classList.remove('flash'),1800)});
 const put=(k,v)=>{$(k).value=v;$(k).dispatchEvent(new Event('input',{bubbles:true}))};
 $('swp').addEventListener('click',()=>{const x=$('a').value;put('a',$('b').value);put('b',x)});
