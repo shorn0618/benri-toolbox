@@ -48,13 +48,23 @@
 @media(max-width:350px){.md label{font-size:.8rem}.md small{font-size:.66rem}}
 .kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:8px 0 4px}.opts select.us{width:auto;flex:none;padding-left:6px;padding-right:4px}.st{overflow-wrap:anywhere}.res details{margin-top:10px}.res summary{cursor:pointer;font-weight:700;padding:6px 0}
 .tag{display:inline-block;color:#fff;font-size:1rem;border-radius:999px;padding:3px 14px;vertical-align:4px}.tw .wt th,.tw .wt td{text-align:center;padding:8px 2px}.wt td.me{outline:3px solid #111827;outline-offset:-3px;font-weight:800}
+main p.lead{margin:0 0 6px}
+.res.top{position:sticky;top:0;z-index:5;background:#eff6ff;border:2px solid #93c5fd;padding:7px 12px 6px;margin:0 0 8px;box-shadow:0 2px 8px #0000000f}
+.res.top .big{font-size:1.55rem;line-height:1.25}.res.top .big.w{font-size:1rem;color:#475569;padding:3px 0}.res.top .sub{margin:2px 0 0;font-size:.85rem;line-height:1.5}.res.top .sub:empty{display:none}.res.top .sub br{display:none}
+.one{margin:0 0 8px}.one .lbl{margin-bottom:3px}.one input{width:100%;box-sizing:border-box;min-height:50px;font-size:1.1rem;border:2px solid #93c5fd;border-radius:12px;padding:8px 12px;background:#fff}
+.one .got{font-size:.82rem;color:#1d4ed8;font-weight:700;margin:3px 2px 0;line-height:1.5}.one .got:empty{display:none}
+.res.top{border-radius:14px}.res.top .big{font-size:1.35rem;font-weight:800;color:#1d4ed8}.res.top .lb{font-size:.85rem;color:var(--sub);font-weight:700}.res.top .sub{color:var(--ink,#1f2328)}
+.res.top .big{font-size:1.35rem}
 </style>
 </head>
 <body>
 <header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
 <main>
 <div class="h1row"><h1>暑さ・湿度・換気の計算</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
-<p class="lead">気温と湿度から、熱中症の危険のめやす（暑さ指数）と不快指数を計算。加湿に必要な水の量や、換気の回数の計算も可能。</p>
+<p class="lead">「30℃ 70%」と書くだけで、熱中症の危険がわかる！「8畳 20℃ 30%を50%」で加湿の水、「8畳 3人」で換気も計算可能。</p>
+<div class="res top" aria-live="polite"><div class="lb" id="t-l">暑さのめやす</div><div class="big" id="t-n">—</div><div class="sub" id="t-s"></div></div>
+<div class="one"><div class="lbl"><label for="tx">1行で書く</label> <button type="button" class="i" data-tip="「30℃ 70%」で暑さ指数、「8畳 20℃ 30%を50%」で必要な水の量（「外5℃ 50%」も足せます）、「8畳 3人 2時間」で換気のめやすが出ます。" aria-label="説明">i</button></div>
+<input id="tx" data-nosave type="text" autocomplete="off" enterkeyhint="done" maxlength="200" placeholder="例: 30℃ 70%"><div class="got" id="got" aria-live="polite"></div></div>
 <p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
 <div class="md n3"><label><input type="radio" name="mode" id="m1" value="1" checked><span>暑さ</span><small>熱中症のめやす</small></label><label><input type="radio" name="mode" id="m2" value="2"><span>加湿・除湿</span><small>水は何mL？</small></label><label><input type="radio" name="mode" id="m3" value="3"><span>換気</span><small>CO₂と人数</small></label></div>
 <div class="opts" id="b1">
@@ -94,7 +104,7 @@
 </main>
 <dialog id="howto" class="help">
   <h2>かんたん使い方</h2>
-  <ol><li>「暑さ」「加湿・除湿」「換気」から選びます。</li><li>温湿度計の数字や、部屋の広さを入れます。</li><li>めやすと、どうすればよいかが下に出ます。</li></ol>
+  <ol><li>「30℃ 70%」のように、温湿度計の数字を書きます。「加湿・除湿」「換気」は下で選んでもOKです。</li><li>温湿度計の数字や、部屋の広さを入れます。</li><li>めやすと、どうすればよいかが下に出ます。</li></ol>
   <div class="tips">💡 暑さ指数は、日ざしのない部屋の中だけのめやすです。外では環境省の発表する数字を見てください。</div>
   <button class="close">閉じる</button>
 </dialog>
@@ -137,8 +147,25 @@ function air(put,ask,bad){const V=vol('c'),p=num('cn'),n=+$('cv').value,H=num('c
 function calc(){const m=rv('mode');[1,2,3].forEach(k=>$('b'+k).hidden=m!==''+k);share='';const put=t=>$('res').innerHTML=t,ask=t=>put(`<div class="sub" style="margin:0">${t}</div>`),bad=t=>put(`<p class="warn" style="margin:0">${t}</p>`);[hot,hum,air][m-1](put,ask,bad)}
 $('agq').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('ag').value=b.dataset.v;$('ag').dispatchEvent(new Event('input',{bubbles:true}))});
 const mainEl=document.querySelector('main');['input','change'].forEach(t=>mainEl.addEventListener(t,e=>{if(!e.target.closest('.memo'))calc()}));
+const nk=s=>s.normalize('NFKC').replace(/(\d),(?=\d{3}(?!\d))/g,'$1').replace(/(\d+(?:\.\d+)?)万(?:(\d+)千)?(\d+)?/g,(m,a,b,c)=>String(Math.round(a*10000)+(b||0)*1000+(+c||0))).replace(/(\d+(?:\.\d+)?)千円/g,(m,a)=>a*1000+'円').replace(/[、,，。]/g,' ');
+let own=false;const setv=(id,v)=>{const el=$(id);if(el.value===String(v))return;el.value=v;own=true;el.dispatchEvent(new Event('input',{bubbles:true}));if(el.tagName==='SELECT'||el.type==='date')el.dispatchEvent(new Event('change',{bubbles:true}));own=false};
+document.querySelector('main').addEventListener('input',e=>{if(!own&&e.target.id!=='tx'&&e.target.closest('.opts,.md')){$('tx').value='';$('got').textContent=''}});
+const pk=id=>{const el=typeof id==='string'?$(id):id;if(el.checked)return;own=true;el.checked=true;['input','change'].forEach(t=>el.dispatchEvent(new Event(t,{bubbles:true})));own=false};
+function rd(s){let x=nk(s).replace(/[−ー‐](?=\d)/g,'-').replace(/マイナス\s*/g,'-').replace(/[〜~]/g,' '),o={};const eat=(re,f)=>{let h=false;x=x.replace(re,(...a)=>{h=true;f(...a);return' '});return h};const N='(\\d+(?:\\.\\d+)?)',T='(-?\\d+(?:\\.\\d+)?)\\s*(?:℃|°C?|度)';
+  eat(new RegExp('外[はがの気温:\\s]*'+T+'(?:[\\s・と]*(?:湿度)?\\s*'+N+'\\s*%)?'),(m,a,b)=>{o.ot=+a;if(b)o.oh=+b});eat(new RegExp('(?:天井|高さ)[はがのまで高さ:\\s]*'+N+'\\s*m'),(m,a)=>{o.z=+a});
+  eat(new RegExp(N+'\\s*(?:畳|帖|じょう)'),(m,a)=>{o.s=+a;o.u='1.62'})||eat(new RegExp(N+'\\s*(?:㎡|m2|m²|平米)','i'),(m,a)=>{o.s=+a;o.u='1'});eat(/(\d+)\s*人/,(m,a)=>{o.p=+a});eat(new RegExp(N+'\\s*時間\\s*(半)?'),(m,a,h)=>{o.h=+a+(h?.5:0)})||eat(new RegExp(N+'\\s*分'),(m,a)=>{o.h=a/60});
+  eat(new RegExp(T),(m,a)=>{o.t=+a});o.P=[];x=x.replace(new RegExp(N+'\\s*(?:%|パーセント)','g'),(m,a)=>{o.P.push(+a);return' '});const R=(x.match(/(?<![\d.])-?\d+(?:\.\d+)?/g)||[]).map(Number);if(o.t===undefined&&R.length)o.t=R.shift();if(!o.P.length&&R.length)o.P.push(R.shift());
+  o.m=o.p?3:o.s||o.P.length>1?2:1;return o}
+$('tx').addEventListener('input',()=>{const s=$('tx').value;if(!s.trim()){$('got').textContent='';return}const o=rd(s);if(o.m===3?!o.s:o.t===undefined){$('got').textContent='「30℃ 70%」のように、気温と湿度を書いてください。換気なら「8畳 3人」です。';return}
+  pk('m'+o.m);let L;const rm=p=>{setv(p+'s',o.s??'');if(o.s)setv(p+'u',o.u);setv(p+'z',o.z??'')},rs=o.s?o.s+(o.u==='1'?'㎡':'畳'):'部屋の広さも書いてください（「8畳」など）';
+  if(o.m===1){setv('t',o.t);setv('h',o.P[0]??'');L=['気温'+o.t+'℃',o.P.length?'湿度'+o.P[0]+'%':'湿度も書いてください（「70%」など）']}
+  else if(o.m===2){rm('a');setv('at',o.t);setv('ah',o.P[0]??'');setv('ag',o.P[1]??(o.P.length?50:''));setv('ot',o.ot??'');setv('oh',o.oh??'');L=[rs,o.t+'℃',o.P.length?'湿度'+o.P[0]+'%を'+(o.P[1]??50)+'%に'+(o.P[1]===undefined?'（めざす湿度を書いていないので50%）':''):'いまの湿度も書いてください（「30%」など）',o.ot!==undefined?'外'+o.ot+'℃'+(o.oh!==undefined?o.oh+'%':'（外の湿度も書くと計算します）'):'']}
+  else{rm('c');setv('cn',o.p);setv('ch',o.h?Math.round(o.h*100)/100:'');L=[rs,o.p+'人',o.h?w(o.h,2)+'時間':'',$('cv').selectedOptions[0].textContent]}
+  calc();$('got').textContent='読みとり: '+L.filter(Boolean).join('・')});
+function top1(){const R=$('res'),b=R.querySelector('.big'),l=b&&b.previousElementSibling,g=b&&b.querySelector('.tag');$('t-l').textContent=b?l.textContent.replace(/\s*i\s*$/,''):{1:'暑さのめやす',2:'加湿・除湿に必要な水',3:'必要な換気'}[rv('mode')];$('t-n').textContent=b?b.textContent.replace(/\s+/g,' '):'—';$('t-n').style.color=g?g.style.background:'';$('t-s').textContent=b?share.match(/不快指数.*/)?.[0]??(rv('mode')==='3'?(R.querySelector('.warn,.note')||{}).textContent||'':''):(R.querySelector('.warn')||{}).textContent||''}
+new MutationObserver(top1).observe($('res'),{childList:true});
 window.btShare=()=>share;
-calc();window.addEventListener('load',calc);
+calc();top1();window.addEventListener('load',calc);
 </script>
 <script src="../common.js"></script>
 </body>
