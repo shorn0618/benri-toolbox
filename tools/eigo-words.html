@@ -56,26 +56,33 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.2em 0 .5e
 #msg:empty{display:none}
 .btns{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 0}
 .btns button{min-height:40px}
+main{padding-top:10px}.h1row h1{font-size:1.1rem}main p.lead{margin:0 0 6px;font-size:.84rem}
+.res.top{position:sticky;top:0;z-index:5;padding:6px 12px;margin:0 0 8px;box-shadow:0 2px 8px #0000000f;display:flex;flex-wrap:wrap;align-items:center;gap:0 10px}.res.top .lb{font-size:.8rem}.res.top .big{font-size:1.5rem;line-height:1.3}.res.top .sub{margin:0;font-size:.86rem;line-height:1.5;flex-basis:100%}.res.top .sub:empty{display:none}.res.top #mw{flex-basis:100%}.res.top .meter{height:10px;margin:4px 0 2px}.res.top .mlab{display:none}#ov{min-height:38px;padding:4px 10px;font-size:.84rem;margin-top:4px;background:#b91c1c}
+#tx{min-height:150px;height:170px;font-size:16px;scroll-margin-top:130px}.btns{display:grid!important;grid-template-columns:1.4fr 1fr 1fr;gap:6px;margin-top:6px}.btns button{min-height:46px;font-weight:700;padding:4px;margin:0}#pm{margin:4px 0 0;font-size:.84rem;color:var(--sub)}#pm:empty{display:none}#stb tr[data-a]{cursor:pointer}#stb tr[data-a] td:nth-child(2){color:#1d4ed8}button.fr{width:100%;background:none;color:inherit;text-align:left;border:0;font:inherit;padding-top:6px;padding-bottom:6px;min-height:40px}
 </style>
 </head>
 <body>
 <header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
 <main>
 <div class="h1row"><h1>英文ワードカウント</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
-<p class="lead">英作文・エッセイの単語数（words）、文の数、1文の平均語数、よく使っている単語をすぐに数えます。英検・IELTS・TOEFLの語数チェックにどうぞ。入力内容は送信されません。</p>
+<p class="lead">英作文の語数がすぐわかる！英検・IELTSのめやすも1回で。</p>
 
-<p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します（目標の語数が0なら、目標とのくらべは出しません）。</p>
 
+<div class="res top"><div class="lb">単語数（words） <button type="button" class="i" data-tip="空白で区切られた語の数です。英検・IELTS・TOEFLの語数のめやすと同じ数え方ですが、試験の採点でのかぞえ方と1〜2語ちがうことがあるので、ぎりぎりにしないのが安心です。" aria-label="説明">i</button></div>
+  <div class="big" id="wc">0 <small>語</small></div><div class="sub" id="gs"></div><button type="button" id="ov" hidden>はみ出した所を見る</button>
+  <div id="mw" hidden><div class="meter" id="meter"><span class="zone" id="zone"></span><i id="mbar"></i></div><div class="mlab"><span>0</span><span id="mmax"></span></div></div>
+</div>
 <div class="opts">
   <div>
     <div class="lbl"><label for="tx">英文</label> <button type="button" class="i" data-tip="数えたい英文を入れるか、貼りつけます。空白（スペース・改行）で区切られたまとまりを1語として数えます。well-known のようなハイフンでつないだ語、don't のような短縮形は1語です。数字（2024など）も1語、記号だけ（- や &）は数えません。" aria-label="説明">i</button></div>
     <textarea id="tx" spellcheck="true" autocapitalize="sentences" placeholder="ここに英文を入れてください（例: I think that students should ...）"></textarea>
-    <div class="btns"><button type="button" class="ghost" id="clr">英文を消す</button></div>
+    <div class="btns"><button type="button" id="ps">📋 貼り付け</button><button type="button" class="ghost" id="cp">コピー</button><button type="button" class="ghost" id="clr">消す</button></div><p class="sub" id="pm" role="status"></p><div hidden></div>
   </div>
   <div>
     <div class="lbl">試験・課題のめやす <button type="button" class="i" data-tip="押すと、その試験でよく指定される語数を「目標」に入れます。英検は2024年度からの形式のめやすです。試験の形式は変わることがあるので、最新の公式の案内も確認してください。" aria-label="説明">i</button></div>
     <div class="pre" id="pre"></div>
   </div>
+  <p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します（目標の語数が0なら、目標とのくらべは出しません）。</p>
   <div class="g2">
     <div><div class="lbl"><label for="lo">目標（何語以上）</label> <button type="button" class="i" data-tip="最低これだけは書きたい語数です。「80〜100語」なら 80 を入れます。0なら下限なしです。" aria-label="説明">i</button></div>
       <div class="tm"><input type="number" id="lo" inputmode="numeric" min="0" placeholder="例: 80"><span>語</span></div></div>
@@ -84,11 +91,6 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.2em 0 .5e
   </div>
 </div>
 
-<div class="res"><div class="lb">単語数（words） <button type="button" class="i" data-tip="空白で区切られた語の数です。英検・IELTS・TOEFLの語数のめやすと同じ数え方ですが、試験の採点でのかぞえ方と1〜2語ちがうことがあるので、ぎりぎりにしないのが安心です。" aria-label="説明">i</button></div>
-  <div class="big" id="wc">0 <small>語</small></div>
-  <div class="sub" id="gs"></div>
-  <div id="mw" hidden><div class="meter" id="meter"><span class="zone" id="zone"></span><i id="mbar"></i></div><div class="mlab"><span>0</span><span id="mmax"></span></div></div>
-</div>
 <p id="msg" aria-live="polite"></p>
 
 <div class="stats">
@@ -107,7 +109,7 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.2em 0 .5e
 <div class="freq" id="freq"><span class="empty">英文を入れると、ここに出ます。</span></div>
 
 <h2 class="sub">文ごとの語数 <button type="button" class="i" data-tip="1文ずつの語数です。25語以上の文は黄色にしています。長い文は2つに分けると、読みやすく、文法のまちがいも減らせます。" aria-label="説明">i</button></h2>
-<div class="tw"><table><thead><tr><th>#</th><th>文のはじめ</th><th class="r">語数</th></tr></thead><tbody id="stb"><tr><td colspan="3" class="empty">英文を入れると、ここに出ます。</td></tr></tbody></table></div>
+<div class="tw"><table><thead><tr><th>#</th><th>文のはじめ（押すと、その文をえらぶ）</th><th class="r">語数</th></tr></thead><tbody id="stb"><tr><td colspan="3" class="empty">英文を入れると、ここに出ます。</td></tr></tbody></table></div>
 
 <div class="ad">広告スペース</div>
 <section class="guide">
@@ -122,7 +124,7 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.2em 0 .5e
 </main>
 <dialog id="howto" class="help">
   <h2>かんたん使い方</h2>
-  <ol><li>英作文を欄に入れるか、貼りつけます。</li><li>試験のボタンを押すか、目標と上限の語数を入れます。</li><li>単語数とあと何語か、文の数・よく使う単語が出ます。</li></ol>
+  <ol><li>英作文を書くか、「貼り付け」を押します。</li><li>試験のボタンを押すか、目標と上限の語数を入れます。</li><li>単語数と「あと何語」が、いつも画面の上に出ます。下の文や単語を押すと、その場所をえらべます。</li></ol>
   <div class="tips">💡 長すぎる文やくり返しの多い単語もわかるので、書き直しのヒントにどうぞ。</div>
   <button class="close">閉じる</button>
 </dialog>
@@ -180,22 +182,34 @@ function calc(){
     $('zone').style.borderRightWidth=hi?'2px':'0';$('mmax').textContent=Math.round(max)+'語';
     const m=$('meter');m.className='meter'+(gs.classList.contains('ok')?' ok':gs.classList.contains('ng')?' ng':'');
   }else gs.textContent=n?'':'英文を入れると数えます。';
+  $('ov').hidden=!(hi&&lo<=hi&&n>hi);
   // 注意
   const jp=(t.match(/[　-ヿ㐀-鿿！-～]/g)||[]).length;
   $('msg').textContent=jp?`日本語や全角の文字が${nf(jp)}字あります。全角の英数字・記号（Ａ，．など）は、英語の試験ではまちがいになることがあります。`:'';
   // よく使う単語
   const st=$('stop').checked;
   const top=[...cnt].filter(([k])=>!(st&&STOP.has(k))&&/[a-z]/.test(k)).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).filter(x=>x[1]>=2).slice(0,10);
-  $('freq').innerHTML=top.length?top.map(([k,c])=>`<div class="fr${c>=3?' hi':''}"><span class="w">${esc(k)}</span><span class="tr"><i style="width:${c/top[0][1]*100}%"></i></span><span class="c">${c}回</span></div>`).join('')
+  $('freq').innerHTML=top.length?top.map(([k,c])=>`<button type="button" data-w="${esc(k)}" aria-label="${esc(k)}は${c}回。押すと、次の場所をえらぶ" class="fr${c>=3?' hi':''}"><span class="w">${esc(k)}</span><span class="tr"><i style="width:${c/top[0][1]*100}%"></i></span><span class="c">${c}回</span></button>`).join('')
     :`<span class="empty">${n?'2回以上使っている単語はありません。':'英文を入れると、ここに出ます。'}</span>`;
   // 文ごと
+  let at=0;
   $('stb').innerHTML=sn?ss.map((s,i)=>{const k=toks(s).length,h=s.length>48?s.slice(0,48)+'…':s;
-    return `<tr class="${k>=25?'long':''}"><td>${i+1}</td><td>${esc(h)}</td><td class="r">${k}語${k>=25?' ⚠':''}</td></tr>`}).join('')
+    const a=t.indexOf(s,at),b=a+s.length;if(a>=0)at=b;return `<tr class="${k>=25?'long':''}" ${a>=0?`data-a="${a}" data-b="${b}"`:''}><td>${i+1}</td><td>${esc(h)}</td><td class="r">${k}語${k>=25?' ⚠':''}</td></tr>`}).join('')
     :'<tr><td colspan="3" class="empty">英文を入れると、ここに出ます。</td></tr>';
 }
 $('pre').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=PRE[b.dataset.i];
   $('lo').value=p[1];$('hi').value=p[2]||'';['lo','hi'].forEach(id=>$(id).dispatchEvent(new Event('input',{bubbles:true})))});
-$('clr').addEventListener('click',()=>{$('tx').value='';$('tx').dispatchEvent(new Event('input',{bubbles:true}));$('tx').focus()});
+/* その場所をえらんで、見える所まで動かす */
+function jump(a,b){const x=$('tx');x.focus({preventScroll:true});x.setSelectionRange(a,b);const m=document.createElement('div'),c=getComputedStyle(x);m.style.cssText=`position:absolute;left:-9999px;top:0;visibility:hidden;white-space:pre-wrap;overflow-wrap:break-word;width:${x.clientWidth}px;padding:${c.padding};font:${c.font};line-height:${c.lineHeight}`;m.textContent=x.value.slice(0,a);document.body.append(m);x.scrollTop=Math.max(0,m.offsetHeight-60);m.remove();x.scrollIntoView({block:'start',behavior:'smooth'})}
+$('stb').addEventListener('click',e=>{const r=e.target.closest('tr[data-a]');if(r)jump(+r.dataset.a,+r.dataset.b)});
+/* 同じ単語の、次の場所へ（最後まで行ったら、はじめから） */
+$('freq').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;const t=$('tx').value,L=[];for(const m of t.matchAll(/\S+/g)){const k=m[0].replace(/^[^A-Za-z0-9À-ɏ]+/,''),a=m.index+m[0].length-k.length,w=k.replace(/[^A-Za-z0-9À-ɏ]+$/,'');if(w.replace(/[’‘]/g,"'").toLowerCase()===b.dataset.w)L.push([a,a+w.length])}if(!L.length)return;const c=$('tx').selectionStart,n=L.find(x=>x[0]>c)||L[0];jump(...n)});
+$('ov').onclick=()=>{const h=parseInt($('hi').value)||0;let k=0;for(const m of $('tx').value.matchAll(/[^\s　]+/g))if(isWord(m[0])&&++k===h+1)return jump(m.index,$('tx').value.trimEnd().length)};
+const put=v=>{$('tx').value=v;$('tx').dispatchEvent(new Event('input',{bubbles:true}))},tell=t=>{$('pm').textContent=t;clearTimeout(tt);tt=setTimeout(()=>$('pm').textContent='',5000)};let tt=0,old=null;
+const ub=()=>{$('clr').textContent=old!==null?'↩ もどす':'消す'};$('tx').addEventListener('input',()=>{if(old!==null&&!mine){old=null;ub()}});let mine=false;const swap=(v,k)=>{mine=true;old=k;put(v);mine=false;ub()};
+$('ps').onclick=async()=>{let s;try{s=await navigator.clipboard.readText()}catch{$('tx').focus();return tell('らんを長押しして、「ペースト」を押してください。')}if(!s.trim())return tell('コピーしたものがありません。');swap(s,$('tx').value||null)};
+$('cp').onclick=async()=>{const v=$('tx').value;if(!v.trim())return tell('英文がまだありません。');try{await navigator.clipboard.writeText(v);tell('✓ 英文をコピーしました。')}catch{$('tx').select();tell('えらんだ英文を、コピーしてください。')}};
+$('clr').addEventListener('click',()=>{if(old!==null)swap(old,null);else if($('tx').value)swap('',$('tx').value)});
 ['tx','lo','hi','stop'].forEach(id=>$(id).addEventListener(id==='stop'?'change':'input',calc));
 window.btShare=()=>{const n=toks($('tx').value).length;if(!n)return'';
   return `単語数：${n}語\n文の数：${$('s-sen').textContent}\n1文の平均語数：${$('s-avg').textContent}`+($('gs').textContent?'\n'+$('gs').textContent:'')};
