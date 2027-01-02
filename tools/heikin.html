@@ -24,14 +24,24 @@
 .qt th{background:var(--card)}
 .qt tr.hit td{background:#ecfdf5;font-weight:700}
 .stat .n small{font-size:.8rem;color:var(--sub);font-weight:400}
+main p.lead{margin:0 0 6px}
+.res.top{position:sticky;top:0;z-index:5;background:#eff6ff;border:2px solid #93c5fd;padding:7px 12px 6px;margin:0 0 8px;box-shadow:0 2px 8px #0000000f}
+.res.top .big{font-size:1.55rem;line-height:1.25}.res.top .big.w{font-size:1rem;color:#475569;padding:3px 0}.res.top .sub{margin:2px 0 0;font-size:.85rem;line-height:1.5}.res.top .sub:empty{display:none}.res.top .sub br{display:none}
+.one{margin:0 0 8px}.one .lbl{margin-bottom:3px}.one input{width:100%;box-sizing:border-box;min-height:50px;font-size:1.1rem;border:2px solid #93c5fd;border-radius:12px;padding:8px 12px;background:#fff}
+.one .got{font-size:.82rem;color:#1d4ed8;font-weight:700;margin:3px 2px 0;line-height:1.5}.one .got:empty{display:none}
+.res.top{border-radius:14px}.res.top .big{font-size:1.35rem;font-weight:800;color:#1d4ed8}.res.top .lb{font-size:.85rem;color:var(--sub);font-weight:700}.res.top .sub{color:var(--ink,#1f2328)}
+#nums,#past{min-height:84px}
 </style>
 </head>
 <body>
 <header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
 <main>
 <div class="h1row"><h1>平均点・合計・最大最小の計算</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
-<p class="lead">数字を貼り付けるだけで、合計・平均・中央値・最大最小がすぐにわかります。偏差値も出せます。目標の平均点まで、次のテストで何点必要かも計算できます。</p>
+<p class="lead">点数をならべて書くだけで、平均も次に必要な点数もわかる！</p>
 
+<div class="res top" aria-live="polite"><div class="lb" id="t-l">平均</div><div class="big" id="t-n">—</div><div class="sub" id="t-s"></div></div>
+<div class="one"><div class="lbl"><label for="tx">1行で書く</label> <button type="button" class="i" data-tip="点数をスペースで区切って書きます。「国語72 数学85」のように科目名が付いていてもOK。「自分80」で偏差値と順位、「目標75 あと1回 100点満点」で次に必要な点数が出ます。" aria-label="説明">i</button></div>
+<input id="tx" data-nosave type="text" autocomplete="off" enterkeyhint="done" maxlength="200" placeholder="例: 72 85 64 90"><div class="got" id="got" aria-live="polite"></div></div>
 <div class="tabs">
   <button type="button" data-p="sum" class="on">📊 点数をまとめる</button>
   <button type="button" data-p="goal">🎯 目標まであと何点</button>
@@ -111,7 +121,7 @@
 </main>
 <dialog id="howto" class="help">
   <h2>かんたん使い方</h2>
-  <ol><li>数字を1行に1つずつ（またはカンマ区切りで）入れるか、貼り付けます。</li><li>偏差値を知りたいときは「自分の点数」、得点率を知りたいときは「満点」も入れます。合計・平均・中央値などが下に出ます。</li><li>「🎯 目標まであと何点」タブで、自分の点数・目標の平均点・残りの回数を入れると、次に必要な点数がわかります。</li></ol>
+  <ol><li>「72 85 64」のように点数を書くか、下のらんに1行に1つずつ貼り付けます。</li><li>偏差値を知りたいときは「自分の点数」、得点率を知りたいときは「満点」も入れます。合計・平均・中央値などが下に出ます。</li><li>「🎯 目標まであと何点」タブで、自分の点数・目標の平均点・残りの回数を入れると、次に必要な点数がわかります。</li></ol>
   <div class="tips">💡 エクセルの列をそのままコピー＆貼り付けしてもOKです。</div>
   <button class="close">閉じる</button>
 </dialog>
@@ -188,6 +198,25 @@ function goal(){
 }
 ['past','g-target','g-left','g-full'].forEach(i=>$(i).addEventListener('input',goal));
 goal();
+const nk=s=>s.normalize('NFKC').replace(/(\d),(?=\d{3}(?!\d))/g,'$1').replace(/(\d+(?:\.\d+)?)万(?:(\d+)千)?(\d+)?/g,(m,a,b,c)=>String(Math.round(a*10000)+(b||0)*1000+(+c||0))).replace(/(\d+(?:\.\d+)?)千円/g,(m,a)=>a*1000+'円').replace(/[、,，。]/g,' ');
+let own=false;const setv=(id,v)=>{const el=$(id);if(el.value===String(v))return;el.value=v;own=true;el.dispatchEvent(new Event('input',{bubbles:true}));if(el.tagName==='SELECT'||el.type==='date')el.dispatchEvent(new Event('change',{bubbles:true}));own=false};
+document.querySelector('main').addEventListener('input',e=>{if(!own&&e.target.id!=='tx'&&e.target.closest('.opts,#nums,#past')){$('tx').value='';$('got').textContent=''}});
+const tabTo=p=>{const b=document.querySelector('.tabs button[data-p="'+p+'"]');if(!b.classList.contains('on')){own=true;b.click();own=false}};
+function rd(s){let x=nk(s).replace(/[−ー‐](?=\d)/g,'-'),o={};const eat=(re,f)=>{let h=false;x=x.replace(re,(...a)=>{h=true;f(...a);return' '});return h};const N='(-?\\d+(?:\\.\\d+)?)';
+  eat(new RegExp(N+'\\s*点?\\s*満点'),(m,a)=>{o.f=+a})||eat(new RegExp('満点[はがの:\\s]*'+N),(m,a)=>{o.f=+a});
+  eat(new RegExp('(?:目標|めざす|目指す)(?:の?平均)?[はがの:\\s]*'+N+'\\s*点?'),(m,a)=>{o.g=+a})||eat(new RegExp('平均(?:を|で)?[:\\s]*'+N+'\\s*点?(?:に|を|以上|めざ|目指|$)'),(m,a)=>{o.g=+a});
+  eat(/(?:あと|残り|のこり)[はがの:\s]*(\d+)\s*回?/,(m,a)=>{o.k=+a});eat(new RegExp('(?:自分|私|僕|わたし|ぼく)(?:の点数?)?[はがの:\\s]*'+N+'\\s*点?'),(m,a)=>{o.me=+a});
+  x=x.replace(/\d+\s*(?:回目|科目|人|年|組|学期|月|日)/g,' ').replace(/(?:数学?|英語?|化学?|物理?|国語?)\s*(?:[ⅠⅡⅢI]+|\d(?=\s*[A-Ca-c・\s]\s*\d))\s*[A-Ca-c]?/g,m=>/^(?:数|英)/.test(m)?' ':m).replace(/[A-Za-z]\d(?=\s+\d)/g,' ');
+  o.a=(x.match(/-?\d+(?:\.\d+)?/g)||[]).map(Number);return o}
+$('tx').addEventListener('input',()=>{const s=$('tx').value;if(!s.trim()){$('got').textContent='';return}const o=rd(s);if(!o.a.length&&o.g===undefined&&o.k===undefined){$('got').textContent='「72 85 64」のように、点数を書いてください。';return}
+  const L=[],goalOn=o.g!==undefined||o.k!==undefined;if(goalOn){tabTo('goal');setv('past',o.a.join('\n'));if(o.g!==undefined)setv('g-target',o.g);setv('g-left',o.k??1);if(o.f)setv('g-full',o.f);
+    L.push(o.a.length?'これまで '+o.a.join('・'):'これまでの点数はまだ',o.g!==undefined?'目標の平均'+o.g+'点':$('g-target').value?'目標'+$('g-target').value+'点（前に入れた数）':'目標も書いてください（「目標75」など）','あと'+(o.k??1)+'回'+(o.k===undefined?'（書いていないので1回）':''),o.f?o.f+'点満点':'')}
+  else{tabTo('sum');setv('nums',o.a.join('\n'));setv('me',o.me??'');if(o.f)setv('full',o.f);L.push(o.a.length+'個（'+o.a.join('・')+'）',o.me!==undefined?'自分は'+o.me+'点':'',o.f?o.f+'点満点':'')}
+  $('got').textContent='読みとり: '+L.filter(Boolean).join('、')});
+document.querySelector('.tabs').addEventListener('click',()=>{if(!own){$('tx').value='';$('got').textContent=''}top1()});
+function top1(){const G=$('goal').classList.contains('on'),T=i=>$(i).textContent;$('t-l').textContent=G?'次に必要な点数'+(+$('g-left').value>1?'（1回あたり）':''):'平均';$('t-n').textContent=G?T('g-need').replace('（',' （'):T('o-avg');
+  $('t-s').textContent=G?T('g-msg'):T('o-n')==='—'?'':'合計 '+T('o-sum')+'・'+T('o-n')+'個・最高 '+T('o-max')+'・最低 '+T('o-min')+($('me').value!==''?'・偏差値 '+T('o-dev').replace(/（.*/,'')+'・'+T('o-rank'):'')}
+['o-avg','o-dev','o-rank','o-sum','g-need','g-msg'].forEach(i=>new MutationObserver(top1).observe($(i),{childList:true}));top1();
 window.btShare=()=>{
   if($('goal').classList.contains('on')){
     return ['今の平均点：'+$('g-now').textContent,'次に必要な点数（1回あたり）：'+$('g-need').textContent,$('g-msg').textContent].join('\n');
