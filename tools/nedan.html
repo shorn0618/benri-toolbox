@@ -62,13 +62,22 @@
 .neg{color:#dc2626}
 .tw tr.pk{cursor:pointer}
 .g2,.mt .q{align-items:end}
-</style>
+main p.lead{margin:0 0 6px}
+.res.top{position:sticky;top:0;z-index:5;background:#ecfdf5;border:2px solid #6ee7b7;padding:7px 12px 6px;margin:0 0 8px;box-shadow:0 2px 8px #0000000f}
+.res.top .big{font-size:1.55rem;line-height:1.25}.res.top .big.w{font-size:1rem;color:#475569;padding:3px 0}.res.top .sub{margin:2px 0 0;font-size:.85rem;line-height:1.5}.res.top .sub:empty{display:none}.res.top .sub br{display:none}
+.one{margin:0 0 8px}.one .lbl{margin-bottom:3px}.one input{width:100%;box-sizing:border-box;min-height:50px;font-size:1.1rem;border:2px solid #6ee7b7;border-radius:12px;padding:8px 12px;background:#fff}
+.one .got{font-size:.82rem;color:#047857;font-weight:700;margin:3px 2px 0;line-height:1.5}.one .got:empty{display:none}
+.res.top{border-radius:14px}.res.top .big{font-size:1.35rem;font-weight:800;color:#047857}.res.top .lb{font-size:.85rem;color:var(--sub);font-weight:700}.res.top .sub{color:var(--ink,#1f2328)}
+main{padding-top:10px}.h1row h1{font-size:1.1rem}.tw tr.pk td:first-child{text-decoration:underline;text-underline-offset:3px}#am{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.86rem;font-weight:700;margin-top:6px}#am button{min-height:42px}#am:empty{display:none}</style>
 </head>
 <body>
 <header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
 <main>
 <div class="h1row"><h1>ハンドメイドの値段決め</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
-<p class="lead">材料費・作る時間・手数料・送料から、ハンドメイド作品の「赤字にならない値段」と「自分の時給も出る値段」を計算します。考えている値段だと時給いくらになるか、月の目標には何個売ればいいかの計算も可能。入力内容は送信されません。</p>
+<p class="lead">1行書くだけで、赤字にならない値段と、自分の時給も出る値段がわかる！</p>
+<div class="res top" aria-live="polite"><div class="lb" id="t-l">1個の値段</div><div class="big" id="t-n">—</div><div class="sub" id="t-s"></div></div>
+<div class="one"><div class="lbl"><label for="tx">1行で書く</label> <button type="button" class="i" data-tip="「材料200円 40分 時給1200円 手数料10% 送料210円」のように、わかるものだけを続けて書きます。「ビーズ 500円10個入り 2個使う」と書くと、1個分の材料費を計算して材料に足します。書いたものは下のらんにも入ります。" aria-label="説明">i</button></div>
+<input id="tx" data-nosave type="text" autocomplete="off" enterkeyhint="done" maxlength="200" placeholder="例: 材料200円 40分 時給1200円 手数料10%"><div class="got" id="got" aria-live="polite"></div></div>
 <p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
 
 <div class="opts">
@@ -131,7 +140,7 @@
 </main>
 <dialog id="howto" class="help">
   <h2>かんたん使い方</h2>
-  <ol><li>材料の「買った値段・買った量・1個に使う量」を入れます。</li><li>作る時間とほしい時給、手数料と送料を入れます。</li><li>赤字にならない値段と、時給も出る値段が出ます。</li></ol>
+  <ol><li>「材料200円 40分 時給1200円 手数料10%」のように、わかるものを1行で書きます。</li><li>くわしく決めたいときは、下のらんで直します。</li><li>赤字にならない値段と、時給も出る値段が出ます。</li></ol>
   <div class="tips">💡 「この値段で売ったら？」に考えている値段を入れると、自分の時給がいくらになるかがわかります。</div>
   <button class="close">閉じる</button>
 </dialog>
@@ -168,7 +177,7 @@ function price(d,want){if(d.r>=.955)return null;const t=want+cost(d)+(d.inc?d.sp
 const wage=(d,x)=>d.mi?x/d.mi*60:null;
 let share='';
 function calc(){
-  const d=get();$('fsw').hidden=d.inc||!d.sp;
+  top0();const d=get();$('fsw').hidden=d.inc||!d.sp;
   const w=d.mi*d.wg/60,base=cost(d)+(d.inc?d.sp:0);share='';
   if(!base&&!w){$('res').innerHTML='<div class="sub" style="margin:0">材料費や作る時間を入れると、ここに値段が出ます。</div>';$('res2').hidden=true;return}
   if(d.r>.95){$('res').innerHTML='<div class="sub" style="margin:0">手数料は95%までで計算できます。入れまちがいがないか確かめてください。</div>';$('res2').hidden=true;return}
@@ -202,6 +211,33 @@ function calc(){
 const mainEl=document.querySelector('main');['input','change'].forEach(t=>mainEl.addEventListener(t,e=>{if(e.target.closest('.memo,.mts')||t==='change'&&e.target.type!=='radio')return;calc()}));
 $('res2').addEventListener('click',e=>{const r=e.target.closest('tr.pk');if(!r)return;$('pr').value=r.dataset.p;$('pr').dispatchEvent(new Event('input',{bubbles:true}))});
 window.btShare=()=>share;
+function top0(){const d=get(),w=d.mi*d.wg/60,base=cost(d)+(d.inc?d.sp:0),T=(a,b,c)=>{$('t-l').textContent=a;$('t-n').textContent=b;$('t-n').classList.toggle('w',b.length>14);$('t-s').textContent=c};if(!base&&!w||d.r>.95)return T('1個の値段',d.r>.95?'手数料は95%までです':'材料費か、作る時間を入れてください','');
+  const a=price(d,0),m=price(d,w+(base+w)*d.up),p=num('pr'),x=p?left(d,p):0;T('1個の値段'+(d.inc&&d.sp?'（送料こみ）':d.sp?'（送料は別）':''),yen(m),(m!==a?`赤字にならないのは ${yen(a)}から`:'自分の作業代は入っていません')+(p?`・${yen(p)}なら ${x<0?yen(-x)+'の赤字':yen(x)+'残る'+(d.mi?`（時給${yen(wage(d,x))}）`:'')}`:''))}
+const nk=s=>s.normalize('NFKC').replace(/(\d),(?=\d{3}(?!\d))/g,'$1').replace(/(\d+(?:\.\d+)?)万(?:(\d+)千)?(\d+)?/g,(m,a,b,c)=>String(Math.round(a*10000)+(b||0)*1000+(+c||0))).replace(/(\d+(?:\.\d+)?)千円/g,(m,a)=>a*1000+'円').replace(/[、,，。]/g,' ');
+let own=false;const setv=(id,v)=>{const el=$(id);if(el.value===String(v))return;el.value=v;own=true;el.dispatchEvent(new Event('input',{bubbles:true}));if(el.tagName==='SELECT'||el.type==='date')el.dispatchEvent(new Event('change',{bubbles:true}));own=false};
+document.querySelector('main').addEventListener('input',e=>{if(!own&&e.target.id!=='tx'&&e.target.closest('.opts')){$('tx').value='';$('got').textContent=''}});
+const val=(t,r)=>{const m=t.match(r);return m?[m[1],t.replace(m[0],' ')]:[null,t]};
+/* 「ビーズ 500円10個入り 2個使う」を材料1つに */
+const zai=t=>{const m=t.match(/([^\d\s]{0,20})\s*(\d+(?:\.\d+)?)\s*円\s*(?:で|の)?\s*(\d+(?:\.\d+)?)\s*(個|本|枚|m|cm|g|ml|玉|袋|粒|つ|コ)(?:入り?|分|セット|パック)?\s*(?:の?うち|を|から|で)?\s*(\d+(?:\.\d+)?)\s*(個|本|枚|m|cm|g|ml|玉|袋|粒|つ|コ)/i);return m&&m[4]===m[6]?{z:{n:m[1].replace(/^(で|と|を|の)/,''),p:m[2],q:m[3],u:m[5]},t:t.replace(m[0]+(t.slice(m.index+m[0].length).match(/^\s*(?:使う|使用|つかう|使います)?/)||[''])[0],' ')}:null};
+/* 書きはじめる前の中身。1文字ごとに、ここへもどしてから読みなおす */
+let base0=null;const FF=['pk','mi','wg','fr','sp','fx','fq','up','pr','gl'],back=()=>{FF.forEach((i,k)=>setv(i,base0.f[k]));const q=document.querySelector(`input[name=sm][value="${base0.sm}"]`);if(!q.checked){own=true;q.click();own=false}};
+document.querySelector('main').addEventListener('input',e=>{if(!own&&e.target.id!=='tx'&&e.target.closest('.opts'))base0=null});
+function readLine(s){let t=nk(s),g=[],v;const Z=[];for(let k=0;k<10;k++){const r=zai(t);if(!r)break;Z.push(r.z);t=r.t;g.push(`${r.z.n||'材料'} 1個分${f1(r.z.p/r.z.q*r.z.u)}円`)}
+  const put=(id,r,f)=>{[v,t]=val(t,r);if(v!==null){setv(id,v);g.push(f(v))}};
+  put('wg',/時給\s*(?:は|を)?\s*(\d+(?:\.\d+)?)\s*円?/,v=>`時給${yen(+v)}`);put('fr',/(?:手数料|委託|取り分)\s*(?:は|が)?\s*(\d+(?:\.\d+)?)\s*(?:%|パーセント)/,v=>`手数料${v}%`);put('up',/(?:利益|上乗せ|上のせ)\s*(?:は|を)?\s*(\d+(?:\.\d+)?)\s*(?:%|パーセント)/,v=>`利益${v}%`);if(!/手数料/.test(g.join()))put('fr',/(\d+(?:\.\d+)?)\s*(?:%|パーセント)/,v=>`手数料${v}%`);
+  const bt=/送料\s*(別|相手|着払い)/.test(t);put('sp',/送料\s*(?:は|が|別で?|こみで?|込みで?)?\s*(\d+(?:\.\d+)?)\s*円?/,v=>`送料${yen(+v)}`);if(bt){const r=document.querySelector('input[name=sm][value="2"]');if(!r.checked){own=true;r.click();own=false};g.push('送料は別')}else if(/送料\s*(こみ|込み|無料)/.test(s)){const r=document.querySelector('input[name=sm][value="1"]');if(!r.checked){own=true;r.click();own=false}}
+  put('pk',/(?:台紙|袋|箱|梱包|包装|ラッピング)[^\d\s]{0,6}\s*(\d+(?:\.\d+)?)\s*円/,v=>`袋・箱${yen(+v)}`);put('gl',/月\s*(?:に)?\s*(\d+(?:\.\d+)?)\s*円/,v=>`月に${yen(+v)}残す`);
+  {const m=t.match(/(?:出店料|参加費|経費|まとめて)[^\d\s]{0,4}\s*(\d+(?:\.\d+)?)\s*円/);if(m){t=t.replace(m[0],' ');setv('fx',m[1]);g.push('まとめて'+yen(+m[1]));put('fq',/(\d+)\s*(?:個|コ|つ|点)/,v=>`${v}個で分ける`)}}
+  {const m=t.match(/(?:(\d+(?:\.\d+)?)\s*時間\s*(半)?)?\s*(?:(\d+(?:\.\d+)?)\s*分)?/g).find(x=>/\d/.test(x));if(m){const a=m.match(/(\d+(?:\.\d+)?)\s*時間\s*(半)?/),b=m.match(/(\d+(?:\.\d+)?)\s*分/),n=(a?a[1]*60+(a[2]?30:0):0)+(b?+b[1]:0);t=t.replace(m,' ');setv('mi',String(+n.toFixed(2)));g.push(`${+n.toFixed(2)}分`)}}
+  {const m=t.match(/(?:材料費?|原価)\s*(?:は|が)?\s*(\d+(?:\.\d+)?)\s*円?/);if(m){t=t.replace(m[0],' ');Z.push({n:'材料費',p:m[1],q:'1',u:'1'});g.unshift('材料費'+yen(+m[1]))}}
+  put('pr',/(\d+(?:\.\d+)?)\s*円\s*(?:で|なら|だと)?\s*(?:売る|売ったら|売りたい|販売|出品)/,v=>`${yen(+v)}で売ったら`);put('pr',/(?:値段|売値|販売価格|価格)\s*(?:は|を)?\s*(\d+(?:\.\d+)?)\s*円?/,v=>`${yen(+v)}で売ったら`);
+  /* のこった「〇〇 100円」は、材料として足す */for(const m of t.matchAll(/([^\d\s]{1,20})?\s*(\d+(?:\.\d+)?)\s*円/g)){if(Z.length>=MAX)break;Z.push({n:m[1]||'材料',p:m[2],q:'1',u:'1'});g.push(`${m[1]||'材料'} ${yen(+m[2])}`)}
+  return{Z,g}}
+$('tx').addEventListener('input',()=>{const s=$('tx').value;if(!s.trim()){if(base0){back();mts=base0.m.length?base0.m:[blank()];base0=null;save();rows()}$('got').textContent='';calc();return}
+  if(!base0)base0={m:mts.filter(m=>m.n||m.p||m.q||m.u),f:FF.map(i=>$(i).value),sm:rv('sm')};back();const r=readLine(s);/* 1行に材料を書いたら、その材料だけで計算。書いていなければ、前のまま */mts=(r.Z.length?r.Z:base0.m).slice(0,MAX).map(m=>({...m}));if(!mts.length)mts=[blank()];save();rows();
+  $('got').textContent=r.g.length?'読みとり: '+r.g.join('・')+(r.Z.length&&base0.m.length?'（前の材料は、消すともどります）':''):'「材料200円 40分」のように書いてください';calc()});
+const fix=()=>{base0=null;$('tx').value='';$('got').textContent=''};$('mts').addEventListener('input',fix);$('mts').addEventListener('click',e=>{if(e.target.closest('.del'))fix()});$('add').addEventListener('click',fix);
+
 rows();calc();window.addEventListener('load',calc);
 </script>
 <script src="../common.js"></script>
