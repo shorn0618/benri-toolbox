@@ -51,14 +51,24 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 .tw td.best{color:#0f766e;font-weight:700}
 .tips2{margin:10px 0 0;padding-left:1.2em;font-size:.9rem;line-height:1.7}
 .tips2:empty{display:none}
+main p.lead{margin:0 0 6px}
+.res.top{position:sticky;top:0;z-index:5;background:#eff6ff;border:2px solid #93c5fd;padding:7px 12px 6px;margin:0 0 8px;box-shadow:0 2px 8px #0000000f}
+.res.top .big{font-size:1.55rem;line-height:1.25}.res.top .big.w{font-size:1rem;color:#475569;padding:3px 0}.res.top .sub{margin:2px 0 0;font-size:.85rem;line-height:1.5}.res.top .sub:empty{display:none}.res.top .sub br{display:none}
+.one{margin:0 0 8px}.one .lbl{margin-bottom:3px}.one input{width:100%;box-sizing:border-box;min-height:50px;font-size:1.1rem;border:2px solid #93c5fd;border-radius:12px;padding:8px 12px;background:#fff}
+.one .got{font-size:.82rem;color:#1d4ed8;font-weight:700;margin:3px 2px 0;line-height:1.5}.one .got:empty{display:none}
+.res.top{border-radius:14px}.res.top .big{font-size:1.35rem;font-weight:800;color:#1d4ed8}.res.top .lb{font-size:.85rem;color:var(--sub);font-weight:700}.res.top .sub{color:var(--ink,#1f2328)}
+.res.top .big{font-size:1.4rem}
 </style>
 </head>
 <body>
 <header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
 <main>
 <div class="h1row"><h1>印刷の枚数と料金の計算</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
-<p class="lead">ページ数と部数から、両面や2in1・4in1にしたときの紙の枚数と、白黒・カラーの印刷料金を計算します。1枚の値段は、使う印刷機に合わせて自分で入れます。入力内容は送信されません。</p>
+<p class="lead">「30ページ 両面 2in1 10円」と書くだけで、紙が何枚で、いくらかかるかわかる！</p>
 
+<div class="res top" aria-live="polite"><div class="lb" id="t-l">紙の枚数と料金</div><div class="big" id="t-n">—</div><div class="sub" id="t-s"></div></div>
+<div class="one"><div class="lbl"><label for="tx">1行で書く</label> <button type="button" class="i" data-tip="「30ページ 2部 両面 2in1 10円」のように書きます。「カラー50円」で全部カラー、「カラー4ページ」で一部だけカラー。1枚の値段は、1回入れると次も使えます。" aria-label="説明">i</button></div>
+<input id="tx" data-nosave type="text" autocomplete="off" enterkeyhint="done" maxlength="200" placeholder="例: 30ページ 両面 2in1 10円"><div class="got" id="got" aria-live="polite"></div></div>
 <p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。</p>
 
 <div class="opts">
@@ -126,7 +136,7 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 </main>
 <dialog id="howto" class="help">
   <h2>かんたん使い方</h2>
-  <ol><li>1部のページ数と部数を入れます。</li><li>片面・両面、1つの面に何ページ（2in1など）、色をえらびます。</li><li>白黒・カラーの1枚の値段を入れると、紙の枚数と料金が出ます。</li></ol>
+  <ol><li>「30ページ 2部 両面 10円」のように書きます。下のらんに1つずつ入れてもOKです。</li><li>片面・両面、1つの面に何ページ（2in1など）、色をえらびます。</li><li>白黒・カラーの1枚の値段を入れると、紙の枚数と料金が出ます。</li></ol>
   <div class="tips">💡 コンビニのコピー機は、両面だと2枚分の料金になることが多いです。</div>
   <button class="close">閉じる</button>
 </dialog>
@@ -196,7 +206,22 @@ function calc(){
 $('tb').addEventListener('click',e=>{const tr=e.target.closest('tr');if(!tr||!tr.dataset.n)return;const r=document.querySelector(`input[name=nup][value="${tr.dataset.n}"]`);r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}));calc();$('r-big').scrollIntoView({behavior:'smooth',block:'center'})});
 // 数字の欄は input だけで計算する（change で表を作りなおすと、表の行を押せなくなる）
 document.querySelectorAll('input,select').forEach(el=>{el.addEventListener('input',calc);if(el.type!=='number')el.addEventListener('change',calc)});
-window.addEventListener('load',calc);calc();
+const nk=s=>s.normalize('NFKC').replace(/(\d),(?=\d{3}(?!\d))/g,'$1').replace(/(\d+(?:\.\d+)?)万(?:(\d+)千)?(\d+)?/g,(m,a,b,c)=>String(Math.round(a*10000)+(b||0)*1000+(+c||0))).replace(/(\d+(?:\.\d+)?)千円/g,(m,a)=>a*1000+'円').replace(/[、,，。]/g,' ');
+let own=false;const setv=(id,v)=>{const el=$(id);if(el.value===String(v))return;el.value=v;own=true;el.dispatchEvent(new Event('input',{bubbles:true}));if(el.tagName==='SELECT'||el.type==='date')el.dispatchEvent(new Event('change',{bubbles:true}));own=false};
+document.querySelector('main').addEventListener('input',e=>{if(!own&&e.target.id!=='tx'&&e.target.closest('.opts')){$('tx').value='';$('got').textContent=''}});
+const pk=id=>{const el=typeof id==='string'?$(id):id;if(el.checked)return;own=true;el.checked=true;['input','change'].forEach(t=>el.dispatchEvent(new Event(t,{bubbles:true})));own=false};
+const rb=(n,v)=>document.querySelector(`input[name=${n}][value="${v}"]`);
+function rd(s){let x=nk(s),o={};const eat=(re,f)=>{let h=false;x=x.replace(re,(...a)=>{h=true;f(...a);return' '});return h};eat(/(\d+)\s*(?:in|イン)\s*1/i,(m,a)=>{o.nup=+a});eat(/両面/,()=>{o.dup=2});eat(/片面/,()=>{o.dup=1});eat(/\b(A4|A3|B4|B5)\b|(A4|A3|B4|B5)/i,m=>{o.size=m.toUpperCase()});eat(/(?:紙)?1枚ごと/,()=>{o.bill='sheet'});
+  eat(/カラー[はがの:\s]*(\d+)\s*(?:ページ|頁|p(?![a-z]))/i,(m,a)=>{o.cpg=+a})||eat(/(\d+)\s*(?:ページ|頁|p)[はがだけの\s]*カラー/i,(m,a)=>{o.cpg=+a});
+  eat(/カラー[はがの:\s]*(?:1枚)?\s*(\d+(?:\.\d+)?)\s*円/,(m,a)=>{o.pc=+a;o.cw=true});eat(/(?:白黒|モノクロ)[はがの:\s]*(?:1枚)?\s*(\d+(?:\.\d+)?)\s*円/,(m,a)=>{o.pbw=+a;o.bw=true});eat(/白黒|モノクロ/,()=>{o.bw=true});eat(/カラー/,()=>{o.cw=true});
+  eat(/(\d+)\s*(?:部|セット|人分)/,(m,a)=>{o.cp=+a});eat(/(\d+)\s*(?:ページ|頁|p(?![a-z])|スライド)/i,(m,a)=>{o.pg=+a});eat(/(\d+(?:\.\d+)?)\s*円/,(m,a)=>{o.any=+a});if(!o.pg)eat(/(\d+)\s*枚?/,(m,a)=>{o.pg=+a});
+  o.col=o.cpg?'mix':o.cw&&!o.bw?'c':'bw';if(o.any){if(o.col==='c')o.pc??=o.any;else o.pbw??=o.any}return o}
+$('tx').addEventListener('input',()=>{const s=$('tx').value;if(!s.trim()){$('got').textContent='';return}const o=rd(s);if(!o.pg){$('got').textContent='「30ページ 両面 10円」のように、ページ数から書いてください。';return}
+  setv('pg',o.pg);setv('cp',o.cp??'');pk(rb('dup',o.dup||1));const nu=NUPS.includes(o.nup)?o.nup:1;pk(rb('nup',nu));pk(rb('col',o.col));setv('cpg',o.cpg??'');if(o.pbw)setv('pbw',o.pbw);if(o.pc)setv('pc',o.pc);if(o.size)pk(rb('size',o.size));if(o.bill)pk(rb('bill',o.bill));calc();
+  const pr=(k,w,n)=>!w?'':num(k)?n+yen(num(k))+(o[k]?'':'（前に入れた値段）'):n+'の値段がまだ（「10円」など）';$('got').textContent='読みとり: '+[o.pg+'ページ',(o.cp||1)+'部',o.dup===2?'両面':'片面',nu>1?nu+'in1':o.nup&&o.nup!==1?o.nup+'in1は選べないので1in1':'',o.cpg?'カラー'+o.cpg+'ページ':'',pr('pbw',o.col!=='c','白黒'),pr('pc',o.col!=='bw','カラー')].filter(Boolean).join('・')});
+function top1(){$('t-n').textContent=$('r-big').textContent.replace(/—$/,'').trim()||'—';$('t-s').textContent=/^紙/.test($('r-big').textContent)?'1部 '+$('s-sh1').textContent+($('s-y1').textContent!=='—'?'・'+$('s-y1').textContent:'')+($('msg').textContent?'・'+$('msg').textContent:''):''}
+['r-big','s-wt','msg'].forEach(i=>new MutationObserver(top1).observe($(i),{childList:true}));
+window.addEventListener('load',calc);calc();top1();
 </script>
 <script src="../common.js"></script>
 </body>

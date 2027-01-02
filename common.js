@@ -2169,7 +2169,7 @@
       else{
         const lines=[];
         main.querySelectorAll('.stat,.big').forEach(s=>{
-          if(!vis(s)||s.closest('.guide,#related,dialog'))return;
+          if(!vis(s)||s.closest('.guide,#related,dialog,.res.top'))return;
           const v=txt(s.querySelector('.n'));if(empty(v))return;
           if(s.classList.contains('stat')){const l=txt(s.querySelector('.l'));lines.push(l?l+'：'+v:v)}
           else{const sub=txt(s.querySelector('.s'));lines.push(v+(sub?'（'+sub+'）':''))}
