@@ -292,3 +292,8 @@
 - OpenAI 就職準備の教材: https://academy.openai.com/public/resources/chatgpt-for-career-readiness-npower-resource-hub-2026-07-16
 - Google Geminiのプロンプト設計: https://ai.google.dev/gemini-api/docs/prompting-strategies
 - Google Workspaceのプロンプトガイド: https://workspace.google.com/intl/en_ph/resources/ai/writing-effective-prompts
+
+## 11. 自由に頼む（2027-01-02 追加。上の1行のらん #f-yaru）
+- 場面のid は `jiyu`。`opt:1` の場面は、書いていない行を文に出さない（1行目だけは必ず出る）。「あと〇か所」は1行目だけで数える。
+- 文面は `tools/prompt.html` の `SC.jiyu`。足すらんは、背景・読む人・答えの形・長さ・さけてほしいこと。
+- 「レポート」「ES」などの言葉があれば、合う場面をすすめるボタンを出す（`NEAR`）。

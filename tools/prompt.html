@@ -77,15 +77,19 @@ details.box summary{cursor:pointer;font-weight:700;padding:13px 0}
 .ba{white-space:pre-wrap;background:var(--bg);border-radius:10px;padding:10px 12px;font-size:.9rem;margin:4px 0 10px}
 .src{font-size:.9rem;padding-left:1.2em;margin:0 0 8px}
 .src li{margin:6px 0}
+.wish{background:var(--card);border:2px solid #93c5fd;border-radius:14px;padding:12px;margin:10px 0 0}.wish textarea{width:100%;font-size:16px;min-height:52px;max-height:200px;field-sizing:content}.wish .cs{margin:8px 0 0}.wish #near{margin:8px 0 0}.wish #near:empty{display:none}#near button{width:100%;background:#fffbeb;color:#713f12;border:1px solid #fcd34d;font-size:.88rem;min-height:44px;font-weight:700}
+#bar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#ffffffF2;border-top:1px solid var(--line);padding:8px 12px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -3px 12px #0002}#bar[hidden]{display:none}#bar>div{max-width:720px;margin:auto;display:grid;grid-template-columns:1fr 1.4fr;gap:8px}#bar button{min-height:50px;font-weight:800;padding:2px 6px}#bar #bl{background:#fff;color:#1f2328;border:1px solid #b9c7d6;font-size:.86rem}#bar p{max-width:720px;margin:0 auto 6px;font-size:.84rem;font-weight:700;color:#047857}#bar p:empty{display:none}#bar a{color:var(--accent)}body.hasbar{padding-bottom:84px}
 </style>
 </head>
 <body>
 <header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
 <main>
 <div class="h1row"><h1>AIプロンプト作成</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
-<p class="lead" style="margin-top:8px">場面を選んで空欄をうめると、AIへの頼み方（プロンプト）ができあがります。コピーして、ChatGPT・Claude・Geminiに貼るだけ。大学のレポート、就活、毎日のことに使えます。</p>
+<p class="lead" style="margin-top:8px">1行書くだけで、AIに伝わる頼み方に！コピーして、ChatGPT・Claude・Geminiに貼るだけです。</p>
 
-<div class="warn" style="margin:0 0 4px">🔒 名前・学籍番号・連絡先・ほかの人の情報は、【A社】などに置きかえてください。このツールは何も送信しませんが、<b>コピーしてAIに貼ると、そのAIの会社に送られます</b>。</div>
+<div class="wish"><div class="lbl"><label for="f-yaru">AIにしてほしいこと</label> <button type="button" class="i" data-tip="1行書くだけで、AIに伝わりやすい頼み方の文になります。友だちに頼むときの言葉のままで大丈夫です。" aria-label="説明">i</button></div>
+<textarea id="f-yaru" data-k="yaru" data-nosave rows="1" maxlength="2000" placeholder="例: バイトを休む電話の台本を作って"></textarea><div class="cs" id="wex"><button type="button">誕生日プレゼントの案を10こ出して</button><button type="button">この言葉の意味をやさしく教えて</button></div><div id="near"></div></div>
+<div class="warn">🔒 名前や学籍番号、ほかの人の情報は【A社】などに置きかえてください。<b>コピーしてAIに貼ると、そのAIの会社に送られます</b>（このページからは何も送りません）。</div>
 
 <div id="favbox" hidden>
   <h2 class="step">☆ 保存した内容 <button type="button" class="i" data-tip="名前をつけて保存した場面と入力です。「呼び出す」で続きから使えます。「上書き」は、いま画面に入れている内容に置きかえます。この端末のブラウザの中だけに保存しています。" aria-label="説明">i</button></h2>
@@ -93,19 +97,19 @@ details.box summary{cursor:pointer;font-weight:700;padding:13px 0}
   <p class="msg" id="fmsg" aria-live="polite"></p>
 </div>
 
-<h2 class="step"><span class="no">1</span>場面を選ぶ <button type="button" class="i" data-tip="AIに頼みたいことに近い場面を押してください。右の☆を押すと、その場面がいちばん上に出ます。" aria-label="説明">i</button></h2>
+<h2 class="step">よくある場面から選ぶ <button type="button" class="i" data-tip="AIに頼みたいことに近い場面を押してください。右の☆を押すと、その場面がいちばん上に出ます。" aria-label="説明">i</button></h2>
 <div id="scenes"></div>
 
 <div id="work" hidden>
-  <h2 class="step" id="s2"><span class="no">2</span><span id="s2t">空欄をうめる</span></h2>
-  <p class="note">※入力しなかった項目は、【字数】のように残ります（「0」にはしません）。コピーしたあとに書きかえても大丈夫です。</p>
+  <h2 class="step" id="s2"><span id="s2t">空欄をうめる</span></h2>
+  <p class="note" id="nt">※入力しなかった項目は、【字数】のように残ります（「0」にはしません）。コピーしたあとに書きかえても大丈夫です。</p>
   <div class="form" id="form"></div>
   <div class="fbar">
     <label><input type="checkbox" id="memo"> この端末に入力を覚えておく</label><button type="button" class="i" data-tip="オンにすると、入れた内容をこのブラウザの中だけに保存し、次に開いたときに続きから使えます。共用のパソコンではオフにしてください。「☆保存」した内容は、オフにしても残ります。" aria-label="説明">i</button>
     <button type="button" class="ghost" id="clr">この場面の入力を消す</button><button type="button" class="i" data-tip="いま選んでいる場面の入力だけを消します（2回押すと消えます）。「☆保存」した内容は消えません。" aria-label="説明">i</button>
   </div>
 
-  <h2 class="step" id="s3"><span class="no">3</span>完成。コピーして使う</h2>
+  <h2 class="step" id="s3">完成。コピーして使う</h2>
   <div class="sw"><div class="lbl">長さ <button type="button" class="i" data-tip="「完全版」は、進め方や出力の形まで細かく指定した文です。「短縮版」は、急いでいるときのための1〜3文の文です。まずは完全版がおすすめです。" aria-label="説明">i</button></div>
     <div class="seg" id="ver" role="group" aria-label="長さ"><button type="button" data-v="full">完全版</button><button type="button" data-v="short">短縮版</button></div></div>
   <div class="sw"><div class="lbl">使うAI <button type="button" class="i" data-tip="基本はどのAIでも同じ文で大丈夫です。変わるのは、材料の区切り方・並べる順番・番号のつけ方だけです。Claudeはタグ（＜資料＞など）、ChatGPTとGeminiは見出し（# 資料）で材料を区切ります。" aria-label="説明">i</button></div>
@@ -130,6 +134,8 @@ details.box summary{cursor:pointer;font-weight:700;padding:13px 0}
   <div class="svf"><input type="text" id="svn" maxlength="40" placeholder="例: A社のES" aria-label="保存する名前"><button type="button" id="sv">☆ 保存</button></div>
   <p class="msg" id="smsg" aria-live="polite"></p>
 </div>
+
+<div id="bar" hidden><p id="bm" aria-live="polite"></p><div><button type="button" id="bl"></button><button type="button" id="bc">📋 コピーする</button></div></div>
 
 <div class="ad">広告スペース</div>
 
@@ -156,6 +162,8 @@ details.box summary{cursor:pointer;font-weight:700;padding:13px 0}
 <h2>AIへの頼み方（プロンプト）の作り方</h2>
 <p><mark class="t">プロンプト</mark>とは、AIに渡すお願いの文のことです。「いい感じに書いて」だけでは、AIはあなたの事情を知らないので、だれにでも当てはまる答えを返しがちです。このツールでは、レポート構成・要約・ノート整理・言いかえ・ES添削・自己PR・面接練習・メール・旅行プラン・献立の<b>10場面</b>から選び、空欄をうめるだけで、目的・材料・出力の形がそろった文になります。<mark class="k">材料（自分の考えや経験、資料）をたくさん渡すほど、自分に合った答えになります。</mark></p>
 <p>じっくり頼みたいときは<b>完全版</b>、急いでいるときは<b>短縮版</b>を選んでください。ChatGPT・Claude・Geminiは、基本的に同じ文で使えます。切りかえると、材料の区切り方や順番だけが変わります。1回で思いどおりにならなくても、「どこが・なぜ・どう」ちがうのかを伝えて、会話を続けながら直していきましょう。</p>
+<h2>場面が見つからないときは、1行だけ</h2>
+<p>「バイトを休む電話の台本」「プレゼントの案を10こ」。思いついたまま上のらんに書くと、<b>足りないことを先に質問してもらう一文</b>と、<b>あやしい所に印を付けてもらう一文</b>を足した、そのまま貼れる文になります。「くわしくする」で、背景・読む人・答えの形・長さも足せます。<mark class="k">書いたものだけが文に入る</mark>ので、全部うめなくて大丈夫です。</p>
 <h2>レポートやESで使うときの注意</h2>
 <p>AIは、実在しない<mark class="t">判例</mark>や文献を、本物のように答えることがあります。<mark class="k">出てきた資料は、必ず自分で原典を確かめてください。</mark>レポートの場面は、本文を書いてもらうのではなく、自分の考えを引き出して構成を整理する作りにしています。AIを使ってよいか、使ったことをどう書くかは、自分の大学・先生のルールを確認しましょう。</p>
 <p><mark class="t">ES（エントリーシート）</mark>や自己PRでは、話していない経験や数字を足さないように頼む文を入れています。できた文章に事実とちがうところがないか読み直し、企業の募集要項も確認してから出してください。</p>
@@ -164,7 +172,7 @@ details.box summary{cursor:pointer;font-weight:700;padding:13px 0}
 </main>
 <dialog id="howto" class="help">
   <h2>かんたん使い方</h2>
-  <ol><li>「レポート構成」「ES添削」など、頼みたい場面を選びます。</li><li>空欄をうめます。わからないところは空けたままで大丈夫です。</li><li>使うAIを選んで「コピーする」を押し、AIのチャットに貼りつけます。</li></ol>
+  <ol><li>「AIにしてほしいこと」を1行書きます。レポートやESなどは、下の場面から選ぶのがおすすめです。</li><li>もっと合う答えがほしいときは、背景や答えの形を足します。空けたままでも大丈夫です。</li><li>使うAIを選んで「コピーする」を押し、AIのチャットに貼りつけます。</li></ol>
   <div class="tips">💡 よく使う場面は☆を押すと上に出ます。入力した内容は「☆ 保存」で名前をつけて残せます。</div>
   <button class="close">閉じる</button>
 </dialog>
@@ -177,6 +185,12 @@ const KEY='benri-prompt-v1',OFF='bt-memo-off',MAXF=50;
 // 入力欄。t: num=数字 date=日付 long=長い文 text=1行。c=選択肢、m=いくつも選べる、u=単位、yen=3けた区切り
 // 同じidの欄は、場面を切りかえても入力を引きつぐ
 const F={
+  yaru:{l:'AIにしてほしいこと',t:'long',d:''},
+  haikei:{l:'背景・いまの状況',t:'long',e:'例: 明日のシフト。熱が38度ある。店長は電話だと早口',d:'AIは、あなたの事情を知りません。なぜ頼むのか、いまどうなっているかを書くと、答えが合いやすくなります。'},
+  katachi:{l:'答えの形',c:['箇条書き','表','手順を番号で','そのまま使える文章','候補を3つ'],e:'ほかの形を書く',d:'ほしい形を先に決めておくと、書き直してもらう回数がへります。'},
+  nagasa:{l:'長さ',c:['ひとことで','200字くらい','くわしく'],e:'例: 400字以内',d:'答えの長さです。'},
+  yomu:{l:'読む人・使う人',c:['自分','はじめて学ぶ人','小学生','目上の人'],e:'ほかの人を書く',d:'だれが読むかで、言葉のむずかしさが変わります。'},
+  dame:{l:'さけてほしいこと',e:'例: むずかしい言葉、お金のかかる案',d:'入れてほしくないことを書きます。'},
   kamoku:{l:'科目名',e:'例: 憲法',d:'授業の名前です。どの分野の話かがAIに伝わり、合った言葉で答えやすくなります。'},
   kadai:{l:'課題文',t:'long',e:'レポートの課題文をそのまま貼ります',d:'先生から出された課題の文を、省略せずに貼ってください。条件の見落としを防げます。'},
   ji:{l:'字数',t:'num',u:'字',e:'例: 2000',d:'書く文章の長さです。「800〜1000」のような書き方もできます。ほかの場面にも引きつがれます。'},
@@ -239,6 +253,20 @@ const G=[['大学',['report','youyaku','note','iikae']],['就活',['esten','jiko
 const RU='AIを使ってよいか、使ったことをどう書くかは、自分の大学・先生のルールを確認してください。';
 const RS='応募にAIを使ってよいかは、企業の募集要項を確認してください。';
 const SC={
+jiyu:{n:'✍️ 自由に頼む',opt:1,dot:1,
+full:`{yaru|してほしいこと}
+背景：{haikei|いまの状況}
+読む人・使う人：{yomu|だれが読むか}
+答えの形：{katachi|形}
+長さ：{nagasa|長さ}
+さけてほしいこと：{dame|さけたいこと}
+
+始める前に、足りない情報があれば3つまで質問してください。なければ、そのまま答えてください。
+確かでないことは「要確認」と書き、想像で補わないでください。`,
+short:`{yaru|してほしいこと}
+答えの形：{katachi|形}
+足りない情報があれば、先に質問してください。`,
+why:'AIに先に質問してもらうと、書き忘れた事情をあとから足せます。「要確認」と書いてもらうと、自分で確かめる所がわかります。'},
 report:{n:'📝 レポート構成',r:RU,
 full:`あなたは{kamoku|科目名}のレポート指導をする先輩です。
 目的：自分の考えを整理して、説得力のある構成を作りたい。
@@ -434,14 +462,14 @@ function fill(line,short,app){ // 1行の中の {欄|文字} を入力におき�
   return out;
 }
 function build(id,ver,ai,det){
-  const s=SC[id],T=x=>['t',x];
+  const s=SC[id],T=x=>['t',x],cut=t=>s.opt?t.split('\n').filter((l,i)=>!i||!/\{/.test(l)||keysOf(l).some(val)).join('\n'):t; // 自由に頼む: 書いていない行は出さない
   if(ver==='short'){
-    const app=[],o=fill(s.short,true,app);
+    const app=[],o=fill(cut(s.short),true,app);
     app.forEach(([l,k])=>o.push(T('\n\n【'+l+'】\n'),['v',val(k),k]));return o;
   }
   // 材料の行（@@）で分ける
   const segs=[];let cur=[];
-  s.full.split('\n').forEach(l=>{const m=l.match(/^@@([^|]+)\|([^|]+)\|(.+)$/);
+  cut(s.full).split('\n').forEach(l=>{const m=l.match(/^@@([^|]+)\|([^|]+)\|(.+)$/);
     if(m){segs.push(cur);segs.push({l:m[1],k:m[2],p:m[3]});cur=[]}else cur.push(l)});
   segs.push(cur);
   const mats=segs.filter(x=>!Array.isArray(x));
@@ -465,7 +493,7 @@ function build(id,ver,ai,det){
 }
 const plain=o=>o.map(x=>x[1]).join('');
 const keysOf=t=>[...new Set([...t.matchAll(/@@[^|]+\|([a-z]+)\||\{([a-z+&]+)\|/g)].flatMap(m=>(m[1]||m[2]).split(/[+&]/)))];
-const missing=(id,ver)=>keysOf(SC[id][ver]).filter(k=>!val(k)).length;
+const missing=(id,ver)=>(SC[id].opt?['yaru']:keysOf(SC[id][ver])).filter(k=>!val(k)).length;
 
 // ---- 画面 ----
 const tip=d=>`<button type="button" class="i" data-tip="${esc(d)}" aria-label="説明">i</button>`;
@@ -478,8 +506,8 @@ function drawScenes(){
 }
 function drawForm(){
   const s=SC[S.sc];
-  $('s2t').textContent=s.n.replace(/^\S+ /,'')+'の空欄をうめる';
-  $('form').innerHTML=keysOf(s.full).map(k=>{const f=F[k],v=esc(S.v[k]||'');
+  $('s2t').textContent=s.opt?'くわしくする（書いた分だけ入ります）':s.n.replace(/^\S+ /,'')+'の空欄をうめる';$('f-yaru').value=S.v.yaru||'';
+  $('form').innerHTML=keysOf(s.full).filter(k=>k!=='yaru').map(k=>{const f=F[k],v=esc(S.v[k]||'');
     const cs=f.c?`<div class="cs">${f.c.map(c=>`<button type="button" data-k="${k}" data-c="${esc(c)}">${esc(c)}${f.t==='num'?f.u.replace('以内',''):''}</button>`).join('')}</div>`:'';
     const inp=f.t==='long'?`<textarea id="f-${k}" data-k="${k}" placeholder="${esc(f.e||'')}">${v}</textarea>`:
       f.t==='date'?`<input type="date" id="f-${k}" data-k="${k}" value="${v}">`:
@@ -489,13 +517,13 @@ function drawForm(){
 }
 const parts=k=>raw(k).split('、').map(x=>x.trim()).filter(Boolean);
 function draw(){
-  $('work').hidden=!S.sc;if(!S.sc)return;
+  $('wex').hidden=!!raw('yaru');near();$('work').hidden=!S.sc;bar();if(!S.sc)return;
   const s=SC[S.sc],use=keysOf(s[S.ver]);
   document.querySelectorAll('#form .fd').forEach(d=>{const k=d.dataset.f,on=use.includes(k),st=d.querySelector('.st');
-    d.classList.toggle('un',!on);st.className='st'+(!on?' no':val(k)?' ok':'');st.textContent=!on?'短縮版では使いません':val(k)?'✓':'まだ';
+    d.classList.toggle('un',!on);st.className='st'+(!on?' no':val(k)?' ok':'');st.textContent=!on?'短縮版では使いません':val(k)?'✓':s.opt?'なくてもOK':'まだ';if(s.opt&&on&&!val(k))st.className='st no';
     d.querySelectorAll('.cs button').forEach(b=>{const y=F[k].m?parts(k).includes(b.dataset.c):raw(k)===b.dataset.c;b.classList.toggle('on',y);b.setAttribute('aria-pressed',y)})});
   [['ver',S.ver],['ai',S.ai]].forEach(([i,v])=>document.querySelectorAll('#'+i+' button').forEach(b=>{b.classList.toggle('on',b.dataset.v===v);b.setAttribute('aria-pressed',b.dataset.v===v)}));
-  $('detw').hidden=!(S.ai==='gemini'&&S.ver==='full');$('det').checked=S.det;
+  $('nt').hidden=!!s.opt;$('detw').hidden=!(S.ai==='gemini'&&S.ver==='full');$('det').checked=S.det;
   const o=build(S.sc,S.ver,S.ai,S.det),mine=plain(build(S.sc,S.ver,S.ai,false));
   const same=['claude','gpt','gemini'].every(a=>plain(build(S.sc,S.ver,a,false))===mine);
   $('ainote').textContent=same?'この文は、どのAIでも同じです。':'基本はどのAIでも同じ文で大丈夫です。区切り方・順番・番号だけを、選んだAIに合わせています。';
@@ -510,7 +538,14 @@ function draw(){
   $('pii').hidden=!hit.length;$('pii').textContent=hit.length?`⚠️ ${hit.join('・')}のような文字が入っています。AIに貼る前に、消すか【 】に置きかえてください。`:'';
 }
 function say(id,t,ng){const m=$(id);m.textContent=t;m.classList.toggle('ng',!!ng)}
-const wipeMsg=()=>{say('cmsg','');$('go').hidden=true};
+const wipeMsg=()=>{say('cmsg','');$('go').hidden=true;$('bm').textContent=''};
+// 下にいつも見えるコピーのバー。本物のコピーボタンが見えているあいだは、かくす
+let cpSeen=false;
+function bar(){const on=!!S.sc&&!(S.sc==='jiyu'&&!val('yaru')),n=on?missing(S.sc,S.ver):0;$('bar').hidden=!on||cpSeen;document.body.classList.toggle('hasbar',on);if(on)$('bl').textContent=S.sc==='jiyu'?'＋ くわしくする':n?`あと${n}か所 うめる`:'できた文を見る'}
+if(window.IntersectionObserver)new IntersectionObserver(e=>{cpSeen=e[e.length-1].isIntersecting;bar()}).observe($('cp'));
+// 書いた文に合う場面があれば、すすめる
+const NEAR=[[/レポート|論文/,'report'],[/要約|まとめて/,'youyaku'],[/ノート|板書/,'note'],[/言い(か|換)え/,'iikae'],[/ES|エントリーシート/i,'esten'],[/自己PR|ガクチカ/i,'jikopr'],[/面接/,'mensetsu'],[/メール/,'mail'],[/旅行|旅の/,'trip'],[/献立|夕食|晩ご?飯/,'kondate']];
+function near(){const t=raw('yaru').normalize('NFKC'),h=S.sc==='jiyu'&&NEAR.find(x=>x[0].test(t));$('near').innerHTML=h?`<button type="button" data-k="${h[1]}">「${SC[h[1]].n}」の形もあります（空欄をうめるだけ）→</button>`:''}
 function drawFavs(){
   $('favbox').hidden=!S.favs.length;
   $('favs').innerHTML=S.favs.map(f=>`<div class="fv" data-id="${esc(f.id)}"><b>${esc(f.n)}</b><small>${SC[f.sc].n}・${f.ver==='short'?'短縮版':'完全版'}・${AIS[f.ai][0]}</small><div class="b"><button type="button" data-a="load">呼び出す</button><button type="button" class="ghost" data-a="over">上書き</button><button type="button" class="del" data-a="del">消す</button></div></div>`).join('');
@@ -526,7 +561,13 @@ const jump=el=>el.scrollIntoView({behavior:'smooth',block:'start'});
 $('scenes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.s){const k=b.dataset.s;S.star=S.star.includes(k)?S.star.filter(x=>x!==k):[...S.star,k];save();drawScenes();
     const n=document.querySelector(`.star[data-s="${k}"]`);if(n)n.focus({preventScroll:true});return}
-  S.sc=b.dataset.k;save();drawScenes();drawForm();wipeMsg();say('smsg','');$('svn').value='';draw();jump($('s2'))});
+  pickSc(b.dataset.k)});
+function pickSc(k){S.sc=k;save();drawScenes();drawForm();wipeMsg();say('smsg','');$('svn').value='';draw();jump($('s2'))}
+$('near').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pickSc(b.dataset.k)});
+function wish(){S.v.yaru=$('f-yaru').value;if(S.sc!=='jiyu'){if(!raw('yaru'))return saveSoon();S.sc='jiyu';drawScenes();drawForm()}wipeMsg();draw();saveSoon()}
+$('f-yaru').addEventListener('input',wish);$('wex').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('f-yaru').value=b.textContent;wish()});
+$('bc').addEventListener('click',()=>$('cp').click());
+$('bl').addEventListener('click',()=>{if(S.sc==='jiyu')return jump($('s2'));const k=keysOf(SC[S.sc][S.ver]).find(k=>!val(k));if(!k)return jump($('s3'));const el=$('f-'+k);el.focus({preventScroll:true});el.closest('.fd').scrollIntoView({behavior:'smooth',block:'center'})});
 $('form').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;S.v[k]=e.target.value;wipeMsg();draw();saveSoon()});
 $('form').addEventListener('change',e=>{const k=e.target.dataset.k;if(k&&S.v[k]!==e.target.value){S.v[k]=e.target.value;draw();saveSoon()}});
 $('form').addEventListener('click',e=>{const b=e.target.closest('.cs button');if(!b)return;const k=b.dataset.k,c=b.dataset.c;
@@ -535,7 +576,7 @@ $('form').addEventListener('click',e=>{const b=e.target.closest('.cs button');if
   $('f-'+k).value=S.v[k];wipeMsg();draw();saveSoon()});
 ['ver','ai'].forEach(i=>$(i).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S[i]=b.dataset.v;wipeMsg();draw();save()}));
 $('det').addEventListener('change',()=>{S.det=$('det').checked;wipeMsg();draw();save()});
-$('pv').addEventListener('click',e=>{const m=e.target.closest('.miss');if(!m)return;const el=$('f-'+m.dataset.k);el.focus({preventScroll:true});el.closest('.fd').scrollIntoView({behavior:'smooth',block:'center'})});
+$('pv').addEventListener('click',e=>{const m=e.target.closest('.miss');if(!m)return;const el=$('f-'+m.dataset.k);el.focus({preventScroll:true});(el.closest('.fd')||el).scrollIntoView({behavior:'smooth',block:'center'})});
 $('memo').checked=memoOn();
 $('memo').addEventListener('change',()=>{try{if($('memo').checked)localStorage.removeItem(OFF);else localStorage.setItem(OFF,'1')}catch(e){}save()});
 $('clr').addEventListener('click',()=>arm($('clr'),'もう一度押すと消えます',()=>{keysOf(SC[S.sc].full).forEach(k=>delete S.v[k]);save();drawForm();wipeMsg();draw()}));
@@ -547,9 +588,9 @@ async function copyText(t){
 }
 $('cp').addEventListener('click',async()=>{
   const n=missing(S.sc,S.ver),ok=await copyText(plain(build(S.sc,S.ver,S.ai,S.det)));
-  if(!ok){selectAll();say('cmsg','自動でコピーできませんでした。文を選んだので、長押しして「コピー」を押してください。',true);return}
+  if(!ok){selectAll();jump($('s3'));say('cmsg','自動でコピーできませんでした。文を選んだので、長押しして「コピー」を押してください。',true);return}
   say('cmsg',n?`コピーしました。まだ空欄が${n}か所あるので、貼ったあとに【】を書きかえてください。`:'コピーしました。AIのチャットに貼りつけてください。',!!n);
-  $('go').innerHTML=`→ <a href="${AIS[S.ai][1]}" target="_blank" rel="noopener noreferrer">${AIS[S.ai][0]}を開く</a>`;$('go').hidden=false;
+  $('go').innerHTML=`→ <a href="${AIS[S.ai][1]}" target="_blank" rel="noopener noreferrer">${AIS[S.ai][0]}を開く</a>`;$('go').hidden=false;$('bm').innerHTML=(n?`コピーしました（【】が${n}か所）`:'✓ コピーしました')+' '+$('go').innerHTML;
 });
 const snap=()=>{const v={};keysOf(SC[S.sc].full).forEach(k=>{if(raw(k))v[k]=S.v[k]});return{sc:S.sc,ai:S.ai,ver:S.ver,det:S.det,v}};
 $('sv').addEventListener('click',()=>{
@@ -569,7 +610,7 @@ $('favs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
     arm(b,'今の入力で上書き？',()=>{const old={...f};Object.assign(f,snap());if(save()){drawFavs();say('fmsg',`「${f.n}」を今の入力で上書きしました。`)}else{Object.assign(f,old);say('fmsg','上書きできませんでした。',true)}})}
 });
 $('bads').innerHTML=BAD.map(b=>`<div class="bad"><b>❌ ${b[0]}</b>→ ${b[1]}<br>✅ ${b[2]}</div>`).join('');
-drawFavs();drawScenes();if(S.sc)drawForm();draw();
+$('f-yaru').value=S.v.yaru||'';drawFavs();drawScenes();if(S.sc)drawForm();draw();
 </script>
 <script src="../common.js"></script>
 </body>
