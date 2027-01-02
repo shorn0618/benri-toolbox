@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>シャボン玉うち（無料バブルシューター）｜登録なしですぐ遊べる | べんりツール箱</title>
+<meta name="description" content="シャボン玉をねらって打ち、同じ色を3つつなげて消す無料ゲーム！スマホでなぞって、はなすだけ。だんだんむずかしくなる「面クリア」と、点数をのばす「ずっと」の2つ。止まる場所が見えるので、はじめてでも安心。登録もアプリも不要です。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.opts>div{min-width:0}
+main{padding-top:10px}.h1row h1{font-size:1.1rem;white-space:nowrap}main p.lead{margin:0 0 4px;font-size:.84rem;line-height:1.4}.lbl{margin-bottom:4px}[hidden]{display:none!important}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+#app{background:#e8f1fb;color:#1f2328;border-radius:16px;padding:8px;margin:0 -8px 12px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#app button{touch-action:manipulation}#hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:.8rem;font-weight:700;padding:8px 4px 2px}#c{font-size:1.4rem}#t{font-variant-numeric:tabular-nums}
+#ms{text-align:center;font-weight:700;font-size:.86rem;margin:4px 0 6px;min-height:1.5em;line-height:1.5}
+#b3{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}#app #b3 button{background:#fff;color:#1f2328;min-height:50px;font-weight:700;font-size:.82rem;padding:2px}#b3 button:disabled{opacity:.45}#wi{background:#fff;border-radius:14px;padding:12px;text-align:center;display:grid;gap:6px}#wt{font-size:1.2rem}#ws{font-size:.88rem}.r2{display:grid;grid-template-columns:1fr 1fr;gap:6px}#app .r2 button{min-height:50px;font-weight:800}#app #wr{background:#e9eef5;color:#1f2328}
+.sg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;background:#e9eef5;border-radius:12px;padding:3px}#app .sg{background:#cfe0f3}.sg button{min-height:44px;background:transparent;color:#4b5768;font-weight:700;font-size:.86rem;padding:2px}#app .sg button{color:#33506f}#app .sg [aria-pressed=true],.sg [aria-pressed=true]{background:#fff;color:#1f2328;box-shadow:0 1px 4px #0003}
+@media(max-width:350px){.sg button{font-size:.76rem}#hd{font-size:.72rem}#app #b3 button{font-size:.74rem}}
+#app{padding:8px;background:#dcecf8}#md{margin-bottom:6px}#app .sg button{min-height:40px}#lv{display:grid;grid-template-columns:46px 1fr 46px;gap:5px;align-items:center}#app #lv button{background:#fff;color:#1f2328;min-height:40px;font-weight:800;padding:0}#app #lv button:disabled{opacity:.35}#lt{text-align:center;font-weight:800;line-height:1.3}#lt small{font-size:.78rem;font-weight:600;color:#33506f}#hm{display:flex;justify-content:space-around;align-items:baseline;min-height:40px;font-size:.8rem;font-weight:700}#hm b{font-size:1.25rem;font-variant-numeric:tabular-nums}
+#bx{position:relative;margin-top:6px}#cv{display:block;margin:0 auto;border-radius:12px;touch-action:none;cursor:crosshair}#cv:focus-visible{outline:3px solid #2563eb}#ms{position:absolute;left:0;right:0;top:46%;margin:0;min-height:0;color:#1e293b;font-size:1.02rem;pointer-events:none;text-shadow:0 0 4px #fff,0 0 4px #fff,0 0 4px #fff}
+#wi{position:absolute;left:12px;right:12px;top:44%;transform:translateY(-50%);box-shadow:0 4px 20px #0004}#app #wi button{min-height:50px;font-weight:800}#app #wi #wr{background:#e9eef5;color:#1f2328}#wi .r2{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.r3{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;margin-top:6px}#app .r3 button{background:#fff;color:#1f2328;min-height:44px;font-weight:700;font-size:.86rem;padding:2px}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>シャボン玉うち</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">なぞってねらい、はなすと打ちます！</p>
+<div id="app"><div id="md" class="sg" role="group" aria-label="遊び方"><button type="button" data-v="0">面クリア</button><button type="button" data-v="1">ずっと</button></div>
+<div id="lv"><button type="button" id="pv" aria-label="前の面">◀</button><div id="lt"></div><button type="button" id="nx" aria-label="次の面">▶</button></div><div id="hm" hidden><span>点数 <b id="sc">0</b></span><span>自己ベスト <b id="be">0</b></span></div>
+<div id="bx"><canvas id="cv" tabindex="0" role="application" aria-label="シャボン玉の画面。左右の矢印でねらい、スペースで打ちます。下の矢印で次の玉と入れかえ"></canvas><p id="ms" role="status"></p><div id="wi" hidden><b id="wt"></b><span id="ws"></span><div class="r2"><button type="button" id="wr">もう1回</button><button type="button" id="wn"></button></div></div></div>
+<div class="r3"><button type="button" id="sw">⇄ 次の玉と入れかえ</button><button type="button" id="rs">⟲ はじめから</button><button type="button" id="bk" hidden>↩ さっきの続き</button></div></div>
+<div class="opts"><div><div class="lbl">色のしるし <button type="button" class="i" data-tip="色ごとに、●や▲などのしるしを付けます。にている色を見分けにくいときに使います。" aria-label="説明">i</button></div><div id="mk" class="sg" role="group"><button type="button" data-v="0">なし</button><button type="button" data-v="1">あり</button></div></div><div><div class="lbl">音 <button type="button" class="i" data-tip="打ったときと、消えたときに音が鳴ります。" aria-label="説明">i</button></div><div id="so" class="sg" role="group"><button type="button" data-v="0">🔇 なし</button><button type="button" data-v="1">🔊 あり</button></div></div></div>
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>ねらって、ぱちん。空がひらける</h2>
+<p>画面の上にぎっしりならんだ、色とりどりのシャボン玉。下から1つ、ふわっと打ち上げて、同じ色が3つつながると、ぱちぱちぱち。ぶらさがっていた玉までまとめて落ちていくと、思わず「よし」と声が出ます。ルールは見ればわかるので、電車の中でも、授業の前の3分でもすぐ遊べます。</p>
+<h2>遊び方</h2>
+<ul><li>画面をなぞると、点線と<b>止まる場所の丸</b>が出ます。指をはなすと打ちます</li><li><mark class="k">同じ色が3つ以上つながると消えます</mark>。支えがなくなった玉も、いっしょに落ちます</li><li>かべに当てると、はねかえります。まっすぐ届かない所は、はねかえりでねらいます</li><li>打つのをやめたいときは、指を画面の下までもどしてからはなします</li><li>玉が赤い線をこえたら、おしまいです</li></ul>
+<h2>2つの遊び方</h2>
+<table class="pl"><tr><th>遊び方</th><th>ルール</th></tr><tr><td><b>面クリア</b></td><td>玉を全部消すとクリア。消せない玉を6回打つと、天井が1だん下がります。進むほど、だんと色がふえます</td></tr><tr><td><b>ずっと</b></td><td>何発か打つごとに、上から新しいだんが出ます。だんだん早くなるので、どこまで点数をのばせるか</td></tr></table>
+<h2>点数のつき方</h2>
+<table class="pl"><tr><th>したこと</th><th>点数</th></tr><tr><td>3つ消す</td><td>30点</td></tr><tr><td>4つ目から</td><td>1つ20点</td></tr><tr><td>ぶらさがった玉を落とす</td><td>1つ20点</td></tr></table>
+<h2>うまくなるコツ</h2>
+<ol><li><b>根もとをねらう</b>。上のほうで消すと、下の玉が全部落ちます</li><li>いまの玉が使いにくいときは、<b>次の玉と入れかえ</b>ます。何度でも入れかえられます</li><li>消せないときは、<b>同じ色のとなり</b>に置いて、次に備えます</li><li>はしの列は、反対のかべに1回当てると届きやすくなります</li></ol>
+<p>このパズルは、<mark class="t">バブルシューター</mark>と呼ばれる定番の遊びです。次に出る色は、<b>いま画面に残っている色だけ</b>なので、最後の1色になっても必ず打てます。とちゅうで閉じても、続きから遊べます。ほかのパズルなら<a href="irokeshi.html">色けしパズル</a>、<a href="wakusei.html">惑星合体パズル</a>、<a href="kuzushi.html">ブロックくずし</a>もあります。記録はこの端末の中だけに残ります。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>画面をなぞって、ねらいます。丸が出た所に止まります。</li><li>指をはなすと打ちます。同じ色が3つつながると消えます。</li><li>全部消すとクリア。赤い線をこえたら、おしまいです。</li></ol>
+  <div class="tips">💡 上のほうで消すと、下にぶらさがった玉もまとめて落ちます。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+/* 長さは玉の半径を1とする。横20、たて23.6。G.c=だんごとの配列（0=なし、1〜6=色）、G.p=1だん目が左づめ(0)か1つ右(1)か、G.top=天井の高さ */
+const COLS=10,BW=20,BH=23.6,RH=Math.sqrt(3),DEAD=18.8,SX=10,SY=21.2,MISS=6;
+const rnd=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const odd=(G,r)=>(r+G.p)%2,wid=(G,r)=>COLS-odd(G,r),pos=(G,r,c)=>[1+odd(G,r)+c*2,G.top+1+r*RH],at=(G,r,c)=>r>=0&&c>=0&&G.c[r]?G.c[r][c]||0:0;
+function nb(G,r,c){const o=odd(G,r);return[[r,c-1],[r,c+1],[r-1,c-1+o],[r-1,c+o],[r+1,c-1+o],[r+1,c+o]].filter(([a,b])=>a>=0&&b>=0&&b<wid(G,a))}
+/* 面: 色はとなりと同じになりやすくして、かたまりを作る */
+function row(G,r,k,R,cl){const a=[];for(let c=0;c<wid(G,r);c++){const n=[];if(c)n.push(a[c-1]);const o=odd(G,r);for(const x of[c-1+o,c+o]){const v=at(G,r-1,x);if(v)n.push(v)}a.push(n.length&&R()<cl?n[R()*n.length|0]:1+(R()*k|0))}return a}
+const spec=lv=>({rows:Math.min(8,4+Math.ceil(lv/3)),k:Math.min(6,lv<3?3:lv<8?4:lv<20?5:6),cl:Math.max(.36,.62-lv*.009)});
+function start(m,lv){const G={m,lv,c:[],p:0,top:0,miss:m?7:MISS,sc:0,sh:0,n:0,a:0,b:0,over:0};if(m){for(let r=0;r<5;r++)G.c[r]=row(G,r,4,Math.random,.5)}else{const s=spec(lv),R=rnd(lv*7919+13);for(let r=0;r<s.rows;r++)G.c[r]=row(G,r,s.k,R,s.cl);if(lv%5===0)for(let r=1;r<s.rows;r++)for(let c=0;c<G.c[r].length;c++)if(Math.abs(c+odd(G,r)/2-4.5)<(lv%2?1:r/3))G.c[r][c]=0;float(G)}G.a=next(G);G.b=next(G);return G}
+/* 天井がさがるまでの数。面クリアは「消せなかった数」、ずっと は「打った数」で、だんだん早くなる */
+const full=G=>G.m?Math.max(3,7-(G.sh/30|0)):MISS;
+const kinds=G=>{const s=new Set;for(const r of G.c)for(const v of r)if(v)s.add(v);return[...s]};
+const next=G=>{const k=kinds(G);return k.length?k[Math.random()*k.length|0]:1};
+function float(G){const on=new Set,q=[];(G.c[0]||[]).forEach((v,c)=>{if(v){on.add('0,'+c);q.push([0,c])}});while(q.length){const[r,c]=q.pop();for(const[a,b]of nb(G,r,c))if(at(G,a,b)&&!on.has(a+','+b)){on.add(a+','+b);q.push([a,b])}}const d=[];G.c.forEach((R,r)=>R.forEach((v,c)=>{if(v&&!on.has(r+','+c)){d.push([...pos(G,r,c),v]);R[c]=0}}));return d}
+/* 玉の通り道。壁ではねかえり、ぶつかったら、いちばん近い空いた所に入る */
+function trace(G,ang){let x=SX,y=SY,vx=Math.cos(ang)*.12,vy=-Math.sin(ang)*.12;const P=[[x,y]],B=[];G.c.forEach((R,r)=>R.forEach((v,c)=>{if(v)B.push(pos(G,r,c))}));
+  for(let i=0;i<3000;i++){x+=vx;y+=vy;if(x<1){x=2-x;vx=-vx;P.push([1,y])}else if(x>BW-1){x=2*(BW-1)-x;vx=-vx;P.push([BW-1,y])}if(y<=G.top+1||B.some(([a,b])=>(a-x)**2+(b-y)**2<3.1))break}
+  P.push([x,y]);let best=null,m=1e9;const rr=Math.round((y-G.top-1)/RH);for(let r=Math.max(0,rr-2);r<=rr+2;r++)for(let c=0;c<wid(G,r);c++){if(at(G,r,c)||r&&!nb(G,r,c).some(([a,b])=>at(G,a,b)))continue;const[a,b]=pos(G,r,c),d=(a-x)**2+(b-y)**2;if(d<m){m=d;best=[r,c]}}return{P,cell:best}}
+function group(G,r,c,v){const s=new Set([r+','+c]),q=[[r,c]],o=[[r,c]];while(q.length){const[a,b]=q.pop();for(const[x,y]of nb(G,a,b))if(at(G,x,y)===v&&!s.has(x+','+y)){s.add(x+','+y);q.push([x,y]);o.push([x,y])}}return o}
+/* 玉を置く。{pop:消えた玉, drop:落ちた玉, push:天井がさがったか, win, over} */
+function put(G,cell,v){const[r,c]=cell;while(G.c.length<=r)G.c.push(Array(wid(G,G.c.length)).fill(0));G.c[r][c]=v;G.sh++;const g=group(G,r,c,v),o={pop:[],drop:[],push:0,win:0,over:0};
+  if(g.length>=3){o.pop=g.map(([a,b])=>[...pos(G,a,b),v]);for(const[a,b]of g)G.c[a][b]=0;o.drop=float(G);o.pt=g.length*10+(g.length-3)*10+o.drop.length*20;G.sc+=o.pt;G.n+=g.length+o.drop.length}if((G.m||g.length<3)&&--G.miss<=0){push(G);G.miss=full(G);o.push=1}
+  while(G.c.length&&!G.c[G.c.length-1].some(Boolean))G.c.pop();
+  if(G.m)while(G.c.length<4){push(G);o.push=1}else if(!G.c.length)o.win=1;
+  if(G.c.length&&pos(G,G.c.length-1,0)[1]+1>DEAD)o.over=1;G.over=o.win?1:o.over?2:0;const k=kinds(G);if(!o.win){if(!k.includes(G.b))G.b=next(G);if(!k.includes(G.a))G.a=next(G)}return o}
+function push(G){if(!G.m){G.top+=RH;return}G.p^=1;G.c.unshift([]);const k=Math.min(6,4+(G.sh/50|0));const a=[];for(let c=0;c<wid(G,0);c++)a.push(c&&Math.random()<.42?a[c-1]:1+(Math.random()*k|0));G.c[0]=a}
+const $=id=>document.getElementById(id),KEY='benri-shabon-v1',CL=['','#ef4444','#3b82f6','#f5b301','#22b573','#a855f7','#f97fb5'],MK=['','●','▲','■','◆','★','✚'];
+let D={m:0,lv:1,mx:1,fw:{},best:0,mk:0,snd:0,g:[null,null]},G=null,ang=Math.PI/2,aim=false,fly=null,fx=[],shake=0,W=300,K=15,say0=0,AC=null,ended=0;
+try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&typeof v==='object'){const N=(x,a,b,d)=>Number.isFinite(x)&&x>=a&&x<=b?Math.floor(x):d;D.m=v.m?1:0;D.mx=N(v.mx,1,9999,1);D.lv=N(v.lv,1,D.mx,1);D.best=N(v.best,0,1e9,0);D.mk=v.mk?1:0;D.snd=v.snd?1:0;if(v.fw&&typeof v.fw==='object')for(const k in v.fw)if(+k>0&&v.fw[k]>0)D.fw[+k]=+v.fw[k];[0,1].forEach(i=>{const g=v.g&&v.g[i];if(g&&Array.isArray(g.c)&&g.c.length&&!g.over&&[0,1].includes(g.p)&&g.c.every((r,j)=>Array.isArray(r)&&r.length===COLS-(j+g.p)%2&&r.every(x=>x>=0&&x<=6))&&[g.top,g.miss,g.sc,g.sh,g.n,g.lv].every(Number.isFinite)&&g.a>=1&&g.a<=6&&g.b>=1&&g.b<=6)D.g[i]={...g,m:i}})}}catch(e){}
+const save=()=>{D.g[D.m]=G&&!G.over&&G.sh?G:null;try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}};
+const cv=$('cv'),cx=cv.getContext('2d');let SP=[];
+function size(){const mw=$('bx').clientWidth,mh=Math.max(330,Math.min(innerHeight-278,620));W=Math.floor(Math.min(mw,mh*BW/BH));K=W/BW;const r=Math.min(devicePixelRatio||1,3);cv.style.width=W+'px';cv.style.height=W/BW*BH+'px';cv.width=W*r;cv.height=W/BW*BH*r;
+  SP=CL.map((c,i)=>{if(!i)return null;const s=document.createElement('canvas'),q=Math.ceil(K*r*2);s.width=s.height=q;const g=s.getContext('2d'),R=q/2;g.beginPath();g.arc(R,R,R*.96,0,7);g.fillStyle=c;g.fill();const h=g.createRadialGradient(R*.7,R*.6,R*.1,R,R,R);h.addColorStop(0,'#ffffffc0');h.addColorStop(.35,'#ffffff30');h.addColorStop(.8,'#ffffff00');h.addColorStop(1,'#0000002e');g.fillStyle=h;g.fill();g.beginPath();g.ellipse(R*.68,R*.5,R*.26,R*.15,-.6,0,7);g.fillStyle='#ffffffc8';g.fill();if(D.mk){g.font=`800 ${R*.95}px sans-serif`;g.textAlign='center';g.textBaseline='middle';g.lineWidth=R*.16;g.strokeStyle='#0008';g.strokeText(MK[i],R,R*1.06);g.fillStyle='#fff';g.fillText(MK[i],R,R*1.06)}return s});draw()}
+function ball(x,y,v,s=1,a=1){cx.globalAlpha=a;cx.drawImage(SP[v],x-s,y-s,s*2,s*2);cx.globalAlpha=1}
+function draw(){if(!G||!SP.length)return;const k=cv.width/BW;cx.setTransform(k,0,0,k,shake?Math.sin(shake*40)*k*.12:0,0);const s=cx.createLinearGradient(0,0,0,BH);s.addColorStop(0,'#dff3ff');s.addColorStop(1,'#fdf1ff');cx.fillStyle=s;cx.fillRect(-1,0,BW+2,BH);if(G.top>0){cx.fillStyle='#8aa4c4';cx.fillRect(-1,0,BW+2,G.top);cx.fillStyle='#6b87aa';cx.fillRect(-1,G.top-.3,BW+2,.3)}
+  cx.strokeStyle='#f0808090';cx.lineWidth=.1;cx.setLineDash([.5,.5]);cx.beginPath();cx.moveTo(0,DEAD);cx.lineTo(BW,DEAD);cx.stroke();cx.setLineDash([]);
+  G.c.forEach((R,r)=>R.forEach((v,c)=>{if(v){const[x,y]=pos(G,r,c);ball(x,y,v)}}));
+  if(!fly&&!G.over){const t=trace(G,ang),c=CL[G.a];let d=.9;cx.fillStyle=aim?c:'#64748b';cx.globalAlpha=aim?.9:.4;for(let i=1;i<t.P.length;i++){const[a,b]=t.P[i-1],[x,y]=t.P[i],L=Math.hypot(x-a,y-b);for(;d<L;d+=1.05){cx.beginPath();cx.arc(a+(x-a)*d/L,b+(y-b)*d/L,.17,0,7);cx.fill()}d-=L}cx.globalAlpha=1;if(t.cell&&aim){const[x,y]=pos(G,...t.cell);cx.strokeStyle=c;cx.lineWidth=.18;cx.beginPath();cx.arc(x,y,.86,0,7);cx.stroke()}}
+  cx.fillStyle='#ffffffb0';cx.beginPath();cx.arc(SX,SY,1.5,0,7);cx.fill();if(!G.over){if(!fly)ball(SX,SY,G.a);ball(SX+3.4,SY+.6,fly?G.a:G.b,.72);cx.fillStyle='#475569';cx.font='700 .95px sans-serif';cx.textAlign='left';cx.textBaseline='middle';cx.fillText('つぎ',SX+4.5,SY+.65)}
+  /* 天井がさがるまで */cx.textAlign='left';cx.fillStyle='#475569';cx.font='700 .85px sans-serif';cx.fillText(G.m?'だんがふえるまで':'天井がさがるまで',.6,SY-.9);const f=full(G);for(let i=0;i<f;i++){cx.beginPath();cx.arc(1+i*.95,SY+.3,.34,0,7);cx.fillStyle=i<G.miss?(G.miss<=2?'#ef4444':'#2563eb'):'#cbd5e1';cx.fill()}
+  if(fly)ball(fly.x,fly.y,fly.v);for(const p of fx)if(p.t>=0){if(p.s){cx.globalAlpha=Math.max(0,1-p.t);cx.fillStyle='#1e293b';cx.strokeStyle='#fff';cx.lineWidth=.3;cx.textAlign='center';cx.font='800 1.5px sans-serif';cx.strokeText(p.s,p.x,p.y-p.t*1.6);cx.fillText(p.s,p.x,p.y-p.t*1.6);cx.globalAlpha=1}else if(p.d)ball(p.x+p.vx*p.t,p.y+p.t*p.t*26-p.t*3,p.v,1,Math.max(0,1-p.t*.8));else ball(p.x,p.y,p.v,1+p.t*1.6,Math.max(0,1-p.t*3.4))}}
+function beep(f,d,t=0,type='sine',v=.12){if(!D.snd||!AC)return;const o=AC.createOscillator(),g=AC.createGain(),s=AC.currentTime+t;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g).connect(AC.destination);o.start(s);o.stop(s+d)}
+function fire(){if(fly||!G||G.over)return;if(D.snd&&!AC)try{AC=new(window.AudioContext||window.webkitAudioContext)}catch(e){}const t=trace(G,ang);if(!t.cell)return;fly={P:t.P,i:1,d:0,x:SX,y:SY,v:G.a,cell:t.cell};G.a=G.b;beep(330,.08);run()}
+function land(){const f=fly;fly=null;const was=G.sc,keep=G.a;G.b=next(G);const[fx0,fy0]=pos(G,...f.cell),o=put(G,f.cell,f.v);if(!o.win&&!G.over&&!kinds(G).includes(keep))G.a=next(G);const t0=performance.now();
+  o.pop.forEach(([x,y,v],i)=>{fx.push({x,y,v,t:-i*.03});if(i<9)beep(520+i*70,.12,i*.03)});o.drop.forEach(([x,y,v],i)=>fx.push({x,y,v,d:1,vx:(Math.random()-.5)*5,t:-.08-i*.01}));if(o.pt){fx.push({s:'+'+o.pt,x:Math.min(BW-2.5,Math.max(2.5,fx0)),y:fy0,t:0});if(o.drop.length>3)msg(`まとめて ${o.drop.length}こ 落とした！`)}else if(!o.push)beep(200,.06);if(o.push){shake=.25;beep(140,.2,0,'square',.05);msg(G.m?'上から1だん ふえた':'天井がさがった')}
+  if(o.win||o.over)done(o.win);save();ui()}
+let lt=0,on=false;function run(){if(!on){on=true;lt=performance.now();requestAnimationFrame(step)}}
+function step(t){const dt=Math.min(.05,Math.max(0,(t-lt)/1000));lt=t;if(fly){let m=dt*46;while(m>0&&fly){const[x,y]=fly.P[fly.i],L=Math.hypot(x-fly.x,y-fly.y);if(L<=m){fly.x=x;fly.y=y;m-=L;if(++fly.i>=fly.P.length){land()}}else{fly.x+=(x-fly.x)*m/L;fly.y+=(y-fly.y)*m/L;m=0}}}for(const p of fx)p.t+=dt*(p.s?1.1:1);fx=fx.filter(p=>p.t<(p.s?1:p.d?1.25:.3));shake=Math.max(0,shake-dt);draw();if(fly||fx.length||shake>0)requestAnimationFrame(step);else on=false}
+function msg(t){$('ms').textContent=t;clearTimeout(say0);say0=setTimeout(()=>$('ms').textContent='',1600)}
+function done(win){ended=Date.now();let t,s;if(G.m){const b=G.sc>D.best;if(b)D.best=G.sc;t=b?'🎉 自己ベスト！':'おしまい';s=`${G.sc.toLocaleString()}点・${G.sh}発で ${G.n}こ 消しました`}else if(win){const o=D.fw[G.lv],b=!o||G.sh<o;if(b)D.fw[G.lv]=G.sh;if(D.mx===G.lv)D.mx=G.lv+1;t=`🎉 ${G.lv}面 クリア！`;s=`${G.sh}発・${G.sc.toLocaleString()}点`+(o?b?`（前の${o}発より早い！）`:`（いちばん少ないのは${o}発）`:'');[523,659,784,1047].forEach((f,i)=>beep(f,.2,.25+i*.11))}else{t='赤い線をこえました';s='はねかえりを使うと、おくの玉にも当てられます'}
+  $('wt').textContent=t;$('ws').textContent=s;$('wn').textContent=win&&!G.m?'次の面へ':'もう1回';$('wr').hidden=!(win&&!G.m);setTimeout(()=>{if(G&&G.over){$('wi').hidden=false;$('wn').focus({preventScroll:true})}},win?700:350)}
+function begin(g){G=g||start(D.m,D.lv);if(G.m===0)D.lv=G.lv;fly=null;fx=[];ang=Math.PI/2;aim=false;$('wi').hidden=true;$('ms').textContent='';ui();draw();save()}
+function ui(){for(const[k,v]of[['md',D.m],['mk',D.mk],['so',D.snd]])$(k).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===v));$('lv').hidden=!!D.m;$('hm').hidden=!D.m;if(D.m){$('sc').textContent=G.sc.toLocaleString();$('be').textContent=Math.max(D.best,G.sc).toLocaleString()}else{$('lt').innerHTML=`${G.lv}面 <small>${G.sh}発${D.fw[G.lv]?'・いちばん少ない '+D.fw[G.lv]+'発':''}</small>`;$('pv').disabled=G.lv<=1;$('nx').disabled=G.lv>=D.mx}}
+const go=l=>{D.lv=l;D.g[0]=null;begin()};$('pv').onclick=()=>go(G.lv-1);$('nx').onclick=()=>go(G.lv+1);
+$('md').onclick=e=>{const b=e.target.closest('button');if(!b||+b.dataset.v===D.m||fly)return;save();D.m=+b.dataset.v;begin(D.g[D.m])};
+$('mk').onclick=e=>{const b=e.target.closest('button');if(b){D.mk=+b.dataset.v;size();ui();save()}};$('so').onclick=e=>{const b=e.target.closest('button');if(b){D.snd=+b.dataset.v;if(D.snd&&!AC)try{AC=new(window.AudioContext||window.webkitAudioContext)}catch(e){}beep(660,.12);ui();save()}};
+const swap=()=>{if(fly||G.over)return;[G.a,G.b]=[G.b,G.a];save();draw()};$('sw').onclick=swap;
+let un=null;$('rs').onclick=()=>{if(fly)return;if(!G.over&&G.sh){un=G;begin();$('bk').hidden=false;clearTimeout(rs0);rs0=setTimeout(()=>$('bk').hidden=true,6000)}else begin()};let rs0=0;$('bk').onclick=()=>{$('bk').hidden=true;if(un){const g=un;un=null;begin(g)}};
+$('wn').onclick=()=>{if(!G.m&&G.over===1)go(G.lv+1);else begin()};$('wr').onclick=()=>begin();
+/* なぞってねらい、はなすと打つ。下の玉を押すと入れかえ */
+const at2=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*BW,(e.clientY-r.top)/r.height*BH]},LIM=.14;let pid=null,down=null;
+function look(e){const[x,y]=at2(e);if(y>SY-1.2){aim=false}else{aim=true;ang=Math.min(Math.PI-LIM,Math.max(LIM,Math.atan2(SY-y,x-SX)))}draw()}
+cv.addEventListener('pointerdown',e=>{if(G.over||pid!==null)return;pid=e.pointerId;down=at2(e);try{cv.setPointerCapture(pid)}catch(x){}look(e);e.preventDefault()});
+cv.addEventListener('pointermove',e=>{if(e.pointerId===pid||e.pointerType==='mouse'&&pid===null&&!G.over)look(e)});
+cv.addEventListener('pointerup',e=>{if(e.pointerId!==pid)return;pid=null;look(e);const u=at2(e);if(aim){fire();aim=e.pointerType==='mouse'}else if(down[1]>SY-1.2&&Math.abs(u[0]-down[0])<1.5&&u[0]>SX-2)swap()});cv.addEventListener('pointercancel',()=>{pid=null;aim=false;draw()});cv.addEventListener('pointerleave',e=>{if(pid===null){aim=false;draw()}});
+cv.addEventListener('keydown',e=>{const k=e.key;if(k==='ArrowLeft'||k==='ArrowRight'){aim=true;ang=Math.min(Math.PI-LIM,Math.max(LIM,ang+(k==='ArrowLeft'?1:-1)*(e.shiftKey?.01:.035)));draw()}else if(k===' '||k==='Enter'||k==='ArrowUp')fire();else if(k==='ArrowDown')swap();else return;e.preventDefault()});
+addEventListener('resize',size);begin(D.g[D.m]);size();
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
