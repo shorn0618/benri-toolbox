@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>エアホッケー（無料）｜スマホ1台で2人対戦・1人でも遊べる | べんりツール箱</title>
+<meta name="description" content="スマホ1台で向かい合って遊べる無料のエアホッケー！2人同時に指で動かして対戦でき、1人ならコンピューター（強さ3段階）と勝負。3点・5点・7点先取。登録もアプリも不要で、開いたらすぐ遊べます。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.opts>div{min-width:0}
+main{padding-top:10px}.h1row h1{font-size:1.1rem;white-space:nowrap}main p.lead{margin:0 0 4px;font-size:.84rem;line-height:1.4}.lbl{margin-bottom:4px}[hidden]{display:none!important}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+#app{background:#e8f1fb;color:#1f2328;border-radius:16px;padding:8px;margin:0 -8px 12px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#app button{touch-action:manipulation}#hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:.8rem;font-weight:700;padding:8px 4px 2px}#c{font-size:1.4rem}#t{font-variant-numeric:tabular-nums}
+#ms{text-align:center;font-weight:700;font-size:.86rem;margin:4px 0 6px;min-height:1.5em;line-height:1.5}
+#b3{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}#app #b3 button{background:#fff;color:#1f2328;min-height:50px;font-weight:700;font-size:.82rem;padding:2px}#b3 button:disabled{opacity:.45}#wi{background:#fff;border-radius:14px;padding:12px;text-align:center;display:grid;gap:6px}#wt{font-size:1.2rem}#ws{font-size:.88rem}.r2{display:grid;grid-template-columns:1fr 1fr;gap:6px}#app .r2 button{min-height:50px;font-weight:800}#app #wr{background:#e9eef5;color:#1f2328}
+.sg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;background:#e9eef5;border-radius:12px;padding:3px}#app .sg{background:#cfe0f3}.sg button{min-height:44px;background:transparent;color:#4b5768;font-weight:700;font-size:.86rem;padding:2px}#app .sg button{color:#33506f}#app .sg [aria-pressed=true],.sg [aria-pressed=true]{background:#fff;color:#1f2328;box-shadow:0 1px 4px #0003}
+@media(max-width:350px){.sg button{font-size:.76rem}#hd{font-size:.72rem}#app #b3 button{font-size:.74rem}}
+#app{display:grid;gap:8px}#pv{display:block;width:150px;height:260px;margin:0 auto;border-radius:12px;cursor:pointer}#app #go{min-height:58px;font-size:1.2rem;font-weight:800;border-radius:14px}#rc{text-align:center;margin:0;font-size:.88rem;font-weight:700}
+#fs{position:fixed;inset:0;z-index:100;background:#1e293b;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none;overscroll-behavior:none}
+#fb{display:flex;align-items:center;justify-content:space-between;width:100%;height:46px;padding:0 10px;color:#fff;font-weight:800;box-sizing:border-box}#fb button{background:#ffffff26;color:#fff;min-height:40px;padding:0 14px;font-weight:700;font-size:.9rem}#sb{font-size:1.05rem;white-space:nowrap;font-variant-numeric:tabular-nums}#fb i{width:60px}
+#cv{display:block;border-radius:10px;touch-action:none}
+#pz{position:absolute;inset:0;background:#0f172a99;display:flex;align-items:center;justify-content:center;padding:16px;touch-action:manipulation}#pz>div{background:#fff;color:#1f2328;border-radius:16px;padding:18px;width:min(320px,100%);display:grid;gap:8px;text-align:center;box-sizing:border-box}#pt{font-size:1.35rem;font-weight:800}#px{margin:0;font-weight:700;color:#475569}#pb{display:grid;gap:8px}#pb button{min-height:52px;font-weight:800}#pb .sub{background:#e9eef5;color:#1f2328}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>エアホッケー</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">玉を打って、相手のゴールへ！</p>
+<div id="app"><div id="md" class="sg" role="group" aria-label="遊び方"><button type="button" data-v="0">コンピューターと</button><button type="button" data-v="1">2人で対戦</button></div>
+<div id="lw"><div id="lv" class="sg" role="group" aria-label="強さ"><button type="button" data-v="0">やさしい</button><button type="button" data-v="1">ふつう</button><button type="button" data-v="2">つよい</button></div></div>
+<canvas id="pv" role="img" aria-label="エアホッケーの台"></canvas><button type="button" id="go">▶ スタート</button><p id="rc"></p></div>
+<div id="fs" hidden><div id="fb"><button type="button" id="ps">Ⅱ 休む</button><span id="sb" aria-live="polite">0 - 0</span><i></i></div><canvas id="cv"></canvas><div id="pz" role="dialog" aria-modal="true" hidden><div><div id="pt"></div><p id="px"></p><div id="pb"></div></div></div></div>
+<div class="opts"><div><div class="lbl">何点で勝ち <button type="button" class="i" data-tip="先にこの点数を取ったほうが勝ちです。短く遊びたいときは3点がおすすめです。" aria-label="説明">i</button></div><div id="to" class="sg" role="group"><button type="button" data-v="3">3点</button><button type="button" data-v="5">5点</button><button type="button" data-v="7">7点</button></div></div><div><div class="lbl">音 <button type="button" class="i" data-tip="玉を打ったときや、ゴールのときに音が鳴ります。" aria-label="説明">i</button></div><div id="so" class="sg" role="group"><button type="button" data-v="0">🔇 なし</button><button type="button" data-v="1">🔊 あり</button></div></div></div>
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>ゲームセンターの、あの台をスマホに</h2>
+<p>カン、と打った玉が、かべではね返って、相手のゴールへすうっと吸いこまれていく。旅行の待ち時間や、飲み会のテーブルで「ちょっと1回だけ」。そう言って始めたのに、気づけば「もう1回！」になっているのがエアホッケーです。スマホを机に置いて向かい合えば、そこが小さなゲームセンターになります。</p>
+<h2>ルール</h2>
+<ul><li>自分の手（丸い道具）を指で動かして、オレンジの玉を打ちます</li><li><mark class="k">相手の側のゴールに玉を入れると1点。先に決めた点数を取ったほうが勝ち</mark></li><li>手が動けるのは、まん中の線より自分の側だけです</li><li>点を入れられた人の側から、次の玉が始まります</li><li>同じ側に玉が<b>12秒</b>とどまると、相手の側へわたります（ずっと持っているのは、なし）</li></ul>
+<h2>勝つためのコツ</h2>
+<ol><li>ふだんは<b>ゴールの少し前</b>で待ちます。前に出すぎると、うしろががら空きになります</li><li>止まった手に当てるより、<b>玉に向かって押し出す</b>ほうが速く飛びます</li><li>まっすぐだけでなく、<mark class="t">バンクショット</mark>（かべではね返らせる打ち方）をまぜると、相手の読みがはずれます</li><li>速い玉は打ち返さず、いったん受けて、落ち着いてからねらいます</li></ol>
+<h2>2人で遊ぶとき</h2>
+<p>「<b>2人で対戦</b>」をえらんで、スマホを2人のあいだに平らに置きます。下が青、上が赤。2人の指は別々に読みとるので、同時に動かして大丈夫です。画面が大きいタブレットなら、もっと遊びやすくなります。</p>
+<h2>1人で遊ぶとき</h2>
+<p>コンピューターの強さは3段階。「やさしい」はゆっくり動き、「つよい」はかべのはね返りまで読んで守ります。勝ち負けの数は、強さごとにこの端末の中だけに残ります。電話が来たり、ほかのアプリを開いたりすると、自動で「ひと休み」になります。</p>
+<p>指の速さをきたえるなら<a href="hannou.html">反応速度テスト</a>や<a href="mogura.html">もぐらたたき</a>、じっくりなら<a href="kuzushi.html">ブロックくずし</a>もどうぞ。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>「コンピューターと」か「2人で対戦」をえらんで、スタートを押します。</li><li>下の青い手を指で動かして、玉を打ちます。2人のときは、上の赤い手がもう1人です。</li><li>先に5点（3点・7点にも変えられます）取ったら勝ちです。</li></ol>
+  <div class="tips">💡 ゴールの少し前で待って、玉が来たら前へ押し出すと速く飛びます。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<footer>© べんりツール箱</footer>
+<script>
+const $=id=>document.getElementById(id),KEY='benri-airhockey-v1';
+const W=300,H=520,GW=136,PR=15,MR=25,VM=1150,H2=H/2,GL=(W-GW)/2,GR=(W+GW)/2;
+let s={m:0,lv:0,to:5,snd:1,rec:[[0,0],[0,0],[0,0]]};
+try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&typeof v==='object'){if(v.m===1)s.m=1;if([0,1,2].includes(v.lv))s.lv=v.lv;if([3,5,7].includes(v.to))s.to=v.to;if(v.snd===0)s.snd=0;if(Array.isArray(v.rec))s.rec=[0,1,2].map(i=>[0,1].map(j=>{const n=(v.rec[i]||[])[j];return Number.isInteger(n)&&n>=0?n:0}))}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}};
+let AC;function beep(f,t=.05,v=.06,k='triangle'){if(!s.snd)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const o=AC.createOscillator(),a=AC.createGain();o.type=k;o.frequency.value=f;a.gain.setValueAtTime(v,AC.currentTime);a.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+t);o.connect(a).connect(AC.destination);o.start();o.stop(AC.currentTime+t)}catch(e){}}
+const LV=[{v:190,hit:330,lag:.5,er:62,out:.8},{v:300,hit:560,lag:.3,er:44,out:.95},{v:430,hit:820,lag:.2,er:30,out:1.05}];
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+// G: p=玉、q=[下の人, 上の人]、sc=点、st=ようす（wait・play・goal・over・pause）
+let G=null,raf=0,last=0,cv,cx,fast=true;
+const mk=(x,y)=>({x,y,vx:0,vy:0,tx:x,ty:y});
+function newGame(){return{p:{x:W/2,y:H2+60,vx:0,vy:0},q:[mk(W/2,H-70),mk(W/2,70)],sc:[0,0],st:'wait',t:1,ai:{t:0,x:W/2,e:0,slow:0},tr:[],sl:0,side:0}}
+const serve=(g,who)=>{g.p={x:W/2,y:H2+(who?-60:60),vx:0,vy:0};g.st='wait';g.t=.9;g.tr=[];g.sl=0};
+// 手の動き: 指の所へ。自分の陣地から出ない。はやすぎてもすりぬけないように、1回に動く長さに上限がある
+function moveM(m,i,dt,vmax){m.tx=clamp(m.tx,MR,W-MR);m.ty=i?clamp(m.ty,MR,H2-MR):clamp(m.ty,H2+MR,H-MR);let dx=m.tx-m.x,dy=m.ty-m.y;const d=Math.hypot(dx,dy),mx=vmax*dt;if(d>mx){dx*=mx/d;dy*=mx/d}m.x+=dx;m.y+=dy;m.vx=dx/dt;m.vy=dy/dt}
+function lim(p){const v=Math.hypot(p.vx,p.vy);if(v>VM){p.vx*=VM/v;p.vy*=VM/v}}
+function hit(g,m){const p=g.p;let dx=p.x-m.x,dy=p.y-m.y,d=Math.hypot(dx,dy);const R=PR+MR;if(d>=R)return;if(d<.01){dx=0;dy=m.y>H2?-1:1;d=1}const nx=dx/d,ny=dy/d;p.x=m.x+nx*R;p.y=m.y+ny*R;const rv=(p.vx-m.vx)*nx+(p.vy-m.vy)*ny;if(rv<0){p.vx-=1.85*rv*nx;p.vy-=1.85*rv*ny;lim(p);if(-rv>60)g.on&&g.on('hit',-rv)}}
+function wall(g){const p=g.p,inG=p.x>GL&&p.x<GR;let b=0;
+  if(p.x<PR){p.x=PR;if(p.vx<0){b=-p.vx;p.vx*=-.92}}if(p.x>W-PR){p.x=W-PR;if(p.vx>0){b=p.vx;p.vx*=-.92}}
+  if(!inG){if(p.y<PR){p.y=PR;if(p.vy<0){b=-p.vy;p.vy*=-.92}}if(p.y>H-PR){p.y=H-PR;if(p.vy>0){b=p.vy;p.vy*=-.92}}}
+  else for(const gx of[GL,GR])for(const gy of[0,H]){const dx=p.x-gx,dy=p.y-gy,d=Math.hypot(dx,dy);if(d<PR&&d>.01){const nx=dx/d,ny=dy/d;p.x=gx+nx*PR;p.y=gy+ny*PR;const v=p.vx*nx+p.vy*ny;if(v<0){b=-v;p.vx-=1.9*v*nx;p.vy-=1.9*v*ny}}}
+  if(b>60&&g.on)g.on('wall',b)}
+// 玉が x=…のどこに来るか（かべのはね返りも入れて）
+const pred=(p,y)=>{if(Math.abs(p.vy)<1)return p.x;const t=(y-p.y)/p.vy;if(t<0)return p.x;const w=W-2*PR;let x=(p.x+p.vx*t-PR)%(2*w);if(x<0)x+=2*w;return PR+(x>w?2*w-x:x)};
+// コンピューター。i=1（上）が基本。i=0 でも同じに考える（確認用に、上下をひっくり返して見る）
+function think(g,i,L,dt,A,R=Math.random){const m=g.q[i],fl=y=>i?y:H-y,p={x:g.p.x,y:fl(g.p.y),vx:g.p.vx,vy:i?g.p.vy:-g.p.vy},my=fl(m.y);
+  A.t-=dt;if(A.t<=0){A.t=L.lag*(.6+.8*R());A.e=(R()-.5)*2*L.er;if(!(A.go>0)){const o=g.q[1-i].x>W/2?-1:1,c=(GW/2-PR-3)*o*(R()<.8?1:-1),b=R();A.ax=W/2+c;if(b<.4)A.ax=b<.2?2*PR-A.ax:2*(W-PR)-A.ax}}
+  let x,y,v=L.v;const near=p.y<H2+6,sp=Math.hypot(p.vx,p.vy);
+  if(near&&p.y<my-4){ // うしろへ回られた: 横から回りこんで守る
+    y=MR+4;x=p.x+(p.x<W/2?1:-1)*(Math.abs(p.x-m.x)<MR+PR+4&&my>p.y+10?MR+PR+6:0);if(my<p.y+10)x=W/2;v=L.v*1.3}
+  else if(near&&(p.vy>-260||p.y<120)&&sp<L.v*L.out*1.9){ // 打つ: 相手のゴールのほうへ
+    const ax=(A.ax??W/2)+A.e*.3,k=Math.hypot(ax-p.x,H-p.y),ux=(ax-p.x)/k,uy=(H-p.y)/k,bx=p.x-ux*(PR+MR+10)+A.e*.5,by=p.y-uy*(PR+MR+10);
+    if(A.go>0){A.go-=dt;x=p.x+ux*30;y=p.y+uy*30;v=L.hit}
+    else if(Math.hypot(bx-m.x,by-my)<14||by<MR){A.go=.16;x=p.x;y=p.y;v=L.hit}
+    else{x=bx;y=by;v=L.v*1.25}}
+  else{A.go=0;const to=p.vy<-40;const px=to?pred(p,62):p.x;x=W/2+(px-W/2)*(to?.9:.45)+A.e;y=to&&sp>500?44:66;x=clamp(x,GL-12,GR+12)}
+  m.tx=x;m.ty=fl(clamp(y,MR,H2-MR));return v}
+function step(g,dt,who){ // who: 手ごとの「コンピューターの強さ」か null（人）
+  if(g.st==='over'||g.st==='pause')return;
+  if(g.st==='goal'){g.t-=dt;if(g.t<=0)serve(g,g.next);return}
+  g.q.forEach((m,i)=>{let v=2600;if(who[i]){const A=i?g.ai:(g.ai0=g.ai0||{t:0,e:0});v=g.st==='wait'?(m.tx=W/2,m.ty=i?70:H-70,300):think(g,i,who[i],dt,A,g.R)}moveM(m,i,dt,v)});
+  if(g.st==='wait'){g.t-=dt;if(g.t<=0)g.st='play';else return}
+  const p=g.p;p.x+=p.vx*dt;p.y+=p.vy*dt;const f=Math.exp(-.32*dt);p.vx*=f;p.vy*=f;
+  hit(g,g.q[0]);hit(g,g.q[1]);wall(g);
+  for(const m of g.q){const dx=m.x-p.x,dy=m.y-p.y,d=Math.hypot(dx,dy),R=PR+MR;if(d<R-.5&&d>.01){m.x+=dx/d*(R-d);m.y+=dy/d*(R-d)}} // かべとのあいだにはさんだら、手のほうがさがる
+  // すみで止まったら、台のまん中へゆっくりすべる
+  if(Math.hypot(p.vx,p.vy)<26){g.sl+=dt;if(g.sl>1.2){const n=p.y<H2?H2-70:H2+70,dx=W/2-p.x,dy=n-p.y,d=Math.hypot(dx,dy);if(d>25){p.vx+=dx/d*90*dt;p.vy+=dy/d*90*dt}}}else if(Math.hypot(p.vx,p.vy)>60)g.sl=0;
+  // 同じ陣地に長くとどまったら、相手にわたす
+  const sd=p.y<H2?1:0;if(sd===g.side)g.hold=(g.hold||0)+dt;else{g.side=sd;g.hold=0}
+  if(g.hold>12){g.hold=0;serve(g,sd?0:1);g.on&&g.on('pass',sd);return}
+  if(p.y<-PR||p.y>H+PR){const w=p.y<0?0:1;g.sc[w]++;g.last=w;g.next=1-w;g.hold=0;if(g.sc[w]>=g.to){g.st='over';g.on&&g.on('over',w)}else{g.st='goal';g.t=1.1;g.on&&g.on('goal',w)}}}
+/* ── 画面 ── */
+function draw(g,c,w,h){const k=w/W;c.setTransform(k,0,0,k,0,0);const t=c.createLinearGradient(0,0,0,H);t.addColorStop(0,'#fff1f2');t.addColorStop(.5,'#ffffff');t.addColorStop(.5,'#ffffff');t.addColorStop(1,'#eff6ff');c.fillStyle=t;c.fillRect(0,0,W,H);
+  c.fillStyle='#dbe3ec';for(let y=20;y<H;y+=24)for(let x=18;x<W;x+=24){c.beginPath();c.arc(x,y,1.1,0,7);c.fill()}
+  c.lineWidth=3;c.strokeStyle='#94a3b8';c.beginPath();c.moveTo(0,H2);c.lineTo(W,H2);c.stroke();c.beginPath();c.arc(W/2,H2,46,0,7);c.stroke();
+  c.strokeStyle='#fda4af';c.beginPath();c.arc(W/2,0,GW/2+14,0,Math.PI);c.stroke();c.strokeStyle='#93c5fd';c.beginPath();c.arc(W/2,H,GW/2+14,Math.PI,0);c.stroke();
+  c.textAlign='center';c.textBaseline='middle';c.font='800 74px system-ui,sans-serif';
+  const num=(n,y,col,up)=>{c.save();c.translate(W-46,y);if(up)c.rotate(Math.PI);c.fillStyle=col;c.fillText(n,0,0);c.restore()};num(g.sc[1],H2-54,'#e11d4838',s.m===1);num(g.sc[0],H2+60,'#2563eb38',false);
+  g.tr.forEach((q,i)=>{c.fillStyle=`rgba(234,88,12,${i/g.tr.length*.28})`;c.beginPath();c.arc(q[0],q[1],PR*(.4+.6*i/g.tr.length),0,7);c.fill()});
+  const disc=(x,y,r,a,b)=>{c.fillStyle='#0000001f';c.beginPath();c.arc(x+1.5,y+3,r,0,7);c.fill();c.fillStyle=a;c.beginPath();c.arc(x,y,r,0,7);c.fill();c.fillStyle=b;c.beginPath();c.arc(x,y,r*.55,0,7);c.fill()};
+  if(g.st!=='goal')disc(g.p.x,g.p.y,PR,'#ea580c','#fb923c');disc(g.q[1].x,g.q[1].y,MR,'#e11d48','#fb7185');disc(g.q[0].x,g.q[0].y,MR,'#2563eb','#60a5fa');
+  c.fillStyle='#475569';for(const y of[0,H-6]){c.fillRect(0,y,GL,6);c.fillRect(GR,y,W-GR,6)}c.fillRect(0,0,3,H);c.fillRect(W-3,0,3,H);
+  if(g.st==='goal'){const say=(tx,y,up,col)=>{c.save();c.translate(W/2,y);if(up)c.rotate(Math.PI);c.font='800 30px system-ui,sans-serif';c.lineWidth=7;c.strokeStyle='#fff';c.strokeText(tx,0,0);c.fillStyle=col;c.fillText(tx,0,0);c.restore()};const w0=g.last===0;
+    say(w0?'ゴール！':'入れられた…',H2+120,false,w0?'#2563eb':'#64748b');if(s.m===1)say(w0?'入れられた…':'ゴール！',H2-120,true,w0?'#64748b':'#e11d48')}}
+function fit(){const fs=$('fs'),sf=getComputedStyle(fs),w=fs.clientWidth-parseFloat(sf.paddingLeft)-parseFloat(sf.paddingRight),h=fs.clientHeight-parseFloat(sf.paddingTop)-parseFloat(sf.paddingBottom)-46,k=Math.min(w/W,h/H),d=Math.min(3,devicePixelRatio||1);cv.style.width=Math.floor(W*k)+'px';cv.style.height=Math.floor(H*k)+'px';cv.width=Math.round(W*k*d);cv.height=Math.round(H*k*d)}
+function loop(t){raf=requestAnimationFrame(loop);const dt=Math.min(.05,(t-last)/1000||0);last=t;if(G.st==='pause')return;const who=[null,s.m?null:LV[s.lv]],n=Math.max(1,Math.ceil(dt*300));for(let i=0;i<n;i++)step(G,dt/n,who);G.tr.push([G.p.x,G.p.y]);if(G.tr.length>9)G.tr.shift();draw(G,cx,cv.width,cv.height);const a=sct();if($('sb').textContent!==a)$('sb').textContent=a}
+function on(k,v){if(k==='hit')beep(520+v*.25,.05,Math.min(.12,.03+v/9000));else if(k==='wall')beep(260,.04,.03);else if(k==='goal'){const me=s.m===1||v===0;[0,90,180].forEach((d,i)=>setTimeout(()=>beep((me?[660,880,1100]:[440,370,300])[i],.14,.07),d))}else if(k==='over')end(v)}
+function start(){G=newGame();G.to=s.to;G.on=on;$('fs').hidden=false;$('pz').hidden=true;$('sb').textContent=sct();document.documentElement.style.overflow='hidden';pt.clear();fit();last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);beep(700,.06)}
+function quit(){cancelAnimationFrame(raf);$('fs').hidden=true;document.documentElement.style.overflow='';ui();$('go').focus()}
+function pause(){if(!G||$('fs').hidden||G.st==='over'||G.st==='pause')return;G.was=G.st;G.st='pause';panel('ひと休み','いま '+sct(),[['つづける',()=>{G.st=G.was;$('pz').hidden=true;last=performance.now()}],['はじめから',start],['やめる',quit]])}
+function panel(t,x,b){$('pt').textContent=t;$('px').textContent=x;const d=$('pb');d.textContent='';b.forEach(([l,f],i)=>{const e=document.createElement('button');e.type='button';e.textContent=l;if(i)e.className='sub';e.onclick=f;d.append(e)});$('pz').hidden=false;d.firstChild.focus()}
+function end(w){const x=sct();let t;if(s.m)t=w===0?'青（下）の勝ち！':'赤（上）の勝ち！';else{s.rec[s.lv][w]++;save();t=w===0?'あなたの勝ち！':'コンピューターの勝ち'}
+  [0,120,240,380].forEach((d,i)=>setTimeout(()=>beep((w===0||s.m?[523,659,784,1046]:[440,392,349,294])[i],.2,.08),d));
+  const nx=!s.m&&w===0&&s.lv<2?[['「'+NM[s.lv+1]+'」と対戦',()=>{s.lv++;save();start()}]]:[];panel(t,x+(s.m?'':'・「'+NM[s.lv]+'」に '+s.rec[s.lv][0]+'勝'+s.rec[s.lv][1]+'敗'),[['もう1回',start],...nx,['やめる',quit]])}
+const sct=()=>s.m?'赤 '+G.sc[1]+' - '+G.sc[0]+' 青':'あなた '+G.sc[0]+' - '+G.sc[1]+' 相手';
+const NM=['やさしい','ふつう','つよい'],pt=new Map();
+function ui(){for(const[id,v]of[['md',s.m],['lv',s.lv],['to',s.to],['so',s.snd]])$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===v));$('lw').hidden=s.m===1;
+  $('rc').textContent=s.m?'スマホを机に置いて、向かい合って遊びます。':s.rec[s.lv][0]+s.rec[s.lv][1]?'「'+NM[s.lv]+'」に '+s.rec[s.lv][0]+'勝'+s.rec[s.lv][1]+'敗':'下の青い手を、指で動かします。';
+  const c=$('pv'),d=Math.min(3,devicePixelRatio||1);c.width=W*.6*d;c.height=H*.6*d;const g=newGame();g.q[0].x=188;g.q[0].y=390;g.q[1].x=118;g.q[1].y=92;g.p={x:140,y:250};g.tr=[...Array(9)].map((_,i)=>[184-i*5.5,362-i*14]);draw(g,c.getContext('2d'),c.width,c.height)}
+for(const[id,k]of[['md','m'],['lv','lv'],['to','to'],['so','snd']])$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;s[k]=+b.dataset.v;save();ui();if(k==='snd')beep(700)});
+cv=$('cv');cx=cv.getContext('2d');$('go').onclick=start;$('pv').onclick=start;$('ps').onclick=pause;
+// 指は、置いた陣地の手を動かす。同時に2本までそれぞれ
+const pos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*W,(e.clientY-r.top)/r.height*H]};
+const put=(i,[x,y])=>{const m=G.q[i];m.tx=x;m.ty=y};
+cv.addEventListener('pointerdown',e=>{e.preventDefault();const q=pos(e),i=s.m===1&&q[1]<H2?1:0;if([...pt.values()].includes(i))return;pt.set(e.pointerId,i);try{cv.setPointerCapture(e.pointerId)}catch(_){}put(i,q)});
+cv.addEventListener('pointermove',e=>{const i=pt.get(e.pointerId);if(i===undefined){if(e.pointerType==='mouse'&&s.m===0&&G)put(0,pos(e));return}put(i,pos(e))});
+['pointerup','pointercancel'].forEach(k=>cv.addEventListener(k,e=>pt.delete(e.pointerId)));
+$('fs').addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
+addEventListener('resize',()=>{if(!$('fs').hidden){fit();draw(G,cx,cv.width,cv.height)}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+addEventListener('keydown',e=>{if(!$('fs').hidden&&e.key==='Escape')G.st==='pause'||G.st==='over'?quit():pause()});
+ui();
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
