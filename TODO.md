@@ -151,6 +151,7 @@
 - [x] 四目並べ（tools/yonmoku.html）: 保存は benri-yonmoku-v1（m＝打った列の順、rec＝強さごとの勝ち・分け・負け。ヒントを使った回は成績に入れない。入力保存バー・共有なし）。kit の yonmoku-core.js（think()＝全部の列のよさを読む、aiMove()＝強さ3つ）。yonmoku-check.js で、終盤の150の形を、しらみつぶしの答えとくらべて全部合うことと、つよい＞ふつう＞やさしい＞でたらめ を確かめた — 2026-12-27
 - [x] 名刺を作る（tools/meishi.html）: 保存は benri-meishi-v1（入力保存バー・共有なし）。kit の meishi-core.js（card()＝1まいを mm のSVGで描く、DS＝デザイン、sheet()＝A4・はがき・1まい）。たて書きは tate()・colV()。QRは qr-core.js（kuji.html の計算と同じ）、連絡先は vCard 3.0。未対応: うら面、何人分もまとめて、CMYK — 2026-12-27
 - [x] 予定表カレンダー（tools/yotei.html）: 保存は benri-yotei-v1（L＝予定。d〜e＝日にち、s〜f＝時間（f が s より早いと次の日の朝まで）、r＝くり返し、u＝いつまで、x＝休みの日。入力保存バー・共有なし）。kit の yotei-core.js（hit()＝その日に始まるか、occ()＝期間の予定、parse()＝書いた文を読む、ics()）。祝日の hol() は youbi.html からそのまま入れている — 2026-12-27
+- [ ] 🚧 作業中（開始 1/2 19:15 JST・定期の回） エアホッケー（tools/airhockey.html）
 - [x] 色水わけパズル（tools/iromizu.html）: 保存は benri-iromizu-v1（lv＝いまの面、mx＝行ける面、b＝面ごとのベスト手数、dd＝今日の1問の日ごとの手数、g＝とちゅうの動きの列。形は面の番号から毎回同じに作るので、make()・rng()・cols() を変えると前の記録とずれる）。solve()＝クリアの道をさがす（ヒントと、解ける問題だけ出す確認）。入力保存バー・共有なし。確認は kit の iromizu/ — 2027-01-02
 - [x] ハノイの塔（tools/hanoi.html）: 保存は benri-hanoi-v1（p＝円盤ごとの柱、c＝手数、hist＝もどす用、b＝枚数ごとの自己ベスト。ヒントやお手本を使った回はベストに入れない。入力保存バー・共有なし）。kit の hanoi-core.js（plan()＝どんな形からでも最短の手数と次の1手）。hanoi-check.js で3〜8枚の全部の形を、しらみつぶしの答えとくらべて確かめた — 2026-12-27
 - [x] 21を目指すトランプ（ブラックジャック）（tools/toranpu21.html）: 保存は benri-toranpu21-v1（g＝とちゅう、s＝成績、hint＝確率の表示 0〜2。入力保存バー・共有なし）。kit の bj-core.js（bust()＝次の1枚でこえる正確な割合、odds()＝止める・引くの勝ち負けの近い値）。bj-sim.js で12万回配った結果と1%以内で合うことと、よく知られた止めどきと合うことを確かめた。お金・チップ・賭けは入れない — 2026-12-27
