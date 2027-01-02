@@ -48,14 +48,24 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 .tw td small{color:var(--sub)}
 /* 16pxより小さいと、iPhoneで押したときに画面が拡大される */
 #hjm{font-size:16px!important}
+main p.lead{margin:0 0 6px}
+.res.top{position:sticky;top:0;z-index:5;background:#eff6ff;border:2px solid #93c5fd;padding:7px 12px 6px;margin:0 0 8px;box-shadow:0 2px 8px #0000000f}
+.res.top .big{font-size:1.55rem;line-height:1.25}.res.top .big.w{font-size:1rem;color:#475569;padding:3px 0}.res.top .sub{margin:2px 0 0;font-size:.85rem;line-height:1.5}.res.top .sub:empty{display:none}.res.top .sub br{display:none}
+.one{margin:0 0 8px}.one .lbl{margin-bottom:3px}.one input{width:100%;box-sizing:border-box;min-height:50px;font-size:1.1rem;border:2px solid #93c5fd;border-radius:12px;padding:8px 12px;background:#fff}
+.one .got{font-size:.82rem;color:#1d4ed8;font-weight:700;margin:3px 2px 0;line-height:1.5}.one .got:empty{display:none}
+.res.top{border-radius:14px}.res.top .big{font-size:1.35rem;font-weight:800;color:#1d4ed8}.res.top .lb{font-size:.85rem;color:var(--sub);font-weight:700}.res.top .sub{color:var(--ink,#1f2328)}
+.res.top .big{font-size:1.25rem}
 </style>
 </head>
 <body>
 <header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
 <main>
 <div class="h1row"><h1>速さ・時間・距離の計算（はじき）</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
-<p class="lead">距離と時間から速さ、速さと時間から距離、距離と速さからかかる時間を計算します。時速・分速・秒速の換算、途中の式、到着時刻も出ます。入力内容は送信されません。</p>
+<p class="lead">「12km 90分」と書くだけで速さが、「120km 時速40km」なら時間がわかる！</p>
 
+<div class="res top" aria-live="polite"><div class="lb" id="t-l">答え</div><div class="big" id="t-n">—</div><div class="sub" id="t-s"></div></div>
+<div class="one"><div class="lbl"><label for="tx">1行で書く</label> <button type="button" class="i" data-tip="わかっている2つを書くと、残りの1つが出ます。「12km 90分」で速さ、「時速60km 2時間」で距離、「120km 時速40km」で時間です。「9時発」で到着時刻、「徒歩 2km」「自転車 5km」も読みます。" aria-label="説明">i</button></div>
+<input id="tx" data-nosave type="text" autocomplete="off" enterkeyhint="done" maxlength="200" placeholder="例: 120km 時速40km"><div class="got" id="got" aria-live="polite"></div></div>
 <div class="tabs" role="tablist">
   <button type="button" id="t-1" data-t="1" class="on">速さを出す<br><small>距離 ÷ 時間</small></button>
   <button type="button" id="t-2" data-t="2">距離を出す<br><small>速さ × 時間</small></button>
@@ -123,7 +133,7 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 </main>
 <dialog id="howto" class="help">
   <h2>かんたん使い方</h2>
-  <ol><li>上のタブで、出したいもの（速さ・距離・時間）を選びます。</li><li>わかっている2つの数字と、単位を入れます。</li><li>答えと途中の式、時速・分速・秒速がまとめて出ます。</li></ol>
+  <ol><li>「12km 90分」「120km 時速40km」のように、わかっている2つを書きます。タブで選んで入れてもOKです。</li><li>わかっている2つの数字と、単位を入れます。</li><li>答えと途中の式、時速・分速・秒速がまとめて出ます。</li></ol>
   <div class="tips">💡 出発の時刻を入れると、到着の時刻もわかります。</div>
   <button class="close">閉じる</button>
 </dialog>
@@ -223,6 +233,26 @@ $('tb').addEventListener('click',e=>{const r=e.target.closest('tr[data-k]');if(!
   set('du3','km');set('d3',Math.round(dm/1000*1e6)/1e6);set('vu3','kmh');set('v3',r.dataset.k);show('3');$('res').scrollIntoView({behavior:'smooth',block:'center'})});
 setTimeout(()=>{const P={1:['d1','h1','m1','s1'],2:['v2','h2','m2','s2'],3:['d3','v3'],4:['v4']};
   if(!touched(P[1])&&!document.querySelector('.tabs button.on:not(#t-1)')){for(const t of ['2','3','4'])if(touched(P[t])){show(t);break}}},0);
+const nk=s=>s.normalize('NFKC').replace(/(\d),(?=\d{3}(?!\d))/g,'$1').replace(/(\d+(?:\.\d+)?)万(?:(\d+)千)?(\d+)?/g,(m,a,b,c)=>String(Math.round(a*10000)+(b||0)*1000+(+c||0))).replace(/(\d+(?:\.\d+)?)千円/g,(m,a)=>a*1000+'円').replace(/[、,，。]/g,' ');
+let own=false;const setv=(id,v)=>{const el=$(id);if(el.value===String(v))return;el.value=v;own=true;el.dispatchEvent(new Event('input',{bubbles:true}));if(el.tagName==='SELECT'||el.type==='date')el.dispatchEvent(new Event('change',{bubbles:true}));own=false};
+document.querySelector('main').addEventListener('input',e=>{if(!own&&e.target.id!=='tx'&&e.target.closest('.opts')){$('tx').value='';$('got').textContent=''}});
+let depOwn='';
+function rd(s){let x=nk(s).replace(/キロ(?:メートル)?/g,'km').replace(/メートル/g,'m'),o={};const eat=(re,f)=>{let h=false;x=x.replace(re,(...a)=>{h=true;f(...a);return' '});return h};const N='(\\d+(?:\\.\\d+)?)\\s*',sv=(u,v)=>{o.u=u;o.v=Math.round(v*1e6)/1e6};
+  eat(/(\d{1,2}):(\d\d)\s*(?:に?(?:発|出発|から|スタート))?/,(m,a,b)=>{if(a<24&&b<60)o.dep=String(a).padStart(2,'0')+':'+b})||eat(/(\d{1,2})時(?!間|速)\s*(?:(半)|(\d{1,2})\s*分(?!間))?\s*(?:に?(?:発|出発|から|スタート))?/,(m,a,h,b)=>{if(a<24)o.dep=String(a).padStart(2,'0')+':'+(h?'30':String(b||0).padStart(2,'0'))});
+  eat(new RegExp('(時速|分速|秒速)[はがの:\\s]*'+N+'(km|m)?','i'),(m,k,a,l)=>{const km=(l||(k==='時速'?'km':'m')).toLowerCase()==='km';k==='時速'?sv('kmh',km?+a:a/1000):sv(k==='分速'?'mpm':'mps',km?a*1000:+a)})||
+  eat(new RegExp(N+'(km|m)\\s*(?:\\/|毎)\\s*(時間?|分|秒|hr?|min|sec|s)','i'),(m,a,l,t)=>{const km=/km/i.test(l);/^(時|h)/i.test(t)?sv('kmh',km?+a:a/1000):sv(/^(分|m)/i.test(t)?'mpm':'mps',km?a*1000:+a)});
+  eat(new RegExp(N+'(km|m|cm)(?![a-z])','i'),(m,a,l)=>{l=l.toLowerCase();o.d=l==='cm'?a/100:+a;o.du=l==='km'?'km':'m'});
+  let t=0,ok=false;eat(new RegExp(N+'時間\\s*(半)?'),(m,a,h)=>{t+=a*3600+(h?1800:0);ok=true});eat(new RegExp(N+'分'),(m,a)=>{t+=a*60;ok=true});eat(new RegExp(N+'秒'),(m,a)=>{t+=+a;ok=true});if(ok)o.t=Math.round(t*1000)/1000;
+  if(!o.v&&!(o.d&&o.t)){const W=[[/徒歩|歩(?:き|い|く)|あるい/,4.8,'徒歩'],[/ジョギング|ランニング|走/,8,'ジョギング'],[/自転車|チャリ/,15,'自転車'],[/原付/,30,'原付'],[/高速道路/,80,'高速道路の車'],[/新幹線/,250,'新幹線'],[/特急/,100,'特急'],[/飛行機/,850,'飛行機'],[/車/,40,'一般道の車']];for(const[r,k,n]of W)if(r.test(x)){sv('kmh',k);o.nm=n;break}}
+  o.m=o.v&&o.d?'3':o.v&&o.t?'2':o.d&&o.t?'1':o.v?'4':'';return o}
+$('tx').addEventListener('input',()=>{const s=$('tx').value;if(!s.trim()){$('got').textContent='';return}const o=rd(s);if(!o.m){$('got').textContent='「12km 90分」「120km 時速40km」のように、わかっている2つを書いてください。';return}
+  const P={1:['d1','h1','m1','s1'],2:['v2','h2','m2','s2'],3:['d3','v3'],4:['v4']};for(const k in P)if(k<o.m)P[k].forEach(i=>setv(i,''));
+  const hm=p=>{const h=Math.floor(o.t/3600),m=Math.floor((o.t-h*3600)/60),c=Math.round((o.t-h*3600-m*60)*1000)/1000;setv('h'+p,h||'');setv('m'+p,m||'');setv('s'+p,c||'')};
+  if(o.m==='1'||o.m==='3'){setv('du'+o.m,o.du);setv('d'+o.m,o.d)}if(o.m!=='1'){setv('vu'+o.m,o.u);setv('v'+o.m,o.v)}if(o.m==='1'||o.m==='2')hm(o.m);if(o.dep&&o.m!=='4'){setv('dep',o.dep);depOwn=o.dep}else if(depOwn&&$('dep').value===depOwn){setv('dep','');depOwn=''}show(o.m);
+  $('got').textContent='読みとり: '+[o.nm?'':'',o.m==='1'||o.m==='3'?f(o.d)+o.du:'',o.m!=='1'?(o.nm?o.nm+'（めやすの':'')+UN[o.u][0]+f(o.v)+UN[o.u][1].replace(/\/.*/,'')+(o.nm?'）':''):'',o.m==='1'||o.m==='2'?hms(o.t):'',o.dep&&o.m!=='4'?o.dep.replace(/^0/,'')+'に出発':'',o.m==='3'&&o.t!==undefined?'（時間を出すので、書いた時間は使いません）':''].filter(Boolean).join('・')});
+document.querySelector('.tabs').addEventListener('click',()=>{$('tx').value='';$('got').textContent=''});
+function top1(){const b=$('r-big').textContent,a=$('s-arr').textContent;$('t-l').textContent=$('r-lb').textContent;const mm=b.match(/^(.*?)（(.*)）\s*$/);$('t-n').textContent=(mm?mm[1]:b).replace(/\s+/g,' ').trim();$('t-s').textContent=b==='—'?$('msg').textContent:/\d:\d\d/.test(a)?$('dep').value.replace(/^0/,'')+'に出ると、'+a+' に到着':mm?mm[2]:''}
+['r-big','s-arr'].forEach(i=>new MutationObserver(top1).observe($(i),{childList:true}));
 window.btShare=()=>{if($('r-big').textContent==='—')return'';const fx=$('fx').hidden?'':'\n'+[...$('fx').children].map(d=>d.textContent).join('\n');
   return `${$('r-lb').textContent}：${$('r-big').textContent}${fx}`};
 show('1');
