@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ファイルの自動フォルダ分け（無料）｜中身を読んでフォルダを作って整理 | べんりツール箱</title>
+<meta name="description" content="ばらばらのファイルを入れるだけで、中身を読んで、合う名前のフォルダを自動で作って分ける無料ツール！PDF・Word・PowerPoint・Excel・写真に対応。授業の資料、就活、領収書もまとめて整理。ファイルはどこにも送信せず、端末の中だけで処理します。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 4px}
+.note{font-size:.85rem;color:var(--sub)}
+.opts>div{min-width:0}
+.opts h3{font-size:.95rem;margin:4px 0 0;display:flex;align-items:center;gap:6px}
+.md{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0 12px}
+.md.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.md label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-align:center;min-height:46px;padding:6px 4px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:700;font-size:.9rem;line-height:1.35;cursor:pointer}
+.md small{font-weight:500;font-size:.72rem;color:var(--sub)}
+.md input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0}
+.md label:has(input:checked){background:var(--accent);color:#fff;border-color:var(--accent)}
+.md label:has(input:checked) small{color:#dbeafe}
+.md label:has(input:focus-visible){outline:2px solid #111827;outline-offset:2px}
+.opts .md{margin:0}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g2>div{min-width:0}
+.tm{display:flex;align-items:center;gap:6px}
+.opts .tm input{width:100%;min-width:0;font-size:16px}
+.opts select{width:100%;font-size:16px}
+.tm span{flex:none;font-size:.9rem;white-space:nowrap}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.quick button{padding:6px 11px;font-size:.84rem;min-height:36px;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-weight:700}
+.res{background:var(--card);border:2px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0}
+.res .lb{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700}
+.res .big{font-size:1.7rem;font-weight:800;color:#1d4ed8;line-height:1.35;overflow-wrap:anywhere}
+.res .big small{font-size:.95rem;font-weight:600;color:var(--sub)}
+.res .sub{margin:6px 0 0;font-size:.92rem;line-height:1.8}
+.res svg{display:block;width:100%;height:auto;margin:10px 0 2px}
+.res ol,.res ul{margin:8px 0 0;padding-left:1.4em;line-height:1.8;font-size:.95rem}
+.warn{color:#b45309;font-weight:700;line-height:1.6;margin:6px 0 0;font-size:.92rem}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+.tw table{width:100%;border-collapse:collapse;font-size:.9rem}
+.tw th,.tw td{border-bottom:1px solid var(--line);padding:8px;text-align:right;white-space:nowrap}
+.tw th:first-child,.tw td:first-child{text-align:left}
+.tw th{background:#f8fafc;color:var(--sub);font-size:.8rem}
+.tw tr:last-child td{border-bottom:0}
+.tw tr.on td{background:#eff6ff;font-weight:700}
+.md.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g2{align-items:end}
+@media(max-width:350px){.md label{font-size:.8rem}.md small{font-size:.66rem}}
+main [hidden]{display:none!important}.fb{display:block!important;position:relative}.fb input{position:absolute;left:0;top:0;width:100%;height:100%;opacity:0;cursor:pointer}.fb span{display:flex;align-items:center;justify-content:center;min-height:54px;background:var(--accent);color:#fff;border-radius:10px;font-weight:700;font-size:1.05rem}.fb:focus-within span{outline:3px solid #111827;outline-offset:2px}.hint{font-size:.84rem;color:var(--sub);line-height:1.6;margin:5px 0 0;overflow-wrap:anywhere}#msg,.wn{font-weight:700;color:#b45309;line-height:1.6;margin:4px 0 10px}#msg:empty,.wn:empty,#st:empty{display:none}
+.lead{margin:0 0 8px}#pick .fb span{min-height:64px;font-size:1.15rem;border-radius:14px}#pick.sm .fb span{min-height:46px;font-size:.95rem;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe}#fdl{margin-top:8px}#pick #fdl span{min-height:46px;font-size:.95rem;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe}#pick.sm{display:grid;grid-template-columns:1fr 1fr;gap:8px}#pick.sm #fdl{margin:0}#pick.sm .hint{display:none}
+#sum{font-size:1.05rem;margin:14px 0 0;line-height:1.6}#sum:empty{display:none}#sum b{font-size:1.25rem;color:#1d4ed8}
+#ls{display:block;margin:0}.fo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;margin-top:10px}.fh{display:flex;align-items:center;gap:8px}.fh>svg{flex:none}.fn{flex:1;min-width:0;display:flex;align-items:center;gap:6px;background:none;color:#1f2328;text-align:left;font-weight:800;font-size:1.08rem;min-height:44px;padding:0;justify-content:flex-start}.fn span{overflow-wrap:anywhere;min-width:0}.fn svg{flex:none;color:#64748b}.foc{flex:none;color:var(--sub);font-weight:700;font-size:.85rem}
+.fr{border-top:1px solid var(--line)}.it{width:100%;display:flex;align-items:center;gap:8px;background:none;color:#1f2328;text-align:left;padding:7px 0;min-height:48px;font-weight:600;border-radius:0}.kd{flex:none;min-width:30px;height:24px;border-radius:6px;color:#fff;font-style:normal;font-weight:800;font-size:.68rem;line-height:24px;text-align:center;padding:0 3px}.fnm{flex:1;min-width:0;font-size:.92rem;line-height:1.4;overflow-wrap:anywhere}.fnm small{display:block;color:var(--sub);font-weight:500;font-size:.76rem}.mv{flex:none;color:#64748b;font-size:1.3rem}.off .fnm{opacity:.55;text-decoration:line-through}.off .fnm small{text-decoration:none}.alt{margin:0 0 8px 38px;min-height:38px;padding:4px 12px;border-radius:999px;background:#fff7ed;color:#9a3412;border:1px solid #fdba74;font-weight:700;font-size:.82rem;max-width:calc(100% - 38px)}.mr{width:100%;min-height:42px;background:#eef2f7;color:#1f2328;font-weight:700;font-size:.88rem}
+#sk{font-size:.84rem;color:var(--sub);margin:10px 0 0;line-height:2.2}#sk button{display:inline;min-height:34px;padding:3px 10px;background:#fff;color:#1f2328;border:1px solid var(--line);border-radius:999px;font-size:.8rem;overflow-wrap:anywhere}
+#un{margin-top:8px;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;min-height:42px;font-weight:700}.ck{display:flex;align-items:center;gap:8px}.ck label{display:flex;align-items:center;gap:8px;min-height:42px;font-weight:700;font-size:.92rem;flex:1;min-width:0}.ck label span{flex:1;min-width:0}.ck label{flex-wrap:nowrap}.ck input{width:22px;height:22px;flex:none;margin:0}#ow{width:100%;box-sizing:border-box;font-size:16px;min-height:44px}
+#ft{position:sticky;bottom:0;z-index:6;padding:8px 0;background:linear-gradient(transparent,var(--bg,#f7f7f5) 14px)}#go{width:100%;min-height:56px;font-size:1.1rem;font-weight:800;border-radius:14px;box-shadow:0 3px 10px #0003}#go:disabled{opacity:.55}#pc{width:100%;margin-top:8px;min-height:46px;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;font-weight:700}
+.bs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:10px}.bs>*{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:12px;font-weight:800;text-decoration:none;background:var(--accent);color:#fff;font-size:1rem}
+#mv h2,#rn h2{font-size:1rem;overflow-wrap:anywhere;margin:0 0 4px}#mv .hint{margin:0 0 6px}#mg{display:block;max-width:100%;max-height:170px;border-radius:8px;margin:6px auto}#mf{display:flex;flex-wrap:wrap;gap:6px;max-height:34vh;overflow:auto}#mf button{min-height:42px;padding:6px 12px;background:#fffbeb;color:#1f2328;border:1px solid #fcd34d;border-radius:10px;font-weight:700;font-size:.9rem;overflow-wrap:anywhere}.nw{display:flex;gap:6px;margin:10px 0}.nw input{flex:1;min-width:0;font-size:16px;min-height:44px}.nw button{flex:none;min-height:44px}.tw2{display:flex;gap:8px;justify-content:space-between}.tw2 button{min-height:42px;background:#eef2f7;color:#1f2328;font-weight:700;font-size:.88rem}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
+<main>
+<div class="h1row"><h1>ファイルの自動フォルダ分け</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead" id="lead">ばらばらのまま入れるだけ。中身を読んで、フォルダを作って分けます！</p>
+<div id="pick"><label class="fb"><input type="file" id="fi" multiple><span id="fil">ファイルをえらぶ</span></label><label class="fb" id="fdl"><input type="file" id="fd" webkitdirectory multiple><span>フォルダごとえらぶ</span></label><p class="hint">何個でも、種類がまざっていてもOK。ZIPは中まで開きます。ファイルはどこにも送らず、もとのファイルも動かしません。</p></div><p id="msg" role="status"></p>
+<div id="ed" hidden><p id="sum"></p><button type="button" id="un" hidden>↩ 1つもどす</button>
+<div id="ls"></div><p id="sk" hidden></p>
+<div class="opts"><div id="ono" class="ck"><label><input type="checkbox" id="no" data-nosave><span>名前の頭に「第03回_」を付ける</span></label><button type="button" class="i" data-tip="中身に「第3回」と書いてある資料は、名前の頭に「第03回_」を付けて、授業の順にならぶようにします。もとの名前は、そのうしろに残ります。" aria-label="説明">i</button></div><div id="odup" class="ck"><label><input type="checkbox" id="one" data-nosave><span id="dn"></span></label><button type="button" class="i" data-tip="名前がちがっても、中身がまったく同じファイルは1つだけ入れます。1文字でもちがえば、別のファイルとして残します。" aria-label="説明">i</button></div><div><div class="lbl"><label for="ow">使いたいフォルダの名前</label> <button type="button" class="i" data-tip="「民法、英語、バイト」のように書くと、その名前のフォルダを先に使います。時間割ツールに入れた授業の名前は、書かなくても使います。" aria-label="説明">i</button></div><input id="ow" type="text" maxlength="400" placeholder="なくてもOK（例: 民法、英語、バイト）" data-nosave autocomplete="off"><p class="hint" id="les" hidden></p></div></div></div>
+<div class="res" id="re" hidden><div class="lb">できました <button type="button" class="i" data-tip="ZIP（ジップ）は、フォルダごと1つに包んだファイルです。スマホの「ファイル」アプリやパソコンで押すと、フォルダが出てきます。" aria-label="説明">i</button></div><div class="big" id="sz"></div><p class="sub" id="on" style="overflow-wrap:anywhere"></p><div class="bs"><button type="button" id="sh">共有・ファイルに保存</button><a id="dl">⬇ 保存</a></div><p class="hint">保存したZIPを「ファイル」アプリで押すと、分けたフォルダが出てきます。中を確かめてから、いらなくなったもとのファイルを消してください。</p></div>
+<div id="ft" hidden><button type="button" id="go"></button><button type="button" id="pc" hidden>パソコンのフォルダに直接入れる</button></div>
+<div class="ad">広告スペース</div>
+<section class="guide">
+<h2>「あの資料、どこだっけ」をなくす</h2>
+<p>ダウンロードの画面を開くと、「資料(3).pdf」「scan_0412.pdf」「無題.docx」。どれが民法で、どれが就活の下書きだったか、1つずつ開かないと分からない。テスト前の夜に、そんな宝さがしをしなくてすむようにする道具です。まとめてえらぶだけで、<mark class="k">名前ではなく中身を読んで</mark>、「民法総則」「就活」「領収書・請求書」のようなフォルダを作り、その中に入れます。</p>
+<h2>iPhoneでの使い方</h2>
+<ol><li>「ファイルをえらぶ」→「ファイルを選択」。右上の「…」から「選択」を押すと、いくつも一度にえらべます。</li><li>フォルダごと入れたいときは、先に「ファイル」アプリでフォルダを長押しして「圧縮」。できた<mark class="t">ZIP（ジップ）</mark>をえらぶと、中まで開いて分けます。</li><li>「フォルダに分けて受け取る」→「共有・ファイルに保存」→「“ファイル”に保存」。</li><li>「ファイル」アプリで、保存したZIPを押すと、分けたフォルダが出てきます。</li></ol>
+<h2>どうやって分けているか</h2>
+<ul><li><b>授業の名前</b>: 「憲法Ⅰ 第4回」のような見出しを見つけて、その名前のフォルダを作ります。<a href="jikanwari.html">時間割</a>に入れた授業の名前も使います</li><li><b>よく出る言葉</b>: 「志望動機」なら就活、「大さじ」ならレシピ、というように、決まった言葉の数で決めます</li><li><b>にているもの同士</b>: 同じ言葉がたくさん出てくる資料は、同じフォルダに集めます</li><li><b>写真・動画・録音</b>: 種類ごとに。写真が多いときは、とった月ごとに分けます</li></ul>
+<p>それぞれのファイルの下に、<b>分けた理由</b>が出ます。ちがうと思ったら、ファイルを押して行き先を変えてください。フォルダの名前は、押すと書きかえられます。同じ名前にすると、2つのフォルダが1つになります。</p>
+<h2>もとのファイルは、そのまま</h2>
+<p>このツールが作るのは<mark class="k">コピーだけです。もとのファイルは、動かすことも消すこともありません</mark>。受け取ったフォルダの中を確かめてから、いらなくなったほうを自分で消してください。ファイルは<mark class="k">あなたの端末の中だけで読んで、どこにも送信しません</mark>。成績や給与の書類でも使えます。ページをとじると、読んだ中身は消えます。</p>
+<h2>読めないもの</h2>
+<ul><li>紙をスキャンしただけのPDFや、写真に写った文字は読めません。ファイルの名前だけで分けます</li><li><mark class="t">パスワード</mark>のかかったPDFやZIPも、中は読めません</li><li>言葉の数で決めるので、まちがえることもあります。迷ったファイルには、もう1つの行き先のボタンが出ます</li><li>PagesやKeynoteの書類は、名前だけで分けます。先にPDFにすると中まで読めます</li><li>長い動画がたくさんあると、スマホのメモリーが足りずに止まることがあります。そのときは何回かに分けてください</li></ul>
+<p>分けた資料を1つのPDFにつなげるなら<a href="pdf.html">PDFをまとめる・分ける</a>、ファイルの名前をそろえるなら<a href="renban.html">連番を作る</a>も便利です。</p>
+</section>
+<div id="related"></div>
+</main>
+<dialog id="howto" class="help">
+  <h2>かんたん使い方</h2>
+  <ol><li>「ファイルをえらぶ」で、整理したいものを全部えらびます。まざっていてOK。</li><li>自動でフォルダに分かれます。ちがうときは、ファイルを押して行き先を変えます。</li><li>「フォルダに分けて受け取る」を押して保存。「ファイル」アプリで押すと、フォルダが出てきます。</li></ol>
+  <div class="tips">💡 iPhoneでフォルダごと入れるときは、「ファイル」アプリで長押し→「圧縮」してからえらびます。</div>
+  <button class="close">閉じる</button>
+</dialog>
+<dialog id="mv" class="help"><h2 id="mn"></h2><p class="hint" id="mi"></p><img id="mg" alt="" hidden><p class="hint" id="mp"></p><div class="lbl">どこへ移しますか</div><div id="mf"></div><form class="nw" id="mnew"><input id="mw" type="text" maxlength="40" placeholder="新しいフォルダの名前" aria-label="新しいフォルダの名前" data-nosave autocomplete="off"><button>移す</button></form><div class="tw2"><button type="button" id="ms">このファイルは入れない</button><button type="button" class="cl">とじる</button></div></dialog>
+<dialog id="rn" class="help"><h2>フォルダの名前</h2><form class="nw" id="rf"><input id="rw" type="text" maxlength="40" aria-label="フォルダの名前" data-nosave autocomplete="off"><button>決める</button></form><div class="tw2"><button type="button" class="cl">やめる</button></div></dialog>
+<footer>© べんりツール箱</footer>
+<script>
+/* ── PDFを読む・つなぐ（外部の部品なし） ── */
+const N=s=>({t:'n',v:s}),isD=x=>x instanceof Map,isR=x=>!!x&&x.t==='r',isS=x=>!!x&&x.t==='s',nm=x=>x&&x.t==='n'?x.v:null,num=x=>x&&x.t==='#'?+x.v:typeof x==='number'?x:NaN;
+const WS=c=>c===32||c===10||c===13||c===9||c===12||c===0,DL=c=>c===40||c===41||c===60||c===62||c===91||c===93||c===123||c===125||c===47||c===37,lat=b=>{let s='';for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode.apply(null,b.subarray(i,i+8192));return s};
+class Lex{constructor(b,p=0){this.b=b;this.p=p}
+  ws(){const b=this.b;for(;;){while(this.p<b.length&&WS(b[this.p]))this.p++;if(b[this.p]===37){while(this.p<b.length&&b[this.p]!==10&&b[this.p]!==13)this.p++}else return}}
+  word(){const b=this.b,s=this.p;while(this.p<b.length&&!WS(b[this.p])&&!DL(b[this.p]))this.p++;return lat(b.subarray(s,this.p))}
+  obj(d=0){if(d>200)throw Error('deep');this.ws();const b=this.b,c=b[this.p],s=this.p;if(c===undefined)throw Error('eof');
+    if(c===47){this.p++;return N(this.word())}
+    if(c===40){let k=0;for(;this.p<b.length;){const x=b[this.p++];if(x===92)this.p++;else if(x===40)k++;else if(x===41&&--k===0)break}return{t:'$',v:b.slice(s,this.p)}}
+    if(c===60&&b[this.p+1]===60){this.p+=2;const m=new Map();for(;;){this.ws();if(b[this.p]===62){this.p+=2;return m}if(this.p>=b.length)throw Error('eof');const k=this.obj(d+1);if(!k||k.t!=='n')throw Error('key');this.ws();if(b[this.p]===62)return this.p+=2,m;m.set(k.v,this.obj(d+1))}}
+    if(c===60){while(this.p<b.length&&b[this.p++]!==62);return{t:'$',v:b.slice(s,this.p)}}
+    if(c===91){this.p++;const a=[];for(;;){this.ws();if(b[this.p]===93){this.p++;return a}if(this.p>=b.length)throw Error('eof');a.push(this.obj(d+1))}}
+    const w=this.word();if(!w){this.p++;throw Error('ch')}
+    if(/^[+-]?[\d.]/.test(w)||/^[+-]/.test(w)){if(/^\d+$/.test(w)){const q=this.p;this.ws();const g=this.word();if(/^\d+$/.test(g)){this.ws();if(b[this.p]===82&&(this.p+1>=b.length||WS(b[this.p+1])||DL(b[this.p+1]))){this.p++;return{t:'r',n:+w,g:+g}}}this.p=q}return{t:'#',v:isNaN(+w)?'0':w}}
+    if(w==='true'||w==='false')return w==='true';if(w==='null')return null;throw Error('tok '+w.slice(0,20))}}
+async function inflate(d){const ds=new DecompressionStream('deflate'),w=ds.writable.getWriter(),r=ds.readable.getReader(),o=[];let n=0;w.write(d).catch(()=>{});w.close().catch(()=>{});try{for(;;){const{done,value}=await r.read();if(done)break;o.push(value);n+=value.length}}catch(e){if(!n)throw Error('inflate')}const z=new Uint8Array(n);let p=0;for(const x of o){z.set(x,p);p+=x.length}return z}
+function unpred(d,m){const pr=num(m?.get('Predictor'))||1;if(pr<2)return d;const col=num(m.get('Columns'))||1,bp=Math.max(1,(num(m.get('Colors'))||1)*(num(m.get('BitsPerComponent'))||8)>>3),L=Math.ceil(col*(num(m.get('Colors'))||1)*(num(m.get('BitsPerComponent'))||8)/8);if(pr===2){const o=d.slice();for(let i=0;i<o.length;i++)if(i%L>=bp)o[i]+=o[i-bp];return o}
+  const rows=Math.floor((d.length+L)/(L+1)),o=new Uint8Array(rows*L);for(let r=0;r<rows;r++){const f=d[r*(L+1)];for(let i=0;i<L;i++){const x=d[r*(L+1)+1+i]||0,a=i>=bp?o[r*L+i-bp]:0,u=r?o[(r-1)*L+i]:0,c=r&&i>=bp?o[(r-1)*L+i-bp]:0;let v=x;if(f===1)v+=a;else if(f===2)v+=u;else if(f===3)v+=(a+u)>>1;else if(f===4){const p=a+u-c,A=Math.abs(p-a),U=Math.abs(p-u),C=Math.abs(p-c);v+=A<=U&&A<=C?a:U<=C?u:c}o[r*L+i]=v}}return o}
+const find=(b,s,p=0,e=b.length)=>{const k=[...s].map(x=>x.charCodeAt(0));o:for(let i=p;i<=e-k.length;i++){if(b[i]!==k[0])continue;for(let j=1;j<k.length;j++)if(b[i+j]!==k[j])continue o;return i}return-1};
+class Pdf{constructor(b){this.b=b;this.x=new Map();this.c=new Map();this.os=new Map();this.tr=new Map()}
+  // n番のものを読む
+  async get(n){if(this.c.has(n))return this.c.get(n);const e=this.x.get(n);let v=null;if(e){try{v=e.s!==undefined?await this.fromStm(e.s,n):await this.at(e.o,n)}catch(err){v=null;if(!this.fixed)throw err}}this.c.set(n,v);return v}
+  async r(x){let k=0;while(isR(x)&&k++<30)x=await this.get(x.n);return x===undefined?null:x}
+  async at(o,n){const L=new Lex(this.b,o);L.ws();const a=L.word();L.ws();L.word();L.ws();if(L.word()!=='obj'||n!==undefined&&+a!==n)throw Error('pos');const v=L.obj();if(!isD(v))return v;const q=L.p;L.ws();if(L.word()!=='stream')return L.p=q,v;let s=L.p;if(this.b[s]===13)s++;if(this.b[s]===10)s++;let l=v.get('Length');if(isR(l)){l=l.n===n?null:await this.r(l)}l=num(l);let e=s+l;
+    const good=l>=0&&e<=this.b.length&&(()=>{const k=new Lex(this.b,e);while(k.p<this.b.length&&WS(this.b[k.p]))k.p++;return find(this.b,'endstream',k.p,k.p+9)===k.p})();if(!good){e=find(this.b,'endstream',s);if(e<0)throw Error('stream');if(this.b[e-1]===10)e--;if(this.b[e-1]===13)e--}return{t:'s',d:v,b:this.b.subarray(s,Math.max(s,e))}}
+  async data(s){let d=s.b,f=await this.r(s.d.get('Filter')),p=await this.r(s.d.get('DecodeParms')??null);f=Array.isArray(f)?f:f?[f]:[];p=Array.isArray(p)?p:[p];for(let i=0;i<f.length;i++){const k=nm(await this.r(f[i]));if(k==='ASCII85Decode'||k==='A85'){d=a85(d);continue}if(k==='ASCIIHexDecode'||k==='AHx'){const h=lat(d).split('>')[0].replace(/[^0-9a-f]/gi,'');d=new Uint8Array(Math.ceil(h.length/2)).map((_,i)=>parseInt((h.substr(i*2,2)+'0').slice(0,2),16));continue}if(k!=='FlateDecode'&&k!=='Fl')throw Error('filter');d=unpred(await inflate(d),await this.r(p[i]??null))}return d}
+  async fromStm(s,n){if(!this.os.has(s)){const o=await this.get(s);if(!isS(o))throw Error('objstm');const d=await this.data(o),f=num(await this.r(o.d.get('First'))),c=num(await this.r(o.d.get('N'))),L=new Lex(d),m=new Map();for(let i=0;i<c;i++){const a=num(L.obj()),q=num(L.obj());m.set(a,f+q)}this.os.set(s,{d,m})}const{d,m}=this.os.get(s);return m.has(n)?new Lex(d,m.get(n)).obj():null}
+  async xref(o,seen=new Set()){while(o>=0&&!seen.has(o)){seen.add(o);const L=new Lex(this.b,o);L.ws();let t;if(find(this.b,'xref',L.p,L.p+4)===L.p){L.p+=4;for(;;){L.ws();const w=L.word();if(w==='trailer')break;const a=+w;L.ws();const c=+L.word();if(!(a>=0&&c>=0&&c<1e7))throw Error('xref');for(let i=0;i<c;i++){L.ws();const p=+L.word();L.ws();L.word();L.ws();const k=L.word();if(k!=='n'&&k!=='f')throw Error('xref');if(!this.x.has(a+i))this.x.set(a+i,k==='n'&&p?{o:p}:null)}}t=L.obj();const h=num(t.get('XRefStm'));if(h>=0)await this.xst(h)}else t=await this.xst(o);
+      for(const[k,v]of t)if(!this.tr.has(k))this.tr.set(k,v);o=num(t.get('Prev'));if(isNaN(o))break}}
+  async xst(o){const s=await this.at(o);if(!isS(s)||nm(s.d.get('Type'))!=='XRef')throw Error('xst');const d=await this.data(s),w=s.d.get('W').map(num),ix=(s.d.get('Index')||[{t:'#',v:'0'},s.d.get('Size')]).map(num);let p=0;const rd=(k,z)=>{let v=0;if(!w[k])return z;for(let i=0;i<w[k];i++)v=v*256+d[p++];return v};for(let i=0;i<ix.length;i+=2)for(let j=0;j<ix[i+1]&&p<d.length;j++){const t=rd(0,1),a=rd(1,0);rd(2,0);const n=ix[i]+j;if(!this.x.has(n))this.x.set(n,t===1?{o:a}:t===2?{s:a}:null)}return s.d}
+  // 目次がこわれているときは、全体を見て作りなおす
+  async rebuild(){const b=this.b;this.x.clear();this.c.clear();this.os.clear();const old=this.tr;this.tr=new Map();this.fixed=true;for(let i=find(b,'obj');i>=0;i=find(b,'obj',i+3)){if(b[i-1]===100)continue;let p=i-1;const dig=()=>{while(p>=0&&WS(b[p]))p--;const e=p;while(p>=0&&b[p]>=48&&b[p]<=57)p--;return e>p?p+1:-1};const g=dig(),e=g<0?-1:(p=g-1,WS(b[p])?dig():-1);if(e<0)continue;this.x.set(+lat(b.subarray(e,e+10)).match(/^\d+/)[0],{o:e})}
+    for(let i=find(b,'trailer');i>=0;i=find(b,'trailer',i+7)){try{const t=new Lex(b,i+7).obj();if(isD(t))for(const[k,v]of t)this.tr.set(k,v)}catch(e){}}
+    for(const n of[...this.x.keys()]){const o=await this.get(n);if(isS(o)){const t=nm(o.d.get('Type'));if(t==='ObjStm'){try{const d=await this.data(o),L=new Lex(d),c=num(await this.r(o.d.get('N')));for(let i=0;i<c;i++){const a=num(L.obj());L.obj();if(!this.x.has(a))this.x.set(a,{s:n})}}catch(e){}}else if(t==='XRef')for(const k of['Root','Encrypt'])if(o.d.has(k)&&!this.tr.has(k))this.tr.set(k,o.d.get(k))}}
+    if(!isD(await this.r(this.tr.get('Root'))))for(const n of this.x.keys()){const o=await this.get(n);if(isD(o)&&nm(o.get('Type'))==='Catalog')this.tr.set('Root',{t:'r',n,g:0})}if(old.has('Encrypt'))this.tr.set('Encrypt',old.get('Encrypt'))}
+  async tree(){this.pg=[];const seen=new Set(),root=await this.r(this.tr.get('Root'));if(!isD(root))throw Error('root');this.root=root;const walk=async(x,inh)=>{if(isR(x)){if(seen.has(x.n))return;seen.add(x.n)}const d=await this.r(x);if(!isD(d))return;const h={...inh};for(const k of['Resources','MediaBox','CropBox','Rotate'])if(d.has(k))h[k]=d.get(k);const kids=await this.r(d.get('Kids'));if(Array.isArray(kids)&&nm(d.get('Type'))!=='Page'){for(const k of kids)await walk(k,h)}else if(nm(d.get('Type'))==='Page'||d.has('Contents')||h.MediaBox)this.pg.push({n:isR(x)?x.n:-1,d,h})};await walk(root.get('Pages'),{});if(!this.pg.length)throw Error('nopage')}
+  static async open(b){const p=new Pdf(b);if(find(b,'%PDF',0,Math.min(b.length,2048))<0)throw Error('notpdf');try{let k=-1;for(let i=find(b,'startxref',Math.max(0,b.length-2048));i>=0;i=find(b,'startxref',i+9))k=i;if(k<0)throw Error('sx');const L=new Lex(b,k+9);L.ws();await p.xref(+L.word());if(p.tr.has('Encrypt'))throw Error('enc');await p.tree()}catch(e){if(e.message==='enc')throw e;await p.rebuild();if(p.tr.get('Encrypt'))throw Error('enc');await p.tree()}
+    for(const q of p.pg)q.rot=((Math.round((num(await p.r(q.h.Rotate??null))||0)/90)*90)%360+360)%360;return p}}
+
+function a85(d){const o=[];let t=[],i=0;if(d[0]===60&&d[1]===126)i=2;for(;i<d.length;i++){const c=d[i];if(c===126)break;if(c===122&&!t.length){o.push(0,0,0,0);continue}if(c<33||c>117)continue;t.push(c-33);if(t.length===5){const v=t.reduce((a,x)=>a*85+x,0);o.push(v/16777216&255,v/65536&255,v/256&255,v&255);t=[]}}if(t.length>1){const n=t.length;while(t.length<5)t.push(84);const v=t.reduce((a,x)=>a*85+x,0);o.push(...[v/16777216&255,v/65536&255,v/256&255,v&255].slice(0,n-1))}return new Uint8Array(o)}
+/* ── ZIPを読む ── */
+const td=(b,e)=>new TextDecoder(e).decode(b),u8=async b=>new Uint8Array(await b.arrayBuffer());
+const text8=b=>{try{return new TextDecoder('utf-8',{fatal:true}).decode(b)}catch(e){return td(b,'shift_jis')}};
+async function zipList(blob){const n=blob.size,t=await u8(blob.slice(Math.max(0,n-66000)));let e=-1;for(let i=t.length-22;i>=0;i--)if(t[i]===80&&t[i+1]===75&&t[i+2]===5&&t[i+3]===6){e=i;break}if(e<0)throw Error('zip');const v=new DataView(t.buffer),c=v.getUint16(e+10,true),sz=v.getUint32(e+12,true),of=v.getUint32(e+16,true);if(of===0xffffffff||c===0xffff)throw Error('zip64');
+  const d=await u8(blob.slice(of,of+sz)),w=new DataView(d.buffer),o=[];for(let p=0,i=0;i<c&&p+46<=d.length;i++){if(w.getUint32(p,true)!==0x02014b50)throw Error('zip');const fl=w.getUint16(p+8,true),m=w.getUint16(p+10,true),tm=w.getUint16(p+12,true),dt=w.getUint16(p+14,true),crc=w.getUint32(p+16,true),cs=w.getUint32(p+20,true),us=w.getUint32(p+24,true),a=w.getUint16(p+28,true),b=w.getUint16(p+30,true),k=w.getUint16(p+32,true),lo=w.getUint32(p+42,true),nb=d.subarray(p+46,p+46+a);o.push({name:fl&0x800?td(nb):text8(nb),enc:!!(fl&1),m,crc,cs,us,lo,blob,time:+new Date((dt>>9)+1980,(dt>>5&15)-1,dt&31,tm>>11,tm>>5&63)});p+=46+a+b+k}return o}
+async function rawOf(z){const h=new DataView(await z.blob.slice(z.lo,z.lo+30).arrayBuffer());const s=z.lo+30+h.getUint16(26,true)+h.getUint16(28,true);return z.blob.slice(s,s+z.cs)}
+async function unzip(z){const r=await rawOf(z);if(z.m===0)return u8(r);if(z.m!==8)throw Error('method');return new Uint8Array(await new Response(r.stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer())}
+/* ── PDFの文字を読む ── */
+function strBytes(x){const b=x.v,o=[];if(b[0]===60){const h=lat(b).replace(/[^0-9a-f]/gi,'');for(let i=0;i<h.length;i+=2)o.push(parseInt((h.substr(i,2)+'0').slice(0,2),16));return o}for(let i=1;i<b.length-1;i++){let c=b[i];if(c===92){c=b[++i];if(c>=48&&c<56){let v=0,k=0;while(k<3&&b[i]>=48&&b[i]<56){v=v*8+b[i]-48;i++;k++}i--;o.push(v&255);continue}if(c===13){if(b[i+1]===10)i++;continue}if(c===10)continue;const m={110:10,114:13,116:9,98:8,102:12}[c];o.push(m??c)}else o.push(c)}return o}
+const u16=h=>{let s='';for(let i=0;i+4<=h.length;i+=4)s+=String.fromCharCode(parseInt(h.substr(i,4),16));return s};
+function cmap(s){const M=new Map(),L=new Set();for(const b of s.matchAll(/begincodespacerange([\s\S]*?)endcodespacerange/g))for(const x of b[1].matchAll(/<\s*([0-9a-fA-F]+)\s*>\s*<[^>]*>/g))L.add(x[1].length/2);for(const b of s.matchAll(/beginbfchar([\s\S]*?)endbfchar/g))for(const x of b[1].matchAll(/<\s*([0-9a-fA-F]+)\s*>\s*<([0-9a-fA-F\s]*)>/g))M.set(x[1].length/2+':'+parseInt(x[1],16),u16(x[2].replace(/\s/g,'')));
+  for(const b of s.matchAll(/beginbfrange([\s\S]*?)endbfrange/g))for(const x of b[1].matchAll(/<\s*([0-9a-fA-F]+)\s*>\s*<\s*([0-9a-fA-F]+)\s*>\s*(?:<([0-9a-fA-F\s]*)>|\[([^\]]*)\])/g)){const l=x[1].length/2,a=parseInt(x[1],16),z=Math.min(parseInt(x[2],16),a+65535);if(x[4]!==undefined)[...x[4].matchAll(/<([0-9a-fA-F\s]*)>/g)].forEach((y,i)=>M.set(l+':'+(a+i),u16(y[1].replace(/\s/g,''))));else{const t=u16(x[3].replace(/\s/g,'')),h=t.slice(0,-1),c=t.charCodeAt(t.length-1);for(let i=a;i<=z;i++)M.set(l+':'+i,h+String.fromCharCode(c+i-a))}}
+  return{M,L:[...L].sort()}}
+async function fontOf(p,f){const d=await p.r(f);if(!isD(d))return null;const tu=await p.r(d.get('ToUnicode')??null);if(isS(tu)){try{const c=cmap(lat(await p.data(tu))),two=nm(await p.r(d.get('Subtype')))==='Type0'&&!c.L.includes(1);if(c.M.size)return b=>{let s='';for(let i=0;i<b.length;){let hit=0;for(const l of c.L.length?c.L:[two?2:1]){let v=0;for(let k=0;k<l;k++)v=v*256+(b[i+k]||0);const x=c.M.get(l+':'+v);if(x!==undefined){s+=x;i+=l;hit=1;break}}if(!hit)i+=c.L.length===1?c.L[0]:two?2:1}return s}}catch(e){}}
+  const en=nm(await p.r(d.get('Encoding')??null))||'',q=e=>b=>td(new Uint8Array(b),e);if(/RKSJ/.test(en))return q('shift_jis');if(/^EUC/.test(en))return q('euc-jp');if(/UCS2|UTF16/.test(en))return q('utf-16be');return nm(await p.r(d.get('Subtype')))==='Type0'?()=>'':q('latin1')}
+async function pdfText(bytes,max=12000){const p=await Pdf.open(bytes),inf=await p.r(p.tr.get('Info')??null);let out='';
+  let G=[],tot=0;const mul=(a,b)=>[a[0]*b[0]+a[1]*b[2],a[0]*b[1]+a[1]*b[3],a[2]*b[0]+a[3]*b[2],a[2]*b[1]+a[3]*b[3],a[4]*b[0]+a[5]*b[2]+b[4],a[4]*b[1]+a[5]*b[3]+b[5]];const fonts=new Map(),run=async(b,res,dep,base)=>{const L=new Lex(b),F=await p.r((await p.r(res??null))?.get?.('Font')??null),X=await p.r((await p.r(res??null))?.get?.('XObject')??null);let st=[],f=null,n=0,ct=dep?base:[1,0,0,1,0,0],tm=[1,0,0,1,0,0],lm=tm,fs=10,le=0;const Q=[];const show=x=>{if(f&&x&&x.t==='$'){const s=f(strBytes(x));if(s){const q=mul(tm,ct);G.push({x:q[4],y:q[5],s});tot+=s.length;tm=mul([1,0,0,1,[...s].reduce((a,c)=>a+(c<'\u0250'?.5:1),0)*fs,0],tm)}}};const nl=(x,y)=>{lm=mul([1,0,0,1,x,y],lm);tm=lm};
+    while(L.p<b.length&&tot<max&&n++<150000){L.ws();const c=b[L.p];if(c===undefined)break;if(c>64&&c<91||c>96&&c<123||c===39||c===34){const w=L.word();
+        if(w==='Tf'){fs=num(st[st.length-1])||10;const k=nm(st[st.length-2]),r=isD(F)?F.get(k):null,id=isR(r)?r.n:k+dep;if(!fonts.has(id))fonts.set(id,r?await fontOf(p,r):null);f=fonts.get(id)}
+        else if(w==='Tj')show(st.at(-1));else if(w==="'"||w==='"'){nl(0,-(le||fs));show(st.at(-1))}
+        else if(w==='TJ'){for(const x of st.at(-1)||[])if(x&&x.t==='$')show(x);else{const k=num(x);if(k)tm=mul([1,0,0,1,-k/1000*fs,0],tm)}}
+        else if(w==='Td')nl(num(st.at(-2))||0,num(st.at(-1))||0);else if(w==='TD'){le=-num(st.at(-1))||0;nl(num(st.at(-2))||0,-le)}else if(w==='TL')le=num(st.at(-1))||0;else if(w==='T*')nl(0,-(le||fs));
+        else if(w==='Tm'){const m=st.slice(-6).map(num);if(m.length===6&&m.every(isFinite))tm=lm=m}else if(w==='BT')tm=lm=[1,0,0,1,0,0];else if(w==='q')Q.push(ct);else if(w==='Q')ct=Q.pop()||ct;else if(w==='cm'){const m=st.slice(-6).map(num);if(m.length===6&&m.every(isFinite))ct=mul(m,ct)}
+        else if(w==='BI'){const e=find(b,'EI',L.p);if(e<0)break;L.p=e+2}
+        else if(w==='Do'&&dep<2&&isD(X)){const o=await p.r(X.get(nm(st.at(-1)))??null);if(isS(o)&&nm(o.d.get('Subtype'))==='Form')try{await run(await p.data(o),o.d.get('Resources')??res,dep+1,mul(((await p.r(o.d.get('Matrix')??null))||[1,0,0,1,0,0]).map(num),ct))}catch(e){}}
+        else if(w==='true'||w==='false'||w==='null'){st.push(w);continue}st=[]}
+      else{try{st.push(L.obj())}catch(e){if(L.p<=0)break}if(st.length>400)st=st.slice(-10)}}};
+  for(const g of p.pg.slice(0,6)){if(tot>=max)break;let c=await p.r(g.d.get('Contents')??null);c=Array.isArray(c)?c:[g.d.get('Contents')];const A=[];for(const x of c){const s=await p.r(x??null);if(isS(s))try{A.push(await p.data(s),new Uint8Array([10]))}catch(e){}}const b=new Uint8Array(A.reduce((s,x)=>s+x.length,0));let q=0;for(const x of A){b.set(x,q);q+=x.length}G=[];try{await run(b,g.h.Resources,0)}catch(e){}
+    // 見た目の上から順にならべる（右に90度まわったページは横の位置で）
+    G.forEach((q,i)=>q.i=i);G.sort((a,b)=>b.y-a.y||a.i-b.i);let L=[],y=null;for(const q of G){if(y===null||y-q.y>3.5){L.push([]);y=q.y}L[L.length-1].push(q)}out+=L.map(l=>l.sort((a,b)=>a.x-b.x||a.i-b.i).map(q=>q.s).join('')).join('\n')+'\n'}
+  let ti='';if(isD(inf)){const t=await p.r(inf.get('Title')??null);if(t&&t.t==='$'){const b=strBytes(t);ti=b[0]===254&&b[1]===255?td(new Uint8Array(b.slice(2)),'utf-16be'):td(new Uint8Array(b),'latin1');if(/[\x80-\xff]/.test(ti)&&!/[ぁ-ん一-龠]/.test(ti))ti=''}}
+  return{t:out.slice(0,max),ti}}
+/* ── 中身を読む ── */
+const xml=s=>s.replace(/<\/(w:p|a:p|text:p|si)>|<w:br[^>]*>/g,'\n').replace(/<[^>]+>/g,'').replace(/&(lt|gt|amp|quot|apos|#x?[0-9a-f]+);/gi,(m,k)=>({lt:'<',gt:'>',amp:'&',quot:'"',apos:"'"})[k]||(()=>{const c=/^#x/i.test(k)?parseInt(k.slice(2),16):+k.slice(1);return c>0&&c<0x110000?String.fromCodePoint(c):''})());
+const IMG=/^(jpe?g|png|heic|heif|gif|webp|bmp|tiff?|avif|svg)$/,MOV=/^(mov|mp4|m4v|avi|mkv|webm|3gp)$/,SND=/^(mp3|m4a|wav|aac|flac|ogg|aif[fc]?|caf)$/,COD=/^(js|ts|jsx|tsx|py|java|c|cpp|h|cs|rb|php|go|rs|swift|kt|css|json|xml|sh|sql|ipynb|yml|yaml)$/;
+async function readText(f){const x=f.ext,b=f.size;if(b>6e7)return{};
+  if(x==='pdf')return pdfText(await f.bytes());
+  if(/^(docx|pptx|xlsx|docm|pptm|xlsm|odt|ods|odp)$/.test(x)){const z=await zipList(new Blob([await f.bytes()])),pick=/^od/.test(x)?/^content\.xml$/:/^doc/.test(x)?/^word\/(document|header\d*)\.xml$/:/^ppt/.test(x)?/^ppt\/slides\/slide\d+\.xml$/:/^xl\/(sharedStrings|workbook|worksheets\/sheet[1-3])\.xml$/,L=z.filter(e=>pick.test(e.name)).sort((a,b)=>a.name.localeCompare(b.name,'en',{numeric:true})).slice(0,12);let t='';for(const e of L){if(e.us>3e7)continue;const s=td(await unzip(e));t+=xml(e.name.includes('/worksheets/')?(s.match(/<is>[\s\S]*?<\/is>/g)||[]).join('\n').replace(/<\/is>/g,'</si>'):e.name.endsWith('workbook.xml')?(s.match(/<sheet [^>]*name="[^"]*"/g)||[]).map(q=>/name="([^"]*)"/.exec(q)[1]).join('\n')+'\n':s)+'\n';if(t.length>12000)break}return{t:t.slice(0,12000)}}
+  if(/^(txt|md|csv|tsv|html?|rtf|tex|log|ics|eml|srt)$/.test(x)){const s=text8((await f.bytes()).subarray(0,60000));return{t:(/^html?$/.test(x)?xml(s.replace(/<(script|style)[\s\S]*?<\/\1>/gi,'')):s).slice(0,12000)}}
+  if(/^(doc|ppt|xls)$/.test(x)){const B=await f.bytes();let t='';for(const o of[0,1]){const s=td(B.subarray(o,Math.min(B.length,3e6)),'utf-16le');t+=(s.match(/[ぁ-んァ-ヶー一-龠々、。「」（）0-9０-９A-Za-z ]{6,}/g)||[]).filter(q=>/[ぁ-ん]{2}|[一-龠]{4}/.test(q)&&!/[一-龠]{15}/.test(q)).join('\n')}return{t:t.slice(0,12000)}}
+  if(IMG.test(x)&&x!=='svg'){const s=lat((await f.head(262144)));const m=/((?:19|20)\d\d):(0[1-9]|1[0-2]):([0-3]\d) [0-2]\d:[0-5]\d:[0-5]\d/.exec(s);return{d:m?`${m[1]}-${m[2]}`:''}}
+  return{}}
+/* ── フォルダを決める ── */
+// [フォルダの名前, 強い言葉, 弱い言葉]
+const DIC=`民法|民法 債権 物権 不法行為 債務不履行 意思表示 取得時効 抵当権 法律行為 売買契約 代理権 善意無過失|契約 損害賠償 相続 所有権 第三者
+刑法|刑法 構成要件 違法性阻却 正当防衛 故意犯 過失犯 共同正犯 窃盗罪 殺人罪 未遂|責任能力 被告人 犯罪 因果関係
+憲法|憲法 違憲審査 基本的人権 表現の自由 生存権 公共の福祉 統治機構 人権享有|国会 内閣 平等 最高裁
+会社法・商法|会社法 商法 株主総会 取締役会 商行為 株式会社の設立|株式 株主 取締役
+行政法|行政法 行政行為 行政処分 取消訴訟 国家賠償 行政手続|行政
+民事訴訟法|民事訴訟 弁論主義 既判力 処分権主義 訴訟物|口頭弁論 原告 被告
+刑事訴訟法|刑事訴訟 伝聞証拠 令状主義 逮捕状 公判前整理 違法収集証拠|捜査 勾留 検察官
+国際法|国際法 国際司法裁判所 国連憲章 条約法 主権免除|条約 国際連合
+労働法|労働法 労働契約 解雇権 就業規則 団体交渉 不当労働行為|労働者 使用者
+政治学|政治学 選挙制度 政党制 民主主義論 国際政治|政党 選挙 議会
+経済学|経済学 需要曲線 ミクロ経済 マクロ経済 限界効用 均衡価格 国民所得|需要 供給 市場 インフレ
+経営学・マーケティング|経営学 マーケティング 経営戦略 競争優位 ビジネスモデル 組織論|顧客 企業 戦略 ブランド
+会計・簿記|簿記 貸借対照表 損益計算書 仕訳 減価償却 財務諸表|会計 資産 負債
+心理学|心理学 認知心理 発達心理 条件づけ パーソナリティ 心理検査|心理 記憶 行動
+社会学|社会学 社会調査 社会階層 ジェンダー論 社会的役割|家族 都市 階層
+哲学・倫理|哲学 倫理学 形而上学 カント 功利主義 現象学|倫理 存在 道徳
+歴史|日本史 世界史 歴史学 明治維新 鎌倉幕府 江戸幕府 産業革命 フランス革命|幕府 戦争 時代
+統計|統計学 標準偏差 仮説検定 回帰分析 正規分布 母集団|平均 分散 標本
+数学|微分積分 線形代数 固有値 微分方程式 三角関数 行列式 数学|積分 微分 定理 証明 関数
+物理|物理学 運動方程式 電磁気 熱力学 量子力学|力学 エネルギー 速度
+化学|化学反応 有機化学 無機化学 物質量 化学式|酸化 分子 化学
+生物|生物学 細胞分裂 遺伝子 光合成 染色体|細胞 遺伝 進化
+プログラミング・情報|プログラミング アルゴリズム データベース ソースコード javascript python 情報リテラシー|変数 関数 コード
+英語|TOEIC TOEFL 英語 リスニング reading writing vocabulary grammar 英作文|english 単語
+中国語|中国語 汉语 拼音 ピンイン|声調
+韓国語|韓国語 ハングル 한국어|ハムニダ
+フランス語|フランス語 français 仏検|bonjour
+ドイツ語|ドイツ語 deutsch 独検|der die das
+スペイン語|スペイン語 español|hola
+就活|エントリーシート 自己PR 志望動機 インターンシップ 履歴書 職務経歴書 面接対策 会社説明会 ガクチカ 就職活動 選考|面接 採用 応募 新卒
+バイト・給料|給与明細 給料明細 シフト表 源泉徴収票 雇用契約書 労働条件通知書 勤怠 アルバイト|時給 出勤 勤務
+領収書・請求書|領収書 領収証 請求書 納品書 見積書 ご利用明細 注文確認 お買い上げ インボイス 適格請求書|税込 合計金額 お支払い 小計
+契約・保険|保険証券 保険契約 利用規約 契約書 約款 重要事項説明|保険 甲 乙
+住まい|賃貸借 間取り 管理費 敷金 礼金 入居申込 電気使用量|家賃 物件 入居
+税金・年金|確定申告 住民税 国民年金 納税通知 マイナンバー ふるさと納税|納付 控除 税額
+学費・奨学金|奨学金 授業料 学費 日本学生支援機構|貸与 給付 納入
+学校の手続き|履修登録 成績証明 学生証 在学証明 時間割 シラバス 休講|履修 単位 学籍番号
+旅行|旅程 搭乗券 航空券 予約確認書 チェックイン 観光 旅のしおり 宿泊予約|ホテル 宿泊 出発 フライト
+病院・健康|診断書 処方箋 健康診断 検査結果 診療明細 予防接種 お薬|病院 血圧 受診
+レシピ|レシピ 大さじ 小さじ 材料（ 作り方 下ごしらえ|鍋 フライパン 炒め
+楽譜・音楽|楽譜 コード譜 歌詞 セットリスト|演奏 ギター
+サークル・イベント|サークル 合宿 新歓 学園祭 文化祭 飲み会 参加者名簿|部員 幹事 イベント
+資格|宅建 行政書士 ITパスポート FP技能 法学検定 司法試験 基本情報 過去問題集|受験番号 合格 試験範囲
+取扱説明書|取扱説明書 ユーザーマニュアル 保証書 安全上のご注意|電源 本体 故障`.split('\n').map(l=>{const[n,a,b]=l.split('|');return{n,a:a.split(' ').map(x=>x.toLowerCase()),b:b.split(' ').map(x=>x.toLowerCase())}});
+const GEN=/^(第|レジュメ|資料|講義(資料|ノート)?|授業(資料)?|配布(資料|物)|プリント|スキャン|scan(ned)?|document|doc|img|image|dsc[fn]?|photo|picture|pdf|無題|名称未設定|untitled|download|ダウンロード|ファイル|file|課題|レポート|report|ノート|note|メモ|memo|新規|新しい.*|コピー|copy|データ|data|まとめ|スライド|slide|presentation|プレゼン(テーション)?|book|ブック|sheet|表紙|本文|最終|final|test|テスト|小テスト|screenshot|スクリーンショット|添付.*|宿題|問題|解答|回答|提出|線?画像|写真|動画|video|mov|録音|新規録音|完成|確認|回|年度|はじめに|目次|もくじ|今日|次回|前回|今回|この|その|本日|教科書|参考文献)$/i;
+const nf=s=>s.replace(/[^Ⅰ-Ⅻ]+/g,m=>m.normalize('NFKC')),low=s=>(s||'').normalize('NFKC').toLowerCase();
+const clean=s=>nf(s).replace(/(19|20)\d\d\s*年度?|令和\s*\d+\s*年度?|(前|後)期|(春|秋)学期|[「」『』【】《》\[\]()（）]/g,' ').replace(/^[\s\d._\-–・,:：#No]+|[\s\d._\-–・,:：]+$/g,'').replace(/\s+/g,' ').trim();
+function stem(n){let s=nf(n);s=s.replace(/第?\s*[\d一二三四五六七八九十]+\s*(回|講|章|週|限|部|話|巻|号|枚目|ページ)(目)?/g,' ').replace(/(19|20)?\d{2}[-_.\/年]?\d{1,2}[-_.\/月]?\d{1,2}日?/g,' ').replace(/(vol|ver|v|no|part|week|lec(ture)?)\.?\s*\d+/gi,' ').replace(/\(\d+\)|のコピー|コピー|copy|最終版?|修正版?|改訂版?|final|提出用|講義資料|授業資料|配布資料|レジュメ|スライド|資料|プリント|ノート|レポート|課題|まとめ|小テスト|過去問/gi,' ');const p=s.split(/[\s_\-–・,、.()\[\]【】「」]+/).map(x=>x.replace(/^\d+|\d+$/g,'')).filter(x=>x.length>1&&!GEN.test(x));return clean(p.sort((a,b)=>b.length-a.length)[0]||'')}
+const KD='〇一二三四五六七八九',kn=s=>{if(/^\d+$/.test(s))return+s;let v=0;const m=/^(.?)十(.?)$/.exec(s);if(m)return(m[1]?KD.indexOf(m[1]):1)*10+(m[2]?KD.indexOf(m[2]):0);for(const c of s)v=v*10+KD.indexOf(c);return v};
+const turn=s=>{const m=/第\s*(\d{1,3}|[一二三四五六七八九十]{1,3})\s*(?:回|講|章|週|部|話)/.exec(nf(s))||/(?:^|[^\d])(\d{1,2})\s*(?:回目|講目)/.exec(nf(s));return m?kn(m[1]):null};
+const COURSE=/(法|論|学|史|[^単熟用敬単]語|総則|演習|ゼミ|入門|基礎|概説|英語|数学|情報|会計|簿記|統計|経済|心理|実習|実験|リテラシー)[ⅠⅡⅢIVA-E1-4]*$/;
+const cnt=(t,w)=>{if(!w)return 0;let n=0,i=-1;while((i=t.indexOf(w,i+1))>=0&&n<40)n++;return n};
+const cntE=(t,w)=>{let n=0,i=-1;const L=c=>c&&/[a-zà-ÿ]/.test(c);while((i=t.indexOf(w,i+1))>=0&&n<40)if(!L(t[i-1])&&!L(t[i+w.length]))n++;return n};
+// fs: [{name, ext, dir, t, ti, d}] / known: 使いたいフォルダ名。→ 各ファイルに f.to（フォルダ）・f.why・f.alt
+function sortFiles(fs,known){
+  for(const f of fs){const bn=f.name.replace(/\.[^.]+$/,'');f.bn=bn;f.N=low(bn);f.T=low((f.ti||'')+'\n'+(f.t||''));f.Tn=f.T.replace(/[ \t\u3000]+/g,'');f.H=f.Tn.slice(0,400);f.st=stem(bn);f.no=turn(bn)??turn((f.ti||'')+'\n'+(f.t||'').slice(0,300));f.c=[]}
+  const doc=f=>!IMG.test(f.ext)&&!MOV.test(f.ext)&&!SND.test(f.ext);
+  // 授業の名前を、ファイル名と中身の最初から見つける
+  const V=new Map(),vote=(n,f,w)=>{n=clean(n);if(n.length<2||n.length>18||GEN.test(n)||!/[ぁ-んァ-ヶ一-龠a-zA-Z]/.test(n))return;const k=low(n).replace(/\s/g,'');if(!V.has(k))V.set(k,{n,f:new Set(),w:0});const v=V.get(k);v.f.add(f);v.w=Math.max(v.w,w)};
+  for(const f of fs){if(f.st)vote(f.st,f,COURSE.test(f.st)?2:1);if(!doc(f))continue;const hd=nf((f.ti||'')+'\n'+(f.t||'')).split('\n').map(x=>x.trim()).filter(Boolean).slice(0,10);for(const l of hd){let m;if(m=/(?:科目名?|授業名?|講義名?|授業科目)\s*[:：]?\s*([^\s:：]{2,18})/.exec(l))vote(m[1],f,3);else if(m=/^(.{2,22}?)[\s:：・_\-(（]*第?\s*(\d{1,2}|[一二三四五六七八九十]{1,3})\s*(回|講)(?!答)/.exec(l)){const q=clean(m[1]).split(' ').filter(x=>!GEN.test(x)).pop()||'';vote(q,f,COURSE.test(q)?2:1)}}}
+  const K=known.map(n=>({n,k:low(n).replace(/\s/g,''),own:1}));for(const[k,v]of V)if((v.f.size>1||v.w>1)&&!K.some(x=>x.k===k))K.push({n:v.n,k,f:v.f,own:0});
+  const dn=new Set(DIC.map(d=>low(d.n)));
+  for(const f of fs){const nn=f.N.replace(/[\s_]+/g,''),add=(to,s,why)=>{const o=f.c.find(x=>x.to===to);if(!o)f.c.push({to,s,why});else if(s>o.s){o.s=s;o.why=why}};
+    for(const x of K){const L=x.k.length/10;if(nn.includes(x.k))add(x.n,(x.own?100:x.f.size>1||dn.has(x.k)?88:72)+L,`ファイル名に「${x.n}」`);else if(doc(f)){if(x.f&&x.f.has(f))add(x.n,70+L,`最初のほうに「${x.n}」`);else if(f.H.includes(x.k))add(x.n,(x.own?78:62)+L,`最初のほうに「${x.n}」`);else{const c=cnt(f.Tn,x.k);if(c>1)add(x.n,(x.own?42:34)+Math.min(c,20)+L,`「${x.n}」が${c}回`)}}}
+    for(const d of DIC){let s=0,best=['',0];const hit=(w,v)=>{const en=/^[a-zà-ÿ0-9 ]+$/.test(w),a=en?cntE(f.N,w):cnt(nn,w),b=doc(f)?Math.min(5,en?cntE(f.T,w):cnt(f.Tn,w)):0;const z=a*14*v+b*v*3+(b&&(en?cntE(f.T.slice(0,400),w):f.H.includes(w))?4*v:0);if(z>best[1])best=[w,z,a];s+=z};d.a.forEach(w=>hit(w,1));d.b.forEach(w=>hit(w,.34));if(s>=6)add(d.n,Math.min(68,8+s),best[2]?`ファイル名に「${best[0]}」`:`「${best[0]}」などの言葉`)}
+    if(f.dir&&!GEN.test(clean(f.dir))&&clean(f.dir).length>1)add(safe(f.dir),80,`もとのフォルダ「${f.dir}」`);
+    f.c.sort((a,b)=>b.s-a.s)}
+  // 辞書の大きなくくり（民法）と、見つけた授業名（民法総則）が両方あるときは、授業名が1つだけならそちらへ
+  const put=(f,to,why,alt)=>{f.to=to;f.why=why;f.alt=alt||''};
+  for(const f of fs){const c=f.c[0];if(!c)continue;const b=f.c[1];put(f,c.to,c.why,b&&b.s>=c.s*.82&&c.s<88&&!b.to.includes(c.to)&&!c.to.includes(b.to)?b.to:'')}
+  for(const d of DIC){const S=[...new Set(fs.map(f=>f.to).filter(t=>t&&t!==d.n&&t.includes(d.n)))];if(S.length===1)for(const f of fs)if(f.to===d.n){f.to=S[0]}}
+  // 写真・動画・録音・プログラム
+  const pho=[];for(const f of fs){if(f.to)continue;if(IMG.test(f.ext)){if(/screen ?shot|スクリーンショット|画面収録|キャプチャ/i.test(nf(f.bn))||f.ext==='png'&&!f.d)put(f,'スクリーンショット',f.ext==='png'?'画面を写した画像の形':'ファイル名から');else pho.push(f)}else if(MOV.test(f.ext))put(f,'動画','動画のファイル');else if(SND.test(f.ext))put(f,'録音・音楽','音のファイル');else if(COD.test(f.ext))put(f,'プログラム','プログラムのファイル');else if(/^(zip|7z|rar|lzh|gz|tar)$/.test(f.ext))put(f,'圧縮ファイル','ZIPなどの中身は開いていません')}
+  const mo=new Set(pho.map(f=>f.d||'')),sp=pho.length>=8&&mo.size>1;for(const f of pho)put(f,sp&&f.d?`写真 ${f.d.slice(0,4)}年${+f.d.slice(5)}月`:'写真',f.d?`${f.d.slice(0,4)}年${+f.d.slice(5)}月の写真`:'写真のファイル');
+  // 言葉の似かたで、残りをまとめる
+  const words=f=>{const M=new Map();for(const w of(f.N+'\n'+f.T.replace(/([一-龠ァ-ヶー])[ \t]+(?=[一-龠ァ-ヶー])/g,'$1')).match(/[一-龠々]{2,8}|[ァ-ヶー]{3,12}|[a-z]{4,14}/g)||[])M.set(w,(M.get(w)||0)+1);return M};
+  const D=fs.filter(f=>doc(f)&&(f.T.length>40));for(const f of D)f.W=words(f);const df=new Map();for(const f of D)for(const w of f.W.keys())df.set(w,(df.get(w)||0)+1);
+  const vec=f=>{const v=new Map();let n=0;for(const[w,c]of f.W){const x=(1+Math.log(c))*Math.log(1+D.length/df.get(w));v.set(w,x);n+=x*x}n=Math.sqrt(n)||1;for(const[w,x]of v)v.set(w,x/n);return v};for(const f of D)f.V=vec(f);const cos=(a,b)=>{if(a.size>b.size)[a,b]=[b,a];let s=0;for(const[w,x]of a)s+=x*(b.get(w)||0);return s};
+  for(const f of D){if(f.to)continue;let b=[0,''];for(const g of D)if(g!==f&&g.to&&g.c.length){const s=cos(f.V,g.V);if(s>b[0])b=[s,g.to,g.name]}if(b[0]>.16)f.nx=b}for(const f of D)if(f.nx)put(f,f.nx[1],`「${f.nx[2]}」と中身が似ている`);
+  const rest=D.filter(f=>!f.to);for(const f of rest){if(f.to)continue;const G=rest.filter(g=>!g.to&&(g===f||cos(f.V,g.V)>.2));if(G.length<2)continue;const S=new Map();for(const g of G)for(const[w,x]of g.V)if(w.length>1&&!GEN.test(w))S.set(w,(S.get(w)||0)+x*(G.every(q=>q.W.has(w))?3:.3));const w=[...S].sort((a,b)=>b[1]-a[1])[0];if(w)G.forEach(g=>put(g,w[0],`どれにも「${w[0]}」が出てくる`))}
+  for(const f of fs){if(!f.to)put(f,'そのほか',f.err||(doc(f)&&!(f.t||'').trim()?'中の文字が読めなかったもの':'合うフォルダが見つからなかったもの'));delete f.W;delete f.V;delete f.T;delete f.Tn;delete f.H;delete f.nx;f.to=safe(f.to)||'そのほか'}
+  return fs}
+const safe=s=>(s||'').replace(/[\\/:*?"<>|\x00-\x1f]/g,'_').replace(/^[.\s]+|[.\s]+$/g,'').slice(0,40);
+const COL=new Intl.Collator('ja',{numeric:true,sensitivity:'base'}),inOrder=L=>{const k=L.filter(f=>f.no!=null).length>L.length/2;return L.slice().sort((a,b)=>k?(a.no??999)-(b.no??999)||COL.compare(a.name,b.name):COL.compare(a.name,b.name))};
+
+/* ── ZIPを作る ── */
+const CT=(()=>{const t=new Uint32Array(256);for(let i=0;i<256;i++){let c=i;for(let k=0;k<8;k++)c=c&1?0xEDB88320^c>>>1:c>>>1;t[i]=c}return t})();
+async function crcOf(blob){let c=-1;for(let p=0;p<blob.size;p+=4194304){const b=await u8(blob.slice(p,p+4194304));for(let i=0;i<b.length;i++)c=CT[(c^b[i])&255]^c>>>8;await new Promise(r=>setTimeout(r))}return(c^-1)>>>0}
+const le=a=>{const b=new Uint8Array(a.reduce((s,x)=>s+x[1],0));let p=0;for(let[v,n]of a)for(;n--;v=Math.floor(v/256))b[p++]=v&255;return b};
+// fs: [{path, f}] f.file（ふつうのファイル）か f.z（ZIPの中）
+async function makeZip(fs,tick){const out=[],cd=[];let pos=0;for(const[i,{path,f}]of fs.entries()){tick(i);const raw=f.z?await rawOf(f.z):f.file;if(f.crc===undefined)f.crc=await crcOf(raw);const d=new Date(f.time||Date.now()),y=Math.min(2107,Math.max(1980,d.getFullYear()||1980)),n=new TextEncoder().encode(path),h=[[20,2],[0x800,2],[f.z?f.z.m:0,2],[d.getHours()<<11|d.getMinutes()<<5|d.getSeconds()>>1,2],[(y-1980)<<9|d.getMonth()+1<<5|d.getDate(),2],[f.crc,4],[raw.size,4],[f.size,4],[n.length,2],[0,2]];
+    if(pos+raw.size>4.2e9)throw Error('big');out.push(le([[0x04034b50,4],...h]),n,raw);cd.push(le([[0x02014b50,4],[20,2],...h,[0,2],[0,2],[0,2],[0,4],[pos,4]]),n);pos+=30+n.length+raw.size}
+  const z=cd.reduce((s,x)=>s+x.length,0);return new Blob([...out,...cd,le([[0x06054b50,4],[0,4],[fs.length,2],[fs.length,2],[z,4],[pos,4],[0,2]])],{type:'application/zip'})}
+/* ── 画面 ── */
+const $=id=>document.getElementById(id),esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),say=t=>{$('msg').textContent=t},mb=n=>n<1e6?Math.max(1,Math.round(n/1e3))+'KB':(n/1e6).toFixed(n<1e7?1:0)+'MB';
+let F=[],ORD=[],key=1,busy=false,OUT=null,undo=null,cur=null,S={f:'',no:true,one:true};const KEY='benri-seiri-v1';try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const MED=/^(写真|スクリーンショット|動画|録音・音楽|圧縮ファイル|プログラム)/,OTH='そのほか';
+const live=()=>F.filter(f=>!f.skip&&!(S.one&&f.dup));
+// 時間割に入れた授業の名前
+function lessons(){try{const d=JSON.parse(localStorage.getItem('benri-jikanwari-v1')||'null'),o=[];for(const s of Object.values(d?.s||{}))for(const c of Object.values(s?.c||{}))if(c?.n&&c.n.trim().length>1)o.push(c.n.trim());return[...new Set(o)]}catch(e){return[]}}
+const mine=()=>[...new Set([...S.f.split(/[\n、,，]/).map(x=>safe(x.trim())),...lessons().map(safe)])].filter(Boolean);
+function sortAll(){const m=new Map(F.filter(f=>f.man).map(f=>[f,[f.to,f.why]]));F.forEach(f=>{f.to='';f.alt='';f.why=''});sortFiles(F,mine());for(const[f,[t,w]]of m){f.to=t;f.why=w;f.alt=''}ORD=[];order()}
+function order(){const n=new Map();for(const f of F)if(!f.skip)n.set(f.to,(n.get(f.to)||0)+1);const r=k=>k===OTH?2:MED.test(k)?1:0;ORD=ORD.filter(k=>n.has(k));if(!ORD.length)ORD=[...n.keys()].sort((a,b)=>r(a)-r(b)||n.get(b)-n.get(a)||COL.compare(a,b));else for(const k of n.keys())if(!ORD.includes(k))ORD.unshift(k)}
+const snap=()=>{undo=F.map(f=>({f,to:f.to,why:f.why,alt:f.alt,man:f.man,skip:f.skip}))};
+$('un').onclick=()=>{if(!undo||busy)return;undo.forEach(({f,...o})=>Object.assign(f,o));undo=null;ORD=[];order();dirty();list();say('1つもどしました。')};
+const dirty=()=>{if(OUT){URL.revokeObjectURL(OUT.u);OUT=null}$('re').hidden=true};
+const nameOf=f=>S.no&&f.no!=null&&f.no>0&&!MED.test(f.to)&&f.to!==OTH&&turn(f.bn)==null?`第${String(f.no).padStart(2,'0')}回_${f.name}`:f.name;
+const KIND=f=>IMG.test(f.ext)?['画','#0ea5e9']:f.ext==='pdf'?['PDF','#dc2626']:/^(doc|odt|rtf)/.test(f.ext)?['W','#2563eb']:/^(ppt|odp)/.test(f.ext)?['P','#ea580c']:/^(xls|ods|csv)/.test(f.ext)?['X','#16a34a']:MOV.test(f.ext)?['動','#7c3aed']:SND.test(f.ext)?['音','#7c3aed']:['文','#64748b'];
+const ICO='<svg viewBox="0 0 28 24" width="28" height="24" aria-hidden="true"><path d="M2 5a2 2 0 012-2h7l3 3h10a2 2 0 012 2v11a2 2 0 01-2 2H4a2 2 0 01-2-2z" fill="#f59e0b"/><path d="M2 10h24v9a2 2 0 01-2 2H4a2 2 0 01-2-2z" fill="#fcd34d"/></svg>';
+function list(){const on=live(),has=F.length>0;$('ed').hidden=$('ft').hidden=!has;$('fil').textContent=has?'＋ ファイルを足す':'ファイルをえらぶ';$('pick').classList.toggle('sm',has);$('lead').hidden=has;const fo=ORD.filter(k=>on.some(f=>f.to===k));
+  $('sum').innerHTML=has?`<b>${on.length}こ</b>を<b>${fo.length}つのフォルダ</b>に分けました`:'';
+  $('ls').innerHTML=ORD.map((k,i)=>{const L=inOrder(F.filter(f=>f.to===k&&!f.skip));if(!L.length)return'';const big=L.length>12&&!OPEN.has(k),n=L.filter(f=>on.includes(f)).length;return`<section class="fo" data-k="${esc(k)}"><div class="fh">${ICO}<button type="button" class="fn" data-a="ren" aria-label="${esc(k)}・名前を変える"><span>${esc(k)}</span><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M2 14l1-4 8-8 3 3-8 8z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button><span class="foc">${n}こ</span></div>
+<div class="rows">${(big?L.slice(0,8):L).map(f=>{const[t,c]=KIND(f),d=S.one&&f.dup;return`<div class="fr${d?' off':''}"><button type="button" class="it" data-f="${f.k}"><i class="kd" style="background:${c}">${t}</i><span class="fnm">${esc(nameOf(f))}<small>${d?'同じ中身があるので入れません':esc(f.why)}</small></span><span class="mv" aria-hidden="true">›</span></button>${f.alt&&!d?`<button type="button" class="alt" data-alt="${f.k}">「${esc(f.alt)}」へ移す</button>`:''}</div>`}).join('')}${big?`<button type="button" class="mr" data-a="all">あと${L.length-8}こを見る</button>`:''}</div></section>`}).join('');
+  const sk=F.filter(f=>f.skip);$('sk').hidden=!sk.length;$('sk').innerHTML=sk.length?`入れないもの: ${sk.map(f=>`<button type="button" data-back="${f.k}">${esc(f.name)} ↩</button>`).join('')}`:'';
+  $('un').hidden=!undo;$('ono').hidden=!F.some(f=>f.no>0&&turn(f.bn)==null&&!MED.test(f.to)&&f.to!==OTH);$('no').checked=S.no;const dn=F.filter(f=>f.dup&&!f.skip).length;$('odup').hidden=!dn;$('dn').textContent=`同じ中身の${dn}こをはぶく`;$('one').checked=S.one;
+  const ls=lessons();$('les').hidden=!ls.length;$('les').textContent=ls.length?`時間割の授業（${ls.slice(0,3).join('・')}${ls.length>3?'など':''}）も使っています。`:'';foot()}
+const OPEN=new Set();
+function foot(){const n=live().length;$('go').disabled=busy||!n;$('go').textContent=busy?'作っています…':OUT?'もう一度作る':'フォルダに分けて受け取る';$('ft').hidden=!F.length||!!OUT;$('pc').hidden=!(window.showDirectoryPicker&&matchMedia('(pointer:fine)').matches)}
+// 読みこむ
+const SKIP=/(^|\/)(__MACOSX|\.git|node_modules)\/|(^|\/)(\._|\.DS_Store|Thumbs\.db|desktop\.ini)/i;
+const mk=(name,dir,size,time,o)=>({k:key++,name:name.normalize('NFC'),dir:dir.normalize('NFC'),ext:(/\.([^.]+)$/.exec(name)||['',''])[1].toLowerCase(),size,time,...o});
+async function add(items){if(busy||!items.length)return;busy=true;foot();const ng=[],N=[];undo=null;say('ファイルを開いています…');await new Promise(r=>setTimeout(r));
+  for(const{file,dir}of items){if(SKIP.test('/'+dir+'/'+file.name))continue;if(/\.zip$/i.test(file.name))try{const z=(await zipList(file)).filter(e=>!e.name.endsWith('/')&&!SKIP.test(e.name)),en=z.filter(e=>e.enc||e.m&&e.m!==8).length;if(en)ng.push(`「${file.name}」の中の${en}こは、パスワードなどがあるので開けません。`);const ok=z.filter(e=>!e.enc&&(!e.m||e.m===8)),tops=new Set(ok.map(e=>e.name.includes('/')?e.name.split('/')[0]:''));for(const e of ok){let p=e.name.replace(/\\/g,'/').split('/').filter(x=>x&&x!=='.'&&x!=='..');const n=p.pop();if(!n)continue;if(tops.size===1&&p.length)p=p.slice(1);N.push(mk(n,p.pop()||'',e.us,e.time,{z:e,crc:e.crc}))}if(z.length||!file.size)continue;ng.push(`「${file.name}」の中は空でした。`);continue}catch(e){ng.push(`「${file.name}」の中は開けなかったので、ZIPのまま入れます。`)}
+    N.push(mk(file.name,dir||'',file.size,file.lastModified,{file}))}
+  if(F.length+N.length>3000){ng.push('1回に3,000こまでです。はじめの3,000こだけ読みました。');N.length=Math.max(0,3000-F.length)}
+  let t0=performance.now(),bad=0;for(const[i,f]of N.entries()){if(performance.now()-t0>80){say(`中身を読んでいます… ${i+1}/${N.length}`);await new Promise(r=>setTimeout(r));t0=performance.now()}
+    f.bytes=async()=>f.z?unzip(f.z):u8(f.file);f.head=async k=>f.z?(await unzip(f.z)).subarray(0,k):u8(f.file.slice(0,k));try{const r=await Promise.race([readText(f),new Promise((_,j)=>setTimeout(j,15000,Error('slow')))]);Object.assign(f,r)}catch(e){bad++;f.err=e.message==='enc'?'鍵（パスワード）がかかっていて読めないもの':'中の文字が読めなかったもの'}f.pv=(f.t||'').replace(/\s+/g,' ').trim().slice(0,110)}
+  F.push(...N);say('同じ中身のものをさがしています…');await new Promise(r=>setTimeout(r));
+  const B=new Map();for(const f of F)if(f.size){const a=B.get(f.size);a?a.push(f):B.set(f.size,[f])}for(const a of B.values())if(a.length>1&&(a[0].size<3e8)){for(const f of a)if(f.crc===undefined)try{f.crc=await crcOf(f.file)}catch(e){}const s=new Map();for(const f of a.slice().sort((x,y)=>/コピー|copy|\(\d+\)/i.test(x.name)-/コピー|copy|\(\d+\)/i.test(y.name)||x.name.length-y.name.length)){if(f.crc===undefined)continue;f.dup=s.has(f.crc);if(!f.dup)s.set(f.crc,f)}}
+  sortAll();F.forEach(f=>{f.t=(f.t||'').slice(0,12000);delete f.c});busy=false;dirty();say(ng.slice(0,3).join(' '));list();if(N.length)$('sum').scrollIntoView({block:'start',behavior:'smooth'})}
+const fromInput=async el=>{const a=[...el.files].map(file=>({file,dir:(file.webkitRelativePath||'').split('/').slice(1,-1).pop()||''}));await add(a);el.value=''};
+$('fi').onchange=()=>fromInput($('fi'));$('fd').onchange=()=>fromInput($('fd'));if(!('webkitdirectory'in $('fd')))$('fdl').hidden=true;
+async function walk(en,dir,out,d=0){if(d>12||out.length>3000)return;if(en.isFile){const file=await new Promise(r=>en.file(r,()=>r(null)));if(file)out.push({file,dir})}else if(en.isDirectory){const rd=en.createReader();for(;;){const a=await new Promise(r=>rd.readEntries(r,()=>r([])));if(!a.length)break;for(const e of a)await walk(e,en.name,out,d+1)}}}
+['dragover','drop'].forEach(k=>document.addEventListener(k,async e=>{if(![...(e.dataTransfer?.types||[])].includes('Files'))return;e.preventDefault();if(k!=='drop')return;const es=[...e.dataTransfer.items].map(i=>i.webkitGetAsEntry?.()).filter(Boolean),fl=[...e.dataTransfer.files],o=[];if(es.length)for(const x of es)await walk(x,'',o);else fl.forEach(file=>o.push({file,dir:''}));add(o)}));
+// 移す・名前を変える
+const byK=k=>F.find(f=>f.k===+k);
+function move(L,to,why){to=safe(to);if(!to)return;snap();L.forEach(f=>{f.to=to;f.man=true;f.why=why;f.alt='';f.skip=false});order();dirty();list()}
+function openFile(f){cur=f;$('mn').textContent=f.name;$('mi').textContent=`${mb(f.size)}・いまは「${f.to}」`;$('mp').textContent=f.pv?`中の文字: ${f.pv}…`:f.err||'中の文字は読めませんでした。';if($('mg').src)URL.revokeObjectURL($('mg').src);$('mg').hidden=true;if(IMG.test(f.ext)&&f.size<4e7){const t=f;(async()=>{const b=f.file||new Blob([await f.bytes()],{type:f.ext==='svg'?'application/octet-stream':''});if(cur!==t)return;$('mg').onload=()=>{$('mg').hidden=false;$('mp').textContent=''};$('mg').src=URL.createObjectURL(b)})().catch(()=>{})}
+  $('mf').innerHTML=[...new Set([...(f.alt?[f.alt]:[]),...ORD,...mine()])].filter(k=>k!==f.to).slice(0,40).map(k=>`<button type="button" data-to="${esc(k)}">${esc(k)}</button>`).join('');$('mw').value='';$('mv').showModal()}
+$('ls').onclick=e=>{const b=e.target.closest('button');if(!b||busy)return;const k=b.closest('.fo')?.dataset.k;if(b.dataset.f)return openFile(byK(b.dataset.f));if(b.dataset.alt){const f=byK(b.dataset.alt),t=f.alt;move([f],t,'自分で移したもの');return say(`「${t}」へ移しました。`)}if(b.dataset.a==='all'){OPEN.add(k);return list()}if(b.dataset.a==='ren'){cur=k;$('rw').value=k;$('rn').showModal();$('rw').select()}};
+$('mf').onclick=e=>{const b=e.target.closest('[data-to]');if(!b)return;$('mv').close();move([cur],b.dataset.to,'自分で移したもの');say(`「${b.dataset.to}」へ移しました。`)};
+$('mnew').onsubmit=e=>{e.preventDefault();const t=safe($('mw').value.trim());if(!t)return $('mw').focus();$('mv').close();move([cur],t,'自分で移したもの');say(`「${t}」へ移しました。`)};
+$('ms').onclick=()=>{$('mv').close();snap();cur.skip=true;order();dirty();list()};
+$('rf').onsubmit=e=>{e.preventDefault();const t=safe($('rw').value.trim());$('rn').close();if(!t||t===cur)return;snap();const i=ORD.indexOf(cur),has=ORD.includes(t);F.forEach(f=>{if(f.to===cur){f.to=t;f.man=true}if(f.alt===t)f.alt=''});if(!has)ORD[i]=t;if(OPEN.has(cur))OPEN.add(t);order();dirty();list();if(has)say(`「${t}」と1つにまとめました。`)};
+document.querySelectorAll('dialog .cl').forEach(b=>b.onclick=()=>b.closest('dialog').close());['mv','rn'].forEach(d=>$(d).addEventListener('click',e=>{if(e.target===$(d))$(d).close()}));
+$('sk').onclick=e=>{const b=e.target.closest('[data-back]');if(!b||busy)return;byK(b.dataset.back).skip=false;undo=null;order();dirty();list()};
+$('no').onchange=()=>{S.no=$('no').checked;keep();dirty();list()};$('one').onchange=()=>{S.one=$('one').checked;keep();dirty();list()};
+$('ow').value=S.f;$('ow').onchange=()=>{S.f=$('ow').value.trim();keep();if(F.length&&!busy){undo=null;sortAll();dirty();list();say('フォルダを決めなおしました。')}};
+// 受け取る
+function paths(){const o=[],u=new Set();for(const k of ORD)for(const f of inOrder(live().filter(f=>f.to===k))){const n=safeName(nameOf(f)),m=/^(.*?)(\.[^.]*)?$/.exec(n);let p=`${k}/${n}`;for(let i=2;u.has(low(p));i++)p=`${k}/${m[1]} (${i})${m[2]||''}`;u.add(low(p));o.push({path:p,f})}return o}
+const safeName=s=>s.replace(/[\\/:*?"<>|\x00-\x1f]/g,'_');
+$('go').onclick=async()=>{if(busy||!live().length)return;busy=true;dirty();foot();let bad='';try{const P=paths(),b=await makeZip(P,i=>{if(i%10===0)$('go').textContent=`作っています… ${i+1}/${P.length}`}),d=new Date(),nm=`整理ずみ_${d.getMonth()+1}月${d.getDate()}日.zip`,file=new File([b],nm,{type:'application/zip'});OUT={F:file,u:URL.createObjectURL(file)};$('sz').innerHTML=`${P.length}こ <small>${new Set(P.map(p=>p.path.split('/')[0])).size}つのフォルダ・${mb(b.size)}</small>`;$('on').textContent=nm;$('dl').href=OUT.u;$('dl').download=nm;$('sh').hidden=!(navigator.canShare&&navigator.canShare({files:[file]}));$('re').hidden=false;say('')}catch(e){bad=e.message==='big'?'全部で4GBをこえるので、1つにできません。動画などを分けてください。':'作れませんでした。もとのファイルが動いたか、スマホのメモリーが足りないのかもしれません。少しずつ分けて試してください。'}busy=false;foot();if(bad)say(bad);else $('re').scrollIntoView({block:'center',behavior:'smooth'})};
+$('sh').onclick=async()=>{try{await navigator.share({files:[OUT.F]})}catch(e){if(e.name!=='AbortError')say('共有できませんでした。「保存」を使ってください。')}};
+$('pc').onclick=async()=>{if(busy||!live().length)return;let h;try{h=await showDirectoryPicker({mode:'readwrite'})}catch(e){return}busy=true;foot();try{const d=new Date(),root=await(async()=>{for(let i=1;;i++){const n=`整理ずみ_${d.getMonth()+1}月${d.getDate()}日${i>1?` (${i})`:''}`;try{await h.getDirectoryHandle(n)}catch(e){if(e.name==='NotFoundError')return h.getDirectoryHandle(n,{create:true});if(e.name!=='TypeMismatchError')throw e}}})();const P=paths();for(const[i,{path,f}]of P.entries()){say(`入れています… ${i+1}/${P.length}`);const j=path.indexOf('/'),w=await(await(await root.getDirectoryHandle(path.slice(0,j),{create:true})).getFileHandle(path.slice(j+1),{create:true})).createWritable();await w.write(f.file||await unzip(f.z));await w.close()}say(`「${root.name}」フォルダを作って、${P.length}こを入れました。もとのファイルはそのままです。`)}catch(e){say('とちゅうで止まりました。入れる場所を変えるか、ZIPで受け取ってください。')}busy=false;foot()};
+addEventListener('beforeunload',e=>{if(F.length&&!OUT)e.preventDefault()});
+list();
+</script>
+<script src="../common.js"></script>
+</body>
+</html>
