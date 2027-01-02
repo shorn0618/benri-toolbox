@@ -59,14 +59,24 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 .tips{margin:8px 0 0;padding-left:1.2em;line-height:1.7;font-size:.92rem}
 /* 16pxより小さいと、iPhoneで押したときに画面が拡大される */
 #year,#term,#grad{font-size:16px!important}
+main p.lead{margin:0 0 6px}
+.res.top{position:sticky;top:0;z-index:5;background:#eff6ff;border:2px solid #93c5fd;padding:7px 12px 6px;margin:0 0 8px;box-shadow:0 2px 8px #0000000f}
+.res.top .big{font-size:1.55rem;line-height:1.25}.res.top .big.w{font-size:1rem;color:#475569;padding:3px 0}.res.top .sub{margin:2px 0 0;font-size:.85rem;line-height:1.5}.res.top .sub:empty{display:none}.res.top .sub br{display:none}
+.one{margin:0 0 8px}.one .lbl{margin-bottom:3px}.one input{width:100%;box-sizing:border-box;min-height:50px;font-size:1.1rem;border:2px solid #93c5fd;border-radius:12px;padding:8px 12px;background:#fff}
+.one .got{font-size:.82rem;color:#1d4ed8;font-weight:700;margin:3px 2px 0;line-height:1.5}.one .got:empty{display:none}
+.res.top{border-radius:14px}.res.top .big{font-size:1.35rem;font-weight:800;color:#1d4ed8}.res.top .lb{font-size:.85rem;color:var(--sub);font-weight:700}.res.top .sub{color:var(--ink,#1f2328)}
+.res.top .big small{font-size:.85rem;color:#475569}.one .rw{display:flex;gap:6px}.one .rw input{flex:1;min-width:0}.one .rw button{flex:none;min-height:50px}
 </style>
 </head>
 <body>
 <header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
 <main>
 <div class="h1row"><h1>卒業・進級に必要な単位チェック</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
-<p class="lead">卒業に必要な単位と、取った単位を区分ごとに入れると、あと何単位足りないか、どの区分が足りないか、1学期に何単位取ればいいかがわかります。入力内容は送信されません。</p>
+<p class="lead">「専門必修 40/62」と書いて入れるだけで、卒業まであと何単位かわかる！</p>
 
+<div class="res top" aria-live="polite"><div class="lb" id="t-l">卒業まで</div><div class="big" id="t-n">—</div><div class="sub" id="t-s"></div></div>
+<div class="one"><div class="lbl"><label for="tx">1行で書く</label> <button type="button" class="i" data-tip="「専門必修 40/62」は、62単位必要で40単位取ったという意味です。「外国語 6/8 履修中2」で今とっている単位も。「卒業124」「2年 後期」「上限48」も書けます。何行も貼り付けるか、「、」で続けてもOK。同じ名前の区分は、新しい数に直ります。" aria-label="説明">i</button></div>
+<div class="rw"><input id="tx" data-nosave type="text" autocomplete="off" enterkeyhint="done" maxlength="600" placeholder="例: 専門必修 40/62"><button type="button" id="go">入れる</button></div><div class="got" id="got" aria-live="polite"></div></div>
 <p class="note" style="margin:0 0 8px">※入力しなかった項目は「0」として計算します。必要な単位は、大学の「履修要項（履修の手引き）」で確かめて入れてください。</p>
 
 <div class="sec">📚 区分ごとの単位 <button type="button" class="i" data-tip="卒業の条件は「教養科目〇単位以上・専門必修〇単位以上」のように区分ごとに決まっています。履修要項の卒業要件の表を見ながら、区分ごとに1行ずつ入れます。" aria-label="説明">i</button></div>
@@ -142,7 +152,7 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 </main>
 <dialog id="howto" class="help">
   <h2>かんたん使い方</h2>
-  <ol><li>履修要項を見ながら、区分ごとに「必要な単位」と「取った単位」を入れます。</li><li>今の学期にとっている授業の単位と、今の学年・学期を入れます。</li><li>あと何単位か、足りない区分、1学期に取る単位のめやすが出ます。</li></ol>
+  <ol><li>「専門必修 40/62」（62単位必要で40単位取った）のように書いて「入れる」を押します。下のらんに入れてもOKです。</li><li>今の学期にとっている授業の単位と、今の学年・学期を入れます。</li><li>あと何単位か、足りない区分、1学期に取る単位のめやすが出ます。</li></ol>
   <div class="tips">💡 取った単位は、学生ポータルの「成績」や「単位修得状況」の画面で確かめられます。</div>
   <button class="close">閉じる</button>
 </dialog>
@@ -256,6 +266,23 @@ $('pre').addEventListener('click',e=>{const b=e.target.closest('button[data-n]')
   const empty=state.items.find(x=>!x.name.trim()&&!x.need&&!x.got&&!x.now);
   if(empty)empty.name=b.dataset.n;else{if(state.items.length>=MAX)return;state.items.push(blank(b.dataset.n))}
   save();render();const it=state.items.find(x=>x.name===b.dataset.n);const el=it&&document.querySelector(`#it-${it.id} input[data-k="need"]`);if(el)el.focus()});
+// 1行で書く: 「専門必修 40/62 履修中4、卒業124」
+function rd(src){const o={it:[]};let s=src.normalize('NFKC').replace(/単位|以上/g,'');const N='(\\d+(?:\\.\\d+)?)',take=(re,f)=>{s=s.replace(re,(...a)=>{f(...a);return' '})};
+  take(new RegExp('(?:卒業(?:に必要|要件)?|合計|全部で)[はがにの:\\s]*'+N+'(?![\\d.]|\\s*[\\/])'),(m,a)=>{o.total=a});take(new RegExp('(?:進級|ゼミの?条件)[はがにの:\\s]*'+N),(m,a)=>{o.prog=a});take(new RegExp('(?:上限|CAP)[はがの:\\s]*'+N,'i'),(m,a)=>{o.cap=a});
+  take(/(?<!\d)([1-6])\s*年(?:生)?(?:の)?(?=[\s、,。]|$|[前後春秋])/,(m,a)=>{o.year=a});take(/前期|春学期/,()=>{o.term='a'});take(/後期|秋学期/,()=>{o.term='b'});take(/([2-6])\s*年で卒業/,(m,a)=>{o.grad=a});
+  const re=new RegExp('([^\\/、,。\\n]*?[^\\/、,。\\n\\s:])[\\s:]*'+N+'\\s*(?:\\/|／|中|の?うち)\\s*'+N+'(?:\\s*(?:履修中|今|受講中)[はがの:\\s]*'+N+')?','g');
+  take(re,(m,n,a,b,c)=>{n=n.trim();if(!/\D/.test(n)){o.al=1;return}if(/^(?:卒業|合計|全部|全体)(?:単位)?$/.test(n)){o.total=b;o.al=1;return}o.it.push({n,got:a,need:b,now:c??''})});
+  take(new RegExp('([^\\/、,。\\n]*?[^\\/、,。\\n\\s:])[\\s:]*必要[はがの:\\s]*'+N+'(?:\\s*取った[はがの:\\s]*'+N+')?(?:\\s*(?:履修中|今)[はがの:\\s]*'+N+')?','g'),(m,n,b,a,c)=>{o.it.push({n:n.trim(),got:a??'',need:b,now:c??''})});
+  o.rest=s.replace(/[、,。\s]+/g,' ').trim();return o}
+function put(){const v=$('tx').value;if(!v.trim())return;const o=rd(v),L=[],ks=['total','prog','cap','year','term','grad'].filter(k=>o[k]!==undefined);
+  if(!o.it.length&&!ks.length){$('got').textContent='「専門必修 40/62」（62単位必要で40単位取った）のように書いてください。';return}
+  for(const k of ks)state[k]=o[k];if(ks.length)L.push(...ks.map(k=>({total:'卒業に'+o.total+'単位',prog:'進級に'+o.prog+'単位',cap:'1年の上限'+o.cap+'単位',year:o.year+'年',term:o.term==='a'?'前期':'後期',grad:o.grad+'年で卒業'})[k]));
+  let full=0;for(const z of o.it){const n=z.n.slice(0,30);let t=state.items.find(x=>x.name.trim()===n);if(!t){t=state.items.find(x=>!x.name.trim()&&!x.need&&!x.got&&!x.now);if(!t){if(state.items.length>=MAX){full++;continue}t=blank();state.items.push(t)}t.name=n}t.need=z.need;t.got=z.got;if(z.now!=='')t.now=z.now;L.push(n+' '+(+z.got||0)+'/'+z.need+(z.now!==''?'（履修中'+z.now+'）':''))}
+  save();render();$('tx').value='';$('got').textContent='入れました: '+L.join('・')+(full?'（区分は'+MAX+'個までなので、'+full+'個は入れていません）':'')+(o.al?'　※取った単位は、「専門必修 40/62」のように区分ごとに書いてください。':'')+(o.rest?'　読めなかった所: '+o.rest.slice(0,40):'')}
+$('go').addEventListener('click',put);$('tx').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();put()}});
+$('tx').addEventListener('paste',e=>{const t=(e.clipboardData||{getData:()=>''}).getData('text');if(/\n/.test(t)){e.preventDefault();$('tx').value+=t.replace(/\r?\n/g,'、');put()}});
+function top1(){$('t-n').innerHTML=$('rb').innerHTML;$('t-s').textContent=$('rb').textContent==='—'?'':$('rs').textContent.replace(/（あと(.*?)）/g,' あと$1')+($('s-sem').textContent!=='—'&&$('s-sem').textContent!=='0単位'?'・1学期に'+$('s-sem').textContent+'ずつ':'')}
+['rb','rs','s-sem'].forEach(i=>new MutationObserver(top1).observe($(i),{childList:true}));
 window.btShare=()=>{if($('rb').textContent==='—')return'';
   return '卒業に必要な単位: '+$('rb').innerText.replace(/\s+/g,' ')+'\n取った '+$('s-got').textContent+'／必要 '+$('s-need').textContent};
 render();
