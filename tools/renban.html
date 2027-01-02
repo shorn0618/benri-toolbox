@@ -40,14 +40,32 @@
 #msg:empty{display:none}
 /* 16pxより小さいと、iPhoneで押したときに画面が拡大される */
 main select,#out{font-size:16px!important}
+main p.lead{margin:0 0 6px}
+.res.top{position:sticky;top:0;z-index:5;background:#f5f3ff;border:2px solid #c4b5fd;padding:7px 12px 6px;margin:0 0 8px;box-shadow:0 2px 8px #0000000f}
+.res.top .big{font-size:1.55rem;line-height:1.25}.res.top .big.w{font-size:1rem;color:#475569;padding:3px 0}.res.top .sub{margin:2px 0 0;font-size:.85rem;line-height:1.5}.res.top .sub:empty{display:none}.res.top .sub br{display:none}
+.one{margin:0 0 8px}.one .lbl{margin-bottom:3px}.one input{width:100%;box-sizing:border-box;min-height:50px;font-size:1.1rem;border:2px solid #c4b5fd;border-radius:12px;padding:8px 12px;background:#fff}
+.one .got{font-size:.82rem;color:#6d28d9;font-weight:700;margin:3px 2px 0;line-height:1.5}.one .got:empty{display:none}
+.one .ex{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}.one .ex button{min-height:38px;padding:4px 11px;font-size:.83rem;font-weight:700;background:#fff;color:#5b21b6;border:1px solid #ddd6fe;border-radius:999px}
+#mo{margin:6px 0 10px}#mo>summary{min-height:44px;display:flex;align-items:center;gap:6px;font-weight:700;color:#1d4ed8;cursor:pointer;list-style:none}#mo>summary::before{content:"▶";font-size:.8rem}#mo[open]>summary::before{content:"▼"}#mo>summary::-webkit-details-marker{display:none}
+#dk{position:sticky;bottom:0;z-index:6;display:flex;gap:8px;align-items:center;background:#fff;border:2px solid #c4b5fd;border-radius:14px;padding:7px 8px 7px 14px;margin:8px 0;box-shadow:0 -2px 12px #0002}#dk[hidden]{display:none}#dk div{flex:1;min-width:0;line-height:1.35}#dk b{display:block;font-size:1rem;color:#5b21b6}#dk span{display:block;font-size:.78rem;color:var(--sub);font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#dk button{min-height:46px;font-weight:800;white-space:nowrap}
 </style>
 </head>
 <body>
 <header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
 <main>
-<div class="h1row"><h1>連番・日付の一覧・くり返しの作成</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
-<p class="lead">「第1回〜第20回」「No.001〜」のような連番や、「1/6(水)〜」「毎週月曜日」などの日付の一覧、同じ文字のくり返しをすぐに作ってコピーできます。入力内容は送信されません。</p>
+<div class="h1row"><h1>連番・日付の一覧</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
+<p class="lead">「第1回〜第20回」「毎週月曜 15回」と書くだけで、一覧ができます！</p>
 
+<div class="one"><div class="lbl"><label for="tx">書いて作る</label> <button type="button" class="i" data-tip="作りたい一覧を、そのまま書きます。数字は「第1回〜第20回」「No.001〜No.100」「10〜100 10ずつ」「A〜Z」、日付は「毎週月曜 15回」「1/6〜2/10 平日」「毎月25日 12回」「隔週 水曜 8回」、くり返しは「★×10」のように書けます。こまかい形は「こまかく決める」で変えられます。" aria-label="説明">i</button></div>
+<input id="tx" data-nosave type="text" autocomplete="off" enterkeyhint="done" maxlength="200" placeholder="例: 第1回〜第20回"><div class="got" id="got" aria-live="polite"></div><div class="ex" id="exs"><button type="button">第1回〜第20回</button><button type="button">No.001〜No.100</button><button type="button">①〜⑳</button><button type="button">毎週月曜 15回</button><button type="button">平日 20日分</button><button type="button">毎月25日 12回</button><button type="button">問1〜問10</button></div></div>
+<p id="msg" aria-live="polite"></p>
+<div class="res"><div class="lb">できた一覧 <button type="button" class="i" data-tip="できた連番や日付の一覧です。下の「コピー」でまとめてコピーできます。ここで文字を直してからコピーしてもOKです（設定を変えると作り直されます）。" aria-label="説明">i</button></div>
+  <textarea id="out" data-nosave spellcheck="false" placeholder="設定を入れると、ここに一覧ができます"></textarea>
+  <div class="btns"><button type="button" id="cp">📋 まとめてコピー</button><button type="button" class="ghost" id="dl">💾 保存（.txt）</button></div>
+  <div id="cmsg" aria-live="polite"></div>
+</div>
+
+<details id="mo"><summary>こまかく決める（日付の形・区切り・曜日など）</summary>
 <div class="tabs" role="tablist">
   <button type="button" data-t="n" class="on">数字の連番<br><small>第1回・001・①</small></button>
   <button type="button" data-t="d">日付の一覧<br><small>毎日・毎週・毎月</small></button>
@@ -120,13 +138,7 @@ main select,#out{font-size:16px!important}
   <div><div class="lbl">見本（はじめの3つ） <button type="button" class="i" data-tip="今の設定で、どんな形になるかの見本です。" aria-label="説明">i</button></div><div class="prev" id="prev">—</div></div>
 </div>
 
-<p id="msg" aria-live="polite"></p>
-<div class="res"><div class="lb">できた一覧 <button type="button" class="i" data-tip="できた連番や日付の一覧です。下の「コピー」でまとめてコピーできます。ここで文字を直してからコピーしてもOKです（設定を変えると作り直されます）。" aria-label="説明">i</button></div>
-  <textarea id="out" data-nosave spellcheck="false" placeholder="設定を入れると、ここに一覧ができます"></textarea>
-  <div class="btns"><button type="button" id="cp">📋 まとめてコピー</button><button type="button" class="ghost" id="dl">💾 保存（.txt）</button></div>
-  <div id="cmsg" aria-live="polite"></div>
-</div>
-
+</details>
 <div class="stats">
   <div class="stat"><div class="n" id="s-n">—</div><div class="l">できた数 <button type="button" class="i" data-tip="一覧にいくつ入っているかです。" aria-label="説明">i</button></div></div>
   <div class="stat"><div class="n" id="s-f">—</div><div class="l">最初 <button type="button" class="i" data-tip="一覧のいちばん最初のものです（逆にしたときは逆の順で最初）。" aria-label="説明">i</button></div></div>
@@ -134,6 +146,7 @@ main select,#out{font-size:16px!important}
   <div class="stat"><div class="n" id="s-c">—</div><div class="l">全部の文字数 <button type="button" class="i" data-tip="区切りの改行やスペースもふくめた、一覧全体の文字数です。" aria-label="説明">i</button></div></div>
 </div>
 
+<div id="dk" hidden><div><b id="dn"></b><span id="ds"></span></div><button type="button" id="c2">📋 コピー</button></div>
 <div class="ad">広告スペース</div>
 <section class="guide">
 <h2>使い方</h2>
@@ -146,7 +159,7 @@ main select,#out{font-size:16px!important}
 </main>
 <dialog id="howto" class="help">
   <h2>かんたん使い方</h2>
-  <ol><li>「数字の連番」「日付の一覧」「くり返し」から選びます。</li><li>はじめの数（日）と個数、前・後ろにつける文字を入れます。</li><li>できた一覧を「まとめてコピー」して貼りつけます。</li></ol>
+  <ol><li>作りたい一覧を「第1回〜第20回」「毎週月曜 15回」のように書きます。</li><li>はじめの数（日）と個数、前・後ろにつける文字を入れます。</li><li>できた一覧を「まとめてコピー」して貼りつけます。</li></ol>
   <div class="tips">💡 前・後ろの文字に「{n}」と書くと、そこに1, 2, 3…の番号が入ります。</div>
   <button class="close">閉じる</button>
 </dialog>
@@ -240,7 +253,7 @@ function genR(msgs){
   const out=[];for(let i=0;i<n;i++)out.push(t.replace(/\{n\}/g,s+i));return out;
 }
 const SEP={nl:'\n',tou:'、',zc:'，',c:',',cs:', ',sp:' ',zsp:'　',tab:'\t',none:''};
-let list=[];
+let list=[],up=false;
 function run(){
   $('n-cw').hidden=$('n-by').value!=='count';$('n-ew').hidden=$('n-by').value!=='end';
   $('d-cw').hidden=$('d-by').value!=='count';$('d-ew').hidden=$('d-by').value!=='end';
@@ -252,10 +265,11 @@ function run(){
   $('prev').innerHTML=list.length?list.slice(0,3).map(x=>`<b>${esc(x)||'（空）'}</b>`).join(' ／ ')+(list.length>3?' ／ …':''):'—';
   $('s-n').textContent=list.length?list.length.toLocaleString()+'個':'—';
   $('s-f').textContent=list.length?list[0]:'—';$('s-l').textContent=list.length?list[list.length-1]:'—';
+  $('dk').hidden=!list.length;if(list.length){$('dn').textContent=list.length.toLocaleString()+'個できました';$('ds').textContent=list[0]+(list.length>1?' 〜 '+list[list.length-1]:'')}
   $('s-c').textContent=list.length?[...text].length.toLocaleString()+'字':'—';
 }
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function show(t){tab=t;document.querySelectorAll('.tabs button').forEach(b=>{b.classList.toggle('on',b.dataset.t===t);b.setAttribute('aria-selected',b.dataset.t===t)});
+function show(t){tab=t;if(up)try{localStorage.setItem('benri-renban-v1',t)}catch(e){}document.querySelectorAll('.tabs button').forEach(b=>{b.classList.toggle('on',b.dataset.t===t);b.setAttribute('aria-selected',b.dataset.t===t)});
   document.querySelectorAll('.pane').forEach(p=>p.hidden=p.dataset.p!==t);run()}
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.t)});
 document.querySelector('main').addEventListener('input',e=>{if(e.target.id!=='out'&&e.target.closest('.opts'))run()});
@@ -273,17 +287,54 @@ const Q={dai:{'n-pre':'第','n-suf':'回','n-start':1,'n-step':'','n-by':'count'
   mon:Object.assign({'d-by':'count','d-count':15,'d-step':'','d-unit':'d','d-pre':'第{n}回 '},WK0,{wk1:true}),
   month:Object.assign({'d-by':'count','d-count':12,'d-step':'','d-unit':'m','d-fmt':'j','d-start':(()=>{const t=today(),n=new Date(t.getFullYear(),t.getMonth()+1,1);return`${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}-01`})()},WK0)};
 document.querySelectorAll('.quick button').forEach(b=>b.addEventListener('click',()=>set(Q[b.dataset.q])));
+// ===== 1行で書く =====
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+function r1(raw){const t=raw.normalize('NFKC').replace(/[〜~–—―]/g,'〜').trim();if(!t)return null;let m;
+  const N={'n-pre':'','n-suf':'','n-start':1,'n-step':'','n-by':'count','n-count':'','n-end':'','n-pad':'','n-form':'h'};
+  if(m=/^(.+?)\s*(?:を\s*)?(?:[x×*]\s*(\d+)(?:回|個)?|\s(\d+)回くり返す?)$/i.exec(raw.normalize('NFKC'))){const c=+(m[2]||m[3]);return{t:'r',o:{'r-text':m[1],'r-count':c,'r-start':1},s:`「${m[1]}」を${c}回`}}
+  if(m=/^([A-Za-z])\s*(?:〜|から|-)\s*([A-Za-z])(?:まで)?$/.exec(t)){const L=/[a-z]/.test(m[1]),f=c=>c.toUpperCase().charCodeAt(0)-64,a=f(m[1]),b=f(m[2]);return{t:'n',o:{...N,'n-start':a,'n-step':a>b?-1:'','n-by':'end','n-end':b,'n-form':L?'a':'A'},s:`${m[1]}から${m[2]}まで`}}
+  const MD='(?:(\\d{4})\\s*[年/.-]\\s*)?(\\d{1,2})\\s*(?:/|月)\\s*(\\d{1,2})日?';
+  if(/毎日|平日|土日|週末|毎週|隔週|毎月|毎年|週間?ごと|日ごと|[月火水木金土日]曜|日分|今日|明日/.test(t)||new RegExp('^\\D*'+MD).test(t)){let u=t.replace(/第\s*\d*\s*回?\s*〜?/,'第 '),st=null,en=null,T=today();
+    const D=m=>{const g=(y)=>{const d=new Date(y,m[2]-1,+m[3]);return d.getMonth()===m[2]-1&&d.getDate()===+m[3]?d:null};if(+m[2]<1||+m[2]>12||+m[3]<1)return null;if(m[1])return g(+m[1]);let d=g(T.getFullYear());if(d&&T-d>60*864e5)d=g(T.getFullYear()+1);return d||null};
+    const re=new RegExp(MD);if(m=re.exec(u)){st=D(m);if(!st)return{e:'ない日にちが入っています。'};u=u.replace(m[0],' ');if(m=re.exec(u)){en=D(m);if(!en)return{e:'ない日にちが入っています。'};if(!m[1])while(en<st)en=new Date(en.getFullYear()+1,en.getMonth(),en.getDate());u=u.replace(m[0],' ')}else if(/^\s*(?:から)?\s*〜\s*(\d{1,2})日/.test(u)){m=/〜\s*(\d{1,2})日/.exec(u);en=new Date(st.getFullYear(),st.getMonth(),+m[1]);u=u.replace(m[0],' ')}else if(/まで|^\s*〜/.test(u)&&/^\s*(〜|今日から)/.test(t)){en=st;st=null}}
+    if(/明日/.test(u))st=st||new Date(T.getFullYear(),T.getMonth(),T.getDate()+1);
+    const o={'d-by':'count','d-count':'','d-end':'','d-step':'','d-unit':'d','d-start':'','d-pre':/第/.test(u)?'第{n}回 ':'','d-suf':'',...WK0};let day=null,cnt=null,nm='';
+    if(m=/毎月\s*(?:(\d{1,2})日|(末日?|月末))?/.exec(u)){o['d-unit']='m';const k=m[2]?31:m[1]?+m[1]:0;if(k>31)return{e:'ない日にちが入っています。'};if(k){const b=st||T,cl=(y,mo)=>new Date(y,mo,Math.min(k,new Date(y,mo+1,0).getDate()));let d=null;for(let i=0;i<14&&!d;i++){const x=cl(b.getFullYear(),b.getMonth()+i);if(x>=b&&(x.getDate()===k))d=x}st=d}nm='毎月'+(m[2]?'末':k?k+'日':'');cnt=12;u=u.replace(m[0],' ')}
+    else if(/毎年/.test(u)){o['d-unit']='y';nm='毎年';cnt=10}
+    const ws=new Set(),q=/[月火水木金土日](?=曜)|(?:毎週|隔週|ごと)[のに]?\s*([月火水木金土日・、,と曜]+)/g;let z;while(z=q.exec(u))for(const c of(z[1]||z[0]))if(WD.includes(c))ws.add(WD.indexOf(c));
+    if(m=/([月火水木金土日][・、,と]?)+(?=曜)/.exec(u))for(const c of m[0])if(WD.includes(c))ws.add(WD.indexOf(c));
+    if(/平日/.test(u))[1,2,3,4,5].forEach(i=>ws.add(i));if(/土日|週末/.test(u))[0,6].forEach(i=>ws.add(i));
+    const ev=/隔週/.test(u)?2:(m=/(\d+)\s*週(?:間)?ごと/.exec(u))?+m[1]:0,dv=(m=/(\d+)\s*日ごと/.exec(u))?+m[1]:0;
+    if(m=/(\d+)\s*(回|個|こ|日分|日間|件|つ|行)/.exec(u.replace(/\d+\s*(週間?|日)ごと/g,' ')))cnt=+m[1];else if(m=/(\d+)\s*週(?:間)?分/.exec(u))cnt=+m[1]*Math.max(1,ws.size);
+    if(o['d-unit']==='d'){if(ev>1){if(ws.size>1)return{e:'1週おきのときは、曜日を1つだけ書いてください。'};o['d-unit']='w';o['d-step']=ev;if(ws.size){const b=st||T,w=[...ws][0];st=new Date(b.getFullYear(),b.getMonth(),b.getDate()+(w-b.getDay()+7)%7)}nm=(ev===2?'1週おき':ev+'週ごと')+(ws.size?'の'+WD[[...ws][0]]+'曜':'');cnt=cnt||10}
+      else if(!ws.size&&/毎週/.test(u)){o['d-unit']='w';nm='毎週';cnt=cnt||15}
+      else{ws.forEach(i=>o['wk'+i]=true);if(dv>1)o['d-step']=dv;nm=ws.size===5&&/平日/.test(u)?'平日':ws.size?[1,2,3,4,5,6,0].filter(i=>ws.has(i)).map(i=>WD[i]).join('・')+'曜':dv>1?dv+'日ごと':'毎日';cnt=cnt||(ws.size?15:30)}}
+    if(st)o['d-start']=iso(st);if(en){o['d-by']='end';o['d-end']=iso(en)}else o['d-count']=cnt;
+    const sj=d=>fmtDate(d,d.getFullYear()===T.getFullYear()?'mdj':'j');return{t:'d',o,s:`${nm}・${st?sj(st):'今日'}から${en?sj(en)+'まで':cnt+'個'}`}}
+  let u=t,step='';if(m=/\s*[（(]?(-?\d+(?:\.\d+)?)\s*(?:ずつ|刻み|きざみ|とび|飛び)[）)]?/.exec(u)){step=+m[1];u=u.replace(m[0],'').trim()}
+  const C=/[\u2460-\u2473\u24ea\u3251-\u325f\u32b1-\u32bf]/.test(raw),pad=s=>/^0\d/.test(s)?s.length:'';
+  const Z=raw.normalize('NFKC').replace(/[〜~–—―]/g,'〜').trim(),F=!C&&/[０-９]/.test(raw)&&!/\d/.test(raw)?'z':C?'m':'h';void Z;
+  if(m=/^(.*?)(\d+(?:\.\d+)?)([^\d〜]*?)\s*(?:〜|から|-|…+|\.\.+)\s*([^\d]*)(\d+(?:\.\d+)?)(.*?)(?:まで)?$/.exec(u)){const a=+m[2],b=+m[5];if(m[4].trim()&&m[4].trim()!==m[1].trim())return null;const s=(m[6]||m[3]).replace(/^\s+$/,'');step=step===''?(a>b?-1:''):a>b?-Math.abs(step):step;return{t:'n',o:{...N,'n-pre':m[1],'n-suf':s,'n-start':a,'n-step':step,'n-by':'end','n-end':b,'n-pad':pad(m[2])||pad(m[5]),'n-form':F},s:`${m[1]}${m[2]}${s} から ${m[1]}${m[5]}${s} まで${step!==''&&Math.abs(step)!==1?'・'+Math.abs(step)+'ずつ':''}`}}
+  if(m=/^(.*?)(\d+)([^\d\s〜]*)\s*(?:〜|から|\s)\s*(?:を\s*)?(\d+)\s*(?:個|こ|つ|件|行|枚|人分?|回分)$/.exec(u))return{t:'n',o:{...N,'n-pre':m[1],'n-suf':m[3],'n-start':+m[2],'n-step':step,'n-count':+m[4],'n-pad':pad(m[2]),'n-form':F},s:`${m[1]}${m[2]}${m[3]} から ${m[4]}個`};
+  return null}
+let own=false;
+function w1(){const v=$('tx').value,r=r1(v);if(!v.trim()){$('got').textContent='';return}if(!r||r.e){$('got').textContent=r?r.e:'「第1回〜第20回」「毎週月曜 15回」のように書いてください。';return}own=true;tab=r.t;set(r.o);show(r.t);own=false;$('got').textContent='読みとり: '+r.s}
+$('tx').addEventListener('input',w1);$('tx').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing)$('tx').blur()});
+$('exs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('tx').value=b.textContent;w1()});
+['input','change'].forEach(k=>$('mo').addEventListener(k,e=>{if(!own){$('tx').value='';$('got').textContent=''}}));$('mo').addEventListener('click',e=>{if(e.target.closest('.quick button,.tabs button')){$('tx').value='';$('got').textContent=''}});
 // コピー・保存
 $('cp').addEventListener('click',async()=>{const t=$('out').value;if(!t){$('cmsg').textContent='まだ一覧がありません';return}
   let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){}
   if(!ok){$('out').focus();$('out').select();try{ok=document.execCommand('copy')}catch(e){}}
-  $('cmsg').textContent=ok?`コピーしました（${list.length.toLocaleString()}個）`:'コピーできませんでした。一覧を長押しして選んでコピーしてください'});
+  $('c2').textContent=ok?'✓ コピーしました':'📋 コピー';setTimeout(()=>$('c2').textContent='📋 コピー',2500);$('cmsg').textContent=ok?`コピーしました（${list.length.toLocaleString()}個）`:'コピーできませんでした。一覧を長押しして選んでコピーしてください'});
+$('c2').addEventListener('click',()=>$('cp').click());
 $('dl').addEventListener('click',()=>{const t=$('out').value;if(!t){$('cmsg').textContent='まだ一覧がありません';return}
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+t.replace(/\n/g,'\r\n')],{type:'text/plain'}));a.download='renban.txt';document.body.appendChild(a);a.click();
   setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);$('cmsg').textContent='renban.txt を保存しました'});
 // 前回の入力が呼び出されたら、入力のあるタブを開く
 addEventListener('load',()=>{const has=ids=>ids.some(i=>$(i).value.trim()!=='');
-  if(!has(['n-pre','n-suf','n-start','n-count','n-end'])){if(has(['d-start','d-count','d-end','d-pre','d-suf']))show('d');else if(has(['r-text','r-count']))show('r')}});
+  if(!has(['n-pre','n-suf','n-start','n-count','n-end'])){if(has(['d-start','d-count','d-end','d-pre','d-suf']))show('d');else if(has(['r-text','r-count']))show('r')}
+  let k='';try{k=localStorage.getItem('benri-renban-v1')}catch(e){}if(k==='n'&&has(['n-count','n-end'])||k==='d'&&has(['d-count','d-end'])||k==='r'&&has(['r-text']))show(k);up=true});
 show('n');
 </script>
 <script src="../common.js"></script>
