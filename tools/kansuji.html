@@ -9,6 +9,7 @@
 <style>
 .lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700;margin:0 0 3px}
 .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:6px 0 12px}
+main .tabs button{border-radius:12px;min-height:64px;padding:6px 4px;white-space:normal}
 .tabs button{background:var(--card);color:var(--text);border:1px solid var(--line);font-weight:700;padding:8px 4px;font-size:.88rem;line-height:1.35;min-height:52px}
 .tabs button small{font-weight:500;font-size:.72rem;color:var(--sub)}
 .tabs button.on{background:#8b5cf6;color:#fff;border-color:#8b5cf6}
@@ -39,14 +40,24 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 .tw tr:last-child td{border-bottom:0}
 .tw tr.click{cursor:pointer}
 .tw td.l{text-align:left;white-space:normal}
+main p.lead{margin:0 0 6px}
+.res.top{position:sticky;top:0;z-index:5;background:#f5f3ff;border:2px solid #c4b5fd;padding:7px 12px 6px;margin:0 0 8px;box-shadow:0 2px 8px #0000000f}
+.res.top .big{font-size:1.55rem;line-height:1.25}.res.top .big.w{font-size:1rem;color:#475569;padding:3px 0}.res.top .sub{margin:2px 0 0;font-size:.85rem;line-height:1.5}.res.top .sub:empty{display:none}.res.top .sub br{display:none}
+.one{margin:0 0 8px}.one .lbl{margin-bottom:3px}.one input{width:100%;box-sizing:border-box;min-height:50px;font-size:1.1rem;border:2px solid #c4b5fd;border-radius:12px;padding:8px 12px;background:#fff}
+.one .got{font-size:.82rem;color:#6d28d9;font-weight:700;margin:3px 2px 0;line-height:1.5}.one .got:empty{display:none}
+.res.top{border-radius:14px}.res.top .big{font-size:1.35rem;font-weight:800;color:#6d28d9}.res.top .lb{font-size:.85rem;color:var(--sub);font-weight:700}.res.top .sub{color:var(--ink,#1f2328)}
+.res.top .big{font-size:1.45rem;overflow-wrap:anywhere}.res.top .sub{overflow-wrap:anywhere}
 </style>
 </head>
 <body>
 <header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
 <main>
 <div class="h1row"><h1>漢数字・ローマ数字の変換</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
-<p class="lead">数字を漢数字・大字（壱弐参）・金額の書き方・ローマ数字に変換します。漢数字やローマ数字から数字にもどすこともできます。入力内容は送信されません。</p>
+<p class="lead">数字でも漢数字でもローマ数字でも、書くだけで全部の形に直せる！</p>
 
+<div class="res top" aria-live="polite"><div class="lb" id="t-l">漢数字・数字</div><div class="big" id="t-n">—</div><div class="sub" id="t-s"></div></div>
+<div class="one"><div class="lbl"><label for="tx">1行で書く</label> <button type="button" class="i" data-tip="「30000」や「3万円」なら漢数字と、ご祝儀袋に書く「金参萬円也」が出ます。「壱萬五千」なら数字に、「XIV」ならローマ数字を数字に直します。「2026 ローマ数字」でローマ数字になります。" aria-label="説明">i</button></div>
+<input id="tx" data-nosave type="text" autocomplete="off" enterkeyhint="done" maxlength="200" placeholder="例: 30000円"><div class="got" id="got" aria-live="polite"></div></div>
 <div class="tabs" role="tablist">
   <button type="button" id="t-1" data-t="1" class="on">数字→漢数字<br><small>123 → 百二十三</small></button>
   <button type="button" id="t-2" data-t="2">漢数字→数字<br><small>壱萬 → 10000</small></button>
@@ -98,7 +109,7 @@ h2.sub{display:flex;align-items:center;gap:6px;font-size:1rem;margin:1.4em 0 .5e
 </main>
 <dialog id="howto" class="help">
   <h2>かんたん使い方</h2>
-  <ol><li>上のタブで、変換の向き（数字→漢数字・漢数字→数字・ローマ数字）を選びます。</li><li>数字や漢数字を入れます（例のボタンでもOK）。</li><li>いろいろな書き方がまとめて出るので、コピーボタンで写します。</li></ol>
+  <ol><li>「30000円」「壱萬五千」「XIV」のように、直したい数を書きます。どの形かは自動で見分けます。</li><li>数字や漢数字を入れます（例のボタンでもOK）。</li><li>いろいろな書き方がまとめて出るので、コピーボタンで写します。</li></ol>
   <div class="tips">💡 ご祝儀袋の金額は「金参萬円也」のような大字で書くのが一般的です。</div>
   <button class="close">閉じる</button>
 </dialog>
@@ -211,8 +222,24 @@ $('outs').addEventListener('click',e=>{const b=e.target.closest('button.cp');if(
 $('tb').addEventListener('click',e=>{const r=e.target.closest('tr[data-n]');if(!r)return;$('n1').value=r.dataset.n;
   $('n1').dispatchEvent(new Event('input',{bubbles:true}));show('1');$('outs').scrollIntoView({behavior:'smooth',block:'center'})});
 window.addEventListener('load',()=>{if($('n1').value===''){if($('k2').value!=='')show('2');else if($('r3').value!=='')show('3')}});
+let own=false;const setv=(id,v)=>{const el=$(id);if(el.value===String(v))return;el.value=v;own=true;el.dispatchEvent(new Event('input',{bubbles:true}));if(el.tagName==='SELECT'||el.type==='date')el.dispatchEvent(new Event('change',{bubbles:true}));own=false};
+document.querySelector('main').addEventListener('input',e=>{if(!own&&e.target.id!=='tx'&&e.target.closest('.opts')){$('tx').value='';$('got').textContent=''}});
+const keep1={1:'n1',2:'k2',3:'r3'};
+$('tx').addEventListener('input',()=>{const s=$('tx').value;if(!s.trim()){$('got').textContent='';return}
+  let x=s.normalize('NFKC').replace(/[\s]+/g,' ').trim(),t,v,say;const rom=/ローマ/.test(x);x=x.replace(/ローマ(?:数字)?(?:に|で|へ)?|漢数字(?:に|で|へ)?|大字(?:に|で|へ)?|数字(?:に|で|へ)|[?？]/g,'').trim();
+  const d=x.replace(/[,\s¥\\円圓也年]/g,'');
+  if(/^\d+$/.test(d)){if(rom||+d>0&&/^[0-9]+$/.test(d)&&rom){t='3';v=d;say='数字 '+d+' をローマ数字に'}else{t='1';v=d;say='数字 '+BigInt(d).toLocaleString('ja-JP')+' を漢数字に'}}
+  else if(/^\d+(?:\.\d+)?[万億兆](?:\d+[千百]?)*円?$/.test(x.replace(/[,\s]/g,''))){const q=x.replace(/[,\s円]/g,'');if(/\./.test(q)){const m=q.match(/^(\d+)\.(\d+)([万億兆])$/),p={万:4,億:8,兆:12}[m&&m[3]];if(m&&m[2].length<=p){t='1';v=String(BigInt(m[1]+m[2])*10n**BigInt(p-m[2].length))}}else{const k=parseKan(q);if(!k.err){t='1';v=k.n.toString()}}if(t)say='数字 '+BigInt(v).toLocaleString('ja-JP')+' を漢数字に'}
+  else if(/^[IVXLCDM]+$/i.test(x.replace(/\s/g,''))||/[Ⅰ-ⅿ]/.test(s)){t='3';v=x.replace(/\s/g,'');say='ローマ数字 '+v.toUpperCase()+' を数字に'}
+  else{const q=x.replace(/年/g,''),k=parseKan(q);if(!k.err){t=rom&&k.n<4000n?'3':'2';v=t==='3'?k.n.toString():q;say='漢数字を'+(t==='3'?'ローマ数字に':'数字に')}}
+  if(!t){$('got').textContent='「30000」「壱萬五千」「XIV」のように、数を1つ書いてください。';return}
+  for(const k in keep1)if(k!==t)setv(keep1[k],'');setv(keep1[t],v);show(t);$('got').textContent='読みとり: '+say});
+document.querySelector('.tabs').addEventListener('click',()=>{$('tx').value='';$('got').textContent=''});
+function top1(){const o=[...$('outs').querySelectorAll('.out')],v=l=>{const q=o.find(z=>z.querySelector('.lb').textContent.startsWith(l));return q&&!q.querySelector('.na')?q.querySelector('.v').textContent:''};$('t-l').textContent=o.length?o[0].querySelector('.lb').textContent.replace(/\s*i\s*$/,''):'漢数字・数字';$('t-n').textContent=o.length?o[0].querySelector('.v').textContent:'—';
+  $('t-s').textContent=!o.length?$('msg').textContent:tab==='1'?[v('金額')&&'金額は '+v('金額'),v('位取り')&&'年や番地は '+v('位取り')].filter(Boolean).join('・'):tab==='2'?[v('カンマ'),v('万・億')].filter((z,i,a)=>z&&a.indexOf(z)===i).join('・'):v('しくみ')}
+['outs','msg'].forEach(i=>new MutationObserver(top1).observe($(i),{childList:true}));
 window.btShare=()=>{const v=[...$('outs').querySelectorAll('.out')].map(o=>o.querySelector('.lb').textContent.trim()+'：'+o.querySelector('.v').textContent).join('\n');return v};
-show('1');
+show('1');top1();
 </script>
 <script src="../common.js"></script>
 </body>
