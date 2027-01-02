@@ -18,22 +18,34 @@
 .ob .v button{padding:6px 12px;font-size:.85rem}
 .opts .modes label{min-height:36px}
 #warn{color:#b45309;font-size:.9rem;margin:6px 0 0}
+.lbl{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--sub);font-weight:700}main p.lead{margin:0 0 6px}
+.res.top{position:sticky;top:0;z-index:5;background:#eff6ff;border:2px solid #93c5fd;padding:7px 12px 6px;margin:0 0 8px;box-shadow:0 2px 8px #0000000f}
+.res.top .big{font-size:1.55rem;line-height:1.25}.res.top .big.w{font-size:1rem;color:#475569;padding:3px 0}.res.top .sub{margin:2px 0 0;font-size:.85rem;line-height:1.5}.res.top .sub:empty{display:none}.res.top .sub br{display:none}
+.one{margin:0 0 8px}.one .lbl{margin-bottom:3px}.one input{width:100%;box-sizing:border-box;min-height:50px;font-size:1.1rem;border:2px solid #93c5fd;border-radius:12px;padding:8px 12px;background:#fff}
+.one .got{font-size:.82rem;color:#1d4ed8;font-weight:700;margin:3px 2px 0;line-height:1.5}.one .got:empty{display:none}
+.out{margin:8px 0 12px}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:4px}.two button{background:#fff;color:#1f2328;border:1px solid var(--line);min-height:52px;padding:4px 8px;overflow-wrap:anywhere;font-weight:700}.two small{display:block;color:var(--sub);font-weight:500;font-size:.76rem}#sp{margin:0 0 12px}#sp summary{font-weight:700;padding:10px 0;cursor:pointer;font-size:.92rem}.opts .modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.opts .modes label{min-height:46px;border:1px solid var(--line);border-radius:10px;padding:4px 6px;font-size:.84rem;font-weight:700;flex-wrap:nowrap;line-height:1.35}.opts .modes input{flex:none}
 </style>
 </head>
 <body>
 <header><div class="in"><a href="../index.html">🧰 べんりツール箱</a></div></header>
 <main>
 <div class="h1row"><h1>ローマ字変換（名前）</h1><button class="howto" data-dialog="howto">ⓘ 使い方</button></div>
-<p class="lead">名前のふりがなを入れると、パスポートと同じヘボン式のローマ字にすぐ変換します。</p>
+<p class="lead">ふりがなを続けて書くだけ！ パスポートと同じローマ字が、すぐ出ます。</p>
 
-<p class="note" style="margin:0 0 8px">※入力しなかった項目は空欄のまま変換します（ひらがな・カタカナで入れてください）。</p>
+<div class="one"><div class="lbl"><label for="tx">名前のふりがな</label> <button type="button" class="i" data-tip="名前の読みを、ひらがなかカタカナで書きます。姓と名のあいだは空けるのがおすすめですが、よくある名字なら続けて書いても分けられます。漢字は読み方がわからないので変換できません。" aria-label="説明">i</button></div>
+<input id="tx" data-nosave type="text" autocomplete="off" enterkeyhint="done" maxlength="200" placeholder="例: さとう しんいち"><div class="got" id="got" aria-live="polite"></div></div>
+<p id="warn" hidden></p>
+<div class="out">
+  <div class="ob"><div class="l">日本の順（姓→名）<button type="button" class="i" data-tip="名字が先の書き方です。パスポートの氏名欄や、国の書類ではこの順がすすめられています。" aria-label="説明">i</button></div>
+    <div class="v"><span id="o1">—</span><button class="ghost" data-cp="o1">コピー</button></div></div>
+  <div class="ob"><div class="l">英語の順（名→姓）<button type="button" class="i" data-tip="下の名前が先の書き方です。英語のメールや海外のサイトの登録などで使われます。" aria-label="説明">i</button></div>
+    <div class="v"><span id="o2">—</span><button class="ghost" data-cp="o2">コピー</button></div></div>
+  <div class="ob" id="b4" hidden><div class="l">姓と名のらんが別のとき（押すとコピー）<button type="button" class="i" data-tip="航空券やサイトの登録で、姓（Surname・Last name）と名（Given name・First name）を別々に入れるときに使います。" aria-label="説明">i</button></div><div class="two"><button type="button" id="c1"></button><button type="button" id="c2"></button></div></div>
+  <div class="ob" id="b3" hidden><div class="l"><span id="l3">のばす音を書く場合（申請すれば選べる）</span><button type="button" class="i" id="i3" data-tip="パスポートでは、希望すると「おお・おう」を OH（OO・OUも可）、「うう」を UU と書くことができます（非ヘボン式）。一度決めたつづりは原則変えられないので、申請の前にパスポート窓口で確認してください。" aria-label="説明">i</button></div>
+    <div class="v"><span id="o3">—</span><button class="ghost" data-cp="o3">コピー</button></div></div>
+</div>
+
 <div class="opts">
-  <label>姓（ふりがな）
-    <input id="sei" type="text" placeholder="例 さとう" autocomplete="off">
-    <button type="button" class="i" data-tip="名字の読みをひらがなかカタカナで入れます。漢字は読み方がわからないので変換できません。" aria-label="説明">i</button></label>
-  <label>名（ふりがな）
-    <input id="mei" type="text" placeholder="例 しんいち" autocomplete="off">
-    <button type="button" class="i" data-tip="下の名前の読みをひらがなかカタカナで入れます。名字だけ・名前だけでも変換できます。" aria-label="説明">i</button></label>
   <div>
     <div style="display:flex;align-items:center;gap:6px;font-size:.95rem;margin-bottom:4px">表記のしかた <button type="button" class="i" data-tip="パスポート：外務省のヘボン式。大文字で、のばす音（おう・うう）は書きません。／ヘボン式（ō）：のばす音を ō・ū で表す、本や駅名で使われる書き方。／新しいつづり方：2025年12月に国が約70年ぶりに改めた「ローマ字のつづり方」。shi・chi・tsu と書き、「ん」はいつも n、「っち」は cchi です。／訓令式：si・ti・tu のように書く、2025年までの国の基準（小学校で習ってきた書き方）です。" aria-label="説明">i</button></div>
     <div class="modes">
@@ -44,21 +56,21 @@
     </div>
   </div>
 </div>
-<p id="warn" hidden></p>
-
-<div class="out">
-  <div class="ob"><div class="l">日本の順（姓→名）<button type="button" class="i" data-tip="名字が先の書き方です。パスポートの氏名欄や、国の書類ではこの順がすすめられています。" aria-label="説明">i</button></div>
-    <div class="v"><span id="o1">—</span><button class="ghost" data-cp="o1">コピー</button></div></div>
-  <div class="ob"><div class="l">英語の順（名→姓）<button type="button" class="i" data-tip="下の名前が先の書き方です。英語のメールや海外のサイトの登録などで使われます。" aria-label="説明">i</button></div>
-    <div class="v"><span id="o2">—</span><button class="ghost" data-cp="o2">コピー</button></div></div>
-  <div class="ob" id="b3" hidden><div class="l"><span id="l3">のばす音を書く場合（申請すれば選べる）</span><button type="button" class="i" id="i3" data-tip="パスポートでは、希望すると「おお・おう」を OH（OO・OUも可）、「うう」を UU と書くことができます（非ヘボン式）。一度決めたつづりは原則変えられないので、申請の前にパスポート窓口で確認してください。" aria-label="説明">i</button></div>
-    <div class="v"><span id="o3">—</span><button class="ghost" data-cp="o3">コピー</button></div></div>
-</div>
+<details id="sp"><summary>姓と名を分けて入れる</summary>
+<div class="opts">
+<p class="note" style="margin:0">※入力しなかった項目は空欄のまま変換します。</p>
+  <label>姓（ふりがな）
+    <input id="sei" type="text" placeholder="例 さとう" autocomplete="off">
+    <button type="button" class="i" data-tip="名字の読みをひらがなかカタカナで入れます。漢字は読み方がわからないので変換できません。" aria-label="説明">i</button></label>
+  <label>名（ふりがな）
+    <input id="mei" type="text" placeholder="例 しんいち" autocomplete="off">
+    <button type="button" class="i" data-tip="下の名前の読みをひらがなかカタカナで入れます。名字だけ・名前だけでも変換できます。" aria-label="説明">i</button></label>
+</div></details>
 
 <div class="ad">広告スペース</div>
 <section class="guide">
 <h2>使い方</h2>
-<p>姓と名の<b>ふりがな</b>を、ひらがなかカタカナで入れるだけで、ローマ字に変換します。入力するたびに結果が変わるので、ボタンを押す必要はありません。結果の横の<b>コピー</b>を押すと、そのまま申し込みフォームなどに貼り付けられます。漢字は読み方がひとつに決まらないため、<mark class="k">かならず読みがなで入力してください</mark>。</p>
+<p>「さとう しんいち」のように<b>ふりがな</b>を1行で書くだけで、ローマ字に変換します。入力するたびに結果が変わるので、ボタンを押す必要はありません。結果の横の<b>コピー</b>を押すと、そのまま申し込みフォームなどに貼り付けられます。漢字は読み方がひとつに決まらないため、<mark class="k">かならず読みがなで入力してください</mark>。</p>
 <h2>パスポートのローマ字のルール</h2>
 <p>パスポートの名前は、外務省が決めた<mark class="t">ヘボン式ローマ字</mark>で書きます。まちがえやすいのは次の3つです。1つめは<mark class="t">撥音</mark>の「ん」で、うしろが B・M・P のときは <b>M</b> になります（なんば → NAMBA、ほんま → HOMMA）。2つめは<mark class="t">促音</mark>の「っ」で、うしろの文字を重ねます（はっとり → HATTORI）。ただし「っち」は <b>TCH</b> です（はっちょう → HATCHO）。</p>
 <p>3つめは<mark class="t">長音</mark>（のばす音）です。<mark class="k">「おう」「おお」「うう」の「う」「お」は書きません</mark>（さとう → SATO、おおの → ONO、ゆうこ → YUKO）。ただし名前の最後が「おお」のときは OO と書きます。また、希望すれば SATOH のように長音を書く<mark class="t">非ヘボン式</mark>も選べます。</p>
@@ -67,13 +79,13 @@
 <h2>「ヴ」や「ファ」の入った名前</h2>
 <p>パスポートでは、外来語の音も決まった表のとおりに書きます。<b>ヴァ</b>は BA、<b>ファ</b>は FUA、<b>シェ</b>は SHIE、<b>ティ</b>は TEI です。英語らしい V や FA のつづりにしたいときは、そのつづりを使っていることがわかる書類が必要になることがあるので、申請する前に窓口へ相談してください。</p>
 <h2>注意すること</h2>
-<p>「まつうら（松浦）」のように、もともと「まつ＋うら」で<b>のばす音ではない</b>名前もあります。かなだけでは区別できないので、このツールではのばす音として扱います。<mark class="k">パスポートの申請やクレジットカードなど大事な登録の前には、今持っているパスポートや窓口で正式なつづりを確認してください</mark>。このツールの入力内容はブラウザの中だけで処理され、どこにも送信されません。</p>
+<p>「まつうら（松浦）」は「まつ＋うら」なので、「つう」は<b>のばす音ではなく</b>、MATSUURA と書きます。「いのうえ」「ひろおか」のようなよくある形は、このツールが切れ目を見つけて U や O を残します。見つけられない名前は、「まつ・うら けんた」のように<b>「・」で切れ目</b>を入れてください。<mark class="k">パスポートの申請やクレジットカードなど大事な登録の前には、今持っているパスポートや窓口で正式なつづりを確認してください</mark>。このツールの入力内容はブラウザの中だけで処理され、どこにも送信されません。</p>
 </section>
 <div id="related"></div>
 </main>
 <dialog id="howto" class="help">
   <h2>かんたん使い方</h2>
-  <ol><li>姓と名のふりがなを、ひらがなかカタカナで入れます。</li><li>「パスポート」「ヘボン式（ō）」「新しいつづり方」「訓令式」から書き方を選びます。</li><li>出てきたローマ字の「コピー」を押して使います。</li></ol>
+  <ol><li>「さとう しんいち」のように、ふりがなを1行で書きます。</li><li>「パスポート」「ヘボン式（ō）」「新しいつづり方」「訓令式」から書き方を選びます。</li><li>出てきたローマ字の「コピー」を押して使います。</li></ol>
   <div class="tips">💡 パスポートでは「さとう」は SATO になります。SATOH にしたいときは申請のときに希望できます。</div>
   <button class="close">閉じる</button>
 </dialog>
@@ -98,10 +110,16 @@ add('ぁぃぅぇぉゎ',['a','i','u','e','o','wa']);
 add('ゃゅょ',['ya','yu','yo']);
 const SY={'ゃ':'a','ゅ':'u','ょ':'o'},SV={'ぁ':'a','ぃ':'i','ぅ':'u','ぇ':'e','ぉ':'o'};
 const toHira=s=>s.replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60));
+// 「まつ＋うら」「いの＋うえ」のように、言葉の切れ目にある「う」「お」は、のばす音ではない（読みから見分けられる、よくある形だけ）
+function cutAt(w){let m;if(w==='こうちわ')return 1;if((m=/[うくすつぬむるずづぶ](うら|うち|うえ)$|の(うえ|うち|うら)$/.exec(w))&&w.length>=4)return w.length-2;if(w.length>=4&&/[おこごそぞとどのほぼもよろ]お(か|み|き)$/.test(w)&&!/おおき$/.test(w))return w.length-2;return 0}
+// 続けて書いた名前を分けるための、よくある名字の読み
+const SEI='さとう すずき たかはし たなか いとう わたなべ やまもと なかむら こばやし かとう よしだ やまだ ささき やまぐち まつもと いのうえ きむら はやし さいとう しみず やまざき やまさき もり いけだ はしもと あべ いしかわ やました なかじま なかしま いしい おがわ まえだ おかだ はせがわ ふじた ごとう こんどう むらかみ えんどう あおき さかもと ふくだ おおた にしむら ふじい かねこ おかもと ふじわら みうら なかの なかがわ はらだ まつだ たけうち おの たむら なかやま わだ いしだ もりた うえだ はら うちだ しばた さかい みやざき よこやま たかぎ あんどう みやもと おおの こじま くどう たにぐち いまい たかだ ますだ まるやま すぎやま むらた おおつか あらい こやま ひらの ふじもと こうの うえの のぐち たけだ まつい ちば すがわら さの いわさき きのした くぼ まつお のむら きくち さくらい わたべ みずの ほんだ おおにし しまだ ふるかわ はまだ いちかわ こまつ おおしま たかの よしかわ やまうち にしだ にしかわ きくた きたむら やすだ なかた かわむら かわかみ ひがし まつうら ひろおか たぐち つちや よしむら いわた かわぐち あずま よしおか ばば いわもと みなみ ほり おざわ おおくぼ くろだ つじ せき なかにし かわさき ながい あらき おおたに まつした'.split(' ').sort((a,b)=>b.length-a.length);
+function part(v){v=v.replace(/[\u3000\t、,，]/g,' ').trim();let p=v.split(/\s+/).filter(Boolean),g=0;if(p.length===1&&/^[^・･]+[・･][^・･]+$/.test(p[0]))p=p[0].split(/[・･]/);if(p.length===1){const h=toHira(p[0].normalize('NFKC')),s=SEI.find(x=>h.startsWith(x)&&[...h].length-x.length>=2&&!/^[ぁぃぅぇぉゃゅょっんー]/.test(h.slice(x.length)));if(s){const n=p[0].normalize('NFKC');p=[n.slice(0,s.length),n.slice(s.length)];g=1}}return{s:p[0]||'',m:p.slice(1).join(''),g}}
 // かな → トークン列 {t:'s'|'N'|'Q'|'L', h, k, pure}
 function tokenize(s){
-  const a=[...toHira(s.normalize('NFKC')).replace(/[\s・･]/g,'')],out=[];let bad='';
-  for(let i=0;i<a.length;i++){const c=a[i],n=a[i+1];
+  const w=toHira(s.normalize('NFKC')).replace(/[\s　]/g,''),a=[...w.replace(/・/g,'')],out=[],bk=new Set();let bad='',q=0;
+  for(const c of w)if(c==='・')bk.add(q);else q++;if(!bk.size){const k=cutAt(a.join(''));if(k)bk.add(k)}
+  for(let i=0;i<a.length;i++){const c=a[i],n=a[i+1],at=i;
     if(c==='ん'){out.push({t:'N'});continue}
     if(c==='っ'){out.push({t:'Q'});continue}
     if(c==='ー'||c==='〜'||c==='~'){out.push({t:'L'});continue}
@@ -116,7 +134,7 @@ function tokenize(s){
       const v=SV[n];let base=h.replace(/[aiueo]$/,'');if(c==='う')base='w';if(c==='い')base='y';if(c==='ゔ')base='v';
       if(base!==''){p=c==='ゔ'?'b'+v:p+v;h=base+v;k=h;i++}
     }
-    out.push({t:'s',h,k,p,pure:/^[aiueo]$/.test(h)?h:null,last:h.slice(-1)});
+    out.push({t:'s',b:bk.has(at),h,k,p,pure:/^[aiueo]$/.test(h)?h:null,last:h.slice(-1)});
   }
   return {tok:out,bad};
 }
@@ -140,7 +158,7 @@ function render(tok,mode){
       prevV=null;continue}
     // 長音（おう・おお・うう）
     const isLast=i===tok.length-1;
-    if(t.pure&&prevV&&((prevV==='o'&&(t.pure==='u'||t.pure==='o'))||(prevV==='u'&&t.pure==='u'))){
+    if(t.pure&&prevV&&!t.b&&((prevV==='o'&&(t.pure==='u'||t.pure==='o'))||(prevV==='u'&&t.pure==='u'))){
       if(mode==='pass'){if(t.pure==='o'&&isLast)r.push('o');}
       else if(mode==='var'){r.push(prevV==='o'?'h':'u')}
       else if(raw)r.push(t.pure); // のばす音の印を使わず、かなのとおりに母音を並べる
@@ -160,6 +178,8 @@ function update(){
   $('warn').hidden=!bad;
   if(bad)$('warn').textContent='⚠ 「'+[...new Set(bad)].join('')+'」は変換できないので飛ばしました。漢字は読みがな（ひらがな・カタカナ）で入れてください。';
   const s=fmt(render(A.tok,mode),mode),m=fmt(render(B.tok,mode),mode);
+  gl=[];for(const id of['sei','mei']){const h=toHira($(id).value.normalize('NFKC')).replace(/[\s　]/g,''),k=/・/.test(h)?0:cutAt(h);if(k)gl.push(`「${h.slice(0,k)}＋${h.slice(k)}」と読みました（のばす音なら「${h.slice(0,k)}ー${h.slice(k+1)}」と書く）`)}
+  $('b4').hidden=!(s&&m);$('c1').innerHTML='<small>姓</small>'+s.replace(/[<&]/g,'');$('c2').innerHTML='<small>名</small>'+m.replace(/[<&]/g,'');$('c1').dataset.t=s;$('c2').dataset.t=m;say();
   const j=(x,y)=>[x,y].filter(Boolean).join(' ')||'—';
   $('o1').textContent=j(s,m);$('o2').textContent=j(m,s);
   $('l3').textContent=mode==='new'?'印（ō・ū）が使えないとき':'のばす音を書く場合（申請すれば選べる）';
@@ -170,7 +190,12 @@ function update(){
     const v=j(vs,vm);$('o3').textContent=v;$('b3').hidden=v===$('o1').textContent;
   }else $('b3').hidden=true;
 }
-['sei','mei'].forEach(id=>$(id).addEventListener('input',update));
+// 1行のらんと、姓・名のらんをそろえる
+let gl=[],gs='',own=false;const say=()=>{$('got').textContent=[gs,...gl].filter(Boolean).join('／')};
+$('tx').addEventListener('input',()=>{const r=part($('tx').value);gs=r.g?`姓: ${r.s}・名: ${r.m}（ちがうときは、あいだを空けてください）`:r.s&&!r.m&&[...r.s].length>=5?'姓と名のあいだを空けると、分けて変換できます':'';own=true;for(const[id,v]of[['sei',r.s],['mei',r.m]]){$(id).value=v;$(id).dispatchEvent(new Event('input',{bubbles:true}))}own=false;update()});
+['sei','mei'].forEach(id=>$(id).addEventListener('input',()=>{if(!own){$('tx').value=[$('sei').value.trim(),$('mei').value.trim()].filter(Boolean).join(' ');gs=''}update()}));
+$('tx').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)$('tx').blur()};
+for(const id of['c1','c2'])$(id).onclick=async()=>{const b=$(id),l=b.querySelector('small');try{await navigator.clipboard.writeText(b.dataset.t);l.textContent='コピーしました'}catch{l.textContent='コピーできませんでした'}setTimeout(()=>{const s=b.querySelector('small');s.textContent=id==='c1'?'姓':'名'},1500)};
 document.querySelectorAll('[name=m]').forEach(r=>r.addEventListener('change',update));
 document.querySelectorAll('[data-cp]').forEach(b=>b.onclick=async()=>{
   const t=$(b.dataset.cp).textContent;if(t==='—')return;
